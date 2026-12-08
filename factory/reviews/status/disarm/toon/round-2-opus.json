@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:00:36.896Z",
+  "critic": "opus",
+  "fxHash": "7c16f14cd96065243028fcf6f807d7a249143ef4ab99da98df8d209c4f7fa3b3",
+  "key": {
+    "id": "status/disarm",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/disarm",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The outlined ring-and-slash 'no' sign reads clearly on both backgrounds from frame 2 to 12; it has a star flash in frame 1, an overshoot pop with shard burst in frames 2-4, a falling blade sliver and grey puffs in frames 5-9, and the ring settles from cream to a lower-value tan for the hold in frames 7-12. Frame 2 is busy inside the ring (inner ring plus shards crossing the slash), and on the light sheet the puff inside the ring in frames 3-4 shows as a pale, soft-edged smudge. The puffs at the ring base in frames 10-12 come and go but stay small and secondary.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

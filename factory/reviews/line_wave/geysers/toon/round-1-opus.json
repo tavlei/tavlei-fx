@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T14:47:01.262Z",
+  "critic": "opus",
+  "fxHash": "6175a24802d72ca8bbf845f8cb39c5e000e59defa1330a0b941cf4c39b1e2e0f",
+  "key": {
+    "id": "line_wave/geysers",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "line_wave/geysers",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Banded three-tone geyser cones, grey alpha smoke and a lingering scorch line read clearly as a travelling geyser line on both backgrounds (frames 5-8), and layers die in order: flash in 6, ring by 8, scorch lingering to 11, empty by 12. Weakest point is timing: the telegraph is one small ring at the first spot only (1), frame 2 is nearly empty between it and the eruption, and the big cream star hit lands late (6), while frames 4-5 clump the geysers with overlapping puffs so the line shape is muddy there. Water matches fire in quality (white foam and star stay readable on light thanks to dark outlines, frames 4-6), so it is not worse than the default.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

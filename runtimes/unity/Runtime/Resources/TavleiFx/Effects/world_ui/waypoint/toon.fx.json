@@ -1365,7 +1365,7 @@
         "cull": "none",
         "intensity": 1,
         "mesh": {
-          "arc": 20.777715630939223,
+          "arc": 20.777715630939227,
           "procedural": "crescent",
           "radius": 1.22,
           "segments": 4,

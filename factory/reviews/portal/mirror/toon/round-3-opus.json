@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:10:00.006Z",
+  "critic": "opus",
+  "fxHash": "4de1577180787b9c178b62974fddbe27b7b748910b8bff14065a9cd034f891e7",
+  "key": {
+    "id": "portal/mirror",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "portal/mirror",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clean hard-banded portal disc (pale rim, dark ring, pale inner disc, swirling crescents) reads clearly in all frames 1-12 and holds on the light sheet thanks to the dark outline; water is on par with ice. Weakest point is timing: the swirl motion is readable but the size pulse is irregular (frames 2, 7, 12) and the inner pale disc abruptly goes dark in frame 12, with small stray ring marks at the centre in frames 7 and 12. Sparks are tiny and barely register (frames 2, 5, 10), and the outer pale rim is as bright as the inner disc so focus is split (frames 1-12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer present)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present (rim pulses larger in frames 2, 7, 12)",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits a loop (does not out-shine damage)",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

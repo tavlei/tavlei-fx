@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:09:59.642Z",
+  "critic": "opus",
+  "fxHash": "993b90d4bcbeae78c854411a4160ac75ca6a58e11d7966142ab69206aab50444",
+  "key": {
+    "id": "world_ui/checkpoint",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/checkpoint",
+    "fixes": [
+      {
+        "change": "remove the one-frame snap of the flag to near-black maroon in frame 10 (reads as a hole on dark bg and as a heavy black flag on light bg); instead fade/shrink the flag with a stepped dissolve over frames 9-11 at its own hue, lower value",
+        "criterion": "technical",
+        "layer": "flag"
+      },
+      {
+        "change": "drop the brown halo disc behind the emblem (frames 2-9) to lower alpha or a smaller radius; it reads as a muddy brown blob on dark and a pinkish smudge on light",
+        "criterion": "value_colour",
+        "layer": "glow"
+      },
+      {
+        "change": "lower value and saturation of the base disc in the hold (frames 5-11) so it is clearly darker than the flag; now it is as bright as the flag and competes for focus",
+        "criterion": "value_colour",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clear checkpoint-flag silhouette with anticipation (frame 1), flash and ring pop (frames 2-4), a steady hold (frames 5-9) and staggered death (flag, then pole, then base in frames 10-12), all hard-edged and banded in both fire and neutral. The flag snaps to near-black in a single frame (frame 10) before vanishing (frame 11), a visible value pop; the brown halo behind the emblem (frames 2-9) is muddy and the base disc stays as bright as the flag through the hold (frames 5-11). Neutral is not worse than fire; same issues in frames 10 and 5-11.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

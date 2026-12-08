@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T14:47:00.136Z",
+  "critic": "opus",
+  "fxHash": "37781979d775afb1bb93f3b0a917e84ea4a254653d2b053c9296a746e0aa3250",
+  "key": {
+    "id": "ground_slam/stomp",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/stomp",
+    "fixes": [
+      {
+        "change": "make the shock ring expand outward after the hit (size over life up ~2-2.5x from frame 3 to frame 6, ease-out) instead of shrinking from frame 3 to frame 4 and holding the same diameter through frame 6",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "give the dust puffs radial outward velocity plus a small upward lift and add a few low-poly debris chunks thrown up at the hit, so frames 4-8 push out from the contact point rather than sitting static around the ring",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "replace the plain dark ellipse decal with a spiky crack/crater shape so the ground reads as struck on frames 4-10",
+        "criterion": "layering_richness",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Anticipation reads well (telegraph ring contracting frames 1-2) and the cream star flash is the clear value peak at frame 3, with earth and ice both keeping a tidy 3-4 band palette on dark and light sheets. But the hit lacks weight: the ring shrinks from frame 3 to 4 and keeps the same diameter through frame 6, while the dust puffs barely move outward from frame 4 to frame 9, so the slam does not push out. The plain dark ellipse decal (frames 3-10) and the absence of debris leave the layering thin for a ground slam, and the effect is fully gone by frames 11-12; the ice element is equivalent to earth, not worse.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

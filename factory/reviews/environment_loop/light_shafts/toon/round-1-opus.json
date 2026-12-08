@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T14:46:28.470Z",
+  "critic": "opus",
+  "fxHash": "b293c5acf3f95ce7fc4006fd59f164b119dd7c35f9d62079c394490f2b2bcd3a",
+  "key": {
+    "id": "environment_loop/light_shafts",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/light_shafts",
+    "fixes": [
+      {
+        "change": "Raise the shaft alpha and give each shaft 2-3 hard-stop bands (bright warm inner stripe, darker outer edge) so the three shafts read as the primary shape on dark (all frames) and do not vanish on the light background (frames 1-12 light sheet).",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Retint the ground ring from neutral grey/white to the warm shaft hue at lower value and drop its dark inner fill, or remove it; it currently is the brightest large shape in frames 5-7 and is off-palette.",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "Fade the ring in and out over more frames or randomise its start; it pops in at frame 4, peaks at 5-7 and is gone by frame 8, reading as a one-off event in an ambient loop.",
+        "criterion": "technical",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "The shafts themselves are a faint, softly streaked smear on dark (frames 1-12) and almost invisible on the light sheet, so the floating motes carry the whole read and the effect looks like dust specks rather than light shafts. A grey off-palette ground ring with a dark fill pops in at frame 4, dominates frames 5-7 and vanishes by frame 8, out-shining the primary layer. Motes (outlined, warm core) and the occasional white sparkle stars (frames 2, 8, 9, 12) are clean and on-style.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:00:51.279Z",
+  "critic": "opus",
+  "fxHash": "0e3bc2069b668d8e02a347270b99711ecaaeffe4e04b64cf147dd0b95516f31a",
+  "key": {
+    "id": "ground_slam/stomp",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "ground_slam/stomp",
+    "fixes": [
+      {
+        "change": "Keep the crack decal a hard-edged stepped dissolve while it fades: in frames 8-10 it turns into a blurred, doubled smear (ghost copies visible on light bg frames 8-9, grey smudge frame 10); fade it by alpha-clip threshold, not soft opacity/offset copies.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "Drop smoke value and saturation well below the core/ring (earth: dusty brown-grey, not the same tan-orange): in dark frames 4-6 the puffs match the core so the centre reads as one orange blob and the impact star is not the brightest point; also stop the single puff that drifts off alone to the lower right (frames 5-9).",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Make the impact read: brighter near-white flash/star at frame 3 with a 2-3 frame size overshoot on the ring (big at 3-4, settle back), instead of the ring growing steadily from frame 3 to 7.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Phases read well: contracting anticipation ring (1-2), impact star with cracks and puffs (3), expanding ring and rising lobed puffs (4-7), staggered death with smoke outliving the ring (8-10), clean empty end (11-12), on both earth and ice. The crack decal loses its hard edge and ghosts while fading (8-10, most visible on light sheet 8-10), and earth smoke on dark is as bright and saturated as the core so the centre muddies (4-6) and the impact star at 3 is small and not much brighter than the ring. No clear scale overshoot: the ring just grows from 3 to 7; ice is about as good as earth with the same issues.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:09:50.917Z",
+  "critic": "opus",
+  "fxHash": "df9cad47fb8b8f288a281a2dfcec5d67c140e610cde7453eeff7b31516d786d8",
+  "key": {
+    "id": "death/pop",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/pop",
+    "fixes": [
+      {
+        "change": "Re-centre the dark outline shells so they wrap the capsule and ring evenly; now they sit as a lopsided crescent thick at top-left and missing at bottom-right (frames 1-2, ring in 3-4, clearest on the light sheet).",
+        "criterion": "technical",
+        "layer": "core (body capsule) outline and ring outline"
+      },
+      {
+        "change": "Make the pop the brightest, largest moment: raise the size of the white star flash at frames 3-4 above the pre-pop capsule (frames 1-2), and lower the capsule value a step so the peak is at the burst, not before it.",
+        "criterion": "value_colour",
+        "layer": "flash / core star burst"
+      },
+      {
+        "change": "Give sparks a dark outline or darker band so they hold on the light background; they nearly vanish there in frames 5-8.",
+        "criterion": "value_colour",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clear arc: capsule stretches up as anticipation (1-2), collapses into a ring plus star burst and smoke (3-4), and lobed puffs spread and shrink away with sparks dying last (5-12), all hard-edged and flat-banded. The capsule in frames 1-2 is the brightest, biggest element and outshines the actual pop, whose star flash in frame 3 is tiny and in frame 4 is buried in ring and smoke. The dark outlines are offset to one side of the capsule and ring (frames 1-4, plain on the light sheet), and the white sparks almost disappear on the light background (frames 5-8).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact / primary brightest when desaturated",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

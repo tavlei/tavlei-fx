@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T14:46:59.787Z",
+  "critic": "opus",
+  "fxHash": "105c12e8a91a6765cdb9db3be1a751867edab478366929d4172ad8528a7df606",
+  "key": {
+    "id": "status/disarm",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/disarm",
+    "fixes": [
+      {
+        "change": "Make the disarm sign the persistent primary: keep the ring with a clear diagonal slash/crossed-weapon mark (frame 2) visible for most of the loop at ~2x size and higher value, instead of a one-frame burst that becomes a tangle of streaks behind grey smoke.",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "Anchor all bursts to one spot above the target and stagger them in a readable rhythm; now puffs and stars pop at unrelated positions each frame (frames 4, 5, 8, 10, 11) so the loop reads as random scatter, and the stars show no overshoot-then-settle.",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "Reduce the grey smoke puffs (lower opacity/count, they dominate frames 7-9 and 11-12) and add a small falling weapon/debris shape or warm rim tint at the anchor so the status has a primary read beyond stars and puffs.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.5,
+    "notes": "Only frame 2 shows a recognisable disarm motif (ring with streaks), and it is small and cluttered by the grey puff inside it; frames 3-12 are scattered tiny stars, shards and grey puffs at jumping positions with ~1.7% coverage, so the status does not read at a glance. Palette is tidy and toon-flat (warm cream/tan stars, grey alpha puffs, frames 4, 10) and holds on the light sheet, though the ring goes faint pinkish there (frame 2). The cream flash in frame 1 is the brightest element, but grey smoke lingers as the main mass in frames 7-9 and 11-12 without a scale pop on the star bursts (frames 4, 10).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 4,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
