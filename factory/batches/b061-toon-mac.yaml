@@ -33,8 +33,8 @@ jobs:
       id: world_ui/guide_path
       style: toon
     renderedHash: 50fde3a836ca62c21bc7057f4a980ff0062bfb85be0dd971006aaeb3d2371ca5
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - world_ui/hit_marker:neutral:toon:idle
     checks:
