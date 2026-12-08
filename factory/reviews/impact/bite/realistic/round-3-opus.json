@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:45:23.954Z",
+  "critic": "opus",
+  "fxHash": "c10e9189fd7ac1069c6f5641bc7a83b3928ce8161b3da5b6544478fcca42a091",
+  "key": {
+    "id": "impact/bite",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/bite",
+    "fixes": [
+      {
+        "change": "replace the orange hot-metal spark streaks (frames 2-3) with a tooth-contact spray of dust/flesh-toned chips or droplets; a bite should not throw blackbody sparks",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      },
+      {
+        "change": "break the single uniform beige ball (frames 5-9) into 3-5 smaller lit puffs with brighter tops and noise-eroded fade, spread along the jaw line instead of one central blob",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "fade all fangs out together with a short dissolve after the snap; one orphan fang still hangs alone in frame 4 while the others have popped off",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Anticipation (frame 1, open jaws), snap with a contact flash (frame 2) and scatter (frame 3) read clearly, but the fangs are tiny, clean icon-like cones with a sooty halo, and the orange metal sparks in frames 2-3 are implausible for a bite. Teeth vanish unevenly, leaving one orphan fang in frame 4, after which the effect is a single flat beige puff (frames 5-9) that reads as a generic smoke ball, not a bite, and fades out by frame 10-11. Poison is about as good as the default (green drips in frames 3-4 are nicer), but its dark-ring bubbles show as grey dots on the light sheet in frames 3-5.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

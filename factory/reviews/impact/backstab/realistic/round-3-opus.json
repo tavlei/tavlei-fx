@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:45:23.636Z",
+  "critic": "opus",
+  "fxHash": "f225ea592910534a5edc6a5666f584a468b2d208823b4ff7dd877e6b6c1570d1",
+  "key": {
+    "id": "impact/backstab",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/backstab",
+    "fixes": [
+      {
+        "change": "cut smoke size and opacity by about half and shorten its peak so the stab reads as a blade hit, not a small explosion puff (frames 5-9)",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "replace the round soft glow disc with a smaller, irregular, directional flash aligned to the blade streak (frame 1)",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "add noise-eroded fade on smoke death so it does not break into separate ragged chunks and a dark sliver at the left edge (frames 9-10)",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Flash with blade streak (1), jetted velocity-stretched sparks with debris (2-4) and a lingering ground decal (2-12) are well staggered and read correctly on both backgrounds. But a large uniform grey smoke puff dominates frames 4-9 and makes a backstab read as a small explosion, over-scaled for the hit, while the frame 1 flash is a round soft disc. Smoke dissolves into ragged separate chunks with a dark fragment at its left edge in frames 9-10 instead of a soft eroded fade.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": false
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

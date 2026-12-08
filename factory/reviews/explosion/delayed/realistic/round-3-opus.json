@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:45:25.524Z",
+  "critic": "opus",
+  "fxHash": "ff9c896d710c03e57ba785c1553d0d1525f5d62aaf5cfd2d766819750312698a",
+  "key": {
+    "id": "explosion/delayed",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/delayed",
+    "fixes": [
+      {
+        "change": "Lower smoke albedo/emissive so it reads mid-dark grey-brown on the dark bg (it is near-white in frames 6-10 on dark, but dark grey on light), keeping it clearly below the fireball's value.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Extend the fireball lifetime and fade it through orange/deep red over several frames; it is bright in frame 4 only and drops abruptly to dull red under smoke by frame 5.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Shorten/shrink the flash and break its clean round disc with noise erosion; frame 3 is a large uniform circular blob with dark notches at its edge, and pale flat-edged smoke sprites show on the light bg in frames 5-7.",
+        "criterion": "technical",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Clear read: fuse glow in frames 1-2, flash frame 3, blackbody fireball with sparks frame 4, long drifting smoke and scorch decal through frames 5-11, and lightning matches the default (blue arcs frames 3-4). Main problem: smoke reads near-white on dark in frames 6-10 (yet dark grey on light), so the outro is as bright and bigger than the primary and looks flat/emissive rather than lit. The fireball lives only one bright frame (4), frame 3's flash is a clean round disc with edge notches, and frames 5-7 on light show pale hard-edged sprite sheets.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
