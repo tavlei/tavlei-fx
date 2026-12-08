@@ -162,8 +162,8 @@ jobs:
       id: telegraph/arrow
       style: toon
     renderedHash: 1ff0c9753184408a19342c24a96d2cf462668e5c473f6d96960857933a973eee
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - telegraph/cross:neutral:toon:idle
     checks:
@@ -258,8 +258,8 @@ jobs:
       id: telegraph/square
       style: toon
     renderedHash: 09955451c3a0546e2890f13b11b07b76bffe0e82d840becdfa1d2a4782a5a966
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - status/focus:neutral:toon:basic
     checks:
