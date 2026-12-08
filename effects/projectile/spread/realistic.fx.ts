@@ -92,9 +92,9 @@ const look = (p: Palette, el: 'fire' | 'physical'): Record<string, Gradient> => 
       ? g([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])
       : g([[0, '#ffffff', 1], [0.1, '#ffe0a0', 1], [0.4, '#d07a34', 0.95], [1, '#6a3414', 0]]),
     // Impact, per pellet.
-    hit_soot: only(fire, w([[0, 0], [0.1, 0.8], [0.55, 0.55], [1, 0]])),
-    hit_dust: only(!fire, w([[0, 0], [0.08, 0.8], [0.55, 0.5], [1, 0]])),
-    hit_flame: only(fire, w([[0, 1], [0.3, 1], [0.48, 0.4], [0.62, 0]])),
+    hit_soot: only(fire, w([[0, 0], [0.15, 0.7], [0.5, 0.5], [0.8, 0.22], [1, 0]])),
+    hit_dust: only(!fire, w([[0, 0], [0.15, 0.7], [0.5, 0.5], [0.8, 0.22], [1, 0]])),
+    hit_flame: only(fire, w([[0, 1], [0.3, 1], [0.46, 0.5], [0.66, 0]])),
     hit_flash: g([[0, '#ffffff', 1], [0.4, p[4], 0.9], [1, p[3], 0]]),
     hit_sparks: fire
       ? g([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])
@@ -123,8 +123,8 @@ const HIT_SUBS = ['hit_flash', 'hit_sparks', 'chips']
 const WAKE: Gradient = g([[0, '#ffffff', 1], [0.2, '#b07850', 0.85], [0.55, '#4a3a32', 0.5], [1, '#383030', 0]]);
 
 /** A thin grey smoke ribbon left behind each white head (t = 0 at the head), widening and thinning out. */
-const SMOKE_TRAIL = { lifetime: 0.2, width: [[0, 0.5], [0.3, 1.4], [1, 2.4]] as [number, number][],
-  colorOverTrail: g([[0, '#ffffff', 0], [0.1, '#7a726a', 0.6], [0.5, '#5a524c', 0.4], [1, '#4a4440', 0]]), minVertexDistance: 0 };
+const SMOKE_TRAIL = { lifetime: 0.4, width: [[0, 0.6], [0.2, 1.6], [1, 3.2]] as [number, number][],
+  colorOverTrail: g([[0, '#ffffff', 0], [0.06, '#5e5650', 0.75], [0.45, '#4e4844', 0.5], [1, '#423c38', 0]]), minVertexDistance: 0 };
 
 /** One pellet: a world-space flight from the hand (aimed, so +X points at `to`), sagging, stretched into a streak. */
 function pellet(i: number): Emitter {
@@ -142,11 +142,11 @@ function pellet(i: number): Emitter {
 /** The smoke the peppering leaves: a few large lit plume sprites over the whole hit spread (the procedural plume atlas,
  * every frame once), merging into one ragged bank that rises, shears off downwind and thins; `material` maps it. */
 const bank = (id: string, material: string): Emitter => ({
-  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 7,
-  bursts: [{ time: 0.06, count: 2 }, { time: 0.2, count: 2 }, { time: 0.4, count: 1 }, { time: 0.6, count: 1 }],
-  lifetime: [1.3, 1.6], speed: [0.06, 0.2], size: [1.0, 1.3], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.22 },
+  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 5,
+  bursts: [{ time: 0.08, count: 2 }, { time: 0.3, count: 1 }, { time: 0.55, count: 1 }],
+  lifetime: [1.4, 1.65], speed: [0.05, 0.15], size: [1.4, 1.7], rotation: [-40, 40], shape: { type: 'sphere', radius: 0.12 },
   space: 'world', velocity: [-0.18, 0.55, 0],
-  colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
+  colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.45]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
 });
@@ -175,7 +175,7 @@ const emitters: Emitter[] = [
   {
     id: 'hit_flame', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
     bursts: [{ time: 0, count: 2 }, { time: 0.07, count: 1 }],
-    lifetime: [0.8, 0.95], speed: [0.1, 0.3], size: [1.0, 1.2], rotation: [-18, 18], shape: { type: 'sphere', radius: 0.22 },
+    lifetime: [1.05, 1.2], speed: [0.1, 0.3], size: [1.25, 1.45], rotation: [-18, 18], shape: { type: 'sphere', radius: 0.22 },
     space: 'world', velocity: [-0.25, 0.45, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.15]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'burst', order: 1 },
