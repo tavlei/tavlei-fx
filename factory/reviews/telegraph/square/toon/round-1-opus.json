@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:12:56.448Z",
+  "critic": "opus",
+  "fxHash": "7c532a330b4586bc6037fc8092296ec0b6f1176c69010a8c71caa7251760b20e",
+  "key": {
+    "id": "telegraph/square",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/square",
+    "fixes": [
+      {
+        "change": "Lower the corner brackets' value to the light-blue rim band during the telegraph (frames 1-7) and only turn them white at the lock/hit (frames 8-9), so the amber countdown square is the focus instead of four near-white blocks.",
+        "criterion": "value_colour",
+        "layer": "corners"
+      },
+      {
+        "change": "Make the impact sparks fewer but fatter toon streaks/stars (width up, length up, spawn on the square's rim rather than far outside), and keep them visible through frame 10 instead of hairlines scattered off the area.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "In dissipation shrink/fade the corner pieces together with the remnant square (or kill them at frame 10) so they do not sit as detached chips far outside the shrinking square in frame 11.",
+        "criterion": "technical",
+        "layer": "corners"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Telegraph reads clearly: framed area with a shrinking amber countdown square (frames 2-7), white lock rim (8), light-blue fill hit with white streaks (9), outward ring (10), shrinking remnant (11), clean end (12); scale pop on frames 1 and 9 and it holds up on the light sheet. But the four white corner blocks are the brightest thing for the whole windup (frames 1-7), outshining the amber countdown, and the frame-1 fill is a dark navy that reads as a hole rather than an area. The impact secondaries are thin: frame 10 sparks are sparse hairlines far from the square, and in frame 11 the corner chips float detached from the shrinking remnant.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

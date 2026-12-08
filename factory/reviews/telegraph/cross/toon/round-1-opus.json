@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:12:57.707Z",
+  "critic": "opus",
+  "fxHash": "c7df7f8a6744e5262ca65268fed6ec75644edc2bbd6b4b928674579a80eda0fa",
+  "key": {
+    "id": "telegraph/cross",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/cross",
+    "fixes": [
+      {
+        "change": "Remove the stair-stepped, staircase-edged cross silhouette at spawn (frame 2) and outro (frame 11): grow/shrink the arms as one clean tapered shape (scale or length) instead of stacked offset blocks, so the outline stays a single smooth contour.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Give the hit more weight and a real dissipation: add a 1-2 frame scale pop/overshoot on the ring and cross at the hit (frame 10), and stretch the outro over 2-3 frames (frames 11-12) with the ring lingering lower-value after the cross fades, instead of collapsing to nothing by frame 12.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "Replace the thin wobbly gold slivers on the hit (frame 10) with 4-8 bold hard-edged star/teardrop sparks that fly outward, and dim the near-white travelling fill bands during the charge (frames 4, 6, 8) so the hit frame is clearly the brightest moment.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Strong, clean cross silhouette with a bold dark outline that reads well on both backgrounds and a clear centre-outward charge fill (frames 3-9), with the gold diamond keeping focus at the centre throughout. The spawn and outro frames (2, 11) show blocky stair-stepped arm edges that look like an artefact, and the hit (frame 10) has no scale pop and dissipates in a single frame (11 to 12 empty). The near-white charge bands (frames 4, 6, 8) are as bright as the hit ring, and the gold hit sparks in frame 10 are thin, wobbly slivers rather than bold toon shapes.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

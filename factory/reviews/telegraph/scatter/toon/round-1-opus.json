@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:12:57.304Z",
+  "critic": "opus",
+  "fxHash": "454da34866279121d751d42ced60d3637a83d8f11be615d85c3d479d170d4adb",
+  "key": {
+    "id": "telegraph/scatter",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/scatter",
+    "fixes": [
+      {
+        "change": "Lower the value of the near-white outer rim on the telegraph markers (frames 3-6) to the mid/light blue band so the white hit discs in frames 7-10 are clearly the brightest thing on screen.",
+        "criterion": "value_colour",
+        "layer": "markers"
+      },
+      {
+        "change": "Make the hit sparks fatter and fewer-but-bolder (short teardrop/star shapes, roughly 3-4x current width); they are hairline and barely visible in frames 7, 8 and 10.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Keep the per-hit expanding ring and sparks inside the area disc (or clip/shrink their max size): the ring crosses the disc rim in frame 11 and a spark leaves the disc in frame 10.",
+        "criterion": "technical",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clean toon read: staggered marker build-up (frames 2-6), staggered white-disc hits with expanding rings (frames 7-10) and a clean fade to empty (frames 11-12), legible on the light sheet thanks to dark outlines. But every telegraph marker in frames 3-6 carries a near-white rim as bright as the hit discs in frames 7-9, so the impact does not out-value the warning, and the hit sparks are hairline strokes that add almost nothing (frames 7, 8, 10). Minor bounds slip: the last hit ring overlaps the disc rim in frame 11 and a spark exits the disc top-right in frame 10.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer present)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, impact still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
