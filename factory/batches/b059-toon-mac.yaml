@@ -1,0 +1,82 @@
+v: 1
+batch: b059-toon-mac
+branch: fx/b059-toon-mac
+created: 2026-12-08T17:50:58.964Z
+jobs:
+  - cells:
+      - movement/wall_run:earth:toon:basic
+      - movement/wall_run:wind:toon:basic
+    key:
+      id: movement/wall_run
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - movement/glide:wind:toon:basic
+    key:
+      id: movement/glide
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - summon/clone:water:toon:damage
+      - summon/clone:neutral:toon:damage
+    key:
+      id: summon/clone
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - level_up/stat_up:nature:toon:basic
+      - level_up/stat_up:neutral:toon:basic
+    key:
+      id: level_up/stat_up
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - weather/spores:nature:toon:idle
+      - weather/spores:poison:toon:idle
+    key:
+      id: weather/spores
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - splash/dive:water:toon:basic
+    key:
+      id: splash/dive
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - splash/paint:water:toon:basic
+      - splash/paint:neutral:toon:basic
+    key:
+      id: splash/paint
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - status/enlarge:arcane:toon:basic
+    key:
+      id: status/enlarge
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - status/shrink:arcane:toon:basic
+    key:
+      id: status/shrink
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - weather/shooting_stars:neutral:toon:idle
+    key:
+      id: weather/shooting_stars
+      style: toon
+    rounds: 0
+    state: briefed
+localFilter: on
+style: toon
