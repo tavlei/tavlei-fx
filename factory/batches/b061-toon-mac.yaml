@@ -129,8 +129,8 @@ jobs:
       id: screen/dizzy
       style: toon
     renderedHash: 604c876c87f3df796a66d10508d70dc0ec01c46c8479c03198f16115769faf24
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - celebration/balloons:neutral:toon:damage
     checks:

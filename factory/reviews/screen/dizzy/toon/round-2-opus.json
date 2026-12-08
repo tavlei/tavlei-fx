@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T20:23:10.778Z",
+  "critic": "opus",
+  "fxHash": "604c876c87f3df796a66d10508d70dc0ec01c46c8479c03198f16115769faf24",
+  "key": {
+    "id": "screen/dizzy",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/dizzy",
+    "fixes": [
+      {
+        "change": "Remove the dropout at the loop end: the inner crescent ring vanishes in frame 11 and every layer is gone in frame 12, so the overlay blinks off before frame 1; keep both rings alive across the whole loop (overlap spawn/life or use random start offsets) so frame 12 matches frame 1.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Give the rings their own motion rhythm: counter-rotate inner vs outer ring with a slight radial squash/stretch pulse and a scale pop on entry, instead of a uniform rigid spin that reads the same in frames 1-10.",
+        "criterion": "timing_weight",
+        "layer": null
+      },
+      {
+        "change": "Raise saturation of the mid band (outer crescents are near-grey lavender, inner ~40%) toward 70-90% for the dominant hue and add a secondary status layer (banded screen-edge tint or small wobbling stars/spiral wisps) so it reads as richer than two rings plus 1-3 sparkles.",
+        "criterion": "layering_richness",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "Two outlined crescent rings with 4-point sparkles read as a dizzy swirl and hold on the light sheet (frames 1-10), but the inner ring disappears in frame 11 and frame 12 is completely empty, which is a visible pop/blink in the loop. Palette is very desaturated lavender with only two fill values (frames 1-8), so it looks pale rather than punchy toon, and there is no scale pop or squash, just rigid rotation (frames 1-10). Sparkles are tiny and sparse (1-3 per frame in frames 2-10), so the secondary layer barely contributes.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
