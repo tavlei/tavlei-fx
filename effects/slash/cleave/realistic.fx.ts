@@ -5,9 +5,9 @@
 // ragged air smear and dark body along the whole half circle, a long thin hot tail and the hot head, all eroding away
 // by noise from the tail end, with a band of bent air over it. Fire: a sheet of flame torn off the blade along the
 // smear (noise-eroded blackbody, hot inside, sooty at the edge), flame licks streaming on along the swing, embers riding
-// the heat and a soot plume (pre-lit plume flipbook) that rises and outlives everything. Physical: white-hot metal
-// sparks thrown on along the swing with dark tails, angular chips arcing under gravity and settling, and brown dust
-// (the same plume flipbook on a dust ramp) drifting on with the swing and thinning out.
+// the heat and a little soot (pre-lit plume flipbook) rising off the contact and outliving the swing. Physical: white-hot metal
+// sparks thrown on along the swing with dark tails, angular chips arcing under gravity and settling, and a little brown
+// dust (the same plume flipbook on a dark dust ramp) off the contact.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -67,8 +67,8 @@ const look = (p: Palette, fire: boolean): Record<string, Gradient> => {
     smear: g([0, '#5a544c', 0], [0.06, fire ? '#5a3e34' : '#5a544c', 0.7], [0.45, fire ? '#4a3a34' : '#5a544c', 0.35], [1, '#4a443e', 0]),
     body: g([0, steel, 0.9], [0.4, steel2, 0.65], [1, steel2, 0]),
     sheet: fire ? g([0, '#ffffff', 0.95], [0.12, '#ffd8a0', 0.9], [0.35, '#e07a3a', 0.75], [0.7, '#6a2a18', 0.35], [1, '#3e3430', 0]) : HIDDEN,
-    tail: g([0, fire ? '#ffd890' : '#f6dcb0', 0.85], [0.3, fire ? '#ff9a40' : '#e0a868', 0.6], [0.65, fire ? '#c84a14' : '#c88a4a', 0.3], [1, p[1], 0]),
-    head: g([0, '#fff2dc', 0.95], [0.25, fire ? '#ffc860' : '#f2c98a', 0.8], [0.6, fire ? '#ee5a14' : '#e0a868', 0.45], [1, p[1], 0]),
+    tail: g([0, '#fff2c8', 0.9], [0.3, fire ? '#ffb23a' : '#f2c98a', 0.7], [0.65, fire ? '#ee5a14' : '#e0a868', 0.35], [1, p[1], 0]),
+    head: g([0, '#fffaf0', 1], [0.2, '#fff2c8', 0.95], [0.45, fire ? '#ffb23a' : '#f2c98a', 0.8], [0.75, fire ? '#ee5a14' : '#e0a868', 0.45], [1, p[1], 0]),
     air: g([0, '#ffffff', 0], [0.1, '#ffffff', 0.9], [0.5, '#ffffff', 0.6], [1, '#ffffff', 0]),
     // the bite at the target: one or two frames of near white
     bite: g([0, '#ffffff', 1], [0.35, p[4], 0.8], [0.7, p[3], 0.3], [1, p[2], 0]),
@@ -80,13 +80,13 @@ const look = (p: Palette, fire: boolean): Record<string, Gradient> => {
     spark_tails: g([0, '#3a2a22', 0], [0.12, '#3a2a22', 0.55], [0.7, '#3a2a22', 0.35], [1, '#3a2a22', 0]),
     embers: fire ? g([0, p[4], 0], [0.1, p[3], 1], [0.55, p[2], 0.9], [1, p[1], 0]) : HIDDEN,
     chips: fire
-      ? g([0, p[3], 1], [0.12, '#7a4a30', 1], [0.35, '#3e302a', 1], [0.85, '#3e302a', 1], [1, '#3e302a', 0])
-      : g([0, '#a89480', 1], [0.85, '#6e5e50', 1], [1, '#6e5e50', 0]),
+      ? g([0, p[3], 1], [0.15, '#c87a48', 1], [0.4, '#9a7462', 1], [0.85, '#9a7462', 1], [1, '#9a7462', 0])
+      : g([0, '#f2dcc0', 1], [0.3, '#d8c0a2', 1], [0.85, '#b8a088', 1], [1, '#b8a088', 0]),
     // smoke (fire: soot rising) / dust (physical: brown, low): the plume flipbook's own lit value over a tint
     smoke: fire
-      ? g([0, '#a49890', 0], [0.08, '#a49890', 0.62], [0.5, '#aaa29c', 0.45], [1, '#b0aaa6', 0])
+      ? g([0, '#ffffff', 0], [0.1, '#ffffff', 0.6], [0.55, '#ffffff', 0.45], [1, '#ffffff', 0])
       : HIDDEN,
-    dust: fire ? HIDDEN : g([0, '#e0aa74', 0], [0.08, '#e0aa74', 0.62], [0.5, '#d4aa80', 0.42], [1, '#c8a888', 0]),
+    dust: fire ? HIDDEN : g([0, '#ffffff', 0], [0.1, '#ffffff', 0.6], [0.55, '#ffffff', 0.42], [1, '#ffffff', 0]),
   };
 };
 const ELEMENTS = { fire: look(FIRE, true), physical: look(PHYS, false) };
@@ -115,16 +115,16 @@ const held = (id: string, from: number, to: number, width: number, dr: number, l
   render: { mode: 'mesh', mesh: crescent(R + dr, width, to - from), texture: tex, blend, intensity, cull: 'none', ...(material ? { material } : {}) },
 });
 const smear: Emitter[] = [
-  held('air', TAIL - 6, HEAD + 2, 0.9, 0.12, 0.5, 'soft_circle', 'alpha', 1, 'air_bend'),
-  held('smear', TAIL - 4, HEAD + 3, 0.78, 0.12, 0.6, 'soft_circle', 'alpha', 1, 'smear_streaks'),
-  held('body', TAIL + 4, HEAD + 3, 0.5, 0.03, 0.45, 'soft_circle', 'alpha', 1, 'body_erode'),
-  held('sheet', TAIL + 6, HEAD + 2, 0.7, 0.1, 0.55, 'streak', 'alpha', 1.3, 'fire_sheet'),
-  held('tail', TAIL, HEAD + 2, 0.2, 0, 0.38, 'streak', 'additive', 1.3, 'tail_erode'),
-  held('head', HEAD - 85, HEAD + 4, 0.34, 0, 0.36, 'streak', 'additive', 1.5, 'blade_erode'),
+  held('air', TAIL - 6, HEAD + 2, 0.9, 0.12, 0.55, 'soft_circle', 'alpha', 1, 'air_bend'),
+  held('smear', TAIL - 4, HEAD + 3, 0.8, 0.12, 0.62, 'soft_circle', 'alpha', 1, 'smear_streaks'),
+  held('body', TAIL + 4, HEAD + 3, 0.46, 0.03, 0.55, 'soft_circle', 'alpha', 1, 'body_erode'),
+  held('sheet', TAIL + 6, HEAD + 2, 0.74, 0.1, 0.6, 'streak', 'alpha', 1.4, 'fire_sheet'),
+  held('tail', TAIL, HEAD + 2, 0.24, 0, 0.5, 'streak', 'additive', 1.5, 'tail_erode'),
+  held('head', HEAD - 95, HEAD + 4, 0.42, 0, 0.5, 'streak', 'additive', 1.8, 'blade_erode'),
 ];
 
 /** Shed along the swing as the head passes: carriers reach the rim and fire flames, sparks, chips and smoke there. */
-const SHED: [yaw: number, t: number, smoke: number][] = [[-78, 0.085, 0], [-52, 0.1, 1], [-28, 0.118, 1], [-6, 0.135, 2], [18, 0.155, 1], [38, 0.178, 0]];
+const SHED: [yaw: number, t: number, smoke: number][] = [[-78, 0.085, 0], [-52, 0.1, 0], [-28, 0.118, 0], [-6, 0.135, 2], [18, 0.155, 1], [38, 0.178, 0]];
 const CARRY = 0.035;
 const sub = { sub: true, anchor: 'source' as const, aim: true, loop: false, rate: 0, space: 'world' as const, colorOverLifetime: [] };
 const shed: Emitter[] = SHED.flatMap(([d, t, sm], k) => {
@@ -171,18 +171,18 @@ const shed: Emitter[] = SHED.flatMap(([d, t, sm], k) => {
     {
       // fire: soot, a few large pre-lit plume sprites rising off the swing, growing, shearing on with the swing
       ...sub, id: `smoke_${k}`, maxParticles: sm + 1, bursts: [{ time: 0.06 + 0.03 * (k % 2), count: sm }],
-      lifetime: [2.2, 2.8], speed: [0.05, 0.2], size: [0.85, 1.2], rotation: [-40, 40], shape: { type: 'sphere', radius: 0.3 },
-      velocity: fwd(0.35, 0.36), noise: { strength: 0.22, frequency: 0.5, scrollSpeed: 0.2, octaves: 2 },
-      sizeOverLifetime: [[0, 0.45], [0.3, 1], [1, 1.4]],
+      lifetime: [1.0, 1.2], speed: [0.03, 0.1], size: [0.65, 0.95], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.15 },
+      velocity: [0.05, 0.4, 0],
+      sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
       textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
       render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
     },
     {
       // physical: brown dust kicked off the swing, rolling on low and slowly settling
       ...sub, id: `dust_${k}`, maxParticles: sm + 1, bursts: [{ time: 0.04 + 0.03 * (k % 2), count: sm }],
-      lifetime: [2.0, 2.6], speed: [0.05, 0.2], size: [0.85, 1.2], rotation: [-40, 40], shape: { type: 'sphere', radius: 0.3 },
-      velocity: fwd(0.28, 0.06), noise: { strength: 0.14, frequency: 0.5, scrollSpeed: 0.2, octaves: 2 },
-      sizeOverLifetime: [[0, 0.45], [0.3, 1], [1, 1.35]],
+      lifetime: [1.0, 1.2], speed: [0.03, 0.1], size: [0.65, 0.95], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.15 },
+      velocity: [0.05, 0.15, 0],
+      sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
       textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
       render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'dust_plume', order: -1 },
     },
@@ -201,12 +201,12 @@ const HIT = at(T_HIT);
 const emitters: Emitter[] = [
   {
     // anticipation: the blade cocked behind the attacker on the near side, a dim steel glint on its edge
-    ...blade, id: 'windup_body', phase: 'anticipation', ...once(0.0), lifetime: 0.09, size: 1, rotation3d: lay(-112),
+    ...blade, id: 'windup_body', phase: 'anticipation', ...once(0.0), lifetime: 0.09, size: 1, rotation3d: lay(-90),
     sizeOverLifetime: [[0, 0.9], [1, 1]],
     render: { mode: 'mesh', mesh: crescent(R + 0.02, 0.3, 40), texture: 'streak', blend: 'alpha', intensity: 1, cull: 'none' },
   },
   {
-    ...blade, id: 'windup', phase: 'anticipation', ...once(0.0), lifetime: 0.09, size: 1, rotation3d: lay(-110),
+    ...blade, id: 'windup', phase: 'anticipation', ...once(0.0), lifetime: 0.09, size: 1, rotation3d: lay(-88),
     sizeOverLifetime: [[0, 0.9], [1, 1]],
     render: { mode: 'mesh', mesh: crescent(R, 0.18, 34), texture: 'streak', blend: 'additive', intensity: 1.2, cull: 'none' },
   },
@@ -226,19 +226,19 @@ const emitters: Emitter[] = [
 const fan = (gr: Record<string, Gradient>): Record<string, Gradient> =>
   Object.fromEntries(emitters.map((e) => [e.id, gr[keyOf(e.id)]!]));
 
-const SOOT: Gradient = g([0, '#2a2624', 1], [0.45, '#504844', 1], [1, '#8c847e', 1]);
-const DUST: Gradient = g([0, '#3a2e24', 1], [0.45, '#6e5a48', 1], [1, '#b0957a', 1]);
+const SOOT: Gradient = g([0, '#2a2522', 1], [0.45, '#4a423e', 1], [1, '#847a74', 1]);
+const DUST: Gradient = g([0, '#2a221c', 1], [0.45, '#4e4234', 1], [1, '#7e6c58', 1]);
 
 export default defineEffect({
   id: 'slash/cleave',
   style: 'realistic',
   taxonomy: { role: 'slash', attach: ['direction'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
-  duration: 3,
+  duration: 1.6,
   seed: 1,
   phases: [
     { name: 'anticipation', start: 0, end: T_IMPACT },
-    { name: 'impact', start: T_IMPACT, end: 0.75 },
-    { name: 'dissipation', start: 0.75, end: 3 },
+    { name: 'impact', start: T_IMPACT, end: 0.7 },
+    { name: 'dissipation', start: 0.7, end: 1.6 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'fire',
