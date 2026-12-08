@@ -30,14 +30,20 @@ const LOOP_END = 2.0;
 const END = 2.7;
 const SEED = 0.05;
 const LOOP_SPAN = LOOP_END - T0;
-/** A hoop every BEAT at each height, the heights half a beat apart; each hoop lives two beats. */
-const BEAT = 0.45;
-const HOOP_LIFE = 1.5 * BEAT;
+/** One hoop at a time: a hoop every BEAT, waist and chest in turn, each living one beat (wide to a point). BEAT is not
+ * a multiple of the sheet's frame step, so every frame catches the cinch at another stage. */
+const BEAT = 0.3;
+/** A little past one beat, so the last hoop is a small point as the next one drops in wide (never a pair of hoops). */
+const HOOP_LIFE = 1.2 * BEAT;
+/** Beat offset in the loop: keeps the sheet's frames off the exact birth step. */
+const OFF = 0.1;
 const HEIGHTS = { lo: [0, -0.34, 0] as Vec3, hi: [0, 0.34, 0] as Vec3 };
 /** The two hoops differ: the chest hoop is a little smaller and tilts the other way, so the beats alternate. */
 const HOOP_SIZE = { lo: 1.08, hi: 0.86 } as const;
 const TILT = { lo: [-7, 0, 5], hi: [8, 0, -6] } as const;
 const beats = (offset: number) =>
+  Array.from({ length: Math.round(LOOP_SPAN / (2 * BEAT)) }, (_, i) => ({ time: +(offset + i * 2 * BEAT).toFixed(4), count: 1 }));
+const everyBeat = (offset: number) =>
   Array.from({ length: Math.round(LOOP_SPAN / BEAT) }, (_, i) => ({ time: +(offset + i * BEAT).toFixed(4), count: 1 }));
 
 /** One inner cell of a 4 x 4 sheet over `disc` lies inside the disc, so a mesh draws one flat colour edge to edge. */
@@ -46,7 +52,7 @@ const FLAT = { cols: 4, rows: 4, mode: 'fps' as const, fps: 0.001, startFrame: 5
 const HOOP = { o: [0.36, 0.47], b: [0.375, 0.455], c: [0.403, 0.427] } as const;
 /** Drop in very wide (1.8x), snap in, a small bounce, then keep cinching tighter in steps until it closes to a point:
  * every frame catches hoops at clearly different sizes, all getting smaller. */
-const CINCH: [number, number][] = [[0, 1.8], [0.14, 1.15], [0.22, 1.24], [0.3, 1.12], [0.55, 0.86], [0.7, 0.74], [0.86, 0.42], [1, 0]];
+const CINCH: [number, number][] = [[0, 1.9], [0.16, 1.2], [0.24, 1.3], [0.34, 1.08], [0.55, 0.8], [0.72, 0.55], [0.88, 0.25], [1, 0]];
 
 const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
   anchor: 'source', loop: false, maxParticles: 4, speed: 0, rate: 0, bursts: [], shape: { type: 'point' }, space: 'world', ...o,
@@ -61,10 +67,10 @@ const carrier = (id: string, offset: Vec3, subs: string[], o: Partial<Emitter>):
 const BAND = { o: [INK, INK], b: [A[2], A[2]], c: [A[4], A[3]] } as const;
 const hoop = (h: 'lo' | 'hi', k: 'o' | 'b' | 'c'): Emitter => subOf({
   id: `hoop_${h}_${k}`, lifetime: HOOP_LIFE, size: HOOP_SIZE[h], maxParticles: 3, textureSheet: FLAT, rotation3d: [...TILT[h]],
-  // The core line turns near-white as the hoop cinches tight (the brightest thing on screen), then the body steps down to violet.
+  // A near-white core line (the brightest thing on screen) on a magenta body that steps down to violet at the end, deep violet rim.
   colorOverLifetime: k === 'c'
-    ? bandsAt([[0, BAND.c[1], 1], [0.5, BAND.c[0], 1], [0.86, BAND.c[1], 1]])
-    : k === 'b' ? bandsAt([[0, BAND.b[0], 1], [0.86, A[1], 1]]) : bandsAt([[0, BAND.o[0], 1]]),
+    ? bandsAt([[0, BAND.c[0], 1]])
+    : k === 'b' ? bandsAt([[0, BAND.b[0], 1], [0.8, A[1], 1]]) : bandsAt([[0, BAND.o[0], 1]]),
   sizeOverLifetime: CINCH,
   render: { mode: 'mesh', mesh: { procedural: 'ring', inner: HOOP[k][0], outer: HOOP[k][1], segments: 48 }, texture: 'disc', blend: 'alpha',
     intensity: 1, cull: 'none' },
@@ -87,16 +93,16 @@ const faceRing = (id: string, phase: 'proc' | 'outro', k: 'o' | 'b', color: Grad
 /** Press crescents: start PRESS_X out to each side, slide in at PRESS_V for PRESS_LIFE (bulge toward the body). */
 const PRESS_X = 0.95;
 const PRESS_V = 1.1;
-const PRESS_LIFE = 0.36;
+const PRESS_LIFE = 1.2 * BEAT;
 const PRESS_ROT = 90;
 
 const emitters: Emitter[] = [
   // --- carriers (unseen) ---
-  carrier('lo_seed', HEIGHTS.lo, ['hoop_lo_o', 'hoop_lo_b', 'hoop_lo_c', 'sparkle_lo'], { phase: 'loop', loop: true, maxParticles: 2, bursts: beats(0) }),
-  carrier('hi_seed', HEIGHTS.hi, ['hoop_hi_o', 'hoop_hi_b', 'hoop_hi_c', 'sparkle_hi'], { phase: 'loop', loop: true, maxParticles: 2, bursts: beats(BEAT / 2) }),
+  carrier('lo_seed', HEIGHTS.lo, ['hoop_lo_o', 'hoop_lo_b', 'hoop_lo_c', 'sparkle_lo'], { phase: 'loop', loop: true, maxParticles: 2, bursts: beats(OFF) }),
+  carrier('hi_seed', HEIGHTS.hi, ['hoop_hi_o', 'hoop_hi_b', 'hoop_hi_c', 'sparkle_hi'], { phase: 'loop', loop: true, maxParticles: 2, bursts: beats(OFF + BEAT) }),
 
   ...(['l', 'r'] as const).map((side) =>
-    carrier(`press_${side}_seed`, [side === 'l' ? -PRESS_X : PRESS_X, 0, 0], [`press_${side}`], { phase: 'loop', loop: true, maxParticles: 1, bursts: beats(0.1) })),
+    carrier(`press_${side}_seed`, [side === 'l' ? -PRESS_X : PRESS_X, 0, 0], [`press_${side}`], { phase: 'loop', loop: true, maxParticles: 1, bursts: everyBeat(OFF) })),
 
   // --- visible layers, back to front ---
   em({
@@ -119,7 +125,7 @@ const emitters: Emitter[] = [
   ...(['lo', 'hi'] as const).map((h) => subOf({
     // Rune sparkles wink on the hoop as it snaps tight.
     id: `sparkle_${h}`, lifetime: [0.3, 0.36], size: [0.1, 0.15], maxParticles: 6, rotation: [-45, 45],
-    shape: { type: 'circle', radius: 0.42 }, bursts: [{ time: 0.1, count: 3 }],
+    shape: { type: 'circle', radius: 0.42 }, bursts: [{ time: 0.08, count: 2 }],
     colorOverLifetime: bandsAt([[0, A[3], 1], [0.4, A[2], 1]]),
     sizeOverLifetime: [[0, 0], [0.2, 1.3], [0.4, 1], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
@@ -128,7 +134,7 @@ const emitters: Emitter[] = [
   ...(['l', 'r'] as const).map((side) => subOf({
     id: `press_${side}`, lifetime: PRESS_LIFE, size: 0.34, maxParticles: 2, velocity: [side === 'l' ? PRESS_V : -PRESS_V, 0, 0],
     rotation: side === 'l' ? -PRESS_ROT : PRESS_ROT,
-    colorOverLifetime: bandsAt([[0, A[3], 1], [0.2, A[2], 1], [0.65, A[1], 1]]),
+    colorOverLifetime: bandsAt([[0, A[2], 1], [0.55, A[1], 1]]),
     sizeOverLifetime: [[0, 0.5], [0.18, 1.15], [0.3, 1], [0.75, 0.8], [1, 0]],
     render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1, order: 1 },
   })),
