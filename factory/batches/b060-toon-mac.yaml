@@ -1,0 +1,78 @@
+v: 1
+batch: b060-toon-mac
+branch: fx/b060-toon-mac
+created: 2026-12-08T18:50:19.328Z
+jobs:
+  - cells:
+      - line_wave/tidal:water:toon:damage
+    key:
+      id: line_wave/tidal
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - status/doom:dark:toon:basic
+    key:
+      id: status/doom
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - status/levitate:wind:toon:basic
+    key:
+      id: status/levitate
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - screen/ink_splat:poison:toon:basic
+      - screen/ink_splat:water:toon:basic
+    key:
+      id: screen/ink_splat
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - telegraph/arrow:neutral:toon:idle
+    key:
+      id: telegraph/arrow
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - telegraph/cross:neutral:toon:idle
+    key:
+      id: telegraph/cross
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - telegraph/scatter:neutral:toon:idle
+    key:
+      id: telegraph/scatter
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - telegraph/square:neutral:toon:idle
+    key:
+      id: telegraph/square
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - status/focus:neutral:toon:basic
+    key:
+      id: status/focus
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - world_ui/cooldown_ring:neutral:toon:idle
+    key:
+      id: world_ui/cooldown_ring
+      style: toon
+    rounds: 0
+    state: briefed
+localFilter: on
+style: toon
