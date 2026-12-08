@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T20:22:48.659Z",
+  "critic": "opus",
+  "fxHash": "91bfee58ba5ab6ce56528a8cabb0f13227324fb1146cc126a3cd14cf23a4b364",
+  "key": {
+    "id": "celebration/coin_shower",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "celebration/coin_shower",
+    "fixes": [
+      {
+        "change": "stagger coin death over frames 9-11 with a per-coin shrink or stepped dissolve and a random lifetime spread, so the whole pile does not vanish at once between frame 10 and frame 11; also stop the near-edge-on coins drawing as hairline orange slivers (frames 6-9), e.g. clamp the minimum flip scale so they stay a thin ellipse",
+        "criterion": "technical",
+        "layer": "coins"
+      },
+      {
+        "change": "raise gravity / shorten the airborne hold so coins fall through frames 7-8 instead of hanging in a flat mid-air band, and add a small bounce or squash on landing at frames 9-10 to give weight",
+        "criterion": "timing_weight",
+        "layer": "coins"
+      },
+      {
+        "change": "replace the white needle fan above the burst (frames 2-4) with fewer, fatter star or teardrop sparks, and drop their value below the flash core; on frame 4 they read as a claw riding up with a coin",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Burst reads well: anticipation dot in frame 1, cream star flash and scale-popped fat ring in frames 2-3, coin fountain in frames 4-6, clean 2-band coins with brown outlines that hold up on the light sheet. But coins hang in a flat mid-air band in frames 7-8, then the whole pile disappears at once between frame 10 and frame 11 leaving only sparkles, and edge-on coins draw as hairline slivers in frames 6-9. The white needle fan in frames 2-4 looks like a claw rather than a toon spark, and the sparkles in frame 11 are faint on the light background.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer; n/a)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
