@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:45:24.894Z",
+  "critic": "opus",
+  "fxHash": "6a5f7fc99b29dde121ad8e288641dc3a5d2e5b368d735286a07293c74af13e69",
+  "key": {
+    "id": "impact/punch",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/punch",
+    "fixes": [
+      {
+        "change": "Remove the glowing orange ember/fire texture from the punch core (frames 2-3) and use a dusty, low-saturation burst instead; a physical punch should not read as a small fireball.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Cut smoke/dust size to about half and lower its start opacity so the puff no longer outweighs the hit; it fills frames 4-8 and is bigger than the burst in frame 2.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Remove or shrink the horizontal anamorphic streak/ellipse halo around the flash in frame 1; it reads as a gamey lens ring.",
+        "criterion": "technical",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Flash (1), a small burst with streak sparks and debris (2-3), then a lit grey-brown smoke cloud that drifts and fades by 11-12: fast in, slow out, and it still reads on the light sheet. But the core glows with orange fire embers (2-3), so the physical punch looks like a mini explosion, and the smoke puff (4-8) is much bigger than the hit, which is too much for a basic punch. Frame 1 also has a horizontal streak/elliptical halo around the flash that reads as a gamey ring, and the sparks are nearly invisible on the light sheet (2).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": false
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

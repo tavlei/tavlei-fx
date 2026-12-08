@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:45:24.578Z",
+  "critic": "opus",
+  "fxHash": "837a00bdc73503f7cfbe7eed1bbc39726b2fae4eacb062c8a70eec2741235704",
+  "key": {
+    "id": "impact/multi_hit",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/multi_hit",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Three staggered hits (frames 1, 2-3, 4) each read as a small blackbody flash (white core, orange, deep-red rim) with streaked sparks and dark debris that settles on a ground line (frames 5-9), while grey smoke outlives every flash and fades out by frame 11-12, also clear on the light sheet. Weak spots: hit points are scattered widely for one target (frames 1-4), the frame 4 white starburst spark and the horizontal ground glint (frames 2-4) look slightly gamey, and smoke puffs show a darker stacked inner blob on the light sheet (frames 6-8). Lightning element is comparable (blue-white arcs, blue-grey smoke, frames 1-4 and 5-10) and not worse than the default.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

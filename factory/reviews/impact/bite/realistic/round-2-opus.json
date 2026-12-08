@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:24:48.990Z",
+  "critic": "opus",
+  "fxHash": "cbb00b3713bf0254a6646e30dffe2905d1d800e70347bb093a85956db22b468a",
+  "key": {
+    "id": "impact/bite",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/bite",
+    "fixes": [
+      {
+        "change": "Replace the small round puff stamps ringed around each tooth (frames 1-3, reading as dotted rosettes on the light sheet) with fewer, larger irregular dust/blood-mist sprites biased to the closing direction, randomised size and rotation.",
+        "criterion": "style_fidelity",
+        "layer": "dust"
+      },
+      {
+        "change": "Remove the hard black fringe on the tooth wedges seen on the light sheet (frames 1-3): soften alpha edges / premultiply, and drop the near-white flat fill to a lit enamel ramp so teeth are not flat symbols; also fix the detached glint ellipse below the jaw in frame 2 (attach it to the contact or delete).",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "The leftover smoke is two identical stacked puffs (frames 5-10, poison a single lump) that read as a meaningless figure-8; merge into one denser, lit, drifting cloud that spreads outward from the bite point and fades by frame 11, with top-side lighting.",
+        "criterion": "readability",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Bite reads at frames 1-3 (open jaws, closing flash, orange streak sparks and dark debris) and the 1-frame flash in frame 2 is correct, but the teeth are flat white wedges with hard black edges on the light sheet (frames 1-3) and the dust is a ring of small round puffs, which reads gamey rather than realistic. The aftermath in frames 5-10 is two symmetric stacked smoke blobs (physical) or one flat lump (poison) with no lighting or spread, and the frame-2 ground glint floats detached below the jaw. Poison is no worse than default overall, though its frame-2 core and droplets (frames 3-5) lean neon green and its smoke turns plain grey on the light sheet (frames 5-9).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours (n/a, no fire; sparks orange-white)",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

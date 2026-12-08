@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:45:23.317Z",
+  "critic": "opus",
+  "fxHash": "748b1cab24a87183cf8f5b6e552af7e7a9b548acea1569fafe21d56b5d5ba6d2",
+  "key": {
+    "id": "impact/armored",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/armored",
+    "fixes": [
+      {
+        "change": "replace the clean radial star spikes around the white flash (frame 1) with an irregular, asymmetric burst flipbook and cut its white-clipped area so it reads less like a gamey starburst",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "swap the smooth round orange glow ball (frames 2-3) for a small turbulent fire flipbook on alpha/ramp blend with white-yellow to deep-red falloff, so the burst has internal detail",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "add lighting (normal/curvature, brighter top side) and more sprite variety to the smoke; frames 5-11 read as one flat grey, uniformly textured blob that just grows and fades",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Phases read well: bright flash with tracer at frame 1, velocity-stretched orange spark jets and debris at frames 2-3, smoke outliving the core and fading out to empty by frame 12, all still legible on the light sheet (frames 1-4). Style is weakened by the symmetric star-spike flash (frame 1) and the smooth round orange glow core with no fire detail (frames 2-3). Smoke is flat and unlit, a single grey mass with little top-side lighting or shape change across frames 5-11, and the debris chunks freeze in place between frames 3 and 4.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:24:49.300Z",
+  "critic": "opus",
+  "fxHash": "5992a34b4cbe18967051bad5167e58a4874786a969c02b79a06698d60345c740",
+  "key": {
+    "id": "impact/multi_hit",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/multi_hit",
+    "fixes": [
+      {
+        "change": "Lightning element: the white bolt and flash vanish on the light background (frames 1-2, light sheet; silhouette 0.93% vs 1.72%); add a darker blue-violet alpha-blended rim/underlay to the bolt and flash so they keep a silhouette on light bg; also lift the third hit (dim dark-red smudge below centre, frame 2) to a real flash+burst so all hits read.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Debris chunks are still scattered mid-air in frame 4 and gone in frame 5 with no settle; give debris gravity so they land, and fade alpha over their last 30% of life instead of vanishing.",
+        "criterion": "technical",
+        "layer": "debris"
+      },
+      {
+        "change": "All hits land inside frames 1-2 and frames 3-11 are only static smoke; spread the hit spawn times further apart (e.g. 3-4 hits over the first ~1/3) and give smoke slow upward drift/expansion so the linger is alive rather than a frozen fade (frames 5-11).",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Physical reads as a plausible multi-hit with blackbody flash, streaked sparks, chunky debris and lit grey-brown smoke that outlives the flashes (frames 1-2 vs 3-11), but the third hit is a weak dim-red smudge (frame 2) and debris disappears between frames 4 and 5 without settling. Lightning (worst element, scored here) loses its white bolt and flash on the light background (light sheet frames 1-2) and keeps brown physical smoke rather than a cooler tint (frames 3-11). Hits are compressed into frames 1-2 and the smoke barely moves through frames 5-11, so the multi-hit rhythm and linger feel thin.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

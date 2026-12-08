@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:25:03.995Z",
+  "critic": "opus",
+  "fxHash": "8ef2227d48b0625c2d11fc7e3274c7bcf27a85649bafc0edc532e8c842e8397f",
+  "key": {
+    "id": "explosion/delayed",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/delayed",
+    "fixes": [
+      {
+        "change": "Fade the fireball sprites by alpha/noise erosion into the smoke instead of letting them persist: in frame 6 an opaque brown cap sits pasted on top of the smoke (dark), and on light bg frames 5-6 the fading fire turns into flat light-grey translucent ghost shapes; also lightning frame 5 shows the same grey-violet ghost quads on light bg.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Keep the blackbody ramp on the cooling fireball: frame 5 is a flat, uniform rust-brown cauliflower with few hot spots; keep a brighter orange-yellow interior for longer and cool to dark red then to smoke-dark, not to dull brown (and for lightning frame 5, desaturate the purple-blue mass toward a restrained tint).",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Remove stray bright points and floating blobs: soft orange glow dots detached from the fireball in frame 4, white specks inside the smoke on light bg frames 9-10, and dark angular shards around the charge/flash in frames 1-3; shorten those particles' lifetimes or drop them.",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "Strong anticipation (fuse glow frames 1-2), flash (3), hot fireball with streak sparks (4), and well-lit long-lived smoke with scorch decal (7-12, decal clearest on light bg) give a solid realistic read. The fireball cools into a flat rust-brown clump in frame 5 and sits as an opaque cap above the smoke in frame 6, while on light bg frames 5-6 the fading fire reads as grey ghost cards; lightning frame 5 has the same problem plus an over-saturated purple-blue mass. Minor artefacts: detached glow dots in frame 4, white specks in smoke on light bg frames 9-10, dark shards at the charge in frames 1-3.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

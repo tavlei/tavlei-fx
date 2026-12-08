@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:45:24.268Z",
+  "critic": "opus",
+  "fxHash": "e2e30f1dbe9b5793ed7528d456f88b4c647ebef3e8715440d3825c68ead46619",
+  "key": {
+    "id": "impact/counter",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/counter",
+    "fixes": [
+      {
+        "change": "Raise the noise-eroded edge softness and lower per-sprite opacity of the smoke puffs, so overlapping sprites stop showing hard boundaries and a dark stacked core (seam in frames 7-8, polygonal edges in frame 9 on light bg); remove or fade the small detached dark puff right of the cloud (frames 5-9).",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add a short (2-4 frame) alpha-blended blackbody burst flipbook at the contact point between flash and smoke so frames 2-3 carry a hot core, not just a tiny orange dot; add a faint scorch decal under the hit.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Light the smoke from above (brighter top, darker underside) and lower its overall value on dark bg so it reads as mid-dark lit volume instead of flat light-grey cotton (frames 5-8).",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Strong beats: a near-white flash in frame 1, a directional velocity-stretched spark jet and falling debris in frames 2-4, debris settling and fading in frames 5-8, and smoke lingering to a clean empty frame 12. The smoke is the weak layer: it is flat light grey on dark (frames 5-8), and on the light sheet the overlapping sprites show hard boundaries and a dark stacked core (frames 6-9), plus a detached dark puff to the right (frames 5-9). There is no hot core between the flash and the smoke (frames 2-3). Lightning has the same smoke issues but is not worse than physical; its arc flash reads well in frame 1.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

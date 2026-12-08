@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:25:03.677Z",
+  "critic": "opus",
+  "fxHash": "2a2e3c8d952ee0e934e47c05169a0c11f041a7851c0c5bc451a3c81fe87830b2",
+  "key": {
+    "id": "impact/counter",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/counter",
+    "fixes": [
+      {
+        "change": "Light the smoke (brighter top side, darker underside via normal/curvature shading) and let the clump evolve: per-sprite rotation, growth and drift so the same three-lobed S shape does not persist rigidly from frame 3 to frame 10.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "The ground glow ellipse in frame 1 (defined elliptical rim with an inner ring in the gif, light disc on the light sheet) reads as a gamey disc: lower its opacity and widen the edge falloff to a soft irregular pool, or drop it in favour of a small scorch decal.",
+        "criterion": "technical",
+        "layer": "light"
+      },
+      {
+        "change": "Hold a small blackbody burst flipbook for 2-3 frames after the flash (core is gone by frame 2) and add a faint contact scorch/decal that outlives the debris (nothing marks the hit point after frame 4).",
+        "criterion": "layering_richness",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Frame 1 flash is clean blackbody and frames 2-4 give a good directional orange spark jet plus gravity debris that settles and fades by frame 8, with smoke outliving everything to frame 11; the lightning element (arc in frame 1, blue sparks frames 2-4) is comparable, though its white arc is weak on the light sheet frame 1. Smoke in frames 3-10 is flat uniform grey with no top lighting and keeps the same rigid lobed shape, so it reads as a soft blob rather than lit sim smoke. The frame 1 ground ellipse shows a defined rim (gif frame 1, light sheet frame 1) that reads as a gamey disc, and the hit point has no core or decal after frame 1.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:45:26.151Z",
+  "critic": "opus",
+  "fxHash": "a80a0ec70a93c7720453c14d9aef87bd2adfa43e6e47999b5c0eab166b453b0e",
+  "key": {
+    "id": "explosion/firebomb",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/firebomb",
+    "fixes": [
+      {
+        "change": "Keep the fireball hot through frame 2: raise core brightness/emissive and hold the white-yellow-orange ramp longer so the expanding ball is not a muddy dark brown mass at peak (frame 2 is dimmer than the pool flames of frames 3-4).",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Soften the fireball sprite alpha edges (more noise-eroded falloff, more and smaller overlapping sprites) to remove the chunky cut-out silhouette in frames 1-2, most visible on the light sheet.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Make debris chunks smaller and darker with motion blur or fade them sooner; the flat grey shards around frames 1-2 read as sprite cards rather than lit rock.",
+        "criterion": "technical",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Flash (1), fire pools with rising lit smoke (3-7) and a long smoke linger after the flames die (8-12) are well staged and layered, and smoke clearly outlives fire. The peak fireball in frame 2 is a muddy brown, low-value blob with chunky cut-out sprite edges and flat grey debris cards (1-2), so the brightest value is not at the explosion peak and blackbody colour breaks there. On the light sheet the late flames wash out to near-transparent (7) and the frame-2 fireball edges look hard, though overall readability holds.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

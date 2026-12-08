@@ -1,0 +1,306 @@
+// impact/bite, realistic (basic; physical, poison): two jagged jaws snap shut on the target. Each jaw is a torn lip
+// (a few large, unevenly sized, noise-eroded, edge-darkened masses along the tooth roots; the upper heavier) with a row
+// of faceted teeth (four-sided cones, softly shaded from ivory to grey-brown at their edges; the lower row sits between
+// the upper teeth). Unseen carriers (spec/src/bands.ts) lift every part from the anchor to the open pose; there the
+// jaws gape a little wider, then fall shut under a strong pull with a faint motion blur, and hand over, where they
+// meet, to held jaws that clamp for about 0.4 s and fade. At the clamp a small white-hot core (the brightest value)
+// inside a ragged burst flash, and a one-sided spray of bits thrown forward and down that falls with gravity
+// (physical: hot metal sparks and lit rock chips; poison: heavy drips and a few bubbles). One small pre-lit plume
+// cloud (textures/procedural/smoke_plume.png; physical: warm dust greys, poison: sickly olive) leaks off the bite,
+// spreads, drifts and thins for over a second. A subtle heat-haze quad; no light (it only left a glint on the
+// ground). Each element switches on its own flavour layers; the others stay at zero alpha. The bite sits H above the
+// anchor so the lower jaw clears the ground. Numbers are art, tuned by eye on the factory renders; none is a target.
+import { defineEffect } from '../../../spec/src/dsl';
+import { carry, carried, type Vec3 } from '../../../spec/src/bands';
+import type { Emitter, Gradient } from '../../../spec/src/fxir';
+
+type Palette = readonly [string, string, string, string, string];
+/** Poison flavour colours: the poison ramp desaturated toward olive, dark to light. */
+const OLIVE: Palette = ['#262c14', '#4a5424', '#76823c', '#aab274', '#e6e8cc'];
+/** taxonomy/element.yaml ramps, dark to light. */
+const RAMPS: Record<string, Palette> = {
+  physical: ['#2a2420', '#6e5a4a', '#c88a4a', '#f2c98a', '#fff4e0'],
+  poison: ['#142408', '#3f7a14', '#8cd41f', '#d2f060', '#fafde0'],
+};
+
+/** Height of the clamp over the anchor, jaw radius, half gap at the jaw tips when open, overlap of the shut tips. */
+const H = 0.8;
+const R = 0.62;
+const GAP = 0.3;
+const BITE = 0.06;
+/** Carrier life (anchor to open pose), snap life (open to shut), the snap's opening speed (the jaws gape a little
+ * wider before they fall shut) and the snap pull, solved so the tips land BITE past the clamp line after the
+ * stepped snap. */
+const CL = 0.02;
+const SNAP = 0.1;
+const RISE = 5.2;
+const PULL = (() => {
+  const free = carried([0, RISE, 0], SNAP, 0)[1];
+  const unit = carried([0, 0, 0], SNAP, 1)[1];
+  return (-(GAP + BITE) - free) / unit;
+})();
+const SHUT = CL + SNAP;
+
+const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
+const off = (gr: Gradient): Gradient => gr.map((k) => ({ ...k, a: 0 }));
+const w = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
+
+/** Per element gradients by emitter id. */
+const look = (el: string): Record<string, Gradient> => {
+  // poison runs a sickly olive (the element ramp greyed down: basic intensity keeps saturation low)
+  const p = el === 'poison' ? OLIVE : RAMPS[el]!;
+  const phys = el === 'physical';
+  // the jaw edge: pale bone-steel (physical) or a pale sickly green (poison), low saturation
+  const edge = phys ? '#d2c6b2' : '#c4d29a';
+  const lipC = phys ? '#5e4e42' : '#3e4a2e';
+  const only = (yes: boolean, gr: Gradient) => (yes ? gr : off(gr));
+  return {
+    // lips: a lumpy, uneven row of dark noise-eroded blobs along the tooth roots (a few large torn masses, edge-darkened)
+    lip: g([[0, lipC, 0], [0.25, lipC, 0.65], [1, lipC, 0.8]]),
+    lip_held: g([[0, lipC, 0.9], [0.55, lipC, 0.75], [1, lipC, 0]]),
+    // fangs: soft, shaded bone teeth
+    // white: the tooth material's ramp shades each tooth from ivory to grey-brown at its edges; alpha fades it out
+    fang: w([[0, 0], [0.15, 1], [1, 1]]),
+    fang_held: w([[0, 1], [0.55, 0.95], [1, 0]]),
+    // motion blur trailing each fang through the snap
+    blur: g([[0, edge, 0], [0.5, edge, 0.15], [1, edge, 0.4]]),
+    core: g([[0, p[4], 1], [0.5, p[4], 0.85], [1, p[3], 0]]),
+    burst: g([[0, p[4], 1], [0.3, p[3], 0.8], [0.7, p[2], 0.35], [1, p[1], 0]]),
+    sparks: only(phys, g([[0, '#fff4e0', 1], [0.15, '#f6c27a', 1], [0.55, '#d0702c', 0.9], [1, '#8a3a14', 0]])),
+    chips: only(phys, g([[0, '#d8c2a4', 1], [0.12, '#b09a84', 1], [0.7, '#8a7868', 0.9], [1, '#8a7868', 0]])),
+    drips: only(!phys, g([[0, p[3], 1], [0.2, p[2], 1], [0.8, p[1], 1], [1, p[1], 0]])),
+    bubbles: only(!phys, g([[0, p[3], 0], [0.15, p[3], 0.9], [0.8, p[2], 0.8], [1, p[2], 0]])),
+    // dust (physical): the clip keeps its own grey-brown; gas (poison): white, the material maps it onto the ramp
+    dust: only(phys, w([[0, 0], [0.12, 0.7], [0.5, 0.45], [0.8, 0.15], [1, 0]])),
+    gas: only(!phys, w([[0, 0], [0.12, 0.65], [0.5, 0.42], [0.8, 0.14], [1, 0]])),
+    haze: w([[0, 0], [0.15, 0.8], [0.6, 0.4], [1, 0]]),
+    // carriers are never seen
+    hidden: w([[0, 0], [1, 0]]),
+  };
+};
+const ELEMENTS = Object.fromEntries(Object.keys(RAMPS).map((k) => [k, look(k)]));
+const BASE = ELEMENTS.physical!;
+/** Emitter id -> gradient key (the two jaws share one look). */
+const gradKey = (id: string): string => (id.startsWith('at_') ? 'hidden' : id.replace(/_(up|lo)/, ''));
+
+const once = { loop: false, speed: 0, rate: 0, shape: { type: 'point' as const }, space: 'world' as const };
+type E = Omit<Emitter, 'colorOverLifetime'>;
+const sub = (o: Omit<E, 'sub' | 'anchor' | 'loop' | 'rate' | 'shape' | 'space' | 'speed' | 'bursts'> & Partial<E>): E => ({
+  sub: true, anchor: 'target', ...once, bursts: [{ time: 0, count: 1 }], ...o,
+});
+/** An unseen carrier that leaves the anchor at t = 0, reaches `to` after `life` and fires `subs` there. */
+const carrier = (id: string, to: Vec3, subs: string[], life: number): E => ({
+  id, phase: 'impact', anchor: 'target', ...once, maxParticles: 1, lifetime: life, size: 0.01,
+  bursts: [{ time: 0, count: 1 }], velocity: carry(to, life),
+  subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })),
+  render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+});
+
+type Side = 'up' | 'lo';
+/** Gum arcs: tilt in the picture plane, lean toward the camera, radius (one shared mesh scaled by particle size, so
+ * both jaws draw in one batch); unequal so the bite is no mirror.
+ * Fangs: x of each tooth along the arc and its length; the lower row sits between the upper teeth. */
+const JAW: Record<Side, { s: 1 | -1; tilt: number; lean: number; r: number; teeth: [x: number, len: number][] }> = {
+  up: { s: 1, tilt: 4, lean: 80, r: R, teeth: [[-0.36, 0.2], [-0.14, 0.3], [0.1, 0.27], [0.33, 0.19]] },
+  lo: { s: -1, tilt: -3, lean: 86, r: R * 0.9, teeth: [[-0.25, 0.2], [-0.02, 0.24], [0.22, 0.18]] },
+};
+/** The tooth roots sit on a circle this far inside the jaw radius. */
+const ROOT_IN = 0.09;
+/** A tooth: a four-sided cone (hard facets), root at the particle, point along +y (turned over for the upper row). */
+const TOOTH = { procedural: 'cone' as const, radiusBottom: 0.16, radiusTop: 0, height: 1, segments: 4 };
+const FANG_LEN = 0.25;
+
+/**
+ * One jaw. Shut, its centre tooth's point reaches BITE past the clamp line; the root circle centre and every tooth root
+ * follow from that. Open is the shut pose moved GAP + BITE back out. Carriers reach the open pose and fire the
+ * snapping parts (lips, fangs, blur: all share one velocity and pull, so they land on the shut pose together); other
+ * carriers reach the shut pose at SHUT and fire the held parts.
+ */
+const jaws = (side: Side): E[] => {
+  const { s, r, teeth } = JAW[side];
+  const rootR = r - ROOT_IN * (r / R);
+  // shut: circle centre so that the centre tooth's point is at H - s * BITE
+  const cy = H - s * BITE + s * FANG_LEN - s * rootR;
+  const root = (x: number): number => cy + s * Math.sqrt(rootR * rootR - x * x);
+  const back = s * (GAP + BITE);
+  const fangRot: [[number, number], [number, number], [number, number]] = side === 'up' ? [[172, 188], [0, 90], [-6, 6]] : [[-8, 8], [0, 90], [-6, 6]];
+  const n = teeth.length + 1;
+  const motion = { velocity: [0, s * RISE, 0] as Vec3, gravity: s * PULL };
+  // lips: a few large, ragged, unevenly sized dark masses riding with the teeth (one per tooth root, random size and
+  // turn), so each jaw is a torn uneven mass, never a clean crescent or a ring of puffs; the upper lip is heavier
+  const lip = (id: string, held: boolean): E => sub({
+    id, lifetime: held ? [0.38, 0.46] : SNAP, size: side === 'up' ? [0.24, 0.42] : [0.18, 0.32], rotation: [0, 360],
+    maxParticles: n, ...(held ? {} : motion),
+    sizeOverLifetime: held ? [[0, 1], [0.1, 1.05], [0.5, 1], [1, 0.85]] : [[0, 0.9], [0.4, 1], [1, 1]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'lip' },
+  });
+  const fang = (id: string, k: number, held: boolean): E => sub({
+    id, lifetime: held ? [0.38, 0.46] : SNAP, size: [FANG_LEN * k * 0.9, FANG_LEN * k * 1.1], rotation3d: fangRot, maxParticles: n,
+    ...(held ? {} : motion),
+    sizeOverLifetime: held ? [[0, 1], [0.08, 1.04], [0.2, 1], [0.6, 0.97], [1, 0.75]] : [[0, 0.9], [0.4, 1], [1, 1]],
+    // held teeth share the snapping teeth's batch (same material); they fade and draw back into the lip
+    render: { mode: 'mesh', mesh: TOOTH, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', material: 'tooth' },
+  });
+  const out: E[] = [
+    lip(`lip_${side}`, false),
+    lip(`lip_${side}_held`, true),
+    fang(`fang_${side}`, 1.25, false),
+    fang(`fang_${side}_held`, 1.25, true),
+    sub({
+      id: `blur_${side}`, lifetime: SNAP, size: 0.06, maxParticles: n, ...motion,
+      render: { mode: 'stretched', stretch: 0.018, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    }),
+  ];
+  teeth.forEach(([x, len], i) => {
+    const y = root(x);
+    // the tooth's size is random; `len` nudges the root so a long tooth reaches further into the bite
+    const lift = -s * (len - FANG_LEN) * 0.5;
+    out.push(
+      carrier(`at_${side}_t${i}`, [x, y + back + lift, 0], [`lip_${side}`, `fang_${side}`, `blur_${side}`], CL),
+      carrier(`at_${side}_t${i}_shut`, [x, y + lift, 0], [`lip_${side}_held`, `fang_${side}_held`], SHUT),
+    );
+  });
+  return out;
+};
+
+const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
+const BUBBLE = { file: 'textures/procedural/poison_bubble.png' } as const;
+
+/** Everything that happens at the clamp (fired by the `at_clamp` carrier when the jaws meet). */
+const CLAMP = ['haze', 'dust', 'gas', 'chips', 'drips', 'bubbles', 'sparks', 'burst', 'core'];
+
+const emitters: E[] = [
+  carrier('at_clamp', [0, H, 0], CLAMP, SHUT),
+  // Haze: one large subtle quad of heat/air bent by the bite, rising a little.
+  sub({
+    id: 'haze', lifetime: 0.5, size: 1.8, maxParticles: 1, velocity: [0, 0.4, 0],
+    sizeOverLifetime: [[0, 0.7], [1, 1.2]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'heat_haze', order: -1 },
+  }),
+  // Dust (physical): one small pre-lit plume cloud (textures/procedural/smoke_plume.png) leaking off the bite,
+  // spreading, drifting off to one side and thinning; smaller than the bite.
+  sub({
+    id: 'dust', lifetime: 1.5, size: 0.62, maxParticles: 1, rotation: [-20, 20], velocity: [0.22, 0.12, 0.05],
+    sizeOverLifetime: [[0, 0.45], [0.35, 1], [1, 1.45]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1, startFrame: 0 },
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'dust', order: -1 },
+  }),
+  // Gas (poison): one small sickly olive plume cloud that leaks out of the bite, spreads, drifts and thins.
+  sub({
+    id: 'gas', lifetime: 1.5, size: 0.62, maxParticles: 1, rotation: [-20, 20], velocity: [-0.2, 0.12, 0.05],
+    sizeOverLifetime: [[0, 0.45], [0.35, 1], [1, 1.45]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1, startFrame: 0 },
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 0.85, material: 'gas', order: -1 },
+  }),
+  // Chips (physical): lit, faceted grit (procedural rock-chip cells, light top, dark underside), hot for a moment,
+  // thrown up and out, falling, bouncing once and shrinking away.
+  sub({
+    id: 'chips', lifetime: [0.55, 0.8], size: [0.06, 0.1], maxParticles: 9, speed: [0.4, 1.2], rotation: [0, 360],
+    bursts: [{ time: 0, count: 7 }], shape: { type: 'sphere', radius: 0.05 }, velocity: [0.9, 0.2, 1.3], gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.5 },
+    sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0.4]],
+    textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
+    render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1 },
+  }),
+  // Drips (poison): heavy venom drops squeezed out of the bite, falling, splashing once on the ground.
+  sub({
+    id: 'drips', lifetime: [0.55, 0.8], size: [0.06, 0.1], maxParticles: 12, speed: [0.4, 1.2],
+    bursts: [{ time: 0, count: 11 }], shape: { type: 'sphere', radius: 0.06 }, velocity: [-0.8, 0.1, 1.2], gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.15, dampen: 0.7, lifetimeLoss: 0.6 },
+    sizeOverLifetime: [[0, 0.7], [0.15, 1], [1, 0.8]],
+    render: { mode: 'stretched', stretch: 0.05, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  }),
+  // Bubbles (poison): a few small bubbles bead out of the bite and drift up before they pop.
+  sub({
+    id: 'bubbles', lifetime: [0.4, 0.7], size: [0.05, 0.1], maxParticles: 4, speed: [0.15, 0.4],
+    bursts: [{ time: 0, count: 3 }], shape: { type: 'sphere', radius: 0.15 }, velocity: [0, 0.35, 0],
+    sizeOverLifetime: [[0, 0.3], [0.3, 1], [0.9, 1.1], [1, 1.25]],
+    render: { mode: 'billboard', texture: BUBBLE, blend: 'alpha', intensity: 1 },
+  }),
+  // Sparks (physical): short hot streaks struck where the jaws meet, two uneven jets, falling and skipping.
+  sub({
+    id: 'sparks', lifetime: [0.25, 0.5], size: [0.022, 0.035], maxParticles: 22, speed: [1.0, 2.5],
+    bursts: [{ time: 0, count: 20 }], shape: { type: 'sphere', radius: 0.04 }, velocity: [2.4, 0.3, 1.6], gravity: 9.8,
+    collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.5 },
+    render: { mode: 'stretched', stretch: 0.04, texture: 'spark', blend: 'additive', intensity: 2.0 },
+  }),
+  // Burst: a ragged hot flash over the clamp line (irregular tongues, never a disc), two or three frames.
+  sub({
+    id: 'burst', lifetime: 0.16, size: 1.05, maxParticles: 1, rotation: [-30, 30],
+    sizeOverLifetime: [[0, 0.6], [0.25, 1], [1, 1.15]],
+    render: { mode: 'billboard', texture: { file: 'textures/procedural/contact_burst.png' }, blend: 'alpha', intensity: 1.2, order: 1 },
+  }),
+  // Core: the white-hot bite point, the brightest thing, one to two frames.
+  sub({
+    id: 'core', lifetime: 0.16, size: 0.38, maxParticles: 1,
+    sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.6]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.2, order: 1 },
+  }),
+  ...jaws('lo'),
+  ...jaws('up'),
+];
+
+export default defineEffect({
+  id: 'impact/bite',
+  style: 'realistic',
+  taxonomy: { role: 'impact', attach: ['point', 'unit'], lifecycle: 'one_shot', intensity: 'basic', perf: 'pc' },
+  duration: 2.0,
+  seed: 1,
+  phases: [
+    { name: 'impact', start: 0, end: 0.3 },
+    { name: 'hold', start: 0.3, end: 0.45 },
+    { name: 'linger', start: 0.45, end: 1.2 },
+    { name: 'dissipation', start: 1.2, end: 2.0 },
+  ],
+  motion: { kind: 'none' },
+  defaultElement: 'physical',
+  elements: Object.fromEntries(
+    Object.entries(ELEMENTS).map(([k, gr]) => [k, { gradients: Object.fromEntries(emitters.map((e) => [e.id, gr[gradKey(e.id)] ?? []])) }]),
+  ),
+  emitters: emitters.map((e) => ({ ...e, colorOverLifetime: BASE[gradKey(e.id)] ?? [] }) as Emitter),
+  materials: {
+    // lips: a soft blob with warped, noise-eroded edges darkened at the rim (edge-lit mass, never a clean disc)
+    // tooth: a stretched noise over the cone (u around the facets, v from base to point) picks a bone ramp, so each
+    // tooth is shaded and mottled from grey-brown to ivory: no flat fill, no outline
+    tooth: {
+      nodes: [
+        { node: 'noise', scale: 1.6, scroll: [0, 0], octaves: 2, seed: 12 },
+        { node: 'ramp', input: 'mask', gradient: [
+          { t: 0, color: '#5a4c40', a: 1 }, { t: 0.35, color: '#8a7c6a', a: 1 }, { t: 0.7, color: '#cfc4ae', a: 1 }, { t: 1, color: '#f2ead8', a: 1 },
+        ] },
+      ],
+    },
+    lip: {
+      nodes: [
+        { node: 'distortion', strength: 0.3, scale: 1.6, scroll: [0, 0] },
+        { node: 'noise', scale: 1.1, scroll: [0, 0], octaves: 3, seed: 6 },
+        { node: 'dissolve', from: 0.1, to: 0.35, edge: 0.3, edgeColor: '#1c1612' },
+        { node: 'soft', distance: 0.2 },
+      ],
+    },
+    // dust: the pre-lit plume clip (top-lit lobes); its brightness picks warm dust greys
+    dust: {
+      nodes: [
+        { node: 'flipbook', blend: true },
+        { node: 'ramp', input: 'luma', gradient: [
+          { t: 0, color: '#241e1a', a: 1 }, { t: 0.4, color: '#4e4438', a: 1 }, { t: 0.75, color: '#86786a', a: 1 }, { t: 1, color: '#bcb0a0', a: 1 },
+        ] },
+        { node: 'soft', distance: 0.3 },
+      ],
+    },
+    // gas: the plume's brightness picks the element ramp (shadowed side dark, lit side light)
+    gas: {
+      nodes: [
+        { node: 'flipbook', blend: true },
+        // a muted, sickly green (the poison ramp greyed down: basic intensity keeps saturation low)
+        { node: 'ramp', input: 'luma', gradient: [
+          { t: 0, color: '#141c0e', a: 1 }, { t: 0.45, color: '#3c4a26', a: 1 }, { t: 0.8, color: '#76885a', a: 1 }, { t: 1, color: '#b4c09a', a: 1 },
+        ] },
+        { node: 'soft', distance: 0.3 },
+      ],
+    },
+    heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.008, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
+  },
+  feel: { shake: [{ phase: 'impact', amplitude: 0.015, frequency: 30, seconds: 0.08 }], hitstop: { seconds: 0.04 } },
+});

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:45:25.840Z",
+  "critic": "opus",
+  "fxHash": "feb1b09914d67dc1ced91a7345b835c3dfe6be551bed56dfb1f19b0c9fd6fdca",
+  "key": {
+    "id": "explosion/demolition",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/demolition",
+    "fixes": [
+      {
+        "change": "Replace the blocky, flat-orange fireball look with a smoother sim flipbook blended on a blackbody ramp (white-yellow core -> orange -> deep red -> dark edges) and lower saturation; the chunky cut-out cells and pasted white blotches read as paint, not fire.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Soften the scorch decal edge (noise-eroded alpha falloff instead of the sawtooth rim) for the fire element; also soften the hard alpha edges of the fireball sprites (raise edge softness / depth fade).",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "Darken and desaturate the fireball's outer and late sprites (deep red/charcoal toward frame 3) so value peaks only at the core instead of uniform bright orange across the whole mass.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Sequence reads well: staggered charges (1-2), fireball handing off to lit smoke (3-4), smoke outliving everything and drifting up in columns (5-11), decal fading last (9-12), and earth matches the default with a crack decal instead of scorch. The fireball in frames 1-3 is flat saturated orange with blocky hard-edged cells and pasted white blotches, missing the deep-red/dark blackbody falloff, so it reads painterly rather than simulated. The fire scorch decal has a visible sawtooth rim on the light sheet (5-11), and the smoke separates into three thin vertical columns (7-9) that look slightly artificial.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

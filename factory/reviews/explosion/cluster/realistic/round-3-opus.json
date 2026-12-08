@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:45:25.205Z",
+  "critic": "opus",
+  "fxHash": "4751dc6f795f1923652ad544f715e2fe932e07a0af963ffd6e6b88c9748d72f9",
+  "key": {
+    "id": "explosion/cluster",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/cluster",
+    "fixes": [
+      {
+        "change": "Remove the dark soft blotches that sit under the smoke puffs on the light background (frames 9-12): lower the alpha/darkness of the lower dark smoke sub-layer or fade it out with the puffs, and use smoother alpha erosion so overlapping puffs do not show hard straight seams (light frames 7-8) and the dark puffs lose their chunky stepped outlines (dark frames 4-5).",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Break the repeated identical cauliflower puffs (frames 6-10): add top-side lighting / darker undersides, vary sprite flipbook frame, rotation and scale per particle, and let puffs merge into one rising column instead of 7 separate balls.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Stagger smoke fade-out so frame 12 does not leave one lone puff in the upper right while the rest has gone (frames 11-12); fade the cluster together with slight per-puff offset.",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Staggered fireballs with flash, sparks and blackbody cores read well at frames 2-4, and smoke clearly outlives the fire (frames 5-11), but the smoke is seven near-identical flat grey cauliflower balls (frames 6-10) with stepped dark outlines on dark puffs (frames 4-5). On the light background, dark soft blotches show beneath the puffs (frames 9-12) and overlapping puffs show hard seams (frames 7-8). The physical element is comparable (dust-dominated frames 3-5, same smoke artefacts frames 9-12), so the default fire is scored.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
