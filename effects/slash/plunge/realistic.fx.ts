@@ -22,7 +22,7 @@ interface Pal { ramp: [string, string, string, string, string]; hot: string; lig
 const PAL: Record<El, Pal> = {
   physical: {
     ramp: ['#2a2420', '#6e5a4a', '#c88a4a', '#f2c98a', '#fff4e0'],
-    hot: '#fff6e4', light: '#f2c98a', mid: '#c88a4a', low: '#6e5a4a', dark: ['#2a2420', '#3e3630'],
+    hot: '#fff6e4', light: '#f2c98a', mid: '#c88a4a', low: '#6e5a4a', dark: ['#34363c', '#4a4c52'],
     spark: ['#fff6dc', '#ffc860', '#e0661c', '#7a1e08'],
     bite: '#1e1814', shell: '#5a3a22',
   },
@@ -37,14 +37,14 @@ const PAL: Record<El, Pal> = {
 /** Flipbook brightness -> mid-dark dust (lit tops stay well below white): brown earth (physical), scorched blue-grey
  * with an ozone cast (lightning). */
 const DUST: Gradient = [{ t: 0, color: '#201b17', a: 1 }, { t: 0.45, color: '#40372f', a: 1 }, { t: 1, color: '#726555', a: 1 }];
-const DUST_L: Gradient = [{ t: 0, color: '#1c1d24', a: 1 }, { t: 0.45, color: '#3c3f4c', a: 1 }, { t: 1, color: '#727a90', a: 1 }];
+const DUST_L: Gradient = [{ t: 0, color: '#1a1b20', a: 1 }, { t: 0.45, color: '#383a44', a: 1 }, { t: 1, color: '#6c7282', a: 1 }];
 const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const white = (...keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
 const HIDDEN: Gradient = g([0, '#ffffff', 0], [1, '#ffffff', 0]);
 
 const LOOKS: Record<string, (p: Pal) => Gradient> = {
   carrier: () => white([0, 0], [1, 0]),
-  glint: (p) => g([0, p.hot, 0], [0.2, p.hot, 0.7], [0.7, p.light, 0.35], [1, p.mid, 0]),
+  glint: (p) => g([0, p.hot, 0], [0.1, p.hot, 0.75], [0.6, p.light, 0.5], [1, p.mid, 0]),
   // alpha only: the smear material's ramp on texture alpha gives the colour (the element gradient)
   edge: (p) => g([0, '#ffffff', 1], [0.3, p.hot, 0.9], [0.7, p.light, 0.4], [1, p.mid, 0]),
   piece: () => white([0, 1], [0.35, 0.9], [1, 0]),
@@ -57,8 +57,8 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   bite: (p) => g([0, p.bite, 0], [0.02, p.bite, 0.85], [0.75, p.bite, 0.7], [1, p.bite, 0]),
   // the dust materials map flipbook brightness to the element's dust ramp; these give alpha only
   kick: () => white([0, 0.9], [0.35, 0.75], [0.7, 0.3], [1, 0]),
-  plume: () => white([0, 0], [0.06, 0.8], [0.4, 0.6], [0.75, 0.28], [1, 0]),
-  chips: () => g([0, '#a89480', 1], [0.15, '#7a6a5a', 1], [0.8, '#5e5248', 1], [1, '#5e5248', 0]),
+  plume: () => white([0, 0], [0.12, 0.75], [0.5, 0.6], [0.75, 0.2], [0.85, 0], [1, 0]),
+  chips: () => g([0, '#c4ae94', 1], [0.15, '#94826e', 1], [0.8, '#76685a', 1], [1, '#76685a', 0]),
   sparks: (p) => g([0, p.spark[0], 1], [0.25, p.spark[1], 1], [0.6, p.spark[2], 1], [1, p.spark[3], 0]),
   spark_tails: () => g([0, '#3e3630', 0], [0.15, '#3e3630', 0.55], [0.7, '#3e3630', 0.35], [1, '#3e3630', 0]),
   arc_rim: () => g([0, '#2a2660', 1], [0.5, '#2a2660', 0.8], [1, '#1e1a44', 0]),
@@ -102,20 +102,20 @@ const arc = (id: string, look: string, a: number, b: number, t: number, life: nu
 });
 
 /** Effect seconds: the impact phase starts as the point reaches the ground. */
-const IMPACT = 0.085;
+const IMPACT = 0.34;
 /** Carrier life (two sim steps; `carry` gives the velocity that lands it exactly). */
 const CARRY = 0.035;
 /** Body width of the smear: a stab is narrower than a swing. */
 const W = 0.42;
 
 const ARC_SUBS: Layer[] = [
-  arc('wake', 'haze', START + 2, END, 0.1, 0.5, R - 0.04, 0.6, BAND, 'alpha', 1, 'heat_haze'),
-  arc('body_a', 'body', START, MID - 4, 0.045, 0.12, R + 0.02, W * 1.1, BODY, 'alpha', 1),
-  arc('body', 'body', START, END, IMPACT - 0.02, 0.34, R + 0.02, W * 1.25, BODY, 'alpha', 1),
-  arc('piece_a', 'piece', START, MID - 4, 0.045, 0.11, R, W * 0.85, SMEAR, 'alpha', 1.2, 'smear'),
+  arc('wake', 'haze', START + 2, END, IMPACT - 0.03, 0.5, R - 0.04, 0.6, BAND, 'alpha', 1, 'heat_haze'),
+  arc('body_a', 'body', START, MID - 4, 0.13, 0.16, R + 0.02, W * 1.1, BODY, 'alpha', 1),
+  arc('body', 'body', START, END, IMPACT - 0.02, 0.42, R + 0.02, W * 1.25, BODY, 'alpha', 1),
+  arc('piece_a', 'piece', START, MID - 4, 0.13, 0.15, R, W * 0.85, SMEAR, 'alpha', 1.2, 'smear'),
   arc('piece_b', 'piece', MID + 6, END, IMPACT - 0.03, 0.12, R, W, SMEAR, 'alpha', 1.4, 'smear'),
-  arc('hold', 'hold', START, END, IMPACT, 0.32, R, W, SMEAR, 'alpha', 1.3, 'smear'),
-  arc('edge_a', 'edge', START, MID - 4, 0.045, 0.09, R + 0.01, W * 0.6, LASH, 'additive', 1.5),
+  arc('hold', 'hold', START, END, IMPACT, 0.4, R, W, SMEAR, 'alpha', 1.3, 'smear'),
+  arc('edge_a', 'edge', START, MID - 4, 0.13, 0.13, R + 0.01, W * 0.6, LASH, 'additive', 1.5),
   arc('edge_b', 'edge', MID + 6, END, IMPACT - 0.03, 0.13, R + 0.01, W * 0.7, LASH, 'additive', 2.4),
 ];
 
@@ -140,7 +140,7 @@ const DOWN: V3 = (() => { const l = Math.hypot(TOP[0], TOP[1]); return [r3(-TOP[
 const layers: Layer[] = [
   // ---- the bite in the ground: under everything, stays ----
   {
-    id: 'bite', look: 'bite', phase: 'impact', anchor: 'target', ...once(0), lifetime: 2.5, size: 0.8, rotation: [0, 360],
+    id: 'bite', look: 'bite', phase: 'impact', anchor: 'target', ...once(0), lifetime: 1.55, size: 0.8, rotation: [0, 360],
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.03, 1], [1, 1.03]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1, material: 'bite' },
   },
@@ -148,14 +148,13 @@ const layers: Layer[] = [
   ...ELS.flatMap((el): Layer[] => {
     const sfx = el === 'physical' ? '' : '_l';
     return [
-      // the dust plume: the pre-lit smoke flipbook on a mid-dark dust ramp; few large sprites that climb, grow, shear off
-      // downwind and thin out, outliving everything else
+      // the dust plume (meteor recipe at slash scale): the pre-lit smoke flipbook on a dark dust ramp, its clip played
+      // once over life; three small staggered sprites that climb, drift and tear apart, smaller than the hit
       {
         id: `plume${sfx}`, look: 'plume', only: el, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 5,
-        bursts: [{ time: 0.03, count: 1 }, { time: 0.1, count: 1 }, { time: 0.22, count: 1 }], lifetime: [2.3, 2.5], speed: [0.05, 0.15],
-        size: [1.0, 1.25], rotation: [-35, 35], shape: { type: 'sphere', radius: 0.15 }, space: 'world', colorOverLifetime: [],
-        velocity: [0.42, 0.26, 0], gravity: -0.06, sizeOverLifetime: [[0, 0.35], [0.3, 0.9], [1, 1.6]],
-        noise: { strength: 0.1, frequency: 0.7, scrollSpeed: 0.2, octaves: 2 },
+        bursts: [{ time: 0.03, count: 1 }, { time: 0.12, count: 1 }, { time: 0.26, count: 1 }], lifetime: [1.05, 1.2], speed: [0.15, 0.35],
+        size: [0.6, 0.9], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.2 }, space: 'world', colorOverLifetime: [],
+        velocity: [0.22, 0.4, 0], sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
         textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
         render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: `plume${sfx}`, order: -1 },
       },
@@ -185,9 +184,9 @@ const layers: Layer[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0 },
   },
   {
-    sub: true, id: 'glint', look: 'glint', anchor: 'target', ...once(0), lifetime: 0.14, size: 0.09, rotation: [-20, 20],
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [r3(DOWN[0] * 2), r3(DOWN[1] * 2), 0],
-    render: { mode: 'stretched', stretch: 0.1, texture: 'soft_circle', blend: 'additive', intensity: 1.6 },
+    sub: true, id: 'glint', look: 'glint', anchor: 'target', ...once(0), lifetime: 0.3, size: 0.14, rotation: [-20, 20],
+    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], velocity: [r3(DOWN[0] * 0.5), r3(DOWN[1] * 0.5), 0],
+    render: { mode: 'stretched', stretch: 0.5, texture: 'soft_circle', blend: 'additive', intensity: 1.6 },
   },
   // ---- angular chips: up at ~45 deg both ways, arcing under gravity, bouncing, then shrinking away (no pop) ----
   ...([[1.5, 2.6, 0.2, 9, 0, 'chips_f'], [-1.3, 2.4, -0.2, 7, 0.01, 'chips_b']] as const).map(([vx, vy, vz, n, t, id]): Layer => ({
@@ -236,8 +235,8 @@ const layers: Layer[] = [
     ];
   }),
   // ---- lightning: arcs flicker down the stroke, then crack out across the ground from the contact, weaker each beat ----
-  bolt('stroke_rim', 'arc_rim', true, 1, 0.07, DOWN, 1.25, 0.32, [0.05, 0.06], 2),
-  bolt('stroke_arc', 'arc', false, 1, 0.07, DOWN, 1.25, 0.32, [0.05, 0.06], 2),
+  bolt('stroke_rim', 'arc_rim', true, 1, IMPACT - 0.015, DOWN, 1.25, 0.32, [0.05, 0.06], 2),
+  bolt('stroke_arc', 'arc', false, 1, IMPACT - 0.015, DOWN, 1.25, 0.32, [0.05, 0.06], 2),
   bolt('fork_rim', 'arc_rim', true, 3, IMPACT + 0.005, [1, 0.12, 0], 0.7, 0.3, [0.06, 0.09], 85),
   bolt('fork_arc', 'arc', false, 3, IMPACT + 0.005, [1, 0.12, 0], 0.7, 0.3, [0.06, 0.09], 85),
   bolt('fork_rim2', 'arc_rim', true, 2, IMPACT + 0.12, [1, 0.1, 0], 0.55, 0.26, [0.05, 0.07], 85),
@@ -258,12 +257,12 @@ export default defineEffect({
   id: 'slash/plunge',
   style: 'realistic',
   taxonomy: { role: 'slash', attach: ['direction'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
-  duration: 2.7,
+  duration: 1.8,
   seed: 1,
   phases: [
     { name: 'anticipation', start: 0, end: IMPACT },
-    { name: 'impact', start: IMPACT, end: 0.5 },
-    { name: 'dissipation', start: 0.5, end: 2.7 },
+    { name: 'impact', start: IMPACT, end: 0.6 },
+    { name: 'dissipation', start: 0.6, end: 1.8 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'physical',
