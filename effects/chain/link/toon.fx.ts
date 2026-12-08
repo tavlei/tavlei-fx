@@ -4,8 +4,9 @@
 // near-white core), a small star popping at each kink; poison streams a straight banded tether (dark outline, body,
 // thin light core). Impact: a star pop on a dark backing star, a burst of sparks on the target and a smaller pop on
 // the source. Hold: a banded node on each end (the light centre is the contact point); the bolt flickers in steps
-// and restrikes once while flash stars crackle along it and zaps spit off the target; on poison, bubbles ride
-// across one after another and pop, drops fall off and gas puffs rise off the nodes.
+// and re-strikes three times (corners spike, the core flashes white) while flash stars crackle along it and zaps
+// spit off the target; on poison, bubbles ride across one after another and pop, drops fall off and gas puffs rise
+// off the nodes.
 // Fade-out, staggered: the bolt retracts from the source end (poison: the tether snaps thin and drains into the
 // target), the node centres go out, the node discs shrink in steps and outlive the rest with sparks or gas.
 // Element-only layers are drawn at alpha 0 for the other element (elements change gradients only).
@@ -112,10 +113,25 @@ const at = (steps: number[]) => steps.map((k) => ({ time: Math.max(0, (k - 0.5) 
 const BOLT_LIFE = T_H - T_A + 0.06;
 type Band = { id: string; r: number; tip: number; reach: number; order: number; look: (p: Palette) => Gradient };
 const BANDS: Band[] = [
-  { id: 'sleeve', r: 0.11, tip: 0.016, reach: 0.03, order: 0, look: (p) => bandsAt([[0, p[1], 1]]) },
-  // Thin core, flickering in steps between the two lightest bands.
-  { id: 'bolt', r: 0.05, tip: 0, reach: 0, order: 1, look: (p) => bandsAt([[0, '#ffffff', 1], [0.1, p[4], 1], [0.45, p[3], 1], [0.55, p[4], 1]]) },
+  { id: 'sleeve', r: 0.1, tip: 0.07, reach: 0.06, order: 0, look: (p) => bandsAt([[0, p[1], 1]]) },
+  // Thin core: white on the strike and on the big re-strike, light between.
+  { id: 'bolt', r: 0.045, tip: 0.028, reach: 0.04, order: 1, look: (p) => bandsAt([[0, '#ffffff', 1], [0.06, p[4], 1], [0.5, '#ffffff', 1], [0.56, p[4], 1]]) },
 ];
+/** Scale over a blade's life (pivot on its line vertex). Re-strikes: the rises overshoot their apex at 0.36 and 0.66,
+ * the falls at 0.5 (with the white core flash), so the corners spike and the zigzag changes shape a few times in the
+ * hold, rippling from the source end (blades are born in order). Fade-out: stepped retract into the vertex. */
+const RETRACT: [number, number][] = [[0.78, 1], [0.79, 0.72], [0.85, 0.72], [0.86, 0.48], [0.92, 0.48], [0.93, 0.22], [0.98, 0.22], [0.99, 0], [1, 0]];
+const pop = (a: number): [number, number][] => [[a - 0.005, 1], [a, 1.32], [a + 0.05, 1.32], [a + 0.055, 1]];
+const STRIKE: Record<'rise' | 'fall', [number, number][]> = {
+  rise: [[0, 1.25], [0.03, 1], ...pop(0.36), ...pop(0.66), ...RETRACT],
+  fall: [[0, 1.25], [0.03, 1], ...pop(0.5), ...RETRACT],
+};
+/** Joints: a core-coloured disc on every line vertex closes the core where two strokes meet (the sleeves overlap past
+ * the joints on their own). A billboard in a disc batch the nodes already use: no draw call of its own. */
+const joints: Emitter[] = BANDS.filter((b) => b.id === 'bolt').map((b) => em({
+  id: `${b.id}_joint`, phase: 'travel', anchor: 'projectile', lifetime: BOLT_LIFE, size: b.r * 2.2, maxParticles: VERTS.length,
+  bursts: at(VERTS), sizeOverLifetime: [[0, 1.25], [0.03, 1], ...RETRACT], render: sprite('disc', b.order + 3),
+}, only('lightning', b.look)));
 const bolt: Emitter[] = BANDS.flatMap((b) =>
   (Object.keys(SHAPES) as (keyof typeof SHAPES)[]).flatMap((k) => {
     const t = SHAPES[k];
@@ -125,7 +141,7 @@ const bolt: Emitter[] = BANDS.flatMap((b) =>
       ...em({
         id: `${b.id}_${k.toLowerCase()}_${kind}`, phase: 'travel', anchor: 'projectile', aim: true, maxParticles: steps.length,
         lifetime: BOLT_LIFE, size: 1, bursts: at([...steps]), rotation3d: lay(pc.deg),
-        sizeOverLifetime: [[0, 1.25], [0.03, 1], [0.45, 1], [0.46, 1.2], [0.52, 1.2], [0.53, 1], [0.8, 1], [0.83, 0.6], [0.87, 0.85], [0.91, 0.45], [0.95, 0.5], [0.98, 0.2], [1, 0]],
+        sizeOverLifetime: STRIKE[kind],
         textureSheet: FLAT,
         render: { mode: 'mesh', mesh: blade(kind, b.r * WIDTH[k][kind], b.tip, pc.len + b.reach), texture: 'disc', blend: 'alpha', intensity: 1, order: b.order },
       }, only('lightning', b.look)),
@@ -152,10 +168,11 @@ const emitters: Emitter[] = [
   }, (p) => bandsAt([[0, p[2], 1], [0.6, p[3], 1]])),
   // Travel: a bright head shoots across; the tether (poison) streams in behind it, the bolt (lightning) is laid
   // stroke by stroke as it passes, a small hard star popping at each kink.
-  em({ id: 'shot_back', phase: 'travel', anchor: 'source', aim: true, lifetime: REACH, size: 0.44, space: 'local', velocity: [SPEED, 0, 0], render: streaked('disc', 0.045, 3) }, (p) => bandsAt([[0, p[1], 1]])),
-  em({ id: 'shot', phase: 'travel', anchor: 'source', aim: true, lifetime: REACH, size: 0.3, space: 'local', velocity: [SPEED, 0, 0], render: streaked('streak', 0.045, 4) }, (p) => bandsAt([[0, p[4], 1]])),
+  em({ id: 'shot_back', phase: 'travel', anchor: 'source', aim: true, lifetime: REACH - 0.045, size: 0.22, space: 'local', velocity: [SPEED, 0, 0], render: streaked('disc', 0.02, 3) }, (p) => bandsAt([[0, p[1], 1]])),
+  em({ id: 'shot', phase: 'travel', anchor: 'source', aim: true, lifetime: REACH - 0.045, size: 0.17, space: 'local', velocity: [SPEED, 0, 0], render: streaked('streak', 0.022, 4) }, (p) => bandsAt([[0, p[4], 1]])),
   ...tether('travel', 'travel'),
   ...bolt,
+  ...joints,
   em({
     id: 'kinks', phase: 'travel', anchor: 'projectile', lifetime: 0.12, size: [0.24, 0.32], rotation: [-20, 20], maxParticles: 6,
     bursts: VERTS.slice(1, -1).map((k) => ({ time: (k - 0.5) * STEP, count: 1 })),
