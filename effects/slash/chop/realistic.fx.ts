@@ -3,7 +3,7 @@
 // slash/overhead): two overlapping smear pieces born one after another, thin at the top and fattening to a thick head
 // where it lands, then held a beat as one smear that erodes. A thin cool-grey body under the smear keeps it readable on a
 // light background, a heat-haze wake bends the air behind it. At contact: an irregular hot burst (never a disc), a dark
-// soft bite in the ground, angular chips arcing out under gravity, bouncing and settling, a low
+// angular chips arcing out under gravity, bouncing and settling, a low
 // dust kick thrown sideways, and a lit dust plume (pre-lit smoke_plume flipbook on a mid-dark dust ramp) that rises,
 // spreads, shears with the drift and outlives the hit by seconds. Physical adds white-hot metal sparks with a dark warm
 // body skidding forward; earth adds heavier rock chunks and a coarser, browner dust. A layer that belongs to the other
@@ -31,13 +31,13 @@ const LOOKS: Record<string, (p: Pal) => Gradient> = {
   // alpha only: the smear material's ramp on texture alpha gives the colour
   edge: (p) => g([0, '#ffffff', 1], [0.3, p.hot, 0.9], [0.7, p.light, 0.4], [1, p.mid, 0]),
   piece: () => white([0, 1], [0.35, 0.9], [1, 0]),
+  tail: () => white([0, 0.8], [0.3, 0.55], [0.6, 0.2], [1, 0]),
   hold: () => white([0, 1], [0.35, 0.85], [0.7, 0.45], [1, 0]),
-  body: (p) => g([0, p.dark[0], 0.75], [0.4, p.dark[1], 0.55], [1, p.dark[1], 0]),
+  body: (p) => g([0, p.dark[0], 0.9], [0.4, p.dark[1], 0.7], [1, p.dark[1], 0]),
   haze: () => white([0, 0], [0.1, 0.9], [0.6, 0.5], [1, 0]),
   carrier: () => white([0, 0], [1, 0]),
   flash: (p) => g([0, '#ffffff', 1], [0.35, p.hot, 0.8], [1, p.light, 0]),
   dull_flash: (p) => g([0, p.hot, 0.85], [0.35, p.light, 0.6], [1, p.mid, 0]),
-  bite: (p) => g([0, p.mark, 0], [0.02, p.mark, 0.85], [0.75, p.mark, 0.7], [1, p.mark, 0]),
   sparks: (p) => g([0, p.spark[0], 1], [0.25, p.spark[1], 1], [0.6, p.spark[2], 1], [1, p.spark[3], 0]),
   spark_tails: () => g([0, '#7a3412', 0.95], [0.3, '#5e2c16', 0.9], [0.7, '#4a3024', 0.55], [1, '#4a3024', 0]),
   chips: (p) => g([0, p.chips[0], 1], [0.85, p.chips[1], 1], [1, p.chips[1], 0]),
@@ -87,17 +87,19 @@ const ARC_SUBS: Layer[] = [
   // the air-distortion wake: a wide band on the inside of the arc, refracting
   arc('wake', 'haze', START, END, 0.09, 0.45, R - 0.1, 0.95, BAND, 'alpha', 1, 'heat_haze'),
   // the dark body, a little wider than the smear: a dark rim on light backgrounds
-  arc('body_a', 'body', START, MID - 10, 0.03, 0.12, R + 0.02, W * 0.5, BODY, 'alpha', 1, 'rag'),
-  arc('body', 'body', START, END, 0.09, 0.3, R + 0.02, W * 0.75, BODY, 'alpha', 1, 'rag'),
+  arc('body_a', 'body', MID + 30, MID - 12, 0.03, 0.12, R + 0.02, W * 0.8, BODY, 'alpha', 1, 'rag'),
+  arc('body', 'body', END + 56, END - 8, 0.09, 0.3, R + 0.02, W * 1.0, BODY, 'alpha', 1, 'rag'),
   // the thick head: a short, fat piece where the blade lands, its widest part just above the bite
   arc('head', 'hold', END + 40, END - 8, IMPACT - 0.02, 0.3, R, W * 1.3, SMEAR, 'alpha', 1.6, 'smear_erode'),
   // two overlapping pieces born as the blade drops, then the full smear held a beat as it erodes
-  arc('piece_a', 'piece', START, MID - 10, 0.03, 0.1, R, W * 0.65, SMEAR, 'alpha', 1.2, 'smear_rag'),
+  arc('piece_a_tail', 'tail', START, MID + 14, 0.03, 0.1, R, W * 0.3, SMEAR, 'alpha', 1.1, 'smear_torn'),
+  arc('piece_a', 'piece', MID + 26, MID - 12, 0.03, 0.1, R, W * 0.8, SMEAR, 'alpha', 1.3, 'smear_rag'),
   arc('piece_b', 'piece', MID + 12, END, IMPACT - 0.02, 0.14, R, W, SMEAR, 'alpha', 1.5, 'smear_rag'),
-  arc('hold', 'hold', START, END, IMPACT, 0.32, R, W, SMEAR, 'alpha', 1.35, 'smear_erode'),
+  // the tail: a thin, torn remnant running back up the sweep (eroded much harder than the head)
+  arc('hold', 'tail', START, END + 28, IMPACT, 0.24, R, W * 0.42, SMEAR, 'alpha', 1.1, 'smear_torn'),
   // the white-hot blade edge on the outer rim, brightest where it bites
-  arc('edge_a', 'edge', START, MID - 10, 0.03, 0.08, R + 0.015, W * 0.4, LASH, 'additive', 1.4),
-  arc('edge_b', 'edge', MID + 12, END, IMPACT - 0.02, 0.2, R + 0.015, W * 0.55, LASH, 'additive', 2.6),
+  arc('edge_a', 'edge', MID + 26, MID - 12, 0.03, 0.08, R + 0.015, W * 0.5, LASH, 'additive', 1.4),
+  arc('edge_b', 'edge', END + 40, END - 6, IMPACT - 0.02, 0.2, R + 0.015, W * 0.7, LASH, 'additive', 2.8),
 ];
 
 /** Dust plume: the pre-lit flipbook rising out of the bite, growing and drifting off with the swing. */
@@ -110,12 +112,6 @@ const plume = (id: string, bursts: { time: number; count: number }[], life: [num
 });
 
 const layers: Layer[] = [
-  // ---- the bite in the ground: under everything ----
-  {
-    id: 'bite', look: 'bite', phase: 'impact', anchor: 'target', ...once(0), lifetime: 1.4, size: 0.6, rotation: [0, 360],
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.04, 1], [1, 1.03]],
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1, material: 'bite' },
-  },
   // ---- the lit dust plume: behind the hit, the longest layer ----
   plume('plume', [{ time: 0.06, count: 2 }, { time: 0.2, count: 1 }], [1.0, 1.2], [0.6, 0.8], [0.3, 0.14, 0], 4),
   // ---- the swing: a carrier flies to the pivot and drops the arc pieces there ----
@@ -174,30 +170,23 @@ const layers: Layer[] = [
   // ---- physical: metal sparks skidding low forward, a few back; earth: a few dull grit flecks ----
   {
     id: 'sparks_f', look: 'sparks', only: 'physical', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 50,
-    bursts: [{ time: 0, count: 32 }, { time: 0.03, count: 14 }], lifetime: [0.35, 0.75], speed: [1.6, 3.3], size: [0.022, 0.04],
-    shape: { type: 'cone', angle: 35, radius: 0.04 }, space: 'world', colorOverLifetime: [], velocity: [2.0, 1.9, 0.3], gravity: 9.8,
-    collision: { plane: 'ground', bounce: 0.35, dampen: 0.5, lifetimeLoss: 0.5 },
+    bursts: [{ time: 0, count: 32 }, { time: 0.03, count: 14 }], lifetime: [0.35, 0.75], speed: [0.4, 3.0], size: [0.022, 0.04],
+    shape: { type: 'cone', angle: 18, radius: 0.04 }, space: 'world', colorOverLifetime: [], velocity: [1.5, 2.6, 0.15], gravity: 7,
+    collision: { plane: 'ground', bounce: 0.2, dampen: 0.5, lifetimeLoss: 0.9 },
     render: { mode: 'stretched', stretch: 0.065, texture: 'spark', blend: 'additive', intensity: 2.8, order: 1 },
   },
   {
     // the sparks' dark warm bodies: the same throw, wider and alpha-blended, so they read on a light background
     id: 'spark_tails', look: 'spark_tails', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 50,
-    bursts: [{ time: 0, count: 32 }, { time: 0.03, count: 14 }], lifetime: [0.35, 0.75], speed: [1.6, 3.3], size: [0.05, 0.07],
-    shape: { type: 'cone', angle: 35, radius: 0.04 }, space: 'world', colorOverLifetime: [], velocity: [2.0, 1.9, 0.3], gravity: 9.8,
+    bursts: [{ time: 0, count: 32 }, { time: 0.03, count: 14 }], lifetime: [0.35, 0.75], speed: [0.4, 3.0], size: [0.05, 0.07],
+    shape: { type: 'cone', angle: 18, radius: 0.04 }, space: 'world', colorOverLifetime: [], velocity: [1.5, 2.6, 0.15], gravity: 7,
     collision: { plane: 'ground', bounce: 0.35, dampen: 0.5, lifetimeLoss: 0.5 },
     render: { mode: 'stretched', stretch: 0.07, texture: 'spark', blend: 'alpha', intensity: 1 },
   },
   {
-    id: 'sparks_b', look: 'sparks', only: 'physical', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 18,
-    bursts: [{ time: 0.01, count: 14 }], lifetime: [0.25, 0.55], speed: [1.4, 3.2], size: [0.018, 0.032],
-    shape: { type: 'cone', angle: 35, radius: 0.04 }, space: 'world', colorOverLifetime: [], velocity: [-2.0, 1.8, -0.2], gravity: 9.8,
-    collision: { plane: 'ground', bounce: 0.35, dampen: 0.5, lifetimeLoss: 0.5 },
-    render: { mode: 'stretched', stretch: 0.055, texture: 'spark', blend: 'additive', intensity: 2.6 },
-  },
-  {
     id: 'grit', look: 'sparks', only: 'earth', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 36,
-    bursts: [{ time: 0, count: 24 }, { time: 0.03, count: 8 }], lifetime: [0.35, 0.7], speed: [1.6, 3.4], size: [0.024, 0.04],
-    shape: { type: 'cone', angle: 50, radius: 0.05 }, space: 'world', colorOverLifetime: [], velocity: [0.8, 1.8, 0], gravity: 9.8,
+    bursts: [{ time: 0, count: 24 }, { time: 0.03, count: 8 }], lifetime: [0.35, 0.7], speed: [0.4, 2.8], size: [0.024, 0.04],
+    shape: { type: 'cone', angle: 22, radius: 0.05 }, space: 'world', colorOverLifetime: [], velocity: [1.2, 2.4, 0.1], gravity: 8,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.5 },
     render: { mode: 'stretched', stretch: 0.055, texture: 'spark', blend: 'additive', intensity: 2.4, order: 1 },
   },
@@ -232,6 +221,14 @@ export default defineEffect({
         { node: 'dissolve', from: 0.18, to: 0.6, edge: 0.05, edgeColor: '#c88a4a' },
       ],
     },
+    smear_torn: {
+      nodes: [
+        { node: 'distortion', strength: 0.2, scale: 4, scroll: [0, 0] },
+        { node: 'noise', scale: 4, scroll: [0, 0], octaves: 3, seed: 17 },
+        { node: 'ramp', input: 'alpha', gradient: 'element' },
+        { node: 'dissolve', from: 0.35, to: 1, edge: 0.05, edgeColor: '#a86a38' },
+      ],
+    },
     rag: {
       nodes: [
         { node: 'distortion', strength: 0.14, scale: 3, scroll: [0, 0] },
@@ -248,13 +245,6 @@ export default defineEffect({
         { node: 'dissolve', from: 0.18, to: 0.95, edge: 0.06, edgeColor: '#c88a4a' },
       ],
     },
-    bite: {
-      nodes: [
-        { node: 'distortion', strength: 0.3, scale: 3, scroll: [0, 0] },
-        { node: 'noise', scale: 3, scroll: [0, 0], octaves: 3, seed: 9 },
-        { node: 'dissolve', from: 0, to: 0.35, edge: 0.02, edgeColor: '#2a2420' },
-      ],
-    },
     // pre-lit plume flipbook: its lit value picks a mid-dark dust grey (lit tops, shaded undersides); soft and eroding
     plume: {
       nodes: [
@@ -265,6 +255,6 @@ export default defineEffect({
     },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.012, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
   },
-  lights: [{ id: 'strike', anchor: 'target', phase: 'impact', color: 'element', range: 1.4, intensity: [[0, 1.6], [0.12, 0.7], [0.4, 0.2], [1, 0]] }],
+  lights: [{ id: 'strike', anchor: 'target', phase: 'impact', color: '#ffc880', range: 1.8, intensity: [[0, 3.5], [0.2, 2], [0.4, 0.3], [0.6, 0], [1, 0]] }],
   feel: { shake: [{ phase: 'impact', amplitude: 0.045, frequency: 22, seconds: 0.16 }], hitstop: { seconds: 0.05 } },
 });
