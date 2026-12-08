@@ -52,8 +52,14 @@ const DUST: Gradient = [
   { t: 0.45, color: '#2c261f', a: 1 },
   { t: 1, color: '#564a3e', a: 1 },
 ];
-/** Shell plate mesh: a flat three-sided shard, so each plate turns a different face to the camera. */
-const PLATE = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, height: 0.3, segments: 3 };
+const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
+/** The pod: a tapered capsule mesh skinned with the procedural grimy metal (textures/procedural/zone_mine_casing.png:
+ * grime, streaks, a dark burnt band at its foot = the scorched heat shield), and a warm fresnel rim light round it from
+ * the fire, so it reads as a lit solid body, never a flat disc. Base at the particle, growing up +Y. */
+const CASING = { file: 'textures/procedural/zone_mine_casing.png' } as const;
+const POD_MESH = { procedural: 'cone' as const, radiusBottom: 0.19, radiusTop: 0.05, height: 0.74, segments: 24 };
+const POD_GLOW = { procedural: 'cone' as const, radiusBottom: 0.2, radiusTop: 0.055, height: 0.76, segments: 24 };
+const POD_TILT: [number, number, number] = [0, 23, 9];
 
 // Timing (s). The carrier rises for LIFT, the pod falls for FALL and lands at LAND; it stands for HOLD, then opens.
 const LIFT_AT = 0.22;
@@ -61,24 +67,21 @@ const LIFT = 0.1;
 const FALL = 0.36;
 const LAND = LIFT_AT + (reachSteps(LIFT) + 1) * STEP + FALL;
 const HOLD = 0.42;
-const POD_LIFE = HOLD + 0.16;
+const POD_LIFE = HOLD + 0.6;
 const T_LINGER = LAND + 0.6;
 const T_DISS = 2.6;
 const END = 3.3;
 /** Start of the fall (m from the target): high and a little to the left, so it comes in at a slight slant. */
 const START: Vec3 = [-0.4, 2.3, 0.15];
 const FALL_V: Vec3 = [-START[0] / FALL, -START[1] / FALL, -START[2] / FALL];
-const SPEED = Math.hypot(...FALL_V);
 const SEAM_Y = 0.5;
-/** Landed pod: an upright capsule standing on its heat shield (stretched discs, head on the ground, growing up). */
 const POD_W = 0.34;
-const POD_H = 0.92;
-const RIM = 0.05;
 
 const look = (p: Palette): Record<string, Gradient> => {
   const soot = '#5a524c';
   const podFade = HOLD / POD_LIFE;
-  const pod = (c: string): Gradient => g([[0, c, 1], [podFade, c, 1], [Math.min(1, podFade + 0.12), c, 0.3], [1, c, 0]]);
+  // The pod holds until it opens, then settles and fades over several frames inside the steam (no pop).
+  const pod = (c: string): Gradient => g([[0, c, 1], [podFade, c, 1], [podFade + 0.25, c, 0.6], [1, c, 0]]);
   return {
     lift: g([[0, '#000000', 0], [1, '#000000', 0]]),
     seam: g([[0, '#000000', 0], [1, '#000000', 0]]),
@@ -87,10 +90,10 @@ const look = (p: Palette): Record<string, Gradient> => {
     // The fall.
     f_smoke: g([[0, soot, 0], [0.1, soot, 0.7], [0.6, soot, 0.6], [0.85, soot, 0.3], [1, soot, 0]]),
     f_flame: g([[0, '#ff9a50', 0], [0.1, '#ff9a50', 0.95], [1, '#ff9a50', 0.95]]),
-    f_rim: g([[0, '#a89888', 0], [0.12, '#a89888', 1], [1, '#a89888', 1]]),
-    f_body: g([[0, '#4a4440', 0], [0.12, '#4a4440', 1], [1, '#4a4440', 1]]),
+    f_glow: g([[0, '#e09060', 0], [0.04, '#e09060', 0.9], [1, '#e09060', 0.9]]),
+    f_body: g([[0, '#8a8078', 0], [0.04, '#8a8078', 1], [1, '#8a8078', 1]]),
     f_shed: g([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 0.8], [1, p[1], 0]]),
-    f_nose: g([[0, '#ffffff', 0], [0.1, '#ffffff', 1], [1, p[4], 1]]),
+    f_nose: g([[0, p[3], 0], [0.1, p[3], 0.7], [1, p[2], 0.7]]),
     // Impact, under everything.
     scorch: g([[0, '#1c1412', 0], [0.03, '#1c1412', 0.8], [0.8, '#1c1412', 0.65], [1, '#1c1412', 0]]),
     crater: g([[0, p[4], 0.9], [0.12, p[3], 0.75], [0.4, p[2], 0.45], [0.75, p[1], 0.2], [1, p[0], 0]]),
@@ -104,12 +107,12 @@ const look = (p: Palette): Record<string, Gradient> => {
     vent_up: w([[0, 0], [0.08, 0.55], [0.45, 0.4], [0.75, 0.15], [0.85, 0]]),
     fireball: w([[0, 1], [0.4, 0.9], [0.7, 0.3], [1, 0]]),
     // The landed pod: lit rim, dark body, a heat shield cooling from white-hot to dull red.
-    pod_rim: pod('#a89888'),
-    pod_body: pod('#4a4440'),
-    pod_heat: g([[0, '#fff2c8', 1], [0.12, '#ffb23a', 1], [0.4, '#d0601c', 0.9], [podFade, '#8a2a10', 0.7], [Math.min(1, podFade + 0.12), '#5a1e10', 0.2], [1, '#3a0a08', 0]]),
-    // Shell plates: lit metal at the break, darkening as they cool, fading only after they land.
-    plates: g([[0, '#8a7c70', 1], [0.12, '#4a4440', 1], [0.8, '#3a3532', 1], [1, '#3a3532', 0]]),
-    flash: g([[0, '#ffffff', 1], [0.35, p[4], 0.8], [1, p[3], 0]]),
+    pod_glow: g([[0, '#ffc890', 1], [0.2, '#e09060', 0.9], [podFade, '#b06a40', 0.6], [podFade + 0.25, '#8a5030', 0.3], [1, '#8a5030', 0]]),
+    pod_body: pod('#8a8078'),
+    pod_heat: g([[0, '#ffd890', 0.9], [0.1, '#ff9a40', 0.8], [0.3, '#c0501a', 0.6], [podFade, '#7a2410', 0.35], [podFade + 0.2, '#4a1a10', 0.1], [1, '#3a0a08', 0]]),
+    // Shell chips: lit metal at the break, darkening as they cool; they land, then shrink and fade.
+    plates: g([[0, '#d0c0b0', 1], [0.12, '#a09486', 1], [0.75, '#8a8078', 0.9], [1, '#8a8078', 0]]),
+    flash: g([[0, '#ffffff', 1], [0.35, p[4], 0.9], [1, p[3], 0]]),
     sparks: g([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]]),
     sparks_b: g([[0, p[4], 1], [0.15, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]]),
     embers: g([[0, p[4], 0], [0.1, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]]),
@@ -122,11 +125,14 @@ const one = (time = 0) => ({ loop: false, rate: 0, speed: 0, maxParticles: 2, bu
 /** A pod part: released where the lift carrier dies, flying down onto the target and dying on the ground. */
 const falling = { sub: true, anchor: 'target' as const, loop: false, rate: 0, speed: 0, maxParticles: 2, bursts: [{ time: 0, count: 1 }], lifetime: FALL + 0.08,
   collision: { plane: 'ground' as const, bounce: 0, dampen: 1, lifetimeLoss: 1 }, shape: { type: 'point' as const }, space: 'world' as const, velocity: FALL_V };
-/** A landed pod part: stretched up from the ground (velocity down sets the axis; the head sits on the ground). */
-const standing = (id: string, width: number, height: number, order: number, texture: 'disc' | 'soft_circle' = 'disc'): Emitter => ({
-  id, phase: 'impact', anchor: 'target', ...one(0), lifetime: POD_LIFE, size: width, shape: { type: 'point' }, space: 'world',
-  velocity: [0, -0.01, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 1.18], [0.06, 0.94], [0.16, 1.02], [0.3, 1], [1, 0.96]],
-  render: { mode: 'stretched', stretch: Math.max(0, height - width) / 0.01, texture, blend: 'alpha', intensity: 1, order },
+/** Landed pod squash: it slams in, settles, then sinks a little as it fades out after opening. */
+const LANDED: [number, number][] = [[0, 0.9], [0.05, 1.05], [0.12, 1], [HOLD / POD_LIFE, 1], [1, 0.8]];
+const podMesh = (id: string, glow: boolean): Emitter => ({
+  id, phase: 'impact', anchor: 'target', ...one(0), lifetime: POD_LIFE, size: 1, rotation3d: [0, 23, 0], shape: { type: 'point' },
+  space: 'world', colorOverLifetime: [], sizeOverLifetime: LANDED,
+  render: glow
+    ? { mode: 'mesh', mesh: POD_GLOW, texture: 'disc', blend: 'additive', intensity: 1, material: 'rim', order: 1 }
+    : { mode: 'mesh', mesh: POD_MESH, texture: CASING, blend: 'alpha', intensity: 1, order: 1 },
 });
 /** Hot streaks thrown off the landing in one jet, arcing down and skipping on the ground. */
 const jet = (id: string, count: number, v: Vec3, spread: [number, number], life: [number, number], size: [number, number]): Emitter => ({
@@ -139,10 +145,10 @@ const jet = (id: string, count: number, v: Vec3, spread: [number, number], life:
 const vent = (id: string, v: Vec3, count: [number, number]): Emitter => ({
   id, sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 6,
   bursts: [{ time: 0, count: count[0] }, { time: 0.12, count: count[1] }],
-  lifetime: [1.3, 1.6], speed: [0.05, 0.15], size: [0.75, 0.95], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.06 },
-  space: 'world', velocity: v, colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.35, 1], [1, 1.4]],
+  lifetime: [1.1, 1.6], speed: [0.05, 0.2], size: [0.55, 1.0], rotation: [-40, 40], shape: { type: 'sphere', radius: 0.06 },
+  space: 'world', velocity: v, colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.5]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
-  render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'steam', order: -1 },
+  render: { mode: 'stretched', stretch: 0.55, texture: PLUME, blend: 'alpha', intensity: 1, material: 'steam', order: -1 },
 });
 
 const emitters: Emitter[] = [
@@ -181,8 +187,8 @@ const emitters: Emitter[] = [
     // Soot and dust climbing out of the landing, outliving the fire by seconds: few large plume sprites, staggered.
     id: 'soot', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 9,
     bursts: [{ time: 0.08, count: 2 }, { time: 0.3, count: 1 }, { time: 0.55, count: 1 }, { time: 0.85, count: 1 }],
-    lifetime: [2.4, 2.7], speed: [0.05, 0.15], size: [0.95, 1.15], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.22 },
-    space: 'world', velocity: [0.16, 0.42, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
+    lifetime: [2.4, 2.7], speed: [0.05, 0.15], size: [0.75, 1.35], rotation: [-40, 40], shape: { type: 'sphere', radius: 0.22 },
+    space: 'world', velocity: [0.3, 0.4, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.55], [0.4, 1], [1, 1.45]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
   },
@@ -202,24 +208,24 @@ const emitters: Emitter[] = [
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: KICK, blend: 'alpha', intensity: 1, material: 'dustburst', order: -1 },
   },
-  vent('vent_l', [-0.65, 0.35, 0.1], [1, 1]),
-  vent('vent_r', [0.6, 0.4, -0.1], [1, 1]),
-  vent('vent_up', [0.08, 0.8, 0], [1, 1]),
+  vent('vent_l', [-0.9, 0.3, 0.1], [1, 1]),
+  vent('vent_r', [0.8, 0.45, -0.1], [1, 1]),
+  vent('vent_up', [0.25, 0.75, 0], [1, 1]),
   {
     // Fire: a small flare-up of the heat shield licking out behind the pod: overlapping lobes of the fireball clip.
     id: 'fireball', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
     bursts: [{ time: 0, count: 2 }, { time: 0.08, count: 1 }],
-    lifetime: [0.5, 0.6], speed: [0.1, 0.3], size: [0.7, 0.85], rotation: [-20, 20], shape: { type: 'sphere', radius: 0.22 },
+    lifetime: [0.55, 0.65], speed: [0.05, 0.2], size: [0.8, 0.95], rotation: [-20, 20], shape: { type: 'sphere', radius: 0.08 },
     space: 'world', velocity: [0.05, 0.45, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.15]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'burst', order: 0 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1.15, material: 'burst', order: 2 },
   },
   // ---- the fall ----
   {
     // Hidden carrier: lifted to the start point; on its death it releases the falling pod.
     id: 'lift', phase: 'anticipation', anchor: 'target', ...one(LIFT_AT), lifetime: LIFT, size: 0.01, shape: { type: 'point' },
     space: 'world', velocity: carry(START, LIFT), colorOverLifetime: [],
-    subEmitters: ['f_smoke', 'f_shed', 'f_flame', 'f_rim', 'f_body', 'f_nose'].map((emitter) => ({ trigger: 'death' as const, emitter })),
+    subEmitters: ['f_smoke', 'f_shed', 'f_flame', 'f_body', 'f_glow', 'f_nose'].map((emitter) => ({ trigger: 'death' as const, emitter })),
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
@@ -242,20 +248,25 @@ const emitters: Emitter[] = [
     velocity: [FALL_V[0] * 0.8, FALL_V[1] * 0.8, FALL_V[2] * 0.8], gravity: 4, colorOverLifetime: [],
     render: { mode: 'stretched', stretch: 0.04, texture: 'soft_circle', blend: 'alpha', intensity: 1.3, order: 1 },
   },
-  // The falling pod: a lit rim behind a dark body, both stretched back along the fall from the nose.
-  { id: 'f_rim', ...falling, size: POD_W + RIM, colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: (POD_H * 1.05 - POD_W) / SPEED, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 } },
-  { id: 'f_body', ...falling, size: POD_W, colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: (POD_H - POD_W) / SPEED, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 } },
+  // The falling pod: the capsule mesh tilted along its slant, base (heat shield) first, lit by its own re-entry heat.
+  { id: 'f_body', ...falling, size: 1, rotation3d: POD_TILT, colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: POD_MESH, texture: CASING, blend: 'alpha', intensity: 1, order: 1 } },
+  { id: 'f_glow', ...falling, size: 1, rotation3d: POD_TILT, colorOverLifetime: [],
+    render: { mode: 'mesh', mesh: POD_GLOW, texture: 'disc', blend: 'additive', intensity: 1, material: 'rim', order: 1 } },
   {
-    // The heat-shield nose: a white-hot glow at the head of the pod, the brightest point in flight.
-    id: 'f_nose', ...falling, size: 0.3, colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'additive', intensity: 2.2, order: 3 },
+    // The heat shield glowing dull orange under the pod, drawn behind it (kept below the impact's value).
+    id: 'f_nose', ...falling, size: 0.22, colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: 0.02, texture: 'soft_circle', blend: 'additive', intensity: 1.1 },
   },
   // ---- the landed pod ----
-  standing('pod_rim', POD_W + RIM, POD_H + RIM, 1),
-  standing('pod_body', POD_W, POD_H, 1),
-  standing('pod_heat', POD_W * 0.9, POD_H * 0.34, 1, 'soft_circle'),
+  {
+    // The heat shield glowing round the pod's foot (drawn behind it), cooling from yellow-orange to dull red, then dark.
+    id: 'pod_heat', phase: 'impact', anchor: 'target', ...one(0), lifetime: POD_LIFE, size: POD_W * 1.6, shape: { type: 'point' }, space: 'world',
+    velocity: [0, -0.01, 0], colorOverLifetime: [], sizeOverLifetime: LANDED,
+    render: { mode: 'stretched', stretch: 0, texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 },
+  },
+  podMesh('pod_body', false),
+  podMesh('pod_glow', true),
   {
     // Open: a hidden carrier rises to the seam and fires the steam vents and the shell plates there.
     id: 'seam', phase: 'impact', anchor: 'target', ...one(0), lifetime: HOLD, size: 0.01, shape: { type: 'point' },
@@ -264,12 +275,13 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
-    // Shell plates flung off the pod, arcing down, landing, then shrinking away.
+    // Shell chips knocked off as the pod opens (one random shaded chip each), arcing down, landing, then shrinking away.
     id: 'plates', sub: true, anchor: 'target', loop: false, rate: 0, maxParticles: 8, bursts: [{ time: 0, count: 6 }],
-    lifetime: [1.1, 1.4], speed: [1.0, 1.8], size: [0.11, 0.17], rotation3d: [[0, 360], [0, 360], [0, 360]], shape: { type: 'sphere', radius: 0.18 },
-    space: 'world', velocity: [0, 1.6, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.25, dampen: 0.6, lifetimeLoss: 0.2 },
-    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.75, 1], [1, 0.25]],
-    render: { mode: 'mesh', mesh: PLATE, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
+    lifetime: [1.0, 1.3], speed: [0.9, 1.6], size: [0.09, 0.14], rotation: [0, 360], shape: { type: 'sphere', radius: 0.18 },
+    space: 'world', velocity: [0, 1.5, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.25, dampen: 0.6, lifetimeLoss: 0.2 },
+    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 0.95], [1, 0.2]],
+    textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
+    render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, material: 'chip', order: 1 },
   },
   // ---- impact ----
   jet('sparks', 18, [1.2, 2.6, 0.3], [0.8, 1.6], [0.35, 0.6], [0.025, 0.04]),
@@ -283,10 +295,10 @@ const emitters: Emitter[] = [
   },
   {
     // The contact flash: a small white-hot core at the heat shield, gone in two frames.
-    id: 'flash', phase: 'impact', anchor: 'target', ...one(0), lifetime: 0.09, size: 0.7, rotation: [0, 360],
+    id: 'flash', phase: 'impact', anchor: 'target', ...one(0), lifetime: 0.1, size: 1.0, rotation: [0, 360],
     shape: { type: 'point' }, space: 'world', velocity: [0, 0.8, 0], colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.7]],
-    render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'additive', intensity: 2.2, order: 3 },
+    render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'additive', intensity: 2.6, order: 3 },
   },
 ];
 
@@ -323,6 +335,10 @@ export default defineEffect({
     plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
     steam: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: STEAM }, { node: 'soft', distance: 0.3 }] },
     dustburst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'noise', scale: 0.9, scroll: [0, 0.08], octaves: 3, seed: 5 }, { node: 'ramp', input: 'luma', gradient: DUST }, { node: 'dissolve', from: 0, to: 0.55, edge: 0.25, edgeColor: '#2c261f' }, { node: 'soft', distance: 0.3 }] },
+    // The pod's warm rim light from the fire (fresnel: bright only at the silhouette edge).
+    rim: { nodes: [{ node: 'fresnel', power: 3, bias: 0 }] },
+    // Chips: depth-faded so they never cut hard into the ground or the smoke.
+    chip: { nodes: [{ node: 'soft', distance: 0.15 }] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.008, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.fire[e.id]! })),
