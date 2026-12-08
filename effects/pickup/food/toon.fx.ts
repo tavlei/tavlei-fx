@@ -1,10 +1,11 @@
 // pickup/food, toon, neutral: a food pickup. Loop (idle): a cartoon drumstick floats above the ground and bobs twice a
-// loop (a little squash on each landing beat): a round meat lobe (a dark outline, a mid band, a light band up-left and a
-// white shine) over a bone with two knobs, every part outlined in a darker band. A faint glow sits behind it, two
-// puffs of steam curl up off the meat, a flat ring breathes out on the ground below and a twinkle pops on the meat.
-// Proc (collected): a lobed white pop over a dark backing puff, a flat ground ring snaps out, star sparks spray up and
-// fall and crumbs scatter, bounce and shrink away last. Idle tier: small and low saturation. Numbers are art, tuned by
-// eye on the factory renders; none is a target.
+// loop (a little squash on each landing beat): a golden-brown meat lobe in three bands (mid, a light band up-left, a
+// near-white shine) over a cream bone with two knobs, every part outlined dark brown with a tan rim outside, so it reads
+// on both dark and light ground. Two puffs of warm steam curl up off the meat, a gold ring under it kicks on each
+// landing and a twinkle pops on the meat's edge. Proc (collected): a lobed cream pop over a dark backing puff, a gold
+// ground ring snaps out, white star sparks spray up and fall (the neutral element: clean sparks and rings) and
+// golden-brown crumbs scatter and shrink away last. The food colours are fixed accents; the element tints the sparks.
+// Idle tier: small. Numbers are art, tuned by eye on the factory renders; none is a target.
 //
 // Each part is a pair of sub emitters (outline, fill) fired at an invisible carrier's death on the part's centre
 // (`carry`); the fills bob with one velocity and gravity, so the drumstick moves as one piece.
@@ -48,48 +49,57 @@ const hop = (t: number) => HOP_V * t - (HOP_G * t * t) / 2;
 /** Landing beat: a quick squash pop at the bottom of each bob; the same value at both ends, so no seam. */
 const BOB_SIZE: [number, number][] = [[0, 1.07], [0.08, 0.95], [0.18, 1.02], [0.3, 1], [0.88, 1], [1, 1.07]];
 
-/** Part: centre (x, y from the drumstick centre), diameter, fill colour index, draw order, optional outline width. */
-type Part = { id: string; x: number; y: number; d: number; c: number; order: number; o?: number; oc?: number; oOrder?: number; add?: number };
+/** The food's own colours (fixed accents, not element hues): golden-brown meat in three bands, a cream bone, a dark
+ * brown outline and a warm tan rim outside it so the outline still separates on a dark background. */
+const FOOD = {
+  line: '#3a2414', rim: '#a8743a', meat: '#b0602a', lit: '#e09a48', shine: '#fff6e4', bone: '#e8d4ac',
+} as const;
+/** Warm ground ring and steam, a value band below the meat. */
+const RING = ['#4a3018', '#9a6c34', '#b8884a'] as const;
+const STEAM = ['#4a3a2c', '#8c7a64'] as const;
+
+/** Part: centre (x, y from the drumstick centre), diameter, fill colour, draw order, optional outline (width, order)
+ * and rim width (a tan shell under the outline at order -1). */
+type Part = { id: string; x: number; y: number; d: number; c: string; order: number; o?: number; oOrder?: number; rim?: number };
 /** Bone axis runs down-right from the meat; knobs sit across its end. */
 const AX = [0.707, -0.707];
 const NX = [0.707, 0.707];
 const E = [0.27, -0.24];
 const knob = (s: number): [number, number] => [E[0]! + NX[0]! * 0.065 * s + AX[0]! * 0.02, E[1]! + NX[1]! * 0.065 * s + AX[1]! * 0.02];
 const PARTS: Part[] = [
-  // Glow: a faint additive disc behind the meat (the warm glow; it stays out of the way on light ground).
-  { id: 'glow', x: -0.02, y: 0.02, d: 0.72, c: 3, order: -1, add: 0.008 },
-  // Bone: three shaft discs and two knobs, light, outlined dark.
-  ...[0.12, 0.17, 0.22].map((t, i): Part => ({ id: `bone${i}`, x: t, y: -t + 0.02, d: 0.12, c: 3, order: 1, o: 0.05, oc: 0, oOrder: 0 })),
-  { id: 'knob0', x: knob(1)[0], y: knob(1)[1], d: 0.13, c: 3, order: 1, o: 0.05, oc: 0, oOrder: 0 },
-  { id: 'knob1', x: knob(-1)[0], y: knob(-1)[1], d: 0.13, c: 3, order: 1, o: 0.05, oc: 0, oOrder: 0 },
-  // Meat: a big round lobe tapering into a smaller one toward the bone (mid band), outlined dark over the bone.
-  { id: 'meat0', x: -0.06, y: 0.06, d: 0.46, c: 2, order: 3, o: 0.06, oc: 0, oOrder: 2 },
-  { id: 'meat1', x: 0.07, y: -0.05, d: 0.28, c: 2, order: 3, o: 0.06, oc: 0, oOrder: 2 },
+  // Bone: three shaft discs and two knobs, cream, outlined dark brown with a tan rim outside.
+  ...[0.12, 0.17, 0.22].map((t, i): Part => ({ id: `bone${i}`, x: t, y: -t + 0.02, d: 0.12, c: FOOD.bone, order: 1, o: 0.05, oOrder: 0, rim: 0.035 })),
+  { id: 'knob0', x: knob(1)[0], y: knob(1)[1], d: 0.13, c: FOOD.bone, order: 1, o: 0.05, oOrder: 0, rim: 0.035 },
+  { id: 'knob1', x: knob(-1)[0], y: knob(-1)[1], d: 0.13, c: FOOD.bone, order: 1, o: 0.05, oOrder: 0, rim: 0.035 },
+  // Meat: a big round golden-brown lobe tapering into a smaller one toward the bone, outlined over the bone.
+  { id: 'meat0', x: -0.06, y: 0.06, d: 0.46, c: FOOD.meat, order: 3, o: 0.06, oOrder: 2, rim: 0.04 },
+  { id: 'meat1', x: 0.07, y: -0.05, d: 0.28, c: FOOD.meat, order: 3, o: 0.06, oOrder: 2, rim: 0.04 },
   // Light band: offset up-left, so the mid band shows as a shadow crescent at the lower right.
-  { id: 'lit0', x: -0.1, y: 0.1, d: 0.32, c: 3, order: 4 },
-  { id: 'lit1', x: 0.04, y: -0.02, d: 0.14, c: 3, order: 4 },
-  // Shine: a white highlight up-left on the meat (order 8 shares the crumbs' disc batch).
-  { id: 'shine', x: -0.15, y: 0.16, d: 0.09, c: 4, order: 8 },
+  { id: 'lit0', x: -0.1, y: 0.1, d: 0.32, c: FOOD.lit, order: 4 },
+  { id: 'lit1', x: 0.04, y: -0.02, d: 0.14, c: FOOD.lit, order: 4 },
+  // Shine: the near-white highlight up-left, the brightest thing in the loop (order 8 shares the crumbs' disc batch).
+  { id: 'shine', x: -0.15, y: 0.16, d: 0.1, c: FOOD.shine, order: 8 },
 ];
 
 const disc = (order: number, blend: 'alpha' | 'additive' = 'alpha') =>
   ({ mode: 'billboard' as const, texture: 'disc' as const, blend, intensity: 1, order });
 
 /** The bobbing sub emitters of one part (outline behind, fill in front). */
-const partSubs = (q: Part, p: Palette): Emitter[] => {
+const partSubs = (q: Part): Emitter[] => {
   const base = { sub: true, space: 'world' as const, maxParticles: 3, bursts: [{ time: 0, count: 1 }], lifetime: HOP_T,
     velocity: [0, HOP_V, 0] as [number, number, number], gravity: HOP_G, sizeOverLifetime: BOB_SIZE };
-  const fill = em({ ...base, id: q.id, size: q.d * S, colorOverLifetime: bandsAt([[0, p[q.c]!, q.add ?? 1]]),
-    render: disc(q.order, q.add ? 'additive' : 'alpha') });
+  const fill = em({ ...base, id: q.id, size: q.d * S, colorOverLifetime: bandsAt([[0, q.c, 1]]), render: disc(q.order) });
   if (!q.o) return [fill];
-  return [em({ ...base, id: `${q.id}_o`, size: (q.d + q.o) * S, colorOverLifetime: bandsAt([[0, p[q.oc ?? 0]!, 1]]), render: disc(q.oOrder ?? 0) }), fill];
+  const outline = em({ ...base, id: `${q.id}_o`, size: (q.d + q.o) * S, colorOverLifetime: bandsAt([[0, FOOD.line, 1]]), render: disc(q.oOrder ?? 0) });
+  if (!q.rim) return [outline, fill];
+  return [em({ ...base, id: `${q.id}_r`, size: (q.d + q.o + q.rim) * S, colorOverLifetime: bandsAt([[0, FOOD.rim, 1]]), render: disc(-1) }), outline, fill];
 };
 
 /** An invisible loop carrier per part: it flies to the part's centre and fires the part's bands there, once a bob. */
 const carrier = (q: Part): Emitter => em({
   id: `${q.id}_seed`, phase: 'loop', loop: true, space: 'world', lifetime: CARRIER_LIFE, size: 0.01,
   bursts: Array.from({ length: HOP_N }, (_, i) => ({ time: i * HOP_T, count: 1 })), velocity: carry([q.x * S, Y0 + q.y * S, 0], CARRIER_LIFE),
-  subEmitters: (q.o ? [`${q.id}_o`, q.id] : [q.id]).map((emitter) => ({ trigger: 'death' as const, emitter })),
+  subEmitters: [...(q.rim ? [`${q.id}_r`] : []), ...(q.o ? [`${q.id}_o`] : []), q.id].map((emitter) => ({ trigger: 'death' as const, emitter })),
   colorOverLifetime: HIDDEN, render: disc(0),
 });
 
@@ -120,44 +130,45 @@ const steam = (id: string, vx: number, size: number, c: string, order: number): 
 });
 
 const build = (p: Palette): Emitter[] => [
-  // Idle ring: a flat ring breathes out round the spot under the drumstick on each landing: a dark edge band under a
-  // light band, so it holds on light ground.
-  ...([['ring_o', 0.8, 1, bandsAt([[0, p[1], 1]])], ['ring', 0.86, 0.95, bandsAt([[0, p[2], 1]])]] as const)
+  // Idle ring: a warm flat ring under the drumstick that never leaves; it kicks out on each landing and eases back to
+  // the same size by the next one (one ring per bob, same size at hand-over, so no jump). A dark edge band under a
+  // gold band, a value band below the meat, so it holds on light ground.
+  ...([['ring_o', 0.8, 1, bandsAt([[0, RING[0], 1]])], ['ring', 0.86, 0.95, bandsAt([[0, RING[1], 1]])]] as const)
     .map(([id, inner, outer, c], i) => em({
-      id, phase: 'loop', loop: true, maxParticles: 3, lifetime: 0.75, size: 0.9, rate: 0,
-      bursts: [{ time: 0.02, count: 1 }, { time: HOP_T + 0.02, count: 1 }], colorOverLifetime: c,
-      sizeOverLifetime: [[0, 0.4], [0.3, 0.85], [0.75, 1], [1, 0]], ...flatRing(14, inner, i - 3, outer),
+      id, phase: 'loop', loop: true, maxParticles: 3, lifetime: HOP_T + 0.02, size: 0.95, rate: 0,
+      bursts: [{ time: 0.03, count: 1 }, { time: HOP_T + 0.03, count: 1 }], colorOverLifetime: c,
+      sizeOverLifetime: [[0, 0.88], [0.07, 1.08], [0.2, 0.96], [0.32, 1], [0.6, 0.94], [1, 0.88]], ...flatRing(14, inner, i - 3, outer),
     })),
   ...PARTS.map(carrier),
-  ...PARTS.flatMap((q) => partSubs(q, p)),
-  // Steam: two puffs curl up off the meat each loop, one to the right, one to the left later (a mid-grey puff over a
-  // dark backing puff, a value band below the shine).
+  ...PARTS.flatMap(partSubs),
+  // Steam: two puffs curl up off the meat each loop, one to the right, one to the left later (a warm grey puff over a
+  // dark backing puff, a value band below the meat).
   seedAt('steam_r_seed', 'loop', 0.0, -0.02, 0.3, ['steam_r_o', 'steam_r']),
   seedAt('steam_l_seed', 'loop', 0.7, -0.12, 0.28, ['steam_l_o', 'steam_l']),
-  steam('steam_r_o', 0.6, 0.36, p[1], 2), steam('steam_r', 0.6, 0.27, p[2], 3),
-  steam('steam_l_o', -0.55, 0.36, p[1], 2), steam('steam_l', -0.55, 0.27, p[2], 3),
-  // Twinkle: a small four-point star pops on the meat between bobs (a grey backing star under a white face).
-  seedAt('glint_seed', 'loop', 0.5, -0.17, 0.18, ['glint_back', 'glint']),
+  steam('steam_r_o', 0.6, 0.36, STEAM[0], 2), steam('steam_r', 0.6, 0.27, STEAM[1], 3),
+  steam('steam_l_o', -0.55, 0.36, STEAM[0], 2), steam('steam_l', -0.55, 0.27, STEAM[1], 3),
+  // Twinkle: a four-point star pops on the meat's edge between bobs (a dark backing star under a cream face).
+  seedAt('glint_seed', 'loop', 0.5, -0.24, 0.24, ['glint_back', 'glint']),
   seedAt('glint2_seed', 'loop', 1.3, 0.13, 0.14, ['glint_back', 'glint']),
-  ...([['glint_back', 0.46, p[1]], ['glint', 0.34, p[4]]] as const).map(([id, size, c]) => em({
+  ...([['glint_back', 0.46, FOOD.line], ['glint', 0.34, FOOD.shine]] as const).map(([id, size, c]) => em({
     id, sub: true, space: 'world', maxParticles: 2, lifetime: 0.3, size, rotation: 45, bursts: [{ time: 0, count: 1 }],
-    colorOverLifetime: bandsAt([[0, c, 1]]), sizeOverLifetime: [[0, 0], [0.25, 1.2], [0.45, 0.8], [1, 0]],
+    colorOverLifetime: bandsAt([[0, c, 1]]), sizeOverLifetime: [[0, 0.7], [0.2, 1.2], [0.45, 0.8], [0.8, 0.5], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 8 },
   })),
   // Proc: one carrier at the drumstick fires the pop, the sparks and the crumbs there.
   seedAt('collect_seed', 'proc', 0, 0, 0, ['pop_back', 'pop', 'sparks', 'crumbs_dark', 'crumbs']),
   // Proc: a lobed white pop over a dark backing puff, gone in a few frames.
-  ...([['pop_back', 1.0 * S, bandsAt([[0, p[1], 1], [0.55, p[0], 1]])], ['pop', 0.78 * S, bandsAt([[0, p[4], 1], [0.45, p[3], 1]])]] as const).map(
+  ...([['pop_back', 1.0 * S, bandsAt([[0, FOOD.line, 1]])], ['pop', 0.78 * S, bandsAt([[0, FOOD.shine, 1], [0.45, FOOD.lit, 1]])]] as const).map(
     ([id, size, colors], i) => em({
       id, sub: true, space: 'world', lifetime: 0.16, size, bursts: [{ time: 0, count: 1 }], colorOverLifetime: colors,
       rotation: 20, sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [0.6, 0.9], [1, 0]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 9 + i },
     })),
   // Proc: a flat ground ring snaps out below and pops away (solid bands, dark edge, so it holds on light ground).
-  ...([['snap_ring_o', 0.78, 1, bandsAt([[0, p[1], 1]])], ['snap_ring', 0.84, 0.95, bandsAt([[0, p[3], 1], [0.35, p[2], 1]])]] as const)
+  ...([['snap_ring_o', 0.78, 1, bandsAt([[0, RING[0], 1]])], ['snap_ring', 0.84, 0.95, bandsAt([[0, RING[2], 1], [0.35, RING[1], 1]])]] as const)
     .map(([id, inner, outer, c], i) => em({
       id, phase: 'proc', lifetime: 0.36, size: 1.3, bursts: [{ time: 0.02, count: 1 }], colorOverLifetime: c,
-      sizeOverLifetime: [[0, 0.3], [0.35, 0.9], [0.8, 1.05], [1, 0]], ...flatRing(14, inner, i - 3, outer),
+      sizeOverLifetime: [[0, 0.3], [0.3, 0.95], [0.6, 1.05], [1, 0]], ...flatRing(14, inner, i - 3, outer),
     })),
   // Proc: white star sparks spray up out of the pop and fall, stepping down in value.
   em({
@@ -167,14 +178,14 @@ const build = (p: Palette): Emitter[] => [
     sizeOverLifetime: [[0, 0.5], [0.15, 1.2], [0.7, 0.85], [1, 0]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 8 },
   }),
-  // Proc: crumbs (dark and mid grey bits) scatter, fall, bounce on the ground and shrink away one by one, the last
+  // Proc: crumbs (golden-brown bits) scatter, fall, bounce on the ground and shrink away one by one, the last
   // layer to go.
-  ...([['crumbs_dark', p[1], p[1], [0.07, 0.1]], ['crumbs', p[3], p[2], [0.06, 0.08]]] as const).map(([id, c0, c1, size]) => em({
-    id, sub: true, space: 'world', maxParticles: 10, lifetime: [0.6, 0.95], size: [size[0], size[1]], speed: [0.8, 1.4],
+  ...([['crumbs_dark', FOOD.meat, FOOD.line, [0.11, 0.14]], ['crumbs', FOOD.bone, FOOD.lit, [0.09, 0.12]]] as const).map(([id, c0, c1, size]) => em({
+    id, sub: true, space: 'world', maxParticles: 10, lifetime: [0.4, 0.6], size: [size[0], size[1]], speed: [0.9, 1.3],
     bursts: [{ time: 0, count: 7 }], shape: { type: 'sphere', radius: 0.12 }, velocity: [0, 1.4, 0], gravity: 7,
     rotation: [0, 360], collision: { plane: 'ground', bounce: 0.35, dampen: 0.3, lifetimeLoss: 0 },
     colorOverLifetime: bandsAt([[0, c0, 1], [0.55, c1, 1]]),
-    sizeOverLifetime: [[0, 0.6], [0.1, 1.15], [0.25, 1], [0.7, 0.85], [0.85, 0.5], [1, 0]],
+    sizeOverLifetime: [[0, 0.6], [0.1, 1.15], [0.25, 1], [0.55, 0.8], [0.75, 0.45], [1, 0]],
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 8 },
   })),
 ];
