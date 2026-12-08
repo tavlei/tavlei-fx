@@ -1,14 +1,15 @@
-// aura/steam, realistic (defensive, a seamless loop): a heated body venting thin steam from both shoulders and high on
-// the back. Each vent breathes a soft, denser breath of vapour at the mouth that feeds a loose column of pre-lit plume puffs
-// (textures/procedural/smoke_plume.png, played once over each puff's life, so every puff grows, boils and frays) that
-// rises, leans outward, shears downwind and thins away, wrapped in faint soft mist that blurs the silhouette. The clip's
-// brightness picks a lit steam ramp (shaded slate undersides, pale lit tops; never flat white), depth-faded. Once per loop each vent in turn hisses (a fatter run of
-// faster puffs). Element look: fire tints the steam warm grey, adds a dull heat glow on the shoulders and a few embers
-// that ride the steam and wink out; water keeps it cool blue-grey and spits condensation droplets that arc down under
-// gravity and settle on the ground. One subtle heat-haze quad shimmers over the upper body; a faint light breathes.
-// Loop: steady carrier rates, hisses repeat every period, and a one-step intro drops prewarmed puffs along each column
-// (each on its own clip frame and size for its age), so frame 1 already shows the standing columns. Numbers are art,
-// tuned by eye on the renders; none is a target.
+// aura/steam, realistic (defensive, a seamless loop): a heated body venting steam. Five vents over the body (both
+// shoulders, the upper back, a hip and a thigh, from knee to shoulder height) each breathe a steady run of generated
+// smoke puffs (Kandinsky 6 Lite, textures/flipbooks/k6lite/smoke_puff_r6_s802.png, as in environment_loop/steam_vent),
+// played once over each puff's life, so every puff swells, boils and fades. Each puff is two layers: a darker shaded
+// body (its underside; keeps the steam readable on a light background) and a smaller pale lit cap that rises a touch
+// faster and rides its top. The puffs rise fast (buoyant, leaning a little each way), grow and fade quickly, so the
+// columns read as rising wisps; faint soft mist blurs their outline. Once per loop each vent in turn hisses (a faster,
+// fatter run). Element look: fire tints the steam warm grey, adds a dull heat glow on the shoulders and a few embers
+// that ride the steam and wink out; water keeps it cool blue-grey. One subtle heat-haze quad shimmers over the upper
+// body; a faint light breathes. Loop: steady carrier rates, hisses repeat every period, and a one-step intro drops
+// prewarmed puffs along each column (each on its own clip frame, size and fade for its age), so frame 1 already shows
+// the standing columns. Numbers are art, tuned by eye on the renders; none is a target.
 import { carry, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
@@ -17,16 +18,17 @@ const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.m
 const W = '#ffffff';
 const white = (...keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: W, a }));
 const hidden: Gradient = g([0, '#000000', 0], [1, '#000000', 0]);
-const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
+const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as const;
 
-/** Plume brightness -> steam: shaded undersides mid-dark, lit tops pale but not white (steam is the one light smoke,
- * still lit). Water keeps a cool blue-grey, fire a warm grey (desaturated, so it stays steam, not soot). */
+/** Puff brightness -> the shaded steam body (mid-dark, so the steam still reads on a light background). Water keeps a
+ * cool blue-grey, fire a warm grey (desaturated, so it stays steam, not soot). */
 const STEAM_WATER: Gradient = g([0, '#1c2530', 1], [0.35, '#33404c', 1], [0.7, '#4e5c6c', 1], [1, '#6c7c8e', 1]);
 const STEAM_FIRE: Gradient = g([0, '#221f1d', 1], [0.35, '#3c3733', 1], [0.7, '#58514c', 1], [1, '#78706a', 1]);
+/** The lit caps: the same clip on the steam_vent core ramp (lit tops pale, folds slate), depth-faded. */
+const TOP_WATER: Gradient = g([0, '#34424f', 1], [0.45, '#5d7184', 1], [0.8, '#9db1c2', 1], [1, '#d6e2eb', 1]);
+const TOP_FIRE: Gradient = g([0, '#423b37', 1], [0.45, '#6e6660', 1], [0.8, '#b2aaa2', 1], [1, '#e6e0da', 1]);
 /** Embers: a bright core cooling to a dark warm body, alpha blended so they read on the light sheet too. */
 const EMBER: Gradient = g([0, '#ffd890', 0], [0.06, '#ffd890', 1], [0.18, '#e07a30', 1], [0.5, '#a23c14', 1], [0.85, '#5a1e0c', 1], [1, '#3a140a', 0]);
-/** Droplets: a pale glint at the vent, then a darker blue body (reads on light), fading as they settle. */
-const DROP: Gradient = g([0, '#d4ecfa', 0], [0.05, '#d4ecfa', 0.9], [0.2, '#5c94c4', 0.9], [0.8, '#2a5a8a', 0.8], [1, '#2a5a8a', 0]);
 
 const INTRO = 0.05;
 const PERIOD = 3.0;
@@ -52,22 +54,29 @@ const carrier = (id: string, at: Vec3, o: Partial<Emitter>, subs: string[]): Emi
 /** A steady carrier in three copies: intro (one step, nothing fires), loop, outro (keeps the loop rate and bursts). */
 const steady = (e: Emitter): Emitter[] => [e, { ...e, id: `${e.id}_outro`, phase: 'outro', loop: false }];
 
-type Vent = { id: string; at: Vec3; dir: Vec3; rate: number; hiss: number; rot: number; bits: number };
-/** Vent mouths (local to the waist anchor) and the way their steam leaves; `hiss` = blow-off time in the period. */
+type Vent = { id: string; at: Vec3; dir: Vec3; rate: number; hiss: number; bits: number };
+/** Vent points over the whole heated body (local to the anchor, which sits at the waist, 1 m up; the body spans about
+ * -0.9..+0.6): shoulders, upper back, hips and a thigh, so the steam rises off the body from knee to shoulder height.
+ * `hiss` = blow-off time in the period. Mostly straight up, each leaning a little its own way. */
 const VENTS: Vent[] = [
-  { id: 'r', at: [0.19, 0.44, -0.02], dir: [0.24, 0.44, -0.04], rate: 1.4, hiss: 0.35, rot: 10, bits: 1.1 },
-  { id: 'b', at: [-0.04, 0.3, -0.24], dir: [-0.06, 0.5, -0.14], rate: 1.1, hiss: 1.35, rot: -20, bits: 0.7 },
-  { id: 'l', at: [-0.19, 0.44, -0.02], dir: [-0.24, 0.42, -0.04], rate: 1.4, hiss: 2.3, rot: 35, bits: 1.35 },
+  { id: 'r', at: [0.2, 0.42, 0], dir: [0.1, 0.72, -0.02], rate: 1.5, hiss: 0.35, bits: 0.8 },
+  { id: 'b', at: [-0.04, 0.2, -0.22], dir: [-0.05, 0.76, -0.06], rate: 1.3, hiss: 1.35, bits: 0.5 },
+  { id: 'l', at: [-0.2, 0.42, 0], dir: [-0.12, 0.7, -0.02], rate: 1.5, hiss: 2.3, bits: 0.9 },
+  { id: 'hr', at: [0.24, -0.25, 0.05], dir: [0.06, 0.74, 0], rate: 1.1, hiss: 0.9, bits: 0 },
+  { id: 'hl', at: [-0.18, -0.55, 0.04], dir: [-0.04, 0.72, 0], rate: 0.9, hiss: 1.9, bits: 0 },
 ];
 /** A light breeze shears every column the same way (no mirror symmetry). */
-const WIND: Vec3 = [0.1, 0.02, 0];
+const WIND: Vec3 = [0.1, 0, 0];
 const add = (a: Vec3, b: Vec3, k = 1): Vec3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 
-const PUFF_LIFE: [number, number] = [1.8, 2.2];
-const PUFF_SIZE: Curve = [[0, 0.25], [0.3, 0.7], [1, 1.6]];
-const PUFF_ALPHA = 0.36;
-const PS: [number, number] = [0.85, 1.05];
-const puffColor = (a: number) => white([0, 0], [0.08, a], [0.5, 0.8 * a], [1, 0]);
+const PUFF_LIFE: [number, number] = [1.1, 1.35];
+const PUFF_SIZE: Curve = [[0, 0.45], [0.3, 0.9], [1, 1.7]];
+/** Body: the shaded, darker mass of a puff (alpha). Top: a paler, smaller lit cap riding its upper half. */
+const BODY_ALPHA = 0.34;
+const TOP_ALPHA = 0.45;
+const PS: [number, number] = [0.72, 0.88];
+/** Fast in, slow middle, fast fade: plumes thin out as they rise. */
+const puffColor = (a: number) => white([0, 0], [0.08, a], [0.4, 0.75 * a], [0.75, 0.25 * a], [1, 0]);
 const SHEET = { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 } as const;
 
 /** Curve value at `x`, and its tail from `f` on re-timed to 0..1 and scaled to start at 1. */
@@ -83,92 +92,83 @@ const tail = (c: Curve, f: number): Curve => {
   const s = at(c, f);
   return [[0, 1], ...c.filter(([t]) => t > f).map(([t, v]): [number, number] => [(t - f) / (1 - f), v / s])];
 };
-
-const alphaAt = (gr: Gradient, x: number) => at(gr.map((k): [number, number] => [k.t, k.a]), x);
+/** The tail of a white alpha gradient from `f` on, re-timed to 0..1. */
+const tailAlpha = (gr: Gradient, f: number): Gradient => {
+  const pts = gr.map((k): [number, number] => [k.t, k.a]);
+  return white([0, at(pts, f)], ...pts.filter(([t]) => t > f).map(([t, a]): [number, number] => [(t - f) / (1 - f), a]));
+};
 
 function vent(v: Vent, el: El): Emitter[] {
   const sfx = `${v.id}_${el[0]}`;
-  const MIST = { fire: '#6a625c', water: '#5e6e80' };
-  const material = el === 'fire' ? 'steam_fire' : 'steam_water';
+  const MIST = { fire: '#746c66', water: '#647486' };
   const vel = add(v.dir, WIND);
-  const puff: Emitter = {
-    id: `puff_${sfx}`, sub: true, anchor: 'source', loop: false, maxParticles: 12, rate: 0, bursts: [{ time: 0, count: 1 }],
+  const n = VENTS.indexOf(v);
+  const body: Emitter = {
+    id: `body_${sfx}`, sub: true, anchor: 'source', loop: false, maxParticles: 8, rate: 0, bursts: [{ time: 0, count: 1 }],
     lifetime: PUFF_LIFE, speed: [0, 0.08], size: PS, rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.04 }, space: 'world', velocity: vel, gravity: -0.06,
-    noise: { strength: 0.14, frequency: 0.6, scrollSpeed: 0.3, octaves: 2 },
-    colorOverLifetime: puffColor(PUFF_ALPHA), sizeOverLifetime: PUFF_SIZE, textureSheet: SHEET,
-    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material },
+    shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: vel, gravity: -0.15,
+    noise: { strength: 0.16, frequency: 0.7, scrollSpeed: 0.35, octaves: 2 },
+    colorOverLifetime: puffColor(BODY_ALPHA), sizeOverLifetime: PUFF_SIZE, textureSheet: SHEET,
+    render: { mode: 'billboard', texture: PUFF, blend: 'alpha', intensity: 1, material: `steam_${el}` },
   };
-  // The jet: a soft, denser breath of vapour at the mouth (no clip, so no beads), swallowed by the column.
-  const JET = { fire: '#8a827c', water: '#7c8c9c' }[el];
-  const jet: Emitter = {
-    ...puff, id: `jet_${sfx}`, maxParticles: 10, lifetime: [0.5, 0.65], size: [0.26, 0.32], speed: [0, 0.05], rotation: [0, 360],
-    velocity: add(v.dir, v.dir, 0.8), gravity: 0, noise: undefined, textureSheet: undefined,
-    colorOverLifetime: g([0, JET, 0], [0.15, JET, 0.16], [0.6, JET, 0.1], [1, JET, 0]), sizeOverLifetime: [[0, 0.5], [1, 1.8]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'mist', order: -1 },
+  // The lit cap: a little smaller and paler, rising a touch faster so it rides the top of the body (inside the body's outline).
+  const top: Emitter = {
+    ...body, id: `top_${sfx}`, size: [PS[0] * 0.85, PS[1] * 0.85], velocity: add(vel, [0, 0.1, 0]),
+    colorOverLifetime: puffColor(TOP_ALPHA), render: { ...body.render, material: `steam_top_${el}` },
   };
-  // The hiss: a fatter run of faster puffs once per period.
-  const hiss: Emitter = {
-    ...puff, id: `hiss_${sfx}`, maxParticles: 6, lifetime: [1.5, 1.8], size: [0.95, 1.1],
-    velocity: add(v.dir, add(v.dir, WIND), 0.7), colorOverLifetime: puffColor(0.24), sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1.8]],
-  };
+  // The hiss: a fatter, faster run of puffs once per period.
+  const hissK = { lifetime: [1.1, 1.3] as [number, number], velocity: add(vel, v.dir, 0.6) };
+  const hiss: Emitter = { ...body, id: `hiss_${sfx}`, maxParticles: 4, ...hissK, size: [PS[0] * 1.2, PS[1] * 1.2] };
+  const hissTop: Emitter = { ...top, id: `hisstop_${sfx}`, maxParticles: 4, ...hissK, velocity: add(hissK.velocity, [0, 0.1, 0]), size: [PS[0] * 0.85, PS[1] * 0.85] };
   // Mist: soft, faint vapour around each column that blurs its silhouette (no clip, no bumps).
   const mist: Emitter = {
-    ...puff, id: `mist_${sfx}`, maxParticles: 8, lifetime: [2.2, 2.6], size: [0.6, 0.75], textureSheet: undefined,
+    ...body, id: `mist_${sfx}`, maxParticles: 6, lifetime: [1.7, 2.0], size: [0.45, 0.55], textureSheet: undefined,
     velocity: add(vel, WIND, 0.5), noise: { strength: 0.2, frequency: 0.5, scrollSpeed: 0.3, octaves: 2 },
-    colorOverLifetime: g([0, MIST[el], 0], [0.2, MIST[el], 0.06], [0.6, MIST[el], 0.04], [1, MIST[el], 0]),
-    sizeOverLifetime: [[0, 0.6], [1, 2.2]],
+    colorOverLifetime: g([0, MIST[el], 0], [0.2, MIST[el], 0.12], [0.6, MIST[el], 0.07], [1, MIST[el], 0]),
+    sizeOverLifetime: [[0, 0.6], [1, 2.4]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'mist', order: -1 },
   };
-  // Prewarm: aged puffs along the column, each on the clip frame and size of its age.
+  // Prewarm: aged puffs (body + cap) along the column, each on the clip frame, size and fade of its age.
   const life = (PUFF_LIFE[0] + PUFF_LIFE[1]) / 2;
-  const ages = [0.25, 0.6, 0.95, 1.3, 1.6].map((a) => a + 0.06 * VENTS.indexOf(v));
+  const ages = [0.15, 0.4, 0.65, 0.85].map((a) => a + 0.04 * n);
   const pre = ages.flatMap((age, i): Emitter[] => {
     const f = age / life;
-    const id = `pre${i}_${sfx}`;
     const s = at(PUFF_SIZE, f);
-    const p: Emitter = {
-      ...puff, id, maxParticles: 1, lifetime: [Math.max(0.12, life * 0.9 - age), life - age],
-      size: [PS[0] * s, PS[1] * s], velocity: add(vel, [0, 0.06 * age, 0]), shape: { type: 'sphere', radius: 0.04 + 0.08 * f },
-      colorOverLifetime: white([0, alphaAt(puffColor(PUFF_ALPHA), f)], ...(f < 0.5 ? [[(0.5 - f) / (1 - f), 0.8 * PUFF_ALPHA] as [number, number]] : []), [1, 0]),
-      sizeOverLifetime: tail(PUFF_SIZE, f),
+    const aged = (src: Emitter, id: string, alpha: number, up: number): Emitter => ({
+      ...src, id, maxParticles: 1, lifetime: [Math.max(0.12, life * 0.92 - age), life - age],
+      size: [(src.size as [number, number])[0] * s, (src.size as [number, number])[1] * s],
+      velocity: add(vel, [0, up + 0.15 * age, 0]), shape: { type: 'sphere', radius: 0.05 + 0.08 * f },
+      colorOverLifetime: tailAlpha(puffColor(alpha), f), sizeOverLifetime: tail(PUFF_SIZE, f),
       textureSheet: { ...SHEET, cycles: 1 - f, startFrame: [Math.floor(64 * f), Math.floor(64 * f)] },
-    };
+    });
+    const id = `pre${i}_${sfx}`;
     const off = add(v.at, vel, age);
-    off[1] += 0.03 * age * age; // buoyancy (gravity -0.06)
-    const m: Emitter = {
-      ...mist, id: `${id}_mist`, maxParticles: 1, lifetime: [Math.max(0.12, 2.2 - age), 2.4 - age], size: [0.6 * (0.6 + 1.6 * f), 0.75 * (0.6 + 1.6 * f)],
-      colorOverLifetime: g([0, MIST[el], 0.06], [1, MIST[el], 0]), sizeOverLifetime: [[0, 1], [1, 2.2 / (0.6 + 1.6 * f)]],
-    };
-    const seed = carrier(`${id}_seed`, off, { phase: 'intro', loop: false, maxParticles: 1, bursts: [{ time: 0, count: 1 }] }, [id, m.id]);
-    return [seed, p, m];
+    off[1] += 0.075 * age * age; // buoyancy (gravity -0.15)
+    const pb = aged(body, id, BODY_ALPHA, 0);
+    const pt = aged(top, `${id}_top`, TOP_ALPHA, 0.1);
+    const capOff: Vec3 = [0, 0.1 * age, 0];
+    const seed = carrier(`${id}_seed`, off, { phase: 'intro', loop: false, maxParticles: 1, bursts: [{ time: 0, count: 1 }] }, [pb.id]);
+    const seedTop = carrier(`${id}_seedtop`, add(off, capOff), { phase: 'intro', loop: false, maxParticles: 1, bursts: [{ time: 0, count: 1 }] }, [pt.id]);
+    return [seed, seedTop, pb, pt];
   });
   const seeds = [
-    carrier(`vent_${sfx}`, v.at, { rate: v.rate }, [puff.id]),
-    carrier(`mistseed_${sfx}`, v.at, { rate: 1.3 }, [mist.id]),
-    carrier(`jetseed_${sfx}`, v.at, { rate: 3 }, [jet.id]),
-    carrier(`hissseed_${sfx}`, v.at, { bursts: [0, 0.12, 0.26].map((t) => ({ time: v.hiss + t, count: 1 })), maxParticles: 3 }, [hiss.id]),
+    carrier(`vent_${sfx}`, v.at, { rate: v.rate }, [body.id, top.id]),
+    carrier(`mistseed_${sfx}`, v.at, { rate: 1.1 }, [mist.id]),
+    carrier(`hissseed_${sfx}`, v.at, { bursts: [0, 0.12, 0.26].map((t) => ({ time: v.hiss + t, count: 1 })), maxParticles: 3 }, [hiss.id, hissTop.id]),
   ].flatMap(steady);
-  // Fire: embers ride the steam and wink out. Water: condensation droplets spit out, arc down and settle.
-  const bits: Emitter =
-    el === 'fire'
-      ? {
-          id: `ember_${sfx}`, sub: true, anchor: 'source', loop: false, maxParticles: 6, rate: 0, bursts: [{ time: 0, count: 1 }],
-          lifetime: [0.9, 1.4], speed: [0.1, 0.25], size: [0.06, 0.08], shape: { type: 'sphere', radius: 0.05 }, space: 'world',
-          velocity: add(v.dir, WIND, 1.2), gravity: -0.15, noise: { strength: 0.6, frequency: 1.6, scrollSpeed: 0.6, octaves: 2 },
-          colorOverLifetime: EMBER,
-          render: { mode: 'stretched', stretch: 0.06, texture: 'spark', blend: 'alpha', intensity: 1.2, order: 1 },
-        }
-      : {
-          id: `drop_${sfx}`, sub: true, anchor: 'source', loop: false, maxParticles: 6, rate: 0, bursts: [{ time: 0, count: 1 }],
-          lifetime: [0.9, 1.1], speed: [0.15, 0.35], size: [0.03, 0.042], shape: { type: 'sphere', radius: 0.04 }, space: 'world',
-          velocity: [v.dir[0] * 1.6, 0.9, v.dir[2] * 2], gravity: 5,
-          collision: { plane: 'ground', bounce: 0.05, dampen: 0.9, lifetimeLoss: 0 },
-          colorOverLifetime: DROP, sizeOverLifetime: [[0, 0.5], [0.1, 1], [0.8, 1], [1, 0.6]],
-          render: { mode: 'stretched', stretch: 0.05, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
-        };
-  const bitSeed = steady(carrier(`bitseed_${sfx}`, v.at, { rate: v.bits * (el === 'fire' ? 1.3 : 1), maxParticles: 3 }, [bits.id]));
-  return [...seeds, ...bitSeed, ...pre, mist, puff, jet, hiss, bits].map((e) => only(el, e));
+  const out: Emitter[] = [...seeds, ...pre, mist, body, hiss, top, hissTop];
+  // Fire: a few embers ride the steam up off the shoulders and wink out.
+  if (el === 'fire' && v.bits > 0) {
+    const ember: Emitter = {
+      id: `ember_${sfx}`, sub: true, anchor: 'source', loop: false, maxParticles: 6, rate: 0, bursts: [{ time: 0, count: 1 }],
+      lifetime: [0.9, 1.3], speed: [0.1, 0.25], size: [0.06, 0.08], shape: { type: 'sphere', radius: 0.05 }, space: 'world',
+      velocity: add(v.dir, WIND, 0.3), gravity: -0.2, noise: { strength: 0.6, frequency: 1.6, scrollSpeed: 0.6, octaves: 2 },
+      colorOverLifetime: EMBER,
+      render: { mode: 'stretched', stretch: 0.06, texture: 'spark', blend: 'alpha', intensity: 1.2, order: 1 },
+    };
+    out.push(...steady(carrier(`bitseed_${sfx}`, v.at, { rate: v.bits, maxParticles: 3 }, [ember.id])), ember);
+  }
+  return out.map((e) => only(el, e));
 }
 
 // Fire: a dull heat glow over the shoulders and upper back, breathing as overlapping patches come and go.
@@ -203,7 +203,7 @@ const hazes: Emitter[] = [
 const emitters: Emitter[] = [
   ...glowSeeds,
   glow,
-  ...(['fire', 'water'] as El[]).flatMap((el) => [VENTS[1]!, VENTS[0]!, VENTS[2]!].flatMap((v) => vent(v, el))),
+  ...(['fire', 'water'] as El[]).flatMap((el) => [1, 4, 3, 0, 2].map((i) => VENTS[i]!).flatMap((v) => vent(v, el))),
   ...hazes,
 ];
 
@@ -228,8 +228,10 @@ export default defineEffect({
   defaultElement: 'water',
   elements: { fire: { gradients: ELEMENTS.fire }, water: { gradients: ELEMENTS.water } },
   materials: {
-    // The plume clip: its brightness picks a lit steam ramp (shaded undersides, pale tops); depth-faded.
+    // The puff clip: its brightness picks the shaded body ramp (steam_*) or the pale lit cap ramp (steam_top_*); depth-faded.
     steam_water: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: STEAM_WATER }, { node: 'soft', distance: 0.3 }] },
+    steam_top_water: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: TOP_WATER }, { node: 'soft', distance: 0.3 }] },
+    steam_top_fire: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: TOP_FIRE }, { node: 'soft', distance: 0.3 }] },
     steam_fire: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: STEAM_FIRE }, { node: 'soft', distance: 0.3 }] },
     // Heat glow: warped and ragged, no erosion.
     glow: { nodes: [
