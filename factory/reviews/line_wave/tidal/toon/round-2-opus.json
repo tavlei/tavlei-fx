@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:34:22.039Z",
+  "critic": "opus",
+  "fxHash": "82977d9a8cc1673936af5bd935af7fd67e1970d2ca49f4c2a0576c06708d7bc6",
+  "key": {
+    "id": "line_wave/tidal",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "line_wave/tidal",
+    "fixes": [
+      {
+        "change": "Fade or shrink the end ring and pool decal over frames 10-11 (lower value and alpha toward ~0) instead of holding full dark-blue strength in frame 11 and vanishing in frame 12; also hand the crest off to the crash over 1-2 frames rather than deleting it between frames 7 and 8.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Add a 1-2 frame near-white flash/splash core at the crash point in frame 8, so the highest value moves from the crest to the contact point and the hit has weight; shorten the frames 5-7 hold of the identical crest shape slightly.",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      },
+      {
+        "change": "Make the wave body read as water, not smoke: replace the stacked round cloud puffs in the rising column with a tapered curling sheet or teardrop lobes that lean into the crest, and keep puffs only for the foam/spray.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Telegraph ring (1), growing wave with a white crescent crest (3-7), crash (8-9) and pool with ring (10-11) read clearly on both backgrounds, but the body is a stack of identical round puffs that reads as smoke more than water (5-7), and the brightest value stays on the crest while the crash itself has no flash (8-9). The crest disappears in one frame between 7 and 8 while a large pale blob pops in (8), and the pool and ring sit at full strength in 11 then vanish in 12, a death pop. Palette (dark/mid/light blue, white crest, small teal sparkle accent) and hard-edged outlined bands are on-style throughout (1-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
