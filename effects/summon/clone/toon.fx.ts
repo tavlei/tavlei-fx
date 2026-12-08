@@ -4,7 +4,8 @@
 // popping around it. Impact: the silhouette flashes white, a six-ray flash bursts and two copies dash out left and right
 // as speed smears; each copy lands with a scale pop, a white outline flash (its outline band and a ring snapping out)
 // and a ground ring (water adds foam puffs and droplets, neutral adds sparks). Residue: the original sinks one value
-// band lower and shrinks away first; the copies hold, shimmer once, then swell and pop out one after the other.
+// band lower and exits first; the copies hold and shimmer. Exits: each figure steps a band down, its head sinks onto
+// its body while both shrink in steps, and a small ring puffs out; left copy first, right one a beat later.
 // Light-background read: alpha-blended flat bands with a dark element outline. Numbers are art, tuned by eye.
 import { carry, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
@@ -38,7 +39,7 @@ const subs = (...ids: string[]) => ids.map((emitter) => ({ trigger: 'death' as c
 
 const SPLIT = 0.42; // the copies split off (impact start)
 const SEED = 0.05; // hidden carrier that places the original's lobes
-const DASH = 0.09; // the copies' dash
+const DASH = 0.07; // the copies' dash
 const X = 1.1; // copies land this far left and right
 const BODY_Y = 0.55;
 const HEAD_Y = 1.2;
@@ -48,11 +49,24 @@ const OL = 0.18; // outline band width (added to the size)
 /** Seconds after the seed dies at which the original splits. */
 const SPLIT_AFTER = SPLIT - 0.04;
 
-/** Original: pops in, stays, sinks and pops out (life ORIG). */
-const ORIG = 1.05;
-const ORIG_POP: Curve = [[0, 0.45], [0.06, 1.2], [0.12, 0.94], [0.18, 1], [0.33, 1], [0.36, 1.12], [0.42, 0.96], [0.86, 0.94], [0.91, 1.06], [1, 0]];
-/** Copies: pop on landing with overshoot, hold with a slow swell, swell and pop out. */
-const COPY_POP: Curve = [[0, 0.35], [0.06, 1.25], [0.13, 0.9], [0.2, 1.03], [0.27, 1], [0.5, 1.04], [0.7, 0.99], [0.82, 1], [0.88, 1.1], [1, 0]];
+/** Smears leave the original this long after the split flash peaks. */
+const BEAT = 0.04;
+/** Exit: each figure's lobes are replaced by exit lobes that step one value band down, the head sinks onto the body
+ * and both shrink in steps over EXIT seconds, then a small ring puffs out where they met. */
+const EXIT = 0.34;
+const EXIT_CURVE: Curve = [[0, 1], [0.1, 1.08], [0.35, 0.8], [0.65, 0.55], [1, 0.22]];
+const POOF = 0.12;
+/** A curve written in seconds `[s, v]`, re-timed to a life of `life` seconds (holds the last value to the end). */
+const secs = (c: [number, number][], life: number): Curve => {
+  const r = c.filter(([t]) => t < life).map(([t, v]): [number, number] => [t / life, v]);
+  return [...r, [1, r[r.length - 1]![1]]];
+};
+/** Original (seconds after its seed fires): pops in, bumps at the split, holds, exits at ORIG_X. */
+const ORIG_X = 0.75;
+const ORIG_HOLD: [number, number][] = [[0, 0.45], [0.06, 1.2], [0.12, 0.94], [0.18, 1], [0.35, 1], [0.38, 1.12], [0.44, 0.96], [0.5, 1]];
+/** Copies (seconds after landing): pop with overshoot, hold with a slow swell, exit at COPY_X. */
+const COPY_X = 0.43;
+const COPY_HOLD: [number, number][] = [[0, 0.35], [0.03, 1.25], [0.065, 0.9], [0.1, 1.03], [0.135, 1], [0.3, 1.04]];
 
 type Part = 'body' | 'head';
 const LOBE: Record<Part, { y: number; size: number }> = { body: { y: BODY_Y, size: BODY }, head: { y: HEAD_Y, size: HEAD } };
@@ -62,9 +76,10 @@ const build = ({ p, ol, flavor }: Look): Emitter[] => {
   const only = (f: Look['flavor'], g: Gradient) => (flavor === f ? g : hidden(p[3]));
 
   /** Three bands of one lobe: outline disc (order 0), body disc (order 1), crescent rim light (order 2). */
-  const lobe = (id: string, part: Part, life: number | [number, number], curve: Curve, g: { ol: Gradient; body: Gradient; rim: Gradient }, burst = 0): Emitter[] => {
+  type G = { ol: Gradient; body: Gradient; rim: Gradient };
+  const lobe = (id: string, part: Part, life: number, curve: Curve, g: G, burst = 0, velocity: Vec3 = [0, 0, 0]): Emitter[] => {
     const s = LOBE[part].size;
-    const base = { lifetime: life, sizeOverLifetime: curve, bursts: [{ time: burst, count: 1 }], velocity: [0, 0, 0] as Vec3 };
+    const base = { lifetime: life, sizeOverLifetime: curve, bursts: [{ time: burst, count: 1 }], velocity };
     return [
       sub({ id: `${id}_ol`, size: s + OL, ...base, colorOverLifetime: g.ol, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 } }),
       sub({ id: `${id}_fill`, size: s, ...base, colorOverLifetime: g.body, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 1 } }),
@@ -72,25 +87,40 @@ const build = ({ p, ol, flavor }: Look): Emitter[] => {
     ];
   };
 
+  /** Hold lobes until `x`, then exit lobes (head sinks onto the body) and a puff ring at the body. */
+  const figure = (id: string, part: Part, x: number, hold: [number, number][], g: G, gx: G, start = 0): Emitter[] => [
+    ...lobe(id, part, x + 0.02 - start, secs(hold, x + 0.02 - start), g, start),
+    ...lobe(`${id}_x`, part, EXIT, EXIT_CURVE, gx, x, [0, (BODY_Y - LOBE[part].y) / EXIT, 0]),
+  ];
+  const poof = (id: string, at: number): Emitter[] => [
+    sub({
+      id: `${id}_ol`, lifetime: POOF, size: 1.02, bursts: [{ time: at, count: 1 }], velocity: [0, 0, 0],
+      colorOverLifetime: bandsAt([[0, ol, 1]]), sizeOverLifetime: [[0, 0.35], [0.4, 0.85], [1, 1]],
+      render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 3 },
+    }),
+    sub({
+      id, lifetime: POOF, size: 0.94, bursts: [{ time: at, count: 1 }], velocity: [0, 0, 0],
+      colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]), sizeOverLifetime: [[0, 0.35], [0.4, 0.85], [1, 1]],
+      render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 3 },
+    }),
+  ];
   // Original: brightens in steps, white at the split, then one band lower than the copies.
-  const fs = SPLIT_AFTER / ORIG; // life fraction of the split
+  const fs = SPLIT_AFTER / (ORIG_X + 0.02); // life fraction of the split
   const orig = {
     ol: bandsAt([[0, ol, 1]]),
     body: bandsAt([[0, p[1], 1], [0.16, p[2], 1], [fs - 0.03, p[4], 1], [fs + 0.07, p[1], 1]]),
     rim: bandsAt([[0, p[2], 1], [0.16, p[3], 1], [fs - 0.03, p[4], 1], [fs + 0.07, p[2], 1]]),
   };
+  const origX = { ol: bandsAt([[0, ol, 1]]), body: bandsAt([[0, p[1], 1]]), rim: bandsAt([[0, p[2], 1], [0.35, p[1], 1]]) };
   // Copies: white outline flash and a white body for a few frames, then mid body with a light rim (brightest parts).
   const copy = {
     ol: bandsAt([[0, ol, 1]]),
     body: bandsAt([[0, p[4], 1], [0.04, p[3], 1], [0.08, p[2], 1]]),
     rim: bandsAt([[0, p[4], 1], [0.1, p[3], 1]]),
   };
+  const copyX = { ol: bandsAt([[0, ol, 1]]), body: bandsAt([[0, p[2], 1], [0.35, p[1], 1]]), rim: bandsAt([[0, p[3], 1], [0.35, p[2], 1]]) };
 
   const sides: [string, number, number][] = [['l', -1, 0], ['r', 1, 0.05]]; // side, direction, exit delay
-  const copyLife = (part: Part, delay: number): [number, number] => {
-    const l = (part === 'body' ? 0.93 : 0.85) + delay;
-    return [l, l];
-  };
 
   const out: Emitter[] = [
     // ---- Anticipation: ground ring snaps open, charge rings pull in.
@@ -119,14 +149,16 @@ const build = ({ p, ol, flavor }: Look): Emitter[] => {
         id: `seed_${part}`, phase: 'anticipation', lifetime: SEED, size: 0.01, velocity: carry([0, LOBE[part].y, 0], SEED),
         colorOverLifetime: hidden(p[2]),
         subEmitters: subs(
-          `orig_${part}_ol`, `orig_${part}_fill`, `orig_${part}_rim`, `dash_l_${part}`, `dash_r_${part}`,
-          ...(part === 'body' ? ['flash', 'flash_back', 'shimmer_drop', 'shimmer_star'] : []),
+          `orig_${part}_ol`, `orig_${part}_fill`, `orig_${part}_rim`, `orig_${part}_x_ol`, `orig_${part}_x_fill`, `orig_${part}_x_rim`,
+          `dash_l_${part}`, `dash_r_${part}`,
+          ...(part === 'body' ? ['flash', 'flash_back', 'shimmer_drop', 'shimmer_star', 'orig_poof_ol', 'orig_poof'] : []),
         ),
         render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
       }),
     ),
-    ...lobe('orig_body', 'body', ORIG, ORIG_POP, orig),
-    ...lobe('orig_head', 'head', ORIG - 0.08, ORIG_POP, orig, 0.02),
+    ...figure('orig_body', 'body', ORIG_X, ORIG_HOLD, orig, origX),
+    ...figure('orig_head', 'head', ORIG_X, ORIG_HOLD, orig, origX, 0.02),
+    ...poof('orig_poof', ORIG_X + EXIT - 0.02),
     // Shimmer around the original while it charges (water droplets / neutral stars), popping in steps.
     sub({
       id: 'shimmer_drop', lifetime: [0.22, 0.28], size: [0.13, 0.17], maxParticles: 12, speed: [0.2, 0.4],
@@ -146,16 +178,16 @@ const build = ({ p, ol, flavor }: Look): Emitter[] => {
     }),
     // ---- Impact: the split flash on the original.
     sub({
-      id: 'flash_back', lifetime: 0.15, size: 2.1, rotation: 12, bursts: [{ time: SPLIT_AFTER - 0.03, count: 1 }],
+      id: 'flash_back', lifetime: 0.11, size: 1.75, rotation: 12, bursts: [{ time: SPLIT_AFTER - 0.02, count: 1 }],
       colorOverLifetime: bandsAt([[0, p[1], 1]]),
       sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.4]],
-      render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
+      render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: -1 },
     }),
     sub({
-      id: 'flash', lifetime: 0.12, size: 1.6, rotation: 12, bursts: [{ time: SPLIT_AFTER - 0.03, count: 1 }],
+      id: 'flash', lifetime: 0.1, size: 1.35, rotation: 12, bursts: [{ time: SPLIT_AFTER - 0.02, count: 1 }],
       colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.5, p[4], 1]]),
       sizeOverLifetime: [[0, 0.5], [0.3, 1.1], [1, 0.4]],
-      render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 3 },
+      render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: -1 },
     }),
     em({
       id: 'burst_ring_ol', phase: 'impact', lifetime: 0.26, size: 2.95, space: 'local',
@@ -174,25 +206,28 @@ const build = ({ p, ol, flavor }: Look): Emitter[] => {
   for (const [side, dir, delay] of sides) {
     // Dash: a visible speed smear per lobe leaves the original; a hidden carrier per lobe lands the copy's bands.
     for (const part of ['body', 'head'] as Part[]) {
-      const at = SPLIT_AFTER + (part === 'head' ? 0.02 : 0);
+      const at = SPLIT_AFTER + BEAT + (part === 'head' ? 0.02 : 0);
       out.push(
         sub({
           id: `dash_${side}_${part}`, lifetime: DASH, size: LOBE[part].size * 0.8, bursts: [{ time: at, count: 1 }],
           velocity: carry([dir * X, 0, 0], DASH),
           colorOverLifetime: bandsAt([[0, p[3], 1], [0.5, p[2], 1]]),
-          render: { mode: 'stretched', stretch: 0.045, texture: 'streak', blend: 'alpha', intensity: 1, order: 4 },
+          render: { mode: 'stretched', stretch: 0.045, texture: 'streak', blend: 'alpha', intensity: 1 },
         }),
         em({
           id: `land_${side}_${part}`, phase: 'impact', lifetime: DASH, size: 0.01, bursts: [{ time: at - SPLIT_AFTER, count: 1 }],
           velocity: carry([dir * X, LOBE[part].y, 0], DASH),
           colorOverLifetime: hidden(p[2]),
           subEmitters: subs(`copy_${side}_${part}_ol`, `copy_${side}_${part}_fill`, `copy_${side}_${part}_rim`,
-            ...(part === 'body' ? [`pop_${side}_ol`, `pop_${side}`, `glint_${side}_drop`, `glint_${side}_star`] : [])),
+            `copy_${side}_${part}_x_ol`, `copy_${side}_${part}_x_fill`, `copy_${side}_${part}_x_rim`,
+            ...(part === 'body' ? [`pop_${side}_ol`, `pop_${side}`, `glint_${side}_drop`, `glint_${side}_star`, `poof_${side}_ol`, `poof_${side}`] : [])),
           render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
         }),
-        ...lobe(`copy_${side}_${part}`, part, copyLife(part, delay), COPY_POP, copy),
+        // The head lands 0.02 s after the body: it exits at the same moment.
+        ...figure(`copy_${side}_${part}`, part, COPY_X + delay - (part === 'head' ? 0.02 : 0), COPY_HOLD, copy, copyX),
       );
     }
+    out.push(...poof(`poof_${side}`, COPY_X + delay + EXIT - 0.02));
     // Outline flash: a ring snaps out of the landed copy.
     out.push(
       sub({
@@ -210,7 +245,7 @@ const build = ({ p, ol, flavor }: Look): Emitter[] => {
       // Hold shimmer: one beat of glints on the copy (water droplets / neutral stars).
       sub({
         id: `glint_${side}_drop`, lifetime: [0.24, 0.3], size: [0.12, 0.16], maxParticles: 16, speed: [0.2, 0.4],
-        bursts: [{ time: 0.3, count: 4 }, { time: 0.42 + delay, count: 3 }, { time: 0.56 + delay, count: 3 }],
+        bursts: [{ time: 0.3, count: 4 }, { time: 0.4 + delay, count: 3 }],
         shape: { type: 'sphere', radius: 0.55 }, velocity: [0, 1.1, 0],
         colorOverLifetime: only('water', bandsAt([[0, p[4], 1], [0.4, p[3], 1]])),
         sizeOverLifetime: [[0, 0.3], [0.2, 1.2], [0.4, 1], [0.8, 0.9], [1, 0]],
@@ -218,7 +253,7 @@ const build = ({ p, ol, flavor }: Look): Emitter[] => {
       }),
       sub({
         id: `glint_${side}_star`, lifetime: [0.24, 0.3], size: [0.2, 0.26], maxParticles: 16, speed: [0.1, 0.3],
-        bursts: [{ time: 0.3, count: 4 }, { time: 0.42 + delay, count: 3 }, { time: 0.56 + delay, count: 3 }],
+        bursts: [{ time: 0.3, count: 4 }, { time: 0.4 + delay, count: 3 }],
         shape: { type: 'sphere', radius: 0.55 }, velocity: [0, 0.8, 0], rotation: [-20, 20],
         colorOverLifetime: only('neutral', bandsAt([[0, p[4], 1], [0.4, p[3], 1]])),
         sizeOverLifetime: [[0, 0.3], [0.2, 1.2], [0.4, 1], [0.8, 0.9], [1, 0]],
@@ -227,13 +262,13 @@ const build = ({ p, ol, flavor }: Look): Emitter[] => {
       // Ground: a hidden carrier runs along the floor under the dash and lands the ground ring and splash.
       em({
         id: `ground_${side}`, phase: 'impact', lifetime: DASH, size: 0.01, velocity: carry([dir * X, 0, 0], DASH),
-        bursts: [{ time: 0, count: 1 }],
+        bursts: [{ time: BEAT, count: 1 }],
         colorOverLifetime: hidden(p[2]),
         subEmitters: subs(`ring_${side}_ol`, `ring_${side}`, `foam_${side}`, `drops_${side}`, `sparks_${side}`),
         render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
       }),
       sub({
-        id: `ring_${side}_ol`, lifetime: 0.29, size: 1.95, velocity: [0, 0, 0],
+        id: `ring_${side}_ol`, lifetime: 0.28, size: 1.95, velocity: [0, 0, 0],
         colorOverLifetime: bandsAt([[0, ol, 1]]),
         sizeOverLifetime: [[0, 0.35], [0.3, 0.9], [1, 1]],
         render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
