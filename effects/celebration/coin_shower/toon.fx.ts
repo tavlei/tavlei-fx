@@ -63,8 +63,8 @@ for (let j = 0; j < PAIRS; j++) {
       death: 1.3 + (((i * 7) % (PAIRS * 2)) / (PAIRS * 2)) * 0.28,
       size: rnd(0.24, 0.34),
       glint: i % 3 !== 1 ? rnd(0.2, 0.32) : null,
-      // One coin of each pair flips (each flipping coin costs three mesh batches on the web), the other shows its face.
-      spin: (j + (dir > 0 ? 1 : 0)) % 2 === 0 && j < PAIRS - 1 ? rnd(0, 5) : null,
+      // One coin of each of the first four pairs flips (each flipping coin costs three mesh batches on the web), the rest show their face.
+      spin: (j + (dir > 0 ? 1 : 0)) % 2 === 0 && j < 4 ? rnd(0, 5) : null,
     });
   }
 }
