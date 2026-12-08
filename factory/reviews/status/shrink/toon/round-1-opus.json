@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:12:02.918Z",
+  "critic": "opus",
+  "fxHash": "b0bb05496cc445764d7392916079efefe6385093a6b30e7cea2e713edb35d881",
+  "key": {
+    "id": "status/shrink",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/shrink",
+    "fixes": [
+      {
+        "change": "Make the loop rings read as shrinking: animate both rings contracting inward/downward each cycle (size from ~1.0 to ~0.6 with a stepped settle) instead of the near-static stacked figure-8 in frames 3-10, so the status meaning is legible at a glance.",
+        "criterion": "readability",
+        "layer": "ring"
+      },
+      {
+        "change": "Lower value and saturation of the expire/outro ring in frames 11-12 (pale pink outer band is currently the brightest ring on screen in frame 11) so outros sit below the loop rings; keep the brightest band only on the inner contracting ring.",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "Fade or stepped-dissolve the large outro ring over the last 2-3 frames instead of it being full-size and full-opacity in frame 11 and gone in frame 12; also lift smoke alpha on the light background so the frame 1-2 puffs do not wash out.",
+        "criterion": "technical",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Frames 3-10 show two stacked flat-banded ellipses forming a figure-8 that barely changes size, so the 'shrink' status does not read; the apply burst in frames 1-2 (white flash, lobed lavender puffs) is clean toon but the flash core and puffs nearly vanish on the light sheet (frames 1-2). The outro in frame 11 adds a large pale ring brighter than the loop rings, then everything is gone in frame 12, reading as a pop rather than a dissipation; sparks in frames 2-11 are few and tiny, adding little.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

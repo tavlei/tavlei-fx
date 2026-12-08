@@ -1,0 +1,72 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:12:20.612Z",
+  "critic": "opus",
+  "fxHash": "e3f0ec292b6468eb838e16b1367c8a6649785151a60fee23647c2c547f6ed0e8",
+  "key": {
+    "id": "weather/shooting_stars",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/shooting_stars",
+    "fixes": [
+      {
+        "change": "Give the head a warm near-white core (not pure white) with a saturated pale-yellow/cyan mid band and a darker outer band; put the same hue on the trail's head band so the whole effect is not achromatic grey (frames 2, 5, 8, 11).",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "The spawn moment shows a hollow ring offset from the head, forming a pin/dumbbell shape (frames 1, 4, 7, 10); center the spawn ring on the head, shrink its peak size to about 1.5x the head and kill it within 2 frames, or replace it with a 4-point star pop scaled up and settled.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Raise trail and head value contrast on light bg: add a 1-2 px dark outline band around the trail and darken the trail's outer band, since the white head and pale trail almost vanish on light (light frames 3, 6, 9).",
+        "criterion": "readability",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "The meteor streak reads clearly with hard edges and a neat outline in frames 2, 3, 5, 8 and 11, and the twinkle field dies off by frame 12, but the whole effect is grey/white with no dominant hue or accent. Spawn frames 1, 4, 7 and 10 show an off-centre hollow ring next to the head that reads as a dumbbell artefact rather than a scale pop, and the big pale disc in light frames 4 and 7 looks like an empty circle. On the light sheet the white core and pale trail lose most of their mass (light frames 3, 6, 9), leaving only the outline to carry the silhouette.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "all: primary still brightest when desaturated",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

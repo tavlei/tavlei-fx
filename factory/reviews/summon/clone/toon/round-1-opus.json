@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:12:20.924Z",
+  "critic": "opus",
+  "fxHash": "047cf6fe9c3c0e20f7364c78346d949c07325eb74f3271699499b255a857ac51",
+  "key": {
+    "id": "summon/clone",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "summon/clone",
+    "fixes": [
+      {
+        "change": "Give the original figure and both clones a death phase (stepped dissolve or scale-down with a small poof) instead of vanishing in one step: the centre figure is full-size in frame 8 and gone in frame 9, the right clone is full-size in frame 11 and gone in frame 12.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Keep head and body shells scaled together on exit: in frame 11 the left clone's head shrinks to a small detached dot floating above the body, which reads as a broken rig, not a toon shrink.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Simplify the hit frame: in frame 4 the star burst, a horizontal bar and the figure behind it overlap into a cluttered shape; drop or shorten the horizontal bar and let the star own the flash so the impact reads in one beat.",
+        "criterion": "timing_weight",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clear summon read: telegraph ring (1), figure rises with scale pop (2-3), white flash (4), bright twin portals spawn clones with banded puffs (5-6), and the near-white highlights sit on the portals at the hit (5), on both dark and light sheets and in the neutral tint. The exit is the weak part: the original pops out between frames 8 and 9 and the last clone between 11 and 12, and the left clone's head detaches as it shrinks (11), so the dissipation is abrupt instead of slow-out. Neutral is not worse than water; its light-bg peak (4) is thinner but still readable, and frame 4's flash is cluttered in both.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

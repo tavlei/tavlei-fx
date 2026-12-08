@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:12:21.847Z",
+  "critic": "opus",
+  "fxHash": "5a6ab848aee60d4220e9b6d9cc02bfce7760866bdb46656f1174f33880858149",
+  "key": {
+    "id": "splash/paint",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/paint",
+    "fixes": [
+      {
+        "change": "Make the ground ring radius monotonic: it grows in frames 3-4, collapses to a small spiked ring in frame 5, then regrows in 6-7; drop or delay the second ring wave so the outer ring keeps expanding and thins out instead of popping back.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Avoid the ring-to-solid-disc swap at frame 8 (ring band suddenly fills into a dark-rimmed disc); let the ring band thin and fade while the puddle lobes shrink, so dissipation reads as one slow-out instead of a shape change.",
+        "criterion": "timing_weight",
+        "layer": "linger"
+      },
+      {
+        "change": "Declutter frame 3: fewer/smaller droplet ellipses and lobed puffs stacked over the ring centre, or spread them outward, so the crown/ring silhouette reads at peak; raise the light inner band slightly so the contact point stays the highest value after the flash.",
+        "criterion": "readability",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clear anticipation (1), strong toon flash with star burst and scale pop (2), and a clean empty end (12), with flat 3-band blues that also read on light bg and in neutral (same issues, no element worse). The ring pulses non-monotonically (big in 4, small spiked in 5, big again in 6-7) and swaps into a solid disc at 8, which reads as popping. Frame 3 is cluttered with overlapping puffs and droplets over the ring, muddying the peak silhouette.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

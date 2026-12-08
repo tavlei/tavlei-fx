@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:24:27.291Z",
+  "critic": "opus",
+  "fxHash": "408227a041e5de859ab37256e5350fe4efab1405660faa2b616029e5e04ac69f",
+  "key": {
+    "id": "movement/wall_run",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/wall_run",
+    "fixes": [
+      {
+        "change": "Drop or shrink the dark-brown 4-point star spikes stacked behind every puff (frames 3-10): reduce size by about half and lower their opacity, or remove them so each footstep reads as one crescent plus one puff instead of crescent+star+puff+streak piled on one spot.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Offset the crescent from the puff it overlaps (spawn it behind/below the puff along the run direction) and shorten its life so crescents and puffs no longer merge into one blob in frames 4, 5, 7 and 8.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Wind element: raise the alpha or darken the pale crescent fill on the light background so the crescents do not vanish into the light rig (wind light sheet frames 2, 4, 8; coverage 2.91% light vs 4.79% dark).",
+        "criterion": "value_colour",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clean toon look with cream cores, tan/brown bands, dark outlines and a clear left-to-right run with a scale pop (frames 1-2) and staggered death (crescents/streaks gone by frame 10, puffs last, empty 11-12). Each footstep stacks crescent, dark star spikes, puff and streak on one spot, so silhouettes merge into a busy blob in frames 4, 5, 7 and 8, and the near-black spikes read as thorns rather than dust in frames 9-10. Wind (worst scored element) is close to earth but its pale crescents nearly disappear on the light sheet in frames 2, 4 and 8.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

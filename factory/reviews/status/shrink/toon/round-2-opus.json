@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:23:54.246Z",
+  "critic": "opus",
+  "fxHash": "6c0e8b8e63664b2d70202ad02fbae821cc9d18e002517e3a901675a268fbbae1",
+  "key": {
+    "id": "status/shrink",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/shrink",
+    "fixes": [
+      {
+        "change": "stop the crescents appearing only on alternate frames (present 3,5,7,9,10, gone 4,6,8): give them a continuous life/orbit across the hold, or fade in/out over several frames instead of blinking",
+        "criterion": "technical",
+        "layer": "crescents (orbiting moon pair)"
+      },
+      {
+        "change": "make the hold read as shrinking: rings should contract inward/downward toward the target (decreasing size or descending stack) instead of flipping between two near-identical poses that read as a static figure-8",
+        "criterion": "readability",
+        "layer": "rings (upper/lower stack)"
+      },
+      {
+        "change": "give one ring (the contact/lower ring) a lighter inner band and lower the value/saturation of the other ring and crescents so there is one focal point; now all rings sit at the same magenta value",
+        "criterion": "value_colour",
+        "layer": "rings"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Frames 3-11 alternate between two poses (crescents visible in 3,5,7,9,10, absent in 4,6,8), which reads as a flicker and the stacked rings form a static figure-8 that does not communicate shrinking. All rings share one magenta value with no focal point (5,7,10), though palette, hard bands and the flat lavender puffs (2,11) are on-style and the light sheet reads fine (1-11). Intro flash (1), burst (2) and collapse outro dimming to violet (11) then clear (12) are well staged.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits status role",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

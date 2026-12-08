@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:24:15.731Z",
+  "critic": "opus",
+  "fxHash": "f3711cc236aca3762a9e46585320d0cd8dfed72c54087e398bf97e897bbdc7b7",
+  "key": {
+    "id": "weather/spores",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/spores",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Nature reads as a clear ambient spore field with hard-banded motes (white-warm core, saturated green, darker outer ring), a dim dust layer and pale two-tone leaf slivers drifting at staggered sizes (frames 1, 4, 7, 11), and on the light sheet the motes and dark small dots keep their shape with only a soft pale halo around the large motes (frames 4, 7, 9). Poison is not worse than the default: lime discs with thin dark outlines plus small star sparkles that hold up on light (frames 2, 3, 9), though its lime/yellow-green discs come close to competing with the green ring motes (frames 1, 9). Leaves show a slight light-to-dark shading that is near the edge of a smooth gradient (frames 1, 7), and a few large motes in the middle frames sit at near-white values that are a touch bright for an ambient tier (frames 4, 7); no popping, clipping or loop jump visible (frames 1, 12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present (ambient loop, judged as motes swelling in and out across frames)",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits ambient weather",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

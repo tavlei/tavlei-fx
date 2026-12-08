@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:37:20.466Z",
+  "critic": "opus",
+  "fxHash": "731446c938c5abbba9a996d20bf43870b212b895853cea0917c2c070b964b3f7",
+  "key": {
+    "id": "movement/glide",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/glide",
+    "fixes": [
+      {
+        "change": "Kill streaks by shrinking their length to zero along the motion axis (or a stepped dissolve) instead of leaving tiny white/teal stubs and slivers (frames 5, 6, 10, 11); thicken the crescent outline shell so it stays unbroken on the light background (frames 2, 3, 8, 12).",
+        "criterion": "technical",
+        "layer": "streaks"
+      },
+      {
+        "change": "Group the streaks into 2-3 aligned flow lanes with a staggered spawn rhythm, so they read as one continuous airflow rather than scattered dashes in every frame (frames 2-12); give the crescents a brief scale overshoot on spawn for the toon pop.",
+        "criterion": "layering_richness",
+        "layer": "streaks"
+      },
+      {
+        "change": "Give the leaf one consistent mid-band colour on both faces, without the flat grey back face that reads muddy on light (frames 3, 6, 9, 12), and make it tumble along the streak direction so it carries the glide motion.",
+        "criterion": "timing_weight",
+        "layer": "leaf"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Wind streaks read clearly as teardrops with a white tip, cyan body and dark cap on both backgrounds (frames 2-12), but they pop out as tiny stubs and slivers (frames 5, 6, 10, 11) and the thin crescent outlines break up on light (frames 2, 3, 8, 12). The layout is scattered dashes with no clear flow lanes or spawn overshoot, so the loop feels evenly busy and has no glide rhythm (frames 4-12); frame 1 is also much sparser than the others. The leaf's grey back face goes muddy and desaturated on light (frames 3, 6, 9, 12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

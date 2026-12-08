@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:24:05.080Z",
+  "critic": "opus",
+  "fxHash": "81c5e7804fcdd4549895fa5d4e5fabcfd26f9746853af2d071e3aa25acadd51f",
+  "key": {
+    "id": "weather/shooting_stars",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/shooting_stars",
+    "fixes": [
+      {
+        "change": "At burnout the 4-point star overlaps a leftover elongated trail/head lobe on its right side, so the silhouette reads as a star-plus-blob (heart shape) instead of a clean star; end the trail/head (shorten its life or scale it to 0) before the star flash peaks, or centre the star on the head and drop the lobe.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "Remove the stray square/ring-shaped particle that appears away from the burst (a square on dark, a hollow ring on light); every spark should use the same 4-point star mask as the rest.",
+        "criterion": "technical",
+        "layer": "sparks"
+      },
+      {
+        "change": "The thin early-phase trail is a dark brown-orange line with a weak red tail tip that barely reads on dark; raise its mid-band value/saturation toward the fat-trail orange so the streak stays readable while it is thin.",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "A clear cel shooting star: white navy-outlined head, banded orange-yellow tapered trail, twinkling blue background stars and gold spark stars after burnout, readable on both backgrounds (frames 2, 3, 6, 9, 11 dark and light). The burnout flash stacks a 4-point star on a leftover elongated lobe, giving a muddy star-plus-blob shape (frames 4, 7, 10), and a stray square particle (a hollow ring on light) sits left of the burst in frame 10. The thin-trail phase is dim on dark, with a faint dark-orange line and a weak red tip (frames 2, 5, 8, 11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "one main shape per layer, no contradictory shapes stacked",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits (ambient weather stays modest)",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
