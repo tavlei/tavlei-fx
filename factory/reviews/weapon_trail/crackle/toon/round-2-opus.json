@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T16:47:09.615Z",
+  "critic": "opus",
+  "fxHash": "59defa28909a00dde86841475347870b49ae96514fa1642e17742c6837e8e9df",
+  "key": {
+    "id": "weapon_trail/crackle",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weapon_trail/crackle",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clear read: star anticipation (1-2), banded indigo crescent with dark outline sweeping an arc (4-8), big outlined star impact (9), then the crescent shrinks and sparks outlive it (10-11) and the frame ends clean (12), holding up on the light sheet too. The weakest part is the crackle bolt: its doubled zigzag tangles over the crescent like a scribble (4, 6, 7), and its edges look slightly feathered/grey rather than hard-cut (3, 8 light sheet). The small white cluster at the crescent tip in 8 competes a little with the impact star that follows in 9.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer; n/a)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

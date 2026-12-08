@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T16:47:26.904Z",
+  "critic": "opus",
+  "fxHash": "488fe341db71f50994d56754d169873a24b5b3a8c5f2f603b61ea183f5c0efc2",
+  "key": {
+    "id": "movement/hover",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/hover",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clean toon hover stack (near-white halo ring over a saturated indigo ground ring, crescents, star sparks, outlined lobed puffs) that reads on both backgrounds in every frame (1-12), with the halo brightest except where the ground puff cluster turns near-white and competes (8, 10). The loop pulse is uneven: frame 6 collapses to a small ground ring and a speck of puff between fuller frames 5 and 7, and the faded outer echo ring of the ground disc goes grey and washed on the light sheet (2, 7, 9, 11). The lightning element is only an indigo tint with no bolt or crackle accent (1-12); wind is about equal to the default, with streaks added (3, 6, 9).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T16:47:27.826Z",
+  "critic": "opus",
+  "fxHash": "f552c36eb6c836e48540faaa5b1fabd50d86c6dd4fa84547983b4390659c4368",
+  "key": {
+    "id": "cast/invoke",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cast/invoke",
+    "fixes": [
+      {
+        "change": "The dark charge ring pops on and off from frame to frame (on in 2, 4, 5, 7; gone in 3, 8, 10; swapped for a pale tight ring in 6, 9), which reads as strobing. Make each ring pulse spawn small at the core and scale out while its value and alpha step down over 2-3 frames, instead of appearing at full size and full value.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "After the release (star flash in 11), the ring in 12 is at full size, value and opacity, and frame 1 jumps straight to an empty scene. Give the release ring a lower-value, lower-alpha outro band and extend its life by 2-3 frames so it dissipates. Also give the bolt/stalk a scale-pop grow-in from the frame-1 teardrop instead of having it appear at full length in frame 2.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      },
+      {
+        "change": "On the light sheet, the pale lavender star sparks and the frame-1 anticipation teardrop nearly vanish (frames 1, 3, 4, 8). Raise their alpha, or add a darker indigo band, so they read on the light background.",
+        "criterion": "readability",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The cel read is clean: the zigzag bolt has three hard bands, the orb has a white core and an indigo rim, and the 4-point release star in 11 is a strong peak. But the channel phase (frames 2-10) strobes because the ring blinks on and off instead of pulsing, and the release in 11-12 does not dissipate before the loop restarts at frame 1. On light background the pale sparks and the frame-1 teardrop wash out (frames 1, 3, 4, 8); the nature element looks equivalent, with no worse issues (green stalk, leaf/dot sparks, same ring blinking in 2-10).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer present)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
