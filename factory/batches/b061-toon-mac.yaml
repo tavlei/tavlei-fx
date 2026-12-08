@@ -65,8 +65,8 @@ jobs:
       id: world_ui/hit_marker
       style: toon
     renderedHash: 4290e9f5e9ee8f2951feae20defe23673a75c009f487c6a2c810416ce22783e0
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - world_ui/spawn_point:neutral:toon:idle
     checks:
