@@ -118,8 +118,10 @@ const tail: Emitter[] = BANDS.map(([b, w], bi) => em({
 
 // The head: lands on a carrier once the shaft is out, kicks on every tick, lunges on the push, shrinks away last.
 const HEAD_AT = 0.24;
-const HEAD_LIFE = END - 0.02 - HEAD_AT;
-const headSol = sol(HEAD_AT, HEAD_LIFE, true, [[IMPACT + 0.05, 1], [IMPACT + 0.2, 0.8], [IMPACT + 0.36, 0.62], [END - 0.02, 0.2]]);
+/** The head is gone before the last sheet frame. */
+const HEAD_END = 2.2;
+const HEAD_LIFE = HEAD_END - HEAD_AT;
+const headSol = sol(HEAD_AT, HEAD_LIFE, true, [[IMPACT + 0.05, 1], [IMPACT + 0.15, 0.75], [IMPACT + 0.28, 0.5], [HEAD_END, 0.2]]);
 const head: Emitter[] = BANDS.map(([b], bi) => asSub(em({
   id: `head_${b}`, lifetime: HEAD_LIFE, size: R[b], sizeOverLifetime: headSol, ...tri(bi),
 })));
@@ -164,6 +166,7 @@ const look = (p: Palette): Record<string, Gradient> => {
     head_body: bandsAt([[0, p[1], 1], [(IMPACT + 0.1 - HEAD_AT) / HEAD_LIFE, DIM, 1]]),
     head_fill: bandsAt([[0, p[3], 1], [hf(TELEGRAPH), p[4], 1], [hf(TELEGRAPH + 0.12), p[3], 1]]),
     core: bandsAt([[0, p[4], 1]]),
+    kick_ring_back: bandsAt([[0, p[0], 1], [0.45, p[0], 0.85], [0.75, p[1], 0.6]]),
     kick_ring: bandsAt([[0, ACCENT, 0.9], [0.45, p[3], 0.6], [0.75, p[2], 0.3]]),
     kick: bandsAt([[0, ACCENT, 1], [0.5, p[3], 0.85], [0.8, p[2], 0.6]]),
     rush_back: bandsAt([[0, p[0], 0.95], [0.7, p[0], 0.6]]),
@@ -195,12 +198,17 @@ const emitters: Emitter[] = [
   carrier('core_go', 'telegraph', CORE_AT, HEAD_C + 0.12, ['core']), core,
   // The push: three triangles race down the arrow and past the tip, shrinking away (dark under light).
   ...(['rush_back', 'rush'] as const).map((id, i) => em({
-    id, phase: 'impact', lifetime: 0.32, maxParticles: 4, velocity: [8, 0, 0],
-    bursts: [{ time: 0, count: 1 }, { time: 0.05, count: 1 }, { time: 0.1, count: 1 }],
+    id, phase: 'impact', lifetime: 0.2, maxParticles: 4, velocity: [12.5, 0, 0],
+    bursts: [{ time: 0, count: 1 }, { time: 0.03, count: 1 }, { time: 0.06, count: 1 }],
     size: i ? 0.36 : 0.48, sizeOverLifetime: [[0, 0.5], [0.12, 1.25], [0.6, 1], [1, 0.2]], ...tri(i ? 6 : 5),
   })),
   // A ring and clean sparks kick out at the tip.
-  carrier('kick_go', 'impact', 0.08, TIP_X - 0.2, ['kick_ring', 'kick']),
+  carrier('kick_go', 'impact', 0.08, TIP_X - 0.2, ['kick_ring_back', 'kick_ring', 'kick']),
+  // A dark outer band under the ring, so it reads on light ground too.
+  asSub(em({
+    id: 'kick_ring_back', lifetime: 0.32, size: 1.1, sizeOverLifetime: [[0, 0.4], [0.3, 0.95], [1, 1.2]],
+    render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 5 },
+  })),
   asSub(em({
     id: 'kick_ring', lifetime: 0.32, size: 0.95, sizeOverLifetime: [[0, 0.4], [0.3, 0.95], [1, 1.2]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 5 },
