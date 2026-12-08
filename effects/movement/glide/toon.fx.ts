@@ -1,6 +1,6 @@
 // movement/glide, toon (wind; basic): the airflow round a gliding unit, seen from above (rigView elevated). The unit
 // glides along +X, so everything it sheds flows back along -X. Two dashed speed lines trail off the wingtips: blades with
-// a round head toward the tip, a new one every 0.12 s per tip that pops from small to an overshoot and settles, each a
+// a round head toward the tip, a new one every 0.16 s per tip (dashes never touch) that pops from small to an overshoot and settles, each a
 // near-white band at first stepping down to pale and mid teal inside a dark outline (the brightest value of the
 // effect). Two thinner, sparser airflow dashes run over the body one value band lower. Ahead of them a flat bow
 // crescent of air pops at the nose every 0.3 s, slides back and opens out. Wind flavour: small swirl curls pop off
@@ -73,11 +73,11 @@ const C = {
 // overshoot, settle) and its ink band is the same blade a third larger on the same centre (shows on every side). The
 // rig view looks along -Z, so world X is screen horizontal and the unrotated blades lie along the flight line.
 const STREAK_V = 3.4;
-const STREAK_LIFE = 0.32;
+const STREAK_LIFE = 0.4;
 const INK = 1.35;
-const STREAK_EVERY = 0.12;
+const STREAK_EVERY = 0.16;
 
-const POP: Curve = [[0, 0.4], [0.12, 1.3], [0.22, 1.3], [0.36, 1], [0.82, 1], [1, 0.55]];
+const POP: Curve = [[0, 0.4], [0.1, 1.3], [0.18, 1.3], [0.3, 1], [0.78, 1], [0.78, 0.8], [0.9, 0.8], [0.9, 0.55], [1, 0.55]];
 type Lane = { prefix: string; z: number; x: number; w: number; life: number; g: Gradient; order: number };
 const slivers = (side: 1 | -1, tag: string, phase: 'intro' | 'loop' | 'outro', loop: boolean, times: number[], lane: Lane): Emitter[] => {
   const ids = [`${lane.prefix}_back_${tag}`, `${lane.prefix}_${tag}`];
@@ -105,8 +105,8 @@ const FLOW: Lane = { prefix: 'flow', z: 0.3, x: -0.3, w: 0.28, life: 0.24, order
 // Bow crescents: air parting round the nose, sliding back along the body and opening out.
 const BOW_R = 0.42;
 const BOW_EVERY = 0.3;
-const BOW_LIFE = 0.48;
-const bowSize: Curve = [[0, 0.4], [0.12, 1.3], [0.26, 1], [0.7, 1.3], [0.88, 1.15], [1, 0.75]];
+const BOW_LIFE = 0.3;
+const bowSize: Curve = [[0, 0.4], [0.12, 1.35], [0.28, 1], [0.66, 1.08], [0.66, 0.85], [0.83, 0.85], [0.83, 0.6], [1, 0.6]];
 const bows = (tag: string, phase: 'intro' | 'loop', loop: boolean, times: number[]): Emitter[] => {
   const ids = [`bow_back_${tag}`, `bow_${tag}`];
   const base = {
@@ -127,7 +127,7 @@ const bows = (tag: string, phase: 'intro' | 'loop', loop: boolean, times: number
 
 // Swirl curls: a small flat curl pops off a wingtip, rolls back and outward, and shrinks away.
 const CURL_LIFE = 0.42;
-const curlSize: Curve = [[0, 0.5], [0.1, 1.25], [0.22, 1], [0.7, 0.9], [0.88, 0.55], [1, 0.2]];
+const curlSize: Curve = [[0, 0.4], [0.12, 1.35], [0.26, 1], [0.66, 1], [0.66, 0.8], [0.83, 0.8], [0.83, 0.6], [1, 0.6]];
 const curls = (tag: string, side: 1 | -1, phase: 'loop' | 'outro', loop: boolean, times: number[], spin: number): Emitter[] => {
   const ids = [`curl_back_${tag}`, `curl_${tag}`];
   const v: [number, number, number] = [-1.3, 0, side * 0.35];
@@ -154,9 +154,9 @@ const leaves = (tag: string, phase: 'loop' | 'outro', loop: boolean, spots: [tim
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     }),
     em({
-      id: `leaf_${tag}${i}`, sub: true, lifetime: 0.62, size: 0.2, rotation: 40 + i * 95, velocity: [-2.6, 0.25 - (i % 2) * 0.4, z * 0.4],
-      noise: { strength: 0.35, frequency: 1.5, scrollSpeed: 1, octaves: 1 },
-      colorOverLifetime: bandsAt([[0, C.mid, 1], [0.55, C.shade, 1]]),
+      id: `leaf_${tag}${i}`, sub: true, lifetime: 0.62, size: 0.4, rotation: 40 + i * 95, velocity: [-2.6, 0.25 - (i % 2) * 0.4, z * 0.4],
+      noise: { strength: 0.15, frequency: 1.5, scrollSpeed: 1, octaves: 1 },
+      colorOverLifetime: bandsAt([[0, C.hi, 1], [0.55, C.mid, 1]]),
       sizeOverLifetime: [[0, 0.3], [0.12, 1.2], [0.25, 1], [0.75, 0.9], [0.9, 0.55], [1, 0.2]],
       render: { mode: 'billboard', texture: LEAF, blend: 'alpha', intensity: 1, order: 7 },
     }),
@@ -171,19 +171,19 @@ const build = (): Emitter[] => [
   ...bows('l', 'loop', true, cadence(BOW_EVERY, 0.1)),
   ...slivers(1, 'a', 'loop', true, cadence(0.4, 0.12), FLOW),
   ...slivers(-1, 'b', 'loop', true, cadence(0.4, 0.32), FLOW),
-  ...slivers(1, 'ai', 'intro', false, [0, 0.12], TIP),
-  ...slivers(-1, 'bi', 'intro', false, [0.06], TIP),
-  ...slivers(1, 'a', 'loop', true, cadence(STREAK_EVERY, 0.04), TIP),
-  ...slivers(-1, 'b', 'loop', true, cadence(STREAK_EVERY, 0.1), TIP),
+  ...slivers(1, 'ai', 'intro', false, [0], TIP),
+  ...slivers(-1, 'bi', 'intro', false, [0.08], TIP),
+  ...slivers(1, 'a', 'loop', true, cadence(STREAK_EVERY, 0), TIP),
+  ...slivers(-1, 'b', 'loop', true, cadence(STREAK_EVERY, 0.08), TIP),
   // Outro: the streaks keep coming for a moment after the loop, then the trail runs out behind the unit.
-  ...slivers(1, 'ao', 'outro', false, [0.04, 0.16], TIP),
-  ...slivers(-1, 'bo', 'outro', false, [0.1, 0.22], TIP),
+  ...slivers(1, 'ao', 'outro', false, [0, 0.16], TIP),
+  ...slivers(-1, 'bo', 'outro', false, [0.08, 0.24], TIP),
   ...curls('a', 1, 'loop', true, cadence(0.6, 0.05), 150),
   ...curls('b', -1, 'loop', true, cadence(0.6, 0.35), 30),
   ...curls('oa', 1, 'outro', false, [0.02], 150),
   ...curls('ob', -1, 'outro', false, [0.1], 30),
-  ...leaves('l', 'loop', true, [[0.2, 0.35, 0.25], [1.0, -0.2, -0.35], [1.8, 0.15, 0.1]]),
-  ...leaves('o', 'outro', false, [[0.05, 0.25, -0.2]]),
+  ...leaves('l', 'loop', true, [[0.2, 0.1, 0.05], [1.0, -0.05, -0.12], [1.8, 0.05, 0.1]]),
+  ...leaves('o', 'outro', false, [[0.05, 0.05, -0.05]]),
 ];
 
 const emitters = build();
