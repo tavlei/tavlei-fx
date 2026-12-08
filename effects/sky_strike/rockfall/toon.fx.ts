@@ -19,6 +19,9 @@ type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml earth ramp, dark to light, and a lower-saturation dust ramp (dark, mid, light). */
 const P: Palette = ['#2a1c10', '#6b4a26', '#b0803c', '#dcc07a', '#f7ecc8'];
 const DUST = ['#6e5a42', '#a08a68', '#d2c19c'] as const;
+/** Impact dust sits a value band under the rocks: a darker mid and outline than the streak dust. */
+const DUST_MID = '#857055';
+const DUST_BACK = '#4e3e2e';
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle's life. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -140,6 +143,16 @@ const PEB_FALL = 0.4;
 
 const DUST_EXIT: Curve = [[0, 0.3], [0.15, 1.12], [0.3, 1], [0.78, 1], [0.8, 0.74], [0.95, 0.74], [1, 0]];
 
+/** Warning ring: pops in, holds, then closes in two steps onto the spot just before the hit (the shock ring that
+ * follows starts small and grows past it, so the two never sit at the same size). */
+const MARK_SIZE: Curve = [[0, 0.5], [0.1, 1.14], [0.18, 1], [0.66, 1], [0.67, 0.78], [0.84, 0.78], [0.85, 0.5], [1, 0.5]];
+/** Crunch carrier: an unseen hop that ends just in front of the landed rock (towards the camera) at the hit, so the
+ * crunch star spawned there draws over the rock instead of behind it. */
+const CRUNCH_AT: [number, number, number] = [0, 1.25, 0.6];
+const CRUNCH_HOP = 0.06;
+/** Start of the travel phase (s); the carrier's burst time is relative to it. */
+const TRAVEL_AT = 0.4;
+
 const emitters: Emitter[] = [
   // ---- Ground (order -1): shadow, warning ring, cracks, shock ring.
   em({
@@ -148,14 +161,14 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.12], [0.95, 1], [1, 1]], render: flat('disc'),
   }),
   em({
-    id: 'mark_back', phase: 'telegraph', lifetime: HIT + 0.02, size: 2.75,
+    id: 'mark_back', phase: 'telegraph', lifetime: HIT - 0.03, size: 2.75,
     colorOverLifetime: bandsAt([[0, P[0], 1]]),
-    sizeOverLifetime: [[0, 0.5], [0.1, 1.14], [0.18, 1], [1, 1]], render: flat('ring_hard'),
+    sizeOverLifetime: MARK_SIZE, render: flat('ring_hard'),
   }),
   em({
-    id: 'mark', phase: 'telegraph', lifetime: HIT + 0.02, size: 2.6,
+    id: 'mark', phase: 'telegraph', lifetime: HIT - 0.03, size: 2.6,
     colorOverLifetime: bandsAt([[0, P[2], 1], [0.6, P[3], 1]]),
-    sizeOverLifetime: [[0, 0.5], [0.1, 1.14], [0.18, 1], [1, 1]], render: flat('ring_hard'),
+    sizeOverLifetime: MARK_SIZE, render: flat('ring_hard'),
   }),
   em({
     id: 'cracks', phase: 'impact', lifetime: 1.55, size: 3.0, rotation: 0,
@@ -168,40 +181,40 @@ const emitters: Emitter[] = [
     sizeOverLifetime: [[0, 0.2], [0.05, 1.12], [0.09, 1], [0.84, 1], [0.85, 0.65], [0.96, 0.65], [1, 0]], render: flat('star'),
   }),
   em({
-    id: 'shock', phase: 'impact', lifetime: 0.34, size: 3.4,
+    id: 'shock', phase: 'impact', lifetime: 0.36, size: 4.4,
     colorOverLifetime: bandsAt([[0, P[3], 1], [0.4, P[2], 1], [0.75, P[1], 1]]),
-    sizeOverLifetime: [[0, 0.15], [0.3, 0.8], [1, 1]], render: flat('ring_hard'),
+    sizeOverLifetime: [[0, 0.12], [0.25, 0.72], [1, 1]], render: flat('ring_hard'),
   }),
   // ---- Order 0, back to front: dust (puffs), streaks, rocks (chips).
   em({
     id: 'cloud_back', phase: 'impact', lifetime: [1.25, 1.65], size: [1.05, 1.3], maxParticles: 8, rotation: [0, 360],
-    bursts: [{ time: 0.05, count: 6 }], shape: { type: 'sphere', radius: 0.45 }, speed: [0.1, 0.3], space: 'world', velocity: [0, 0.6, 0],
-    colorOverLifetime: FLAT(DUST[0]), sizeOverLifetime: DUST_EXIT, render: sprite('puff'),
+    bursts: [{ time: 0.05, count: 4 }], shape: { type: 'sphere', radius: 0.45 }, speed: [0.1, 0.3], space: 'world', velocity: [0, 0.6, 0],
+    colorOverLifetime: FLAT(DUST_BACK), sizeOverLifetime: DUST_EXIT, render: sprite('puff'),
   }),
   em({
     id: 'cloud', phase: 'impact', lifetime: [1.2, 1.6], size: [0.85, 1.05], maxParticles: 8, rotation: [0, 360],
-    bursts: [{ time: 0.05, count: 6 }], shape: { type: 'sphere', radius: 0.4 }, speed: [0.1, 0.3], space: 'world', velocity: [0, 0.6, 0],
-    colorOverLifetime: bandsAt([[0, DUST[2], 1], [0.5, DUST[1], 1]]), sizeOverLifetime: DUST_EXIT, render: sprite('puff'),
+    bursts: [{ time: 0.05, count: 4 }], shape: { type: 'sphere', radius: 0.4 }, speed: [0.1, 0.3], space: 'world', velocity: [0, 0.6, 0],
+    colorOverLifetime: bandsAt([[0, DUST[1], 1], [0.5, DUST_MID, 1]]), sizeOverLifetime: DUST_EXIT, render: sprite('puff'),
   }),
   em({
-    id: 'crown_back', phase: 'impact', lifetime: [0.42, 0.52], size: [0.7, 0.85], maxParticles: 12, rotation: [0, 360],
-    bursts: [{ time: 0, count: 10 }], shape: { type: 'cone', angle: 80, radius: 0.25 }, speed: [1.6, 2.2], space: 'world', velocity: [0, 0.3, 0],
-    colorOverLifetime: FLAT(DUST[0]), sizeOverLifetime: [[0, 0.35], [0.2, 1.15], [0.6, 1], [0.62, 0.7], [1, 0.3]], render: sprite('puff'),
+    id: 'crown_back', phase: 'impact', lifetime: [0.3, 0.36], size: [0.7, 0.85], maxParticles: 12, rotation: [0, 360],
+    bursts: [{ time: 0, count: 6 }], shape: { type: 'cone', angle: 80, radius: 0.25 }, speed: [1.6, 2.2], space: 'world', velocity: [0, 0.3, 0],
+    colorOverLifetime: FLAT(DUST_BACK), sizeOverLifetime: [[0, 0.35], [0.2, 1.15], [0.6, 1], [0.62, 0.7], [1, 0.3]], render: sprite('puff'),
   }),
   em({
-    id: 'crown', phase: 'impact', lifetime: [0.38, 0.48], size: [0.56, 0.7], maxParticles: 12, rotation: [0, 360],
-    bursts: [{ time: 0.01, count: 9 }], shape: { type: 'cone', angle: 80, radius: 0.22 }, speed: [1.5, 2.0], space: 'world', velocity: [0, 0.35, 0],
-    colorOverLifetime: bandsAt([[0, DUST[2], 1], [0.55, DUST[1], 1]]), sizeOverLifetime: [[0, 0.35], [0.2, 1.15], [0.6, 1], [0.62, 0.7], [1, 0.25]], render: sprite('puff'),
+    id: 'crown', phase: 'impact', lifetime: [0.27, 0.33], size: [0.56, 0.7], maxParticles: 12, rotation: [0, 360],
+    bursts: [{ time: 0.01, count: 5 }], shape: { type: 'cone', angle: 80, radius: 0.22 }, speed: [1.5, 2.0], space: 'world', velocity: [0, 0.35, 0],
+    colorOverLifetime: bandsAt([[0, DUST[1], 1], [0.55, DUST_MID, 1]]), sizeOverLifetime: [[0, 0.35], [0.2, 1.15], [0.6, 1], [0.62, 0.7], [1, 0.25]], render: sprite('puff'),
   }),
   em({
-    id: 'land_back', sub: true, lifetime: [0.4, 0.48], size: [0.5, 0.6], maxParticles: 20, rotation: [0, 360],
-    bursts: [{ time: 0, count: 4 }], shape: { type: 'cone', angle: 80, radius: 0.12 }, speed: [0.8, 1.2], space: 'world',
-    colorOverLifetime: FLAT(DUST[0]), sizeOverLifetime: [[0, 0.4], [0.2, 1.1], [0.6, 1], [0.62, 0.65], [1, 0.2]], render: sprite('puff'),
+    id: 'land_back', sub: true, lifetime: [0.28, 0.34], size: [0.5, 0.6], maxParticles: 20, rotation: [0, 360],
+    bursts: [{ time: 0, count: 3 }], shape: { type: 'cone', angle: 80, radius: 0.12 }, speed: [0.8, 1.2], space: 'world',
+    colorOverLifetime: FLAT(DUST_BACK), sizeOverLifetime: [[0, 0.4], [0.2, 1.1], [0.6, 1], [0.62, 0.65], [1, 0.2]], render: sprite('puff'),
   }),
   em({
-    id: 'land', sub: true, lifetime: [0.36, 0.44], size: [0.38, 0.46], maxParticles: 20, rotation: [0, 360],
-    bursts: [{ time: 0, count: 4 }], shape: { type: 'cone', angle: 80, radius: 0.1 }, speed: [0.7, 1.1], space: 'world',
-    colorOverLifetime: bandsAt([[0, DUST[2], 1], [0.5, DUST[1], 1]]), sizeOverLifetime: [[0, 0.4], [0.2, 1.1], [0.6, 1], [0.62, 0.65], [1, 0.2]], render: sprite('puff'),
+    id: 'land', sub: true, lifetime: [0.25, 0.31], size: [0.38, 0.46], maxParticles: 20, rotation: [0, 360],
+    bursts: [{ time: 0, count: 3 }], shape: { type: 'cone', angle: 80, radius: 0.1 }, speed: [0.7, 1.1], space: 'world',
+    colorOverLifetime: bandsAt([[0, DUST[1], 1], [0.5, DUST_MID, 1]]), sizeOverLifetime: [[0, 0.4], [0.2, 1.1], [0.6, 1], [0.62, 0.65], [1, 0.2]], render: sprite('puff'),
   }),
   em({
     id: 'peb_puff', sub: true, lifetime: [0.26, 0.32], size: [0.24, 0.3], maxParticles: 12, rotation: [0, 360],
@@ -223,11 +236,16 @@ const emitters: Emitter[] = [
   }),
   // ---- Order 1: the crunch star over its dark backing.
   em({
-    id: 'crunch_back', phase: 'impact', lifetime: 0.17, size: 2.45,
+    id: 'crunch_carrier', phase: 'travel', lifetime: CRUNCH_HOP, size: 0.01, maxParticles: 1, ...ballistic(...CRUNCH_AT, CRUNCH_HOP),
+    bursts: [{ time: HIT - CRUNCH_HOP - TRAVEL_AT, count: 1 }], colorOverLifetime: bandsAt([[0, P[0], 0]]), render: sprite('disc'),
+    subEmitters: [{ trigger: 'death', emitter: 'crunch_back' }, { trigger: 'death', emitter: 'crunch' }],
+  }),
+  em({
+    id: 'crunch_back', sub: true, space: 'world', lifetime: 0.17, size: 2.45,
     colorOverLifetime: FLAT(P[1]), sizeOverLifetime: [[0, 0.6], [0.25, 1.2], [0.6, 1], [1, 0.3]], render: sprite('star', 1),
   }),
   em({
-    id: 'crunch', phase: 'impact', lifetime: 0.17, size: 1.9,
+    id: 'crunch', sub: true, space: 'world', lifetime: 0.17, size: 1.9,
     colorOverLifetime: bandsAt([[0, '#ffffff', 1], [0.35, P[4], 1], [0.7, P[3], 1]]),
     sizeOverLifetime: [[0, 0.6], [0.25, 1.2], [0.6, 1], [1, 0.3]], render: sprite('star', 1),
   }),
@@ -242,8 +260,8 @@ export default defineEffect({
   duration: END,
   seed: 1,
   phases: [
-    { name: 'telegraph', start: 0, end: 0.4 },
-    { name: 'travel', start: 0.4, end: HIT },
+    { name: 'telegraph', start: 0, end: TRAVEL_AT },
+    { name: 'travel', start: TRAVEL_AT, end: HIT },
     { name: 'impact', start: HIT, end: 1.05 },
     { name: 'linger', start: 1.05, end: 1.75 },
     { name: 'dissipation', start: 1.75, end: END },
