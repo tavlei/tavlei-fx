@@ -24,7 +24,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 8.75% on light vs 9.49% on dark (need >=
+      - detail: "peak frame_05.png: coverage 10.40% on light vs 10.64% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -32,9 +32,9 @@ jobs:
     key:
       id: line_wave/tidal
       style: toon
-    renderedHash: 82977d9a8cc1673936af5bd935af7fd67e1970d2ca49f4c2a0576c06708d7bc6
+    renderedHash: 3c237438e81d21fb57aeff0adcdb0984ddbe6e6913879795a0703d18db36c6ab
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - status/doom:dark:toon:basic
     checks:
@@ -153,7 +153,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_08.png: coverage 8.09% on light vs 10.25% on dark (need >=
+      - detail: "peak frame_08.png: coverage 8.06% on light vs 10.26% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -161,9 +161,9 @@ jobs:
     key:
       id: telegraph/arrow
       style: toon
-    renderedHash: 18585f109a2b0ca995a17116a8b46512dd0e35615c0843c0f3a3fbe4ea763299
+    renderedHash: 1ff0c9753184408a19342c24a96d2cf462668e5c473f6d96960857933a973eee
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - telegraph/cross:neutral:toon:idle
     checks:
@@ -217,7 +217,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_01.png: coverage 24.04% on light vs 21.57% on dark (need >=
+      - detail: "peak frame_01.png: coverage 24.04% on light vs 21.48% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -225,9 +225,9 @@ jobs:
     key:
       id: telegraph/scatter
       style: toon
-    renderedHash: 518c87b0b36fcb8839b3384254a5c92ba7cd9c00d956b3a878eb56a6de9ea781
+    renderedHash: c239d8aec78f8531f5495ce3e3f979bb9680fe6180c764b4226de043b1689c9c
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - telegraph/square:neutral:toon:idle
     checks:
@@ -249,7 +249,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_00.png: coverage 36.36% on light vs 30.72% on dark (need >=
+      - detail: "peak frame_00.png: coverage 36.36% on light vs 32.15% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -257,9 +257,9 @@ jobs:
     key:
       id: telegraph/square
       style: toon
-    renderedHash: 21292290a50b38a306d88a3b49f224ec74fa2cf01300a002d86f08ed01eee98f
+    renderedHash: 09955451c3a0546e2890f13b11b07b76bffe0e82d840becdfa1d2a4782a5a966
     rounds: 2
-    state: briefed
+    state: critic
   - cells:
       - status/focus:neutral:toon:basic
     checks:
