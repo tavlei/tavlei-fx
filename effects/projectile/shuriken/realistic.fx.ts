@@ -1,8 +1,7 @@
 // projectile/shuriken, realistic (damage; physical, ice): a steel throwing star flung flat from `from` onto `to`.
 // Anticipation: a pale flick of air off the hand and two or three sparks off the edge. Travel: the star is a solid prop,
-// not a glow: a four-point steel blade (quad mesh tilted toward the camera, re-rolled to a new spin angle every spawn, so
-// two or three overlapping copies smear into a motion-blurred star) over a thin noise-torn blur disc of the same steel,
-// a warm (physical) or icy (ice) lit rim on its edges, a small hub glint and an occasional specular flare. Behind it a
+// not a glow: one cool grey four-point steel blade (quad mesh tilted toward the camera, re-rolled to a new spin angle
+// every step) over a thin dark noise-torn blur disc, and a thin specular glint that flicks along it as it turns into the light. Behind it a
 // short tapered streak (thin cool-grey body, hot inner line) and a faint continuous wake ribbon (dust for physical,
 // frost mist for ice) that widens and thins out. Physical
 // sheds a few hot metal sparks off its points; ice sheds frost glitter. Impact: the star bites the target: a small
@@ -30,9 +29,9 @@ const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
 
 /** Plume brightness -> dust (physical) or cold slate frost mist (ice): lit tops, shaded undersides, kept dark. */
 const DUST: Gradient = [
-  { t: 0, color: '#1e1a16', a: 1 },
-  { t: 0.45, color: '#3a332c', a: 1 },
-  { t: 1, color: '#6a5e52', a: 1 },
+  { t: 0, color: '#2a2522', a: 1 },
+  { t: 0.45, color: '#4a423e', a: 1 },
+  { t: 1, color: '#847a74', a: 1 },
 ];
 const COLD_SMOKE: Gradient = [
   { t: 0, color: '#1e2a34', a: 1 },
@@ -50,10 +49,10 @@ const WAKE = 0.5;
 const look = (p: Palette, el: El): Record<string, Gradient> => {
   const phys = el === 'physical';
   const ice = !phys;
-  // Steel: dark blued grey (physical) or frosted blue steel (ice); rim: warm sky light or icy light.
-  const steel = phys ? '#5e5852' : '#3e6e92';
-  const steelDark = phys ? '#2e2a28' : '#183650';
-  const rim = p[3];
+  // Steel: cool grey (physical) or frosted blue steel (ice), with a dark outline and a lighter bevel.
+  const steel = phys ? '#686c72' : '#4e80a2';
+  const steelDark = phys ? '#2c2e32' : '#183650';
+  const bevel = phys ? '#a4a8ae' : '#9accde';
   const mist = phys ? '#5a524a' : '#46647a';
   const hot = phys
     ? g([[0, '#ffffff', 1], [0.15, '#fff0c8', 1], [0.5, '#f2b060', 1], [1, '#9a4a1c', 0]])
@@ -71,17 +70,15 @@ const look = (p: Palette, el: El): Record<string, Gradient> => {
     streak_core: g([[0, p[4], 0], [0.04, p[4], 0.7], [0.96, p[4], 0.7], [1, p[4], 0]]),
     shed_sparks: only(phys, hot),
     shed_glitter: only(ice, g([[0, p[4], 1], [0.5, p[3], 0.9], [1, p[2], 0]])),
-    blur: g([[0, steel, 0.5], [1, steel, 0.5]]),
-    blade_dark: g([[0, steelDark, 0.55], [1, steelDark, 0.55]]),
-    blade: g([[0, steel, 0.5], [1, steel, 0.5]]),
-    rim: g([[0, rim, 0.35], [1, rim, 0.35]]),
-    hub: g([[0, p[4], 1], [1, p[4], 1]]),
+    blur: g([[0, steelDark, 0.45], [1, steelDark, 0.45]]),
+    blade: g([[0, steel, 1], [1, steel, 1]]),
     // A specular flare along the blade a couple of times in flight, as it turns into the light.
-    glint: g([[0, '#ffffff', 0], [0.22, '#ffffff', 0], [0.3, '#ffffff', 1], [0.38, '#ffffff', 0], [0.66, '#ffffff', 0], [0.73, p[4], 0.8], [0.8, '#ffffff', 0], [1, '#ffffff', 0]]),
+    glint: g([[0, '#ffffff', 0], [0.25, '#ffffff', 0], [0.31, '#ffffff', 1], [0.37, '#ffffff', 0], [0.66, '#ffffff', 0], [0.72, '#ffffff', 0.9], [0.78, '#ffffff', 0], [1, '#ffffff', 0]]),
+    hit_rays: g([[0, '#ffffff', 1], [0.4, p[4], 0.9], [1, p[3], 0]]),
     hit_flash: g([[0, '#ffffff', 1], [0.4, p[4], 0.9], [1, p[3], 0]]),
     hit_bloom: phys
       ? g([[0, p[4], 0.9], [0.3, p[3], 0.6], [0.7, p[2], 0.25], [1, p[1], 0]])
-      : g([[0, p[4], 0.9], [0.3, p[3], 0.6], [0.7, p[2], 0.25], [1, p[1], 0]]),
+      : g([[0, '#ffffff', 0.6], [0.3, p[4], 0.3], [0.7, p[3], 0.1], [1, p[2], 0]]),
     sparks: hot,
     body,
     chips: phys
@@ -89,12 +86,12 @@ const look = (p: Palette, el: El): Record<string, Gradient> => {
       : g([[0, '#ffffff', 1], [0.15, '#d8f2fc', 1], [0.85, '#a8d4ec', 0.95], [1, '#a8d4ec', 0]]),
     kick: only(phys, w([[0, 0.95], [0.3, 0.8], [1, 0]])),
     kick_ice: only(ice, w([[0, 0.95], [0.3, 0.8], [1, 0]])),
-    puff: only(phys, w([[0, 0], [0.1, 0.7], [0.5, 0.5], [0.8, 0.2], [1, 0]])),
+    puff: only(phys, w([[0, 0], [0.1, 0.9], [0.5, 0.7], [0.8, 0.3], [1, 0]])),
     puff_ice: only(ice, w([[0, 0], [0.1, 0.75], [0.5, 0.55], [0.8, 0.22], [1, 0]])),
     motes: only(ice, g([[0, '#ffffff', 0], [0.1, '#ffffff', 0.9], [0.7, p[3], 0.7], [1, p[2], 0]])),
     spent_dark: g([[0, steelDark, 1], [0.85, steelDark, 1], [1, steelDark, 0]]),
     spent: g([[0, steel, 1], [0.85, steel, 1], [1, steel, 0]]),
-    spent_rim: g([[0, rim, 0.8], [0.3, rim, 0.45], [0.85, rim, 0.35], [1, rim, 0]]),
+    spent_bevel: g([[0, bevel, 1], [0.85, bevel, 1], [1, bevel, 0]]),
   };
 };
 
@@ -121,8 +118,8 @@ const once = (time = 0) => ({ loop: false, rate: 0, speed: 0, maxParticles: 2, b
 /** Riding the head, re-spawned every step; aimed, so local +X points at `to`. */
 const ride = { phase: 'travel' as const, anchor: 'projectile' as const, aim: true, loop: true, rate: 90, bursts: [],
   maxParticles: 6, lifetime: 0.025, speed: 0, shape: { type: 'point' as const }, space: 'local' as const, colorOverLifetime: [] };
-/** The star's spin smear: each copy lives about four steps at its own angle, so three to five overlap into a blur. */
-const spin = { ...ride, rate: 100, maxParticles: 8, lifetime: 0.045 };
+/** The star's spin: re-rolled to a new angle every step. */
+const spin = { ...ride };
 /** The star lies flat, tilted toward the camera, spun to a new angle every spawn (a motion-blurred whirl). */
 const flat = { rotation3d: [-40, 0, [0, 360]] as [number, number, [number, number]] };
 const mesh = (texture: 'star' | 'soft_circle', blend: 'alpha' | 'additive', intensity: number, order: number, material?: string) =>
@@ -140,12 +137,13 @@ const wakeRibbon: Emitter = {
   trail: { lifetime: WAKE / (FLIGHT + WAKE), width: [[0, 0.2], [0.2, 1], [0.6, 1.8], [1, 2.6]], colorOverTrail: w([[0, 0], [0.15, 0.8], [0.6, 0.5], [1, 0]]), minVertexDistance: 0 },
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wisp', order: -1 },
 };
-/** The hit puff: three plume sprites thrown back off the cut, smaller than the hit, climbing and thinning for ~2 s. */
+/** The hit puff (meteor recipe, scaled to a light hit): four plume sprites in staggered bursts, climbing, shearing and
+ * thinning for about 1.3 s. */
 const puff = (id: string, material: string): Emitter => ({
-  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
-  bursts: [{ time: 0.02, count: 2 }, { time: 0.14, count: 1 }],
-  lifetime: [1.3, 1.6], speed: [0.1, 0.25], size: [0.4, 0.55], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.08 },
-  space: 'world', velocity: [-0.3, 0.32, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.25]],
+  id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 5,
+  bursts: [{ time: 0.04, count: 2 }, { time: 0.2, count: 1 }, { time: 0.38, count: 1 }],
+  lifetime: [1.1, 1.35], speed: [0.08, 0.2], size: [0.6, 0.8], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.12 },
+  space: 'world', velocity: [-0.25, 0.4, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
 });
@@ -166,7 +164,7 @@ const spent = (id: string, size: number, texture: 'star', blend: 'alpha' | 'addi
   render: mesh(texture, blend, intensity, order),
 });
 
-// Draw order: plume wake and puffs (-1); streak ribbons, sparks, chips (0-1); the star meshes (1-3); hub, flash (4).
+// Draw order: plume wake and puffs (-1); streak ribbons, sparks (0); chips and the star meshes (1-3); glint, flash (4).
 const emitters: Emitter[] = [
   wakeRibbon,
   kick('kick', 'dust'),
@@ -203,34 +201,36 @@ const emitters: Emitter[] = [
     space: 'world', gravity: 0.6, colorOverLifetime: [],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2 },
   },
-  // The star: a thin steel blur disc torn by noise, a dark outline star, the steel star, a lit rim on its edges.
-  { id: 'blur', ...ride, size: 0.66, ...flat, render: mesh('soft_circle', 'alpha', 1, 1, 'tatter') },
-  { id: 'blade_dark', ...spin, size: 0.58, ...flat, render: mesh('star', 'alpha', 1, 1) },
-  { id: 'rim', ...spin, size: 0.55, ...flat, render: mesh('star', 'additive', 1.2, 2) },
-  { id: 'blade', ...spin, size: 0.48, ...flat, render: mesh('star', 'alpha', 1, 3) },
+  // The star: a thin dark blur disc torn by noise under one cool grey steel star.
+  { id: 'blur', ...ride, size: 0.64, ...flat, render: mesh('soft_circle', 'alpha', 1, 1, 'tatter') },
+  // One star layer only in flight: separate spinning layers roll their own angles and would read as eight points.
+  { id: 'blade', ...spin, size: 0.52, ...flat, render: mesh('star', 'alpha', 1, 2) },
   {
-    // A small hub glint, the brightest point of the head.
-    id: 'hub', ...ride, size: 0.08, render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.8, order: 4 },
-  },
-  {
-    // A specular flare along the blade as it turns into the light: one stretched glint, twice in flight.
-    id: 'glint', phase: 'travel', anchor: 'projectile', aim: true, ...once(), lifetime: FLIGHT, size: 0.06,
+    // A thin specular flick along the blade as it turns into the light, twice in flight.
+    id: 'glint', phase: 'travel', anchor: 'projectile', aim: true, ...once(), lifetime: FLIGHT, size: 0.03,
     shape: { type: 'point' }, space: 'local', velocity: [0.02, 0, 0], colorOverLifetime: [],
-    render: { mode: 'stretched', stretch: 14, texture: 'spark', blend: 'additive', intensity: 2.4, order: 4 },
+    render: { mode: 'stretched', stretch: 12, texture: 'spark', blend: 'additive', intensity: 2.2, order: 4 },
   },
   // ---- impact ----
   {
     // A ragged hot bloom round the bite (noise-eroded), the burst body for two or three frames.
     id: 'hit_bloom', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 3, bursts: [{ time: 0, count: 2 }],
-    lifetime: [0.14, 0.22], speed: [0.05, 0.3], size: [0.38, 0.52], rotation: [0, 360], shape: { type: 'sphere', radius: 0.02 },
+    lifetime: [0.14, 0.22], speed: [0.05, 0.3], size: [0.5, 0.7], rotation: [0, 360], shape: { type: 'sphere', radius: 0.02 },
     space: 'world', velocity: [-0.4, 0.2, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.2]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.6, material: 'bloom', order: 4 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.2, material: 'bloom', order: 4 },
   },
   {
     // The white-hot spark core where the edge bites, two frames.
-    id: 'hit_flash', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.12, size: 0.26, shape: { type: 'point' },
+    id: 'hit_flash', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.12, size: 0.32, shape: { type: 'point' },
     space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.6]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 3, order: 4 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 3.5, order: 4 },
+  },
+  {
+    // Metal-on-metal contact: short torn glare streaks at uneven angles, one or two frames (no symmetric spikes).
+    id: 'hit_rays', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8, bursts: [{ time: 0, count: 6 }],
+    lifetime: [0.06, 0.13], speed: [1.0, 2.6], size: [0.04, 0.07], shape: { type: 'sphere', radius: 0.02 }, space: 'world',
+    velocity: [-1.2, 0.5, 0.2], colorOverLifetime: [],
+    render: { mode: 'stretched', stretch: 0.1, texture: 'spark', blend: 'additive', intensity: 3, order: 4 },
   },
   // Sparks or frost glints in three uneven jets: additive hot heads over darker alpha bodies, arcing down and skipping.
   ...JETS.flatMap(([id, v], i): Emitter[] => {
@@ -240,9 +240,9 @@ const emitters: Emitter[] = [
       velocity: v, gravity: 9.8, collision: { plane: 'ground' as const, bounce: 0.35, dampen: 0.45, lifetimeLoss: 0.3 }, colorOverLifetime: [] };
     return [
       { id: `${id}_body`, ...base, lifetime: [0.3, 0.6], speed: [0.4, 1.4], size: [0.022, 0.034],
-        render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1, order: 1 } },
+        render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1 } },
       { id, ...base, lifetime: [0.25, 0.5], speed: [0.4, 1.4], size: [0.016, 0.026],
-        render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.4, order: 1 } },
+        render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'additive', intensity: 2.4 } },
     ];
   }),
   {
@@ -261,9 +261,9 @@ const emitters: Emitter[] = [
     velocity: [-0.1, -0.15, 0], noise: { strength: 0.15, frequency: 1.5, scrollSpeed: 0.5, octaves: 2 }, colorOverLifetime: [],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.6 },
   },
-  spent('spent_dark', 0.5, 'star', 'alpha', 1, 1),
-  spent('spent_rim', 0.47, 'star', 'additive', 1, 2),
-  spent('spent', 0.42, 'star', 'alpha', 1, 3),
+  spent('spent_dark', 0.48, 'star', 'alpha', 1, 1),
+  spent('spent', 0.43, 'star', 'alpha', 1, 2),
+  spent('spent_bevel', 0.21, 'star', 'alpha', 1, 3),
 ];
 
 export default defineEffect({
@@ -303,7 +303,7 @@ export default defineEffect({
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.physical[e.id]! })),
   lights: [
-    { id: 'hit', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 1.2], [1, 0]], range: 1.0 },
+    { id: 'hit', anchor: 'target', phase: 'impact', color: '#fff0dc', intensity: [[0, 2], [0.3, 0.6], [1, 0]], range: 1.2 },
   ],
   feel: { hitstop: { seconds: 0.03 } },
 });
