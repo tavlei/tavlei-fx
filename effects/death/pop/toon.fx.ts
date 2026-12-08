@@ -21,19 +21,19 @@ function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
 
 const LOOK: Record<string, Gradient> = {
   outline: bandsAt([[0, N[0], 1]]),
-  body: bandsAt([[0, '#ffffff', 1], [0.1, N[3], 1], [0.3, N[2], 1]]),
+  body: bandsAt([[0, '#ffffff', 1], [0.12, N[4], 1], [0.6, N[3], 1]]),
   ring_outline: bandsAt([[0, N[0], 1], [0.6, N[0], 0.6]]),
   ring: bandsAt([[0, N[4], 1], [0.3, N[3], 1], [0.6, N[2], 0.85]]),
-  puffs: bandsAt([[0, N[2], 1], [0.45, N[1], 1], [0.78, N[1], 0.6]]),
+  puffs: bandsAt([[0, N[1], 1], [0.45, '#45454c', 1], [0.78, '#45454c', 0.7]]),
   stars: bandsAt([[0, N[4], 1], [0.2, N[2], 1], [0.7, N[1], 1]]),
 };
 
-const LIFE = 0.22;
+const LIFE = 0.18;
 /** The stand-in: a disc sprite stretched along a tiny downward drift, so it extends up from the ground point. */
 const capsule = (size: number): Partial<Emitter> & Pick<Emitter, 'render'> => ({
   loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], maxParticles: 1, speed: 0, size, lifetime: LIFE,
   velocity: [0, -0.01, 0], shape: { type: 'point' }, space: 'local',
-  sizeOverLifetime: [[0, 1], [0.35, 1.14], [0.55, 0.9], [0.8, 0.25], [1, 0]],
+  sizeOverLifetime: [[0, 1], [0.3, 1.14], [0.5, 0.8], [0.7, 0.2], [0.82, 0], [1, 0]],
   render: { mode: 'stretched', stretch: 100, texture: 'disc', blend: 'alpha', intensity: 1 },
 });
 const once = { loop: false, rate: 0 } as const;
@@ -57,7 +57,7 @@ const emitters: Emitter[] = [
     id: 'puffs', phase: 'impact', anchor: 'source', ...once, bursts: [{ time: 0.02, count: 6 }], maxParticles: 6,
     lifetime: [0.5, 0.6], speed: [1.2, 1.9], size: [0.42, 0.55], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.2 }, space: 'world', velocity: [0, 0.7, 0], colorOverLifetime: [],
-    sizeOverLifetime: [[0, 0.3], [0.15, 1.3], [0.5, 1.1], [1, 0.5]],
+    sizeOverLifetime: [[0, 0.3], [0.15, 1.3], [0.45, 1.1], [0.75, 0.45], [1, 0]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   },
   {
