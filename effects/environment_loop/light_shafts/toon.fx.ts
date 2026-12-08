@@ -18,6 +18,11 @@ const N = ['#26262b', '#6b6b73', '#a8a8b0', '#dcdce0', '#fafafc'] as const;
 const LIGHT = '#ffd08a';
 const MOTE_FILL = '#ecd096';
 const MOTE_CORE = '#fff6e2';
+/** Shaft bands (outer edge, body, bright stripe) and the ring, warm and below the motes in value. */
+const EDGE = '#e0b070';
+const BODY = '#f8d9a0';
+const STRIPE = '#fff0cf';
+const RING = '#d9a458';
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands. */
 function bandsAt(stops: [t: number, color: string, a: number][]): Gradient {
@@ -59,26 +64,21 @@ const cone = (id: string, bottom: number, top: number, height: number, curve: Em
   lifetime: P, speed: 0, size: 1, rate: 0, bursts: [{ time: 0, count: 1 }],
   rotation3d: [[0, 0], [0, 0], [LEAN, LEAN]],
   shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: curve,
-  render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: bottom, radiusTop: top, height, segments: 24 }, texture: STRIPES, blend: 'additive', intensity: 1, order, material },
+  render: { mode: 'mesh', mesh: { procedural: 'cone', radiusBottom: bottom, radiusTop: top, height, segments: 24 }, texture: STRIPES, blend: 'alpha', intensity: 1, order, material },
 });
 /** The patch of light a ray lays on the ground: a flat disc, faint. */
 const patch = (id: string, size: number): Emitter => ({
   id, sub: true, anchor: 'source', loop: false, maxParticles: 2,
   lifetime: P, speed: 0, size, rate: 0, bursts: [{ time: 0, count: 1 }],
   shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 1]],
-  render: { mode: 'horizontal', texture: 'disc', blend: 'additive', intensity: 1, order: -3 },
+  render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1, order: -3 },
 });
 /** A thin ring of light swelling out over the middle patch. */
 const ring: Emitter = {
   id: 'ring', sub: true, anchor: 'source', loop: false, maxParticles: 2,
-  lifetime: 1.3, speed: 0, size: 1.5, rate: 0, bursts: [{ time: 0, count: 1 }],
-  shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.25], [0.2, 0.8], [1, 1]],
-  render: { mode: 'horizontal', texture: 'ring_hard', blend: 'additive', intensity: 1, order: -2 },
-};
-/** A dark thin ring just under the light one, so the ring still reads on a light ground. */
-const ringBack: Emitter = {
-  ...ring, id: 'ring_back', sizeOverLifetime: [[0, 0.28], [0.2, 0.86], [1, 1.1]],
-  render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -4 },
+  lifetime: 2.6, speed: 0, size: 1.5, rate: 0, bursts: [{ time: 0, count: 1 }],
+  shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.3], [0.5, 0.75], [1, 1]],
+  render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -2, material: 'ring' },
 };
 /** Rays: [across offset, bottom radius, top radius, height, material]. Each lands on its own patch. */
 const RAYS = [
@@ -94,9 +94,8 @@ const shaft: Emitter[] = [
     patch(`${r.id}_patch`, i === 1 ? 1.1 : 0.7),
     carrier(`${r.id}_at`, lean(r.x, 0).map((v, k) => (k === 1 ? v + 0 : v)) as Vec3, [r.id, `${r.id}_patch`], 0, [{ time: 0, count: 1 }]),
   ]),
-  ringBack,
   ring,
-  carrier('ring_at', lean(0, 0), ['ring_back', 'ring'], 0, [{ time: 1.1, count: 1 }]),
+  carrier('ring_at', lean(0, 0), ['ring'], 0, [{ time: 0.6, count: 1 }]),
 ];
 
 /** A mote: pops in, holds, shrinks away. */
@@ -176,6 +175,7 @@ const emitters: Emitter[] = [
   ...GLINTS.map((p, i) => carrier(`spark${i}`, p, ['glint_back', 'glint'], 0, GLINT_AT[i]!.map((time) => ({ time, count: 1 })))),
 ];
 
+const RAY_BANDS = bandsAt([[0, EDGE, 0.16], [0.35, BODY, 0.18], [0.7, STRIPE, 0.4]]);
 const MOTE_GRAD = bandsAt([[0, '#ffffff', 1]]);
 const gradients: Record<string, Gradient> = {
   mote: MOTE_GRAD,
@@ -183,14 +183,13 @@ const gradients: Record<string, Gradient> = {
   glint_back: bandsAt([[0, N[1], 1]]),
   glint: bandsAt([[0, '#ffffff', 1]]),
   // Added warm light at a few per cent: the rays and their patches only lighten.
-  ray_l: bandsAt([[0, LIGHT, 0.012]]),
-  ray_m: bandsAt([[0, LIGHT, 0.015]]),
-  ray_r: bandsAt([[0, LIGHT, 0.012]]),
-  ray_l_patch: bandsAt([[0, LIGHT, 0.009]]),
-  ray_m_patch: bandsAt([[0, LIGHT, 0.012]]),
-  ray_r_patch: bandsAt([[0, LIGHT, 0.009]]),
-  ring_back: bandsAt([[0, N[1], 0.6], [0.5, N[1], 0.42], [0.75, N[1], 0.22]]),
-  ring: bandsAt([[0, LIGHT, 0.028], [0.45, LIGHT, 0.016], [0.75, LIGHT, 0.007]]),
+  ray_l: bandsAt([[0, '#ffffff', 0.45]]),
+  ray_m: bandsAt([[0, '#ffffff', 0.55]]),
+  ray_r: bandsAt([[0, '#ffffff', 0.45]]),
+  ray_l_patch: bandsAt([[0, BODY, 0.14]]),
+  ray_m_patch: bandsAt([[0, BODY, 0.18]]),
+  ray_r_patch: bandsAt([[0, BODY, 0.14]]),
+  ring: [{ t: 0, color: RING, a: 0 }, { t: 0.3, color: RING, a: 0.3 }, { t: 0.6, color: RING, a: 0.22 }, { t: 1, color: RING, a: 0 }],
 };
 const grads: Record<string, Gradient> = Object.fromEntries(emitters.map((e) => [e.id, gradients[e.id] ?? hidden]));
 
@@ -208,9 +207,11 @@ export default defineEffect({
     // The orb's value cut into hard bands: dark grey rim, pale amber body, cream core.
     mote: { nodes: [{ node: 'ramp', input: 'luma', gradient: bandsAt([[0, N[1], 1], [0.2, MOTE_FILL, 1]]) }] },
     mote_hi: { nodes: [{ node: 'ramp', input: 'luma', gradient: bandsAt([[0, N[1], 1], [0.13, MOTE_FILL, 1], [0.5, MOTE_CORE, 1]]) }] },
+    // The ring is one flat warm band (the texture's dark outline is flattened).
+    ring: { nodes: [{ node: 'ramp', input: 'luma', gradient: bandsAt([[0, RING, 1]]) }] },
     // The shaft's rays sway: a slow warp of the stripe texture that scrolls a whole tile per period (seamless).
-    rays_a: { nodes: [{ node: 'distortion', strength: 0.06, scale: 0.5, scroll: [1 / P, 0] }] },
-    rays_b: { nodes: [{ node: 'distortion', strength: 0.06, scale: 0.5, scroll: [-1 / P, 0] }] },
+    rays_a: { nodes: [{ node: 'distortion', strength: 0.06, scale: 0.5, scroll: [1 / P, 0] }, { node: 'ramp', input: 'luma', gradient: RAY_BANDS }] },
+    rays_b: { nodes: [{ node: 'distortion', strength: 0.06, scale: 0.5, scroll: [-1 / P, 0] }, { node: 'ramp', input: 'luma', gradient: RAY_BANDS }] },
   },
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: grads[e.id]! })),
 });
