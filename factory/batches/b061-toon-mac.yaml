@@ -129,8 +129,8 @@ jobs:
       id: screen/dizzy
       style: toon
     renderedHash: dbd0083d2c04a75bc278fec8e139914e4e99d09cb9792c92ad05fcb1bfe907f3
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - celebration/balloons:neutral:toon:damage
     checks:
@@ -193,7 +193,7 @@ jobs:
       id: celebration/coin_shower
       style: toon
     renderedHash: 233d856e37f747496fd67aed24eab7bbe98feb92fa7da68342f155431deafcd0
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
 localFilter: on
 style: toon
