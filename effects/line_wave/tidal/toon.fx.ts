@@ -39,15 +39,17 @@ const sub = (o: Parameters<typeof em>[0]): Emitter => ({ ...em(o), sub: true });
 const LEN = 2.0;
 const RUN = 0.8;
 const V = LEN / RUN;
-/** Rising arc over a life `T`: reaches height `h` at its end with no vertical speed left. */
-const rise = (h: number, T: number) => ({ vy: (2 * h) / T, g: (2 * h) / T ** 2 });
+/** Share of the life at which a mass tops out; after it the wave tips over and drops (to ~half height on arrival). */
+const APEX = 0.6;
+/** Breaking arc over a life `T`: tops out at height `h` at `APEX * T`, then falls forward. */
+const rise = (h: number, T: number) => ({ vy: (2 * h) / (APEX * T), g: (2 * h) / (APEX * T) ** 2 });
 /** Wave masses, front column first then the trailing slope: launch delay (s), top height (m), size (m), extra forward
  * speed (m/s; the upper lobes lean out ahead into the overhang). */
 const MASS: [d: number, h: number, size: number, dv: number][] = [
   [0, 0.1, 0.8, 0],
-  [0, 0.42, 0.74, 0.1],
-  [0, 0.78, 0.66, 0.26],
-  [0, 1.08, 0.56, 0.42],
+  [0, 0.42, 0.74, 0.06],
+  [0, 0.78, 0.66, 0.14],
+  [0, 1.08, 0.56, 0.22],
   [0.1, 0.24, 0.66, 0],
   [0.2, 0.14, 0.58, 0],
   [0.3, 0.07, 0.5, 0],
@@ -61,21 +63,24 @@ const build = (): Emitter[] => {
   const POP: [number, number][] = [[0, 0.4], [0.12, 1.35], [0.24, 1], [0.9, 1], [1, 0.8]];
   const back = bandsAt([[0, P[2], 1], [0.1, P[1], 1]]);
   const body = bandsAt([[0, P[3], 1], [0.1, P[2], 1]]);
-  const foam = bandsAt([[0, P[4], 1], [0.1, P[3], 1]]);
-  const layer = (id: string, i: number, scale: number, lift: number, g: Gradient, collapse: string, tex: 'puff' | 'crescent' = 'puff', rot = 0): Emitter => {
+  const foam = bandsAt([[0, P[3], 1]]);
+  type Look = { tex?: 'puff' | 'crescent'; rot?: number; stretch?: number };
+  const layer = (id: string, i: number, scale: number, lift: number, g: Gradient, collapse: string, { tex = 'puff', rot = 0, stretch }: Look = {}): Emitter => {
     const [d, h, size, dv] = MASS[i]!;
     const r = rise(h + lift, RUN - d);
     return em({
       id, phase: 'travel', lifetime: RUN - d, size: size * scale, rotation: rot, velocity: [V + dv, r.vy, 0], gravity: r.g,
       maxParticles: 1, bursts: [{ time: d, count: 1 }], colorOverLifetime: g, sizeOverLifetime: POP,
       subEmitters: [{ trigger: 'death', emitter: collapse }],
-      render: { mode: 'billboard', texture: tex, blend: 'alpha', intensity: 1 },
+      render: stretch === undefined
+        ? { mode: 'billboard', texture: tex, blend: 'alpha', intensity: 1 }
+        : { mode: 'stretched', stretch, texture: tex, blend: 'alpha', intensity: 1 },
     });
   };
   /** A collapsing lobe: replaces a mass where it died, falls forward and shrinks away in steps. */
   const collapse = (id: string, size: [number, number], g: Gradient, order?: number): Emitter =>
     sub({
-      id, lifetime: [0.2, 0.34], size, rotation: [0, 360], velocity: [1.2, 0.3, 0], gravity: 7, colorOverLifetime: g,
+      id, lifetime: [0.2, 0.34], size, rotation: [0, 360], velocity: [0.5, -1.4, 0], gravity: 9, colorOverLifetime: g,
       sizeOverLifetime: [[0, 0.8], [0.35, 0.8], [0.36, 0.6], [0.7, 0.6], [0.71, 0.35], [1, 0.35]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, ...(order === undefined ? {} : { order }) },
     });
@@ -118,13 +123,14 @@ const build = (): Emitter[] => {
     }),
     // The wave wall, back to front so the crest draws on top: dark back, body, foam cap per mass.
     ...order.flatMap((i) => [
-      layer(`back_${i}`, i, 1.2, 0, back, 'fall_back'),
-      layer(`body_${i}`, i, 1, 0.03, body, 'fall_body'),
-      layer(`foam_${i}`, i, 0.42, 0.34 * MASS[i]![2], foam, 'fall_foam'),
+      layer(`back_${i}`, i, 1.2, 0, back, 'fall_back', { stretch: 0.12 }),
+      layer(`body_${i}`, i, 1, 0.03, body, 'fall_body', { stretch: 0.12 }),
+      // Foam curls on the base and the trailing slope only (the crest carries the big curl).
+      ...(i === 1 || i === 2 || i === CREST ? [] : [layer(`foam_${i}`, i, 0.5, 0.3 * MASS[i]![2], foam, 'fall_foam', { tex: 'crescent', rot: 35 })]),
     ]),
-    // The curl: a pale crescent overhanging the crest, on a darker one; the brightest shape in the frame.
-    layer('curl_back', CREST, 1.08, 0.36, bandsAt([[0, P[2], 1], [0.1, P[1], 1]]), 'fall_body', 'crescent', 35),
-    layer('curl', CREST, 0.9, 0.38, bandsAt([[0, P[4], 1]]), 'fall_foam', 'crescent', 35),
+    // The curl: a pale crescent overhanging the crest, on a darker one; one band under the crash flash.
+    layer('curl_back', CREST, 1.08, 0.36, bandsAt([[0, P[2], 1], [0.1, P[1], 1]]), 'fall_body', { tex: 'crescent', rot: 35 }),
+    layer('curl', CREST, 0.9, 0.38, bandsAt([[0, P[4], 1], [0.1, P[3], 1]]), 'fall_foam', { tex: 'crescent', rot: 35 }),
     // ---- Collapse: each mass falls forward and shrinks away when the wave breaks.
     collapse('fall_back', [0.5, 0.62], bandsAt([[0, P[1], 1]])),
     collapse('fall_body', [0.42, 0.52], bandsAt([[0, P[2], 1], [0.7, P[1], 1]])),
@@ -165,31 +171,31 @@ const build = (): Emitter[] => {
     }),
     // ---- Impact: the crest crashes down at the far end.
     sub({
-      id: 'splat', lifetime: 0.64, size: 1.6, rotation: [0, 360],
+      id: 'splat', lifetime: 0.6, size: 1.6, rotation: [0, 360],
       colorOverLifetime: bandsAt([[0, P[3], 1], [0.2, P[2], 1], [0.5, P[1], 1]]),
-      sizeOverLifetime: [[0, 0.3], [0.12, 1.25], [0.25, 1], [0.6, 1], [0.61, 0.75], [0.8, 0.75], [0.81, 0.45], [1, 0.45]],
+      sizeOverLifetime: [[0, 0.3], [0.12, 1.25], [0.25, 1], [0.5, 1], [0.51, 0.7], [0.72, 0.7], [0.73, 0.4], [1, 0.4]],
       render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
     }),
     sub({
       id: 'crash_ring', lifetime: 0.6, size: 1.8,
-      colorOverLifetime: bandsAt([[0, P[3], 1], [0.35, P[2], 1], [0.7, P[1], 1]]),
-      sizeOverLifetime: [[0, 0.3], [0.2, 0.85], [0.6, 1.05], [1, 1.15]],
+      colorOverLifetime: bandsAt([[0, P[4], 1], [0.15, P[3], 1], [0.4, P[2], 1], [0.68, P[1], 1]]),
+      sizeOverLifetime: [[0, 0.3], [0.2, 0.85], [0.55, 1.05], [0.56, 0.8], [0.78, 0.8], [0.79, 0.5], [1, 0.5]],
       render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
     }),
     sub({
-      id: 'crash_flash_back', lifetime: 0.12, size: 1.0, rotation: [0, 360],
-      colorOverLifetime: bandsAt([[0, P[2], 1], [0.55, P[1], 1]]),
-      sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 0.8]],
+      id: 'crash_flash_back', lifetime: 0.3, size: 1.15, rotation: [0, 360],
+      colorOverLifetime: bandsAt([[0, P[2], 1], [0.6, P[1], 1]]),
+      sizeOverLifetime: [[0, 0.4], [0.2, 1.25], [0.4, 1], [0.7, 1], [0.71, 0.6], [1, 0.6]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
     }),
     sub({
-      id: 'crash_flash', lifetime: 0.12, size: 0.78, rotation: [0, 360],
-      colorOverLifetime: bandsAt([[0, P[4], 1], [0.55, P[3], 1]]),
-      sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 0.8]],
+      id: 'crash_flash', lifetime: 0.3, size: 0.95, rotation: [0, 360],
+      colorOverLifetime: bandsAt([[0, P[4], 1], [0.88, P[3], 1]]),
+      sizeOverLifetime: [[0, 0.4], [0.2, 1.25], [0.4, 1], [0.7, 1], [0.71, 0.55], [1, 0.55]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
     }),
     sub({
-      id: 'crash_column', lifetime: [0.45, 0.55], size: [0.55, 0.68], speed: [0.2, 0.5], rotation: [0, 360], maxParticles: 4,
+      id: 'crash_column', lifetime: [0.38, 0.46], size: [0.55, 0.68], speed: [0.2, 0.5], rotation: [0, 360], maxParticles: 4,
       bursts: [{ time: 0.02, count: 3 }], shape: { type: 'sphere', radius: 0.15 }, velocity: [0.3, 2.8, 0], gravity: 6,
       colorOverLifetime: bandsAt([[0, P[3], 1], [0.45, P[2], 1], [0.8, P[1], 1]]),
       sizeOverLifetime: [[0, 0.4], [0.15, 1.3], [0.3, 1], [0.8, 0.8], [0.81, 0.5], [1, 0.5]],
