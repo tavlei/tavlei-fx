@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T17:22:36.611Z",
+  "critic": "opus",
+  "fxHash": "18fd6476f3af03d433dbb26637b92e9d0ff60fe06fefb8c9dfbda5c9a50d92a6",
+  "key": {
+    "id": "cone/gust",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "cone/gust",
+    "fixes": [
+      {
+        "change": "Cut the small curl/crescent count by about half and raise their minimum size; drop the stray far-off curls (frames 3, 7) so the cone reads as a few big swooshes plus puffs instead of a cluttered cluster (frames 4-10).",
+        "criterion": "readability",
+        "layer": "sparks"
+      },
+      {
+        "change": "Do not let the large frame-1 puff and crescent vanish in one step: shrink/fade them over 1-2 frames into frame 2, and remove the dark outline-only curls that show as near-black specks on light bg (frames 4, 9, 10, 11).",
+        "criterion": "technical",
+        "layer": "anticipation"
+      },
+      {
+        "change": "Add a size overshoot on the main swooshes at the burst (frame 3 larger than frames 4-5, then settle) and stagger death so the swooshes thin out before the smoke puffs (frame 11 already does this; extend it over frames 9-11).",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The gust reads as a rightward cone of white-cored teal swooshes with flat grey puffs (frames 3-10), but the many small curls of mixed size crowd the shape with no clear primary, and stray curls float off-body (frames 3, 7). Frame 1's big puff and crescent pop out completely by frame 2, there is no visible overshoot-then-settle on the burst (frames 2-4), and on the light sheet the white cores vanish leaving thin teal lines plus near-black orphan curls (frames 4, 9, 10, 11). Palette and banding are on-style (teal, white, grey-teal puffs; frames 3-11) and the fade-out with smoke outliving swooshes in frame 11 is good.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

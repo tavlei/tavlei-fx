@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T17:23:02.626Z",
+  "critic": "opus",
+  "fxHash": "012366c5ade0b9be1590bb0cacc95b5fbeca5feaaf22efe67a742f814f641237",
+  "key": {
+    "id": "movement/wall_jump",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/wall_jump",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "A clear tilted wall plate with a cream core, a ring and a kick-off crescent reads at peak (frames 3-6) on both backgrounds; the flash comes first (1), then a scale pop (2), and the layers die in a staggered order (ring by 7, crescent by 8, dust lingering to 11, empty at 12). Value focus is the weakest part: the dark star (earth) or dark ring (neutral) punched into the centre of the core makes the contact point dark rather than brightest (3-7), and in frames 5-6 the core turns tan, close in value to the light-tan inner dust puffs, so the centre goes muddy. The dust in frames 8-11 just shrinks in place in a regular C-shaped arc with little outward drift, so the dissipation feels static; the neutral variant is not worse than earth (frames 1-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

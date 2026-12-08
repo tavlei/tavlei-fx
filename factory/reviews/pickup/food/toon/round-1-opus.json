@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T17:23:02.323Z",
+  "critic": "opus",
+  "fxHash": "7454e052fa9736e7b1d1b6bd6897230cf5c28e8e6be3fcff17f575d353901dd3",
+  "key": {
+    "id": "pickup/food",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "pickup/food",
+    "fixes": [
+      {
+        "change": "lower ring value and opacity (it is as bright as the drumstick in frames 2-3 and 8-11) so the item core holds the highest value; give the drumstick a warmer near-white core band and darker mid band to separate it from ring and steam",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "remove the ring size jumps between frames 5->6 and 11->12 (large ellipse snaps to a small one); ease the idle ring scale continuously and remove the tiny square glyph next to the highlight in frame 5",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "shorten crumb lifetime/fall distance so crumbs do not drift far below the ring as detached dots (frames 6-7), and add a light rim or lighten the dark outline so the drumstick edge does not vanish into the dark background (frames 4-12)",
+        "criterion": "readability",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The drumstick silhouette reads clearly with a good appear pop (frames 1-2), ring burst (frames 2-3) and idle bob with steam and glint (frames 8-12), and it holds up on the light sheet. The whole effect is one grey ramp where the ring and steam are as bright as the item (frames 2-3, 8-11), so nothing focuses the eye and the dark outline merges into the dark background (frames 4-12). The ring snaps in size between frames 5->6 and 11->12, and crumbs fall far below the ring as stray dots (frames 6-7).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 5
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

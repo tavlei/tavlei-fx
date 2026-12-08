@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T17:23:02.017Z",
+  "critic": "opus",
+  "fxHash": "bcadf3706c8640b3b3d1e55a136e8a58ba1fd23efbbfa9fb6af46c3dcd830c53",
+  "key": {
+    "id": "zone/slow_field",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "zone/slow_field",
+    "fixes": [
+      {
+        "change": "Dome shell, its rim highlight and interior fill vanish in one step between frames 10 and 11; add a 2-3 frame stepped shrink/dissolve outro (scale down toward the floor ring, lower opacity) so the dome does not pop out, and keep the floor ring as the last layer to die.",
+        "criterion": "technical",
+        "layer": "dome"
+      },
+      {
+        "change": "In frame 2 the pop-overshoot white rim arc runs wider than its dark outline and detaches at both ends; build the overshoot rim and its outline as concentric shells (bands carry/capsule) and pull its value down from pure white to near-white ice.",
+        "criterion": "technical",
+        "layer": "dome rim highlight"
+      },
+      {
+        "change": "Interior fill is a dull desaturated slate in frames 3-10 and becomes a dark muddy navy smudge in frame 11; raise fill saturation toward the ice mid band (lower alpha, not darker) so the bright rim and stars keep the focus, and lighten or drop the dark inner disc in the outro.",
+        "criterion": "value_colour",
+        "layer": "dome fill / interior disc"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clear dome-over-zone silhouette with a scale pop (frame 2) and flat toon puffs, stars and swirl ribbons that read well on both backgrounds (frames 3-10), but the whole dome disappears in one frame (10 to 11), leaving a ring and a dark navy smudge (frame 11) before an empty frame 12. The frame 2 white overshoot rim detaches from its outline at both ends, and the slate interior fill (frames 3-10) is low in saturation and flattens the palette. The wind element (curls instead of stars) is on par with ice and not worse; dark dying puffs (frames 5, 8, 10) read as dark blobs on light bg but are minor.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
