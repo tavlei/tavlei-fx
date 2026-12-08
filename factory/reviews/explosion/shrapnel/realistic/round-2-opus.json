@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:41:58.745Z",
+  "critic": "opus",
+  "fxHash": "ad94270da4b55a32f2fa576c2349277a2037ba77179675c91c65c3223ae11ee6",
+  "key": {
+    "id": "explosion/shrapnel",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/shrapnel",
+    "fixes": [
+      {
+        "change": "Remove the hard vertical seam where two smoke sprites meet (frames 5-9, very visible on light bg as a light left half and dark right half): randomise per-sprite rotation and offset, add more overlapping sprites with soft noise-eroded alpha edges, and make the two sprites share the same lighting/tint so neither reads as a flat card.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Lower smoke value on dark and add lighting gradient (brighter top, darker underside): frames 6-9 smoke is a flat light grey almost as bright as the frame-3 fireball, so the hot part is not clearly brightest under desaturation.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Break the twin-sphere fireball (frames 2-3 read as two separate round balls side by side) into one irregular, asymmetric turbulent mass, e.g. more sub-sprites with varied scale and offset around a single centre.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Flash (1), fireball with streak sparks and debris (2-3), smoke handover (4) and long smoke plus scorch decal (5-12) form a good realistic sequence, and the peak reads well on light bg (2-3). The main defect is a hard vertical seam splitting the smoke into two flat cards in frames 5-9 (glaring on light bg, visible as a crease on dark), and the smoke on dark is a flat, unlit light grey nearly as bright as the fireball (6-9). The fireball reads as two separate round blobs rather than one turbulent mass (2-3).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:42:01.251Z",
+  "critic": "opus",
+  "fxHash": "e2243907a865d655d1aeac6306dd56cbf604de04b768dfe7cddeaae59c3ccec4",
+  "key": {
+    "id": "projectile/spread",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/spread",
+    "fixes": [
+      {
+        "change": "Add a thin grey-brown smoke ribbon behind each pellet in flight (frames 2-3) that lingers and drifts after impact; currently pellets carry only short tracer streaks and nothing links muzzle to impact.",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      },
+      {
+        "change": "Light the impact smoke (brighter top, darker underside) and vary sprite shapes/rotation; frames 7-10 read as flat uniform grey stacked round puffs, and on the light sheet frames 6-11 show blotchy posterized sprite blobs.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Hold the impact fireball a little longer and larger (it is visible only in frames 4-5 and is small next to the smoke column of frames 7-11), fading through orange/red before smoke takes over.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Muzzle flash (1), six tracer pellets (2-3), a blackbody impact burst with velocity-stretched sparks (4-5) and smoke that outlives the fire and fades fully by 12 read clearly on both backgrounds. Missing a smoke trail ribbon on the pellets (2-3), the fireball is brief and small (4-5), and the smoke is flat, evenly grey round puffs (7-10) that turn into blotchy sprite shapes on the light sheet (6-11). Physical element is comparable: its debris reads as flat black dots on light (5-7) but is not clearly worse than fire.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

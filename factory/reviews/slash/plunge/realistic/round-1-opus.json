@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:24:52.520Z",
+  "critic": "opus",
+  "fxHash": "e42c45d3f6abcd0c65e2b7070a07a5174b564214d68d1a34f3c47cb5c292940f",
+  "key": {
+    "id": "slash/plunge",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/plunge",
+    "fixes": [
+      {
+        "change": "Break up the round cotton-ball puffs: fewer, larger, more irregular sprites with per-sprite rotation/size variance and noise-eroded edges, so the lightning element no longer forms a near-perfect sphere (frames 7-9) and physical stops reading as three stacked balls (frames 6-9).",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Light the smoke: brighter top side, darker underside and denser core, lower overall opacity on the thin edges; it currently reads as flat uniform beige/blue-grey on dark (frames 5-10) and flat grey on light.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Keep the blade streak / plunge stroke readable one or two frames longer and add a brief pre-contact anticipation (descending streak before frame 1), since by frame 3 the slash is gone and the rest is a generic smoke burst.",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Strong contact beat: bright flash at the blade tip in frame 1, short spark streaks and dark debris chunks in frames 2-4, and a scorch decal that persists on light bg through frame 11; the lightning bolt in frame 1 is a good restrained tint. Worst element is lightning: its smoke becomes a near-perfect round ball in frames 7-9 (clean circle, against the guide), and in both elements the smoke is flat, evenly lit cotton-ball puffs (physical frames 6-9) that dominate frames 5-12 so the slash itself is only legible in frames 1-2. No anticipation is visible before contact in frame 1; dissipation in frames 10-12 is smooth with no popping.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

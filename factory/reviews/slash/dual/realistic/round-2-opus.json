@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:41:59.379Z",
+  "critic": "opus",
+  "fxHash": "b31a572b733b733bd98a9be429863ab66b937fe282a641018639c2d59c10e378",
+  "key": {
+    "id": "slash/dual",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/dual",
+    "fixes": [
+      {
+        "change": "Break the clean mirror-symmetric parabola of frames 2-3: give the two blade streaks different arc radius/length, offset the second by 1-2 frames, and add noise erosion to the trailing edge so it reads as two turbulent cuts, not one clean crescent.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Ramp the streak value down along its length away from the contact point so the white-hot part sits at the contact burst in frames 2-3, not along the far lower tail of the arc.",
+        "criterion": "value_colour",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Add a 1-2 frame desaturated blackbody light/flash at the contact point on frame 2 so the hit has a visible energy kick before the fire burst of frames 3-4.",
+        "criterion": "layering_richness",
+        "layer": "light"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Phases read well: two anticipation streaks (1), streak plus contact fire burst with spark streaks (2-5), grey smoke that clearly outlives the fire and fades out by 11-12, and the light sheet keeps the arc and burst readable (2-4). The main weakness is shape: the two blades merge into one clean symmetric crescent (2-3) that reads gamey for realistic, and its brightest value runs along the far lower tail rather than at the contact point (2). Physical element is comparable to default (debris chunks 5-8 vanish between 8 and 9 without settling, a minor pop), so the default is scored.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

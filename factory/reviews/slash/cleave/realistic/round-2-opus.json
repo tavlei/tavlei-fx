@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:41:59.059Z",
+  "critic": "opus",
+  "fxHash": "d3516add263f55c596a40fe3fb249b53965fc49bec5db0a52031adecb806d38c",
+  "key": {
+    "id": "slash/cleave",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/cleave",
+    "fixes": [
+      {
+        "change": "Replace the two near-identical round cotton-ball puffs parked at one spot (frames 5-10) with 4-6 smaller irregular puffs of varied size/rotation spread along the end of the arc; add top-lit shading (lighter top, darker bottom) and noise-eroded edges so they stop reading as flat grey stamps, especially on the light sheet (frames 6-8).",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Shrink the near-white core to the leading edge near the contact point and let the rest of the crescent fall to orange/deep red; add noise erosion to the crescent outline so it is less of a clean, uniform crescent (frames 2-3).",
+        "criterion": "value_colour",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Increase gravity/drag on debris so chunks visibly arc and fall instead of hanging near-still across frames 5-8, then fade after settling.",
+        "criterion": "timing_weight",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clear read: thin anticipation streak in frame 1, white-hot crescent with flash, fire puffs and sparks at impact in frames 2-3, ember-lit dissipation in frame 4 and smoke/embers lingering to frame 11, fire element is not worse than physical. The smoke in frames 5-10 is two twin, evenly lit grey blobs at one spot that look flat and stamped (grey stains on the light sheet, frames 6-8), and the crescent is a clean, mostly near-white shape across most of its length in frames 2-3 rather than bright only at contact. Debris chunks barely move between frames 5-8, which feels floaty.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

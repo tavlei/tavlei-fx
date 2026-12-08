@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:57:32.005Z",
+  "critic": "opus",
+  "fxHash": "be7ed64b302ef3f0bc526b49e8d958238b930f0720ea421e7eabab80afdc5699",
+  "key": {
+    "id": "slash/chop",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/chop",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear chop arc: blade streak in 1, bright contact flash with sparks and debris at 2-3, velocity-stretched spark jets and gravity debris in 4-6, then tan dust that outlives everything and fades to empty by 11-12, on both physical and earth. Weak points: the white blade streak is a smooth near-symmetric crescent that almost vanishes on the light sheet in 1-2, and the dust clumps in 6-9 read slightly flat and cotton-ball with little top-side lighting. Earth is on par with physical (warmer debris and sparks in 3-6), not worse; sparks drift away from the dust in 5-6, loosening the composition.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

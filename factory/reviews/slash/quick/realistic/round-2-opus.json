@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:42:00.320Z",
+  "critic": "opus",
+  "fxHash": "5e7a0d2f61ea3dc7b96ec1d64e4b8ac5540d3f96ba3e51cbbfb350ea0c2a59c2",
+  "key": {
+    "id": "slash/quick",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/quick",
+    "fixes": [
+      {
+        "change": "raise the blade streak's value and opacity on its leading edge in frames 1 and 3-4 (frame 1 is a dim grey-brown sliver on dark, frame 3-4 nearly vanishes) so the arc reads in every phase, keeping the near-white only on the thin cutting edge",
+        "criterion": "readability",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "increase contact spark count and length (velocity-stretched, 1-2 short jets from the contact point) so they are clearly visible in frames 2-5; now only a few faint red streaks show in frames 4-6",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "break the two round, flat-shaded dust clumps of frames 5-10 into more, smaller, irregular puffs with lit tops and a wider spread/drift along the swing direction; on light bg (frames 5-8) they read as flat grey blobs",
+        "criterion": "layering_richness",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The swing reads clearly at the frame-2 peak with a near-white edge and small flash, but the streak is dim and thin in frame 1 and almost gone by frames 3-4, and contact sparks are barely visible (frames 3-6), so the contact lacks punch. Dust lingers well after the streak (frames 5-10) and fades cleanly to empty by frames 11-12, but it collapses into two flat, round, unlit-looking clumps (frames 7-9, worse on the light sheet). The wind element is not worse overall (teal streak, leaf debris, blue-grey puffs, frames 1-10), though its extra thin vertical arc in frames 3-4 reads slightly like a gamey line.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours (n/a, no fire; contact sparks warm orange)",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball (dust outlives the streak)",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle (no visible air distortion)",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

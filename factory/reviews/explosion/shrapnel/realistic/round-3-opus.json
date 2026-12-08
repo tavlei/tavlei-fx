@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:57:31.087Z",
+  "critic": "opus",
+  "fxHash": "d0234027fdc7cf9210b0bb7064251d50914a4e2f4d5673c02eb529479ae6c116",
+  "key": {
+    "id": "explosion/shrapnel",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/shrapnel",
+    "fixes": [
+      {
+        "change": "replace the clumpy popcorn-cell fireball look (frames 2-3) with a larger, more turbulent sim flipbook and keep the white-yellow core longer into frame 3 so it reads as a rolling fireball, not a stack of two orange clusters",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "add top-side lighting / normal shading and more sprite asymmetry; on light bg (frames 5-8) the smoke is flat grey overlapping discs with no lit top",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "extend spark lifetime and add drag so streaks still read in frame 3 instead of vanishing after frame 2; brighten their core so they hold on the light bg",
+        "criterion": "timing_weight",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Flash (1), spark streaks and debris (2-3), fireball to smoke handoff (3-4) and a long smoke linger with a scorch decal (5-11, decal clearer on light bg 6-11) are all present and staggered, a solid recipe. The fireball reads as clumpy popcorn cells stacked in two lobes (2-3) and drops abruptly to a dull brown blob by frame 4, and the smoke is unlit flat overlapping discs on the light sheet (5-8). Sparks die after frame 2 and are faint on the light background (2), so the impact feels brief rather than weighty.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

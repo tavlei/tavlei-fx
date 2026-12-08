@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:41:59.690Z",
+  "critic": "opus",
+  "fxHash": "c62829699cf0be1103d47313a0a9b2838bfd26064e0ccb5db8b40a781f7a3af7",
+  "key": {
+    "id": "slash/chop",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/chop",
+    "fixes": [
+      {
+        "change": "The flat horizontal hairline smear at the dust base (light sheet frames 6-11, faint warm streak on dark frame 8) reads as a sprite seen edge-on; tilt it toward the camera or widen it into a soft ground patch, and fade it out with the dust instead of leaving it alone in frame 11.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "The blade streak is a clean symmetric crescent (frames 1-2); erode its outer edge with noise, make the taper asymmetric (thicker leading end, ragged tail) and add a subtle air-distortion band so it stops reading as a moon shape.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Sparks spray as one flat symmetric horizontal fan both ways (frames 3-4); emit from 3-5 directional jets biased along the swing exit, with some upward/gravity arcs, and add a 1-2 frame desaturated light at contact (frame 2).",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Timing is good: streak in frame 1, bright contact burst at the blade tip in frame 2, sparks gone by frame 6, debris by frame 7, and the dust lingers and drifts to frame 11, empty in frame 12. The blade streak is a clean smooth crescent (frames 1-2) against the realistic shape rule, and a flat edge-on hairline smear sits under the dust on the light sheet from frame 6 to frame 11 and remains alone there in frame 11. The earth element (extra tan chunks, frames 2-6) is about as good as physical, not worse.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "no clean crescents (shape language)",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

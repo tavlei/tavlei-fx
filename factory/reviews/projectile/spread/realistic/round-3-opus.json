@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:57:32.926Z",
+  "critic": "opus",
+  "fxHash": "b9c4f7ebae28f7411fbdab413b5e1baa213b5b0f873411ee43c9aa8bffeb9276",
+  "key": {
+    "id": "projectile/spread",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/spread",
+    "fixes": [
+      {
+        "change": "Break up the round, flat-edged post-impact smoke sprites: add noise-eroded alpha edges, more per-sprite rotation/offset and lower opacity on the dark underlying disc so it does not read as a hard circular card (frame 7 dark, frames 6-7 light show stacked concentric grey discs).",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Light the impact smoke (brighter top side, darker underside) instead of a uniform flat grey/black fill; the fireball-to-smoke handoff in frame 6 reads as an unlit dark ball.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Make the five pellet heads slightly larger/brighter than their smoke trails so the spread reads at a glance in flight (frames 2-3, especially on light bg).",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clear sequence: muzzle flash (1), five-pellet fan with trails (2-3), blackbody fireball with streaked sparks (4-5), smoke lingering and fading well after the fire (7-12), with muzzle smoke also outliving the shot (5-9). The impact cloud reads as a near-round flat card: a dark unlit disc behind the lighter smoke in frame 7 (dark) and stacked concentric grey discs in frames 6-7 (light), which costs technical and style. The physical element is weaker at impact (only a small puff in frame 5, debris reading as black dots on light bg in frames 5-7) but not clearly worse than fire, so fire was scored.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
