@@ -2,9 +2,10 @@
 // attacker (source) to the shielded unit (target); everything is aimed (local +X runs attacker to target). The barrier
 // face at the target leans 20 degrees, so the round ricochets up and back toward the attacker. Anticipation: a small
 // hot slug with a thin amber ribbon flies in, and the air over the barrier face wobbles faintly (one heat-haze quad).
-// Impact: a ragged flash (textures/procedural/contact_burst.png, turned to the face, over a darker torn shell, never a
-// ring) with hot streaks skidding both ways along the face for a frame or two, and a white-hot contact point cooling
-// over three frames. The round leaves along its new path as a hot head drawing a tapering ribbon that droops a little
+// Impact: the barrier shows where it is struck: one refraction quad ripples out from the contact, and the face is lit
+// by the hit as a long, broken sheet of noise-eroded blobs sliding apart along it (no ring, no ellipse) that fades over
+// three frames, under a flickering light. A soft ragged flash (textures/procedural/contact_burst.png, warped, over a
+// darker torn shell) with a few hot streaks skidding up the face, and a soft white-hot core cooling over three frames. The round leaves along its new path as a hot head drawing a tapering ribbon that droops a little
 // under gravity. Physical: blackbody metal sparks (alpha, cooling to dark red so they hold on a light ground) spray
 // along the new path in uneven jets, fall and skip on the ground, and dark lit metal chips arc out, land, settle and
 // fade; a small lit dust puff (pre-lit smoke_plume flipbook on a dark soot ramp) curls off the contact and drifts for
@@ -173,10 +174,10 @@ const build = (L: Look): Emitter[] => {
   const plume = (id: string, o: Pick<Emitter, 'bursts' | 'lifetime' | 'size' | 'velocity'>, a0: number, cold: boolean): Emitter => {
     const a = cold === L.ozone ? a0 : 0;
     return {
-    ...at, id, maxParticles: 4, speed: [0.05, 0.15], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.1 },
+    ...at, id, maxParticles: 6, speed: [0.05, 0.2], rotation: [-30, 30], shape: { type: 'sphere', radius: 0.1 },
     space: 'world', gravity: -0.08,
     colorOverLifetime: g([0, L.TINT, 0], [0.08, L.TINT, a * s], [0.5, L.TINT, 0.7 * a * s], [0.85, L.TINT, 0.3 * a * s], [1, L.TINT, 0]),
-    sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
+    sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.6]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: cold ? 'ozone' : 'plume', order: -1 },
     ...o,
@@ -187,13 +188,13 @@ const build = (L: Look): Emitter[] => {
     // ---- residue: the lit puff curling off the contact, behind everything, the longest layer ----
     ...[false, true].flatMap((cold) => [
       plume(cold ? 'ozone' : 'puff', {
-        bursts: [{ time: 0.04, count: 2 }, { time: 0.16, count: 1 }],
-        lifetime: [1.5, 1.66], size: [0.5, 0.65], velocity: add(scale(REFL, 0.38), [0, 0.14, 0]),
-      }, 0.9, cold),
+        bursts: [{ time: 0.04, count: 2 }, { time: 0.14, count: 1 }, { time: 0.26, count: 1 }],
+        lifetime: [1.35, 1.6], size: [0.32, 0.55], velocity: add(scale(REFL, 0.4), [0, 0.14, 0]),
+      }, 0.6, cold),
       plume(cold ? 'ozone_low' : 'puff_low', {
-        bursts: [{ time: 0.1, count: 1 }],
-        lifetime: [1.1, 1.3], size: [0.4, 0.5], velocity: turn(REFL, 30, 0.45),
-      }, 0.75, cold),
+        bursts: [{ time: 0.08, count: 1 }, { time: 0.2, count: 1 }],
+        lifetime: [1.0, 1.3], size: [0.28, 0.42], velocity: turn(REFL, 30, 0.5),
+      }, 0.5, cold),
     ]),
     // ---- anticipation: the air over the barrier face wobbles faintly as the round closes ----
     {
@@ -227,6 +228,29 @@ const build = (L: Look): Emitter[] => {
       textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
       render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1 },
     },
+    // ---- impact: the barrier shows where it is struck: the air of the shell ripples out from the contact, and the
+    // face is lit by the hit as a soft, ragged patch of a few overlapping noise-eroded blobs spread along the face
+    // (no ring, no ellipse), fading over three sampled frames; a faint darker body keeps it on a light ground ----
+    {
+      ...one, id: 'ripple', lifetime: 0.5, size: 1.1, rotation: [0, 360], space: 'world',
+      colorOverLifetime: WHITE([0, 1], [0.5, 0.7], [1, 0]),
+      sizeOverLifetime: [[0, 0.5], [0.4, 1.1], [1, 1.5]],
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'ripple' },
+    },
+    // (each patch is a body + lit pair; the pairs slide apart along the face, so the lit area is a long, broken sheet)
+    ...([[1.5, 3, 0.4, 0], [0.7, 2, 0.4, 0.01], [-0.8, 2, 0.34, 0.02], [-1.5, 1, 0.3, 0.03]] as const).flatMap(([v, n, sz, t], i) =>
+      (['face_body', 'face_lit'] as const).map((kind, k): Emitter => ({
+        ...at, id: `${kind}${i}`, maxParticles: n + 2, bursts: [{ time: t, count: n }], lifetime: [0.3, 0.42], speed: [0.02, 0.1],
+        size: [sz * (k === 0 ? 1.25 : 1) * 0.8, sz * (k === 0 ? 1.25 : 1) * 1.1], rotation: [0, 360], shape: { type: 'sphere', radius: 0.04 },
+        space: 'world', velocity: scale(TAN, v), gravity: 0,
+        colorOverLifetime: k === 0
+          ? g([0, L.SHELL, 0.7], [0.5, L.SHELL, 0.45], [1, L.SHELL, 0])
+          : g([0, HOT[1], 0.55], [0.3, P[3], 0.35], [0.65, P[2], 0.15], [1, P[2], 0]),
+        sizeOverLifetime: [[0, 0.6], [0.3, 1], [1, 1.2]],
+        render: k === 0
+          ? { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud' }
+          : { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.3, material: 'cloud', order: 1 },
+      }))),
     // ---- impact: the flash, a ragged burst turned to the face over a darker torn shell ----
     {
       ...one, id: 'shell', lifetime: 0.36, size: 1.15, rotation: [ROT - 12, ROT + 12], space: 'world',
@@ -257,25 +281,25 @@ const build = (L: Look): Emitter[] => {
     arcs('arcs2', 0.17, 3, 0.8, scale(TAN, -2.2), [0.3, 0.38]),
     arcs('arcs3', 0.33, 2, 0.6, turn(REFL, -15, 2.6), [0.26, 0.34]),
     arcs('arcs4', 0.48, 2, 0.4, scale(TAN, 2), [0.22, 0.3]),
-    // the glint: hot streaks skidding both ways along the barrier face for a frame or two (longer up the face)
-    ...([['skid', 1, 9, 4.6], ['skid_low', -1, 5, 3.4]] as const).map(([id, dir, n, v]): Emitter => ({
-      ...at, id, maxParticles: n + 2, bursts: [{ time: 0, count: n }], lifetime: [0.1, 0.2], speed: [0.2, 1.4],
-      size: [0.035, 0.055], shape: { type: 'sphere', radius: 0.03 }, space: 'world', velocity: scale(TAN, dir * v),
-      colorOverLifetime: g([0, HOT[0], 1], [0.4, HOT[1], 1], [1, HOT[2], 0]),
-      render: { mode: 'stretched', stretch: 0.09, texture: 'spark', blend: 'additive', intensity: 2.6, order: 2 },
-    })),
+    // the glint: a few short hot streaks skidding up the face for a frame or two
     {
-      ...one, id: 'flash', lifetime: 0.28, size: 0.85, rotation: [ROT - 12, ROT + 12], space: 'world',
-      colorOverLifetime: g([0, P[4], 1], [0.3, HOT[1], 0.9], [0.65, HOT[2], 0.5], [1, HOT[3], 0]),
-      sizeOverLifetime: [[0, 0.75], [0.12, 1], [1, 1.08]],
-      render: { mode: 'billboard', texture: BURST, blend: 'additive', intensity: 1.6, material: 'flare', order: 2 },
+      ...at, id: 'skid', maxParticles: 6, bursts: [{ time: 0, count: 4 }], lifetime: [0.08, 0.16], speed: [0.2, 1],
+      size: [0.03, 0.045], shape: { type: 'sphere', radius: 0.05 }, space: 'world', velocity: scale(TAN, 3.2),
+      colorOverLifetime: g([0, HOT[0], 0.9], [0.4, HOT[1], 0.8], [1, HOT[2], 0]),
+      render: { mode: 'stretched', stretch: 0.06, texture: 'spark', blend: 'additive', intensity: 2, order: 2 },
+    },
+    {
+      ...one, id: 'flash', lifetime: 0.28, size: 1.25, rotation: [ROT - 25, ROT + 25], space: 'world',
+      colorOverLifetime: g([0, P[4], 0.9], [0.3, HOT[1], 0.75], [0.65, HOT[2], 0.4], [1, HOT[3], 0]),
+      sizeOverLifetime: [[0, 0.75], [0.12, 1], [1, 1.1]],
+      render: { mode: 'billboard', texture: BURST, blend: 'additive', intensity: 1.1, material: 'glow', order: 2 },
     },
     {
       // the white-hot contact point, cooling to a dull ember over three frames
-      ...one, id: 'core', lifetime: 0.38, size: 0.3, space: 'world',
+      ...one, id: 'core', lifetime: 0.38, size: 0.5, rotation: [0, 360], space: 'world',
       colorOverLifetime: g([0, '#ffffff', 1], [0.2, P[4], 0.9], [0.45, HOT[1], 0.6], [0.75, HOT[2], 0.35], [1, HOT[3], 0]),
       sizeOverLifetime: [[0, 1], [0.2, 0.85], [1, 0.45]],
-      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.4, material: 'flare', order: 2 },
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2, material: 'glow', order: 2 },
     },
   ];
 };
@@ -312,8 +336,16 @@ export default defineEffect({
     ] },
     // Flare: the burst warped into an uneven, torn edge.
     flare: { nodes: [{ node: 'distortion', strength: 0.12, scale: 1.4, scroll: [0, 0.2] }, { node: 'soft', distance: 0.4 }] },
+    // Ripple: the barrier's shell bending the view as the hit spreads (one quad, stronger than the haze).
+    ripple: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.03, scale: 2.2, scroll: [0, 0.8], source: 'noise' }] },
+    // Glow: soft hot light warped and noisy, no erosion (no dark specks), so the flash has no sharp rays.
+    glow: { nodes: [
+      { node: 'distortion', strength: 0.22, scale: 1.1, scroll: [0, 0.2] },
+      { node: 'noise', scale: 0.8, scroll: [0, 0.1], octaves: 3, seed: 3 },
+      { node: 'soft', distance: 0.3 },
+    ] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.01, scale: 3, scroll: [0, 0.5], source: 'noise' }] },
   },
-  lights: [{ id: 'glance', anchor: 'target', phase: 'impact', color: '#efe2d0', intensity: [[0, 2.2], [0.3, 0.6], [1, 0]], range: 0.8 }],
+  lights: [{ id: 'glance', anchor: 'target', phase: 'impact', color: '#efe2d0', intensity: [[0, 2.6], [0.06, 1.0], [0.12, 2.2], [0.2, 0.6], [0.28, 1.5], [0.38, 0.4], [0.48, 0.9], [0.6, 0.15], [1, 0]], range: 0.9 }],
   feel: { shake: [{ phase: 'impact', amplitude: 0.015, frequency: 26, seconds: 0.08 }] },
 });
