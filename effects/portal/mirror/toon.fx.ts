@@ -63,69 +63,70 @@ function body(phase: 'intro' | 'loop' | 'outro', life: number, s: [number, numbe
 const layers: Layer[] = [
   ...body('intro', 0.32, [[0, 0.15], [0.55, 1.22], [0.8, 0.95], [1, 1]]),
   // Loop: a beat every 0.75 s, a quick +15% overshoot that settles (scale pop), then a slow low swell.
-  ...body('loop', 0.8, [[0, 1], [0.1, 1.15], [0.25, 0.97], [0.4, 1], [0.7, 1.03], [1, 1]]),
+  ...body('loop', 0.8, [[0, 0.9], [0.08, 1.22], [0.2, 0.96], [0.35, 1], [0.7, 1.02], [1, 1]]),
   ...body('outro', 0.3, [[0, 1], [0.35, 1.12], [1, 0.8]]),
   {
-    // Ripples: hard rings open at random spots on the glass and fade in steps.
-    id: 'ripples', phase: 'loop', anchor: 'source', loop: true, maxParticles: 5,
-    lifetime: [0.9, 1.1], speed: 0, size: [0.4, 0.55], rate: 1.6, bursts: [{ time: 0, count: 1 }],
-    shape: { type: 'circle', radius: 0.18 }, space: 'local',
-    sizeOverLifetime: [[0, 0.1], [0.25, 0.7], [1, 1]],
-    col: (p) => bandsAt([[0, p[3], 0.85], [0.45, p[2], 0.65], [0.75, p[2], 0.35]]),
+    // Ripples: hard rings pull inward on the glass (a drain), one after another, fading in steps.
+    id: 'ripples', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
+    lifetime: [0.7, 0.7], speed: 0, size: [0.7, 0.7], rate: 0, bursts: [0, 0.5, 1, 1.5, 2, 2.5].map((time) => ({ time, count: 1 })),
+    shape: { type: 'point' }, space: 'local',
+    sizeOverLifetime: [[0, 1], [0.2, 0.9], [1, 0.12]],
+    col: (p) => bandsAt([[0, p[2], 0.7], [0.5, p[2], 0.45], [0.8, p[1], 0.4]]),
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 4 },
   },
   {
-    // Glint: a slanted streak pops in on the glass and snaps out (scale pop, then stretch away).
-    id: 'glint', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
-    lifetime: [0.55, 0.6], speed: 0, size: [0.6, 0.7], rate: 0.75, bursts: [{ time: 0.3, count: 1 }],
-    shape: { type: 'point' }, space: 'local', rotation: [-45, -45], velocity: [0.7, 0.7, 0],
+    // Glint: a small slanted streak pops on the glass, dimmer than the rim.
+    id: 'glint', phase: 'loop', anchor: 'source', loop: true, maxParticles: 3,
+    lifetime: [0.4, 0.4], speed: 0, size: [0.3, 0.3], rate: 0, bursts: [0.3, 1.8].map((time) => ({ time, count: 1 })),
+    shape: { type: 'point' }, space: 'local', rotation: [-45, -45], velocity: [0.15, 0.15, 0],
     sizeOverLifetime: [[0, 0.2], [0.2, 1.1], [0.7, 1], [1, 0]],
-    col: (p) => bandsAt([[0, p[4], 1]]),
+    col: (p) => bandsAt([[0, p[2], 0.9]]),
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 4 },
   },
-  {
-    // Crescents drifting slowly in the glass.
-    id: 'drift', phase: 'loop', anchor: 'source', loop: true, maxParticles: 3,
-    lifetime: [0.7, 0.9], speed: 0, size: [0.26, 0.34], rate: 1.5, bursts: [{ time: 0, count: 1 }],
-    shape: { type: 'circle', radius: 0.3 }, space: 'local', rotation: [0, 360],
-    sizeOverLifetime: [[0, 0.5], [0.2, 1.1], [0.6, 0.95], [1, 0.1]],
-    col: (p) => bandsAt([[0, p[3], 1], [0.55, p[2], 1]]),
+  ...(['intro', 'loop'] as const).flatMap((ph) => [0, 1, 2, 3].map((i): Layer => ({
+    // Swirl: a crescent at the centre, each step turned 90 deg further the same way, so the glass reads as turning.
+    id: `swirl_${ph}_${i}`, phase: ph, anchor: 'source', loop: true, maxParticles: 2,
+    lifetime: ph === 'intro' ? [0.3, 0.3] : [0.5, 0.5], speed: 0, size: [0.62, 0.62], rate: 0,
+    bursts: (ph === 'intro' ? [i * 0.06] : [0, 0.75, 1.5, 2.25].map((t) => t + i * 0.1875)).map((time) => ({ time, count: 1 })),
+    shape: { type: 'point' }, space: 'local', rotation: [i * 90, i * 90],
+    sizeOverLifetime: [[0, 0.5], [0.2, 1.1], [0.7, 0.95], [1, 0.2]],
+    col: (p) => bandsAt([[0, p[3], 0.95], [0.5, p[2], 0.9]]),
     render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1, order: 4 },
-  },
+  }))),
   {
     // Stars (snowflakes, droplets) that pop in around the rim and blink out.
-    id: 'stars', phase: 'loop', anchor: 'source', loop: true, maxParticles: 10,
-    lifetime: [0.4, 0.55], speed: [0.03, 0.1], size: [0.1, 0.17], rate: 5, bursts: [{ time: 0.1, count: 1 }],
-    shape: { type: 'sphere', radius: 0.62 }, space: 'local', velocity: [0, 0.3, 0], rotation: [-15, 15],
+    id: 'stars', phase: 'loop', anchor: 'source', loop: true, maxParticles: 5,
+    lifetime: [0.4, 0.55], speed: 0, size: [0.09, 0.14], rate: 2.5, bursts: [{ time: 0.1, count: 1 }],
+    shape: { type: 'sphere', radius: 0.56 }, space: 'local', rotation: [-15, 15],
     sizeOverLifetime: [[0, 0], [0.2, 1.25], [0.45, 1], [1, 0]],
     col: only('ice', (p) => bandsAt([[0, p[4], 1], [0.55, p[3], 1]])),
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 5 },
   },
   {
     // Ice only: hard crystal shards (streaks) pop around the rim like facets.
-    id: 'shards', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6,
-    lifetime: [0.45, 0.6], speed: 0, size: [0.16, 0.24], rate: 3.5, bursts: [{ time: 0.2, count: 1 }],
+    id: 'shards', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
+    lifetime: [0.45, 0.6], speed: 0, size: [0.12, 0.18], rate: 2, bursts: [{ time: 0.2, count: 1 }],
     shape: { type: 'sphere', radius: 0.6 }, space: 'local', rotation: [0, 180],
     sizeOverLifetime: [[0, 0], [0.2, 1.3], [0.5, 1], [1, 0]],
-    col: only('ice', (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 1]])),
+    col: only('ice', (p) => bandsAt([[0, p[3], 1], [0.5, p[2], 1]])),
     render: { mode: 'billboard', texture: 'streak', blend: 'alpha', intensity: 1, order: 5 },
   },
   {
     // Water only: droplets hop up off the rim and fall back (squash then shrink).
-    id: 'drops', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8,
-    lifetime: [0.5, 0.7], speed: [0.1, 0.25], size: [0.08, 0.13], rate: 5, bursts: [{ time: 0.1, count: 1 }],
-    shape: { type: 'sphere', radius: 0.58 }, space: 'local', velocity: [0, 0.5, 0],
+    id: 'drops', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
+    lifetime: [0.4, 0.5], speed: 0, size: [0.07, 0.11], rate: 3, bursts: [{ time: 0.1, count: 1 }],
+    shape: { type: 'sphere', radius: 0.45 }, space: 'local', velocity: [0, 0.1, 0],
     sizeOverLifetime: [[0, 0.6], [0.2, 1.3], [0.6, 1], [1, 0]],
-    col: only('water', (p) => bandsAt([[0, p[4], 1], [0.6, p[3], 1]])),
+    col: only('water', (p) => bandsAt([[0, p[3], 1], [0.6, p[2], 1]])),
     render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 5 },
   },
   {
     // Water only: a foam ring pops on the surface, a wider and heavier ripple than the ice ones.
     id: 'foam', phase: 'loop', anchor: 'source', loop: true, maxParticles: 3,
-    lifetime: [0.7, 0.8], speed: 0, size: [0.55, 0.7], rate: 1.4, bursts: [{ time: 0.4, count: 1 }],
-    shape: { type: 'circle', radius: 0.12 }, space: 'local',
+    lifetime: [0.7, 0.8], speed: 0, size: [0.5, 0.5], rate: 0.8, bursts: [{ time: 0.4, count: 1 }],
+    shape: { type: 'point' }, space: 'local',
     sizeOverLifetime: [[0, 0.2], [0.2, 1.1], [1, 1]],
-    col: only('water', (p) => bandsAt([[0, p[4], 1], [0.5, p[3], 0.8]])),
+    col: only('water', (p) => bandsAt([[0, p[3], 0.8], [0.5, p[2], 0.6]])),
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: 4 },
   },
   {
