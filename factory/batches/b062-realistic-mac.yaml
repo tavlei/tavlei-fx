@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/armored
       style: realistic
     renderedHash: acf50dd82ea91f4b143c2cfd0ea0704c43c57ba1aaf35eb6ef2a42cf804e4f49
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/backstab:physical:realistic:damage
     checks:
