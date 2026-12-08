@@ -55,41 +55,67 @@ const sprite = (texture: 'disc' | 'puff' | 'star', order?: number) => ({
 });
 
 /** Near-white cream: only the kick mark reaches it, for its first frames. */
-const HOT: Record<El, string> = { earth: '#fffbea', wind: '#fbfffe' };
+const HOT: Record<El, string> = { earth: '#fffbea', wind: '#e8faf6' };
+/** Second band of the mark: a tinted near-white, one step under HOT. */
+const WARM: Record<El, string> = { earth: '#f7ecc8', wind: '#d4f2ee' };
 const CL = 0.02; // carrier life (fires on the second step, so the first step shows on frame 1)
 /** Steps: burst time, foot position on the wall. */
 const STEPS: [number, Vec3][] = [
-  [0, [-0.8, 1.02, 0]],
-  [0.19, [-0.26, 0.84, 0]],
-  [0.38, [0.28, 1.02, 0]],
-  [0.57, [0.82, 0.84, 0]],
+  [0, [-1.05, 1.04, 0]],
+  [0.19, [-0.35, 0.82, 0]],
+  [0.38, [0.35, 1.04, 0]],
+  [0.57, [1.05, 0.82, 0]],
 ];
 const DUR = 1.2;
-const MARK_POP: [number, number][] = [[0, 0.4], [0.12, 1.3], [0.24, 0.92], [0.36, 1.02], [0.7, 0.85], [0.85, 0.5], [1, 0]];
-const PUFF_POP: [number, number][] = [[0, 0.35], [0.14, 1.2], [0.28, 1], [0.6, 0.88], [0.85, 0.6], [1, 0.25]];
+const MARK_POP: [number, number][] = [
+  [0, 0.6], [0.07, 1.35], [0.16, 0.95], [0.26, 1.03], [0.6, 0.95], [0.72, 0.8], [0.84, 0.6], [0.93, 0.38], [1, 0.2],
+];
+const MARK_LIFE = 0.42;
+const PUFF_POP: [number, number][] = [[0, 0.5], [0.1, 1.25], [0.22, 1], [0.6, 0.88], [0.85, 0.6], [1, 0.25]];
 /** Three puffs per step: direction in the wall picture (x back, y down), speed scale, life, size. */
 const SPOKES: [number, number, number, number, number][] = [
-  [-1, 0.35, 1, 0.36, 0.24],
-  [-0.75, -0.7, 0.9, 0.4, 0.27],
-  [-0.1, -1, 0.75, 0.33, 0.21],
+  [-1, 0.35, 1, 0.36, 0.36],
+  [-0.75, -0.7, 0.9, 0.4, 0.4],
+  [-0.1, -1, 0.75, 0.33, 0.32],
 ];
 /** The streak: a capsule from just behind the foot back along the wall. Width per band. */
-const STREAK_BACK = 0.11;
-const STREAK = 0.06;
+const STREAK_BACK = 0.15;
+const STREAK = 0.085;
+/** The run swoosh: one long capsule that runs along the wall with the feet, from the first step past the last. */
+const SWOOSH_Y = 0.58;
+const SWOOSH_LEN = 1.0;
+const SWOOSH_SPEED = (STEPS[3]![1][0] - STEPS[0]![1][0]) / STEPS[3]![0];
 
 const build = (el: El): Emitter[] => {
   const p = RAMPS[el];
   const m2 = mute(p[2], 0.35);
   const m3 = mute(p[3], 0.25);
   const back = mute(p[1], 0.2);
-  return STEPS.flatMap(([time, foot], i) => {
+  // The run swoosh: dark band under a mid band, its head at the foot line, running along the wall with the steps.
+  const x0 = STEPS[0]![1][0];
+  const swoosh = ([['swoosh_back', 0.13, 0], ['swoosh', 0.07, 1]] as const).flatMap(([id, w, order]) => {
+    const cap = capsule([x0 - SWOOSH_LEN, SWOOSH_Y, -0.02], [x0, SWOOSH_Y, -0.02], w, { drift: SWOOSH_SPEED });
+    return [
+      em({
+        id: `${id}_seed`, phase: 'release', lifetime: CL, size: 0.01, velocity: carry(cap.head, CL),
+        subEmitters: [{ trigger: 'death', emitter: id }], render: sprite('disc'),
+      }),
+      em({
+        id, sub: true, lifetime: 0.78, size: w, velocity: cap.velocity,
+        colorOverLifetime: id === 'swoosh' ? bandsAt([[0, m3, 1], [0.55, m2, 1]]) : bandsAt([[0, back, 1]]),
+        sizeOverLifetime: [[0, 0.6], [0.06, 1.25], [0.14, 1], [0.7, 1], [0.8, 0.75], [0.9, 0.5], [1, 0.2]],
+        render: { mode: 'stretched' as const, stretch: cap.stretch, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, order },
+      }),
+    ];
+  });
+  return [...swoosh, ...STEPS.flatMap(([time, foot], i) => {
     const s = (id: string) => `${id}${i}`;
     const puffIds = SPOKES.flatMap((_, j) => [s(`puff${j}_back_`), s(`puff${j}_`)]);
-    const parts = [...puffIds, ...['mark_back', 'mark', 'fl_crack', 'fl_chip_back', 'fl_chip', 'fl_swirl_back', 'fl_swirl'].map(s)];
+    const parts = [...puffIds, ...['mark_back', 'mark', 'fl_crack', 'fl_chip_back', 'fl_chip', 'swirl_back', 'swirl', 'fl_swirl'].map(s)];
     const puffs = SPOKES.flatMap(([dx, dy, k, life, size], j) => {
       const n = Math.hypot(dx, dy);
-      const v: Vec3 = [(dx / n) * 0.95 * k - 0.35, (dy / n) * 0.95 * k - 0.15, 0.45];
-      return ([['back', size + 0.07, 3], ['', size, 4]] as const).map(([band, sz, order]) => em({
+      const v: Vec3 = [(dx / n) * 1.25 * k - 0.45, (dy / n) * 1.25 * k - 0.2, 0.45];
+      return ([['back', size + 0.1, 3], ['', size, 4]] as const).map(([band, sz, order]) => em({
         id: s(`puff${j}_${band ? 'back_' : ''}`), sub: true, lifetime: life, size: sz,
         rotation: i * 40 + j * 70, velocity: v,
         colorOverLifetime: band ? bandsAt([[0, back, 1]]) : bandsAt([[0, m3, 1], [0.35, m2, 1]]),
@@ -101,7 +127,7 @@ const build = (el: El): Emitter[] => {
     const a: Vec3 = [foot[0] - 0.08, foot[1] + dy, 0.01];
     const b: Vec3 = [foot[0] - 0.62, foot[1] + dy, 0.01];
     const streaks = ([['streak_back', STREAK_BACK, back, 1], ['streak', STREAK, m3, 2]] as const).flatMap(([id, w, c, order]) => {
-      const cap = capsule(a, b, w, { drift: 1.4 });
+      const cap = capsule(a, b, w, { drift: 1 });
       return [
         em({
           id: s(`${id}_seed`), phase: 'release', lifetime: CL, size: 0.01, bursts: [{ time: time + 0.02, count: 1 }],
@@ -123,38 +149,45 @@ const build = (el: El): Emitter[] => {
       }),
       ...streaks,
       ...puffs,
-      // Core: the kick mark on the wall, a near-white disc with a scale pop inside a dark rim; steps down band by band.
+      // Core: the kick mark on the wall, a near-white lobed burst with a scale pop inside a dark rim; steps down band by band.
       em({
-        id: s('mark_back'), sub: true, lifetime: 0.34, size: 0.4,
-        colorOverLifetime: bandsAt([[0, back, 1]]), sizeOverLifetime: MARK_POP, render: sprite('disc', 5),
+        id: s('mark_back'), sub: true, lifetime: MARK_LIFE, size: 0.66, rotation: i * 37,
+        colorOverLifetime: bandsAt([[0, back, 1]]), sizeOverLifetime: MARK_POP, render: sprite('puff', 5),
       }),
       em({
-        id: s('mark'), sub: true, lifetime: 0.34, size: 0.31,
-        colorOverLifetime: bandsAt([[0, HOT[el], 1], [0.14, p[4], 1], [0.45, m3, 1], [0.72, m2, 1]]),
-        sizeOverLifetime: MARK_POP, render: sprite('disc', 6),
+        id: s('mark'), sub: true, lifetime: MARK_LIFE, size: 0.53, rotation: i * 37,
+        colorOverLifetime: bandsAt([[0, HOT[el], 1], [0.16, WARM[el], 1], [0.5, m3, 1], [0.78, m2, 1]]),
+        sizeOverLifetime: MARK_POP, render: sprite('puff', 6),
       }),
-      // Earth: the mark cracks (a dark star on the fill).
+      // Earth: the wall cracks round the mark (dark star points poking out under the rim).
       em({
-        id: s('fl_crack'), sub: true, lifetime: 0.3, size: 0.3, rotation: 15 + i * 33,
+        id: s('fl_crack'), sub: true, lifetime: MARK_LIFE, size: 1.0, rotation: 15 + i * 33,
         colorOverLifetime: only(el, 'earth', bandsAt([[0, p[1], 1], [0.5, p[0], 1]])),
-        sizeOverLifetime: [[0, 0.4], [0.15, 1.15], [0.3, 1], [0.7, 0.9], [1, 0.2]], render: sprite('star', 7),
+        sizeOverLifetime: MARK_POP, render: sprite('star', 4),
       }),
       // Earth: a rock chip knocked off the wall, hopping back and dropping (dark band under a mid band).
-      ...([['fl_chip_back', 0.14, back, 3], ['fl_chip', 0.09, m2, 4]] as const).map(([id, sz, c, order]) => em({
+      ...([['fl_chip_back', 0.2, back, 3], ['fl_chip', 0.13, m2, 4]] as const).map(([id, sz, c, order]) => em({
         id: s(id), sub: true, lifetime: 0.32, size: sz, velocity: [-0.9, 1.3 - (i % 2) * 0.3, 0.6], gravity: 8,
         rotation: 20 + i * 45,
         colorOverLifetime: only(el, 'earth', bandsAt([[0, c, 1]])),
         sizeOverLifetime: [[0, 0.5], [0.15, 1.15], [0.3, 1], [0.8, 0.9], [1, 0.4]], render: sprite('disc', order),
       })),
-      // Wind: a flat swirl crescent whirls round the foot and opens out.
-      ...([['fl_swirl_back', 0.11, back, 5], ['fl_swirl', 0.06, m3, 6]] as const).map(([id, w, c, order]) => em({
-        id: s(id), sub: true, lifetime: 0.3, size: 1, textureSheet: FLAT, rotation3d: [90, 120 + i * 50, 0],
-        colorOverLifetime: only(el, 'wind', id === 'fl_swirl' ? bandsAt([[0, c, 1], [0.4, m2, 1]]) : bandsAt([[0, c, 1]])),
-        sizeOverLifetime: [[0, 0.45], [0.2, 1.15], [0.45, 1], [0.75, 1.12], [0.9, 0.8], [1, 0.3]],
-        render: crescent(0.3, w, 150, order),
+      // The kick swoosh: a flat crescent whirls round the foot and opens out (dust-coloured on earth).
+      ...([['swirl_back', 0.15, back, 5], ['swirl', 0.085, m3, 6]] as const).map(([id, w, c, order]) => em({
+        id: s(id), sub: true, lifetime: 0.32, size: 1, textureSheet: FLAT, rotation3d: [90, 120 + i * 50, 0],
+        colorOverLifetime: id === 'swirl' ? bandsAt([[0, c, 1], [0.4, m2, 1]]) : bandsAt([[0, c, 1]]),
+        sizeOverLifetime: [[0, 0.6], [0.12, 1.2], [0.3, 1], [0.75, 1.1], [0.9, 0.8], [1, 0.3]],
+        render: crescent(0.46, w, 150, order),
       })),
+      // Wind: a second, thin swirl line whirls the other way inside the first.
+      em({
+        id: s('fl_swirl'), sub: true, lifetime: 0.28, size: 1, textureSheet: FLAT, rotation3d: [90, 300 + i * 50, 0],
+        colorOverLifetime: only(el, 'wind', bandsAt([[0, m2, 1], [0.5, back, 1]])),
+        sizeOverLifetime: [[0, 0.6], [0.14, 1.2], [0.3, 1], [0.8, 1.1], [1, 0.4]],
+        render: crescent(0.38, 0.05, 120, 6),
+      }),
     ];
-  });
+  })];
 };
 
 const ELS: El[] = ['earth', 'wind'];
