@@ -126,12 +126,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/counter
       style: realistic
     renderedHash: 7c5ae62ff2902e81613d121f000ec293060cf84902c567698ec397ce1a35fc8d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/multi_hit:physical:realistic:basic
       - impact/multi_hit:lightning:realistic:basic
@@ -158,12 +159,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/multi_hit
       style: realistic
     renderedHash: f88904e37ff92d1844eb394e5754d7ace63d332448c62547d315623f55e750ff
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/punch:physical:realistic:basic
     checks:
@@ -255,12 +257,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/delayed
       style: realistic
     renderedHash: cafef14a51daa010b126fe2ee7880fb87e51746d9050613042adb4c1ffdd9726
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - explosion/demolition:fire:realistic:game_changer
       - explosion/demolition:earth:realistic:game_changer
@@ -287,12 +290,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/demolition
       style: realistic
     renderedHash: dfb8345f38afb25a44c013a8fbfd74896b11f4e0069f2e43cf9395df86fc3446
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - explosion/firebomb:fire:realistic:damage
     checks:

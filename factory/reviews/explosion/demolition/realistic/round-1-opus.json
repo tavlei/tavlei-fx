@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:02:59.863Z",
+  "critic": "opus",
+  "fxHash": "dfb8345f38afb25a44c013a8fbfd74896b11f4e0069f2e43cf9395df86fc3446",
+  "key": {
+    "id": "explosion/demolition",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/demolition",
+    "fixes": [
+      {
+        "change": "Replace the uniformly blurred round puffs (frames 4-11) with a lit smoke flipbook that has turbulent edges and inner detail, brighter on the top side and darker underneath. Increase per-particle size and rotation variance so the puffs stop reading as evenly spaced blurred dots (light sheet frames 5-8).",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add depth fade or soft particles, or lift the spawn height, so the low dust band stops ending in a hard flat bottom edge at the ground (dark frames 4-7). Remove or fade the thin straight streak lines left inside the smoke (frames 6-10).",
+        "criterion": "technical",
+        "layer": "dust"
+      },
+      {
+        "change": "Lower the fireball saturation toward deep red and grey at the edges, and break up its blobs, which look square (frames 2-3), with noise erosion, so the orange stops reading as one saturated sheet.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The sequential demolition reads well: one charge with a glint at the next in frame 1, a row of fire, debris and sparks in frames 2-3, then the fire dies by frame 4 while the smoke lingers to frame 11 and the scorch fades last in frame 12 of the light sheet. The smoke is a smeared blur with no lighting, detail or top-side highlight (frames 4-11). It sits in evenly spaced, repeated puffs (light frames 4-7; earth light frames 3-4), and the fireball puffs look square and saturated orange (frames 2-3). The dust band ends in a hard flat bottom at the ground (dark frames 4-7), stray straight streaks cross the smoke (frames 6-10), and the earth element is comparable to fire, not worse.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
