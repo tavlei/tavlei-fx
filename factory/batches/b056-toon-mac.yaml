@@ -58,7 +58,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 7.59% on light vs 7.64% on dark (need >=
+      - detail: "peak frame_03.png: coverage 8.42% on light vs 8.58% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -66,9 +66,9 @@ jobs:
     key:
       id: ground_slam/stomp
       style: toon
-    renderedHash: 0e3bc2069b668d8e02a347270b99711ecaaeffe4e04b64cf147dd0b95516f31a
-    rounds: 2
-    state: briefed
+    renderedHash: 28d809ddd7801e33f128199c4c61662015f5698c453514ecad47b3eb102f4fb5
+    rounds: 3
+    state: passed
   - cells:
       - portal/mirror:ice:toon:idle
       - portal/mirror:water:toon:idle
@@ -85,13 +85,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.993, coverageRatio 0.993, histDistance 0.096
+      - detail: gridIou 0.996, coverageRatio 0.996, histDistance 0.006
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_06.png: coverage 6.65% on light vs 6.90% on dark (need >=
+      - detail: "peak frame_06.png: coverage 6.77% on light vs 6.68% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -99,9 +99,9 @@ jobs:
     key:
       id: portal/mirror
       style: toon
-    renderedHash: 4d3a368b491a7b6f44c1e21bf57cd17c1baae2a4290b6c8aee559c66d68c28f1
-    rounds: 2
-    state: briefed
+    renderedHash: 4de1577180787b9c178b62974fddbe27b7b748910b8bff14065a9cd034f891e7
+    rounds: 3
+    state: passed
   - cells:
       - line_wave/geysers:fire:toon:damage
       - line_wave/geysers:water:toon:damage
@@ -188,7 +188,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 4.66% on light vs 4.63% on dark (need >=
+      - detail: "peak frame_06.png: coverage 5.06% on light vs 5.27% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -196,9 +196,9 @@ jobs:
     key:
       id: death/pop
       style: toon
-    renderedHash: 137eb12d8d5e3800d97b31a0fb19d84d6842cffa023705cf5c0471173ea4a518
-    rounds: 2
-    state: briefed
+    renderedHash: df9cad47fb8b8f288a281a2dfcec5d67c140e610cde7453eeff7b31516d786d8
+    rounds: 3
+    state: escalated
   - cells:
       - world_ui/checkpoint:fire:toon:idle
       - world_ui/checkpoint:neutral:toon:idle
@@ -221,7 +221,7 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_03.png: coverage 4.68% on light vs 5.39% on dark (need >=
+      - detail: "peak frame_03.png: coverage 2.60% on light vs 3.83% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -229,9 +229,9 @@ jobs:
     key:
       id: world_ui/checkpoint
       style: toon
-    renderedHash: 5a452b2c5117d7af0820c4d445cd64dde9f9c300c45894e03285f31ecd76e8da
-    rounds: 2
-    state: briefed
+    renderedHash: 993b90d4bcbeae78c854411a4160ac75ca6a58e11d7966142ab69206aab50444
+    rounds: 3
+    state: escalated
   - cells:
       - environment_loop/light_shafts:neutral:toon:idle
     checks:
@@ -247,13 +247,13 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.994, coverageRatio 0.997, histDistance 0.008
+      - detail: gridIou 0.998, coverageRatio 0.999, histDistance 0.001
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 9.67% on light vs 13.13% on dark (need >=
+      - detail: "peak frame_03.png: coverage 7.43% on light vs 12.28% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -261,9 +261,9 @@ jobs:
     key:
       id: environment_loop/light_shafts
       style: toon
-    renderedHash: 5da577a3b55d80b4403907b1fbe7a1b5791e12ad975bd8432aa11da8b3268f20
-    rounds: 2
-    state: briefed
+    renderedHash: bbb49dc6f59685be4993881bf1bbf5a098d2b51ffe5addc8b95fb82f0b6f8333
+    rounds: 3
+    state: escalated
   - cells:
       - screen/low_health:fire:toon:basic
       - screen/low_health:neutral:toon:basic
@@ -294,9 +294,9 @@ jobs:
     key:
       id: screen/low_health
       style: toon
-    renderedHash: 939e17b0ca2702af256875292a6a941a33da48ed537b65de78215d25133a19c8
-    rounds: 2
-    state: briefed
+    renderedHash: 64ca830433e6ebe896e10baf62c52f608baa5bc28dfba540a818bf9275af07f6
+    rounds: 3
+    state: escalated
   - cells:
       - screen/cracks:physical:toon:basic
       - screen/cracks:ice:toon:basic
@@ -319,7 +319,7 @@ jobs:
       - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
         name: bounds
         status: n/a
-      - detail: "peak frame_04.png: coverage 16.52% on light vs 15.79% on dark (need >=
+      - detail: "peak frame_04.png: coverage 16.02% on light vs 15.67% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
@@ -327,8 +327,8 @@ jobs:
     key:
       id: screen/cracks
       style: toon
-    renderedHash: fa2acf677c8b8e4fba2571c7b96824a905ea9ff815c97e45cfb6213238b6f973
-    rounds: 2
-    state: briefed
+    renderedHash: f16b96872a7393b530a1918a23d8cb746d86f1d49f202b22459b3cbdcee54638
+    rounds: 3
+    state: passed
 localFilter: on
 style: toon

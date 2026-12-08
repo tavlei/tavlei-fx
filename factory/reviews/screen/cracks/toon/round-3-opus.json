@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:10:15.436Z",
+  "critic": "opus",
+  "fxHash": "f16b96872a7393b530a1918a23d8cb746d86f1d49f202b22459b3cbdcee54638",
+  "key": {
+    "id": "screen/cracks",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/cracks",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The beat is clear and staggered: a star anticipation (2), a flash with scale pop (3), cracks and ring at peak (4-5), the ring gone by 6, the smoke gone by 9, the cracks retracting to the impact star (9-11) and empty at 12; physical and ice read the same on both backgrounds. On light, the smoke at the impact point becomes a near-black lobed blob in frames 6-8, and the black outer band of the ring (4-5) is heavier than the cracks, so outros carry more contrast than the primary there; on dark, the same smoke is almost invisible (6-8). The cracks have fat spindle tips at the outer ends (4-5), and the floating crescent glyphs (3-10) read as noise rather than debris; these are minor, so this is a narrow pass.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

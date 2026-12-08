@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:10:16.422Z",
+  "critic": "opus",
+  "fxHash": "64ca830433e6ebe896e10baf62c52f608baa5bc28dfba540a818bf9275af07f6",
+  "key": {
+    "id": "screen/low_health",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/low_health",
+    "fixes": [
+      {
+        "change": "Narrow the near-white cream band to about half its width and drop its value toward warm orange-yellow so it is not a wide near-white hoop on every beat (frames 3-4, 7-8); keep near-white only on a thin inner edge for 1 frame.",
+        "criterion": "value_colour",
+        "layer": "pulse ring (cream beat band)"
+      },
+      {
+        "change": "Lower the base vignette coverage alpha between beats (frames 2, 5-6, 9-11) so the opaque red/orange bands read as a translucent edge tint, and add a sparse secondary layer (small rising ember wisps from the edge) in the rest phase so the loop is not just a static ring.",
+        "criterion": "layering_richness",
+        "layer": "vignette base"
+      },
+      {
+        "change": "Add a real scale pop on the beat: ring radius overshoots inward 2 frames then settles (frame 3 vs 4 and 7 vs 8 are currently the same size); in neutral, drop one of the stacked maroon/pink rings so the peak has <= 4 bands.",
+        "criterion": "style_fidelity",
+        "layer": "pulse ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Reads clearly as a lub-dub heartbeat vignette (beats at frames 3-4 and 7-8, rest 9-11, loop 12->1 seamless), with nice outward fire sparks on the beats, but the wide near-white cream hoop on frames 3-4/7-8 and the fully opaque saturated red bands covering the screen edge in frames 2-11 make an idle-state overlay heavier than a hit effect. The beat ring has no visible size overshoot (frame 3 vs 4, 7 vs 8), a stray white dot sits at the lower-left in frame 9, and on the light sheet the outer maroon band turns into a muddy grey-brown in the corners (frames 2-11). The neutral element is worse on band count: its peaks (frames 3-4, 7-8) stack pale pink, maroon, pink, maroon and red rings, more than 4 bands.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": false
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": false
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

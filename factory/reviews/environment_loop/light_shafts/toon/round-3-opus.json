@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T15:10:16.091Z",
+  "critic": "opus",
+  "fxHash": "bbb49dc6f59685be4993881bf1bbf5a098d2b51ffe5addc8b95fb82f0b6f8333",
+  "key": {
+    "id": "environment_loop/light_shafts",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/light_shafts",
+    "fixes": [
+      {
+        "change": "Shaft mid band is an opaque, desaturated khaki that reads as solid paper cones rather than light (frames 1-12): lower shaft alpha so the background shows through, push the mid band toward a warmer, more saturated gold and keep the pale edge band brighter than the mid band; make the ground-pool outer band warm cream instead of grey-beige (frames 1, 5, 9).",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "The loop barely changes across frames 1-12 beyond a small sway: add a slow stepped intensity/width breathing per shaft with different phase offsets so the three beams pulse independently.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Cone silhouettes show stair-step aliasing along the long edges and sharp spike-like tips at the top (frames 1, 4, 12): widen the narrow end or fade/clip the tip with a hard band so the shafts do not read as horns, and anti-alias the cone edge.",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Three banded cones with ground pools and outlined drifting motes read clearly on both backgrounds and loop seamlessly (frames 1-12), with hard toon bands and rare star sparkles (frames 2, 12). The shafts are a flat, muddy khaki and look like solid opaque spikes rather than light, and the pool rims go grey (frames 1, 5, 9); on light bg the beams are faint but still readable thanks to the outlined motes (light frames 1-12). Motion is minimal: only a slight sway and mote drift separate frames 1, 4, 7 and 10, so the loop feels static.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present (n/a for a steady loop)",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits (ambient loop stays low)",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
