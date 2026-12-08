@@ -15,21 +15,18 @@ const P = ['#2a2420', '#6e5a4a', '#c88a4a', '#f2c98a', '#fff4e0'] as const;
 const HOT = ['#fff4e0', '#f6c27a', '#d0702c', '#7a3014'] as const;
 /** Dark steel for the grit flecks. */
 const STEEL = ['#3a3836'] as const;
+const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
 const PUFF = { file: 'textures/flipbooks/k6lite/smoke_puff_r6_s802.png' } as const;
 const c = (t: number, color: string, a: number) => ({ t, color, a });
 const white = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => c(t, '#ffffff', a));
 
 /** Atlas brightness -> dust knocked off a plate: shadowed brown-grey underside to a lit pale top (low saturation). */
 const DUST_RAMP: Gradient = [c(0, '#26221f', 1), c(0.3, '#3e3833', 1), c(0.55, '#5a5249', 1), c(0.8, '#7a7166', 1), c(1, '#a09684', 1)];
-/** Noise brightness -> steel: dark plate, mid grey, bright lit facet edge. */
-const STEEL_RAMP: Gradient = [c(0, '#24221f', 1), c(0.4, '#4a4744', 1), c(0.7, '#7e7a74', 1), c(1, '#c4beb4', 1)];
 /** Billow lumps: shadowed underside and lit top of the knocked-off dust. */
 const BILLOW = { shade: '#36322e', lit: '#6e675e' } as const;
 /** Thin smoke wisp: a cooler blue-grey that tells it apart from the warm dust. */
 const WISP = ['#6e7074', '#5a5d62'] as const;
 
-/** Steel flake mesh: a flat, three-sided chip, so it flashes facets as it tumbles. */
-const FLAKE = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0.08, height: 0.3, segments: 3 };
 
 /** Overall scale: the rig frames a ~4 m area and a clank on a body should read in it. */
 const K = 1.8;
@@ -103,15 +100,26 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.03 * K, texture: 'streak', blend: 'alpha', intensity: 1 },
   },
   {
-    // Flakes: a few steel chips knocked off the plate, thrown up at about 45 degrees, tumbling, bouncing and settling.
-    // Mottled steel (noise through a dark-to-bright ramp), so each facet shows its own light/dark tone as it turns.
+    // Flakes: a few small steel chips knocked off the plate, thrown up at about 45 degrees, falling, bouncing and
+    // settling. Pre-shaded faceted chip atlas (lit top facets, dark sides) tinted dark blue-grey steel; on the ground
+    // they shrink and fade together over the last 40% of life instead of popping out one by one.
     id: 'flakes', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.9, 1.15], speed: [1.6 * K, 2.6 * K], size: [0.05 * K, 0.085 * K], bursts: [{ time: 0, count: 3 }, { time: 0.02, count: 2 }],
-    rotation3d: [[0, 360], [0, 360], [0, 360]],
+    lifetime: [1.0, 1.15], speed: [1.6 * K, 2.6 * K], size: [0.045 * K, 0.07 * K], bursts: [{ time: 0, count: 3 }, { time: 0.02, count: 2 }],
+    rotation: [0, 360],
     shape: { type: 'cone', angle: 55, radius: 0.04 * K }, space: 'world', velocity: [0.45 * K, 2.0 * K, 0.7 * K], gravity: 9.8 * K,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.7, lifetimeLoss: 0 },
-    colorOverLifetime: [c(0, '#ffffff', 1), c(0.88, '#d8d4ce', 1), c(1, '#d8d4ce', 0)],
-    render: { mode: 'mesh', mesh: FLAKE, texture: 'disc', blend: 'alpha', intensity: 1, material: 'steel' },
+    colorOverLifetime: [c(0, '#8a93a0', 1), c(0.6, '#5c6470', 1), c(1, '#5c6470', 0)],
+    sizeOverLifetime: [[0, 1], [0.6, 1], [1, 0.4]],
+    textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
+    render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1 },
+  },
+  {
+    // Glints: two or three tiny bright specks flung with the chips, a chip edge catching the light, gone early.
+    id: 'chip_glints', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 3,
+    lifetime: [0.3, 0.45], speed: [1.8 * K, 2.6 * K], size: [0.012 * K, 0.018 * K], bursts: [{ time: 0.01, count: 3 }],
+    shape: { type: 'cone', angle: 50, radius: 0.04 * K }, space: 'world', velocity: [0.45 * K, 2.0 * K, 0.7 * K], gravity: 9.8 * K,
+    colorOverLifetime: [c(0, '#e8ecf2', 1), c(0.5, '#b8c0cc', 0.8), c(1, '#b8c0cc', 0)],
+    render: { mode: 'stretched', stretch: 0.02 * K, texture: 'soft_circle', blend: 'alpha', intensity: 1.2 },
   },
   {
     // Shimmer: one small subtle heat-haze quad over the dent.
@@ -125,10 +133,17 @@ const emitters: Emitter[] = [
   jet('sparks', [1.15, 2.4, 0.3], 28, 0, [1.1, 2.3], [0.3, 0.55]),
   jet('spit', [-1.5, 1.4, -0.2], 10, 0.015, [0.9, 1.9], [0.2, 0.4]),
   {
+    // Scorch: a small dark smudge left on the plate at the hit point, under the dent glow, fading out late.
+    id: 'scorch', phase: 'impact', anchor: 'target', ...once, bursts: [{ time: 0.04, count: 1 }], space: 'world',
+    lifetime: 1.9, size: 0.2 * K, rotation: -30,
+    colorOverLifetime: [c(0, '#2a2420', 0), c(0.08, '#2a2420', 0.55), c(0.6, '#2a2420', 0.45), c(1, '#2a2420', 0)],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'breakup' },
+  },
+  {
     // Dent: the struck plate's small heated spot, dull orange cooling to deep red, outlasting the flash.
     id: 'dent', phase: 'impact', anchor: 'target', ...once, bursts: [{ time: 0.02, count: 1 }], space: 'world',
-    lifetime: 0.6, size: 0.2 * K, rotation: 20,
-    colorOverLifetime: [c(0, HOT[1], 0.9), c(0.2, HOT[2], 0.75), c(0.6, HOT[3], 0.4), c(1, HOT[3], 0)],
+    lifetime: 1.1, size: 0.16 * K, rotation: 20,
+    colorOverLifetime: [c(0, HOT[1], 0.9), c(0.15, HOT[2], 0.75), c(0.45, HOT[3], 0.4), c(1, HOT[3], 0)],
     sizeOverLifetime: [[0, 1], [1, 0.75]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.1, material: 'breakup', order: 1 },
   },
@@ -153,9 +168,9 @@ const emitters: Emitter[] = [
   {
     // Core: the white-hot contact point itself, the brightest thing in the first frame.
     id: 'core', phase: 'impact', anchor: 'target', ...once, bursts: [{ time: 0, count: 1 }], space: 'world',
-    // holds into the second frame as a cooling orange point, so the hit stays the brightest spot one beat longer
-    lifetime: 0.32, size: 0.34 * K,
-    colorOverLifetime: [c(0, P[4], 1), c(0.3, P[3], 0.85), c(0.7, HOT[2], 0.55), c(1, HOT[3], 0)],
+    // holds for three frames, white to orange to dull red, so the hit stays the brightest spot one beat longer
+    lifetime: 0.5, size: 0.34 * K,
+    colorOverLifetime: [c(0, P[4], 1), c(0.2, P[3], 0.9), c(0.5, HOT[2], 0.65), c(0.8, HOT[3], 0.35), c(1, HOT[3], 0)],
     sizeOverLifetime: [[0, 0.85], [0.15, 1], [1, 0.45]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2.5, order: 1 },
   },
@@ -187,12 +202,6 @@ export default defineEffect({
         { node: 'noise', scale: 1.1, scroll: [0, 0.08], octaves: 3, seed: 7 },
         { node: 'dissolve', from: 0, to: 0.35, edge: 0.4, edgeColor: '#2e2a26' },
         { node: 'soft', distance: 0.8 },
-      ],
-    },
-    steel: {
-      nodes: [
-        { node: 'noise', scale: 2.6, scroll: [0, 0], octaves: 2, seed: 13 },
-        { node: 'ramp', input: 'luma', gradient: STEEL_RAMP },
       ],
     },
     // warped uvs break the round sprite into a ragged wisp
