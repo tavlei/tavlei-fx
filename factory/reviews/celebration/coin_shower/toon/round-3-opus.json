@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T20:31:55.266Z",
+  "critic": "opus",
+  "fxHash": "233d856e37f747496fd67aed24eab7bbe98feb92fa7da68342f155431deafcd0",
+  "key": {
+    "id": "celebration/coin_shower",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "celebration/coin_shower",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear arc: a single coin windup (1), cream star flash inside a fat outlined ring as the pop (2), ring opening while coins and small stars burst up (3), coins falling and settling into a floor line (5-8) and popping into sparkles that die out (9-11, empty 12); hard bands, brown outline and a gold/cream palette read the same on the light sheet. Weak spots: the coin cluster at the top of the arc piles into an overlapping mush (4), and the settled pile holds nearly static for too long (6-8) with no glint or bounce. The near-white sparkles in the outro (9-10) are as bright as the flash (2), so the outro is not lower in value than the primary.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer; n/a)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

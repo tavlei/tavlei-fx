@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T20:31:54.951Z",
+  "critic": "opus",
+  "fxHash": "dbd0083d2c04a75bc278fec8e139914e4e99d09cb9792c92ad05fcb1bfe907f3",
+  "key": {
+    "id": "screen/dizzy",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/dizzy",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Two counter-rotating rings of 3-band outlined violet crescents with near-white four-point stars read as a clean, hard-edged toon swirl on both backgrounds, with a scale pop in frames 1-2 settling by frame 3 and a seamless loop back from frame 12. Stars that land on top of crescents muddle the outlines (frames 5, 6, 9, 10), and the crescents dim to a duller violet in frame 12, a small value shift. Layering is thin for a status overlay (one crescent shape plus stars, no wisps or centre accent, frames 3-11), so it is good but not rich.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

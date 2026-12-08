@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T20:22:37.756Z",
+  "critic": "opus",
+  "fxHash": "50fde3a836ca62c21bc7057f4a980ff0062bfb85be0dd971006aaeb3d2371ca5",
+  "key": {
+    "id": "world_ui/guide_path",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/guide_path",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The path reads clearly as a wave of lit dots running to a destination marker (frames 2-8) that squashes in frame 7, pops to a white ring in frame 8, bursts into a star in frame 9 and sends out an expanding ring in frame 10, and its dark outlines keep it readable on the light sheet (all frames). Colour is the weak axis: idle dots and rings are near-grey and the cyan accent is pale and low in saturation (frames 1, 11-12), and the frame-9 star is a muted teal that reads dimmer than the frame-8 white ring, so the arrival beat loses value focus. Technically it is clean: no popping or clipping, and the loop returns to the frame-1 state by frame 12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 8,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T20:14:22.071Z",
+  "critic": "opus",
+  "fxHash": "37062508e410edc1d453d60f6d57e509da1bb2114a381f34af544f10ef2ae874",
+  "key": {
+    "id": "celebration/coin_shower",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "celebration/coin_shower",
+    "fixes": [
+      {
+        "change": "replace the flat grey ring (frames 2-3) with a warm gold/cream band in the coin palette at lower value than the flash, so it reads as part of the gold burst instead of a dull off-palette hue",
+        "criterion": "value_colour",
+        "layer": "ring"
+      },
+      {
+        "change": "raise coin count and widen per-coin velocity/spread randomness so the shower fills the frame instead of travelling as two rigid clumps of ~8 coins (frames 5-10)",
+        "criterion": "layering_richness",
+        "layer": "coins"
+      },
+      {
+        "change": "make the thin white streaks (frames 2-5) thicker and gold-tipped, or replace with a few small star sparkles trailing the rising coins, so the secondary layer reads at size",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clear arc: anticipation disc (1), cream star flash with ring and spikes (2), coins burst up (3-4), fall and land (7-10), and pop into sparkles before clearing (11-12), with hard-edged outlined coins readable on both backgrounds. The grey ring in frames 2-3 is off-palette and dull against the gold, and the thin white streaks in frames 4-5 are nearly invisible fragments. The shower is sparse and moves as two rigid side clusters (frames 6-10), so it feels mechanical and thin for a celebration rather than a rich cascade.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

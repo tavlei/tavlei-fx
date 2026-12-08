@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T20:14:29.483Z",
+  "critic": "opus",
+  "fxHash": "c6bd515d0220ff7a612dd570ce4c7e690ba00b1538b5b526f4e3e5ec7a250366",
+  "key": {
+    "id": "screen/dizzy",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/dizzy",
+    "fixes": [
+      {
+        "change": "Make the loop continuous: frame 11 swaps to darker, larger crescents whose top one is cut by the screen edge, frame 12 is completely empty, and frame 1 comes back near-white, so the cycle pops twice; keep size, value and count steady across frames 11-12-1 (or exit with a stepped dissolve) so the last frame flows into the first.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "Remove the smooth vertical light-to-dark gradient on the crescent fill in frame 11; keep 2-3 hard-stop bands like frames 2-10, and fade the outro by lowering band value and opacity in steps.",
+        "criterion": "style_fidelity",
+        "layer": "outer crescents (and inner leaves) end state"
+      },
+      {
+        "change": "Lower the near-pure-white outer crescents in frame 1 to the light grey of frames 2-10, and push the dominant toward a hue (e.g. a pale lavender to match the sparkle accent) at lower opacity so this loop overlay reads as a calm status effect, not a bright flash.",
+        "criterion": "value_colour",
+        "layer": "outer crescents"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "The swirl of outlined crescents and leaves reads clearly as a rotating dizzy ring on both backgrounds in frames 2-10, with lavender/white sparkles as a small accent. But the loop breaks: frame 1 is near-pure white, frame 11 switches to darker crescents with a smooth gradient fill and a top crescent clipped at the frame edge, and frame 12 is blank, so the cycle pops even though the seam check passes. The palette is almost all grey (frames 2-10), and the bright full-screen ring is louder than a status overlay should be.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer, n/a)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "all: intensity tier fits (status overlay not out-shining hits)",
+        "ok": false
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

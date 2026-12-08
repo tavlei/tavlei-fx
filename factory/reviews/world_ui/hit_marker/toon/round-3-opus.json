@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T20:31:40.875Z",
+  "critic": "opus",
+  "fxHash": "4290e9f5e9ee8f2951feae20defe23673a75c009f487c6a2c810416ce22783e0",
+  "key": {
+    "id": "world_ui/hit_marker",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/hit_marker",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear X-tick hit marker with a white scale-pop flash (2), orange star core inside a grey ring (3) and orange spike burst (4), layers dying in order (flash 2, star 3, ring/spikes 4, ticks fade 9-11, gone 12); outlines keep it readable on the light sheet in every frame. Frame 4 is busy, with the orange spikes crossing the white ticks and ring at similar weight, and the ring at 3 is low contrast on the light background. Ticks hold almost static over 5-8 (slight pulse at 7), which reads a little long for a hit marker but stays acceptable.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}
