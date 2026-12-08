@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-08T16:35:19.176Z",
+  "critic": "opus",
+  "fxHash": "73fc718a0866ca1643b66bff0c40c77d6d50f067e51f49b3289b8b2dec6919e4",
+  "key": {
+    "id": "dash/zigzag",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "dash/zigzag",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear arc: spark anticipation (1), orb and star pop (2-3), a bolt drawn vertex by vertex with stars (4-7), an end ring (7-8), then the bolt darkens and breaks up from the tail (9-12); it reads on the light sheet too, with dark outlines (5-8). The lightning element is the thinnest layer-wise: after the ring (8) it has no sparks, linger or puffs (9-12), unlike wind, which adds crescents and banded puffs (6-11) and is not worse than the default. Minor: the dissolving segments come apart at the joints and change thickness, so they read as loose sticks (9-11), and the pale core drops to dark violet in one step between 8 and 9.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

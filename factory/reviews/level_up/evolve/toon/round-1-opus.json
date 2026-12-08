@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T16:35:41.160Z",
+  "critic": "opus",
+  "fxHash": "7e3832d4c6de498186d29af09fec2e447f209878b9b3b4d2aae7142ef653c05a",
+  "key": {
+    "id": "level_up/evolve",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "level_up/evolve",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clear evolve story: spike and ring wind-up (1), wrapped cocoon (2-3), white star burst as the brightest beat (4), then a slow shrinking star linger (7-12) with layers dying at different times; frame 5 is cluttered (big ring, white halo ring, ground ring, smoke, shards and stars all stacked) and its white halo ring competes with the burst. Pure-white swirl bands on the cocoon (2-3) and the white star core held through 7-11 push white beyond the flash; small soft glow spot in the ground-ring centre (4), and rings plus smoke vanish at once between 6 and 7 with a stray shard at the left edge (7). Nature matches lightning, but on the light sheet its dark outer ring turns muddy grey (5) and lightning's small smoke under the burst washes out (4); anticipation plus impact (1-5) runs a bit over a third.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

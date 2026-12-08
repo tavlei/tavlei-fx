@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T16:35:02.844Z",
+  "critic": "opus",
+  "fxHash": "b380ea5a45e4ebd95359348d8d17ccfd9875497f01cc2bba771718b32c9ecd00",
+  "key": {
+    "id": "nova/sonic",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "nova/sonic",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear cyan-teal nova with a contracting telegraph (1-2), white star flash at contact (3), expanding/rising wind rings with swirl crescents (4-8) and a decaying star decal that outlives the rings (9-12), so layers die at different times and the palette stays one hue plus white. Weak points: the stacked rising rings get dense and coil-like in 7-8, the cyan sparks almost vanish on the light sheet (4), and the fading outer ring loses its outline and reads as a grey smear on light (9-10). The neutral element has no dust puffs in any frame (5-11) so it is a little thinner than wind, but not clearly worse.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}
