@@ -1,0 +1,84 @@
+v: 1
+batch: b058-toon-mac
+branch: fx/b058-toon-mac
+created: 2026-12-08T17:06:44.917Z
+jobs:
+  - cells:
+      - zone/slow_field:ice:toon:defensive
+      - zone/slow_field:wind:toon:defensive
+    key:
+      id: zone/slow_field
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - pickup/food:neutral:toon:idle
+    key:
+      id: pickup/food
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - celebration/star_burst:fire:toon:damage
+      - celebration/star_burst:neutral:toon:damage
+    key:
+      id: celebration/star_burst
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - cone/gust:wind:toon:damage
+    key:
+      id: cone/gust
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - cone/sonic:wind:toon:damage
+      - cone/sonic:neutral:toon:damage
+    key:
+      id: cone/sonic
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - chain/heal:nature:toon:defensive
+      - chain/heal:water:toon:defensive
+    key:
+      id: chain/heal
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - sky_strike/rockfall:earth:toon:damage
+    key:
+      id: sky_strike/rockfall
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - zone/sanctuary:nature:toon:defensive
+      - zone/sanctuary:water:toon:defensive
+    key:
+      id: zone/sanctuary
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - movement/sprint:earth:toon:basic
+      - movement/sprint:wind:toon:basic
+    key:
+      id: movement/sprint
+      style: toon
+    rounds: 0
+    state: briefed
+  - cells:
+      - movement/wall_jump:earth:toon:basic
+      - movement/wall_jump:neutral:toon:basic
+    key:
+      id: movement/wall_jump
+      style: toon
+    rounds: 0
+    state: briefed
+localFilter: on
+style: toon
