@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T14:46:37.806Z",
+  "critic": "opus",
+  "fxHash": "11e596633f4560b2bb725be807cc1f49b8db0895c2571466b5eec01b5321e27d",
+  "key": {
+    "id": "death/pop",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/pop",
+    "fixes": [
+      {
+        "change": "After the white flash in frame 1, keep a near-white inner band on the capsule in frames 2-3 instead of dropping it to the same mid grey as the smoke, so the contact point stays the brightest value; take the puffs one band darker so core and smoke separate.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Puffs are still mid-size and clearly visible in frame 9 and gone in frame 10: shrink puff size toward zero (or stepped-dissolve them) across frames 8-10 so they do not pop off at death.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "The capsule collapses into a thin needle sticking out of the puffs in frame 3; squash it down (scale y toward 0 with x widening) or end its life one frame earlier so it is hidden by the puffs.",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The pop reads clearly on both backgrounds: white capsule flash and ring in frame 1, burst of lobed flat puffs with star sparks in frames 2-4, scattered dissipation in frames 5-9, clean by frame 10. After frame 1 the capsule, ring and puffs are all the same mid grey (frames 2-4), so there is no brightest focal point and the thin needle left by the capsule in frame 3 looks odd. Puffs in frame 9 are still sizeable and vanish by frame 10, a likely pop at death.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

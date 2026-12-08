@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T14:47:00.890Z",
+  "critic": "opus",
+  "fxHash": "33472ef17160427814fc3e96aff1b6ac2824fef978ebf9e44f95f9333a29cee3",
+  "key": {
+    "id": "smoke_cloud/fumes",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/fumes",
+    "fixes": [
+      {
+        "change": "Add a size overshoot on the first 2-3 frames, then settle, instead of the steady linear growth from frame 1 to 8. Also give the puffs a slow upward drift so the gas rises rather than sitting in place (frames 3-9 barely move vertically).",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "Make the bubble rings 2-3x larger and fewer, with a few rising above the cloud top. At their current size they are pixel-thin specks lost inside the lobes (frames 3-8). Or add a sparse rising wisp layer as the secondary.",
+        "criterion": "layering_richness",
+        "layer": "bubbles"
+      },
+      {
+        "change": "Fill or shrink the empty centre that opens from frame 5 (clearly visible in frames 7-9) so the peak reads as one gas cloud, not a hollow ring. Spawn some inner puffs closer to the centre or with lower outward velocity.",
+        "criterion": "readability",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Lobed, hard-banded puffs with a pale flash in frames 1-2 and a dark outer band that reads well on the light sheet. The cloud just grows steadily to frame 8 with no overshoot or rise, then dissolves in a nicely staggered way (pale lobes go first, dark lobes last, frames 9-11). The hollow centre in frames 5-9 and the tiny bubble rings (frames 3-8) make it read more like a ring of foliage than toxic fumes; neutral (grey) is no worse than poison.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

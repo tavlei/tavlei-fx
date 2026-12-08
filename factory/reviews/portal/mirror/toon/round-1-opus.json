@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T14:47:46.276Z",
+  "critic": "opus",
+  "fxHash": "7de13ebaa509e7b179e7d6a275700d2893fb8ddf2a4cf956b135719d86326f8b",
+  "key": {
+    "id": "portal/mirror",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "portal/mirror",
+    "fixes": [
+      {
+        "change": "Give the loop a readable beat: a 2-3 frame scale overshoot of the rim and core (about +15%) then settle, plus a slow breathing pulse, instead of the near-static disc of frames 1-11 and the one-frame shrink at frame 12.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Add a mirror read: one hard-edged pale glint band sweeping diagonally across the inner disc once per loop, and drop the opacity overlap of the swirl wisps so they read as 2 flat bands instead of the soft smear in frames 4, 9 and 12.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Remove the shrink and the blob puffs that break through the rim at frame 12 (or ease them over several frames) so frame 12 matches frame 1 in size and the loop has no size pop.",
+        "criterion": "technical",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Reads clearly as a round banded ice portal on both backgrounds with a dark outline (frames 1-12), but it is a near-static coin: interior wisps drift with no pulse, scale pop or glint, and overlapping translucent wisps smear into a soft gradient core (frames 4, 9, 12). Frame 12 shrinks the disc and lets puffs spill across the rim, a visible size jump against frame 1. Water (frames 1-12) is the same design in a deeper blue and scores the same.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": false
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

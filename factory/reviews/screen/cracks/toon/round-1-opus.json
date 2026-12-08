@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T14:46:59.444Z",
+  "critic": "opus",
+  "fxHash": "b15c6e65e0eb8a87a0ec56b2eef57b31986ac18d395d18830feb32b8119413b7",
+  "key": {
+    "id": "screen/cracks",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/cracks",
+    "fixes": [
+      {
+        "change": "End the crack layer with a stepped alpha dissolve to zero by the last frame instead of shrinking the web back into the center: frames 10-12 retract the strands into a residual starburst that is still visible at frame 12, so the one-shot never ends empty.",
+        "criterion": "technical",
+        "layer": "cracks"
+      },
+      {
+        "change": "Lower value of the outer crack strands (one darker band toward the tips) so the impact point stays the brightest spot; in frames 5-8 the whole web is the same near-white cream as the hit point and dilutes focus.",
+        "criterion": "value_colour",
+        "layer": "cracks"
+      },
+      {
+        "change": "Replace the soft grey halo behind the crescent puffs and around the ring (light bg frames 5-9, dark frames 4-6) with flat-banded hard-edged puffs, and drop the soft outer glow of the ring to low alpha or a hard band.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clear build: anticipation star (2), scale-pop flash (3), web plus ring at impact (4-5), staggered die-off of ring (7), sparks (8), smoke (9), with ice reading equally well; but the crack web retracts into a center starburst rather than fading and is still on screen at frame 12. The web strands are uniformly as bright as the impact point in frames 5-8, so focus is spread, and the outer strands fade with soft translucent alpha (8-10). On the light background the ring and smoke become soft grey smudges (5-9), breaking flat-band toon.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": false
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": false
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
