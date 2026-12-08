@@ -29,15 +29,15 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
 const build = (p: Palette): Emitter[] => [
   // Small spiky crack under everything: dark lip plus a mid rim band (same decal shape, so they stay aligned).
   em({
-    id: 'print', phase: 'impact', lifetime: 0.8, size: 1.9, rotation: 20,
-    colorOverLifetime: bandsAt([[0, p[0], 0.85], [0.55, p[0], 0.5], [0.8, p[0], 0.15]]),
-    sizeOverLifetime: [[0, 0.7], [0.15, 1], [1, 1]],
+    id: 'print', phase: 'impact', lifetime: 0.7, size: 1.9, rotation: 20,
+    colorOverLifetime: bandsAt([[0, p[0], 1], [0.6, p[0], 0.7], [0.8, p[0], 0]]),
+    sizeOverLifetime: [[0, 1], [1, 1]],
     render: { mode: 'horizontal', texture: { file: 'textures/toon/crack_sharp_lip_s2.png' }, blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'crack', phase: 'impact', lifetime: 0.7, size: 1.9, rotation: 20,
-    colorOverLifetime: bandsAt([[0, p[2], 0.9], [0.5, p[1], 0.7], [0.8, p[1], 0.2]]),
-    sizeOverLifetime: [[0, 0.7], [0.15, 1], [1, 1]],
+    colorOverLifetime: bandsAt([[0, p[2], 1], [0.4, p[1], 1], [0.6, p[1], 0.7], [0.8, p[1], 0]]),
+    sizeOverLifetime: [[0, 1], [1, 1]],
     render: { mode: 'horizontal', texture: { file: 'textures/toon/crack_sharp_rim_s2.png' }, blend: 'alpha', intensity: 1 },
   }),
   em({
@@ -50,15 +50,15 @@ const build = (p: Palette): Emitter[] => [
   em({
     id: 'ring', phase: 'impact', lifetime: 0.5, size: 1.1,
     colorOverLifetime: bandsAt([[0, p[3], 0.85], [0.15, p[2], 0.85], [0.4, p[1], 0.8], [0.85, p[1], 0.3]]),
-    sizeOverLifetime: [[0, 0.35], [0.1, 0.9], [0.5, 2.0], [1, 2.3]],
+    sizeOverLifetime: [[0, 0.5], [0.12, 1.7], [0.5, 2.2], [1, 2.3]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   // Flat puffs thrown outward and dropped at once.
   em({
-    id: 'dust', phase: 'impact', lifetime: [0.5, 0.7], size: [0.3, 0.42], maxParticles: 12, rotation: [0, 360],
-    bursts: [{ time: 0.02, count: 9 }], shape: { type: 'sphere', radius: 0.5 }, space: 'world', speed: [1.6, 2.6], velocity: [0, 1.4, 0],
+    id: 'dust', phase: 'impact', lifetime: [0.5, 0.6], size: [0.3, 0.4], maxParticles: 12, rotation: [0, 360],
+    bursts: [{ time: 0.02, count: 9 }], shape: { type: 'sphere', radius: 0.5 }, space: 'world', speed: [1.3, 1.8], velocity: [0, 1.4, 0],
     gravity: 6, collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
-    colorOverLifetime: bandsAt([[0, p[3], 0.85], [0.2, p[2], 0.85], [0.55, p[1], 0.7]]),
+    colorOverLifetime: bandsAt([[0, p[1], 0.9], [0.3, p[0], 0.85], [0.6, p[0], 0.6]]),
     sizeOverLifetime: [[0, 0], [0.1, 0.6], [0.3, 1.1], [0.45, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
@@ -72,15 +72,15 @@ const build = (p: Palette): Emitter[] => [
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1 },
   }),
   em({
-    id: 'flash_back', phase: 'impact', lifetime: 0.1, size: 0.85, rotation: 15,
+    id: 'flash_back', phase: 'impact', lifetime: 0.14, size: 1.25, rotation: 15,
     colorOverLifetime: bandsAt([[0, p[1], 1], [0.5, p[1], 0.9], [0.8, p[0], 0.5]]),
-    sizeOverLifetime: [[0, 0.4], [0.3, 1.1], [1, 0.9]],
+    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
   }),
   em({
-    id: 'flash', phase: 'impact', lifetime: 0.1, size: 0.7, rotation: 15,
+    id: 'flash', phase: 'impact', lifetime: 0.14, size: 1.05, rotation: 15,
     colorOverLifetime: bandsAt([[0, p[4], 1], [0.5, p[3], 0.9], [0.8, p[2], 0.5]]),
-    sizeOverLifetime: [[0, 0.4], [0.3, 1.1], [1, 0.9]],
+    sizeOverLifetime: [[0, 0.5], [0.3, 1], [1, 1]],
     render: { mode: 'billboard', texture: 'flash', blend: 'alpha', intensity: 1, order: 1 },
   }),
 ];
