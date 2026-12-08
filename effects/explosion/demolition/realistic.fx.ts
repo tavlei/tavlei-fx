@@ -32,12 +32,12 @@ const SCORCH = { file: 'textures/procedural/zone_mine_scorch.png' } as const;
 const BURST = { file: 'textures/procedural/fireball_burst.png' } as const;
 const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
 /** Burst brightness -> blackbody: soot rims, deep red, orange body, yellow, white-yellow in the dense core. */
-const BLACKBODY: Gradient = g([[0, '#1e1714', 1], [0.05, '#34201a', 1], [0.09, '#682a16', 1], [0.14, '#ac4c1c', 1], [0.2, '#e48636', 1], [0.3, '#ffc678', 1], [0.45, '#fff0d0', 1], [0.6, '#fffaf0', 1]]);
+const BLACKBODY: Gradient = g([[0, '#241c18', 1], [0.035, '#4a2418', 1], [0.06, '#8a3014', 1], [0.09, '#c4521c', 1], [0.13, '#ec8030', 1], [0.18, '#fbab4c', 1], [0.26, '#ffd27a', 1], [0.4, '#fff0c8', 1]]);
 
 /** Concrete dust (fire), plume brightness -> grey-brown: shaded underside, lighter lit top; well under the fire's value. */
 const DUST_GREY: Gradient = g([[0, '#1c1916', 1], [0.3, '#38322d', 1], [0.55, '#5a524a', 1], [0.8, '#7e746a', 1], [1, '#968b80', 1]]);
 /** Sandy dust (earth), plume brightness -> tan: shaded loam underside, sandy lit top. */
-const DUST_TAN: Gradient = g([[0, '#1e140c', 1], [0.3, '#3e2c1a', 1], [0.55, '#634a2e', 1], [0.8, '#886c48', 1], [1, '#a2845c', 1]]);
+const DUST_TAN: Gradient = g([[0, '#1c1510', 1], [0.3, '#362a1e', 1], [0.55, '#504234', 1], [0.8, '#685846', 1], [1, '#7a6852', 1]]);
 /** Soot (fire smoke column), plume brightness -> near-black underside, dark grey-brown lit top. */
 const SOOT: Gradient = g([[0, '#161311', 1], [0.35, '#26211e', 1], [0.6, '#3a332e', 1], [0.85, '#544b44', 1], [1, '#665c54', 1]]);
 /** Rubble jet, noise -> near-black loam and dark grey clods: the hard dark spine of each blast. */
@@ -47,9 +47,12 @@ const DIRT: Gradient = g([[0, '#120c08', 1], [0.3, '#22190f', 1], [0.55, '#382b1
 const CHARGES = [-1.0, -0.5, 0, 0.5, 1.0];
 const CORD_X = -1.6;
 const CORD_V = 4;
-const CHARGE_Y = 0.4;
+const CHARGE_Y = 0.3;
 const FIRE_AT = CHARGES.map((x) => (x - CORD_X) / CORD_V);
 const T0 = FIRE_AT[0]!;
+const DURATION = 5.6;
+/** The decal lives from its burst (just after the first charge) to the end of the effect. */
+const DECAL_LIFE = DURATION - T0 - 0.05;
 
 const W = '#ffffff';
 const look = (p: Palette, el: 'fire' | 'earth'): Record<string, Gradient> => {
@@ -79,9 +82,9 @@ const look = (p: Palette, el: 'fire' | 'earth'): Record<string, Gradient> => {
     roll: only(fire, roll),
     roll_e: only(!fire, roll),
     smoke: only(fire, smoke),
-    smoke_e: only(!fire, scaleA(0.8, smoke)),
-    scorch: only(fire, g([[0, '#1a1210', 0], [0.02, '#1a1210', 0.85], [0.85, '#1a1210', 0.8], [1, '#1a1210', 0]])),
-    crack: only(!fire, g([[0, p[0], 0], [0.02, p[0], 0.9], [0.85, p[0], 0.85], [1, p[0], 0]])),
+    smoke_e: only(!fire, smoke),
+    scorch: only(fire, g([[0, '#1a1210', 0], [0.03, '#1a1210', 0.7], [0.75, '#1a1210', 0.62], [1, '#1a1210', 0]])),
+    crack: only(!fire, g([[0, p[0], 0], [0.03, p[0], 0.9], [0.75, p[0], 0.85], [1, p[0], 0]])),
     embers: only(fire, g([[0, p[4], 0], [0.1, p[3], 1], [0.6, p[2], 0.9], [1, p[1], 0]])),
     haze: g([[0, W, 0], [0.15, W, fire ? 1 : 0.5], [1, W, 0]]),
   };
@@ -106,7 +109,7 @@ const ROLL = (id: string, material: string): Emitter => sub(id, 2, {
   // charge, drifting, thinning and breaking apart; born above the ground, never below it (soft against the ground).
   lifetime: [2.8, 4.0], speed: [0.05, 0.2], size: [1.15, 1.55], rotation: [-14, 14],
   bursts: [{ time: 0.04, count: 1 }, { time: 0.2, count: 1 }],
-  shape: { type: 'sphere', radius: 0.1 }, velocity: [0.03, 0.26, 0],
+  shape: { type: 'sphere', radius: 0.1 }, velocity: [0.03, 0.13, 0],
   sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.2]],
   textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
@@ -123,28 +126,26 @@ const SMOKE = (id: string, material: string): Emitter => sub(id, 2, {
 }, material, -1);
 
 const emitters: Emitter[] = [
-  sub('scorch', 1, {
-    lifetime: 4.8, size: [1.3, 1.6], speed: 0, bursts: [{ time: 0.01, count: 1 }], shape: { type: 'point' },
-    sizeOverLifetime: [[0, 0.5], [0.05, 1], [1, 1]],
-    render: { mode: 'horizontal', texture: SCORCH, blend: 'alpha', intensity: 1, order: -2 },
-  }, undefined, -2),
-  sub('crack', 1, {
-    lifetime: 4.8, size: [1.5, 1.9], speed: 0, bursts: [{ time: 0.01, count: 1 }], shape: { type: 'point' },
-    sizeOverLifetime: [[0, 0.5], [0.05, 1], [1, 1]],
-    render: { mode: 'horizontal', texture: CRACK, blend: 'alpha', intensity: 1, order: -2 },
-  }, undefined, -2),
+  // One shared ground decal under the whole row (no per-charge copies, so no tiling), spreading as the row goes off and
+  // fading out all at once at the end: a scorch (fire) or torn cracks (earth).
+  ...([['scorch', SCORCH, 2.9], ['crack', CRACK, 2.8]] as const).map(([id, texture, size]): Emitter => ({
+    id, phase: 'impact', anchor: 'target', ...once, maxParticles: 1, bursts: [{ time: 0.02, count: 1 }],
+    lifetime: DECAL_LIFE, size, rotation: 23, shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 0.45], [0.1, 1], [1, 1]],
+    render: { mode: 'horizontal', texture, blend: 'alpha', intensity: 1, order: -2 },
+  })),
   SMOKE('smoke', 'soot'),
   SMOKE('smoke_e', 'dust_tan'),
   ROLL('roll', 'dust_grey'),
   ROLL('roll_e', 'dust_tan'),
   // Fireball: two turbulent volumetric clips per charge (procedural fireball_burst.png, every frame once), of varied
   // size and turn; the clip's brightness picks a desaturated blackbody: white-yellow core, orange, red-brown, soot rims.
-  sub('fireball', 2, {
-    lifetime: [0.7, 0.95], speed: [0.2, 0.7], size: [1.8, 2.4], velocity: [0, 1.0, 0], rotation: [-30, 30],
-    bursts: [{ time: 0, count: 1 }, { time: 0.04, count: 1 }], shape: { type: 'sphere', radius: 0.2 },
-    sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.1]],
+  sub('fireball', 4, {
+    lifetime: [0.6, 0.9], speed: [0.4, 1.1], size: [1.2, 1.8], velocity: [0, 1.4, 0], rotation: [0, 360],
+    bursts: [{ time: 0, count: 3 }, { time: 0.04, count: 1 }], shape: { type: 'sphere', radius: 0.15 },
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.15]],
     textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 0.5 },
-    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'fire', order: 0 },
+    render: { mode: 'stretched', stretch: 0.35, texture: BURST, blend: 'alpha', intensity: 1, material: 'fire', order: 0 },
   }, 'fire', 0),
   {
     // Heat haze: one large subtle quad over the row while it burns.
@@ -222,14 +223,14 @@ export default defineEffect({
   id: 'explosion/demolition',
   style: 'realistic',
   taxonomy: { role: 'explosion', attach: ['point'], lifecycle: 'one_shot', intensity: 'game_changer', perf: 'pc' },
-  duration: 5.6,
+  duration: DURATION,
   seed: 6,
   phases: [
     { name: 'anticipation', start: 0, end: T0 },
     { name: 'impact', start: T0, end: 0.8 },
     { name: 'hold', start: 0.8, end: 1.6 },
     { name: 'linger', start: 1.6, end: 3.6 },
-    { name: 'dissipation', start: 3.6, end: 5.6 },
+    { name: 'dissipation', start: 3.6, end: DURATION },
   ],
   motion: { kind: 'none' },
   defaultElement: 'fire',
