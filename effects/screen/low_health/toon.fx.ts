@@ -16,8 +16,8 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 type Look = { edge: string; mid: string; inner: string; core: string; line: string; throb: string };
 /** Fire ramp (taxonomy/element.yaml) for the bands; neutral keeps the red edge (a desaturated red tint) with a cool light accent. */
 const LOOKS: Record<'fire' | 'neutral', Look> = {
-  fire: { edge: '#3a0a08', mid: '#9a2a1a', inner: '#c2461c', core: '#ffd27a', line: '#ee7a24', throb: '#f08a3a' },
-  neutral: { edge: '#2e0a10', mid: '#8a2630', inner: '#b8444c', core: '#fafafc', line: '#dcdce0', throb: '#e06068' },
+  fire: { edge: '#4a0806', mid: '#c0200e', inner: '#e8461a', core: '#ffd27a', line: '#ee7a24', throb: '#f08a3a' },
+  neutral: { edge: '#4a0612', mid: '#c01a2c', inner: '#e04050', core: '#fafafc', line: '#ffc8c0', throb: '#e06068' },
 };
 
 /** Hard-stop ramp with explicit band starts `[t, color, a]` (t0 = 0): flat bands over the particle life. */
@@ -66,15 +66,17 @@ const secs = (life: number, keys: [number, number][]): [number, number][] => key
 
 /** Stepped bands [inner, outer radius] (m), darkest outward; the outer fills every corner (3.09 m) at its deepest beat. */
 const BANDS: [id: string, r0: number, r1: number, peak: number][] = [
-  ['inner', 1.95, 2.2, 0.55],
-  ['mid', 2.2, 2.6, 0.7],
-  ['edge', 2.6, 4.2, 0.8],
+  ['inner', 1.95, 2.2, 0.7],
+  ['mid', 2.2, 2.6, 0.85],
+  ['edge', 2.6, 4.2, 0.92],
 ];
 /** Heartbeat scale of a band over the loop (twice): snap in on the lub, a smaller snap on the dub, settle. */
 const BAND_LIFE = LOOP_LEN + 0.04;
 const beat = (t0: number, d: number): [number, number][] => [
   [t0 + LUB - 0.01, 1], [t0 + LUB + 0.04, 1 - d], [t0 + LUB + 0.14, 1 - d * 0.3],
   [t0 + DUB - 0.01, 1 - d * 0.3], [t0 + DUB + 0.04, 1 - d * 0.7], [t0 + DUB + 0.18, 1 - d * 0.2], [t0 + DUB + 0.3, 1],
+  // rest: a one-step inward breathe so the gap between beats still moves
+  [t0 + 0.7, 1], [t0 + 0.73, 1 - d * 0.5], [t0 + 0.86, 1 - d * 0.5], [t0 + 0.89, 1],
 ];
 const beatCurve = (d: number): [number, number][] => secs(BAND_LIFE, [[0, 1], ...beat(0, d), ...beat(PERIOD, d), [BAND_LIFE, 1]]);
 /** Flat steps of one band over one phase: [t, a-share] (a gradient holds at most 4 bands). */
@@ -84,7 +86,7 @@ const off = (c: string, a: number): Gradient => bandsAt([[0, c, a], [0.35, c, a 
 
 const bands: Emitter[] = BANDS.flatMap(([id, r0, r1]): Emitter[] => {
   const base = { size: r1, rotation3d: stand(0), ...ringMesh(r0, r1) };
-  const d = id === 'edge' ? 0.1 : 0.04;
+  const d = id === 'edge' ? 0.14 : 0.06;
   return [
     em({ id: `${id}_in`, phase: 'intro', lifetime: INTRO, ...base, sizeOverLifetime: [[0, 1.25], [0.88, 0.97], [1, 1]] }),
     em({ id, phase: 'loop', loop: true, lifetime: BAND_LIFE, ...base, sizeOverLifetime: beatCurve(d) }),
@@ -143,10 +145,14 @@ const embers: Emitter[] = [
 // ---- Neutral: a thin ring pops out from the inner edge on each beat, with clean four-point sparks at the corners.
 const rings: Emitter[] = [
   em({
-    id: 'ring', phase: 'loop', loop: true, lifetime: 0.28, size: 2.6, maxParticles: 4, rotation3d: stand(0), ...ringMesh(0.94, 1),
+    id: 'ring', phase: 'loop', loop: true, lifetime: 0.28, size: 2.6, maxParticles: 4, rotation3d: stand(0), ...ringMesh(2.42 / 2.6, 1),
     bursts: BEAT_TIMES.map((time) => ({ time, count: 1 })), sizeOverLifetime: [[0, 0.72], [0.35, 0.9], [1, 1.12]],
   }),
 ];
+const ringLine: Emitter = em({
+  id: 'ring_line', phase: 'loop', loop: true, lifetime: 0.28, size: 2.7, maxParticles: 4, rotation3d: stand(0), ...ringMesh(2.3, 2.7),
+  bursts: BEAT_TIMES.map((time) => ({ time, count: 1 })), sizeOverLifetime: [[0, 0.72], [0.35, 0.9], [1, 1.12]],
+});
 const SPARKS: [number, number][] = [[45, 2.5], [135, 2.5], [225, 2.5], [315, 2.5], [90, 2.0], [270, 2.0]];
 const sparks: Emitter[] = [
   ...SPARKS.map(([deg, r], i) =>
@@ -160,7 +166,7 @@ const sparks: Emitter[] = [
   }),
 ];
 
-const emitters: Emitter[] = [...bands, ...throbs, ...tongues, ...embers, ...rings, ...sparks];
+const emitters: Emitter[] = [...bands, ...throbs, ...tongues, ...embers, ringLine, ...rings, ...sparks];
 
 const look = (el: 'fire' | 'neutral'): Record<string, Gradient> => {
   const p = LOOKS[el];
@@ -188,7 +194,8 @@ const look = (el: 'fire' | 'neutral'): Record<string, Gradient> => {
     if (e.id.startsWith('tongue') && e.id.endsWith('_core')) out[e.id] = bandsAt([[0, p.core, 1], [0.7, p.core, 0.8]]);
     else if (e.id.startsWith('tongue')) out[e.id] = bandsAt([[0, p.line, 0.9], [0.7, p.mid, 0.7]]);
     else if (e.id === 'embers') out[e.id] = bandsAt([[0, p.core, 1], [0.6, p.line, 0.8]]);
-    else if (e.id.startsWith('ring')) out[e.id] = bandsAt([[0, p.line, 0.45], [0.5, p.line, 0.25], [0.8, p.line, 0.1]]);
+    else if (e.id === 'ring_line') out[e.id] = bandsAt([[0, p.edge, 1], [0.6, p.edge, 0.8], [0.85, p.edge, 0.4]]);
+    else if (e.id.startsWith('ring')) out[e.id] = bandsAt([[0, p.line, 1], [0.5, p.line, 0.8], [0.8, p.line, 0.4]]);
     else if (e.id === 'sparks') out[e.id] = bandsAt([[0, p.core, 1], [0.6, p.line, 0.9], [0.85, p.line, 0.4]]);
   }
   return out;
