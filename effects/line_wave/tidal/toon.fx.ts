@@ -4,7 +4,7 @@
 // out ahead (they move a little faster), so the crest overhangs into a pale foam curl; a lower slope trails behind.
 // Each mass is three hard bands: dark back, saturated body, pale foam cap; the curl is the single brightest part.
 // The wake left on the ground: flat streaks, ripple rings, foam puffs and hopping drops, with caustic glints.
-// Impact: the crest dies at height and collapses forward: lobes fall and shrink, curls and spray are flung ahead, a
+// Impact: the crest dies at height and collapses forward: lobes fall and shrink, spray is flung ahead, a
 // flash and a spiky splat hit the ground at the far end, and a column of foam is thrown up. Linger and dissipation:
 // foam drifts up and steps down in value; wake and splat go last.
 // Motion: every mass rides a rising arc that reaches its top on arrival; the wake sits where ground carriers die
@@ -14,8 +14,6 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** taxonomy/element.yaml water ramp, dark to light. */
 const P = ['#08224a', '#1650b0', '#2f8fe6', '#8ed0f7', '#eefaff'] as const;
-/** Foam smoke pair (light, dark): lower in value and saturation than the crest. */
-const SMOKE = ['#98c0da', '#7299b6'] as const;
 /** Caustic accent: a cyan-teal glint, the one hue step off the blue ramp. */
 const CAUSTIC = ['#c8fff4', '#4fd8d0'] as const;
 
@@ -93,7 +91,7 @@ const build = (): Emitter[] => {
     }),
     em({
       id: 'trough', phase: 'anticipation', lifetime: 0.24, size: 0.9,
-      colorOverLifetime: bandsAt([[0, P[0], 1], [0.5, P[1], 1]]),
+      colorOverLifetime: bandsAt([[0, P[1], 1], [0.5, P[2], 1]]),
       sizeOverLifetime: [[0, 0.3], [0.5, 1], [1, 0.6]],
       render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
     }),
@@ -126,11 +124,11 @@ const build = (): Emitter[] => {
     ]),
     // The curl: a pale crescent overhanging the crest, on a darker one; the brightest shape in the frame.
     layer('curl_back', CREST, 1.08, 0.36, bandsAt([[0, P[2], 1], [0.1, P[1], 1]]), 'fall_body', 'crescent', 35),
-    layer('curl', CREST, 0.9, 0.38, bandsAt([[0, P[4], 1]]), 'crash_curls', 'crescent', 35),
+    layer('curl', CREST, 0.9, 0.38, bandsAt([[0, P[4], 1]]), 'fall_foam', 'crescent', 35),
     // ---- Collapse: each mass falls forward and shrinks away when the wave breaks.
     collapse('fall_back', [0.5, 0.62], bandsAt([[0, P[1], 1]])),
     collapse('fall_body', [0.42, 0.52], bandsAt([[0, P[2], 1], [0.7, P[1], 1]])),
-    collapse('fall_foam', [0.2, 0.26], bandsAt([[0, P[4], 1], [0.4, P[3], 1], [0.75, SMOKE[0], 1]])),
+    collapse('fall_foam', [0.24, 0.3], bandsAt([[0, P[3], 1], [0.6, P[2], 1]])),
     // ---- Wake on the ground behind the crest (sub emitters of the carriers, under everything).
     sub({
       id: 'wake', lifetime: [0.6, 0.72], size: [0.5, 0.58], rotation: [0, 360], maxParticles: 16,
@@ -140,52 +138,52 @@ const build = (): Emitter[] => {
     }),
     sub({
       id: 'ripple', lifetime: [0.45, 0.55], size: [0.5, 0.6], maxParticles: 16, bursts: [{ time: 0.05, count: 1 }],
-      colorOverLifetime: bandsAt([[0, P[4], 1], [0.35, P[3], 1], [0.7, P[2], 1]]),
+      colorOverLifetime: bandsAt([[0, P[3], 1], [0.45, P[2], 1]]),
       sizeOverLifetime: [[0, 0.3], [0.2, 0.8], [1, 1.25]],
       render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
     }),
     sub({
       id: 'wake_foam', lifetime: [0.45, 0.55], size: [0.24, 0.32], speed: [0.1, 0.3], rotation: [0, 360], maxParticles: 32,
-      bursts: [{ time: 0.08, count: 2 }], shape: { type: 'sphere', radius: 0.12 }, velocity: [0, 0.5, 0],
-      colorOverLifetime: bandsAt([[0, P[4], 1], [0.3, SMOKE[0], 1], [0.65, SMOKE[1], 1]]),
+      bursts: [{ time: 0.08, count: 1 }], shape: { type: 'sphere', radius: 0.12 }, velocity: [0, 0.5, 0],
+      colorOverLifetime: bandsAt([[0, P[3], 1], [0.4, P[2], 1]]),
       sizeOverLifetime: [[0, 0.4], [0.2, 1.2], [0.35, 1], [0.65, 0.8], [0.66, 0.5], [0.9, 0.5], [0.91, 0], [1, 0]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
     }),
     sub({
       id: 'drops', lifetime: [0.48, 0.6], size: [0.09, 0.12], speed: [0.6, 1.2], maxParticles: 48,
-      bursts: [{ time: 0, count: 3 }], shape: { type: 'sphere', radius: 0.1 }, velocity: [0.6, 3, 0], gravity: 9,
-      colorOverLifetime: bandsAt([[0, P[4], 1], [0.3, P[3], 1], [0.7, P[2], 1]]),
+      bursts: [{ time: 0, count: 2 }], shape: { type: 'sphere', radius: 0.1 }, velocity: [0.6, 3, 0], gravity: 9,
+      colorOverLifetime: bandsAt([[0, P[3], 1], [0.5, P[2], 1]]),
       sizeOverLifetime: [[0, 1.3], [0.2, 1], [0.8, 1], [1, 0.4]],
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
     }),
     sub({
       id: 'caustics', lifetime: [0.35, 0.5], size: [0.12, 0.16], rotation: [0, 90], maxParticles: 32,
-      bursts: [{ time: 0.1, count: 1 }, { time: 0.25, count: 1 }], shape: { type: 'circle', radius: 0.3 },
+      bursts: [{ time: 0.15, count: 1 }], shape: { type: 'circle', radius: 0.3 },
       colorOverLifetime: bandsAt([[0, CAUSTIC[0], 1], [0.4, CAUSTIC[1], 1]]),
       sizeOverLifetime: [[0, 0.3], [0.15, 1.3], [0.3, 1], [0.75, 1], [1, 0.3]],
       render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 1 },
     }),
     // ---- Impact: the crest crashes down at the far end.
     sub({
-      id: 'splat', lifetime: 0.62, size: 1.6, rotation: [0, 360],
+      id: 'splat', lifetime: 0.64, size: 1.6, rotation: [0, 360],
       colorOverLifetime: bandsAt([[0, P[3], 1], [0.2, P[2], 1], [0.5, P[1], 1]]),
       sizeOverLifetime: [[0, 0.3], [0.12, 1.25], [0.25, 1], [0.6, 1], [0.61, 0.75], [0.8, 0.75], [0.81, 0.45], [1, 0.45]],
       render: { mode: 'horizontal', texture: 'puff', blend: 'alpha', intensity: 1, order: -1 },
     }),
     sub({
-      id: 'crash_ring', lifetime: 0.4, size: 1.9,
-      colorOverLifetime: bandsAt([[0, P[4], 1], [0.25, P[3], 1], [0.6, P[2], 1]]),
-      sizeOverLifetime: [[0, 0.3], [0.3, 0.85], [1, 1.1]],
+      id: 'crash_ring', lifetime: 0.6, size: 1.8,
+      colorOverLifetime: bandsAt([[0, P[3], 1], [0.35, P[2], 1], [0.7, P[1], 1]]),
+      sizeOverLifetime: [[0, 0.3], [0.2, 0.85], [0.6, 1.05], [1, 1.15]],
       render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
     }),
     sub({
-      id: 'crash_flash_back', lifetime: 0.14, size: 1.5, rotation: [0, 360],
+      id: 'crash_flash_back', lifetime: 0.12, size: 1.0, rotation: [0, 360],
       colorOverLifetime: bandsAt([[0, P[2], 1], [0.55, P[1], 1]]),
       sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 0.8]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
     }),
     sub({
-      id: 'crash_flash', lifetime: 0.14, size: 1.2, rotation: [0, 360],
+      id: 'crash_flash', lifetime: 0.12, size: 0.78, rotation: [0, 360],
       colorOverLifetime: bandsAt([[0, P[4], 1], [0.55, P[3], 1]]),
       sizeOverLifetime: [[0, 0.5], [0.3, 1.2], [1, 0.8]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1, order: 1 },
@@ -193,27 +191,20 @@ const build = (): Emitter[] => {
     sub({
       id: 'crash_column', lifetime: [0.45, 0.55], size: [0.55, 0.68], speed: [0.2, 0.5], rotation: [0, 360], maxParticles: 4,
       bursts: [{ time: 0.02, count: 3 }], shape: { type: 'sphere', radius: 0.15 }, velocity: [0.3, 2.8, 0], gravity: 6,
-      colorOverLifetime: bandsAt([[0, P[4], 1], [0.25, P[3], 1], [0.55, P[2], 1], [0.8, P[1], 1]]),
+      colorOverLifetime: bandsAt([[0, P[3], 1], [0.45, P[2], 1], [0.8, P[1], 1]]),
       sizeOverLifetime: [[0, 0.4], [0.15, 1.3], [0.3, 1], [0.8, 0.8], [0.81, 0.5], [1, 0.5]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
     }),
     sub({
-      id: 'crash_curls', lifetime: [0.42, 0.52], size: [0.42, 0.52], speed: [0.6, 1.0], rotation: [0, 360], maxParticles: 8,
-      bursts: [{ time: 0, count: 3 }], shape: { type: 'sphere', radius: 0.25 }, velocity: [0.5, 0.2, 0], gravity: 7,
-      colorOverLifetime: bandsAt([[0, P[3], 1], [0.5, P[2], 1]]),
-      sizeOverLifetime: [[0, 0.4], [0.15, 1.2], [0.3, 1], [0.75, 0.8], [0.76, 0.45], [1, 0.45]],
-      render: { mode: 'billboard', texture: 'crescent', blend: 'alpha', intensity: 1 },
-    }),
-    sub({
       id: 'crash_spray', lifetime: [0.36, 0.46], size: [0.14, 0.17], speed: [0.8, 1.6], maxParticles: 14,
-      bursts: [{ time: 0.02, count: 12 }], shape: { type: 'sphere', radius: 0.25 }, velocity: [0.8, 3.8, 0], gravity: 9,
-      colorOverLifetime: bandsAt([[0, P[4], 1], [0.35, P[3], 1], [0.7, P[2], 1]]),
+      bursts: [{ time: 0.02, count: 10 }], shape: { type: 'sphere', radius: 0.25 }, velocity: [0.8, 3.8, 0], gravity: 9,
+      colorOverLifetime: bandsAt([[0, P[3], 1], [0.5, P[2], 1]]),
       render: { mode: 'stretched', stretch: 0.06, texture: 'streak', blend: 'alpha', intensity: 1 },
     }),
     sub({
-      id: 'crash_foam', lifetime: [0.38, 0.46], size: [0.44, 0.52], speed: [0.3, 0.6], rotation: [0, 360], maxParticles: 6,
+      id: 'crash_foam', lifetime: [0.46, 0.54], size: [0.44, 0.52], speed: [0.3, 0.6], rotation: [0, 360], maxParticles: 6,
       bursts: [{ time: 0.1, count: 5 }], shape: { type: 'sphere', radius: 0.35 }, velocity: [0, 0.7, 0],
-      colorOverLifetime: bandsAt([[0, P[3], 1], [0.25, SMOKE[0], 1], [0.6, SMOKE[1], 1]]),
+      colorOverLifetime: bandsAt([[0, P[3], 1], [0.3, P[2], 1], [0.65, P[1], 1]]),
       sizeOverLifetime: [[0, 0.3], [0.2, 1.2], [0.35, 1], [0.55, 1], [0.56, 0.7], [0.75, 0.7], [0.76, 0.4], [0.92, 0.4], [0.93, 0], [1, 0]],
       render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
     }),
