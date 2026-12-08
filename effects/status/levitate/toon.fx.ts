@@ -1,6 +1,6 @@
 // status/levitate, toon (wind; basic): a unit held floating by a soft updraft. Loop: a flat teal-slate shadow lies on
 // the ground about a metre below the anchor and breathes on each beat; under the feet a small swirl funnel turns once per
-// loop period (code-drawn helix stripes: a dark far wall seen through a mid-teal near wall with thin pale streaks, the
+// loop period (code-drawn helix stripes: a dark far wall seen through a teal near wall with thin pale streaks, the
 // brightest value), lift rings snap open round its foot and rise and widen with it toward the feet, dust specks drift up
 // round it. Proc (the lift-off): a puff ring snaps out flat along the ground under the body (dark lobed puffs under pale
 // ones), a pale ring snaps out past them and a wide shadow shrinks to the loop's size as the unit leaves the ground.
@@ -15,8 +15,6 @@ type Palette = readonly [string, string, string, string, string];
 /** taxonomy/element.yaml ramp of wind, dark to light. */
 const P: Palette = ['#1a3a3c', '#4a8f94', '#8fd3d4', '#cdf1ee', '#f6fffd'];
 const SHADOW = '#34484c';
-/** The swirl's far wall: between the ramp's two darkest steps, a value band under the near wall. */
-const FAR = '#2f6064';
 /** Dust: a greyed teal, one value band under the swirl's mid. */
 const DUST = ['#a9bfc0', '#6f8a8c', '#3e5658'] as const;
 
@@ -67,6 +65,9 @@ const BREATH: [number, number][] = [[0, 1], [0.45, 0.82], [1, 1]];
 /** Lift ring: snaps open round the funnel's foot, then rises and widens with it, outside its wall. */
 const LIFT: [number, number][] = [[0, 0.3], [0.12, 0.8], [1, 1.12]];
 
+/** Speck: pops in, holds, shrinks out in steps. */
+const SPECK: [number, number][] = [[0, 0.4], [0.12, 1.35], [0.28, 1], [0.7, 0.8], [0.71, 0.55], [0.9, 0.45], [0.91, 0]];
+
 // Draw order (one order, emitter order): ground shadows and proc puffs first, then the funnel, rings and specks.
 const emitters: Emitter[] = [
   // Loop: the ground shadow, one copy per beat that lives exactly one beat.
@@ -108,8 +109,8 @@ const emitters: Emitter[] = [
   }),
   // Loop: the swirl funnel under the feet, turning once per loop period.
   carrier('swirl_carrier', FUNNEL_TOP, ['swirl_far', 'swirl', 'swirl_streak'], { phase: 'loop', loop: true }),
-  funnel('swirl_far', 'wide', 0.97, FAR, 'far'),
-  funnel('swirl', 'wide', 1, P[2], 'near'),
+  funnel('swirl_far', 'wide', 0.97, '#2f6064', 'far'),
+  funnel('swirl', 'wide', 1, P[1], 'near'),
   funnel('swirl_streak', 'thin', 1.015, P[4], 'near'),
   // Loop: lift rings pop in at the funnel's foot and rise toward the feet, four per loop period; both bands ride one carrier.
   carrier('ring_carrier', RING_START, ['lift_ring_back', 'lift_ring'], { phase: 'loop', loop: true, rate: 2 / BEAT, maxParticles: 3, bursts: [] }),
@@ -123,14 +124,22 @@ const emitters: Emitter[] = [
     colorOverLifetime: bandsAt([[0, P[3], 1], [0.35, P[2], 1], [0.66, P[2], 0.6], [0.84, P[2], 0.25]]),
     sizeOverLifetime: LIFT, render: flat('ring_hard'),
   }),
-  // Loop: dust specks drifting up and round the funnel, popping in and shrinking out.
+  // Loop: dust specks drifting up round the funnel. An unseen seed fires two bands at its birth point with fixed speed,
+  // size and life (a dark teal backing under a pale speck), so each speck keeps its outline on the light background.
   em({
-    id: 'specks', phase: 'loop', loop: true, lifetime: [0.8, 1.0], size: [0.09, 0.12], maxParticles: 14, rate: 9,
-    bursts: [{ time: 0, count: 4 }], speed: [0.15, 0.3], shape: { type: 'sphere', radius: 0.6 }, velocity: [0, 0.55, 0],
-    noise: { strength: 0.4, frequency: 1.2, scrollSpeed: 0.5, octaves: 1 },
-    colorOverLifetime: bandsAt([[0, P[3], 1], [0.45, DUST[0], 1], [0.75, DUST[1], 1]]),
-    sizeOverLifetime: [[0, 0.4], [0.12, 1.35], [0.28, 1], [0.7, 0.8], [0.71, 0.55], [1, 0.4]],
-    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+    id: 'speck_seeds', phase: 'loop', loop: true, lifetime: 0.1, size: 0.01, maxParticles: 4, rate: 9,
+    bursts: [{ time: 0, count: 4 }], shape: { type: 'sphere', radius: 0.6 },
+    subEmitters: [{ trigger: 'birth', emitter: 'specks_back' }, { trigger: 'birth', emitter: 'specks' }],
+    colorOverLifetime: flatC(P[2], 0), render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'specks_back', sub: true, lifetime: 0.9, size: 0.15, maxParticles: 14, velocity: [0, 0.6, 0],
+    colorOverLifetime: flatC(P[0], 1), sizeOverLifetime: SPECK, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'specks', sub: true, lifetime: 0.9, size: 0.1, maxParticles: 14, velocity: [0, 0.6, 0],
+    colorOverLifetime: bandsAt([[0, P[3], 1], [0.45, DUST[0], 1], [0.75, P[2], 1]]),
+    sizeOverLifetime: SPECK, render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
   }),
 ];
 

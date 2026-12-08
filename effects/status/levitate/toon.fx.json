@@ -738,12 +738,12 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#8fd3d4",
+          "color": "#4a8f94",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#8fd3d4",
+          "color": "#4a8f94",
           "t": 1
         }
       ],
@@ -1074,49 +1074,20 @@
       ],
       "colorOverLifetime": [
         {
-          "a": 1,
-          "color": "#cdf1ee",
+          "a": 0,
+          "color": "#8fd3d4",
           "t": 0
         },
         {
-          "a": 1,
-          "color": "#cdf1ee",
-          "t": 0.45
-        },
-        {
-          "a": 1,
-          "color": "#a9bfc0",
-          "t": 0.45
-        },
-        {
-          "a": 1,
-          "color": "#a9bfc0",
-          "t": 0.75
-        },
-        {
-          "a": 1,
-          "color": "#6f8a8c",
-          "t": 0.75
-        },
-        {
-          "a": 1,
-          "color": "#6f8a8c",
+          "a": 0,
+          "color": "#8fd3d4",
           "t": 1
         }
       ],
-      "id": "specks",
-      "lifetime": [
-        0.8,
-        1
-      ],
+      "id": "speck_seeds",
+      "lifetime": 0.1,
       "loop": true,
-      "maxParticles": 14,
-      "noise": {
-        "frequency": 1.2,
-        "octaves": 1,
-        "scrollSpeed": 0.5,
-        "strength": 0.4
-      },
+      "maxParticles": 4,
       "phase": "loop",
       "rate": 9,
       "render": {
@@ -1129,10 +1100,55 @@
         "radius": 0.6,
         "type": "sphere"
       },
-      "size": [
-        0.09,
-        0.12
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "specks_back",
+          "trigger": "birth"
+        },
+        {
+          "emitter": "specks",
+          "trigger": "birth"
+        }
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
       ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#1a3a3c",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#1a3a3c",
+          "t": 1
+        }
+      ],
+      "id": "specks_back",
+      "lifetime": 0.9,
+      "loop": false,
+      "maxParticles": 14,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.15,
       "sizeOverLifetime": [
         [
           0,
@@ -1155,18 +1171,114 @@
           0.55
         ],
         [
-          1,
-          0.4
+          0.9,
+          0.45
+        ],
+        [
+          0.91,
+          0
         ]
       ],
       "space": "world",
-      "speed": [
-        0.15,
-        0.3
-      ],
+      "speed": 0,
+      "sub": true,
       "velocity": [
         0,
-        0.55,
+        0.6,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#cdf1ee",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#cdf1ee",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a9bfc0",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a9bfc0",
+          "t": 0.75
+        },
+        {
+          "a": 1,
+          "color": "#8fd3d4",
+          "t": 0.75
+        },
+        {
+          "a": 1,
+          "color": "#8fd3d4",
+          "t": 1
+        }
+      ],
+      "id": "specks",
+      "lifetime": 0.9,
+      "loop": false,
+      "maxParticles": 14,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.1,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.4
+        ],
+        [
+          0.12,
+          1.35
+        ],
+        [
+          0.28,
+          1
+        ],
+        [
+          0.7,
+          0.8
+        ],
+        [
+          0.71,
+          0.55
+        ],
+        [
+          0.9,
+          0.45
+        ],
+        [
+          0.91,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.6,
         0
       ]
     }
