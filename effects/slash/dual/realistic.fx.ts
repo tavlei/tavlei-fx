@@ -1,13 +1,14 @@
 // slash/dual, realistic (damage; fire, physical): twin blades, two mirrored arcs crossing on the target in quick order.
 // Each blade swings around the attacker in a near-horizontal plane tilted toward the camera, the second plane the
-// mirror of the first (one arc comes in from upper left, the other from lower left), one beat later; both heads run on past the target, so the strokes meet and
-// cross there. A blade is one tapered stroke: a dark steel body (reads on a light background) under a hot streak whose
-// round head leads, a ragged grey air smear behind it and, on the second, a refraction band; two in-between poses show
-// the sweep before it lands. Each bite flares white-hot for 1-2 frames and throws sparks with dark warm tails on along
-// its swing, which arc over under gravity and skip. Fire: blackbody flame licks (white-yellow cooling to soot) peel off
-// the crossing, embers ride the heat, a heat haze, and a scorch drops onto the ground under the hit. Physical: angular
-// grit chips arc out, land and settle. Both end in a few large lit flipbook plume sprites (soot or brown dust) that
-// grow, drift and thin out over ~1.8 s. Numbers are art, tuned by eye on the factory renders; none is a target.
+// mirror of the first (one arc from upper left, the other from lower left), 0.12 s later, so each reads in its own
+// frames; both heads run on past the target, where the strokes meet. A blade is one ragged tapered stroke: a thin
+// cool-grey steel body (reads on a light background) under a hot streak whose round head leads, both warped and
+// noise-eroded so the width wanders and the edge breaks up, a ragged grey air smear behind it and, on the second, a
+// refraction band; two in-between poses show the sweep before it lands. Each bite flares white-hot for 1-2 frames and
+// throws sparks with dark warm tails on along its swing, which arc over under gravity and skip. Fire: blackbody flame
+// licks (white-yellow cooling to soot) peel off the crossing, embers ride the heat, a heat haze shimmers over the hit.
+// Physical: angular grit chips arc out, land and settle. Both end in a few small lit flipbook plume sprites on a dark
+// soot or dust ramp (meteor recipe), gone within ~1.2 s. Numbers are art, tuned by eye on the factory renders.
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -21,8 +22,8 @@ const RAMP: Record<El, Palette> = {
 };
 /** Blade colours per element: hot head, light, mid, low; the dark steel body. */
 const BLADE: Record<El, { hot: string; light: string; mid: string; low: string; body: [string, string]; smear: string }> = {
-  fire: { hot: '#fff2c8', light: '#ffc060', mid: '#ee6a1c', low: '#a3200c', body: ['#3a0a08', '#4a1a10'], smear: '#5a4a44' },
-  physical: { hot: '#fff6e4', light: '#f6dcb0', mid: '#e0a868', low: '#a86a38', body: ['#3a3530', '#4a423a'], smear: '#5a544c' },
+  fire: { hot: '#fff2c8', light: '#ffc060', mid: '#ee6a1c', low: '#a3200c', body: ['#5c6068', '#6c7078'], smear: '#5a5654' },
+  physical: { hot: '#fff6e4', light: '#f6dcb0', mid: '#e0a868', low: '#a86a38', body: ['#5c6068', '#6c7078'], smear: '#5a5654' },
 };
 
 const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
@@ -38,13 +39,13 @@ const look = (el: El): Record<string, Gradient> => {
     hidden: w([0, 0], [1, 0]),
     // the blades cocked behind the attacker: a dim glint on a dark edge
     windup: g([0, b.light, 0.5], [0.5, b.mid, 0.3], [1, b.low, 0]),
-    windup_body: g([0, b.body[0], 0.45], [0.5, b.body[1], 0.3], [1, b.body[1], 0]),
+    windup_body: g([0, b.body[0], 0.4], [0.5, b.body[1], 0.25], [1, b.body[1], 0]),
     // in-between poses: on for their frame only
     step_head: g([0, b.hot, 0.85], [0.5, b.light, 0.65], [1, b.mid, 0]),
-    step_body: g([0, b.body[0], 0.85], [0.5, b.body[1], 0.6], [1, b.body[1], 0]),
+    step_body: g([0, b.body[0], 0.6], [0.5, b.body[1], 0.45], [1, b.body[1], 0]),
     // the landed blade: white-hot head, held a few frames, then noise-eroded
     head: g([0, b.hot, 0.95], [0.25, b.light, 0.85], [0.6, b.mid, 0.45], [1, b.low, 0]),
-    body: g([0, b.body[0], 1], [0.5, b.body[1], 0.85], [1, b.body[1], 0]),
+    body: g([0, b.body[0], 0.7], [0.5, b.body[1], 0.5], [1, b.body[1], 0]),
     smear: g([0, b.smear, 0], [0.06, b.smear, 0.8], [0.45, b.smear, 0.45], [1, b.smear, 0]),
     air: w([0, 0], [0.1, 0.9], [0.5, 0.6], [1, 0]),
     // the bite: brightest moment, 1-2 frames
@@ -58,7 +59,6 @@ const look = (el: El): Record<string, Gradient> => {
     flame: only(fire, g([0, '#ffffff', 1], [0.15, '#fff0d8', 1], [0.35, '#e8a070', 0.9], [0.55, '#8a5040', 0.7], [0.8, '#4a3a34', 0.35], [1, '#3e3430', 0])),
     embers: only(fire, g([0, p[4], 0], [0.08, p[3], 1], [0.55, p[2], 0.9], [1, p[1], 0])),
     haze: only(fire, w([0, 0], [0.15, 0.85], [0.6, 0.5], [1, 0])),
-    scorch: only(fire, g([0, '#1c1412', 0], [0.03, '#1c1412', 0.75], [0.75, '#1c1412', 0.6], [1, '#1c1412', 0])),
     // physical: chips and drifting dust
     chips: only(!fire, g([0, '#9a8874', 1], [0.85, '#6a5c4e', 1], [1, '#6a5c4e', 0])),
     // the plume: the material's luma ramp shades it (lit tops, shaded undersides); the tint makes soot or dust
@@ -83,7 +83,7 @@ const HEAD = 38;
 const STEPS = [-44, -4];
 const DT = 0.022;
 /** Blade n: plane tilt, swing start (impact-phase seconds). */
-const BLADES: [tilt: number, t0: number][] = [[TILT, 0.0], [-TILT, 0.13]];
+const BLADES: [tilt: number, t0: number][] = [[TILT, 0.0], [-TILT, 0.12]];
 /** When blade n's head crosses the target. */
 const hitAt = (t0: number) => t0 + DT * STEPS.length;
 const IMPACT = 0.07;
@@ -95,13 +95,13 @@ interface Piece { id: string; from: number; to: number; width: number; dr: numbe
 /** A blade with its head at yaw `h`, back to front: air (second blade only), smear, body, hot streak. `last` = landed. */
 const pieces = (h: number, last: boolean, air: boolean): Piece[] => last
   ? [
-    ...(air ? [{ id: 'air', from: TAIL - 6, to: h + 2, width: 0.75, dr: 0.12, tex: 'soft_circle', blend: 'alpha', intensity: 1, material: 'air_bend', life: 0.42 } as Piece] : []),
-    { id: 'smear', from: TAIL - 4, to: h + 2, width: 0.56, dr: 0.1, tex: 'soft_circle', blend: 'alpha', intensity: 1, material: 'smear_streaks', life: 0.46 },
-    { id: 'body', from: TAIL + 2, to: h + 5, width: 0.5, dr: 0.01, tex: 'streak', blend: 'alpha', intensity: 1, material: 'body_erode', life: 0.4 },
-    { id: 'head', from: TAIL + 4, to: h + 5, width: 0.3, dr: 0, tex: 'streak', blend: 'additive', intensity: 1.5, material: 'blade_erode', life: 0.36 },
+    ...(air ? [{ id: 'air', from: TAIL - 6, to: h + 2, width: 0.75, dr: 0.12, tex: 'soft_circle', blend: 'alpha', intensity: 1, material: 'air_bend', life: 0.3 } as Piece] : []),
+    { id: 'smear', from: TAIL - 4, to: h + 2, width: 0.5, dr: 0.1, tex: 'soft_circle', blend: 'alpha', intensity: 1, material: 'smear_streaks', life: 0.34 },
+    { id: 'body', from: TAIL + 10, to: h + 5, width: 0.32, dr: 0.01, tex: 'streak', blend: 'alpha', intensity: 1, material: 'body_erode', life: 0.28 },
+    { id: 'head', from: TAIL + 4, to: h + 5, width: 0.3, dr: 0, tex: 'streak', blend: 'additive', intensity: 1.5, material: 'blade_erode', life: 0.26 },
   ]
   : [
-    { id: 'step_body', from: Math.max(TAIL, h - 80), to: h + 5, width: 0.42, dr: 0.01, tex: 'streak', blend: 'alpha', intensity: 1, life: DT + 0.004 },
+    { id: 'step_body', from: Math.max(TAIL, h - 80), to: h + 5, width: 0.3, dr: 0.01, tex: 'streak', blend: 'alpha', intensity: 1, life: DT + 0.004 },
     { id: 'step_head', from: Math.max(TAIL, h - 80), to: h + 5, width: 0.28, dr: 0, tex: 'streak', blend: 'additive', intensity: 1.2, life: DT + 0.004 },
   ];
 
@@ -142,25 +142,12 @@ const [[, T1], [, T2]] = BLADES as [[number, number], [number, number]];
 const H1 = hitAt(T1), H2 = hitAt(T2);
 
 const emitters: Emitter[] = [
-  {
-    // fire: the scorch the burning edges leave on the ground under the crossing; outlives everything. It is dropped
-    // from the target onto the ground (the target stands 1 above it) and stays there.
-    id: 'scorch', phase: 'impact', anchor: 'target', ...once(H1), lifetime: 2.0, size: 1.3, rotation: [0, 360],
-    shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.1, 1], [1, 1.03]],
-    velocity: [0, -9, 0], collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
-    render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'scar', order: -2 },
-  },
-  // the plume: few large lit flipbook sprites that grow, shear off with the drift and thin out over seconds
-  // the plume: few large lit flipbook sprites, overlapping into one mass that grows, shears off downwind and thins
+  // the plume (meteor recipe, slash scale): a few small lit flipbook sprites, smaller than the hit, behind everything
   ...(['soot', 'dust_plume'] as const).map((id): Emitter => ({
-    id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 7,
-    // physical: the dust is knocked off at each bite, so it starts right there (it is also the hit's light-background mass)
-    bursts: id === 'soot'
-      ? [{ time: H1 + 0.04, count: 1 }, { time: H2 + 0.04, count: 2 }, { time: H2 + 0.16, count: 1 }]
-      : [{ time: H1 + 0.01, count: 2 }, { time: H2 + 0.01, count: 2 }, { time: H2 + 0.14, count: 1 }],
-    lifetime: [1.6, 1.9], speed: [0.05, 0.2], size: [0.8, 1.15], rotation: [-40, 40], shape: { type: 'sphere', radius: 0.15 },
-    space: 'world', velocity: [-0.18, 0.3, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.4], [0.35, 1], [1, 1.5]],
-    noise: { strength: 0.15, frequency: 0.8, scrollSpeed: 0.3, octaves: 2 },
+    id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
+    bursts: [{ time: H1 + 0.02, count: 1 }, { time: H2 + 0.03, count: 2 }, { time: H2 + 0.15, count: 1 }],
+    lifetime: [0.95, 1.2], speed: [0.05, 0.15], size: [0.6, 0.9], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.15 },
+    space: 'world', velocity: [-0.12, 0.35, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: id, order: -1 },
   })),
@@ -207,19 +194,19 @@ const emitters: Emitter[] = [
 
 const fan = (el: El): Record<string, Gradient> => Object.fromEntries(emitters.map((e) => [e.id, ELEMENTS[el][keyOf(e.id)]!]));
 /** Plume brightness -> warm soot greys (fire) or brown earth dust (physical); darker than the hit. */
-const SOOT: Gradient = g([0, '#1e1a18', 1], [0.45, '#38322e', 1], [1, '#625a54', 1]);
-const DUST: Gradient = g([0, '#2a221c', 1], [0.45, '#4a3e34', 1], [1, '#7a6a58', 1]);
+const SOOT: Gradient = g([0, '#2a2522', 1], [0.45, '#4a423e', 1], [1, '#847a74', 1]);
+const DUST: Gradient = g([0, '#16120f', 1], [0.45, '#2c261f', 1], [1, '#564a3e', 1]);
 
 export default defineEffect({
   id: 'slash/dual',
   style: 'realistic',
   taxonomy: { role: 'slash', attach: ['direction'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
-  duration: 2.2,
+  duration: 1.6,
   seed: 1,
   phases: [
     { name: 'anticipation', start: 0, end: IMPACT },
     { name: 'impact', start: IMPACT, end: 0.6 },
-    { name: 'dissipation', start: 0.6, end: 2.2 },
+    { name: 'dissipation', start: 0.6, end: 1.6 },
   ],
   motion: { kind: 'none' },
   defaultElement: 'fire',
@@ -236,14 +223,17 @@ export default defineEffect({
     },
     blade_erode: {
       nodes: [
-        { node: 'noise', scale: 6, scroll: [0, 0], octaves: 2, seed: 11 },
-        { node: 'dissolve', from: 0, to: 0.95, edge: 0.06, edgeColor: '#e07a30' },
+        // warped uvs make the width uneven along the arc; the dissolve starts on, so the edge is ragged from frame 1
+        { node: 'distortion', strength: 0.16, scale: 3, scroll: [0, 0] },
+        { node: 'noise', scale: 5, scroll: [0, 0], octaves: 3, seed: 11 },
+        { node: 'dissolve', from: 0.22, to: 0.95, edge: 0.06, edgeColor: '#e07a30' },
       ],
     },
     body_erode: {
       nodes: [
-        { node: 'noise', scale: 2, scroll: [0, 0], octaves: 3, seed: 4 },
-        { node: 'dissolve', from: 0, to: 0.85, edge: 0.1, edgeColor: '#2a2420' },
+        { node: 'distortion', strength: 0.18, scale: 2.5, scroll: [0, 0] },
+        { node: 'noise', scale: 3, scroll: [0, 0], octaves: 3, seed: 4 },
+        { node: 'dissolve', from: 0.2, to: 0.85, edge: 0.1, edgeColor: '#5c6068' },
       ],
     },
     air_bend: { nodes: [{ node: 'refraction', strength: 0.012, scale: 6, scroll: [0, 0.3], source: 'noise' }] },
@@ -257,12 +247,6 @@ export default defineEffect({
       { node: 'ramp', input: 'alpha', gradient: g([0, '#2a2220', 1], [0.2, '#5a2a18', 1], [0.4, '#b4481a', 1], [0.6, '#ee8a32', 1], [0.8, '#ffd08a', 1], [1, '#fff6e0', 1]) },
       { node: 'dissolve', from: 0, to: 0.4, edge: 0.25, edgeColor: '#2a1a14' },
       { node: 'soft', distance: 0.6 },
-    ] },
-    // the scorch: an uneven noise-eroded patch, not a disc
-    scar: { nodes: [
-      { node: 'distortion', strength: 0.2, scale: 0.9, scroll: [0, 0] },
-      { node: 'noise', scale: 1.2, scroll: [0, 0], octaves: 3, seed: 21 },
-      { node: 'dissolve', from: 0.15, to: 0.6, edge: 0.3, edgeColor: '#3a2418' },
     ] },
     soot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
     dust_plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST }, { node: 'soft', distance: 0.3 }] },
