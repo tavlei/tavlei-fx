@@ -1,0 +1,82 @@
+v: 1
+batch: b064-realistic-mac
+branch: fx/b064-realistic-mac
+created: 2026-12-08T23:19:52.193Z
+jobs:
+  - cells:
+      - projectile/shuriken:physical:realistic:damage
+      - projectile/shuriken:ice:realistic:damage
+    key:
+      id: projectile/shuriken
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - projectile/spear:physical:realistic:damage
+      - projectile/spear:lightning:realistic:damage
+    key:
+      id: projectile/spear
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - shield/deflect:physical:realistic:defensive
+      - shield/deflect:lightning:realistic:defensive
+    key:
+      id: shield/deflect
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - aura/rage:fire:realistic:defensive
+    key:
+      id: aura/rage
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - aura/steam:fire:realistic:defensive
+      - aura/steam:water:realistic:defensive
+    key:
+      id: aura/steam
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - aura/wings:fire:realistic:defensive
+    key:
+      id: aura/wings
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - spawn/drop_pod:fire:realistic:basic
+    key:
+      id: spawn/drop_pod
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - death/melt:fire:realistic:basic
+      - death/melt:poison:realistic:basic
+    key:
+      id: death/melt
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - environment_loop/burning_wreck:fire:realistic:idle
+    key:
+      id: environment_loop/burning_wreck
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - environment_loop/embers:fire:realistic:idle
+    key:
+      id: environment_loop/embers
+      style: realistic
+    rounds: 0
+    state: briefed
+localFilter: on
+style: realistic
