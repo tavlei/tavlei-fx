@@ -1,7 +1,7 @@
 // projectile/boomerang, realistic (damage; physical and wind): a curved hardwood-and-steel blade thrown from `from` on a
 // rising arc, it bites `to` and curves back up toward the thrower. Spin: a particle cannot turn while it lives, so the
 // blade is a run of one-step blades (one emitter each, all on the same path), each at a new angle: one clear, opaque
-// silhouette per frame. The blade is a lit crescent mesh (shaded body, a bright sheen on its outer limb) under a faint
+// silhouette per frame. The blade is a dark hardwood crescent mesh with a thin specular glint, inside a faint spin smear (motion blur), under a faint
 // air-bend riding it. Travel: a continuous soft air-wake ribbon draws the arc over dense, faint overlapping dust;
 // physical adds a few metal sparks off the edge; wind adds curved dust streaks (procedural vortex_dust_streaks) and torn
 // leaves (procedural leaf_torn) carried along. Impact: a one-frame contact nick; physical: jets of metal sparks with dark
@@ -48,57 +48,66 @@ const ARC_H = 0.6;
 const DT = 1 / 30;
 const SPIN = -52;
 const BLADE = 0.42;
-/** Each spin step is one short-lived, fully opaque blade shown for its own step only (no ghost: on a light ground a
- * faded copy read as a second, pale blade). One blade is alive at a time. */
+/** Each spin step is one short-lived blade shown for its own step only. One blade is alive at a time. */
 const STEP_LIFE = DT * 1.05;
-const stepGrad = (color: string, a: number): Gradient => g([[0, color, a], [1, color, a]]);
 
-/** Blade layers, back to front: the shaded body (a bent crescent mesh, 150 deg of arc, spinning about the hollow of
- * its elbow as a real one does) and a warm sheen along its
- * outer limb. The mesh lies in its xz plane; rotation3d tips it up toward the camera (TIP) after turning it. */
+/** Blade layers, back to front: a spin smear (the same bend swept through a wide arc on a soft texture: the motion
+ * blur of a fast spin, darker than the ground on both sheets), the dark hardwood body (a bent crescent mesh, 150 deg
+ * of arc, spinning about the hollow of its elbow as a real one does) and a thin specular glint along part of its
+ * outer limb. The mesh lies in its xz plane; rotation3d tips it up toward the camera (TIP) after turning it. Blades
+ * draw over every impact layer (orders 4-6), so the hit never hides the blade. */
 const R = 0.24;
 const crescent = (radius: number, width: number, arc: number) => ({ procedural: 'crescent' as const, radius, width, arc, segments: 48 });
 const LAYERS = [
-  { id: 'body', mesh: crescent(R, 0.15, 150), order: 1 },
-  { id: 'sheen', mesh: crescent(R + 0.04, 0.045, 124), order: 2 },
+  { id: 'smear', mesh: crescent(R, 0.17, 250), texture: 'soft_circle' as const, order: 4, yaw: 50 },
+  { id: 'body', mesh: crescent(R, 0.14, 150), texture: 'disc' as const, order: 5, yaw: 0 },
+  { id: 'glint', mesh: crescent(R + 0.048, 0.026, 90), texture: 'soft_circle' as const, order: 6, yaw: -25 },
 ] as const;
+type Layer = (typeof LAYERS)[number];
 const TIP = 80;
 const bladeColor = (el: El, layer: string): [string, number] => {
-  if (layer === 'body') return [el === 'wind' ? '#36585a' : '#5a3e2a', 1];
-  return el === 'wind' ? ['#e6faf8', 1] : ['#ffdca0', 1];
+  if (layer === 'smear') return [el === 'wind' ? '#2e4446' : '#3a2c22', 0.32];
+  if (layer === 'body') return [el === 'wind' ? '#2e4648' : '#4a3222', 1];
+  return el === 'wind' ? ['#d8f4f2', 0.85] : ['#f6e6cc', 0.85];
 };
 const spinAt = (k: number) => ((((40 + k * SPIN) % 360) + 360) % 360);
-const bladeRender = (l: (typeof LAYERS)[number]) =>
-  ({ mode: 'mesh' as const, mesh: l.mesh, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order: l.order });
+const bladeRender = (l: Layer) =>
+  ({ mode: 'mesh' as const, mesh: l.mesh, texture: l.texture, blend: 'alpha' as const, intensity: 1, cull: 'none' as const, order: l.order });
+const rot = (l: Layer, k: number): [number, number, number] => [TIP, (spinAt(k) + l.yaw + 360) % 360, 0];
 
 /** Return flight: from the target back and up toward the thrower, under gravity. Unseen carriers fly that curve and
- * set down one spin step each on death (spec/src/bands.ts pattern, as in the toon boomerang). */
+ * set down one spin step each on death (spec/src/bands.ts pattern, as in the toon boomerang). The last FADE_N steps
+ * fade out (about 0.2 s), so the blade leaves instead of popping off. */
 const RET_T = 0.02;
 const RET_LIFE = 0.85;
 const RET_V: Vec3 = [-2.5, 2.9, 0];
 const RET_G = 6;
+const FADE_N = 6;
 
 const bladeEmitters: Emitter[] = [];
-const bladeKeys: Record<string, string> = {};
-const steps: { key: string; phase: 'anticipation' | 'travel'; anchor: 'source' | 'projectile'; t: number }[] = [];
+const bladeKeys: Record<string, { layer: string; k: number }> = {};
+const steps: { key: string; phase: 'anticipation' | 'travel' | 'impact'; anchor: 'source' | 'projectile' | 'target'; t: number }[] = [];
 for (let i = 0; i * DT < T_TRAVEL - 1e-6; i++) steps.push({ key: 'hand', phase: 'anticipation', anchor: 'source', t: i * DT });
 for (let i = 0; i * DT < TRAVEL - 1e-6; i++) steps.push({ key: 'fly', phase: 'travel', anchor: 'projectile', t: i * DT });
+// the bite: the blade held on the target over the contact flash until the first return step is set down
+for (let i = 0; i < 2; i++) steps.push({ key: 'bite', phase: 'impact', anchor: 'target', t: i * DT });
 steps.forEach((s, k) => {
   for (const l of LAYERS) {
     const id = `${s.key}_${l.id}_${k}`;
-    bladeKeys[id] = l.id;
+    bladeKeys[id] = { layer: l.id, k: 1 };
     bladeEmitters.push({
       id, phase: s.phase, anchor: s.anchor, ...once(s.t), lifetime: STEP_LIFE, size: 1,
-      rotation3d: [TIP, spinAt(k), 0], shape: { type: 'point' }, space: 'world', colorOverLifetime: [], render: bladeRender(l),
+      rotation3d: rot(l, k), shape: { type: 'point' }, space: 'world', colorOverLifetime: [], render: bladeRender(l),
     });
   }
 });
 const RN = Math.round((RET_LIFE - 0.05) / DT);
 for (let i = 0; i < RN; i++) {
-  const k = steps.length + 3 + i;
+  const k = steps.length + 1 + i;
   const shrink = 1 - 0.12 * (i / (RN - 1));
+  const fade = Math.min(1, (RN - i) / (FADE_N + 1));
   const subs = LAYERS.map((l) => `ret_${l.id}_${i}`);
-  bladeKeys[`ret_carrier_${i}`] = 'hidden';
+  bladeKeys[`ret_carrier_${i}`] = { layer: 'hidden', k: 0 };
   bladeEmitters.push({
     id: `ret_carrier_${i}`, phase: 'impact', anchor: 'target', ...once(RET_T), lifetime: 0.035 + i * DT, size: 0.01,
     shape: { type: 'point' }, space: 'world', velocity: RET_V, gravity: RET_G, colorOverLifetime: [],
@@ -107,19 +116,18 @@ for (let i = 0; i < RN; i++) {
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'wisp', order: -1 },
   });
   LAYERS.forEach((l, j) => {
-    bladeKeys[subs[j]!] = l.id;
+    bladeKeys[subs[j]!] = { layer: l.id, k: fade };
     bladeEmitters.push({
       id: subs[j]!, sub: true, anchor: 'target', ...once(0), lifetime: STEP_LIFE, size: shrink,
-      rotation3d: [TIP, spinAt(k), 0], shape: { type: 'point' }, space: 'world', colorOverLifetime: [], render: bladeRender(l),
+      rotation3d: rot(l, k), shape: { type: 'point' }, space: 'world', colorOverLifetime: [], render: bladeRender(l),
     });
   });
 }
-const bladeGrads = (el: El): Record<string, Gradient> => Object.fromEntries(Object.entries(bladeKeys).map(([id, key]) => {
-  if (key === 'hidden') return [id, g([[0, '#ffffff', 0], [1, '#ffffff', 0]])];
-  const [c, a] = bladeColor(el, key);
-  return [id, stepGrad(c, a)];
+const bladeGrads = (el: El): Record<string, Gradient> => Object.fromEntries(Object.entries(bladeKeys).map(([id, { layer, k }]) => {
+  if (layer === 'hidden') return [id, g([[0, '#ffffff', 0], [1, '#ffffff', 0]])];
+  const [c, a] = bladeColor(el, layer);
+  return [id, g([[0, c, a * k], [1, c, a * k]])];
 }));
-
 
 const look = (p: Palette, el: El): Record<string, Gradient> => {
   const wind = el === 'wind';
@@ -128,10 +136,10 @@ const look = (p: Palette, el: El): Record<string, Gradient> => {
   const dust = wind ? '#527274' : '#645646';
   return {
     wake: g([[0, wake, 0], [0.4, wake, 0.75], [1, wake, 0.9]]),
-    ret_wake: g([[0, wake, 0.7], [0.75, wake, 0.55], [1, wake, 0]]),
+    ret_wake: g([[0, wake, 0.3], [0.75, wake, 0.2], [1, wake, 0]]),
     air: w([[0, 0.9], [1, 0.9]]),
     ret_air: w([[0, 0.8], [0.8, 0.6], [1, 0]]),
-    wake_dust: g([[0, dust, 0], [0.12, dust, wind ? 0.3 : 0.4], [0.55, dust, wind ? 0.18 : 0.24], [1, dust, 0]]),
+    wake_dust: g([[0, dust, 0], [0.12, dust, wind ? 0.32 : 0.3], [0.55, dust, wind ? 0.2 : 0.18], [1, dust, 0]]),
     shed_sparks: only(!wind, g([[0, '#ffffff', 1], [0.12, '#ffe0a0', 1], [0.45, '#d07a34', 0.9], [1, '#5a2a10', 0]])),
     streaks: only(wind, g([[0, p[2], 0], [0.12, '#5a9ea2', 0.85], [0.55, p[1], 0.6], [1, '#2e6a70', 0]])),
     leaves: only(wind, g([[0, '#5e8a52', 0], [0.08, '#6a9858', 1], [0.8, '#4e7a44', 1], [1, '#4e7a44', 0]])),
@@ -143,7 +151,7 @@ const look = (p: Palette, el: El): Record<string, Gradient> => {
     burst: only(!wind, w([[0, 0], [0.04, 1], [0.6, 0.8], [1, 0]])),
     plume: only(!wind, w([[0, 0], [0.08, 1], [0.45, 0.8], [1, 0]])),
     drift: only(wind, g([[0, '#5e7c7e', 0], [0.08, '#4e7276', 0.7], [0.5, '#56787a', 0.45], [1, '#5e7c7e', 0]])),
-    gust: only(wind, g([[0, p[2], 0], [0.06, '#5a9ea2', 1], [0.5, p[1], 0.7], [1, '#2e6a70', 0]])),
+    gust: only(wind, g([[0, p[2], 0], [0.06, '#4a8e94', 1], [0.5, '#3a767c', 0.8], [1, '#2e6a70', 0]])),
     hit_leaves: only(wind, g([[0, '#6a9858', 0], [0.05, '#6a9858', 1], [0.85, '#4e7a44', 1], [1, '#4e7a44', 0]])),
   };
 };
@@ -190,7 +198,7 @@ const emitters: Emitter[] = [
   },
   {
     // Physical: a ridged dust burst kicked out of the bite with chips in it, spreading and settling.
-    id: 'burst', phase: 'impact', anchor: 'target', ...once(0.01), lifetime: 1.0, size: 0.8, rotation: [-8, 8],
+    id: 'burst', phase: 'impact', anchor: 'target', ...once(0.01), lifetime: 1.0, size: 0.95, rotation: [-8, 8],
     shape: { type: 'point' }, space: 'world', velocity: [-0.05, 0.1, 0], colorOverLifetime: [],
     textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
     render: { mode: 'billboard', texture: DUST_BURST, blend: 'alpha', intensity: 1, material: 'dustburst', order: -1 },
@@ -259,8 +267,8 @@ const emitters: Emitter[] = [
   {
     // Wind: torn leaves flung out of the hit, fluttering down and settling.
     id: 'hit_leaves', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.01, count: 14 }], maxParticles: 15,
-    lifetime: [1.2, 1.6], speed: [0.7, 1.5], size: [0.06, 0.1], rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 },
-    space: 'world', velocity: [-0.1, 1.5, 0], gravity: 3.4, noise: { strength: 0.4, frequency: 1.8, scrollSpeed: 0.8, octaves: 2 },
+    lifetime: [1.2, 1.6], speed: [0.6, 1.2], size: [0.06, 0.1], rotation: [0, 360], shape: { type: 'sphere', radius: 0.1 },
+    space: 'world', velocity: [-0.35, 1.5, 0], gravity: 3.4, noise: { strength: 0.4, frequency: 1.8, scrollSpeed: 0.8, octaves: 2 },
     collision: { plane: 'ground', bounce: 0.1, dampen: 0.9, lifetimeLoss: 0 }, colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0.5]],
     render: { mode: 'billboard', texture: LEAF, blend: 'alpha', intensity: 1, order: 1 },
@@ -268,19 +276,19 @@ const emitters: Emitter[] = [
   {
     // Physical: angular chips knocked out of the bite, arcing down, bouncing once and settling.
     id: 'chips', phase: 'impact', anchor: 'target', loop: false, rate: 0, bursts: [{ time: 0.01, count: 14 }], maxParticles: 16,
-    lifetime: [0.9, 1.2], speed: [0.8, 1.8], size: [0.07, 0.12], rotation: [0, 360], shape: { type: 'sphere', radius: 0.08 },
-    space: 'world', velocity: [0.3, 2.2, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.35, dampen: 0.6, lifetimeLoss: 0.5 },
+    lifetime: [0.9, 1.2], speed: [0.6, 1.4], size: [0.07, 0.12], rotation: [0, 360], shape: { type: 'sphere', radius: 0.08 },
+    space: 'world', velocity: [-0.1, 2.2, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.35, dampen: 0.6, lifetimeLoss: 0.5 },
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.85, 0.9], [1, 0.3]],
     textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
     render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, order: 1 },
   },
-  jet('spark_tails', 22, [0.9, 2.4, 0.3], true),
-  jet('spark_tails_b', 14, [-1.6, 1.8, -0.4], true),
-  jet('sparks', 22, [0.9, 2.4, 0.3], false),
-  jet('sparks_b', 14, [-1.6, 1.8, -0.4], false),
+  jet('spark_tails', 30, [0.9, 2.4, 0.3], true),
+  jet('spark_tails_b', 20, [-1.6, 1.8, -0.4], true),
+  jet('sparks', 30, [0.9, 2.4, 0.3], false),
+  jet('sparks_b', 20, [-1.6, 1.8, -0.4], false),
   {
     // Contact: a white-hot nick stretched along the blade's bite, gone in two frames.
-    id: 'flash', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.06, size: 0.18,
+    id: 'flash', phase: 'impact', anchor: 'target', ...once(), lifetime: 0.08, size: 0.3,
     shape: { type: 'point' }, space: 'world', velocity: [0.5, -0.2, 0], colorOverLifetime: [],
     render: { mode: 'stretched', stretch: 0.15, texture: 'spark', blend: 'additive', intensity: 2.2, order: 3 },
   },
@@ -308,9 +316,11 @@ export default defineEffect({
       { node: 'noise', scale: 0.5, scroll: [0, 0.05], octaves: 3, seed: 5 },
       { node: 'soft', distance: 0.3 },
     ] },
+    // The wake: warped and noise-eroded, so the ribbon breaks into wisps instead of a smooth band.
     wake: { nodes: [
-      { node: 'distortion', strength: 0.18, scale: 2, scroll: [0.3, 0] },
-      { node: 'noise', scale: 2.5, scroll: [0.2, 0], octaves: 2, seed: 9 },
+      { node: 'distortion', strength: 0.3, scale: 2.5, scroll: [0.3, 0] },
+      { node: 'noise', scale: 3, scroll: [0.2, 0], octaves: 3, seed: 9 },
+      { node: 'dissolve', from: 0.35, to: 0.7, edge: 0.25, edgeColor: '#4a4038' },
       { node: 'soft', distance: 0.3 },
     ] },
     plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST }, { node: 'soft', distance: 0.3 }] },
