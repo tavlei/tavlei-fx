@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:12:27.356Z",
+  "critic": "opus",
+  "fxHash": "6d3f99b928917bdcc25685a8fe42a2146c3147754af6c087add63919bb216ffa",
+  "key": {
+    "id": "movement/wall_run",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/wall_run",
+    "fixes": [
+      {
+        "change": "Make the core centre near-white-warm and the brightest value; the dark brown 4-point star in the middle (frames 2-9) inverts the toon value order and makes the core read like a coin or button. Keep dark only on the outline band, or turn the star into the light highlight.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Give each footfall a scale pop (overshoot about 1.3x for 2 frames, then settle) instead of growing in from small (frames 1, 3, 5, 7), and let the last core shrink and fade over 2 frames instead of vanishing between frames 9 and 10.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Add a directional layer that says run-along-a-wall, such as a toon crescent swoosh or speed lines per footfall (the wind tint already has a crescent, earth has none), and raise the overall size about 1.4x; peak coverage is only about 1.7% of the frame (frame 6).",
+        "criterion": "readability",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The earth default reads as a steady chain of footfall bursts moving right with flat, outlined toon puffs that hold on the light sheet (frames 1-9), but the core's dark star centre makes the darkest value sit at the focus point, and nothing reads specifically as a wall run (frames 2, 6, 8). New footfalls grow in from small instead of popping (frames 1, 3, 5, 7), and the effect cuts from a full core in frame 9 to three dust puffs in frame 10 and nothing in frames 11-12. The wind tint is not worse; its crescents add richness (frames 2-9), but its core is near pure white in every frame (frames 2, 6, 8).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

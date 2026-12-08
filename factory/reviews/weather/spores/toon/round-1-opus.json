@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:12:21.539Z",
+  "critic": "opus",
+  "fxHash": "3726a58864e014726242e0269363858ac6062db2d6705600bb4b730c4a50ec9c",
+  "key": {
+    "id": "weather/spores",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "weather/spores",
+    "fixes": [
+      {
+        "change": "Break the uniform field of same-size, same-brightness banded orbs (20-30 per frame in 5-7, 9-10): keep only 3-5 large hero spores with the near-white core, make the rest smaller with no white core and lower value/alpha so the ambient layer stops competing with gameplay fx and gains focus.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "The dark lobed puffs are near-invisible on dark (frames 1-12, k ~0.05) and absent on the light sheet; either raise them to a readable 2-band flat green haze with a slightly lighter top band, or drop them; add a soft depth split (far small dim spores vs near big ones).",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "Orbs are already full size when they appear (frame 1 vs 2, 4 vs 5) and simply vanish; add a 2-3 frame scale pop on spawn and a stepped shrink/fade-out, and vary drift speed and lifetime per spore so the field breathes instead of reshuffling.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Banded orbs with hard edges and pale leaf sprites read clearly as toon spores on both backgrounds (frames 1-12), but the field is a uniform scatter of equal-size, equal-brightness glowing orbs with near-white cores, densest in frames 5-7 and 9-10, so there is no focus and the ambient layer is loud. The lobed puffs barely separate from the #101014 background (frames 3, 5, 8) and vanish on the light sheet, and orbs pop in and out at full size with no scale pop (compare frames 1-2, 4-5). Poison (yellow-green, flatter solid discs with outline plus small star sparkles, frames 1-3, 10) is on par with nature and shares the same issues.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact (ambient must not out-shine combat fx)",
+        "ok": false
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

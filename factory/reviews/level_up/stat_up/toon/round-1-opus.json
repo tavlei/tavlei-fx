@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:12:21.233Z",
+  "critic": "opus",
+  "fxHash": "2d3fcbfb72b2712b6bd62ca0ea94fbe2fa0abc8a042baa483d6751151927ce57",
+  "key": {
+    "id": "level_up/stat_up",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "level_up/stat_up",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear read: ring contracts as anticipation (1-2), lead arrow pops oversized (3) then settles into a banded, outlined three-arrow cluster that rises and dims (4-11), holding up on the light sheet and in the nature tint, which is no worse than neutral and adds leaves and motes (3-12). Weak spots: the star flash arrives two frames after the arrows (5) and covers the lead arrow head, leaving a small star stuck on it (6); the arrows exit by shrinking, so the left arrow drops to a speck and the cluster collapses to one tiny arrow (11-12) instead of dissolving. The dark ground disc nearly vanishes on the light background (5-11); that is acceptable for a secondary layer.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

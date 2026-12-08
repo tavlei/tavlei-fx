@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:12:02.304Z",
+  "critic": "opus",
+  "fxHash": "ec046158a6dfd521cb0b039b0295b270abb0b2b4064994aeba3d1c0dd61bbd96",
+  "key": {
+    "id": "splash/dive",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "splash/dive",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Clear drop -> crown -> column -> foam -> fade read with a strong outlined silhouette on both backgrounds (frames 2-6), near-white column core at the contact point and darker, lower-value outros (frames 8-11), ending clean on empty (frame 12). The impact beat is small: the frame 3 crown is tiny and there is no sideways droplet spray, so the weight only lands at frame 4, and the frame 1 surface ring is larger than the frame 2 one, reading as a shrink-then-grow. Minor pop on the ring band: frame 7 drops its dark outline and turns lighter, then frame 8 snaps to a dark thick ring; the thin bubble outlines in frames 5-8 are faint and slightly scratchy.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (foam puffs)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

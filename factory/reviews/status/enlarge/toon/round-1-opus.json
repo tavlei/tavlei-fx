@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:11:50.964Z",
+  "critic": "opus",
+  "fxHash": "62c12e9ece201b1c446bbf39b1941392f3475bf8704c371a0ba472535b290dd0",
+  "key": {
+    "id": "status/enlarge",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/enlarge",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Strong onset: fat pink ring pop with star burst and flat lobed puffs (1-2) that clear by 3-4, then a steady violet ring with outward corner arrows and rising streaks reads as a growth buff (4-12), with hard edges and four bands throughout. The loop layer is thin: only the rising streaks and pinprick sparkles fill the ring (6, 10, 12), with no linger wisps, and the ring itself barely pulses in size, so 'enlarge' rests mostly on the arrows, which drop out or pop in small (5, 6, 7). On the light background the ring holds, but the streaks shrink to thin outlined slivers (6, 9, 12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

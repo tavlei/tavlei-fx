@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T18:12:02.610Z",
+  "critic": "opus",
+  "fxHash": "a716c496094ffaab5a5e06d0dd06b2f1029f86a3a279a2bbd681ca1628ed65f2",
+  "key": {
+    "id": "movement/glide",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "movement/glide",
+    "fixes": [
+      {
+        "change": "Even out the streak emission so the loop never drops to zero streaks: frame 12 has no horizontal streaks at all while frames 4-11 have 3-4, which reads as a pulse/gap in a continuous glide loop; raise the rate or add random start offsets.",
+        "criterion": "timing_weight",
+        "layer": "streaks"
+      },
+      {
+        "change": "Offset the curl hooks vertically (or spawn them off the streak lines) so they stop sitting on top of streak bodies as a stuck-on 'C' (frames 2, 5, 7, 9, 10); also let the curl in frame 3 finish its shape instead of appearing half-formed at the streak head.",
+        "criterion": "technical",
+        "layer": "curls"
+      },
+      {
+        "change": "Add a 2-3 frame length/scale overshoot when each streak and the crescent bow wave spawn, then settle; no scale pop is visible on new streaks (frames 3, 5, 9 thin dark-teal streaks just appear at final size).",
+        "criterion": "style_fidelity",
+        "layer": "streaks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clean cel speed-lines read as wind on both backgrounds with a clear value order (warm-white streak heads, cyan mid band, dark-teal outros in frames 5, 6, 9) and a nice bow-wave crescent that doubles in frames 6-8. The loop thins out badly at frame 12 (no streaks, only a crescent, curl and leaf) versus 3-4 streaks in frames 4-11, so the cycle pulses. Curl hooks overlap streak bodies in frames 2, 5, 7, 9, 10 and read as a glued-on 'C', and new streaks show no scale pop (frames 3, 5, 9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a, no smoke)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
