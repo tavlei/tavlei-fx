@@ -131,8 +131,8 @@ jobs:
       id: impact/counter
       style: realistic
     renderedHash: 2a2e3c8d952ee0e934e47c05169a0c11f041a7851c0c5bc451a3c81fe87830b2
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - impact/multi_hit:physical:realistic:basic
       - impact/multi_hit:lightning:realistic:basic
@@ -262,8 +262,8 @@ jobs:
       id: explosion/delayed
       style: realistic
     renderedHash: 8ef2227d48b0625c2d11fc7e3274c7bcf27a85649bafc0edc532e8c842e8397f
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - explosion/demolition:fire:realistic:game_changer
       - explosion/demolition:earth:realistic:game_changer
@@ -327,7 +327,7 @@ jobs:
       id: explosion/firebomb
       style: realistic
     renderedHash: 58bf1cdd6c25aa44db997705075581a4a342f64ea146bc5540f220d13cdb9ff9
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: realistic
