@@ -16,7 +16,7 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 type Look = { edge: string; mid: string; inner: string; core: string; line: string; throb: string };
 /** Fire ramp (taxonomy/element.yaml) for the bands; neutral keeps the red edge (a desaturated red tint) with a cool light accent. */
 const LOOKS: Record<'fire' | 'neutral', Look> = {
-  fire: { edge: '#4a0806', mid: '#c0200e', inner: '#e8461a', core: '#ffd27a', line: '#ee7a24', throb: '#f08a3a' },
+  fire: { edge: '#3a0a08', mid: '#b01c0c', inner: '#ee5a14', core: '#fff2c8', line: '#ee5a14', throb: '#fff2c8' },
   neutral: { edge: '#4a0612', mid: '#c01a2c', inner: '#e04050', core: '#fafafc', line: '#ffc8c0', throb: '#e06068' },
 };
 
@@ -102,6 +102,12 @@ const throbs: Emitter[] = [
   }),
 ];
 
+/** Fire only: a thin warm near-white rim on the inner edge flares on each beat, the one brightest band. */
+const rim: Emitter = em({
+  id: 'rim', phase: 'loop', loop: true, lifetime: 0.26, size: 2.2, maxParticles: 4, rotation3d: stand(0), ...ringMesh(1.95 / 2.2, 1),
+  bursts: BEAT_TIMES.map((time) => ({ time, count: 1 })), sizeOverLifetime: [[0, 1.1], [0.2, 0.97], [1, 1]],
+});
+
 const CARRIER = 0.05;
 const at = (deg: number, r: number): [number, number, number] => {
   const a = (deg * Math.PI) / 180;
@@ -131,13 +137,13 @@ const tongues: Emitter[] = TONGUES.flatMap(([deg, r, len], i): Emitter[] => {
   ];
 });
 const embers: Emitter[] = [
-  ...[35, 100, 150, 215, 255, 300, 330].map((deg, i) =>
+  ...[35, 150, 255, 330].map((deg, i) =>
     em({
       id: `ember${i}_go`, phase: 'loop', loop: true, lifetime: CARRIER, size: 0.01, velocity: carry(at(deg, 2.0), CARRIER),
       bursts: BEAT_TIMES.map((time) => ({ time: +(time + 0.02 + 0.015 * i).toFixed(3), count: 1 })), subEmitters: [{ trigger: 'death', emitter: 'embers' }], render: disc(),
     })),
   sub({
-    id: 'embers', lifetime: [0.3, 0.45], size: [0.09, 0.13], maxParticles: 40, speed: [0.5, 0.9], bursts: [{ time: 0, count: 2 }],
+    id: 'embers', lifetime: [0.16, 0.26], size: [0.08, 0.11], maxParticles: 20, speed: [0.5, 0.9], bursts: [{ time: 0, count: 1 }],
     shape: { type: 'sphere', radius: 0.02 }, sizeOverLifetime: [[0, 1], [0.6, 0.9], [1, 0.3]], render: disc(4),
   }),
 ];
@@ -166,7 +172,7 @@ const sparks: Emitter[] = [
   }),
 ];
 
-const emitters: Emitter[] = [...bands, ...throbs, ...tongues, ...embers, ringLine, ...rings, ...sparks];
+const emitters: Emitter[] = [...bands, ...throbs, rim, ...tongues, ...embers, ringLine, ...rings, ...sparks];
 
 const look = (el: 'fire' | 'neutral'): Record<string, Gradient> => {
   const p = LOOKS[el];
@@ -183,7 +189,11 @@ const look = (el: 'fire' | 'neutral'): Record<string, Gradient> => {
     const isFire = /^(tongue|ember)/.test(e.id);
     const isNeutral = /^(ring|spark)/.test(e.id);
     if (e.id === 'throb') {
-      out[e.id] = bandsAt([[0, p.throb, 0.26], [0.3, p.throb, 0.16], [0.6, p.throb, 0.07]]);
+      out[e.id] = el === 'fire' ? none : bandsAt([[0, p.throb, 0.26], [0.3, p.throb, 0.16], [0.6, p.throb, 0.07]]);
+      continue;
+    }
+    if (e.id === 'rim') {
+      out[e.id] = el === 'fire' ? bandsAt([[0, p.throb, 0.95], [0.5, p.throb, 0.7]]) : none;
       continue;
     }
     const mine = e.id.endsWith('_go') ? false : el === 'fire' ? isFire : isNeutral;
@@ -192,8 +202,8 @@ const look = (el: 'fire' | 'neutral'): Record<string, Gradient> => {
       continue;
     }
     if (e.id.startsWith('tongue') && e.id.endsWith('_core')) out[e.id] = bandsAt([[0, p.core, 1], [0.7, p.core, 0.8]]);
-    else if (e.id.startsWith('tongue')) out[e.id] = bandsAt([[0, p.line, 0.9], [0.7, p.mid, 0.7]]);
-    else if (e.id === 'embers') out[e.id] = bandsAt([[0, p.core, 1], [0.6, p.line, 0.8]]);
+    else if (e.id.startsWith('tongue')) out[e.id] = bandsAt([[0, p.line, 0.95]]);
+    else if (e.id === 'embers') out[e.id] = bandsAt([[0, p.core, 1]]);
     else if (e.id === 'ring_line') out[e.id] = bandsAt([[0, p.edge, 1], [0.6, p.edge, 0.8], [0.85, p.edge, 0.4]]);
     else if (e.id.startsWith('ring')) out[e.id] = bandsAt([[0, p.line, 1], [0.5, p.line, 0.8], [0.8, p.line, 0.4]]);
     else if (e.id === 'sparks') out[e.id] = bandsAt([[0, p.core, 1], [0.6, p.line, 0.9], [0.85, p.line, 0.4]]);
