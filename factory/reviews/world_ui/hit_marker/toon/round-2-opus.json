@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T20:22:48.343Z",
+  "critic": "opus",
+  "fxHash": "dd93752d90479e04d8c17ed7be1a156fd5dddd1a6df2662bfd78f657ace7f567",
+  "key": {
+    "id": "world_ui/hit_marker",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/hit_marker",
+    "fixes": [
+      {
+        "change": "Dissolve all four ticks together (shrink length/opacity on a shared curve, small per-tick offset only) instead of dropping two ticks outright between frames 9 and 10 and leaving two lone ticks in frames 10-11, which reads as popping.",
+        "criterion": "technical",
+        "layer": "ticks"
+      },
+      {
+        "change": "Give the hold in frames 5-8 some settle motion (slight inward drift or scale ease from the frame 2-3 overshoot) so the X is not frozen for four frames, and start the tick fade a frame earlier to shorten the static linger.",
+        "criterion": "timing_weight",
+        "layer": "ticks"
+      },
+      {
+        "change": "Raise saturation/value of the warm star accent in frame 3 (it nearly vanishes on the light background) and keep it one frame longer so the accent registers against the grey ring and ticks.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Strong toon read: anticipation diamond (1), white flash with scale pop (2), warm star plus ring (3), expanding darker ring and sparks (4), and outlines keep it legible on light bg in every frame (1-11). Main defect is the tick exit: four ticks in frame 9 become two in frame 10 and two tiny ones in frame 11, a visible pop rather than a dissipation, and frames 5-8 are an almost frozen hold. The warm star accent in frame 3 is washed out on the light sheet and lives only one frame.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
