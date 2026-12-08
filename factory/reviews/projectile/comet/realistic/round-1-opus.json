@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:24:53.156Z",
+  "critic": "opus",
+  "fxHash": "764df3c9267cc87d657658f0dae4ab73370ef28c12a4b78a8764004bb84786b0",
+  "key": {
+    "id": "projectile/comet",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/comet",
+    "fixes": [
+      {
+        "change": "Replace the flat solid-colour square/triangle chips (frames 5-7, very visible as dark polygons on light bg and as flat cyan quads in ice) with smaller, fewer, motion-blurred or textured rock/ice chunks that tumble and fade, so no clean geometric quads read.",
+        "criterion": "technical",
+        "layer": "debris"
+      },
+      {
+        "change": "The ground mark reads as a thin hard horizontal line/edge-on ellipse cutting through the smoke at the impact (frames 5-8) and floating under the smoke (frames 9-12); make it an irregular noise-eroded scorch/frost decal lying flat on the floor with soft edges, or drop its visible rim.",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      },
+      {
+        "change": "Impact fireball is near-white for no frame and collapses to dark brown smoke by frame 6; add a 1-2 frame white-yellow flash at contact and hold the fireball slightly longer (frames 5-6) before the smoke takes over, so the hit has more weight.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Comet head has a good white-yellow-to-orange core with sparks and a grey smoke trail (frames 2-4), and impact smoke lingers well past the fireball (frames 6-12), but the impact debris are flat solid quads (frames 5-7) and the ground decal shows as a hard thin line through the smoke (frames 5-12). The impact fireball lacks a near-white flash and goes to brown smoke within one frame (frames 5-6), and the trail smoke is a chain of similar round puffs (frames 4-6). Ice matches fire in quality with a correct cold blue-white tint (frames 2-5), and on light bg both read, with fire's fireball showing a dark charred rim (frame 5).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

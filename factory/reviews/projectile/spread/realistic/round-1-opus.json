@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:24:53.779Z",
+  "critic": "opus",
+  "fxHash": "c0c9f87fe370a56f1be686f37e4edc19bd5ffe3ddf9a2292f770a5536946d319",
+  "key": {
+    "id": "projectile/spread",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/spread",
+    "fixes": [
+      {
+        "change": "Impact fire at the target is a stack of separate leaf-shaped sprites with dark rims (frame 4, very clear on light bg): use an alpha-blended burst flipbook with soft eroded edges instead of discrete opaque petals, fewer and larger sprites with random rotation.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Impact smoke turns into one uniform grey ball that only fades (frames 7-12): light it so the top is brighter and the underside darker, add noise erosion and upward drift with drag so it breaks into wisps instead of staying a round puff.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Pellets fly with no trail or light (frames 2-3): add a thin, short-lived smoke/heat ribbon behind each tracer and a brief desaturated orange point light at the muzzle (frame 1) and at the impact (frame 4).",
+        "criterion": "layering_richness",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The five-pellet fan reads well (frames 2-3), the muzzle flash is a short near-white pop (frame 1), and impact sparks are proper streaks (frames 4-5); the physical variant's dark debris adds variety without being worse (frames 5-7). The impact fire is a column of separate dark-rimmed leaf sprites rather than a burst (frame 4, light sheet), and the impact smoke is a flat, evenly grey ball that shrinks rather than breaking up (frames 7-12). The tracers have no trail and there is no visible light, so the projectile reads thin (frames 2-3).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

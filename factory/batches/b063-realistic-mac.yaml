@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/shrapnel
       style: realistic
     renderedHash: 026b969c557c7dda3421571a156abe97f6f92be5c5f33925bdc82b8b63aeb05c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/cleave:fire:realistic:damage
       - slash/cleave:physical:realistic:damage
@@ -60,12 +61,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/cleave
       style: realistic
     renderedHash: 1b2b591983598ff5608d3e207d906ee72b0e7b70a83f5da22c84bf711ce82d62
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/dual:fire:realistic:damage
       - slash/dual:physical:realistic:damage
@@ -92,12 +94,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/dual
       style: realistic
     renderedHash: 39a1d30db58da8b9c3a194993fc8b536708761f5fa41c378e0cea296f8969dd9
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/chop:physical:realistic:damage
       - slash/chop:earth:realistic:damage
@@ -124,12 +127,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/chop
       style: realistic
     renderedHash: eec9bb89edd76622a2a2f6d7e4e2b30de0cfe42f50ee2f993c0771a75ddabad0
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/plunge:physical:realistic:damage
       - slash/plunge:lightning:realistic:damage
@@ -156,12 +160,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/plunge
       style: realistic
     renderedHash: e42c45d3f6abcd0c65e2b7070a07a5174b564214d68d1a34f3c47cb5c292940f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - slash/quick:physical:realistic:basic
       - slash/quick:wind:realistic:basic
@@ -188,12 +193,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: slash/quick
       style: realistic
     renderedHash: 50c80a05bdd2ef09738ecd77605c6ab252b2a2bf8912dcb324d7823aff9609c4
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/comet:fire:realistic:damage
       - projectile/comet:ice:realistic:damage
@@ -220,12 +226,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/comet
       style: realistic
     renderedHash: 764df3c9267cc87d657658f0dae4ab73370ef28c12a4b78a8764004bb84786b0
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/fuse_bomb:fire:realistic:damage
     checks:
@@ -251,12 +258,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/fuse_bomb
       style: realistic
     renderedHash: 8abc82550cc57f2ef1caa0be3cd567b9c8ebbb98d010874363c8752e87a4ac40
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/spread:fire:realistic:damage
       - projectile/spread:physical:realistic:damage
@@ -283,12 +291,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/spread
       style: realistic
     renderedHash: c0c9f87fe370a56f1be686f37e4edc19bd5ffe3ddf9a2292f770a5536946d319
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - projectile/boomerang:physical:realistic:damage
       - projectile/boomerang:wind:realistic:damage
@@ -315,11 +324,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: projectile/boomerang
       style: realistic
     renderedHash: 7a8afbff23fbb0fc5eec96dc0df1609ab0216c190b7a4db1277f0d7dd8c7ef79
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: realistic

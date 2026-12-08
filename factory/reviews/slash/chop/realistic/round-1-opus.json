@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:24:52.204Z",
+  "critic": "opus",
+  "fxHash": "eec9bb89edd76622a2a2f6d7e4e2b30de0cfe42f50ee2f993c0771a75ddabad0",
+  "key": {
+    "id": "slash/chop",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/chop",
+    "fixes": [
+      {
+        "change": "Break the clean, perfectly smooth crescent seen in frame 1: add noise-eroded, uneven edges, a tapered torn tail and slight width variation so it reads as a blade streak with air distortion, not a gamey moon arc.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Remove the dark smudge/halo behind the streak that shows on the light background in frame 1 (fix alpha/premultiply of the streak and its dark under-layer, or lower that layer's opacity).",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Make the contact sparks a stronger, directional jet of velocity-stretched streaks in frames 2-3 (more count, higher brightness, slightly longer life) so the hit point reads; today they are faint on dark and almost invisible on light.",
+        "criterion": "readability",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "The slash itself lives for one frame as a smooth, symmetric crescent (frame 1) with a dark smear behind it on the light sheet, then the effect reads mainly as a dust/debris burst (frames 2-4) with only faint sparks. Smoke is desaturated, lit and lingers with a good slow fade (frames 5-12), but it splits into two round, similar puffs rising like a column (frames 6-9), which is floaty and a bit repetitive for a chop. The earth element is on par with physical (tan debris and a crack decal, frames 2-11) and is not worse.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring (clean crescent)",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours (n/a, no fire; sparks warm)",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball/impact",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits a basic slash",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

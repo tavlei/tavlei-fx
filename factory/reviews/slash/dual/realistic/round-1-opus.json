@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:24:51.892Z",
+  "critic": "opus",
+  "fxHash": "39a1d30db58da8b9c3a194993fc8b536708761f5fa41c378e0cea296f8969dd9",
+  "key": {
+    "id": "slash/dual",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/dual",
+    "fixes": [
+      {
+        "change": "Remove the dark brown/black fringe along the blade streak on the light background (frames 2-3): fix premultiplied/alpha edge so the outer edge fades to transparent instead of dark; also make the second ('dual') streak read, as only one clean crescent is visible in frames 2-3.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Break the perfect crescent (frame 2): add noise-eroded edge and width variation along the arc and taper the tip irregularly, so it reads as a hot blade streak rather than a clean geometric crescent.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Light the smoke (brighter top, darker underside) and give it more internal value variation; reduce its size/opacity so the slash role is not dominated by a flat grey puff for frames 5-11.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Phases read well: thin anticipation streak in frame 1, bright arc plus blackbody fire burst and sparks at the contact point in frames 2-3, sparks falling and smoke taking over in frames 4-8, clean fade to near-empty by frame 12. The arc is a near-perfect clean crescent with only one streak visible despite the 'dual' name (frames 2-3), and on the light sheet it shows a dark brown fringe along its edge (frames 2-3). The smoke reads as an evenly lit grey puff without top-lit shading (frames 5-10) and is oversized for a slash; the physical element is comparable (dust and debris instead of fire, frames 4-6) and not worse than fire.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
