@@ -40,7 +40,7 @@ const GRADS: Record<string, Gradient> = {
   // Smoke and dust: the material ramps on the flipbook; alpha only sets density, fading smoothly.
   // Tinted below white so the soot stays mid-dark on the dark sheet (the fireball stays clearly brightest).
   smoke: g([[0, '#bab4ae', 0], [0.15, '#bab4ae', 0.72], [0.5, '#bab4ae', 0.64], [0.75, '#bab4ae', 0.3], [1, '#bab4ae', 0]]),
-  kick: g([[0, '#8a7660', 0], [0.06, '#7a6854', 0.75], [0.5, '#5e5246', 0.5], [1, '#5a524c', 0]]),
+  kick: g([[0, '#8a7660', 0], [0.06, '#7a6854', 0.75], [0.5, '#5e5246', 0.5], [1, '#4a443f', 0]]),
   haze: w([[0, 0], [0.2, 1], [1, 0]]),
   // Little fire: hot for a few frames, then the clip's soot shell fades out under the smoke.
   fireball: w([[0, 1], [0.3, 0.9], [0.5, 0.3], [0.7, 0]]),

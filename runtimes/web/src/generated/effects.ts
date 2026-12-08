@@ -632279,7 +632279,7 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0,
-              "color": "#5a524c",
+              "color": "#4a443f",
               "t": 1
             }
           ],
@@ -632727,7 +632727,7 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0,
-            "color": "#5a524c",
+            "color": "#4a443f",
             "t": 1
           }
         ],
