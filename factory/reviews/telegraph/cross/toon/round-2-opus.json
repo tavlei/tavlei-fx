@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:35:06.084Z",
+  "critic": "opus",
+  "fxHash": "7a0c67d192e90976f59373294cd9abf146ea65a97bf4ca6b159d45baf102c20e",
+  "key": {
+    "id": "telegraph/cross",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/cross",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Strong toon read: a clean outlined cross with a centre-out fill telegraph (frames 2-9), a small scale pop (frame 2 vs 3) and a crisp hit with ring and accent sparks (frames 9-10), readable on both backgrounds. The dissipation is a single frame (frame 11) and then all layers vanish together in frame 12, so the hit lacks a slow-out. Minor fill-seam notches at the arm joints show in frames 6 and 8, and the frame 10 flash turns nearly the whole cross white.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

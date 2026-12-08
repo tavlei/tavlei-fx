@@ -189,12 +189,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: telegraph/cross
       style: toon
     renderedHash: 7a0c67d192e90976f59373294cd9abf146ea65a97bf4ca6b159d45baf102c20e
-    rounds: 0
-    state: critic
+    rounds: 2
+    state: passed
   - cells:
       - telegraph/scatter:neutral:toon:idle
     checks:
