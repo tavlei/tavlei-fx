@@ -60,12 +60,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/backstab
       style: realistic
     renderedHash: 928218491b9879a3f8554d18241dacb04987e48e1acc0e7ccc1f285b762f34b5
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/bite:physical:realistic:basic
       - impact/bite:poison:realistic:basic
@@ -92,12 +93,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/bite
       style: realistic
     renderedHash: 4f7ecff41710cc3211a2cc3c627db34b5d6a1a8262d539b7d0a3fe1d63fd023a
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - impact/counter:physical:realistic:damage
       - impact/counter:lightning:realistic:damage
@@ -187,12 +189,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: impact/punch
       style: realistic
     renderedHash: c2eaa5c1320e02fa76d5fa2f7c8b91b9ba56b93dbc173b115c8c4ea8d846efd9
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - explosion/cluster:fire:realistic:damage
       - explosion/cluster:physical:realistic:damage
@@ -219,12 +222,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/cluster
       style: realistic
     renderedHash: 7472df2b4e880c71cf3ef835711e97c29745dbb79aa91e2cd592d0144e5e3756
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - explosion/delayed:fire:realistic:damage
       - explosion/delayed:lightning:realistic:damage
@@ -314,11 +318,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: explosion/firebomb
       style: realistic
     renderedHash: c1eb167e256a2c8ab206db35c929807ed56a794b263273bb0bffb8f7decfef8c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: realistic

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:02:35.850Z",
+  "critic": "opus",
+  "fxHash": "c2eaa5c1320e02fa76d5fa2f7c8b91b9ba56b93dbc173b115c8c4ea8d846efd9",
+  "key": {
+    "id": "impact/punch",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/punch",
+    "fixes": [
+      {
+        "change": "Lower smoke colour value/opacity, especially the core (near-white grey in frames 3-6), toward mid-dark grey-brown so it never outshines the contact point after the flash.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Make sparks velocity-stretched hot streaks, larger and brighter (white-yellow to orange), in 1-2 directional jets; now they read as tiny dull triangles/dots in frames 2-4.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Break up the clumped round sub-puffs (cauliflower circles in frames 3-6): more sprite size/rotation variance, noise-eroded edges or a sim flipbook, and add a short-lived core burst flipbook (2-3 frames) after the flash so the hit has a hot middle stage.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Frame 1 flash is a good blackbody white-yellow streak, but from frame 2 the effect is almost only a grey smoke clump whose near-white core in frames 3-6 becomes the brightest element, flattening focus after impact. Sparks/debris in frames 2-4 are tiny triangles/dots rather than streaks, and the smoke reads as stacked round puffs (frames 3-6) rather than turbulent sim smoke. Fade-out through frames 8-11 to an empty frame 12 is clean and reads well on the light background (frames 2-7).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

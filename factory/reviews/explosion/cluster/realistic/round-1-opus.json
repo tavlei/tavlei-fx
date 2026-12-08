@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:02:37.100Z",
+  "critic": "opus",
+  "fxHash": "7472df2b4e880c71cf3ef835711e97c29745dbb79aa91e2cd592d0144e5e3756",
+  "key": {
+    "id": "explosion/cluster",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/cluster",
+    "fixes": [
+      {
+        "change": "physical element: the burst cores in frames 2-4 are flat brown cutout sprites with speckle highlights and no hot centre; give them a brighter warm-white centre falling off to dust-brown (keep fire's value order hot = bright) and soften the hard alpha cutout edge so they read as a dust/fire burst, not stamped decals",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "smoke puffs in frames 6-9 are near-identical round cauliflower blobs of the same size and flat uniform grey; raise size/rotation/flipbook-start variation, add top-side lighting (brighter crowns, darker undersides) and lift the brownish tint from frame 5 towards neutral grey-brown",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "fire element: fireballs in frames 2-3 are soft additive-looking orange glow blobs with little internal flipbook detail; switch more of the fireball to alpha/ramp blending so turbulent flame structure shows and the bloom halo shrinks",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Fire default reads well: small anticipation (1), staggered multi-burst fireballs with streak sparks and debris (2-4), smoke takes over and lingers to a clean fade with ground smudges on the light sheet (5-12), but fireballs are soft glow blobs (2-3) and the smoke is a repeated grid of same-sized flat-lit puffs (6-9). The physical element is clearly worse and is the one scored: its cores are flat brown cutout sprites with speckle and no hot centre (2-4, most visible on the light sheet), so the burst loses its focal value.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

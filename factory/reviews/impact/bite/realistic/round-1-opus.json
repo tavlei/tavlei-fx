@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:02:36.476Z",
+  "critic": "opus",
+  "fxHash": "4f7ecff41710cc3211a2cc3c627db34b5d6a1a8262d539b7d0a3fe1d63fd023a",
+  "key": {
+    "id": "impact/bite",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/bite",
+    "fixes": [
+      {
+        "change": "Remove or break up the clean speckled ellipse rim around the closing jaws in frame 2 and the smooth symmetric crescent lip shapes in frame 1: erode their edges with noise, make upper and lower jaw asymmetric, so nothing reads as a gamey ring or clean crescent.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the flat solid triangle debris (frames 3-6, very visible as dark triangles on light bg) with irregular, velocity-stretched chip or spittle sprites that shrink and fade before death instead of staying flat polygons.",
+        "criterion": "technical",
+        "layer": "debris"
+      },
+      {
+        "change": "Cut smoke spawn count/size and break the three equal puffs in a neat triangle layout (frames 4-8): one smaller asymmetric dust puff at the bite point, so the aftermath stays smaller than the bite and still reads as a bite; hold the jaw-closure/impact one to two frames longer than the single frame 2.",
+        "criterion": "readability",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "The bite reads clearly in frames 1-2 (open jaws, then closure with a white-yellow flash and orange spark streaks), but frame 2 has a clean speckled elliptical rim around the jaws and frame 1 uses smooth symmetric crescent lips, which read gamey, not realistic. Frames 3-6 show flat solid triangle debris (stark dark triangles on the light sheet) and three similar smoke puffs in a near-perfect triangle that grow larger than the bite and dominate frames 4-9 before fading by frame 11. Poison (frames 3-4 green droplet rings and leaf-like streaks, frames 5-11 green smoke) is no worse than physical and keeps the same structure.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:02:36.785Z",
+  "critic": "opus",
+  "fxHash": "c1eb167e256a2c8ab206db35c929807ed56a794b263273bb0bffb8f7decfef8c",
+  "key": {
+    "id": "explosion/firebomb",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "explosion/firebomb",
+    "fixes": [
+      {
+        "change": "Replace the stacked hard-edged grey ellipses of the scorch with one noise-eroded soft-edged scorch texture and drop the dark bullseye centre; on the light sheet frames 7-12 it shows scalloped hard edges and banded discs, on dark it is nearly invisible.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "Remove or break up the flat horizontal streak/disc at ground level in frames 1-4 (reads as an edge-on gamey ring); use irregular low dust puffs with lower opacity instead, and soften the straight-edged translucent smoke panels at the fireball sides (light frame 3).",
+        "criterion": "style_fidelity",
+        "layer": "environment_interaction"
+      },
+      {
+        "change": "Light the smoke: brighter top, darker underside, warm fire-lit bottom while ground flames burn (frames 4-7), and keep a thin rising column from the burn patches so the cloud does not float detached above an empty gap (frames 7-9).",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.7,
+    "notes": "Strong beat structure: white-hot burst in frame 1, dark fireball with fire pockets in frames 2-3, lingering blackbody ground flames in frames 4-7 and smoke that outlives everything to frame 11, but sparks are sparse and there is no debris or ground light. The flat horizontal flare streak at ground level in frames 1-4 reads as an edge-on gamey ring, and the smoke in frames 6-10 is flat uniform grey without top lighting, detaching into a floating cloud in frames 8-9. On the light sheet the scorch decal shows hard scalloped edges and stacked banded ellipses (frames 7-12) and the side smoke panels in frame 3 have straight translucent edges.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

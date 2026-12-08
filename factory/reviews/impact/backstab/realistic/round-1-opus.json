@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T21:02:36.164Z",
+  "critic": "opus",
+  "fxHash": "928218491b9879a3f8554d18241dacb04987e48e1acc0e7ccc1f285b762f34b5",
+  "key": {
+    "id": "impact/backstab",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "impact/backstab",
+    "fixes": [
+      {
+        "change": "Replace the flat hard-edged triangle sprites (frames 2-4) with small irregular chip/fleck textures or velocity-stretched dark streaks, fewer and smaller, with gravity so they arc down instead of hanging as CG triangles.",
+        "criterion": "style_fidelity",
+        "layer": "debris"
+      },
+      {
+        "change": "Swap the clumped round puff sprites (cauliflower of circles in frames 3-7) for a turbulent smoke flipbook with noise-eroded fade and top-side lighting; shrink start size and lifetime so the cloud stays about hit-sized instead of outgrowing the stab in frames 7-11.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add a small directional burst/dust puff and a 1-2 frame desaturated light at contact in frames 1-2, and soften the perfectly vertical symmetric flash streak in frame 1 (shorter, slightly angled toward the spark jet) so the hit has weight rather than a lens-flare line.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.8,
+    "notes": "Frame 1 flash is clearly the brightest point and the one-sided orange spark jet in frames 2-3 sells a directional stab, but the perfectly vertical thin streak in frame 1 reads as a lens flare rather than physical. Debris in frames 2-4 are flat hard-edged triangles and the smoke in frames 3-7 is a visible cluster of round puff sprites with flat, unlit shading (darker uniform grey on the light sheet frames 4-6), which breaks the realistic style. Smoke then dominates frames 5-12 and grows larger than the hit itself, so after frame 3 the effect reads as a generic dust cloud with little weight on the dark sheet.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
