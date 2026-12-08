@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:57:31.393Z",
+  "critic": "opus",
+  "fxHash": "df9b2cd1fb7dd4e9b486b5e0f2a3a69809f63180b5f81eb9ab8db57fc4a71638",
+  "key": {
+    "id": "slash/cleave",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/cleave",
+    "fixes": [
+      {
+        "change": "Break up the smoke puffs: they appear at once as near-identical round cauliflower balls (frames 5-8) and read flat grey on light bg (frames 7-8); vary size/rotation/flipbook start, spawn them earlier and smaller from the streak, and add top-side lighting so they read as lit volumes.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "The floor light reads as a flat sharp-edged orange oval under the streak (frames 2-3); shrink its intensity and widen falloff, or kill it after 1-2 frames.",
+        "criterion": "technical",
+        "layer": "light"
+      },
+      {
+        "change": "The fire bursts along the blade are small saturated orange blobs (frames 2-4); lower their saturation toward blackbody red-brown and let them shrink to embers rather than staying as round orange puffs.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Strong beats: thin anticipation streak (1), bright cream crescent with contact flash at the tip (2), streak breaking into a dark wake with sparks and debris (3-4), lingering smoke fading out by 12, and the physical element stays clean and desaturated. The weakest layer is the smoke, which pops in as uniform round puffs (5) and looks like flat grey cotton clusters with little lighting (6-9, light bg 7-8), plus the hard-edged floor-light oval (2-3). Fire bursts along the blade are saturated orange balls rather than natural flame (2-3); the mean stays just under 7, so the cell escalates at round 3.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

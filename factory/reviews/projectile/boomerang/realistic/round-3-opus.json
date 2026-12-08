@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:57:33.239Z",
+  "critic": "opus",
+  "fxHash": "c5254389df47f1c614bd2acbfc55a4d7577397a78c027fef0c71801037cbb259",
+  "key": {
+    "id": "projectile/boomerang",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/boomerang",
+    "fixes": [
+      {
+        "change": "Raise the boomerang's value and give it lit, non-uniform shading (and an irregular, slightly thick silhouette instead of a flat clean crescent) so it reads on the dark background; it is the darkest element in frames 1-3 and 6-8 and only the thin white rim shows.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Do not fade the returning boomerang out in mid-air (frame 8 it is a ghost at screen left); keep it opaque until it leaves frame or reaches the thrower, and move the ground dust shadow under the impact point instead of floating well below it (frames 4-7).",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Light the impact dust from above (brighter top, darker underside) and remove the hard dark vertical band inside the puff (frames 7-8, clear on light bg) by using more flipbook variety and softer alpha erosion.",
+        "criterion": "style_fidelity",
+        "layer": "dust"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Trail smoke, the frame-4 contact flash, the frame-5 spark/debris burst and the dust that lingers to frame 10 give a proper impact sequence, but the projectile itself is a flat dark-brown crescent with a white rim that is nearly lost on dark (frames 1-3, 6-8) and simply fades mid-air on return (frame 8). The dust puff looks flat with a dark vertical stripe (frames 7-8 light sheet) and the ground shadow ellipse floats disconnected below the hit (frames 4-7). The wind element (teal wisps and leaves, frames 4-11) is comparable, not worse, so physical is scored.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours (no fire layer; n/a)",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

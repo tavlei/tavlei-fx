@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T22:57:31.697Z",
+  "critic": "opus",
+  "fxHash": "91fa102899a6377f0349d42b45ed0464285feb3a897b402effd2309981efe09d",
+  "key": {
+    "id": "slash/dual",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "slash/dual",
+    "fixes": [
+      {
+        "change": "Replace the repeated identical curl-shaped flame sprites (same S/2 glyph visible 5-6 times in frames 4-6) with a real fire flipbook, randomise start frame, rotation and size per particle, and blend on a blackbody ramp so cores go yellow-white -> orange -> deep red -> dark instead of uniform orange curls.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Soften smoke alpha edges (raise erosion/fade softness, enable depth fade) to remove the hard posterised cellular rims visible on the light sheet in frames 7-10 and the chunky break-up in frame 11; add top-side lighting so smoke is not a flat grey.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Break the twin symmetric round puffs (frames 7-10) into 3-5 sprites of differing size, rotation and value, darker and slightly brown-grey in the thick centre and lighter at thin edges, lowering overall smoke value so it sits below the fire.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Clear anticipation streaks (1), bright crossing blade arcs at impact (2-3) and a fire-sparks-smoke dissipation that ends clean by frame 12 give good timing and readability. The flame layer is a cluster of near-identical orange curl sprites (4-6) that reads stylised rather than simulated, and the smoke is two symmetric flat-grey cotton puffs (7-10) with hard cellular edges on the light sheet (7-10) that fragment in frame 11. The physical element (debris plus brown column smoke, frames 5-10) shows the same blotchy smoke edges on light but is not worse than fire.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
