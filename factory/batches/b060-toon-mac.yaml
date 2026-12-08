@@ -33,8 +33,8 @@ jobs:
       id: line_wave/tidal
       style: toon
     renderedHash: 3c237438e81d21fb57aeff0adcdb0984ddbe6e6913879795a0703d18db36c6ab
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - status/doom:dark:toon:basic
     checks:
