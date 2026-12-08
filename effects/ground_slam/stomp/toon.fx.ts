@@ -27,12 +27,18 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
 // dropped on the ground, and a few pebbles hopping out. Hold: a dark footprint disc and the puffs cool one ramp stop at
 // a time. Dissipation: everything steps down in alpha, puffs last. Low saturation, one hue, no cracks.
 const build = (p: Palette): Emitter[] => [
-  // Dark footprint, a flat disc under everything: gives the dust a base on the light background.
+  // Small spiky crack under everything: dark lip plus a mid rim band (same decal shape, so they stay aligned).
   em({
-    id: 'print', phase: 'impact', lifetime: 0.8, size: 0.75,
-    colorOverLifetime: bandsAt([[0, p[0], 0.7], [0.55, p[0], 0.4], [0.8, p[0], 0.15]]),
+    id: 'print', phase: 'impact', lifetime: 0.8, size: 1.9, rotation: 20,
+    colorOverLifetime: bandsAt([[0, p[0], 0.85], [0.55, p[0], 0.5], [0.8, p[0], 0.15]]),
     sizeOverLifetime: [[0, 0.7], [0.15, 1], [1, 1]],
-    render: { mode: 'horizontal', texture: 'disc', blend: 'alpha', intensity: 1 },
+    render: { mode: 'horizontal', texture: { file: 'textures/toon/crack_sharp_lip_s2.png' }, blend: 'alpha', intensity: 1 },
+  }),
+  em({
+    id: 'crack', phase: 'impact', lifetime: 0.7, size: 1.9, rotation: 20,
+    colorOverLifetime: bandsAt([[0, p[2], 0.9], [0.5, p[1], 0.7], [0.8, p[1], 0.2]]),
+    sizeOverLifetime: [[0, 0.7], [0.15, 1], [1, 1]],
+    render: { mode: 'horizontal', texture: { file: 'textures/toon/crack_sharp_rim_s2.png' }, blend: 'alpha', intensity: 1 },
   }),
   em({
     id: 'suck', phase: 'anticipation', lifetime: 0.15, size: 1.0,
@@ -42,24 +48,24 @@ const build = (p: Palette): Emitter[] => [
   }),
   // Tight dust ring: fast pop, then a slow settle; band steps lighter -> mid -> dark.
   em({
-    id: 'ring', phase: 'impact', lifetime: 0.38, size: 1.35,
-    colorOverLifetime: bandsAt([[0, p[3], 0.85], [0.25, p[2], 0.75], [0.55, p[1], 0.5], [0.8, p[1], 0.2]]),
-    sizeOverLifetime: [[0, 0.2], [0.18, 1.12], [0.4, 1], [1, 1.08]],
+    id: 'ring', phase: 'impact', lifetime: 0.5, size: 1.1,
+    colorOverLifetime: bandsAt([[0, p[3], 0.85], [0.15, p[2], 0.85], [0.4, p[1], 0.8], [0.85, p[1], 0.3]]),
+    sizeOverLifetime: [[0, 0.35], [0.1, 0.9], [0.5, 2.0], [1, 2.3]],
     render: { mode: 'horizontal', texture: 'ring_hard', blend: 'alpha', intensity: 1 },
   }),
   // Flat puffs thrown outward and dropped at once.
   em({
     id: 'dust', phase: 'impact', lifetime: [0.5, 0.7], size: [0.3, 0.42], maxParticles: 12, rotation: [0, 360],
-    bursts: [{ time: 0.02, count: 9 }], shape: { type: 'sphere', radius: 0.8 }, space: 'world',
-    gravity: 200, collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
-    colorOverLifetime: bandsAt([[0, p[3], 0.85], [0.35, p[2], 0.75], [0.7, p[1], 0.4]]),
-    sizeOverLifetime: [[0, 0], [0.15, 0], [0.3, 1.1], [0.45, 1], [1, 1.2]],
+    bursts: [{ time: 0.02, count: 9 }], shape: { type: 'sphere', radius: 0.5 }, space: 'world', speed: [1.6, 2.6], velocity: [0, 1.4, 0],
+    gravity: 6, collision: { plane: 'ground', bounce: 0, dampen: 1, lifetimeLoss: 0 },
+    colorOverLifetime: bandsAt([[0, p[3], 0.85], [0.2, p[2], 0.85], [0.55, p[1], 0.7]]),
+    sizeOverLifetime: [[0, 0], [0.1, 0.6], [0.3, 1.1], [0.45, 1], [1, 1.2]],
     render: { mode: 'billboard', texture: 'puff', blend: 'alpha', intensity: 1 },
   }),
   // A few pebbles.
   em({
-    id: 'pebbles', phase: 'impact', lifetime: [0.5, 0.65], size: [0.13, 0.19], speed: [1.4, 2.4], maxParticles: 8, rotation: [0, 360],
-    bursts: [{ time: 0, count: 5 }], shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 2.2, 0], gravity: 12,
+    id: 'pebbles', phase: 'impact', lifetime: [0.5, 0.65], size: [0.16, 0.24], speed: [1.6, 2.8], maxParticles: 10, rotation: [0, 360],
+    bursts: [{ time: 0, count: 8 }], shape: { type: 'sphere', radius: 0.15 }, space: 'world', velocity: [0, 3.6, 0], gravity: 12,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.2 },
     colorOverLifetime: bandsAt([[0, p[2], 1], [0.45, p[1], 1], [0.8, p[1], 0.5]]),
     sizeOverLifetime: [[0, 1], [0.7, 0.9], [1, 0.3]],
