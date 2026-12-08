@@ -67,7 +67,7 @@ const look = (p: Palette, fire: boolean): Record<string, Gradient> => {
     smear: g([0, '#5a544c', 0], [0.06, fire ? '#5a3e34' : '#5a544c', 0.7], [0.45, fire ? '#4a3a34' : '#5a544c', 0.35], [1, '#4a443e', 0]),
     body: g([0, steel, 0.9], [0.4, steel2, 0.65], [1, steel2, 0]),
     sheet: fire ? g([0, '#ffffff', 0.95], [0.12, '#ffd8a0', 0.9], [0.35, '#e07a3a', 0.75], [0.7, '#6a2a18', 0.35], [1, '#3e3430', 0]) : HIDDEN,
-    tail: g([0, '#fff2c8', 0.9], [0.3, fire ? '#ffb23a' : '#f2c98a', 0.7], [0.65, fire ? '#ee5a14' : '#e0a868', 0.35], [1, p[1], 0]),
+    tail: g([0, fire ? '#ee5a14' : '#a8a4a0', 0.8], [0.3, fire ? '#a3200c' : '#8a8680', 0.55], [0.65, fire ? '#6a2a18' : '#6a6660', 0.25], [1, '#4a4642', 0]),
     head: g([0, '#fffaf0', 1], [0.2, '#fff2c8', 0.95], [0.45, fire ? '#ffb23a' : '#f2c98a', 0.8], [0.75, fire ? '#ee5a14' : '#e0a868', 0.45], [1, p[1], 0]),
     air: g([0, '#ffffff', 0], [0.1, '#ffffff', 0.9], [0.5, '#ffffff', 0.6], [1, '#ffffff', 0]),
     // the bite at the target: one or two frames of near white
@@ -119,12 +119,12 @@ const smear: Emitter[] = [
   held('smear', TAIL - 4, HEAD + 3, 0.8, 0.12, 0.62, 'soft_circle', 'alpha', 1, 'smear_streaks'),
   held('body', TAIL + 4, HEAD + 3, 0.46, 0.03, 0.55, 'soft_circle', 'alpha', 1, 'body_erode'),
   held('sheet', TAIL + 6, HEAD + 2, 0.74, 0.1, 0.6, 'streak', 'alpha', 1.4, 'fire_sheet'),
-  held('tail', TAIL, HEAD + 2, 0.24, 0, 0.5, 'streak', 'additive', 1.5, 'tail_erode'),
-  held('head', HEAD - 95, HEAD + 4, 0.42, 0, 0.5, 'streak', 'additive', 1.8, 'blade_erode'),
+  held('tail', TAIL, HEAD - 20, 0.2, 0, 0.45, 'streak', 'additive', 0.9, 'tail_erode'),
+  held('head', HEAD - 55, HEAD + 4, 0.4, 0, 0.45, 'streak', 'additive', 1.7, 'blade_erode'),
 ];
 
 /** Shed along the swing as the head passes: carriers reach the rim and fire flames, sparks, chips and smoke there. */
-const SHED: [yaw: number, t: number, smoke: number][] = [[-78, 0.085, 0], [-52, 0.1, 0], [-28, 0.118, 0], [-6, 0.135, 2], [18, 0.155, 1], [38, 0.178, 0]];
+const SHED: [yaw: number, t: number, smoke: number][] = [[-78, 0.085, 0], [-52, 0.1, 0], [-28, 0.118, 1], [-6, 0.135, 2], [18, 0.155, 1], [38, 0.178, 1]];
 const CARRY = 0.035;
 const sub = { sub: true, anchor: 'source' as const, aim: true, loop: false, rate: 0, space: 'world' as const, colorOverLifetime: [] };
 const shed: Emitter[] = SHED.flatMap(([d, t, sm], k) => {
@@ -155,9 +155,9 @@ const shed: Emitter[] = SHED.flatMap(([d, t, sm], k) => {
     {
       // angular chips knocked off, arcing up and on, landing, skipping once and settling
       ...sub, id: `chips_${k}`, maxParticles: contact ? 9 : 3, bursts: [{ time: 0.01, count: contact ? 8 : 2 }],
-      lifetime: [0.8, 1.1], speed: [0.4, 1.2], size: [0.05, 0.1], rotation: [0, 360], shape: { type: 'sphere', radius: 0.12 },
-      velocity: fwd(1.2, 1.7, 0.3), gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.7, lifetimeLoss: 0.05 },
-      sizeOverLifetime: [[0, 1], [0.75, 1], [1, 0.3]],
+      lifetime: [0.75, 0.95], speed: [1.0, 2.0], size: [0.05, 0.1], rotation: [0, 360], shape: { type: 'sphere', radius: 0.12 },
+      velocity: fwd(1.6, 2.6, 0.4), gravity: 16, collision: { plane: 'ground', bounce: 0.25, dampen: 0.75, lifetimeLoss: 0.1 },
+      sizeOverLifetime: [[0, 1], [0.8, 1], [1, 0.2]],
       textureSheet: { cols: 4, rows: 4, mode: 'fps', fps: 0.001, startFrame: [0, 15.99] },
       render: { mode: 'billboard', texture: CHIPS, blend: 'alpha', intensity: 1, order: 1 },
     },
@@ -170,18 +170,20 @@ const shed: Emitter[] = SHED.flatMap(([d, t, sm], k) => {
     },
     {
       // fire: soot, a few large pre-lit plume sprites rising off the swing, growing, shearing on with the swing
-      ...sub, id: `smoke_${k}`, maxParticles: sm + 1, bursts: [{ time: 0.06 + 0.03 * (k % 2), count: sm }],
-      lifetime: [1.0, 1.2], speed: [0.03, 0.1], size: [0.65, 0.95], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.15 },
-      velocity: [0.05, 0.4, 0],
+      ...sub, id: `smoke_${k}`, maxParticles: sm + 1,
+      bursts: Array.from({ length: sm }, (_, i) => ({ time: 0.06 + 0.06 * ((k + i * 2) % 4), count: 1 })),
+      lifetime: [0.85, 1.2], speed: [0.1, 0.35], size: [0.4, 0.85], rotation: [-60, 60], shape: { type: 'sphere', radius: 0.2 },
+      velocity: fwd(0.25, 0.32),
       sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
       textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
       render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
     },
     {
       // physical: brown dust kicked off the swing, rolling on low and slowly settling
-      ...sub, id: `dust_${k}`, maxParticles: sm + 1, bursts: [{ time: 0.04 + 0.03 * (k % 2), count: sm }],
-      lifetime: [1.0, 1.2], speed: [0.03, 0.1], size: [0.65, 0.95], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.15 },
-      velocity: [0.05, 0.15, 0],
+      ...sub, id: `dust_${k}`, maxParticles: sm + 1,
+      bursts: Array.from({ length: sm }, (_, i) => ({ time: 0.04 + 0.06 * ((k + i * 2) % 4), count: 1 })),
+      lifetime: [0.85, 1.2], speed: [0.1, 0.35], size: [0.4, 0.85], rotation: [-60, 60], shape: { type: 'sphere', radius: 0.2 },
+      velocity: fwd(0.3, 0.08),
       sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
       textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
       render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'dust_plume', order: -1 },
@@ -252,12 +254,12 @@ export default defineEffect({
       { node: 'dissolve', from: 0, to: 0.7, edge: 0.15, edgeColor: '#3a3430' },
     ] },
     blade_erode: { nodes: [
-      { node: 'noise', scale: 6, scroll: [0, 0], octaves: 2, seed: 11 },
-      { node: 'dissolve', from: 0, to: 0.95, edge: 0.06, edgeColor: '#e07a30' },
+      { node: 'noise', scale: 5, scroll: [0, 0], octaves: 3, seed: 11 },
+      { node: 'dissolve', from: 0.15, to: 0.95, edge: 0.08, edgeColor: '#e07a30' },
     ] },
     tail_erode: { nodes: [
-      { node: 'noise', scale: 3, scroll: [0, 0], octaves: 2, seed: 13 },
-      { node: 'dissolve', from: 0.1, to: 1, edge: 0.05, edgeColor: '#c84a14' },
+      { node: 'noise', scale: 4, scroll: [0, 0], octaves: 3, seed: 13 },
+      { node: 'dissolve', from: 0.3, to: 1, edge: 0.08, edgeColor: '#6a2a18' },
     ] },
     body_erode: { nodes: [
       { node: 'noise', scale: 2, scroll: [0, 0], octaves: 3, seed: 4 },
