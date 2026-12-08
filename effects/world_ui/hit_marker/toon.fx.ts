@@ -43,7 +43,8 @@ const tp = (t: number) => (t - BORN) / TL;
 /** Tick size: unseen until the pop, past size on it, an undershoot, settle, hold, a small hop, a step down, gone. */
 const TICK: Curve = [
   [0, 0], [tp(T_POP - 0.005), 0], [tp(T_POP), 1.3], [tp(0.21), 1.3], [tp(0.215), 0.9],
-  [tp(0.32), 0.9], [tp(0.325), 1.04], [tp(0.43), 1.04], [tp(0.435), 1],
+  [tp(0.32), 0.9], [tp(0.325), 1.04], [tp(0.43), 1.04], [tp(0.435), 1], [tp(0.6), 1], [tp(0.715), 1.06],
+  [tp(0.83), 1],
   [tp(0.99), 1], [tp(0.995), 1.1], [tp(1.1), 1.1], [tp(1.105), 0.55], [tp(1.21), 0.55], [tp(1.215), 0], [1, 0],
 ];
 /** Core flash: near-white on the pop frame, then the pale core; the core drops out on the exit step. */
@@ -87,9 +88,9 @@ const tickBands: Emitter[] = (['ink', 'body', 'core'] as const).flatMap((b) =>
   }),
 );
 
-/** Centre carriers: one at birth (star, halo), one just before the pop (ring, sparks). */
-const centreSeed = (id: string, time: number, subs: string[]): Emitter => ({
-  id, phase: 'anticipation', anchor: 'source', loop: false, maxParticles: 1, lifetime: SEED, speed: 0, size: 0.001,
+/** Centre carriers: one at birth (star, halo), one just before the pop (ring), one just after it (sparks). */
+const centreSeed = (id: string, time: number, subs: string[], phase: 'anticipation' | 'impact' = 'anticipation'): Emitter => ({
+  id, phase, anchor: 'source', loop: false, maxParticles: 1, lifetime: SEED, speed: 0, size: 0.001,
   rate: 0, bursts: [{ time, count: 1 }], shape: { type: 'point' }, space: 'local', velocity: carry([0, MID, 0], SEED),
   colorOverLifetime: [], subEmitters: subs.map((emitter) => ({ trigger: 'death' as const, emitter })),
   render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1 },
@@ -109,9 +110,23 @@ const hp = (t: number) => (t - BORN) / HL;
 /** Pop-carrier subs are born at T_POP + ~0.02. */
 const RING_SEED_AT = T_POP - BORN - 1 / 60;
 
+/** Chunky warm shards: one per direction, aimed between the ticks (22.5 deg off each diagonal), long and short in turn.
+ * Born just after the flash; full size on the first frame, a step smaller on the next, then gone. */
+const SPARK_DIRS = Array.from({ length: 8 }, (_, i) => 22.5 + 45 * i);
+const SPARKS: Emitter[] = SPARK_DIRS.map((deg, i) => {
+  const a = (deg * Math.PI) / 180, v = i % 2 ? 4.6 : 5.5;
+  return sub({
+    id: `spark${i}`, lifetime: 0.3, size: i % 2 ? 0.36 : 0.42, velocity: [v * Math.cos(a), v * Math.sin(a), 0],
+    sizeOverLifetime: [[0, 1], [0.38, 1], [0.385, 0.62], [0.75, 0.62], [0.755, 0], [1, 0]],
+    render: { mode: 'stretched', stretch: 0.02, texture: 'streak', blend: 'alpha', intensity: 1 },
+  });
+});
+
 const centre: Emitter[] = [
   centreSeed('centre_seed', 0, ['halo', 'star_ink', 'star']),
-  centreSeed('pop_seed', RING_SEED_AT, ['ring', 'sparks']),
+  centreSeed('pop_seed', RING_SEED_AT, ['ring']),
+  // Sparks come out one frame after the pop flash so it does not swallow them.
+  centreSeed('spark_seed', 0.18 - T_POP - BORN, SPARKS.map((e) => e.id), 'impact'),
   sub({
     id: 'halo', lifetime: HL, size: 2.0, render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
     sizeOverLifetime: [[0, 0], [hp(T_POP - 0.005), 0], [hp(T_POP), 1.1], [hp(0.32), 1.1], [hp(0.325), 1],
@@ -131,28 +146,23 @@ const centre: Emitter[] = [
     id: 'ring', lifetime: 0.32, size: 1.3, sizeOverLifetime: [[0, 0.5], [0.35, 0.95], [1, 1.2]],
     render: { mode: 'billboard', texture: 'ring_hard', blend: 'alpha', intensity: 1, order: -1 },
   }),
-  sub({
-    // Short warm sparks flick out along the diagonals, between the ticks and past them.
-    id: 'sparks', maxParticles: 8, lifetime: [0.2, 0.24], speed: [2.8, 3.2], size: [0.18, 0.2], shape: { type: 'circle', radius: 0.3 },
-    bursts: [{ time: 0, count: 8 }], sizeOverLifetime: [[0, 1], [0.5, 0.9], [1, 0]],
-    render: { mode: 'stretched', stretch: 0.05, texture: 'streak', blend: 'alpha', intensity: 1 },
-  }),
+  ...SPARKS,
 ];
 
 const gradients: Record<string, Gradient> = {
-  ...Object.fromEntries([...tickSeeds, ...centre.slice(0, 2)].map((e) => [e.id, bandsAt([[0, N[4], 0]])])),
+  ...Object.fromEntries([...tickSeeds, ...centre.slice(0, 3)].map((e) => [e.id, bandsAt([[0, N[4], 0]])])),
   ...Object.fromEntries(DIAG.flatMap((_, k) => [[`tick${k}_ink`, tickInk], [`tick${k}_body`, tickBody], [`tick${k}_core`, tickCore]])),
   halo: bandsAt([[0, N[3], 0.05], [hp(0.66), N[2], 0.03]]),
   star_ink: bandsAt([[0, N[0], 1]]),
   star: bandsAt([[0, N[3], 1], [sp(T_POP - 0.005), N[4], 1]]),
   ring: bandsAt([[0, N[3], 1], [0.35, N[2], 1], [0.7, N[1], 1]]),
-  sparks: bandsAt([[0, ACCENT, 1], [0.45, ACCENT_TAIL, 1]]),
+  ...Object.fromEntries(SPARKS.map((e) => [e.id, bandsAt([[0, ACCENT, 1], [0.45, ACCENT_TAIL, 1]])])),
 };
 
 // Back to front: halo and ring (order -1), tick outline shells, bodies, cores, the star, sparks on top.
 const byId = (id: string) => centre.find((e) => e.id === id)!;
 const emitters: Emitter[] = [
-  ...tickSeeds, ...centre.slice(0, 2), byId('halo'), byId('ring'), ...tickBands, byId('star_ink'), byId('star'), byId('sparks'),
+  ...tickSeeds, ...centre.slice(0, 3), byId('halo'), byId('ring'), ...tickBands, byId('star_ink'), byId('star'), ...SPARKS,
 ];
 
 export default defineEffect({

@@ -82,7 +82,7 @@
             "t": 1
           }
         ],
-        "sparks": [
+        "spark0": [
           {
             "a": 1,
             "color": "#e2c3a0",
@@ -101,6 +101,172 @@
           {
             "a": 1,
             "color": "#a89a8c",
+            "t": 1
+          }
+        ],
+        "spark1": [
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 1
+          }
+        ],
+        "spark2": [
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 1
+          }
+        ],
+        "spark3": [
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 1
+          }
+        ],
+        "spark4": [
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 1
+          }
+        ],
+        "spark5": [
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 1
+          }
+        ],
+        "spark6": [
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 1
+          }
+        ],
+        "spark7": [
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e2c3a0",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 0.45
+          },
+          {
+            "a": 1,
+            "color": "#a89a8c",
+            "t": 1
+          }
+        ],
+        "spark_seed": [
+          {
+            "a": 0,
+            "color": "#fafafc",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#fafafc",
             "t": 1
           }
         ],
@@ -1018,9 +1184,83 @@
         {
           "emitter": "ring",
           "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.009999999999999995
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fafafc",
+          "t": 0
         },
         {
-          "emitter": "sparks",
+          "a": 0,
+          "color": "#fafafc",
+          "t": 1
+        }
+      ],
+      "id": "spark_seed",
+      "lifetime": 0.02,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "local",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "spark0",
+          "trigger": "death"
+        },
+        {
+          "emitter": "spark1",
+          "trigger": "death"
+        },
+        {
+          "emitter": "spark2",
+          "trigger": "death"
+        },
+        {
+          "emitter": "spark3",
+          "trigger": "death"
+        },
+        {
+          "emitter": "spark4",
+          "trigger": "death"
+        },
+        {
+          "emitter": "spark5",
+          "trigger": "death"
+        },
+        {
+          "emitter": "spark6",
+          "trigger": "death"
+        },
+        {
+          "emitter": "spark7",
           "trigger": "death"
         }
       ],
@@ -1265,6 +1505,18 @@
           1
         ],
         [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
+          1
+        ],
+        [
           0.7899159663865546,
           1
         ],
@@ -1376,6 +1628,18 @@
         ],
         [
           0.3235294117647059,
+          1
+        ],
+        [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
           1
         ],
         [
@@ -1493,6 +1757,18 @@
           1
         ],
         [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
+          1
+        ],
+        [
           0.7899159663865546,
           1
         ],
@@ -1604,6 +1880,18 @@
         ],
         [
           0.3235294117647059,
+          1
+        ],
+        [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
           1
         ],
         [
@@ -1731,6 +2019,18 @@
           1
         ],
         [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
+          1
+        ],
+        [
           0.7899159663865546,
           1
         ],
@@ -1852,6 +2152,18 @@
         ],
         [
           0.3235294117647059,
+          1
+        ],
+        [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
           1
         ],
         [
@@ -1979,6 +2291,18 @@
           1
         ],
         [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
+          1
+        ],
+        [
           0.7899159663865546,
           1
         ],
@@ -2100,6 +2424,18 @@
         ],
         [
           0.3235294117647059,
+          1
+        ],
+        [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
           1
         ],
         [
@@ -2237,6 +2573,18 @@
           1
         ],
         [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
+          1
+        ],
+        [
           0.7899159663865546,
           1
         ],
@@ -2368,6 +2716,18 @@
         ],
         [
           0.3235294117647059,
+          1
+        ],
+        [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
           1
         ],
         [
@@ -2505,6 +2865,18 @@
           1
         ],
         [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
+          1
+        ],
+        [
           0.7899159663865546,
           1
         ],
@@ -2636,6 +3008,18 @@
         ],
         [
           0.3235294117647059,
+          1
+        ],
+        [
+          0.4621848739495798,
+          1
+        ],
+        [
+          0.5588235294117647,
+          1.06
+        ],
+        [
+          0.6554621848739496,
           1
         ],
         [
@@ -2828,7 +3212,7 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 8,
+          "count": 1,
           "time": 0
         }
       ],
@@ -2854,37 +3238,42 @@
           "t": 1
         }
       ],
-      "id": "sparks",
-      "lifetime": [
-        0.2,
-        0.24
-      ],
+      "id": "spark0",
+      "lifetime": 0.3,
       "loop": false,
-      "maxParticles": 8,
+      "maxParticles": 1,
       "rate": 0,
       "render": {
         "blend": "alpha",
         "intensity": 1,
         "mode": "stretched",
-        "stretch": 0.05,
+        "stretch": 0.02,
         "texture": "streak"
       },
       "shape": {
-        "radius": 0.3,
-        "type": "circle"
+        "type": "point"
       },
-      "size": [
-        0.18,
-        0.2
-      ],
+      "size": 0.42,
       "sizeOverLifetime": [
         [
           0,
           1
         ],
         [
-          0.5,
-          0.9
+          0.38,
+          1
+        ],
+        [
+          0.385,
+          0.62
+        ],
+        [
+          0.75,
+          0.62
+        ],
+        [
+          0.755,
+          0
         ],
         [
           1,
@@ -2892,11 +3281,580 @@
         ]
       ],
       "space": "local",
-      "speed": [
-        2.8,
-        3.2
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        5.081337428812077,
+        2.1047588780079938,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
       ],
-      "sub": true
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 1
+        }
+      ],
+      "id": "spark1",
+      "lifetime": 0.3,
+      "loop": false,
+      "maxParticles": 1,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.02,
+        "texture": "streak"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.38,
+          1
+        ],
+        [
+          0.385,
+          0.62
+        ],
+        [
+          0.75,
+          0.62
+        ],
+        [
+          0.755,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.7603437888794131,
+        4.249845849551918,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 1
+        }
+      ],
+      "id": "spark2",
+      "lifetime": 0.3,
+      "loop": false,
+      "maxParticles": 1,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.02,
+        "texture": "streak"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.42,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.38,
+          1
+        ],
+        [
+          0.385,
+          0.62
+        ],
+        [
+          0.75,
+          0.62
+        ],
+        [
+          0.755,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.1047588780079933,
+        5.081337428812077,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 1
+        }
+      ],
+      "id": "spark3",
+      "lifetime": 0.3,
+      "loop": false,
+      "maxParticles": 1,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.02,
+        "texture": "streak"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.38,
+          1
+        ],
+        [
+          0.385,
+          0.62
+        ],
+        [
+          0.75,
+          0.62
+        ],
+        [
+          0.755,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -4.249845849551918,
+        1.7603437888794133,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 1
+        }
+      ],
+      "id": "spark4",
+      "lifetime": 0.3,
+      "loop": false,
+      "maxParticles": 1,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.02,
+        "texture": "streak"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.42,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.38,
+          1
+        ],
+        [
+          0.385,
+          0.62
+        ],
+        [
+          0.75,
+          0.62
+        ],
+        [
+          0.755,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -5.081337428812079,
+        -2.1047588780079907,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 1
+        }
+      ],
+      "id": "spark5",
+      "lifetime": 0.3,
+      "loop": false,
+      "maxParticles": 1,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.02,
+        "texture": "streak"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.38,
+          1
+        ],
+        [
+          0.385,
+          0.62
+        ],
+        [
+          0.75,
+          0.62
+        ],
+        [
+          0.755,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.7603437888794116,
+        -4.249845849551919,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 1
+        }
+      ],
+      "id": "spark6",
+      "lifetime": 0.3,
+      "loop": false,
+      "maxParticles": 1,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.02,
+        "texture": "streak"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.42,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.38,
+          1
+        ],
+        [
+          0.385,
+          0.62
+        ],
+        [
+          0.75,
+          0.62
+        ],
+        [
+          0.755,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.104758878007995,
+        -5.081337428812076,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#e2c3a0",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 0.45
+        },
+        {
+          "a": 1,
+          "color": "#a89a8c",
+          "t": 1
+        }
+      ],
+      "id": "spark7",
+      "lifetime": 0.3,
+      "loop": false,
+      "maxParticles": 1,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "stretch": 0.02,
+        "texture": "streak"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.38,
+          1
+        ],
+        [
+          0.385,
+          0.62
+        ],
+        [
+          0.75,
+          0.62
+        ],
+        [
+          0.755,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        4.249845849551919,
+        -1.7603437888794118,
+        0
+      ]
     }
   ],
   "fxir": "1.0",
