@@ -3,8 +3,8 @@
 // a tall narrow column (a Worthington jet) shoots up from the hole, a stack of round lobes with a white core band inside
 // a light blue body and a dark blue outline shell; a pinched tip drop rides above it. Linger: the column falls back into
 // itself (every lobe peaks and lands together, so it squashes down as one shape) and turns a band darker; a second ring
-// spreads, round foam lobes sit on the hole and hollow bubbles pop around it. Dissipation: the tip drop lands last, the outer ring steps a band darker and goes,
-// the foam shrinks away, the centre lobe last. Alpha-blended flat bands throughout; no additive layers.
+// spreads, round foam lobes sit on the hole and hollow bubbles pop around it. Dissipation: the tip drop lands last, the outer ring steps a band darker, pulls in and thins out,
+// the foam shrinks away in steps, the centre lobe last. Alpha-blended flat bands throughout; no additive layers.
 // Lobes of one column step share one motion, so the outline shell stays concentric; foam, flash and the diver are placed
 // by unseen carriers (spec/src/bands.ts `carry`). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
@@ -89,8 +89,7 @@ const G: Record<string, Gradient> = {
   dimple: bandsAt([[0, p[2], 1], [0.5, p[3], 1]]),
   ring_back: bandsAt([[0, p[1], 1]]),
   ring: bandsAt([[0, p[3], 1], [0.25, p[2], 1]]),
-  ring2_back: bandsAt([[0, p[1], 1]]),
-  ring2: bandsAt([[0, p[2], 1], [0.75, p[1], 1]]),
+  ring2: bandsAt([[0, p[2], 1], [0.5, p[1], 1]]),
   foam_back: bandsAt([[0, p[1], 1]]),
   foam_shade: bandsAt([[0, p[2], 1], [0.7, p[1], 1]]),
   foam: bandsAt([[0, p[3], 1], [0.6, p[2], 1]]),
@@ -99,10 +98,14 @@ const G: Record<string, Gradient> = {
   flash: bandsAt([[0, p[4], 1]]),
 };
 
-const FOAM_SIZE: [number, number][] = [[0, 0.2], [0.08, 1.15], [0.16, 1], [0.6, 0.9], [0.85, 0.6], [1, 0.25]];
+/** Pops in, then shrinks out in hard steps. */
+const FOAM_SIZE: [number, number][] = [
+  [0, 0.2], [0.08, 1.15], [0.16, 1], [0.62, 0.9], [0.63, 0.72], [0.76, 0.72], [0.77, 0.55], [0.88, 0.55], [0.89, 0.38], [1, 0.38],
+];
 /** Foam lobe lives: the centre lobe stays last, the side lobes shrink away before it. */
-const FOAM_LIFE = [0.99, 0.9, 0.86, 0.82, 0.8, 0.7, 0.68];
+const FOAM_LIFE = [0.99, 0.95, 0.94, 0.9, 0.88, 0.8, 0.78];
 const DIMPLE_SIZE: [number, number][] = [[0, 0.5], [0.15, 1.1], [0.3, 1], [1, 0.35]];
+const RING2_SIZE: [number, number][] = [[0, 0.1], [0.3, 0.75], [0.62, 1], [0.78, 0.95], [1, 0.5]];
 const RING_SIZE: [number, number][] = [[0, 0.15], [0.3, 0.85], [1, 1]];
 
 const emitters: Emitter[] = [
@@ -124,12 +127,9 @@ const emitters: Emitter[] = [
     colorOverLifetime: [], sizeOverLifetime: RING_SIZE, render: flat(-1),
   },
   {
-    id: 'ring2_back', phase: 'impact', ...once, maxParticles: 1, lifetime: 0.66, size: 2.2, bursts: [{ time: 0.14, count: 1 }],
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.1], [0.3, 0.7], [1, 1]], render: flat(-1),
-  },
-  {
-    id: 'ring2', phase: 'impact', ...once, maxParticles: 1, lifetime: 0.66, size: 2.1, bursts: [{ time: 0.14, count: 1 }],
-    colorOverLifetime: [], sizeOverLifetime: [[0, 0.1], [0.3, 0.7], [1, 1]], render: flat(-1),
+    // Outer ripple: one thin ring, no shell; it steps a band darker, then pulls in and thins out before it goes.
+    id: 'ring2', phase: 'impact', ...once, maxParticles: 1, lifetime: 0.78, size: 1.85, bursts: [{ time: 0.14, count: 1 }],
+    colorOverLifetime: [], sizeOverLifetime: RING2_SIZE, render: flat(-1),
   },
   // Back shells (order 0): diver, column lobes, tip drop and foam.
   sub({ id: 'diver_back', maxParticles: 1, lifetime: DIVE_T, size: 0.34, velocity: DIVE_V, render: { mode: 'stretched', stretch: 0.035, texture: 'disc', blend: 'alpha', intensity: 1, order: 0 } }),
