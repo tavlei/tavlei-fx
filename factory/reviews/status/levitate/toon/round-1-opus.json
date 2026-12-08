@@ -1,0 +1,80 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:24:12.604Z",
+  "critic": "opus",
+  "fxHash": "3527d1e5be520bc53a88e0242571b1e0b0e535a36917bab0932159ed566a0c66",
+  "key": {
+    "id": "status/levitate",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/levitate",
+    "fixes": [
+      {
+        "change": "The intro ground ring and all 8 puffs are still dense in frame 3 and gone in frame 4; extend their life and shrink/dissolve them in steps over 2-3 more frames so nothing vanishes at once.",
+        "criterion": "technical",
+        "layer": "ring / smoke (intro burst)"
+      },
+      {
+        "change": "Stagger the deaths: ring dies first (by about frame 3), puffs drift up and dissolve later (to about frame 5-6), so the burst hands off to the loop instead of ending together.",
+        "criterion": "timing_weight",
+        "layer": "ring / smoke (intro burst)"
+      },
+      {
+        "change": "Remove the dark outline on the rising spark dots (visible as hollow rings on the light sheet, frames 2-12); keep sparks solid pale cyan, and taper the spiral band ends instead of cutting them to thin slivers (frames 4, 9, 12).",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The whirlwind funnel with rising sparks and a ground shadow reads clearly as a wind levitate status on both backgrounds, with a hard-banded teal palette and a ring scale pop in frames 1-3. The intro ring and smoke puffs are still dense in frame 3 and all disappear in frame 4 (pop, no staggered dissipation), and the spiral band ends show thin clipped slivers in frames 4, 9 and 12. Sparks carry a dark outline on the light sheet (frames 2-12), against the toon guide, and the loop in frames 4-12 is a bit repetitive with no linger wisps.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "no outline around sparks",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

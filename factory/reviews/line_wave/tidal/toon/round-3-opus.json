@@ -1,0 +1,56 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:43:16.417Z",
+  "critic": "opus",
+  "fxHash": "3c237438e81d21fb57aeff0adcdb0984ddbe6e6913879795a0703d18db36c6ab",
+  "key": {
+    "id": "line_wave/tidal",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "line_wave/tidal",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear arc: ground telegraph (1), surge with a curling crescent crest travelling right (2-7), white splash hit at the far end (8-9) and banded dissipation with spray streaks and a fading ring (10-11), reading the same on the light sheet; palette is three hard blue bands, a white hit core and a small teal sparkle accent. The wave body reads partly as stacked cumulus puffs rather than water, with repeated stamped outlines along its trailing left edge (5-7). The whole wave mass is gone between 7 and 8 with no visible crash-over, which could be a one-frame pop at sampling resolution.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits / desaturated primary brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

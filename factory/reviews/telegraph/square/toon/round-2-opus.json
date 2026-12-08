@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:34:00.098Z",
+  "critic": "opus",
+  "fxHash": "21292290a50b38a306d88a3b49f224ec74fa2cf01300a002d86f08ed01eee98f",
+  "key": {
+    "id": "telegraph/square",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/square",
+    "fixes": [
+      {
+        "change": "Fix the scale-pop frame outline: in frame 1 the outer dark outline shell is misregistered against the light frame band (a light sliver shows outside the outline along the bottom and sides on dark, and the outline reads grey not near-black on light); scale the outline shell with the same pop curve as the frame band.",
+        "criterion": "technical",
+        "layer": "outline"
+      },
+      {
+        "change": "Soften the jump from frame 10 to frame 11: the large expanded ring/frame snaps to a small, differently banded square; add an intermediate shrink step (longer dissipation, ease-out) or fade the expanded ring's opacity instead of collapsing it in one frame.",
+        "criterion": "technical",
+        "layer": "ring"
+      },
+      {
+        "change": "Lengthen the outro/linger so dissipation spans 2-3 frames (frames 11-12 now go from one small square straight to empty), with layers dying at different times: sparks first, ring next, decal last.",
+        "criterion": "timing_weight",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Strong readable telegraph: scale pop in frame 1, gold countdown square shrinking cleanly over frames 2-7, white pre-hit flash in frame 8 and an impact fill with stars in frame 9, all hard-edged and readable on both backgrounds. Technical issues: the frame 1 outline shell is misregistered (light sliver outside the dark outline on dark, grey outline on light), and frame 10 to 11 snaps from the large expanded ring to a small differently banded square before vanishing in frame 12. Dissipation is short and abrupt (frames 11-12), so the impact lacks a slow-out tail.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer; n/a)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

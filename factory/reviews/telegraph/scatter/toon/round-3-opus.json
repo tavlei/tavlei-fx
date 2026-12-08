@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:43:00.504Z",
+  "critic": "opus",
+  "fxHash": "c239d8aec78f8531f5495ce3e3f979bb9680fe6180c764b4226de043b1689c9c",
+  "key": {
+    "id": "telegraph/scatter",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/scatter",
+    "fixes": [
+      {
+        "change": "Drop the struck-marker fill from near-white to a warm pale-blue mid band and keep near-white only for a 1-2 frame flash, so frames 7-10 are not several large flat white discs at once.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Add a thin fast expanding ring (and a short star burst larger than the current tiny sparks) on each marker hit, so each impact in frames 6-11 reads as a hit, not just a fill colour change.",
+        "criterion": "layering_richness",
+        "layer": "ring"
+      },
+      {
+        "change": "Give markers a visible 2-3 frame overshoot on spawn, and remove the thin concentric inner-ring lines seen on the converting marker (frame 6 right, frame 7 centre-right, frame 8 centre).",
+        "criterion": "technical",
+        "layer": "anticipation"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The telegraph reads clearly on both backgrounds: the arena and markers build up in frames 2-5, strikes are staggered across frames 6-11 and the effect clears by frame 12. Value control is weak: frames 7-10 show several large flat near-white fills at once, and each hit is only a fill change plus tiny sparks (frames 8-9), with no ring or burst to give it weight. Markers appear at their final size with no visible scale pop (frames 2-4), and the converting markers show thin concentric line artefacts (frames 6, 7, 8).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

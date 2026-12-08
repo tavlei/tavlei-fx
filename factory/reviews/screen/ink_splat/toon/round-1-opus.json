@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:24:12.216Z",
+  "critic": "opus",
+  "fxHash": "4055d4f7c9de6abe59350dc295155bce24faccca5d2c9944524323b353c38239",
+  "key": {
+    "id": "screen/ink_splat",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "screen/ink_splat",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Bold lobed splats with 3 hard bands (dark green body, lime mid, near-white highlight) land staggered from a small anticipation drop (1) through impact and pop (2-5), then settle and run into drips that thin out and clear by an empty frame 12 (7-12); the dark outline reads well on the light sheet (3-6) and water matches poison. Weak points: the first splat's spokes are straight thin sticks with ball ends (2-5), which read more like a molecule than tapered liquid flicks, and the small spidery splat that appears in 4 looks thin next to the others. The white-rimmed bubble rings (6-10) look like googly eyes, and the late drips come apart into floating exclamation-mark shapes (9-11), which weakens the liquid read during dissipation.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (n/a: no smoke layer)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

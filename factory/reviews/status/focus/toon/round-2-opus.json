@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:34:20.270Z",
+  "critic": "opus",
+  "fxHash": "7eefd7a20a2e9cf219234e1f5b353a6b5ef60d9d33c990af3da62942f24fceef",
+  "key": {
+    "id": "status/focus",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/focus",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clean toon read: 8 converging streaks as anticipation (1), an overshoot ring pop with a bright outlined star (3) settling into a pulsing double-ring loop (4-10), and an outro to empty (11-12); outlines hold up well on the light sheet. Weak points: layering is thin for a status overlay (rings plus stars only, no rising sparks or wisps; the tiny grey sparks in 2, 6, 10 barely register), and the star nearly vanishes in 6 so the core dims mid-loop. The neutral-grey outer ring in 2 and grey outro ring in 11 look desaturated against the blue palette, and in 5 and 9 the two rings almost overlap into a doubled outline.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer; n/a)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits a status effect",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary (white star) still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 2
+}

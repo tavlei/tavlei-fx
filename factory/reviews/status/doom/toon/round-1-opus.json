@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:27:23.645Z",
+  "critic": "opus",
+  "fxHash": "5a5a796d2226f470cbe8ec54b30ab6038570d11cb12ae7a37cfbdb2746d2598e",
+  "key": {
+    "id": "status/doom",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "status/doom",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "The countdown reads well: five pips on a dark ring, a pink accent on the next pip to go, pips used up one by one (3-10), a squash at 10 and a burst with dark lobed puffs at 11-12, and it holds on the light sheet. The weakest part is the lilac smoke that drips under the ring (2-10): it is lighter than the ring band and almost as bright as the pips, so a secondary layer competes with the primary, and on light bg it turns grey-mauve and muddy (4, 6). The pip-pop rings with sparks (6-8) are tiny and get lost in that smoke, and the dissipation is short, with only frame 12 after the burst at 11.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 1
+}

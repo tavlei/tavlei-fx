@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:24:12.997Z",
+  "critic": "opus",
+  "fxHash": "d96727d91480e97a168eed3f625387960f6bf7caf0959ffb931cbe9781a500da",
+  "key": {
+    "id": "world_ui/cooldown_ring",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "world_ui/cooldown_ring",
+    "fixes": [
+      {
+        "change": "Fade the four leftover lit segments (top and bottom pairs visible in frames 10-11) out over the outro, lowering value and opacity, so they do not vanish in one step at the frame 11->12 reset.",
+        "criterion": "technical",
+        "layer": "segments"
+      },
+      {
+        "change": "Clean the lit wedge geometry: the filled segments in frames 5-8 leave dark triangular notches between wedges; make segment edges radial and abut cleanly (or use an even gap) so the filled arc reads as one band.",
+        "criterion": "technical",
+        "layer": "segments"
+      },
+      {
+        "change": "Raise contrast between filled and unfilled segments during the fill (frames 2-8, pale grey-blue on slate is close in value) by darkening the empty track or tinting filled segments toward the cyan accent at low saturation.",
+        "criterion": "value_colour",
+        "layer": "segments"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Clockwise fill with a white leading segment reads clearly as a cooldown (frames 1-8), and the ready beat has a good scale pop with cyan rim, white gear flash and cyan sparks, followed by a lower-value expanding outro ring (frames 9-11), also readable on the light sheet. Four lit segments linger in frames 10-11 and disappear abruptly at frame 12, and the filled wedges in frames 5-8 show ragged triangular notches between segments. Filled vs empty segments are low in value contrast during the fill (frames 2-8), and on the light background the white inner ring and flash wedges in frame 9 partly merge with the backdrop.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

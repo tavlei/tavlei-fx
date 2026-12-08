@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:43:09.268Z",
+  "critic": "opus",
+  "fxHash": "09955451c3a0546e2890f13b11b07b76bffe0e82d840becdfa1d2a4782a5a966",
+  "key": {
+    "id": "telegraph/square",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/square",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.3,
+    "notes": "Square telegraph reads clearly in every phase on both backgrounds: overshoot plate (1) snaps to the framed area with popped corner posts (2-3), the gold countdown square shrinks steadily (4-7), the rim goes white as the warning peak (8), and the hit flash with star streaks (9) is the brightest frame before mixed gold/blue teardrop sparks (10). Palette stays at one blue ramp plus a gold accent with hard bands and dark outlines that hold on the light sheet (1-11). Minor weak points: the dissipation is short, one shrunken plate (11) and then empty (12), and the inner countdown fill turns a slightly muddy grey-blue on the light background (2-7).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 8,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded (no smoke layer present)",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

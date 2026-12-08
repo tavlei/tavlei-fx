@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T19:12:56.911Z",
+  "critic": "opus",
+  "fxHash": "6d0fa0fd36ca25442b875e720f2c2d9bd070318f4af47e35cc048c2c41335ac7",
+  "key": {
+    "id": "telegraph/arrow",
+    "style": "toon"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "telegraph/arrow",
+    "fixes": [
+      {
+        "change": "Remove or re-place the stray small hollow triangle and square box drawn inside the tail cap at the impact frame (frame 9), and keep the extra white arrowhead from overlapping the shaft outline so the impact reads as one clean head pop, not three stacked arrowheads.",
+        "criterion": "technical",
+        "layer": "flash"
+      },
+      {
+        "change": "Close the outline shells: the shaft's right end is an open, flat rectangle with outline only on the inner edge at spawn (frame 1), and the shaft shell ends in a notched step at the head joint during fade (frame 11); give every part its own concentric capsule shell.",
+        "criterion": "technical",
+        "layer": "outline"
+      },
+      {
+        "change": "Stagger the outro: let the ring and sparks (frame 10) outlive the arrow and fade the head before the shaft, instead of the whole arrow fading in one beat (frame 11) and vanishing by frame 12; lengthen dissipation by 1-2 frames.",
+        "criterion": "timing_weight",
+        "layer": "ring"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The charge fill sweeping shaft-to-head (frames 3-8) reads clearly as a telegraph on both backgrounds, with flat bands and a dark outline that holds on the light sheet. The impact frame 9 is cluttered (a stray hollow triangle and square in the tail cap plus three overlapping arrowheads), frame 1 has an open shaft outline and frame 11 a notched shaft end. Dissipation is a single frame where everything fades together (frames 10-11), so the hit lacks a slow-out.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 8,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "toon",
+    "style_checks": [
+      {
+        "check": "<= 4 colour bands",
+        "ok": true
+      },
+      {
+        "check": "hard edges",
+        "ok": true
+      },
+      {
+        "check": "smoke is alpha and flat-banded",
+        "ok": true
+      },
+      {
+        "check": "no smooth gradient cores",
+        "ok": true
+      },
+      {
+        "check": "scale pop present",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
