@@ -19,11 +19,12 @@ const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.m
 const w = (...keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
 /** Procedural volumetric 8x8 atlas (white, one-shot): the burst core. */
 const BLAST = { file: 'textures/procedural/fireball_burst.png' } as const;
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
 const CHIPS = { file: 'textures/procedural/rock_chips.png' } as const;
 /** Burst brightness -> blackbody: white heart, yellow, orange, deep red, soot. */
-const BLACKBODY: Gradient = g([0, '#3a2a20', 1], [0.04, '#7a3418', 1], [0.08, '#c85c1c', 1], [0.14, '#f6a044', 1], [0.22, '#ffd890', 1], [0.34, '#fff4dc', 1]);
-/** Dust folds: the noise mask picks a mid-dark warm grey-brown; lit folds stay well below the hit's values. */
-const DUST_RAMP: Gradient = g([0, '#2c2420', 1], [0.35, '#3c322c', 1], [0.6, '#52463c', 1], [0.85, '#6a5c4e', 1], [1, '#78695a', 1]);
+const BLACKBODY: Gradient = g([0, '#1c1816', 1], [0.12, '#2e2622', 1], [0.25, '#5a3220', 1], [0.4, '#a05a2a', 1], [0.58, '#e0a060', 1], [0.75, '#fbe0a8', 1], [0.9, '#fff6e4', 1]);
+/** Plume brightness -> warm dust greys: shaded undersides dark, lit tops a muted light brown-grey. */
+const DUST_LIT: Gradient = g([0, '#2a2420', 1], [0.45, '#4a4038', 1], [1, '#857868', 1]);
 /** Anticipation: the pinch runs this long before the blow lands. */
 const AT = 0.04;
 const one = (time: number) => ({ loop: false, rate: 0, speed: 0, maxParticles: 1, bursts: [{ time, count: 1 }], shape: { type: 'point' as const } });
@@ -41,36 +42,27 @@ const jet = (id: string, count: number, v: Vec3, spread: [number, number], life:
 
 const emitters: Emitter[] = [
   {
-    // Haze: a thin low dust veil left hanging after the hit; it thins and drifts on along the blow, the last to go.
-    ...base, id: 'haze', maxParticles: 4,
-    lifetime: [1.8, 2.05], speed: [0.04, 0.12], size: [0.8, 1.25], bursts: [{ time: AT + 0.03, count: 4 }], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.25 }, velocity: [0.12, 0.1, 0],
-    colorOverLifetime: w([0, 0], [0.15, 0.4], [0.45, 0.3], [0.75, 0.15], [1, 0]),
-    sizeOverLifetime: [[0, 0.5], [0.35, 1], [1, 1.4]],
-    noise: { strength: 0.08, frequency: 0.6, scrollSpeed: 0.2, octaves: 2 },
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_b', order: -1 },
+    // Dust (thick): a few small sheets of the pre-lit smoke plume clip (lit tops, shaded undersides) knocked out of the
+    // far side and shoved back along the blow, mapped to warm dust greys well below the hit's values; uneven sizes.
+    ...base, id: 'dust', maxParticles: 6,
+    bursts: [{ time: AT + 0.01, count: 3 }, { time: AT + 0.06, count: 2 }],
+    lifetime: [1.2, 1.6], speed: [0.1, 0.35], size: [0.45, 0.8], rotation: [-30, 30],
+    shape: { type: 'sphere', radius: 0.1 }, velocity: [0.45, 0.25, 0], gravity: 0,
+    colorOverLifetime: w([0, 0], [0.08, 0.9], [0.45, 0.75], [0.8, 0.3], [1, 0]),
+    sizeOverLifetime: [[0, 0.5], [0.35, 1], [1, 1.35]],
+    textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
   },
   {
-    // Dust: the main tear of dust knocked out of the far side and shoved back along the blow; many bits of uneven
-    // size, stretched along their own throw (sheared and torn), braking hard and swelling as they thin.
-    ...base, id: 'dust', maxParticles: 18,
-    bursts: [{ time: AT + 0.005, count: 8 }, { time: AT + 0.04, count: 5 }, { time: AT + 0.08, count: 3 }],
-    lifetime: [0.9, 1.6], speed: [0.15, 0.6], size: [0.25, 0.7], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.16 }, velocity: [0.55, 0.22, 0], gravity: 0.15,
-    noise: { strength: 0.14, frequency: 0.9, scrollSpeed: 0.3, octaves: 2 },
-    colorOverLifetime: w([0, 0], [0.06, 0.95], [0.35, 0.85], [0.7, 0.45], [1, 0]),
-    sizeOverLifetime: [[0, 0.35], [0.25, 0.9], [1, 1.6]],
-    render: { mode: 'stretched', stretch: 0.12, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust', order: -1 },
-  },
-  {
-    // Kick: a few low dust bits thrown down and sideways off the contact, so the cloud is lopsided, not a ball.
-    ...base, id: 'kick', maxParticles: 6,
-    bursts: [{ time: AT + 0.02, count: 5 }],
-    lifetime: [0.7, 1.1], speed: [0.3, 0.9], size: [0.18, 0.4], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.08 }, velocity: [0.5, -0.25, 0.2], gravity: 0.4,
-    colorOverLifetime: w([0, 0], [0.08, 0.85], [0.5, 0.5], [1, 0]),
-    sizeOverLifetime: [[0, 0.4], [0.3, 1], [1, 1.4]],
-    render: { mode: 'stretched', stretch: 0.12, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_b', order: -1 },
+    // Dust (thin): two larger, fainter plume sheets behind, the thin wisps that hang and thin out last.
+    ...base, id: 'wisp', maxParticles: 3,
+    bursts: [{ time: AT + 0.04, count: 2 }],
+    lifetime: [1.8, 2.05], speed: [0.05, 0.2], size: [0.8, 1.05], rotation: [-40, 40],
+    shape: { type: 'sphere', radius: 0.15 }, velocity: [0.3, 0.2, 0],
+    colorOverLifetime: w([0, 0], [0.12, 0.45], [0.5, 0.35], [0.8, 0.15], [1, 0]),
+    sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.3]],
+    textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume_thin', order: -1 },
   },
   {
     // Heat: one faint shimmer over the contact, a large slow quad of refraction (no colour of its own).
@@ -80,15 +72,16 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'heat_haze' },
   },
   {
-    // Burst core: three small torn sheets of the fireball atlas flaring just past the contact and cooling through the
-    // blackbody to soot in two or three frames, the hot middle stage between the flash and the dust.
-    ...base, id: 'burst', maxParticles: 4, bursts: [{ time: AT, count: 3 }],
-    lifetime: [0.28, 0.4], speed: [0.3, 0.7], size: [0.32, 0.55], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 0.06 }, velocity: [0.7, 0.2, 0],
-    colorOverLifetime: g([0, '#ffffff', 1], [0.35, '#ffffff', 0.95], [0.65, '#c8a088', 0.6], [1, '#504038', 0]),
-    sizeOverLifetime: [[0, 0.55], [0.25, 1], [1, 1.15]],
+    // Burst core: two tight sheets of the fireball clip right on the fist, untinted (white), so the clip's brightness picks
+    // the blackbody: a white-yellow heart rolling out through orange and dark red to a soot edge, cooling over three
+    // frames, the hot middle stage between the flash and the dust.
+    ...base, id: 'burst', maxParticles: 3, bursts: [{ time: AT, count: 2 }],
+    lifetime: [1.35, 1.45], speed: [0.05, 0.2], size: [0.6, 0.7], rotation: [-20, 20],
+    shape: { type: 'sphere', radius: 0.03 }, velocity: [0.25, 0.1, 0],
+    colorOverLifetime: w([0, 1], [0.18, 1], [0.3, 0.55], [0.4, 0]),
+    sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.1]],
     textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1.2, material: 'burst' },
+    render: { mode: 'billboard', texture: BLAST, blend: 'alpha', intensity: 1, material: 'burst', order: 1 },
   },
   {
     // Chips: angular grit knocked loose, arcing out along the blow at ~45 degrees, falling and skipping to rest.
@@ -145,8 +138,8 @@ export default defineEffect({
   duration: 2.2,
   seed: 1,
   phases: [
-    { name: 'impact', start: 0, end: 0.15 },
-    { name: 'hold', start: 0.15, end: 0.5 },
+    { name: 'impact', start: 0, end: 0.3 },
+    { name: 'hold', start: 0.3, end: 0.5 },
     { name: 'linger', start: 0.5, end: 1.5 },
     { name: 'dissipation', start: 1.5, end: 2.2 },
   ],
@@ -155,20 +148,15 @@ export default defineEffect({
   elements: { physical: { gradients: {} } },
   emitters,
   materials: {
-    // Dust bits: warped soft quads; the ramp reads the noise (lit folds, dark pockets), the same noise eats the edges.
-    dust: { nodes: [
-      { node: 'distortion', strength: 0.12, scale: 0.7, scroll: [0.05, 0.1] },
-      { node: 'noise', scale: 0.35, scroll: [0.03, 0.06], octaves: 3, seed: 7 },
-      { node: 'ramp', input: 'mask', gradient: DUST_RAMP },
-      { node: 'dissolve', from: 0, to: 0.3, edge: 0.35, edgeColor: '#3c322c' },
-      { node: 'soft', distance: 0.4 },
-    ] },
-    dust_b: { nodes: [
-      { node: 'distortion', strength: 0.1, scale: 0.55, scroll: [-0.03, 0.08] },
-      { node: 'noise', scale: 0.45, scroll: [-0.02, 0.05], octaves: 3, seed: 29 },
-      { node: 'ramp', input: 'mask', gradient: DUST_RAMP },
-      { node: 'dissolve', from: 0, to: 0.3, edge: 0.35, edgeColor: '#3c322c' },
-      { node: 'soft', distance: 0.4 },
+    // The plume clip is pre-lit (bright tops, shaded undersides): its brightness picks the warm dust greys.
+    plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST_LIT }, { node: 'soft', distance: 0.3 }] },
+    // Thin wisps: the same clip, eaten at the edges by noise as they thin.
+    plume_thin: { nodes: [
+      { node: 'flipbook', blend: true },
+      { node: 'noise', scale: 0.8, scroll: [0.02, 0.06], octaves: 3, seed: 13 },
+      { node: 'ramp', input: 'luma', gradient: DUST_LIT },
+      { node: 'dissolve', from: 0, to: 0.45, edge: 0.3, edgeColor: '#3a322c' },
+      { node: 'soft', distance: 0.3 },
     ] },
     // The burst atlas: its brightness picks the blackbody ramp.
     burst: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
@@ -176,6 +164,6 @@ export default defineEffect({
     flare: { nodes: [{ node: 'distortion', strength: 0.18, scale: 1.2, scroll: [0, 0.2] }, { node: 'soft', distance: 0.3 }] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.008, scale: 3, scroll: [0, 0.5], source: 'noise' }] },
   },
-  lights: [{ id: 'contact', anchor: 'target', phase: 'impact', color: '#f2dcc0', intensity: [[0, 3], [0.5, 0.9], [1, 0]], range: 2.2 }],
+  lights: [{ id: 'contact', anchor: 'target', phase: 'impact', color: '#e8d2b8', intensity: [[0, 3], [0.35, 1.6], [0.7, 0.6], [1, 0]], range: 2 }],
   feel: { shake: [{ phase: 'impact', amplitude: 0.03, frequency: 24, seconds: 0.12 }], hitstop: { seconds: 0.05 } },
 });
