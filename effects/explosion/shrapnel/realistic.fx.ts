@@ -1,11 +1,11 @@
 // explosion/shrapnel, realistic (damage; physical): a fragmentation charge goes off on the ground. The read is the
 // spray, not the fire. Anticipation: a hot pinpoint glint on the ground for a few frames. Peak: a white-hot flash of a
-// ragged small core (one or two frames), a small, short torn fireball (a few stretched sheets of the procedural
+// ragged small core (one or two frames), a short fireball (big lumpy lobes plus torn stretched sheets of the procedural
 // volumetric clip textures/procedural/fireball_burst.png kept white, its brightness mapped to a desaturated blackbody
-// ramp) that burns out in about half a second. The spray: a hard burst of fast metal sparks in five uneven jets (one
+// ramp) that holds hot for about half a second. The spray: a hard burst of fast metal sparks in five uneven jets (one
 // skimming low along the ground), white-hot when flung, cooling through orange to a dark rust body so they read on a
 // light ground too, arcing down and skipping; dark faceted steel fragments (a small cone mesh) that tumble out, arc
-// under gravity, bounce, settle, then shrink and fade; a few bigger pieces dragging thin smoke lines. Residue: low tan-brown
+// under gravity, bounce, settle, then shrink and fade; Residue: low tan-brown
 // dust rolling out along the ground, a grey-brown smoke and dust
 // column (textures/procedural/smoke_plume.png, pre-lit, mapped to mid-dark soot) that rises, shears downwind and
 // outlives the rest by seconds, one subtle heat-haze quad, and a soft scorch that stays. No rings, no star.
@@ -23,7 +23,7 @@ const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
 /** Fireball brightness -> desaturated blackbody: soot shell, red-brown, dull orange, pale yellow, white-hot core. */
 const BLACKBODY: Gradient = g([[0, '#2e2622', 1], [0.05, '#4a2c22', 1], [0.1, '#8a4426', 1], [0.16, '#d88a48', 1], [0.24, '#f4c888', 1], [0.36, '#fff0d4', 1], [0.5, '#ffffff', 1]]);
 /** Plume brightness -> grey-brown soot and dust: shaded undersides dark, lit tops mid-grey (never near white). */
-const SOOT: Gradient = g([[0, '#221e1a', 1], [0.45, '#3e3731', 1], [1, '#6a6056', 1]]);
+const SOOT: Gradient = g([[0, '#1a1816', 1], [0.45, '#36312d', 1], [1, '#665e58', 1]]);
 /** Fragment mesh: a small flat-ish faceted cone, so each piece shows hard facets and turns a different face. */
 const CHIP = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0, height: 0.35, segments: 4 };
 
@@ -38,19 +38,20 @@ const GRADS: Record<string, Gradient> = {
   glint: g([[0, '#ffffff', 0], [0.3, p[4], 0.9], [1, '#ffffff', 1]]),
   scorch: g([[0, '#1a1613', 0], [0.02, '#1a1613', 0.8], [0.85, '#1a1613', 0.65], [1, '#1a1613', 0]]),
   // Smoke and dust: the material ramps on the flipbook; alpha only sets density, fading smoothly.
-  smoke: w([[0, 0], [0.12, 0.8], [0.55, 0.7], [0.8, 0.35], [1, 0]]),
+  smoke: w([[0, 0], [0.15, 0.7], [0.5, 0.62], [0.75, 0.3], [1, 0]]),
   kick: g([[0, '#8a7660', 0], [0.06, '#7a6854', 0.75], [0.5, '#5e5246', 0.5], [1, '#5a524c', 0]]),
   haze: w([[0, 0], [0.2, 1], [1, 0]]),
   // Little fire: hot for a few frames, then the clip's soot shell fades out under the smoke.
   fireball: w([[0, 1], [0.3, 0.9], [0.5, 0.3], [0.7, 0]]),
+  // The fireball body (meteor lobes): holds hot for about half a second, then hands over to the smoke.
+  lobes: w([[0, 1], [0.32, 1], [0.5, 0.4], [0.64, 0]]),
   flash: g([[0, '#ffffff', 1], [0.35, p[4], 0.85], [1, p[3], 0]]),
   // Metal sparks: white-hot, then orange, cooling to a dark rust body (reads on the light sheet).
   sparks: g([[0, '#ffffff', 1], [0.06, '#ffdc98', 1], [0.2, '#e8842e', 1], [0.45, '#a8461a', 1], [0.8, '#5e260c', 0.95], [1, '#401a08', 0]]),
   // The white-yellow heart inside the fireball sheets, cooling to orange and gone before the sheets.
-  heart: g([[0, '#ffffff', 1], [0.4, '#fff2cc', 1], [0.75, '#ffc060', 0.7], [1, '#d06a20', 0]]),
+  heart: g([[0, '#ffffff', 1], [0.35, '#fff2cc', 1], [0.7, '#ffc060', 0.8], [1, '#d06a20', 0]]),
   // Steel fragments: a brief hot glow on the edge, then dark lit steel; fade only at the very end (after landing).
   fragments: g([[0, '#d89a60', 1], [0.06, '#6a5a50', 1], [0.2, '#4a4440', 1], [0.85, '#3e3a37', 1], [1, '#3e3a37', 0]]),
-  smokers: g([[0, '#ffd8a0', 1], [0.15, '#8a6a50', 1], [0.85, '#4a4440', 1], [1, '#4a4440', 0]]),
 };
 const withJets = (l: Record<string, Gradient>) => ({ ...l, ...Object.fromEntries(['sparks_b', 'sparks_c', 'sparks_d', 'sparks_e'].map((id) => [id, l.sparks!])) });
 const ALLGRADS = withJets(GRADS);
@@ -66,10 +67,10 @@ const jet = (id: string, count: number, v: Vec3, spread: [number, number], life:
 });
 /** The smoke and dust column: the pre-lit plume clip rising out of the blast and shearing downwind (+x). */
 const column: Emitter = {
-  id: 'smoke', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 9,
-  bursts: [{ time: 0.05, count: 2 }, { time: 0.2, count: 2 }, { time: 0.42, count: 1 }],
-  lifetime: [2.6, 3.2], speed: [0.06, 0.22], size: [1.3, 1.7], rotation: [-40, 40], shape: { type: 'sphere', radius: 0.35 },
-  space: 'world', velocity: [0.22, 0.42, 0.03], colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.35, 1], [1, 1.4]],
+  id: 'smoke', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
+  bursts: [{ time: 0.12, count: 3 }, { time: 0.3, count: 2 }, { time: 0.5, count: 2 }, { time: 0.75, count: 2 }],
+  lifetime: [2.6, 3.0], speed: [0.04, 0.14], size: [1.4, 1.8], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.15 },
+  space: 'world', velocity: [0.15, 0.6, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
 };
@@ -106,9 +107,18 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.28, texture: BURST, blend: 'alpha', intensity: 1.15, material: 'burst', order: 0 },
   },
   {
+    // The fireball body: two big lumpy lobes of the clip and a third boiling up a beat later (as in sky_strike/meteor).
+    id: 'lobes', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
+    bursts: [{ time: 0, count: 2 }, { time: 0.1, count: 1 }],
+    lifetime: [1.4, 1.6], speed: [0.1, 0.3], size: [1.3, 1.6], rotation: [-20, 20], shape: { type: 'sphere', radius: 0.18 },
+    space: 'world', velocity: [0.05, 0.6, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.15]],
+    textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material: 'burst', order: 0 },
+  },
+  {
     // Hot heart: a few warped white-yellow blobs inside the sheets, so the fire has a hot core, not a flat orange blob.
     id: 'heart', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4, bursts: [{ time: 0.01, count: 3 }],
-    lifetime: [0.4, 0.55], speed: [0.1, 0.35], size: [0.3, 0.45], rotation: [0, 360], shape: { type: 'sphere', radius: 0.08 }, space: 'world',
+    lifetime: [0.6, 0.8], speed: [0.1, 0.3], size: [0.4, 0.6], rotation: [0, 360], shape: { type: 'sphere', radius: 0.08 }, space: 'world',
     velocity: [0.05, 0.45, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.4, 1], [1, 0.7]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.3, material: 'glow', order: 0 },
   },
@@ -125,15 +135,6 @@ const emitters: Emitter[] = [
     space: 'world', velocity: [0.2, 2.4, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.3, dampen: 0.6, lifetimeLoss: 0.15 },
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 0.95], [1, 0.2]],
     render: { mode: 'mesh', mesh: CHIP, texture: 'disc', blend: 'alpha', intensity: 1, order: 1 },
-  },
-  {
-    // A few bigger hot pieces dragging thin smoke lines as they arc out.
-    id: 'smokers', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 6, bursts: [{ time: 0, count: 5 }],
-    lifetime: [0.9, 1.2], speed: [2.0, 3.0], size: [0.045, 0.06], shape: { type: 'sphere', radius: 0.1 },
-    space: 'world', velocity: [0.1, 2.6, 0], gravity: 9.8, collision: { plane: 'ground', bounce: 0.2, dampen: 0.6, lifetimeLoss: 0.6 },
-    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.85, 0.9], [1, 0.3]],
-    trail: { lifetime: 0.4, width: [[0, 0.3], [0.5, 1], [1, 1.6]], colorOverTrail: g([[0, '#5a524c', 0], [0.4, '#5a524c', 0.45], [1, '#645c56', 0.75]]), minVertexDistance: 0.03 },
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.2, order: 1 },
   },
   // ---- flash on top ----
   {
