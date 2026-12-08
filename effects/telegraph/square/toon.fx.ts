@@ -2,8 +2,8 @@
 // slate plate pops in inside a light rim with a dark outline, four near-white corner caps slam onto the corners, and the
 // plate fills inward in five flat steps (mid-blue bands, each led by a pale amber front line that pops in and is gone on
 // the next step). When the square is full the corners kick, then the hit lands: the plate flashes near-white, a square
-// shock frame snaps out, clean sparks fly off the edges; then the settled fill and the plate shrink away in hard stepped
-// cuts (no half-alpha fades), and the rim and the corner caps shrink away one after another.
+// shock frame snaps out, clean sparks fly off the edges; then the corner caps shrink away one after another and the
+// remnant (rim, plate, settled fill, same bands throughout) steps down in hard size cuts over two frames and is gone.
 //
 // Every square is a procedural 4-segment ring mesh lying on the ground, turned 45 degrees (corner distance = half side
 // x sqrt 2); a hollow ring is a frame, a full one a plate. The corner caps are placed by unseen carriers (`carry`,
@@ -74,16 +74,16 @@ const POP: [number, number][] = [[0, 0.4], [0.06, 1.22], [0.12, 1.22], [0.2, 0.9
 /** Stepped size cuts `[from time, scale]`: hard cuts, no soft fade (a half-alpha plate turns grey on a light ground). */
 const cuts = (pts: [number, number][]): [number, number][] =>
   pts.flatMap(([t, v], i) => (i ? [[t - 0.0001, pts[i - 1]![1]], [t, v]] : [[t, v]]) as [number, number][]);
-const PLATE_END = IMPACT + 0.36;
+const PLATE_END = IMPACT + 0.44;
 const plate = em({
   id: 'plate', lifetime: PLATE_END, size: H * 0.92,
-  sizeOverLifetime: at(0, PLATE_END, [...POP, ...cuts([[IMPACT, 1], [IMPACT + 0.16, 0.8], [IMPACT + 0.28, 0.62]]), [PLATE_END, 0.62]]),
+  sizeOverLifetime: at(0, PLATE_END, [...POP, ...cuts([[IMPACT, 0.96], [IMPACT + 0.2, 0.7]]), [PLATE_END, 0.66]]),
   colorOverLifetime: bandsAt([[0, PLATE_C, 0.94]]), ...PLATE(),
 });
-const RIM_END = END - 0.2;
+const RIM_END = IMPACT + 0.44;
 const RIM_SOL = at(0, RIM_END, [
   ...POP, [TELEGRAPH - 0.1, 1], [TELEGRAPH - 0.02, 0.96], [TELEGRAPH + 0.04, 1.1], [TELEGRAPH + 0.14, 1],
-  [IMPACT + 0.06, 0.96], [IMPACT + 0.24, 0.72], [RIM_END, 0.5],
+  [IMPACT + 0.06, 0.96], [IMPACT + 0.14, 0.9], [IMPACT + 0.26, 0.7], [RIM_END, 0.62],
 ]);
 const RB = [0.88 / 1.06, 1] as const;
 const RL = [0.91 / 1.03, 1] as const;
@@ -116,7 +116,9 @@ const fronts: Emitter[] = STEPS.slice(0, 4).map((t0, i) => {
 
 // --- Corner caps: four near-white squares over dark backs, placed by carriers ---------------------------------------
 const CL = 0.05;
-const CAP_BORN = CL;
+/** The caps land after the plate and rim have settled from their pop (a cap over a popped rim leaves a sliver). */
+const CAP_T = 10 * STEP;
+const CAP_BORN = CAP_T + CL;
 /** The caps leave one after another before the remnant shrinks (none floats beside it). */
 const CAP_END = [IMPACT + 0.16, IMPACT + 0.2, IMPACT + 0.24, IMPACT + 0.2];
 const capSol = (end: number): Curve => at(CAP_BORN, end - CAP_BORN, [
@@ -132,7 +134,7 @@ const caps: Emitter[] = CORNERS.flatMap(([sx, sz], i) => {
   const sol = capSol(CAP_END[i]!);
   return [
     em({
-      id: `cap_go_${i + 1}`, lifetime: CL, size: 0.01, colorOverLifetime: bandsAt([[0, p[0], 0]]),
+      id: `cap_go_${i + 1}`, lifetime: CL, size: 0.01, bursts: [{ time: CAP_T, count: 1 }], colorOverLifetime: bandsAt([[0, p[0], 0]]),
       velocity: carry([sx * CAP_AT, 0.002, sz * CAP_AT], CL),
       subEmitters: [{ trigger: 'death', emitter: `cap_back_${i + 1}` }, { trigger: 'death', emitter: `cap_${i + 1}` }],
     }),
@@ -149,10 +151,10 @@ const caps: Emitter[] = CORNERS.flatMap(([sx, sz], i) => {
 
 // --- The hit (impact-phase times are from the phase start) -------------------------------------------------------------
 const FLASH_LIFE = 0.22;
-const SHOCK_LIFE = 0.4;
+const SHOCK_LIFE = 0.27;
 const shockSol: Curve = [[0, 1], [0.3, 1.13], [0.65, 1.2], [1, 1.24]];
 const AFTER_T = 0;
-const AFTER_LIFE = END - 0.18 - TELEGRAPH - AFTER_T;
+const AFTER_LIFE = IMPACT + 0.44 - TELEGRAPH - AFTER_T;
 const hit: Emitter[] = [
   em({
     id: 'flash', phase: 'impact', lifetime: FLASH_LIFE, size: H * 0.92, sizeOverLifetime: [[0, 1.06], [0.3, 1], [1, 0.98]],
@@ -161,11 +163,11 @@ const hit: Emitter[] = [
   // The settled fill after the hit: one plate (no band seams) that fades in stepped cuts and shrinks.
   em({
     id: 'after', phase: 'impact', lifetime: AFTER_LIFE, bursts: [{ time: AFTER_T, count: 1 }], size: H * 0.9,
-    sizeOverLifetime: at(TELEGRAPH + AFTER_T, AFTER_LIFE, [[TELEGRAPH, 0.98], [TELEGRAPH + 0.05, 1.04], [TELEGRAPH + 0.14, 0.96], ...cuts([[IMPACT, 0.96], [IMPACT + 0.1, 0.72], [IMPACT + 0.22, 0.46], [IMPACT + 0.34, 0.24]]), [END - 0.18, 0.24]]),
+    sizeOverLifetime: at(TELEGRAPH + AFTER_T, AFTER_LIFE, [[TELEGRAPH, 0.98], [TELEGRAPH + 0.05, 1.04], [TELEGRAPH + 0.14, 0.96], ...cuts([[IMPACT, 0.92], [IMPACT + 0.2, 0.54]]), [IMPACT + 0.44, 0.5]]),
     colorOverLifetime: bandsAt([[0, p[2], 1]]), ...PLATE(),
   }),
   em({
-    id: 'shock_back', phase: 'impact', lifetime: SHOCK_LIFE - 0.1, size: H * 1.06, sizeOverLifetime: shockSol.map(([t, v]) => [Math.min(1, t * SHOCK_LIFE / (SHOCK_LIFE - 0.1)), v] as [number, number]),
+    id: 'shock_back', phase: 'impact', lifetime: SHOCK_LIFE - 0.04, size: H * 1.06, sizeOverLifetime: shockSol.map(([t, v]) => [Math.min(1, t * SHOCK_LIFE / (SHOCK_LIFE - 0.04)), v] as [number, number]),
     colorOverLifetime: bandsAt([[0, p[0], 1]]), ...sq(RB[0], RB[1], 2),
   }),
   em({
@@ -188,11 +190,11 @@ const emitters: Emitter[] = [
   hit[0]!,
   em({
     id: 'rim_back', lifetime: RIM_END, size: H * 1.06, sizeOverLifetime: RIM_SOL,
-    colorOverLifetime: bandsAt([[0, p[0], 0.95]]), ...sq(RB[0], RB[1], 2),
+    colorOverLifetime: bandsAt([[0, p[0], 1]]), ...sq(RB[0], RB[1], 2),
   }),
   em({
     id: 'rim', lifetime: RIM_END, size: H * 1.03, sizeOverLifetime: RIM_SOL,
-    colorOverLifetime: bandsAbs(0, RIM_END, [[0, p[3], 1], [FULL_T, p[4], 1], [IMPACT, p[3], 1], [IMPACT + 0.16, p[2], 1]]),
+    colorOverLifetime: bandsAbs(0, RIM_END, [[0, p[3], 1], [FULL_T, p[4], 1], [IMPACT, p[3], 1]]),
     ...sq(RL[0], RL[1], 2),
   }),
   ...hit.slice(2),
