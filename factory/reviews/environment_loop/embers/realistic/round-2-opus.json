@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:03:40.814Z",
+  "critic": "opus",
+  "fxHash": "691b71742406e4f590e25d6dc0997bf8eb9e1b8d5c63c3c7a6efbd119c437c54",
+  "key": {
+    "id": "environment_loop/embers",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/embers",
+    "fixes": [
+      {
+        "change": "The faint round glow disc sits detached below the ember bed in every dark frame (1-12, around 80 px under the fire). Move it up so it is centred on the ember bed, and break up its round edge with noise or a lower opacity so it does not read as a disc.",
+        "criterion": "technical",
+        "layer": "light"
+      },
+      {
+        "change": "Raise the spawn rate or lifetime overlap so the column stays connected. In frames 3 and 12 the top puff breaks off from the column, and in frames 5 and 9 the column starts beside the flames instead of above them. Centre the smoke spawn over the flame core.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add lighting to the smoke: a warm orange underside where the fire lights it from below, a brighter top, and more density variation. The puffs in frames 4, 6 and 8 are a flat uniform grey.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The bed reads as a believable smouldering campfire with blackbody flames and velocity-stretched spark streaks (frames 1, 6, 9), and the dark char patch holds up on the light sheet (light 1-12). The main faults are technical: a faint round glow disc floats below the fire (dark 1-12), smoke puffs detach and drift off as separate blobs (frames 3, 12), and a small bright speck appears beside the smoke in frame 7. The smoke is flat grey with no warm underlight from the fire (frames 4, 6, 8), and its column leans out sideways from the flames instead of rising from them (frames 5, 9).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

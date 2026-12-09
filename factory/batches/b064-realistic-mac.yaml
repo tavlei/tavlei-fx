@@ -100,8 +100,8 @@ jobs:
       id: shield/deflect
       style: realistic
     renderedHash: 773fcea7531f40abcb0ce656860e560cc675fca1996fefdb6f6a51dcbbd0126d
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - aura/rage:fire:realistic:defensive
     checks:
@@ -132,8 +132,8 @@ jobs:
       id: aura/rage
       style: realistic
     renderedHash: c8adb8b2acb406d612621b60783e444419f25a57482959d8a25074e777f9b8c7
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - aura/steam:fire:realistic:defensive
       - aura/steam:water:realistic:defensive
@@ -197,8 +197,8 @@ jobs:
       id: aura/wings
       style: realistic
     renderedHash: 80bf0ebc078a4337a9681b534089e62aa42b45e87aaf6f74cedb5740e47a3d3e
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - spawn/drop_pod:fire:realistic:basic
     checks:
@@ -326,7 +326,7 @@ jobs:
       id: environment_loop/embers
       style: realistic
     renderedHash: 691b71742406e4f590e25d6dc0997bf8eb9e1b8d5c63c3c7a6efbd119c437c54
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
 localFilter: on
 style: realistic
