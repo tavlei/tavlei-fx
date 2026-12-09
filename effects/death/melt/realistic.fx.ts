@@ -36,15 +36,15 @@ const T_DISS = 2.6;
 const END = 3.6;
 
 /** Per-element look: body crust, hot seams, pool tint (hot -> cooled), drips. */
-type Look = { crust: string; crustHot: string; seam: [string, string, string]; poolHot: string; poolMid: string; poolCool: string; glow: string; drip: [string, string, string] };
+type Look = { core: string; crust: string; crustHot: string; seam: [string, string, string]; poolHot: string; poolMid: string; poolCool: string; glow: string; drip: [string, string, string] };
 const LOOKS: Record<El, Look> = {
   fire: {
-    crust: '#4e403a', crustHot: '#34241e', seam: ['#fff2c8', '#ffb23a', '#a3200c'],
-    poolHot: '#f0a050', poolMid: '#8a2a10', poolCool: '#2a1c18', glow: '#c8501a',
+    core: '#ffd27a', crust: '#4e403a', crustHot: '#34241e', seam: ['#fff2c8', '#ffb23a', '#a3200c'],
+    poolHot: '#d4823e', poolMid: '#5e2c18', poolCool: '#261a16', glow: '#c8501a',
     drip: ['#ffdc9a', '#d86a24', '#4a2418'],
   },
   poison: {
-    crust: '#444a3a', crustHot: '#2e3a24', seam: ['#f4fcc8', '#b4e040', '#3f6a14'],
+    core: '#e0f480', crust: '#444a3a', crustHot: '#2e3a24', seam: ['#f4fcc8', '#b4e040', '#3f6a14'],
     poolHot: '#c4e060', poolMid: '#4e6a22', poolCool: '#26321a', glow: '#6a9a22',
     drip: ['#e2f29a', '#8cb42e', '#2e4418'],
   },
@@ -57,13 +57,17 @@ const PART_LIFE = 1.3;
 const sag = (d: number, v0 = 0.12): [number, number] => [-v0, (2 * (d - v0 * PART_LIFE)) / (PART_LIFE * PART_LIFE)];
 type Part = { id: string; at: Vec3; w: number; v: Vec3; g: number; stretch?: number; spread: number; heat: number };
 const DRIFT = 0.01;
+// Parts overlap (head sunk into a neck, arms as two blobs each against the torso), no sideways velocity: the body
+// slumps straight down and only spreads slowly in width as it pools.
 const PARTS: Part[] = [
-  ...([-1, 1] as const).map((sx): Part => ({ id: `leg_${sx > 0 ? 'r' : 'l'}`, at: [0.1 * sx, 0, 0], w: 0.2, v: [0, -DRIFT, 0], g: 0, stretch: 0.44 / DRIFT, spread: 1.8, heat: 0.04 })),
-  { id: 'belly', at: [0, 0.66, 0.01], w: 0.46, v: [0, sag(0.55, 0.05)[0], 0], g: sag(0.55, 0.05)[1], spread: 1.45, heat: 0.1 },
-  { id: 'chest', at: [0, 0.98, 0.015], w: 0.52, v: [0, sag(0.85)[0], 0], g: sag(0.85)[1], spread: 1.3, heat: 0.15 },
-  ...([-1, 1] as const).map((sx): Part => ({ id: `shoulder_${sx > 0 ? 'r' : 'l'}`, at: [0.17 * sx, 1.16, 0.02], w: 0.3, v: [0.05 * sx, sag(1.05)[0], 0], g: sag(1.05)[1], spread: 1.15, heat: 0.18 })),
-  ...([-1, 1] as const).map((sx): Part => ({ id: `arm_${sx > 0 ? 'r' : 'l'}`, at: [0.3 * sx, 0.6, 0.03], w: 0.14, v: [0.03 * sx, -0.3, 0], g: 0, stretch: 1.6, spread: 0.75, heat: 0.14 })),
-  { id: 'head', at: [0.02, 1.48, 0.02], w: 0.3, v: [0.02, sag(1.4, 0.08)[0], 0], g: sag(1.4, 0.08)[1], spread: 1.0, heat: 0.22 },
+  ...([-1, 1] as const).map((sx): Part => ({ id: `leg_${sx > 0 ? 'r' : 'l'}`, at: [0.1 * sx, 0, 0], w: 0.2, v: [0, -DRIFT, 0], g: 0, stretch: 0.44 / DRIFT, spread: 1.5, heat: 0.04 })),
+  { id: 'belly', at: [0, 0.66, 0.01], w: 0.46, v: [0, sag(0.5, 0.2)[0], 0], g: sag(0.5, 0.2)[1], spread: 1.3, heat: 0.1 },
+  { id: 'chest', at: [0, 0.98, 0.015], w: 0.52, v: [0, sag(0.8, 0.3)[0], 0], g: sag(0.8, 0.3)[1], spread: 1.2, heat: 0.15 },
+  ...([-1, 1] as const).map((sx): Part => ({ id: `shoulder_${sx > 0 ? 'r' : 'l'}`, at: [0.16 * sx, 1.15, 0.02], w: 0.3, v: [0, sag(1.0, 0.35)[0], 0], g: sag(1.0, 0.35)[1], spread: 1.1, heat: 0.18 })),
+  ...([-1, 1] as const).map((sx): Part => ({ id: `arm_${sx > 0 ? 'r' : 'l'}`, at: [0.23 * sx, 0.9, 0.03], w: 0.18, v: [0, sag(0.75, 0.3)[0], 0], g: sag(0.75, 0.3)[1], spread: 1.0, heat: 0.14 })),
+  ...([-1, 1] as const).map((sx): Part => ({ id: `hand_${sx > 0 ? 'r' : 'l'}`, at: [0.22 * sx, 0.64, 0.03], w: 0.17, v: [0, sag(0.5, 0.2)[0], 0], g: sag(0.5, 0.2)[1], spread: 1.0, heat: 0.12 })),
+  { id: 'neck', at: [0.01, 1.27, 0.02], w: 0.22, v: [0, sag(1.12, 0.4)[0], 0], g: sag(1.12, 0.4)[1], spread: 1.1, heat: 0.2 },
+  { id: 'head', at: [0.02, 1.42, 0.02], w: 0.3, v: [0, sag(1.3, 0.45)[0], 0], g: sag(1.3, 0.45)[1], spread: 1.0, heat: 0.22 },
 ];
 const FIG = { mode: 'billboard' as const, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, material: 'crust' };
 
@@ -109,9 +113,9 @@ const build = (el: El): Emitter[] => {
     }),
     // The white-hot core of the melt at the feet: two or three frames near white, then orange and gone.
     em({
-      id: 'pool_core', phase: 'anticipation', lifetime: 0.85, size: 0.5, rotation: 60, bursts: [{ time: 0.2, count: 1 }],
-      colorOverLifetime: g([[0, L.seam[0], 0], [0.1, L.seam[0], 0.95], [0.4, L.seam[0], 0.85], [0.65, L.seam[1], 0.6], [1, L.seam[2], 0]]),
-      sizeOverLifetime: [[0, 0.4], [0.35, 1], [1, 1.2]],
+      id: 'pool_core', phase: 'anticipation', lifetime: 1.75, size: 0.62, rotation: 60, bursts: [{ time: 0.2, count: 1 }],
+      colorOverLifetime: g([[0, L.seam[0], 0], [0.06, L.seam[0], 0.95], [0.5, L.seam[0], 0.9], [0.72, L.core, 0.75], [0.88, L.seam[1], 0.45], [1, L.seam[2], 0]]),
+      sizeOverLifetime: [[0, 0.4], [0.25, 0.9], [0.7, 1.1], [1, 0.8]],
       render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.1, material: 'glow', order: -1 },
     }),
     em({
@@ -140,14 +144,14 @@ const build = (el: El): Emitter[] => {
     ...PARTS.map((q) => em({
       id: q.id, sub: true, lifetime: PART_LIFE, size: q.w, velocity: q.v, gravity: q.g,
       colorOverLifetime: g([[0, L.crust, 1], [q.heat + 0.15, L.crust, 1], [0.6, L.crustHot, 1], [0.85, L.crustHot, 0.8], [1, L.crustHot, 0]]),
-      sizeOverLifetime: [[0, 1], [0.75, q.spread], [1, q.spread * 0.7]],
+      sizeOverLifetime: [[0, 1], [0.45, 1.05], [0.85, q.spread], [1, q.spread * 0.75]],
       render: q.stretch === undefined ? FIG : { ...FIG, mode: 'stretched', stretch: q.stretch },
     })),
     // Hot seams glowing through the crust, opening from the feet up and dying as the body pools.
     ...PARTS.map((q) => em({
       id: `${q.id}_seam`, sub: true, lifetime: PART_LIFE, size: q.w * 0.95, velocity: q.v, gravity: q.g, rotation: [0, 360],
       colorOverLifetime: g([[0, L.seam[2], 0], [q.heat, L.seam[1], 0.4], [q.heat + 0.2, L.seam[0], 0.9], [0.55, L.seam[1], 0.75], [0.8, L.seam[2], 0.4], [1, L.seam[2], 0]]),
-      sizeOverLifetime: [[0, 0.9], [0.75, q.spread * 0.95], [1, q.spread * 0.6]],
+      sizeOverLifetime: [[0, 0.9], [0.45, 0.95], [0.85, q.spread * 0.95], [1, q.spread * 0.6]],
       render: q.stretch === undefined
         ? { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, material: 'seams', order: 1 }
         : { mode: 'stretched', stretch: q.stretch, texture: 'soft_circle', blend: 'additive', intensity: 1, material: 'seams', order: 1 },
