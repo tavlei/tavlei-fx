@@ -229,8 +229,8 @@ jobs:
       id: spawn/drop_pod
       style: realistic
     renderedHash: 5863590d1b1bddb9963a9fa734671cb770e0dec593b75200a5c52ecfad1db574
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - death/melt:fire:realistic:basic
       - death/melt:poison:realistic:basic
