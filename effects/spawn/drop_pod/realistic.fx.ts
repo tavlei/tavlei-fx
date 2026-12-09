@@ -1,8 +1,9 @@
 // spawn/drop_pod, realistic (fire; basic): a thing arrives in a small drop pod. Anticipation: the landing spot starts to
 // glow in the light of the incoming pod. Travel: the pod streaks down at a slight slant, a dark capsule with a lit rim
 // and a white-hot heat-shield nose, a short tapered re-entry flame ribbon and a soot trail left hanging behind it,
-// shedding hot flecks. Impact: a two-frame white contact flash, a small fire flare-up of the procedural fireball clip
-// (textures/procedural/fireball_burst.png, brightness to a blackbody ramp) licking out behind the pod, a ground kick of
+// shedding hot flecks. Impact: a two-frame white contact flash, a short near-white heart and a turbulent fire flare-up
+// of several overlapping sprites of the generated fire burst clip (textures/flipbooks/k6lite/fire_burst_r6_s801.png,
+// brightness to a blackbody ramp) of varied size and turn licking up round the pod's foot, a ground kick of
 // the procedural debris burst (textures/procedural/debris_burst.png) with low dust rolling out, sparks in two uneven
 // jets and embers riding the heat; the pod stands with its heat shield cooling from white to dull red under a heat
 // haze. Open: the shell breaks into a few dark plates that are flung out, arc down under gravity, land and shrink away,
@@ -20,31 +21,30 @@ const RAMPS: Record<'fire', Palette> = {
 };
 const g = (keys: [t: number, color: string, a: number][]): Gradient => keys.map(([t, color, a]) => ({ t, color, a }));
 const w = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
-const BURST = { file: 'textures/procedural/fireball_burst.png' } as const;
+const BURST = { file: 'textures/flipbooks/k6lite/fire_burst_r6_s801.png' } as const;
 const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
 const KICK = { file: 'textures/procedural/debris_burst.png' } as const;
-/** Burst brightness -> a hot blackbody (the cannonball's: even mid values burn orange-yellow, the core white; the soot is
- * the smoke layer's job, so a small flare never reads as speckled brown cells). */
+/** Burst brightness -> blackbody (aoe/spikes' ramp for this clip): soot edge, deep red-brown, orange, pale yellow,
+ * a near-white core. */
 const BLACKBODY: Gradient = [
-  { t: 0, color: '#3a2a20', a: 1 },
-  { t: 0.03, color: '#7a3418', a: 1 },
-  { t: 0.06, color: '#c85c1c', a: 1 },
-  { t: 0.1, color: '#f6a044', a: 1 },
-  { t: 0.16, color: '#ffd890', a: 1 },
-  { t: 0.25, color: '#fff4dc', a: 1 },
-  { t: 0.36, color: '#ffffff', a: 1 },
+  { t: 0, color: '#2e2620', a: 1 },
+  { t: 0.15, color: '#4a3024', a: 1 },
+  { t: 0.32, color: '#8a4a26', a: 1 },
+  { t: 0.5, color: '#d08a48', a: 1 },
+  { t: 0.68, color: '#f4cc88', a: 1 },
+  { t: 0.85, color: '#fff4dc', a: 1 },
 ];
 /** Plume brightness -> warm soot greys (the meteor's soot: lit tops, shaded undersides, never pale). */
 const SOOT: Gradient = [
-  { t: 0, color: '#2a2522', a: 1 },
-  { t: 0.45, color: '#4a423e', a: 1 },
-  { t: 1, color: '#847a74', a: 1 },
+  { t: 0, color: '#1e1a18', a: 1 },
+  { t: 0.45, color: '#38322e', a: 1 },
+  { t: 1, color: '#665e58', a: 1 },
 ];
 /** Plume brightness -> vented steam: a cooler, slightly lighter grey than the soot, still mid-dark (never white). */
 const STEAM: Gradient = [
-  { t: 0, color: '#2a2a2c', a: 1 },
-  { t: 0.45, color: '#4e4e50', a: 1 },
-  { t: 1, color: '#8a8682', a: 1 },
+  { t: 0, color: '#222224', a: 1 },
+  { t: 0.45, color: '#3c3c3e', a: 1 },
+  { t: 1, color: '#6c6866', a: 1 },
 ];
 /** Debris-burst brightness -> brown earth dust. */
 const DUST: Gradient = [
@@ -67,10 +67,11 @@ const LIFT = 0.1;
 const FALL = 0.36;
 const LAND = LIFT_AT + (reachSteps(LIFT) + 1) * STEP + FALL;
 const HOLD = 0.42;
-const POD_LIFE = HOLD + 0.6;
+const END = 3.3;
+/** The landed pod stays, opaque and standing, to the end of the effect. */
+const POD_LIFE = END - LAND - 0.02;
 const T_LINGER = LAND + 0.6;
 const T_DISS = 2.6;
-const END = 3.3;
 /** Start of the fall (m from the target): high and a little to the left, so it comes in at a slight slant. */
 const START: Vec3 = [-0.4, 2.3, 0.15];
 const FALL_V: Vec3 = [-START[0] / FALL, -START[1] / FALL, -START[2] / FALL];
@@ -80,8 +81,8 @@ const POD_W = 0.34;
 const look = (p: Palette): Record<string, Gradient> => {
   const soot = '#5a524c';
   const podFade = HOLD / POD_LIFE;
-  // The pod holds until it opens, then settles and fades over several frames inside the steam (no pop).
-  const pod = (c: string): Gradient => g([[0, c, 1], [podFade, c, 1], [podFade + 0.25, c, 0.6], [1, c, 0]]);
+  // The pod lands and stays, opaque, to the end (the spawned thing steps out of it).
+  const pod = (c: string): Gradient => g([[0, c, 1], [1, c, 1]]);
   return {
     lift: g([[0, '#000000', 0], [1, '#000000', 0]]),
     seam: g([[0, '#000000', 0], [1, '#000000', 0]]),
@@ -101,15 +102,16 @@ const look = (p: Palette): Record<string, Gradient> => {
     haze: w([[0, 0], [0.15, 0.8], [0.6, 0.7], [1, 0]]),
     kick: w([[0, 0.9], [0.35, 0.7], [0.65, 0]]),
     skirt: w([[0, 0], [0.15, 0.5], [0.5, 0.35], [0.8, 0]]),
-    soot: w([[0, 0], [0.12, 0.75], [0.55, 0.65], [0.8, 0.3], [0.92, 0]]),
+    soot: w([[0, 0], [0.12, 0.7], [0.55, 0.55], [0.8, 0.25], [0.92, 0]]),
     vent_l: w([[0, 0], [0.08, 0.6], [0.45, 0.45], [0.75, 0.15], [0.85, 0]]),
     vent_r: w([[0, 0], [0.08, 0.6], [0.45, 0.45], [0.75, 0.15], [0.85, 0]]),
     vent_up: w([[0, 0], [0.08, 0.55], [0.45, 0.4], [0.75, 0.15], [0.85, 0]]),
-    fireball: w([[0, 1], [0.4, 0.9], [0.7, 0.3], [1, 0]]),
+    fireball: w([[0, 0], [0.04, 0.95], [0.55, 0.8], [1, 0]]),
+    heart: g([[0, '#ffffff', 1], [0.35, '#fff4d0', 0.95], [0.7, '#ffc060', 0.6], [1, '#d06a20', 0]]),
     // The landed pod: lit rim, dark body, a heat shield cooling from white-hot to dull red.
-    pod_glow: g([[0, '#ffc890', 1], [0.2, '#e09060', 0.9], [podFade, '#b06a40', 0.6], [podFade + 0.25, '#8a5030', 0.3], [1, '#8a5030', 0]]),
+    pod_glow: g([[0, '#ffc890', 1], [0.08, '#e09060', 0.9], [podFade, '#b06a40', 0.5], [podFade * 2, '#8a5030', 0.15], [1, '#8a5030', 0]]),
     pod_body: pod('#8a8078'),
-    pod_heat: g([[0, '#ffd890', 0.9], [0.1, '#ff9a40', 0.8], [0.3, '#c0501a', 0.6], [podFade, '#7a2410', 0.35], [podFade + 0.2, '#4a1a10', 0.1], [1, '#3a0a08', 0]]),
+    pod_heat: g([[0, '#ffd890', 0.9], [0.05, '#ff9a40', 0.8], [0.15, '#c0501a', 0.6], [podFade, '#7a2410', 0.35], [podFade * 2, '#4a1a10', 0.1], [1, '#3a0a08', 0]]),
     // Shell chips: lit metal at the break, darkening as they cool; they land, then shrink and fade.
     plates: g([[0, '#d0c0b0', 1], [0.12, '#a09486', 1], [0.75, '#8a8078', 0.9], [1, '#8a8078', 0]]),
     flash: g([[0, '#ffffff', 1], [0.35, p[4], 0.9], [1, p[3], 0]]),
@@ -125,8 +127,8 @@ const one = (time = 0) => ({ loop: false, rate: 0, speed: 0, maxParticles: 2, bu
 /** A pod part: released where the lift carrier dies, flying down onto the target and dying on the ground. */
 const falling = { sub: true, anchor: 'target' as const, loop: false, rate: 0, speed: 0, maxParticles: 2, bursts: [{ time: 0, count: 1 }], lifetime: FALL + 0.08,
   collision: { plane: 'ground' as const, bounce: 0, dampen: 1, lifetimeLoss: 1 }, shape: { type: 'point' as const }, space: 'world' as const, velocity: FALL_V };
-/** Landed pod squash: it slams in, settles, then sinks a little as it fades out after opening. */
-const LANDED: [number, number][] = [[0, 0.9], [0.05, 1.05], [0.12, 1], [HOLD / POD_LIFE, 1], [1, 0.8]];
+/** Landed pod squash: it slams in and settles. */
+const LANDED: [number, number][] = [[0, 0.9], [0.02, 1.05], [0.05, 1], [1, 1]];
 const podMesh = (id: string, glow: boolean): Emitter => ({
   id, phase: 'impact', anchor: 'target', ...one(0), lifetime: POD_LIFE, size: 1, rotation3d: [0, 23, 0], shape: { type: 'point' },
   space: 'world', colorOverLifetime: [], sizeOverLifetime: LANDED,
@@ -212,13 +214,21 @@ const emitters: Emitter[] = [
   vent('vent_r', [0.8, 0.45, -0.1], [1, 1]),
   vent('vent_up', [0.25, 0.75, 0], [1, 1]),
   {
-    // Fire: a small flare-up of the heat shield licking out behind the pod: overlapping lobes of the fireball clip.
-    id: 'fireball', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
-    bursts: [{ time: 0, count: 2 }, { time: 0.08, count: 1 }],
-    lifetime: [0.55, 0.65], speed: [0.05, 0.2], size: [0.8, 0.95], rotation: [-20, 20], shape: { type: 'sphere', radius: 0.08 },
-    space: 'world', velocity: [0.05, 0.45, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 1.15]],
-    textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
-    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1.15, material: 'burst', order: 2 },
+    // Fire: a turbulent flare-up round the pod's foot: several overlapping sprites of the fire burst clip, of varied size
+    // and turn, offset round the foot and staggered, so the mass is torn and uneven, never one round ball.
+    id: 'fireball', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 8,
+    bursts: [{ time: 0, count: 3 }, { time: 0.06, count: 2 }, { time: 0.14, count: 1 }],
+    lifetime: [0.6, 0.85], speed: [0.2, 0.6], size: [0.6, 1.1], rotation: [-35, 35], shape: { type: 'circle', radius: 0.22 },
+    space: 'world', velocity: [0.05, 0.5, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.25, 1], [1, 1.2]],
+    textureSheet: { cols: 8, rows: 8, mode: 'lifetime', cycles: 1 },
+    render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1.1, material: 'burst', order: 2 },
+  },
+  {
+    // The near-white heart of the flare at the contact, cooling to yellow-orange over two or three frames.
+    id: 'heart', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 3, bursts: [{ time: 0.01, count: 2 }],
+    lifetime: [0.4, 0.55], speed: [0.05, 0.2], size: [0.26, 0.36], rotation: [0, 360], shape: { type: 'sphere', radius: 0.06 }, space: 'world',
+    velocity: [0, 0.3, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.4, 1], [1, 0.7]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.3, material: 'glow', order: 2 },
   },
   // ---- the fall ----
   {
