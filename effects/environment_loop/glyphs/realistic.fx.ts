@@ -4,7 +4,7 @@
 // edges waver like heat over it, a broken near-white hot line along its centre (noise-dissolved, so it burns in
 // segments), and a soft lumpy glow bleeding round it; the glyph light reaches the ground through the dynamic light
 // (no decal: the glyphs float). Motivated secondaries: fire: embers and a few sparks spitting off the strokes, thin soot
-// wisps curling up (pre-lit smoke_column_a/b on a dark soot tint) and a faint heat haze; ice: frost flecks, a few cold
+// wisps curling up above them (pre-lit smoke_column_a/b through a soot luma ramp) and a faint heat haze; ice: frost flecks, a few cold
 // glints and thin cold vapour wisps. A light breathes and flickers with the glyphs.
 // Seamless loop: one loop phase of P s. Every glyph slot is a hidden carrier fired at a fixed time each period; at its
 // death it spawns the glyph's layers at one spot, so they stay stacked. Each kind has one slot that crosses the period
@@ -57,11 +57,11 @@ const gradTail = (gr: Gradient, f: number): Gradient => {
 /** Loop period (s) = the whole effect. */
 const P = 8;
 /** Glyph life (s), rise speed (m/s) and size (m). */
-const LIFE = 5.2;
-const VY = 0.08;
+const LIFE = 3.6;
+const VY = 0.045;
 const SIZE = 0.46;
-/** Glyph slots spread sideways by this factor; slot spots and times keep live glyphs apart over the whole loop. */
-const SPREAD = 1.35;
+/** Glyph slots spread sideways by this factor. */
+const SPREAD = 1;
 /** Carrier life: it fires its death sub emitters a few steps after its burst. */
 const CL = 0.05;
 /** Glyph size over life: kindles a touch small, settles to full size, holds, flares a little and burns down. */
@@ -79,12 +79,14 @@ const flicker = (c: string, a: number, k: number): Gradient => {
 type Rune = 'dagaz' | 'jera' | 'othala';
 /** A glyph slot: born at time `t` (s into the period) at `x`, `y`, `z` (m from the source). */
 type Slot = { t: number; x: number; y: number; z: number };
-/** `early` ends inside the period; `late` crosses its end (and so also lives at t = 0). */
+/** `early` ends inside the period; `late` crosses its end (and so also lives at t = 0). Both slots of a kind sit at
+ * the same spot P/2 apart and LIFE < P/2, so each spot holds one glyph at a time: it burns down, a short dark beat,
+ * and it kindles again in place (no doubles, also across the loop wrap). */
 type Kind = { rune: Rune; tilt: number; vx: number; k: number; early: Slot; late: Slot };
 const KINDS: Kind[] = [
-  { rune: 'jera', tilt: 9, vx: 0.018, k: 0, early: { t: 0.2, x: 0.37, y: 0.3, z: 0.1 }, late: { t: 4.1, x: 0.29, y: 0.29, z: -0.1 } },
-  { rune: 'dagaz', tilt: -7, vx: -0.02, k: 3, early: { t: 1.5, x: -0.39, y: 0.41, z: 0.05 }, late: { t: 5.4, x: -0.41, y: 0.39, z: 0.15 } },
-  { rune: 'othala', tilt: 5, vx: 0.012, k: 6, early: { t: 2.8, x: -0.05, y: 0.23, z: -0.12 }, late: { t: 6.7, x: 0.08, y: 0.26, z: 0.0 } },
+  { rune: 'jera', tilt: 9, vx: 0.012, k: 0, early: { t: 0.6, x: 0.44, y: 0.27, z: 0.1 }, late: { t: 4.6, x: 0.44, y: 0.27, z: 0.1 } },
+  { rune: 'dagaz', tilt: -7, vx: -0.012, k: 3, early: { t: 1.9, x: -0.44, y: 0.33, z: 0.05 }, late: { t: 5.9, x: -0.44, y: 0.33, z: 0.05 } },
+  { rune: 'othala', tilt: 5, vx: 0.008, k: 6, early: { t: 3.2, x: 0.0, y: 0.23, z: -0.1 }, late: { t: 7.2, x: 0.0, y: 0.23, z: -0.1 } },
 ];
 
 const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({
@@ -97,7 +99,7 @@ const carrierRender = { mode: 'billboard' as const, texture: 'soft_circle' as co
 type LayerName = 'bleed' | 'body' | 'core';
 const LAYER_GRAD: Record<LayerName, (p: Palette, k: number) => Gradient> = {
   // Ice light is bluer and brighter per unit alpha, so its bleed is thinner.
-  bleed: (p, k) => flicker(p[2], p === RAMPS.ice ? 0.055 : 0.09, k + 1),
+  bleed: (p, k) => flicker(p[2], p === RAMPS.ice ? 0.035 : 0.055, k + 1),
   // The stroke's colour comes from the material (noise through the element ramp); this is its alpha.
   body: (p, k) => flicker(p[3], 0.88, k),
   core: (p, k) => flicker(p[4], 1, k + 2),
@@ -186,20 +188,51 @@ function lifted(base: Emitter, lift: number, maxCarriers: number): Emitter[] {
 
 const COLUMN_A = { file: 'textures/procedural/smoke_column_a.png' } as const;
 const COLUMN_B = { file: 'textures/procedural/smoke_column_b.png' } as const;
-/** Wisps: thin columns of smoke (fire) or cold vapour (ice) rising off the glyphs, few and slow, growing and leaning. */
-const wisp = (id: string, tex: typeof COLUMN_A | typeof COLUMN_B, c: Gradient): Emitter => ({
-  id, phase: 'loop', anchor: 'source', loop: true, maxParticles: 6, lifetime: [3.4, 4.0], speed: [0.01, 0.04],
-  size: [0.55, 0.75], rate: 0.45, bursts: [], rotation: [-8, 8], shape: { type: 'sphere', radius: 0.32 }, space: 'world',
-  velocity: [0.05, 0.16, 0], noise: { strength: 0.03, frequency: 0.5, scrollSpeed: 0.2, octaves: 1 },
-  colorOverLifetime: c, sizeOverLifetime: [[0, 0.55], [0.4, 1], [1, 1.45]],
-  textureSheet: { cols: 8, rows: 8, frames: 52, mode: 'lifetime', cycles: 1 },
-  render: { mode: 'billboard', texture: tex, blend: 'alpha', intensity: 1, material: 'wisp', order: -1 },
+/** Wisps: thin columns of smoke (fire) or cold vapour (ice) rising from just above the glyphs (behind them, order -1),
+ * few, slow, growing and leaning, tapering out. Colour comes from the material ramp over the pre-lit column's luma (lit
+ * tops, dark undersides); the tint is white, alpha only. One set per element (its own ramp), hidden in the other.
+ * Scripted like the glyphs, not random: each wisp is born at a fixed time and spot every period, and the one that
+ * crosses the period end also starts at t = 0 at the age (spot, size, alpha, clip frame) it would have then. */
+const WISP_LIFE = 3.6;
+const WISP_V: [number, number, number] = [0.06, 0.18, 0];
+const WISP_GROW: Curve = [[0, 0.55], [0.4, 1], [1, 1.5]];
+const WISP_FRAMES = 52;
+type WispSlot = { t: number; x: number; z: number; size: number; rot: number; b: boolean };
+const WISPS: WispSlot[] = [
+  { t: 0.4, x: -0.22, z: -0.2, size: 0.85, rot: -5, b: false },
+  { t: 2.4, x: 0.22, z: -0.25, size: 0.75, rot: 6, b: true },
+  { t: 4.4, x: -0.05, z: -0.2, size: 0.9, rot: 3, b: false },
+  { t: 6.4, x: 0.3, z: -0.25, size: 0.72, rot: -7, b: true },
+];
+function wispSlot(e: El, i: number, w: WispSlot, material: string, age: number, loop: boolean): Emitter[] {
+  const f = age / WISP_LIFE;
+  const id = `${e}_wisp${i}${loop ? '' : '_pre'}`;
+  const pos: [number, number, number] = [w.x + WISP_V[0] * age, WISP_LIFT + WISP_V[1] * age, w.z];
+  const c = curveAt(WISP_GROW, f);
+  const sub: Emitter = em({
+    id: `${id}_p`, sub: true, lifetime: WISP_LIFE - age, size: w.size * c, maxParticles: 2, rotation: w.rot, velocity: WISP_V,
+    colorOverLifetime: gradTail(WISP_A, f), sizeOverLifetime: tail(WISP_GROW, f).map(([t, v]): [number, number] => [t, v / c]),
+    textureSheet: { cols: 8, rows: 8, frames: WISP_FRAMES, mode: 'lifetime', cycles: 1 - f, ...(f > 0 ? { startFrame: Math.floor(WISP_FRAMES * f) } : {}) },
+    render: { mode: 'billboard', texture: w.b ? COLUMN_B : COLUMN_A, blend: 'alpha', intensity: 1, material, order: -1 },
+  });
+  const seed = em({
+    id, phase: 'loop', loop, lifetime: CL, size: 0.01, maxParticles: 1, bursts: [{ time: loop ? w.t - CL : 0, count: 1 }],
+    velocity: carry(pos, CL), colorOverLifetime: HIDDEN, render: carrierRender, subEmitters: [{ trigger: 'death', emitter: sub.id }],
+  });
+  return [seed, sub];
+}
+const wisps = (e: El, material: string): Emitter[] => WISPS.flatMap((w, i) => {
+  const out = wispSlot(e, i, w, material, 0, true);
+  const age = P - w.t + CL;
+  if (age < WISP_LIFE - 0.1) out.push(...wispSlot(e, i, w, material, age, false));
+  return out;
 });
-/** The pre-lit column's greys times a dark tint: soot (fire), cold blue-grey vapour (ice). Never pale. */
-const WISP: Record<El, Gradient> = {
-  fire: g([0, '#6e625c', 0], [0.15, '#6e625c', 0.48], [0.6, '#625852', 0.34], [1, '#5a504a', 0]),
-  ice: g([0, '#5e7e9c', 0], [0.15, '#5e7e9c', 0.52], [0.6, '#56748f', 0.4], [1, '#52708a', 0]),
-};
+const WISP_A: Gradient = g([0, '#ffffff', 0], [0.18, '#ffffff', 0.42], [0.6, '#ffffff', 0.3], [1, '#ffffff', 0]);
+/** Smoke lift (m): the wisps start above the glyphs, never in front of them. */
+const WISP_LIFT = 0.66;
+/** Luma ramps, dark underside to lit top: soot (fire), cold slate vapour (ice). */
+const SOOT: Gradient = g([0, '#2a2522', 1], [0.45, '#4a423e', 1], [1, '#847a74', 1]);
+const SLATE: Gradient = g([0, '#1e2630', 1], [0.45, '#3a4a58', 1], [1, '#74889a', 1]);
 
 /** Motes: embers (fire) or frost flecks (ice) lifted by the glyphs' energy, wandering and winking out; alpha-blended
  * with a darker body so they read on the light ground too. */
@@ -209,9 +242,9 @@ const MOTE: Record<El, Gradient> = {
 };
 const motes: Emitter = {
   id: 'motes', phase: 'loop', anchor: 'source', loop: true, maxParticles: 20, lifetime: [1.8, 2.6], speed: [0.03, 0.1],
-  size: [0.024, 0.036], rate: 4, bursts: [], shape: { type: 'sphere', radius: 0.42 }, space: 'world',
-  velocity: [0.04, 0.26, 0], noise: { strength: 0.35, frequency: 1.4, scrollSpeed: 0.5, octaves: 2 },
-  colorOverLifetime: MOTE.fire, render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.3 },
+  size: [0.02, 0.03], rate: 4, bursts: [], shape: { type: 'sphere', radius: 0.42 }, space: 'world',
+  velocity: [0.04, 0.4, 0], noise: { strength: 0.3, frequency: 1.4, scrollSpeed: 0.5, octaves: 2 },
+  colorOverLifetime: MOTE.fire, render: { mode: 'stretched', stretch: 0.07, texture: 'spark', blend: 'alpha', intensity: 1.3 },
 };
 
 /** Spits: now and then a few short sparks (fire) or glints (ice) flick off a stroke and arc down. */
@@ -220,7 +253,7 @@ const SPIT: Record<El, Gradient> = {
   ice: g([0, '#f2fcff', 1], [0.3, '#c8f0fa', 1], [0.7, '#6ab6dc', 0.8], [1, '#2a6f9c', 0]),
 };
 const SPIT_TIMES = [0.9, 2.3, 3.6, 5.0, 6.2, 7.3];
-const SPIT_AT: [number, number, number][] = [[-0.38, 0.6, 0.1], [0.28, 0.5, 0.05], [-0.05, 0.42, -0.1], [-0.26, 0.38, -0.1], [0.12, 0.6, 0.15], [0.45, 0.48, 0]];
+const SPIT_AT: [number, number, number][] = [[0.44, 0.31, 0.1], [-0.42, 0.39, 0.05], [0.02, 0.28, -0.1], [-0.46, 0.35, 0.05], [0.42, 0.35, 0.1], [0.0, 0.26, -0.1]];
 const spitSeeds: Emitter[] = SPIT_TIMES.map((t, i) => em({
   id: `spit_seed${i}`, phase: 'loop', loop: true, lifetime: CL, size: 0.01, maxParticles: 1, bursts: [{ time: t, count: 1 }],
   velocity: carry(SPIT_AT[i]!, CL), colorOverLifetime: HIDDEN, render: carrierRender,
@@ -243,12 +276,11 @@ const HAZE: Record<El, Gradient> = { fire: haze.colorOverLifetime, ice: HIDDEN }
 
 const build = (el: El): Emitter[] => {
   const p = RAMPS[el];
-  const wa = wisp('wisp_a', COLUMN_A, WISP[el]);
-  const wb = { ...wisp('wisp_b', COLUMN_B, WISP[el]), rate: 0.35, bursts: [{ time: 1.2, count: 1 }] };
   const m = { ...motes, colorOverLifetime: MOTE[el] };
+  const smoke = (e: El, mat: string): Emitter[] =>
+    wisps(e, mat).map((x) => (e === el || x.colorOverLifetime === HIDDEN ? x : { ...x, colorOverLifetime: HIDDEN }));
   return [
-    ...prewarm(wa, 3, 0.3), ...lifted(wa, 0.3, 3),
-    ...prewarm(wb, 3, 0.35), ...lifted(wb, 0.35, 3),
+    ...smoke('fire', 'soot'), ...smoke('ice', 'slate'),
     { ...haze, colorOverLifetime: HAZE[el] },
     ...KINDS.flatMap((k) => glyph(k, p)),
     ...prewarm(m, 3, 0.4), ...lifted(m, 0.4, 6),
@@ -276,17 +308,20 @@ export default defineEffect({
   motion: { kind: 'none' },
   defaultElement: 'fire',
   elements: { fire: { gradients: grads(FIRE) }, ice: { gradients: grads(ICE) } },
+  // Every material scroll is a whole number of noise tiles per loop period (k / P per second), so the loop has no seam.
   materials: {
     // Stroke: its edges waver like heat, and scrolling noise through the element ramp makes the light uneven along it
     // (hot patches, deep mid, darker charred spots), depth-faded.
-    burn: { nodes: [{ node: 'distortion', strength: 0.022, scale: 2.2, scroll: [0.03, 0.06] }, { node: 'noise', scale: 0.45, scroll: [0.02, 0.05], octaves: 2, seed: 3 }, { node: 'ramp', input: 'mask', gradient: 'element' }, { node: 'soft', distance: 0.2 }] },
+    // Charred breaks: a noise dissolve eats gaps into the stroke with dark burnt edges, so it reads as a burning mark.
+    burn: { nodes: [{ node: 'distortion', strength: 0.022, scale: 2.2, scroll: [0, 0.125] }, { node: 'noise', scale: 0.8, scroll: [0.125, 0.125], octaves: 3, seed: 3 }, { node: 'ramp', input: 'mask', gradient: 'element' }, { node: 'dissolve', from: 0.33, to: 0.33, edge: 0.1, edgeColor: '#1c1210' }, { node: 'soft', distance: 0.2 }] },
     // Hot line: the same waver (so it stays on the stroke), broken into burning segments by a noise dissolve.
-    hot: { nodes: [{ node: 'distortion', strength: 0.022, scale: 2.2, scroll: [0.03, 0.06] }, { node: 'noise', scale: 0.35, scroll: [0.03, 0.04], octaves: 2, seed: 8 }, { node: 'dissolve', from: 0.36, to: 0.36, edge: 0.12, edgeColor: '#707070' }, { node: 'soft', distance: 0.2 }] },
+    hot: { nodes: [{ node: 'distortion', strength: 0.022, scale: 2.2, scroll: [0, 0.125] }, { node: 'noise', scale: 0.35, scroll: [0, 0.25], octaves: 2, seed: 8 }, { node: 'dissolve', from: 0.45, to: 0.45, edge: 0.1, edgeColor: '#707070' }, { node: 'soft', distance: 0.2 }] },
     // Bleed: a lumpy, shifting glow round the glyph, never a clean disc.
-    bleed: { nodes: [{ node: 'distortion', strength: 0.16, scale: 1.6, scroll: [0.05, 0.08] }, { node: 'soft', distance: 0.3 }] },
-    wisp: { nodes: [{ node: 'flipbook', blend: true }, { node: 'soft', distance: 0.3 }] },
-    heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.012, scale: 3, scroll: [0, 0.6], source: 'noise' }] },
+    bleed: { nodes: [{ node: 'distortion', strength: 0.16, scale: 1.6, scroll: [0.125, 0.125] }, { node: 'soft', distance: 0.3 }] },
+    soot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
+    slate: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SLATE }, { node: 'soft', distance: 0.3 }] },
+    heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.012, scale: 3, scroll: [0, 0.625], source: 'noise' }] },
   },
   emitters: FIRE,
-  lights: [{ id: 'glow', anchor: 'source', phase: 'loop', color: 'element', intensity: light, range: 2.2 }],
+  lights: [{ id: 'glow', anchor: 'source', phase: 'loop', color: 'element', intensity: light, range: 1.4 }],
 });
