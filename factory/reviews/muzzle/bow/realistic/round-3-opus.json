@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T15:07:14.894Z",
+  "critic": "opus",
+  "fxHash": "2dc109cf1907b3c0042e6690a7d96f4da4c4554fb46faf13d43d87a299a02de2",
+  "key": {
+    "id": "muzzle/bow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/bow",
+    "fixes": [
+      {
+        "change": "remove the thin vertical cross/star spike through the release point in frame 1 (perfectly symmetric, reads as a gamey lens star); keep only the horizontal streak along the shot axis, and replace the hard black specks inside the dust puff in frame 3 with soft grey-brown fibres or drop them",
+        "criterion": "technical",
+        "layer": "flash"
+      },
+      {
+        "change": "increase the size and duration of the string-release burst (frames 1-3 cover under 1% of the frame): widen the horizontal dust/air-snap puff about 1.5x and hold the streak one more frame so the release reads at gameplay distance",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "the lingering puff in frames 4-10 is a single small round blob; split it into 2-3 staggered wisps that drift along the shot direction with drag instead of one rising clump",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Frame 1 reads as a quick release streak with a symmetric vertical star spike that looks gamey, and frame 3 shows hard black specks in the dust puff. The burst (frames 1-3) is tiny and the follow-up is one small brown clump rising and fading (frames 4-10, gone by 11), so the effect is clean but thin; the light sheet holds up (frames 1-10 dark grey). The wind element shows the same structure with cyan streaks and blue-grey smoke (frames 1-10) and is not worse than physical.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

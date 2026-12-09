@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T15:07:13.921Z",
+  "critic": "opus",
+  "fxHash": "8753a2f5542adb8dc66378e8284a1691cbb8758ba09adf541a4c764f914e5c02",
+  "key": {
+    "id": "environment_loop/lava_flow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/lava_flow",
+    "fixes": [
+      {
+        "change": "Replace the two thin cream-white strands made of separate capsule streaks (visible segment ends in frames 2, 7, 11) with a wider, noise-eroded molten channel that varies in width and runs white-yellow to orange to deep red, so it reads as flowing lava, not a stylised ribbon.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Make the crust read as solid cooled rock: use a lit, harder-edged rock/crust texture with less soft alpha falloff; it currently reads as dark smoke puffs, and on the light sheet it shows as blurry grey-black blobs with soft halos (frames 1, 5, 9).",
+        "criterion": "style_fidelity",
+        "layer": "crust"
+      },
+      {
+        "change": "Reduce how many fire flipbook sprites are saturated orange along the crust (frames 4, 8, 12) and add more deep-red/dark-crack values between them, so the white-hot channel stays the only focus.",
+        "criterion": "value_colour",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The effect reads clearly as a burning lava strip with lit grey smoke and sparse embers, and the loop looks consistent (frames 1-12, seam check passes). The white-hot flow is two thin strands built from separate capsule streaks, and they look stylised rather than molten (frames 2, 7, 11). The crust looks like dark smoke puffs rather than rock, and on the light sheet it turns into soft muddy blobs (frames 1, 5, 9), so the effect falls short of a convincing realistic lava flow.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball (loop: smoke column persists)",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits environment loop",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

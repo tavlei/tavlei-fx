@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T15:07:15.858Z",
+  "critic": "opus",
+  "fxHash": "753f1556beb0a250f254a94d6cbcfec981f4806ffebc893a9f55bfd4a00adf15",
+  "key": {
+    "id": "aura/halo",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/halo",
+    "fixes": [
+      {
+        "change": "Spread the flame flipbook spawns evenly around the full ring circumference (and the back arc) so the halo reads as a closed burning circle; now the mass is clumped on the front-right and the left/back has only 2-4 tiny flames.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Raise smoke opacity and size and lengthen its lifetime so thin grey-brown wisps rise above the ring and visibly outlive the flames; add a soft desaturated light/glow on the ground under the ring.",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "Darken or desaturate the smoke/glow sprites' colour so they do not render as pale white fringes around the flames on the light background.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Fire: flames are convincing blackbody flipbooks with streaked sparks (frames 2, 6, 11), but in all 12 frames the fire is clumped on the front-right with only a few tiny flames on the left and nothing on the back arc, so it reads as a lopsided campfire crescent rather than a halo (frames 1, 5, 9). Smoke is nearly invisible on dark (frames 3, 7) and shows as pale white fringes on the light sheet (frames 3, 7, 9), so no lingering lit smoke layer reads. Lightning is the stronger element: a full branching blue-white ring readable on both backgrounds in frames 1-12, so the fire default is the one scored.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": false
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

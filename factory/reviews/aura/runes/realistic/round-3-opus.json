@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T15:07:16.188Z",
+  "critic": "opus",
+  "fxHash": "76516e4ecc012fdd58382430f4159e72cb1fa3017d793897df9cfab4af389a40",
+  "key": {
+    "id": "aura/runes",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/runes",
+    "fixes": [
+      {
+        "change": "fire element has no visible smoke at all (ice shows blue wisps): add thin, lit grey-brown wisps rising off each rune with alpha blend, longer lifetime than the rune flicker, depth-faded",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      },
+      {
+        "change": "rune strokes read as clean neon tubes of uniform width and brightness; add noise-eroded edges and per-segment flame/ember variation so the glyphs look burned rather than drawn, and replace the blurry X-shaped glow under the runes with an irregular scorch/ember decal",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "sparks are sparse single-pixel dots; emit short velocity-stretched streaks in small bursts from the runes at staggered times, and add a stronger per-rune brightness flicker so the loop has rhythm",
+        "criterion": "timing_weight",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Fire: three orbiting runes read clearly on dark and light backgrounds with white-orange-red blackbody strokes (frames 1-12), but there is no smoke layer at all, sparks are tiny dots, and the ground glow is a blurred X shape rather than a natural scorch (frames 1, 5, 9). Ice adds soft blue vapour wisps around the runes (frames 3, 6, 9-10) and is richer, so fire is the worse element and is the one scored. The strokes stay uniform in width and brightness throughout the loop, so the result reads more as neon glyphs than burning runes (frames 2, 7, 11).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": false
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

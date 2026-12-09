@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T15:07:15.539Z",
+  "critic": "opus",
+  "fxHash": "9cb6754a557735beaab14be773fe8fd70c0cf5766c29e4c51300517b113f4ca4",
+  "key": {
+    "id": "magic_circle/seal",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/seal",
+    "fixes": [
+      {
+        "change": "Soften the five cross-shaped glyph patches: noise-eroded alpha edge instead of hard noisy cutout, and lower their dark/grey fill so they do not read as grey grunge stamps on the light background (light frames 4-11).",
+        "criterion": "technical",
+        "layer": "glyphs"
+      },
+      {
+        "change": "Replace the clean round white disc and straight white needle streaks at the hit (frame 3) with an irregular blackbody-tinted burst held 1-2 frames; shorten the needle streaks and tint them warm.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "Make the rim flame sprites less saturated red-orange with a yellow-white core (blackbody), vary their size and lift alpha-blend over additive so they read as fire, not stamped stickers (frames 5-11); spread smoke over 2-3 rim points instead of one column (frames 8-12).",
+        "criterion": "value_colour",
+        "layer": "flames"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "Phases read well (ring contracts in frames 1-2, flash in 3, sparks and glyphs in 4, rim fires and smoke dissipate through 5-12 with smoke outliving everything in 12), but the hit is a clean round white disc with straight needle streaks (frame 3) and the rim is a near-perfect ellipse in frames 1-2, which reads gamey. The five glyph patches are hard-edged grungy cross stamps that turn into grey mud on the light sheet (light frames 4-11), and the rim flames are small, uniform, saturated red-orange stickers without a hot core (frames 5-11). Ice is comparable (not clearly worse) though its embers are round dots rather than streaks (ice frames 6-11), and smoke rises from only one spot (frames 8-12), which looks lopsided.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
