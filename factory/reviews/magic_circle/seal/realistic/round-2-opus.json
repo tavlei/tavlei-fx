@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:49:20.477Z",
+  "critic": "opus",
+  "fxHash": "2ce43e9def48eecedbde6f3d9a344e394bf359341136f85f2a8a19f44de48b25",
+  "key": {
+    "id": "magic_circle/seal",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/seal",
+    "fixes": [
+      {
+        "change": "Remove the dark grey quad body and white fringe of the rune glyph sprites on light bg (frames 5-11): blend the glyphs as emissive cracks over a soft-alpha scorch, or premultiply/erode the alpha edge so no light halo outlines appear.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "Break up the clean double-crescent ring of frames 1-4 (two smooth symmetric arcs, reads as a gamey ring/crescent): add noise erosion and uneven width/brightness along the circumference, and make it a dust/ember ring on the ground rather than streaked bright arcs.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Light the smoke from above (brighter tops, darker bottoms) and keep the puffs attached to the circle: the flat grey blob that drifts off to the left in frames 5-7 (fire) and the uniform blue-grey column in ice frames 7-10 look unlit and detached; lower their opacity at spawn and add soft depth fade at the ground.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.5,
+    "notes": "The arc of anticipation (frames 1-2 large ring contracting), flash with streak sparks (frame 3) and rune ignition (frames 4-10) reads clearly, and the fire fades out in order through frames 11-12, but the ring itself is two smooth symmetric crescents (frames 1-3) and the most obvious gamey element. On the light background the ring nearly vanishes and the rune glyphs become dark grey slabs with white fringed edges (frames 5-11), and the left smoke puff floats away from the circle unlit (frames 5-7). Ice is about as good as fire: its smoke column (frames 7-10) is a flat blue-grey blob that partly hides the runes, so fire was scored.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
