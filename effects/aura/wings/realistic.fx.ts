@@ -128,7 +128,7 @@ feed(sub({
 
 const ar = (ARM_DEG * Math.PI) / 180;
 /** Flame look along a feather: white at the root, straw, cooling to brown at the tip; alpha falls off early. */
-const FEATHER_LOOK = g([0, '#ffffff', 0], [0.08, '#ffffff', 0.78], [0.35, '#fbe2c8', 0.64], [0.62, '#d0965e', 0.32], [0.85, '#9a5a30', 0.1], [1, '#7a4422', 0]);
+const FEATHER_LOOK = g([0, '#ffffff', 0], [0.08, '#ffffff', 0.78], [0.35, '#ffffff', 0.64], [0.62, '#ffffff', 0.32], [0.85, '#ffffff', 0.1], [1, '#ffffff', 0]);
 for (const side of [1, -1] as const) {
   const s = side > 0 ? 'r' : 'l';
   const lean = (d: number) => (side > 0 ? d : 180 - d);
@@ -141,7 +141,7 @@ for (const side of [1, -1] as const) {
     shape: { type: 'sphere', radius: 0.03 }, velocity: [Math.cos(lr) * vl, Math.sin(lr) * vl, 0],
     noise: { strength: 0.08, frequency: 1.1, scrollSpeed: 0.5, octaves: 2 },
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.75]], textureSheet: FLAME_SHEET,
-    colorOverLifetime: g([0, '#ffffff', 0], [0.08, '#ffffff', 0.85], [0.6, '#fff0dc', 0.7], [1, '#e0b090', 0]),
+    colorOverLifetime: g([0, '#ffffff', 0], [0.08, '#ffffff', 0.85], [0.6, '#ffffff', 0.7], [1, '#ffffff', 0]),
     render: flame(),
   }), [ROOT[0] * side, ROOT[1], ROOT[2] + 0.01], 13, [0.2, 0.45, 0.7], 2);
 
