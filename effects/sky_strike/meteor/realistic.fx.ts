@@ -6,7 +6,7 @@
 // kept white, its brightness mapped to a blackbody ramp), a dense spray of sparks in three uneven jets, faceted chunks
 // that arc out under gravity trailing smoke and bounce once, a sharp dust and debris kick off the ground
 // (textures/procedural/debris_burst.png), a soot column that climbs and outlives the fire by seconds
-// (textures/procedural/smoke_plume.png), embers riding the heat, a glowing crater that cools and a scorch that stays.
+// (textures/procedural/smoke_column_a.png: lobed, lit from the top), embers riding the heat, a glowing crater that cools and a scorch that stays.
 // Ice: an ice comet: cold blue-white head and frost-vapour trail; the fireball clip mapped to a cold vapour ramp, ice
 // shards and chunks flung out, a frost-dust kick and a cold vapour column, snow sifting down and a frost mark.
 // The fall is a hidden carrier particle thrown up to the start point; on its death it releases the meteor
@@ -26,6 +26,7 @@ const only = (on: boolean, gr: Gradient): Gradient => (on ? gr : gr.map((k) => (
 const w = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
 const BURST = { file: 'textures/procedural/fireball_burst.png' } as const;
 const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
+const COLUMN = { file: 'textures/procedural/smoke_column_a.png' } as const;
 const KICK = { file: 'textures/procedural/debris_burst.png' } as const;
 /** Fireball brightness -> desaturated blackbody: soot shell, deep red-brown, dull orange, pale yellow, white-hot core. */
 const BLACKBODY: Gradient = [
@@ -181,10 +182,10 @@ const skirt = (id: string, material: string): Emitter => ({
 const column = (id: string, material: string): Emitter => ({
   id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
   bursts: [{ time: 0.12, count: 3 }, { time: 0.3, count: 2 }, { time: 0.5, count: 2 }, { time: 0.75, count: 2 }],
-  lifetime: [2.0, 2.4], speed: [0.08, 0.25], size: [1.6, 2.1], rotation: [-25, 25], shape: { type: 'sphere', radius: 0.35 },
+  lifetime: [2.0, 2.4], speed: [0.08, 0.25], size: [1.6, 2.1], rotation: [-8, 8], shape: { type: 'sphere', radius: 0.35 },
   space: 'world', velocity: [0.15, 0.75, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
-  render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
+  render: { mode: 'billboard', texture: COLUMN, blend: 'alpha', intensity: 1, material, order: -1 },
 });
 
 const emitters: Emitter[] = [
