@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:23:19.577Z",
+  "critic": "opus",
+  "fxHash": "38cff90f768f5f79f177d9565ab00eef958ffcd7bf398e7dde995473aba6a8b0",
+  "key": {
+    "id": "aura/halo",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/halo",
+    "fixes": [
+      {
+        "change": "lightning element: raise arc brightness and width so the white-blue arcs clearly out-value the violet glow; arcs are thin and dim on dark (frames 2, 6, 8) and almost vanish on the light sheet (frames 7, 8)",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "under the lightning tint lower smoke opacity and lift its value (blue-grey, lit top side); it shows as flat dark grey blobs around the ring on the light sheet (frames 2, 7, 8, 11) and the violet glow halo is over-saturated (frames 2, 3)",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "replace the oval dot-like sparks/embers along the ring with short velocity-stretched streaks in a few jets; they read as smudged dots in both elements (fire frames 1, 5, 9; lightning frames 1, 7)",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.5,
+    "notes": "Scored the lightning element, which is clearly worse than fire: dim thin arcs and a saturated violet glow (frames 2, 6, 8) and flat dark smoke blobs that read as dirt on the light sheet (frames 2, 7, 8, 11). Fire is decent (blackbody flames, ring readable, smoke drifting off, frames 2-12) but its flame sprites look stamped and evenly spaced and the sparks are dots (frames 1, 5, 9), roughly a 6-7. The floor light pool is barely visible in both elements (frames 1-12).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

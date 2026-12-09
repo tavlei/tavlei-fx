@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:23:18.969Z",
+  "critic": "opus",
+  "fxHash": "3808c6b86ea8d871ad275f6571d27271a17fd6b9eb241f29e8eeb155971e7737",
+  "key": {
+    "id": "magic_circle/ritual",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/ritual",
+    "fixes": [
+      {
+        "change": "The ground patch renders on the light sheet as a large opaque grey blotch with hard polygonal cell edges from frame 1 to 12 (nearly invisible on dark): lower its alpha a lot, soften/noise-erode its edges, fade it in after frame 2 and out by frame 12; also the ember/dust specks render as black dots on light in frames 1-2, use a lighter tint or alpha fade.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "The clean bright ellipse and thin concentric rings (frames 3-8) read as a gamey ring and are the brightest element instead of the centre: break them with noise erosion and irregular width, drop their intensity below the central glow so value peaks at the centre.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "The 7 candle flames are smooth symmetric candy-corn cones (frames 3-8) evenly spaced: replace with a small flame flipbook with flicker and per-flame size/height variation, and stagger their death instead of leaving one lone flame in frame 9.",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "On the dark sheet the ritual reads well with a clear build (1-2), sustain (3-8), decay (9) and lingering lit smoke (10-12), but the bright clean ellipse plus thin concentric rings (3-8) is a gamey ring and the candle flames are smooth plastic-looking cones, not realistic fire (3-8). On the light sheet a hard-edged opaque grey ground blotch dominates every frame (1-12) and embers show as black dots (1-2), muddying the silhouette. Nature is equivalent with a more neon green ring and candles (3-8), not clearly worse than fire.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

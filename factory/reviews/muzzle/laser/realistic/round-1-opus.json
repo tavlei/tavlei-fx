@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:23:18.364Z",
+  "critic": "opus",
+  "fxHash": "d18bf6f32d39cd59898e88637231e7004bde14fb5af36ef0f2c99f578c7b437d",
+  "key": {
+    "id": "muzzle/laser",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/laser",
+    "fixes": [
+      {
+        "change": "Make the muzzle flash read as a directional cone along the firing axis instead of a near-round blob (frames 1-2), and stretch it 2-3x forward; on the light bg the frame-2 fireball turns muddy grey-pink and the lightning frame-3 core becomes a washed-out white disc, so raise alpha-blended (not additive) body opacity and darken its outer edge.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "The tracer streak appears for one frame only and detached ~100 px ahead of the muzzle (frame 2) and is gone by frame 3; spawn it attached to the muzzle and give it 2-3 frames of life with a tapering fade so it does not pop. Also remove or attach the lone red ember dot that hangs under the smoke in frames 5-8.",
+        "criterion": "technical",
+        "layer": "trail"
+      },
+      {
+        "change": "Increase smoke size and count (a puff of 2-3 sprites growing ~2x over frames 5-12) and light it brighter on top; add a small heat-haze distortion quad over frames 1-4, which is not visible at all.",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Fire element reads as a small blackbody flash with white core and orange-red body (frames 1-2), streaked sparks falling under gravity (frames 3-7) and a grey puff that outlives everything (frames 8-12), but the whole effect is tiny, the flash is a round blob rather than a muzzle cone, and the tracer pops in for one detached frame (frame 2). Smoke is a single small flat-looking puff with no visible top lighting (frames 9-12) and no heat haze is visible in any frame, while a lone red ember dot floats separate from the smoke (frames 5-8). Lightning is the worst element: saturated blue core in frame 3 becomes a washed-out white blob on the light bg, and its brown-grey smoke (frames 7-12) does not match the blue tint.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": false
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

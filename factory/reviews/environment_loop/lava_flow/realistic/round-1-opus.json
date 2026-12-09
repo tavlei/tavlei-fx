@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:23:17.745Z",
+  "critic": "opus",
+  "fxHash": "de0e7004a9bea02c5468fecb5b64e81898aa270d764875b2bc0d214685df6358",
+  "key": {
+    "id": "environment_loop/lava_flow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/lava_flow",
+    "fixes": [
+      {
+        "change": "Light the smoke: add warm orange underlight from the lava on the lower part of each plume and brighten the top side; today it is flat uniform grey with no lava bounce (frames 1-12, clearest in 2 and 8).",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Make it read as flowing lava, not a coal bed: add a few larger, brighter yellow-white molten channels between the dark crust and a slow directional UV pan/flow along the strip; also raise ember/spark count rising from the surface (only stray single pixels in frames 1, 5, 10) and add a subtle heat-haze quad above the strip (none visible in any frame).",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Break the three fixed smoke columns: randomise emitter positions along the strip and vary plume rate/opacity so the plumes do not sit at the same three x positions and swing between dark (frame 2) and nearly gone (frame 3, light sheet).",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The strip reads clearly as a hot rock/ember bed on both backgrounds with sensible blackbody oranges and no rings (frames 1-12), but it looks like burning coals rather than flowing molten lava, with no bright molten channels or visible flow (frames 1, 6, 11). Smoke is unlit flat grey in three fixed columns whose opacity jumps noticeably between frames 2 and 3 on the light sheet, and embers and heat haze are almost absent (frames 1, 5, 10). On the light sheet the dark crust sprites show soft blobby clump edges under the strip (frames 1, 9), acceptable but slightly sprite-like.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

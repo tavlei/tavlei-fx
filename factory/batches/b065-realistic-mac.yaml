@@ -28,12 +28,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/lava_flow
       style: realistic
     renderedHash: de0e7004a9bea02c5468fecb5b64e81898aa270d764875b2bc0d214685df6358
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - smoke_cloud/signal:fire:realistic:basic
       - smoke_cloud/signal:neutral:realistic:basic
@@ -60,12 +61,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: smoke_cloud/signal
       style: realistic
     renderedHash: c89bc7d749d4a8c0370655f89553a26b9c65074779aaf77ce7bd4d4aa9facd46
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/laser:fire:realistic:basic
       - muzzle/laser:lightning:realistic:basic
@@ -92,12 +94,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/laser
       style: realistic
     renderedHash: d18bf6f32d39cd59898e88637231e7004bde14fb5af36ef0f2c99f578c7b437d
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - muzzle/bow:physical:realistic:basic
       - muzzle/bow:wind:realistic:basic
@@ -124,12 +127,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: muzzle/bow
       style: realistic
     renderedHash: 46cffc834541a47e9eafdf7bf74da83c0360baf9c4089cda7e90ab2c4f7af80f
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - magic_circle/ritual:fire:realistic:defensive
       - magic_circle/ritual:nature:realistic:defensive
@@ -156,12 +160,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: magic_circle/ritual
       style: realistic
     renderedHash: 3808c6b86ea8d871ad275f6571d27271a17fd6b9eb241f29e8eeb155971e7737
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - magic_circle/seal:fire:realistic:defensive
       - magic_circle/seal:ice:realistic:defensive
@@ -188,12 +193,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: magic_circle/seal
       style: realistic
     renderedHash: d69c1797826a74bc51675a59f13a828d3d7922d19010914e2c97802545098c3c
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - aura/halo:fire:realistic:defensive
       - aura/halo:lightning:realistic:defensive
@@ -220,12 +226,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aura/halo
       style: realistic
     renderedHash: 38cff90f768f5f79f177d9565ab00eef958ffcd7bf398e7dde995473aba6a8b0
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - aura/runes:fire:realistic:defensive
       - aura/runes:ice:realistic:defensive
@@ -252,12 +259,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: aura/runes
       style: realistic
     renderedHash: f0ebd1754e5e46dae9a2085100259a603de5ba27d2e9dcb853c9f25ac2b7c8dd
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - death/disintegrate:fire:realistic:basic
       - death/disintegrate:lightning:realistic:basic
@@ -284,12 +292,13 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: death/disintegrate
       style: realistic
     renderedHash: 4930c2cf1c3b3e225c2d0b4015f25a7b198afda6702a3815c31c863b98ab51e8
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
   - cells:
       - environment_loop/glyphs:fire:realistic:idle
       - environment_loop/glyphs:ice:realistic:idle
@@ -316,11 +325,12 @@ jobs:
           0.5 x, guess)"
         name: silhouette
         status: pass
+    filterRejects: 0
     key:
       id: environment_loop/glyphs
       style: realistic
     renderedHash: f2cad995253fe069938d196ba4c9c01de95fbfae992b2902450eada8b7a5de53
-    rounds: 0
-    state: critic
+    rounds: 1
+    state: briefed
 localFilter: on
 style: realistic
