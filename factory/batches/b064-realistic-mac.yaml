@@ -34,8 +34,8 @@ jobs:
       id: projectile/shuriken
       style: realistic
     renderedHash: 7094de6c22cc45729af817bdad576713b07b7716d330070a0ba6248dca86238e
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - projectile/spear:physical:realistic:damage
       - projectile/spear:lightning:realistic:damage
@@ -67,8 +67,8 @@ jobs:
       id: projectile/spear
       style: realistic
     renderedHash: 36d936695de5c83adf31d708c4627ebdb724890d1a958b58e524e7df875fe3e7
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - shield/deflect:physical:realistic:defensive
       - shield/deflect:lightning:realistic:defensive
@@ -165,8 +165,8 @@ jobs:
       id: aura/steam
       style: realistic
     renderedHash: 453e08168abfb2e8fde91fa64290b0a816c1fabd62277579b850f0829b9aec7d
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - aura/wings:fire:realistic:defensive
     checks:
@@ -262,8 +262,8 @@ jobs:
       id: death/melt
       style: realistic
     renderedHash: c18678a42df9c06825f8b841bf7dffbdec475167d0d9165943b2402cc800fe58
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - environment_loop/burning_wreck:fire:realistic:idle
     checks:
@@ -294,8 +294,8 @@ jobs:
       id: environment_loop/burning_wreck
       style: realistic
     renderedHash: b926e47fbf4ac65a771c1d3aaddd0ef23af5fd83f802b48720420607c781c3d7
-    rounds: 1
-    state: critic
+    rounds: 2
+    state: briefed
   - cells:
       - environment_loop/embers:fire:realistic:idle
     checks:

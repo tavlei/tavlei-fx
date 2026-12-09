@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:04:00.339Z",
+  "critic": "opus",
+  "fxHash": "c18678a42df9c06825f8b841bf7dffbdec475167d0d9165943b2402cc800fe58",
+  "key": {
+    "id": "death/melt",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/melt",
+    "fixes": [
+      {
+        "change": "Remove the two dark vertical spike sprites at the body sides during collapse (frame 4) and cut the pink-red alpha film around the pool on light bg (frames 5-7): lower the fire layer's alpha-blend opacity outside its hot core so it does not tint the background.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Make the melt fireball follow blackbody: white-yellow hot centre fading to orange then deep red (frames 5-6 are a flat saturated orange slab with no bright core); lower saturation of the outer orange.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "The body is a mannequin of clean primitive blobs with a floating head (neck gap, frames 1-3) and it pops straight into a burst (3->4) instead of sagging; join head to torso and add a 1-2 frame downward slump/drip before the collapse so it reads as melting, not exploding.",
+        "criterion": "style_fidelity",
+        "layer": "mesh_shape"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Phases read well: crack glow on the body (1-3), collapse and flash (2-4), fireball pool (5-7), grey smoke rising and outliving the fire through 12, and a dark residue puddle (9-12). Weak points are the flat saturated orange pool without a hot core (5-6), pink alpha haze around it on the light sheet (5-7), odd dark spikes at the collapse (4), and a primitive-blob body with a detached head (1-3) that bursts rather than melts (3-4). Poison scores about the same as fire (sickly green smoke and bubbling puddle 6-10 work), so fire is the scored element.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

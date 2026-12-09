@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:04:00.023Z",
+  "critic": "opus",
+  "fxHash": "453e08168abfb2e8fde91fa64290b0a816c1fabd62277579b850f0829b9aec7d",
+  "key": {
+    "id": "aura/steam",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/steam",
+    "fixes": [
+      {
+        "change": "Replace the round, same-size puff sprites (clean disc outlines in frames 3, 6, 11) with irregular wispy steam flipbooks: wider size and rotation variance, noise-eroded edges, and puffs that thin and stretch into wisps as they rise instead of staying solid cauliflower balls.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Give the plume a clear rise-grow-fade life: spawn small and dense at the base, scale up 2-3x and drop opacity toward the top, with upward velocity and drag so the column reads as continuous flow rather than clusters jumping position between frames 4-5-6.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Remove or shrink the small bright cauliflower chunks (frames 4, 5, 7, 10), which read as debris and are the brightest parts; add a faint thin-wisp layer and anchor the plume base to the ground or target, which now floats about 70 px above the ground shadow in every frame.",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.5,
+    "notes": "Both elements read as a column of stacked round, same-size cauliflower puffs with visible disc outlines (frames 3, 6, 11), not soft rising steam, and the small bright chunks (frames 4, 5, 7, 10) are the highest-value parts and look like debris. The plume jumps between clusters from frame to frame (frames 4-6) and floats above the ground shadow without a dense base or a thin wispy top. Fire is grey steam with only tiny orange streaks and a faint red base glow (frames 2, 4, 11, 12) and is no worse than water; the light sheet holds up but reads as pale blotches (frames 3, 6).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

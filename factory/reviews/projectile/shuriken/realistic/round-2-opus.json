@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:04:00.652Z",
+  "critic": "opus",
+  "fxHash": "7094de6c22cc45729af817bdad576713b07b7716d330070a0ba6248dca86238e",
+  "key": {
+    "id": "projectile/shuriken",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/shuriken",
+    "fixes": [
+      {
+        "change": "Replace the flat uniform mid-grey (physical) / flat saturated blue (ice) fill of the shuriken with lit metal: darker bevelled edges, a bright moving specular glint and a slight spin blur, so it stops reading as a flat 2D vector star (frames 2-4, 9-12).",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Raise the projectile's peak value with that specular highlight so it is the brightest thing in flight and after impact; it is currently no brighter than the trail and the smoke puffs (frames 3-4, 8-10), and in ice lower the shuriken saturation toward blue-white.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Vary the smoke sprites (different flipbook frames/rotation, more asymmetry, thinner wisps) so the puffs in frames 8-11 stop reading as the same rounded cauliflower clump repeated.",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Flight, impact and aftermath read well: smoke trail (frames 3-4), a punchy flash with dark debris (frame 5), stretched sparks (frame 6) and smoke that lingers and fades (frames 8-11), with the shuriken bouncing and settling (frames 7-12); ice matches physical in quality. The main fault is the shuriken itself, a flat unlit symmetric star with no metallic shading that looks like a UI icon against the realistic smoke (frames 2-4, 9-12), and it is no brighter than the smoke (frames 8-10). Smoke puffs are near-identical round clumps (frames 8-11), and the shuriken pops in at full size between frames 1 and 2.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
