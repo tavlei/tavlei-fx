@@ -73,8 +73,8 @@ const LOOKS: Record<string, Look> = {
 
 /** Glyph alpha and brightness over life: the tint's grey steps the clip down its ramp, so the light flickers in heat. */
 const GLYPH: Record<string, Gradient> = {
-  rune_in: g([0, '#ffffff', 0], [0.25, '#ffffff', 0.7], [0.6, '#f0f0f0', 1], [1, '#f0f0f0', 0]),
-  rune_inner: g([0, '#ffffff', 0], [0.08, '#ffffff', 1], [0.18, '#ffffff', 0.85], [0.3, '#e0e0e0', 0.7], [0.5, '#f8f8f8', 0.85], [0.7, '#d8d8d8', 0.65], [0.85, '#e8e8e8', 0.75], [1, '#b0b0b0', 0]),
+  rune_in: g([0, '#ffffff', 0], [0.25, '#ffffff', 0.7], [0.6, '#ffffff', 1], [1, '#ffffff', 0]),
+  rune_inner: g([0, '#ffffff', 0], [0.08, '#ffffff', 1], [0.18, '#ffffff', 0.85], [0.3, '#ffffff', 0.7], [0.5, '#ffffff', 0.85], [0.7, '#ffffff', 0.65], [0.85, '#ffffff', 0.75], [1, '#ffffff', 0]),
 };
 const GLYPH_ELEMENTS = ['fire', 'nature'] as const;
 const FLAME_ALPHA: Gradient = white([0, 0], [0.03, 1], [0.2, 0.9], [0.4, 1], [0.6, 0.88], [0.8, 0.98], [0.95, 0.85], [1, 0]);
