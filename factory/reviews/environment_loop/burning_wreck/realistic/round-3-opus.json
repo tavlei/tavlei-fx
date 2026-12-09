@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:20:41.635Z",
+  "critic": "opus",
+  "fxHash": "c5865925ba56351ad66d41958a4ef8cc2070fcbd49d75e608c22a9fd11e14c7d",
+  "key": {
+    "id": "environment_loop/burning_wreck",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/burning_wreck",
+    "fixes": [
+      {
+        "change": "Erode/soften fire sprite edges and keep flame sprites anchored to the wreck: straight vertical cut on the left side of the flame in frames 4, 11, 12 and a detached floating flame chunk in frames 5-6; add more noise erosion on the flipbook alpha and lower spawn offset spread.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Raise light flicker intensity/radius (desaturated orange, ~2-3x fire size) so the wreck and smoke underside are visibly lit, and add the missing distortion (heat haze) quad above the fire; embers (sparks) are near-invisible single dots, increase count and stretch them along velocity.",
+        "criterion": "layering_richness",
+        "layer": "light"
+      },
+      {
+        "change": "Let smoke rise and expand into a taller, thinning plume (longer lifetime, upward velocity, size-over-life grow, opacity fade with height) instead of a compact cauliflower blob that stays the same size beside the fire in all 12 frames.",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Fire reads as blackbody orange-yellow and the grey-brown smoke stays soft and readable on both backgrounds (frames 1-12, light sheet), but flame sprites show a straight cut edge on their left side (frames 4, 11, 12) and a detached floating flame chunk (frames 5-6). The smoke is a compact blob that never rises into a plume (frames 1-12), embers are barely visible dots (frames 2-3, 9), and there is no visible heat haze and only a faint light glow on the wreck (frame 5). The wreck prop itself is a crude flat wedge with a stick (frames 1-12), which weakens the realistic read.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": false
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

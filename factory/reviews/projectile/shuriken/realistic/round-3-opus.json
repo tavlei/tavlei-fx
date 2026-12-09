@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:20:42.870Z",
+  "critic": "opus",
+  "fxHash": "9720c44c91aba0914cc3f9a696f0db0e6df67112f334797b3681a7ae0e2c2999",
+  "key": {
+    "id": "projectile/shuriken",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/shuriken",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "The steel shuriken stays a clear dark-on-light / bright-on-dark silhouette through flight, impact, deflection and settling (frames 2-4, 6-11), and the impact reads with a short warm spark burst (5), velocity-stretched spark spray (6-7), debris that settles (7-8) and a grey-brown smoke puff that rises and outlives everything (8-12); ice keeps the same structure with a restrained cold blue-white tint and is not worse (5-11). Weakest points: the flight trail is very faint and the fuzzy smoke halo around the blade in flight is slightly odd for a thrown metal weapon (2-4), and the lingering smoke is a single compact, fairly flat-lit puff rather than layered wisps (9-12). The shuriken fading to flat grey in frame 12 reads as the intended fade-out, not a pop.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 8,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

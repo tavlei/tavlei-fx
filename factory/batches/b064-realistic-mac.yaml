@@ -34,8 +34,8 @@ jobs:
       id: projectile/shuriken
       style: realistic
     renderedHash: 9720c44c91aba0914cc3f9a696f0db0e6df67112f334797b3681a7ae0e2c2999
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - projectile/spear:physical:realistic:damage
       - projectile/spear:lightning:realistic:damage
@@ -67,8 +67,8 @@ jobs:
       id: projectile/spear
       style: realistic
     renderedHash: dc8f912ccf4b80bb7739519c832f87337a77fe6a94367211356ba7293743a048
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - shield/deflect:physical:realistic:defensive
       - shield/deflect:lightning:realistic:defensive
@@ -100,8 +100,8 @@ jobs:
       id: shield/deflect
       style: realistic
     renderedHash: f97bdde38e205231adc5510e2b0a1d5880d353a01190f89c07377d363306ecfa
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
   - cells:
       - aura/rage:fire:realistic:defensive
     checks:
@@ -132,8 +132,8 @@ jobs:
       id: aura/rage
       style: realistic
     renderedHash: 9e9efd926fc35b47571e8c0e837e22abc9bf90439c601a896f0739cfba223107
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - aura/steam:fire:realistic:defensive
       - aura/steam:water:realistic:defensive
@@ -165,8 +165,8 @@ jobs:
       id: aura/steam
       style: realistic
     renderedHash: e3494048fd7683e3990b171c681958706a9f72ae66943f38f09eada33cb32501
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - aura/wings:fire:realistic:defensive
     checks:
@@ -197,8 +197,8 @@ jobs:
       id: aura/wings
       style: realistic
     renderedHash: de25cba77c9bbb048ab57a8dea75dfbdeb0d8c54b51e4fa54ac1170679ae1f8e
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - spawn/drop_pod:fire:realistic:basic
     checks:
@@ -229,8 +229,8 @@ jobs:
       id: spawn/drop_pod
       style: realistic
     renderedHash: b194f0619f9394d6ec200ad23b08c349f0abd1cbb231950d8d4d4d9a4b83d091
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - death/melt:fire:realistic:basic
       - death/melt:poison:realistic:basic
@@ -262,8 +262,8 @@ jobs:
       id: death/melt
       style: realistic
     renderedHash: 29af544fd9f2437a31af152660a0ea9406f54c8c88a19f2edc962cbaca356baa
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - environment_loop/burning_wreck:fire:realistic:idle
     checks:
@@ -294,8 +294,8 @@ jobs:
       id: environment_loop/burning_wreck
       style: realistic
     renderedHash: c5865925ba56351ad66d41958a4ef8cc2070fcbd49d75e608c22a9fd11e14c7d
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: escalated
   - cells:
       - environment_loop/embers:fire:realistic:idle
     checks:
@@ -326,7 +326,7 @@ jobs:
       id: environment_loop/embers
       style: realistic
     renderedHash: ac9d7daa5da993efe6c18a6138114afcfb2c605bfc41ad0b194a58587d5c4f8f
-    rounds: 2
-    state: critic
+    rounds: 3
+    state: passed
 localFilter: on
 style: realistic

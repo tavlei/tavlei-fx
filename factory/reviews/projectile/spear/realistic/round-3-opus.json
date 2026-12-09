@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:20:42.562Z",
+  "critic": "opus",
+  "fxHash": "dc8f912ccf4b80bb7739519c832f87337a77fe6a94367211356ba7293743a048",
+  "key": {
+    "id": "projectile/spear",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/spear",
+    "fixes": [
+      {
+        "change": "Light the impact smoke: brighter top side and darker underside; physical frames 8-10 read as one flat uniform brown mass on dark, and in lightning frames 7-9 the puffs are discrete round cauliflower blobs; use more, smaller, more overlapping and more irregular sprites with noise-eroded edges.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Make the frame-4 flash less symmetric (break up the radial spike ring with fewer, directional streaks along the spear axis) and keep the near-white only on the 1 frame at the tip.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      },
+      {
+        "change": "Thicken and lengthen the spear head/shaft in flight (frames 2-3) so the projectile reads as a spear rather than a thin tracer at gameplay distance.",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clear phases: small launch puff (1), spear with trail (2-3), one-frame white-orange flash at the tip (4), streak sparks and gravity debris (5-7), embedded shaft with smoke column that outlives everything and fades (8-12); light-bg sheet reads well with grey smoke and dark debris (5-10). Main weakness is smoke: physical frames 8-10 look flat and unlit brown, and the lightning element's smoke (7-9) is clumpy round blobs, worse than the default, though its branching arc (5) is good. The frame-4 flash is a fairly symmetric radial starburst and the in-flight spear (2-3) is thin and small.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

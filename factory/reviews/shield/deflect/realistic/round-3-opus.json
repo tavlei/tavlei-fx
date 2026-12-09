@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:20:41.945Z",
+  "critic": "opus",
+  "fxHash": "f97bdde38e205231adc5510e2b0a1d5880d353a01190f89c07377d363306ecfa",
+  "key": {
+    "id": "shield/deflect",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/deflect",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Clear beat: incoming tracer (1), one-frame white contact flash on a faint streaked shield shell (2), sparks jet back up-left as short velocity streaks with debris chips (3-5), then desaturated smoke that lingers and erodes away (6-12), with layers dying at staggered times. Weak spots: the frame-2 flash is a near-clipped white blob that hides the shield shell and almost vanishes on the light sheet, and the smoke reads as clumped cotton-ball puffs that break into separate hard-ish chunks late (light sheet 7-8, 10-12). The lightning element (arcs in 2 and 4, blue-grey smoke 6-12) is on par with physical, not worse.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

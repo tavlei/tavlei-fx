@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:20:41.322Z",
+  "critic": "opus",
+  "fxHash": "9e9efd926fc35b47571e8c0e837e22abc9bf90439c601a896f0739cfba223107",
+  "key": {
+    "id": "aura/rage",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/rage",
+    "fixes": [
+      {
+        "change": "soften the hard flat bottom edge and dark lip of the fire block (frames 1-12) with depth fade / noise erosion and remove the pink-white fringe that shows on the light background (light frames 2, 8, 12)",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "raise smoke upward velocity and size-over-life so puffs rise and thin out instead of hovering as a detached ball above a gap (frames 5-8), and stagger flame bursts so the loop has surges",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "widen the flame base into a ring/column around the target footprint and lower its height so it reads as a rage aura on a character rather than a box-shaped campfire (frames 1-12)",
+        "criterion": "readability",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Fire flipbook is convincing blackbody orange with embers and a red glow (frames 1-4, 9-12), but it reads as a square campfire rather than an aura, with a hard flat base and dark lip in every frame (1-12). Smoke is flat mid-grey cauliflower sprites without a lit top side that hover as a detached clump above a gap (frames 5-8) and wash out on the light sheet, where the flames also show a pink fringe (light 2, 8, 12). No heat haze is visible in any frame (1-12).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}
