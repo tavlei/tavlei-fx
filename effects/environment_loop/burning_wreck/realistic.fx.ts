@@ -102,13 +102,14 @@ type Mesh = { procedural: 'cone'; radiusBottom: number; radiusTop: number; heigh
 const persist = { phase: 'loop' as const, anchor: 'source' as const, loop: true, maxParticles: 2, lifetime: P + STEP, speed: 0, rate: 0,
   bursts: [{ time: 0, count: 1 }], shape: { type: 'point' as const }, space: 'local' as const };
 const grow = (m: Mesh, k: number): Mesh => ({ ...m, radiusBottom: m.radiusBottom * k, radiusTop: m.radiusTop * k, height: m.height * k });
-const piece = (id: string, color: string, mesh: Mesh, rot: [number, number, number]): Emitter[] => [
+/** `rim` scales the firelight on the piece's silhouette (the hull's broad faces catch less of it than the thin spars). */
+const piece = (id: string, color: string, mesh: Mesh, rot: [number, number, number], rim = 1): Emitter[] => [
   {
     ...persist, id, size: 1, rotation3d: rot, textureSheet: FLAT, colorOverLifetime: flat(color),
     render: { mode: 'mesh', mesh, texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none' },
   },
   {
-    ...persist, id: `${id}_rim`, maxParticles: 3, lifetime: RIM, bursts: [0, 1, 2, 3].map((i) => ({ time: i * RIM, count: 1 })), size: 1, rotation3d: rot, textureSheet: FLAT, colorOverLifetime: RIM_FLICKER,
+    ...persist, id: `${id}_rim`, maxParticles: 3, lifetime: RIM, bursts: [0, 1, 2, 3].map((i) => ({ time: i * RIM, count: 1 })), size: 1, rotation3d: rot, textureSheet: FLAT, colorOverLifetime: RIM_FLICKER.map((k) => ({ ...k, a: k.a * rim })),
     render: { mode: 'mesh', mesh: grow(mesh, 1.02), texture: 'disc', blend: 'additive', intensity: 1, cull: 'back', material: 'rim' },
   },
 ];
@@ -126,8 +127,8 @@ const SPAR_B: Mesh = { procedural: 'cone', radiusBottom: 0.06, radiusTop: 0.02, 
 const smoke: Emitter = {
   // Heavy column: large pre-lit plume sprites rising out of the flames, swelling, leaning downwind and thinning out.
   id: 'smoke', phase: 'loop', anchor: 'source', loop: true, maxParticles: 22,
-  lifetime: [2.7, 3.2], speed: [0.03, 0.1], size: [1.4, 1.75], rate: 4.2, bursts: [], rotation: [-25, 25],
-  shape: { type: 'sphere', radius: 0.22 }, space: 'world', velocity: [0.16, 0.44, 0],
+  lifetime: [2.5, 2.9], speed: [0.03, 0.1], size: [1.4, 1.75], rate: 4.2, bursts: [], rotation: [-25, 25],
+  shape: { type: 'sphere', radius: 0.22 }, space: 'world', velocity: [0.16, 0.4, 0],
   noise: { strength: 0.05, frequency: 0.5, scrollSpeed: 0.3, octaves: 1 },
   colorOverLifetime: white([[0, 0], [0.12, 0.9], [0.6, 0.85], [0.88, 0.45], [1, 0]]),
   sizeOverLifetime: [[0, 0.45], [0.4, 1], [1, 1.45]],
@@ -168,6 +169,13 @@ const flicker: [number, number][] = [
 const emitters: Emitter[] = [
   ...prewarm(smoke, 7), smoke,
   {
+    // Underlight: the foot of the column lit from below by the fire, warm plume shapes added over the soot that rise
+    // with it and cool to nothing within about a metre (the lit tops stay the plume's own).
+    ...smoke, id: 'underlight', maxParticles: 8, lifetime: [1.1, 1.4], size: [1.1, 1.35], rate: 4.5, noise: undefined,
+    colorOverLifetime: white([[0, 0], [0.2, 0.55], [0.55, 0.3], [1, 0]]), sizeOverLifetime: [[0, 0.5], [1, 0.9]],
+    render: { mode: 'billboard', texture: PLUME, blend: 'additive', intensity: 1, material: 'underlit', order: 0 },
+  },
+  {
     // Glow: a dull warm glow behind and under the fire, breathing as overlapping patches come and go.
     id: 'glow', phase: 'loop', anchor: 'source', loop: true, maxParticles: 10, lifetime: [1.2, 1.6], speed: 0,
     size: [0.9, 1.1], rate: 4.5, bursts: [{ time: 0, count: 4 }], rotation: [0, 360], shape: { type: 'circle', radius: 0.15 }, space: 'local',
@@ -178,13 +186,19 @@ const emitters: Emitter[] = [
   ...piece('spar_b', '#2a2320', SPAR_B, [-18, 40, -52]),
   {
     // Flames (prewarm): full copies on the first frame, fading out at staggered times as the loop copies take over.
-    ...flames, id: 'flames_pre', loop: false, maxParticles: 14, rate: 0, bursts: [{ time: 0, count: 8 }],
+    ...flames, id: 'flames_pre', loop: false, shape: { type: 'sphere', radius: 0.2 }, // tighter: visible from birth, so none start under the hull
+    maxParticles: 14, rate: 0, bursts: [{ time: 0, count: 8 }],
     lifetime: [0.2, 1.2], colorOverLifetime: white([[0, 0.85], [0.6, 0.85], [1, 0]]), sizeOverLifetime: [[0, 1], [1, 0.7]],
   },
   flames,
   // The hull draws over the flames' feet, so they lick up from behind its broken top edge.
-  ...piece('hull', '#2e2622', HULL, [186, 25, -8]),
-  ...piece('hull_b', '#28211e', HULL_B, [172, -30, 16]),
+  ...piece('hull', '#1a1513', HULL, [186, 25, -8], 0.5),
+  ...piece('hull_b', '#161210', HULL_B, [172, -30, 16], 0.5),
+  {
+    // Char: a see-through noise shell a hair over the main hull, so its faces carry darker burnt patches.
+    ...persist, id: 'hull_char', size: 1, rotation3d: [186, 25, -8], colorOverLifetime: flat('#050404', 0.85),
+    render: { mode: 'mesh', mesh: grow(HULL, 1.01), texture: 'noise', blend: 'alpha', intensity: 1, cull: 'back' },
+  },
   {
     // Heat haze: a subtle shimmer over the flame tips and the foot of the column.
     id: 'haze', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6, lifetime: 1.6, speed: 0, size: 1.7,
@@ -212,11 +226,13 @@ export default defineEffect({
   elements: { fire: { gradients: {} } },
   materials: {
     clip: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
+    // Underlight: plume brightness -> warm firelight (black adds nothing).
+    underlit: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: [{ t: 0, color: '#000000', a: 1 }, { t: 0.4, color: '#3a1608', a: 1 }, { t: 1, color: '#9a4a1e', a: 1 }] }, { node: 'soft', distance: 0.3 }] },
     plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
     // Fire-lit rim: only the silhouette edges catch the glow.
     rim: { nodes: [{ node: 'fresnel', power: 3, bias: 0 }] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.02, scale: 3, scroll: [0, 0.8], source: 'noise' }] },
   },
   emitters,
-  lights: [{ id: 'flicker', anchor: 'source', phase: 'loop', color: '#d8a070', intensity: flicker, range: 1.15 }],
+  lights: [{ id: 'flicker', anchor: 'source', phase: 'loop', color: '#d8a070', intensity: flicker, range: 0.85 }],
 });
