@@ -71,12 +71,12 @@ const RUNES: [number, number, number, string, number][] = [
 /** Per rune: [rotation jitter (deg), heat (peak alpha of the hot line)]: uneven, never stamped copies. */
 const RUNE_VAR: [number, number][] = [[-14, 1], [19, 0.72], [-4, 0.9], [27, 0.62], [-22, 0.82]];
 /** Fire: spots along the band where flame tongues catch [angle (deg), rate (/s), first burst (s into hold)]. */
-const LICKS: [number, number, number][] = [[48, 1.6, 0.05], [134, 1.1, 0.3], [205, 1.4, 0.15], [272, 0.9, 0.45], [338, 1.3, 0.25]];
+const LICKS: [number, number, number][] = [[48, 1.6, 0.05], [134, 2.3, 0.0], [205, 1.4, 0.15], [272, 0.9, 0.45], [338, 1.3, 0.25]];
 
 const look = (el: 'fire' | 'ice'): Record<string, Gradient> => {
   const p = RAMPS[el];
   const fire = el === 'fire';
-  const char = fire ? '#1c120c' : '#16222c';
+  const char = fire ? '#2a1810' : '#1a2a36';
   const life = END - 0.02;
   const k = (t: number) => t / life;
   const runeLife = (t0: number) => END - 0.12 - (LOCK + t0 + CARRY);
@@ -112,9 +112,9 @@ const look = (el: 'fire' | 'ice'): Record<string, Gradient> => {
     // Hold: fire tongues along the band (the clip carries the shading on its blackbody ramp).
     flames: hideIf(fire, g([[0, '#ffffff', 0], [0.2, '#ffffff', 0.9], [0.7, '#ffffff', 0.7], [1, '#ffffff', 0]])),
     // Smoke: soot rising (fire, white tint on the soot ramp) or cold slate vapour creeping (ice, a cool tint).
-    soot_a: hideIf(fire, g([[0, '#ffffff', 0], [0.22, '#ffffff', 0.55], [0.6, '#ffffff', 0.42], [1, '#ffffff', 0]])),
-    soot_b: hideIf(fire, g([[0, '#ffffff', 0], [0.22, '#ffffff', 0.5], [0.6, '#ffffff', 0.38], [1, '#ffffff', 0]])),
-    vapour: hideIf(!fire, g([[0, '#ffffff', 0], [0.15, '#ffffff', 0.5], [0.6, '#ffffff', 0.38], [1, '#ffffff', 0]])),
+    soot_a: hideIf(fire, g([[0, '#ffffff', 0], [0.15, '#ffffff', 0.3], [0.45, '#ffffff', 0.5], [0.75, '#ffffff', 0.32], [1, '#ffffff', 0]])),
+    soot_b: hideIf(fire, g([[0, '#ffffff', 0], [0.15, '#ffffff', 0.25], [0.45, '#ffffff', 0.45], [0.75, '#ffffff', 0.28], [1, '#ffffff', 0]])),
+    vapour: hideIf(!fire, g([[0, '#ffffff', 0], [0.15, '#ffffff', 0.22], [0.45, '#ffffff', 0.4], [0.75, '#ffffff', 0.26], [1, '#ffffff', 0]])),
   };
   RUNES.forEach(([, , , , t0], i) => {
     const L = runeLife(t0);
@@ -124,7 +124,7 @@ const look = (el: 'fire' | 'ice'): Record<string, Gradient> => {
     out[`rune${i}`] = g([[0, '#ffffff', 0], [r(0.04), '#ffffff', h], [r(0.25), p[3], 0.9 * h], [r(0.5 + 0.09 * i), p[2], 0.5 * h],
       [r(0.75 + 0.06 * i), p[3], 0.85 * h], [r(1.2), p[2], 0.45 * h], [r(1.9 - 0.1 * i), p[3], 0.7 * h], [1, p[1], 0]]);
     // The charred mark the rune leaves: dark, eroded, there from the burn-in to the end.
-    out[`char${i}`] = g([[0, char, 0], [r(0.06), char, 0.92], [r(1.5), char, 0.8], [1, char, 0]]);
+    out[`char${i}`] = g([[0, char, 0], [r(0.06), char, 0.72], [r(1.5), char, 0.6], [1, char, 0]]);
     out[`glow${i}`] = g([[0, p[4], 0], [r(0.04), p[4], 0.45], [r(0.3), p[3], 0.18], [r(0.9), p[2], 0.15], [r(1.3), p[3], 0.19], [r(OUT - LOCK - t0), p[2], 0.12], [1, p[1], 0]]);
   });
   RUNES.forEach((_, i) => (out[`seed${i}`] = none));
@@ -148,16 +148,16 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   { ...one(0), id: 'bleed', phase: 'anticipation', lifetime: END - 0.02, size: 2.1, rotation: 15, space: 'world',
     sizeOverLifetime: [[0, 1.3], [LOCK / END, 1], [1, 0.9]], render: bleedRender },
   // ---- smoke (behind the marks): soot columns (fire) or cold vapour (ice) off the band ----
+  // Sub-emitted by the one flame spot at the back of the band (lick1): every tongue that catches there feeds a puff
+  // into the same rising, leaning column (soot for fire, cold vapour for ice), so it reads as one column fed by fire.
   ...(['soot_a', 'soot_b', 'vapour'] as const).map((id): Omit<Emitter, 'colorOverLifetime'> => {
     const ice = id === 'vapour';
     const b = id.endsWith('_b');
     return {
-      ...at, id, phase: 'impact', maxParticles: 7,
-      bursts: ice ? [{ time: 0.05, count: 2 }, { time: 0.35, count: 1 }, { time: 0.8, count: 1 }, { time: 1.25, count: 1 }, { time: 1.7, count: 1 }, { time: 2.1, count: 1 }]
-        : b ? [{ time: 0.3, count: 1 }, { time: 0.95, count: 1 }, { time: 1.6, count: 1 }] : [{ time: 0.08, count: 1 }, { time: 0.6, count: 1 }, { time: 1.25, count: 1 }, { time: 1.85, count: 1 }],
-      lifetime: ice ? [2.0, 2.4] : [2.1, 2.5], speed: ice ? [0.15, 0.3] : [0.04, 0.1], size: ice ? [1.0, 1.3] : [1.15, 1.5], rotation: [-8, 8],
-      shape: { type: 'circle', radius: R * 0.8 }, space: 'world', velocity: ice ? [0.14, 0.1, 0] : [0.12, 0.26, 0],
-      sizeOverLifetime: [[0, 0.4], [0.45, 1], [1, 1.4]],
+      ...at, id, sub: true, maxParticles: 9, bursts: [{ time: 0, count: 1 }],
+      lifetime: ice ? [2.0, 2.4] : [1.9, 2.3], speed: 0, size: ice ? [0.9, 1.15] : b ? [0.85, 1.05] : [0.65, 0.85], rotation: [-8, 8],
+      shape: { type: 'sphere', radius: 0.08 }, space: 'world', velocity: ice ? [0.07, 0.14, 0] : [0.06, 0.4, 0],
+      sizeOverLifetime: [[0, 0.35], [0.4, 0.9], [1, 1.5]],
       textureSheet: { cols: 8, rows: 8, frames: 56, mode: 'lifetime', cycles: 1 },
       render: { mode: 'billboard', texture: b ? COLUMN_B : COLUMN_A, blend: 'alpha', intensity: 1, material: ice ? 'vapour' : 'smoke', order: -1 },
     };
@@ -166,7 +166,9 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // overlapping into knots, never one clean ring (each mesh emitter is its own draw call) ----
   ...([['arcs', 18, 1.08, 0.34, 205], ['arcs_b', 197, 1.0, 0.2, 152]] as const).map(([id, yaw, r, w, arc]): Omit<Emitter, 'colorOverLifetime'> => ({
     ...one(0), id, phase: 'anticipation', lifetime: END - 0.02, size: 1, space: 'local', rotation3d: [0, yaw, 0],
-    sizeOverLifetime: [[0, id === 'arcs' ? 1.5 : 1.62], [0.08, 1.4], [0.15, 1.22], [(LOCK - 0.04) / END, 1.02], [LOCK / END, 0.98], [(LOCK + 0.1) / END, 1.01], [1, 0.97]],
+    sizeOverLifetime: id === 'arcs'
+      ? [[0, 1.5], [0.06, 1.22], [0.13, 1.1], [(LOCK - 0.04) / END, 1.02], [LOCK / END, 0.98], [(LOCK + 0.1) / END, 1.01], [1, 0.97]]
+      : [[0, 1.66], [0.08, 1.58], [0.15, 1.38], [(LOCK - 0.04) / END, 1.04], [LOCK / END, 0.97], [(LOCK + 0.1) / END, 1.0], [1, 0.96]],
     render: {
       mode: 'mesh', mesh: { procedural: 'crescent', radius: R * r, width: w, arc, segments: 64 },
       texture: 'soft_circle', blend: 'alpha', intensity: 1, cull: 'none', material: 'band',
@@ -194,16 +196,19 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   ...RUNES.map(([deg, , size, name, t0], i): Omit<Emitter, 'colorOverLifetime'> => ({
     ...one(0), sub: true, id: `rune${i}`, lifetime: END - 0.12 - (LOCK + t0 + CARRY), size, rotation: 90 - deg + RUNE_VAR[i]![0],
     space: 'world', sizeOverLifetime: [[0, 1.2], [0.05, 1], [1, 0.97]],
-    render: { mode: 'horizontal', texture: rune(name, 'core'), blend: 'alpha', intensity: 1.4, material: 'glyph' },
+    render: { mode: 'horizontal', texture: rune(name, 'core'), blend: 'alpha', intensity: 1, material: 'glyph' },
   })),
   // ---- fire: flame tongues catching at uneven spots along the band ----
   ...LICKS.map(([deg, rate, t0], i): Omit<Emitter, 'colorOverLifetime'> => {
     const a = (deg * Math.PI) / 180;
     return {
-      ...at, id: `lick${i}`, phase: 'hold', loop: false, rate, bursts: [{ time: t0, count: 1 }], speed: 0, maxParticles: 4,
+      ...at, id: `lick${i}`, phase: 'hold', loop: false, rate, bursts: [{ time: t0, count: 1 }], speed: 0, maxParticles: 6,
       shape: { type: 'point' }, lifetime: CARRY, size: 0.01, space: 'world',
       velocity: carry([Math.cos(a) * R * 0.97, 0.02, -Math.sin(a) * R * 0.97], CARRY),
-      subEmitters: [{ trigger: 'death', emitter: 'flames' }], render: bleedRender,
+      subEmitters: i === 1
+        ? [{ trigger: 'death', emitter: 'flames' }, { trigger: 'death', emitter: 'soot_a' }, { trigger: 'death', emitter: 'soot_b' }, { trigger: 'death', emitter: 'vapour' }]
+        : [{ trigger: 'death', emitter: 'flames' }],
+      render: bleedRender,
     };
   }),
   {
@@ -267,9 +272,9 @@ const ELEMENTS = { fire: look('fire'), ice: look('ice') };
 /** Torch clip brightness -> desaturated blackbody (defensive: muted). */
 const BLACKBODY = g([[0, '#1a0504', 1], [0.3, '#4e1006', 1], [0.48, '#8e220a', 1], [0.6, '#c84212', 1], [0.68, '#ea7a1e', 1], [0.75, '#fbb446', 1], [0.81, '#ffe2a0', 1], [1, '#fff8ec', 1]]);
 /** Column brightness -> soot greys (dark; never pale). */
-const SOOT = g([[0, '#2a1c16', 1], [0.3, '#3a322e', 1], [0.6, '#5e5650', 1], [1, '#9a8f88', 1]]);
+const SOOT = g([[0, '#2a1a12', 1], [0.3, '#383028', 1], [0.6, '#6a605a', 1], [0.85, '#9e938a', 1], [1, '#c2b6aa', 1]]);
 /** The same for cold vapour (ice): slate blue-grey, never pale. */
-const COLD = g([[0, '#1a2632', 1], [0.3, '#2e3e4c', 1], [0.6, '#4e6272', 1], [1, '#8aa0b2', 1]]);
+const COLD = g([[0, '#18222c', 1], [0.3, '#2c3a46', 1], [0.6, '#56697a', 1], [0.85, '#8a9eae', 1], [1, '#b4c4d0', 1]]);
 
 export default defineEffect({
   id: 'magic_circle/seal',
@@ -290,10 +295,10 @@ export default defineEffect({
   materials: {
     // Band: the soft crescents warped and mottled hot and dim, charring away at their low patches over the life.
     band: { nodes: [
-      { node: 'distortion', strength: 0.28, scale: 1.5, scroll: [0.05, 0.1] },
-      { node: 'noise', scale: 1.9, scroll: [0.06, 0.1], octaves: 3, seed: 11 },
+      { node: 'distortion', strength: 0.5, scale: 2.4, scroll: [0.05, 0.1] },
+      { node: 'noise', scale: 2.8, scroll: [0.06, 0.1], octaves: 4, seed: 11 },
       { node: 'ramp', input: 'mask', gradient: 'element' },
-      { node: 'dissolve', from: 0.3, to: 0.6, edge: 0.2, edgeColor: '#1a0f0a' },
+      { node: 'dissolve', from: 0.3, to: 0.6, edge: 0.3, edgeColor: '#3a1608' },
     ] },
     // Glyph: the rune strokes warped as if burned by hand, mottled hot and dim, charring at broken edges.
     glyph: { nodes: [
@@ -304,9 +309,10 @@ export default defineEffect({
     ] },
     // Char: the rune's fat outline as a scorched mark, warped and eaten by noise into a ragged smudge.
     char: { nodes: [
-      { node: 'distortion', strength: 0.09, scale: 1.8, scroll: [0, 0] },
-      { node: 'noise', scale: 1.6, scroll: [0.01, 0.01], octaves: 3, seed: 8 },
-      { node: 'dissolve', from: 0.22, to: 0.42, edge: 0.25, edgeColor: '#000000' },
+      { node: 'distortion', strength: 0.14, scale: 2.2, scroll: [0, 0] },
+      { node: 'noise', scale: 2.2, scroll: [0.01, 0.01], octaves: 4, seed: 8 },
+      { node: 'dissolve', from: 0.3, to: 0.5, edge: 0.35, edgeColor: '#000000' },
+      { node: 'soft', distance: 0.15 },
     ] },
     // Ground glow: warped and mottled, fading to nothing at its low patches (no clean disc).
     glow: { nodes: [
