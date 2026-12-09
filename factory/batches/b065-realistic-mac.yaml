@@ -1,0 +1,86 @@
+v: 1
+batch: b065-realistic-mac
+branch: fx/b065-realistic-mac
+created: 2026-12-09T13:45:03.289Z
+jobs:
+  - cells:
+      - environment_loop/lava_flow:fire:realistic:idle
+    key:
+      id: environment_loop/lava_flow
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - smoke_cloud/signal:fire:realistic:basic
+      - smoke_cloud/signal:neutral:realistic:basic
+    key:
+      id: smoke_cloud/signal
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - muzzle/laser:fire:realistic:basic
+      - muzzle/laser:lightning:realistic:basic
+    key:
+      id: muzzle/laser
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - muzzle/bow:physical:realistic:basic
+      - muzzle/bow:wind:realistic:basic
+    key:
+      id: muzzle/bow
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - magic_circle/ritual:fire:realistic:defensive
+      - magic_circle/ritual:nature:realistic:defensive
+    key:
+      id: magic_circle/ritual
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - magic_circle/seal:fire:realistic:defensive
+      - magic_circle/seal:ice:realistic:defensive
+    key:
+      id: magic_circle/seal
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - aura/halo:fire:realistic:defensive
+      - aura/halo:lightning:realistic:defensive
+    key:
+      id: aura/halo
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - aura/runes:fire:realistic:defensive
+      - aura/runes:ice:realistic:defensive
+    key:
+      id: aura/runes
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - death/disintegrate:fire:realistic:basic
+      - death/disintegrate:lightning:realistic:basic
+    key:
+      id: death/disintegrate
+      style: realistic
+    rounds: 0
+    state: briefed
+  - cells:
+      - environment_loop/glyphs:fire:realistic:idle
+      - environment_loop/glyphs:ice:realistic:idle
+    key:
+      id: environment_loop/glyphs
+      style: realistic
+    rounds: 0
+    state: briefed
+localFilter: on
+style: realistic
