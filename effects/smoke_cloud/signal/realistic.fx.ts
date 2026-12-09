@@ -21,8 +21,9 @@ const COL_A = { file: 'textures/procedural/smoke_column_a.png' } as const;
 const COL_B = { file: 'textures/procedural/smoke_column_b.png' } as const;
 const FLAME = { file: 'textures/flipbooks/k6lite/fire_torch_a_s702.png' } as const;
 
-/** Column brightness -> muted signal red: dark maroon undersides, brick body, dull orange-red lit tops (never pale). */
-const RED_SMOKE: Gradient = g([[0, '#3a120c', 1], [0.35, '#5c2015', 1], [0.7, '#8c351e', 1], [1, '#ae5632', 1]]);
+/** Column brightness -> signal red as a value ramp: near-black maroon-brown cores and undersides, deep brown-red,
+ * brick body, warm light tops (the lit side carries most of the hue; low saturation overall). */
+const RED_SMOKE: Gradient = g([[0, '#261009', 1], [0.25, '#401a10', 1], [0.5, '#562419', 1], [0.75, '#86402a', 1], [0.92, '#b06a4c', 1], [1, '#c88a6c', 1]]);
 /** Column brightness -> slate signal smoke: dark blue-grey undersides, mid slate body, light grey tops (never white). */
 const GREY_SMOKE: Gradient = g([[0, '#1a1c20', 1], [0.35, '#363940', 1], [0.7, '#5c6068', 1], [1, '#80848c', 1]]);
 /** Flame brightness -> desaturated blackbody: soot edge, deep red, orange, pale yellow, white-yellow core. */
@@ -30,8 +31,10 @@ const BLACKBODY: Gradient = g([[0, '#2a1a14', 1], [0.12, '#5a2412', 1], [0.28, '
 
 // Timing (s).
 const T_POP = 0.3;
-const T_POUR_END = 2.9;
-const END = 5.2;
+const T_POUR_END = 2.6;
+/** After the full pour the canister sputters on: thinner, weaker puffs until T_TAPER_END. */
+const T_TAPER_END = 4.2;
+const END = 6.4;
 
 /** Canister: an open olive tin standing on the ground (cone mesh: side surface along +Y from the ground). */
 const CAN = { procedural: 'cone' as const, radiusBottom: 0.075, radiusTop: 0.07, height: 0.24, segments: 10 };
@@ -45,6 +48,8 @@ const look = (el: 'fire' | 'neutral'): Record<string, Gradient> => {
   const fire = el === 'fire';
   // Column alpha: in fast, dense while it climbs, thinning out; zero before the clip's last frame.
   const col = w([[0, 0], [0.04, 0], [0.12, 0.92], [0.5, 0.9], [0.72, 0.72], [0.88, 0], [1, 0]]);
+  // Taper: the sputtering end of the pour, thinner and weaker, thinning into wisps.
+  const tail = w([[0, 0], [0.04, 0], [0.11, 0.65], [0.5, 0.5], [0.72, 0.3], [0.88, 0], [1, 0]]);
   return {
     stain: g([[0, '#161210', 0], [0.06, '#161210', fire ? 0.6 : 0.4], [0.85, '#1a1614', fire ? 0.55 : 0.35], [1, '#1a1614', 0]]),
     can: g([[0, '#4c5242', 1], [0.94, '#4c5242', 1], [1, '#4c5242', 0]]),
@@ -56,6 +61,13 @@ const look = (el: 'fire' | 'neutral'): Record<string, Gradient> => {
     col_rb: only(fire, col),
     col_ga: only(!fire, col),
     col_gb: only(!fire, col),
+    tail_ra: only(fire, tail),
+    tail_rb: only(fire, tail),
+    tail_ga: only(!fire, tail),
+    tail_gb: only(!fire, tail),
+    core: fire
+      ? g([[0, '#fff8e8', 0], [0.55, '#fff8e8', 0], [0.62, '#fff8e8', 1], [0.8, '#ffd890', 0.9], [1, '#e8903e', 0]])
+      : g([[0, '#ffffff', 0], [0.55, '#ffffff', 0], [0.62, '#ffffff', 1], [0.8, '#e8ecf4', 0.9], [1, '#a8b0bc', 0]]),
     flame: only(fire, w([[0, 0], [0.25, 0], [0.35, 0.95], [0.7, 0.85], [1, 0]])),
     sparks: fire
       ? g([[0, '#fff2c8', 1], [0.15, '#ffb23a', 1], [0.55, '#c0461a', 0.95], [1, '#5a1a0c', 0]])
@@ -67,13 +79,19 @@ const ELEMENTS = { fire: look('fire'), neutral: look('neutral') };
 
 /** The column: pre-lit smoke columns shot out of the nozzle, slowing as they climb, swelling and leaning downwind. */
 const column = (id: string, tex: typeof COL_A, material: string, rate: number, gush: number, t0: number): Emitter => ({
-  id, phase: 'hold', anchor: 'source', loop: true, maxParticles: 14,
-  lifetime: [2.4, 2.8], speed: [0.03, 0.1], size: [1.05, 1.3], rate, bursts: [{ time: t0, count: gush }], rotation: [-8, 8],
+  id, phase: 'hold', anchor: 'source', loop: true, maxParticles: 16,
+  lifetime: [2.8, 3.3], speed: [0.03, 0.1], size: [1.05, 1.3], rate, bursts: [{ time: t0, count: gush }], rotation: [-8, 8],
   shape: { type: 'sphere', radius: 0.06 }, space: 'world', velocity: [0.22, 0.85, 0.02], gravity: 0.12,
   noise: { strength: 0.08, frequency: 0.5, scrollSpeed: 0.3, octaves: 1 },
   colorOverLifetime: [], sizeOverLifetime: [[0, 0.8], [0.5, 1.05], [1, 1.3]],
   textureSheet: SHEET,
   render: { mode: 'billboard', texture: tex, blend: 'alpha', intensity: 1, material, order: -1 },
+});
+/** Taper: the same columns, thinner and smaller, at a low rate after the full pour, so the plume thins into wisps and
+ * stays rooted to the tin instead of detaching as one blob. Same texture, material and order: batches with the column. */
+const tail = (id: string, tex: typeof COL_A, material: string, rate: number): Emitter => ({
+  ...column(id, tex, material, rate, 1, 0.1), phase: 'linger', maxParticles: 10, lifetime: [2.4, 2.8], size: [0.75, 1.0],
+  velocity: [0.24, 0.95, 0.02], noise: { strength: 0.14, frequency: 0.6, scrollSpeed: 0.4, octaves: 2 },
 });
 const emitters: Emitter[] = [
   {
@@ -88,6 +106,10 @@ const emitters: Emitter[] = [
   column('col_ga', COL_A, 'grey', 2.6, 1, 0),
   column('col_rb', COL_B, 'red', 2.4, 1, 0.12),
   column('col_gb', COL_B, 'grey', 2.4, 1, 0.12),
+  tail('tail_ra', COL_A, 'red', 2.0),
+  tail('tail_ga', COL_A, 'grey', 2.0),
+  tail('tail_rb', COL_B, 'red', 1.7),
+  tail('tail_gb', COL_B, 'grey', 1.7),
   {
     // Flare (fire): small flames of the fire loop licking up out of the nozzle, copies of different size and frame.
     id: 'flame', phase: 'hold', anchor: 'source', loop: true, maxParticles: 12,
@@ -100,11 +122,20 @@ const emitters: Emitter[] = [
   {
     // Sparks: a hiss off the pop and a thin jet out of the nozzle while it pours, arcing over and falling.
     id: 'sparks', phase: 'hold', anchor: 'source', loop: true, maxParticles: 40,
-    lifetime: [0.35, 0.6], speed: [0.4, 0.9], size: [0.04, 0.06], rate: 14, bursts: [{ time: 0, count: 10 }],
-    shape: { type: 'cone', angle: 18, radius: 0.02 }, space: 'world', velocity: [0.15, 1.9, 0], gravity: 6,
+    lifetime: [0.4, 0.7], speed: [0.2, 0.6], size: [0.05, 0.08], rate: 22, bursts: [{ time: 0, count: 14 }],
+    shape: { type: 'sphere', radius: 0.02 }, space: 'world', velocity: [0.2, 2.3, 0], gravity: 6,
     collision: { plane: 'ground', bounce: 0.3, dampen: 0.5, lifetimeLoss: 0.4 },
     colorOverLifetime: [], sizeOverLifetime: [[0, 1], [1, 0.5]],
-    render: { mode: 'stretched', stretch: 0.07, texture: 'spark', blend: 'alpha', intensity: 1.3 },
+    render: { mode: 'stretched', stretch: 0.09, texture: 'spark', blend: 'alpha', intensity: 1.3 },
+  },
+  {
+    // Flare core: the burning composition at the nozzle, a small sputtering near-white point. Each sprite is shot up out
+    // of the tin and only shows over its last part, so it flickers just above the rim, never inside the tin.
+    id: 'core', phase: 'hold', anchor: 'source', loop: true, maxParticles: 16,
+    lifetime: [0.12, 0.16], speed: 0, size: [0.09, 0.15], rate: 60, bursts: [{ time: 0, count: 4 }], rotation: [0, 360],
+    shape: { type: 'point' }, space: 'world', velocity: [0.03, 2.0, 0],
+    colorOverLifetime: [], sizeOverLifetime: [[0, 1], [0.7, 1], [1, 0.4]],
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.4 },
   },
   {
     // Canister: olive tin, on screen from the first frame to the last.
@@ -147,7 +178,8 @@ export default defineEffect({
   phases: [
     { name: 'anticipation', start: 0, end: T_POP },
     { name: 'hold', start: T_POP, end: T_POUR_END },
-    { name: 'dissipation', start: T_POUR_END, end: END },
+    { name: 'linger', start: T_POUR_END, end: T_TAPER_END },
+    { name: 'dissipation', start: T_TAPER_END, end: END },
   ],
   motion: { kind: 'none' },
   defaultElement: 'fire',
