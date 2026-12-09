@@ -1299,12 +1299,12 @@
         "mode": "billboard",
         "order": -1,
         "texture": {
-          "file": "textures/procedural/smoke_plume.png"
+          "file": "textures/procedural/smoke_column_a.png"
         }
       },
       "rotation": [
-        -25,
-        25
+        -8,
+        8
       ],
       "shape": {
         "radius": 0.35,
@@ -1409,12 +1409,12 @@
         "mode": "billboard",
         "order": -1,
         "texture": {
-          "file": "textures/procedural/smoke_plume.png"
+          "file": "textures/procedural/smoke_column_a.png"
         }
       },
       "rotation": [
-        -25,
-        25
+        -8,
+        8
       ],
       "shape": {
         "radius": 0.35,

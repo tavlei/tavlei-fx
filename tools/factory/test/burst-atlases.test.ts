@@ -10,9 +10,9 @@ import { describe, expect, it } from 'vitest';
 
 const root = join(import.meta.dirname, '../../..');
 const DIR = 'textures/procedural';
-const NAMES = ['fireball_burst', 'smoke_plume', 'debris_burst', 'smoke_billow', 'smoke_wisp', 'dust_kick'] as const;
+const NAMES = ['fireball_burst', 'smoke_plume', 'debris_burst', 'smoke_billow', 'smoke_wisp', 'dust_kick', 'smoke_column_a', 'smoke_column_b'] as const;
 /** Smoke v2: built to fix the critic's recurring smoke faults (cauliflower puffs, flat unlit smoke, dark scribbles, hard holes). */
-const SMOKE_V2 = ['smoke_billow', 'smoke_wisp', 'dust_kick'] as const;
+const SMOKE_V2 = ['smoke_billow', 'smoke_wisp', 'dust_kick', 'smoke_column_a', 'smoke_column_b'] as const;
 const GRID = 8;
 /** Clear border per cell, as a share of the cell size (the brief asked for at least 10 %). */
 const PAD = 0.1;
@@ -267,6 +267,17 @@ describe('smoke v2 atlases fix the critic smoke faults', () => {
     expect(peakAt).toBeGreaterThan(10);
     expect(peakAt).toBeLessThan(56);
   });
+  for (const name of ['smoke_column_a', 'smoke_column_b'] as const)
+    it(`${name}: a lobed column, taller than wide, that fills more of the cell than the old plume (peak cover > 1.15x)`, () => {
+      const im = load(name), old = frameStats(load('smoke_plume'), GRID);
+      for (const f of [28, 36, 44]) {
+        const s = shape(cellOf(im, GRID, f));
+        if (f >= 36) expect(s.wobble, `frame ${f}`).toBeGreaterThan(0.1); // the young column is compact; its lobes show later
+        expect(s.aspect, `frame ${f}`).toBeLessThan(0.9);
+      }
+      const peak = (st: { cover: number }[]) => Math.max(...st.map((x) => x.cover));
+      expect(peak(frameStats(im, GRID))).toBeGreaterThan(peak(old) * 1.15);
+    });
   it('smoke_wisp: a long thin jet along +x (much wider than tall)', () => {
     const im = load('smoke_wisp');
     for (const f of [12, 20, 28]) expect(shape(cellOf(im, GRID, f)).aspect, `frame ${f}`).toBeGreaterThan(2);

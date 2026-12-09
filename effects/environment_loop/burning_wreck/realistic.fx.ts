@@ -3,7 +3,7 @@
 // fire-lit rim (a fresnel shell a hair larger than each piece). Flames from a generated steady fire loop (Kandinsky
 // 6 Lite video, recut as a seamless loop -> 8x8 flipbook, textures/flipbooks/k6lite/fire_torch_a_s702.png) lick
 // up from behind its broken top edge, the clip's brightness mapped to a desaturated blackbody ramp (idle: muted); copies differ in size, lean and
-// frame. Out of them climbs a column of the pre-lit procedural plume (textures/procedural/smoke_plume.png, each sprite
+// frame. Out of them climbs a column of the pre-lit procedural plume (textures/procedural/smoke_column_b.png, each sprite
 // plays the clip once over its life: lit tops, shaded undersides) mapped to dark soot, growing, leaning downwind and
 // thinning out over seconds. Embers rise and wink out, a dull glow sits under the fire, a large heat haze quad shimmers
 // over it, and the firelight flickers on the wreck's rim and in a soft desaturated light. Seamless loop: the whole effect is
@@ -17,7 +17,7 @@ import type { Curve, Emitter, Gradient } from '../../../spec/src/fxir';
 const white = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
 const flat = (color: string, a = 1): Gradient => [{ t: 0, color, a }, { t: 1, color, a }];
 const FLAME = { file: 'textures/flipbooks/k6lite/fire_torch_a_s702.png' } as const;
-const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
+const PLUME = { file: 'textures/procedural/smoke_column_b.png' } as const;
 /** The fire atlas: 64 frames at 28.981 fps (its provenance). */
 const FPS = 28.981;
 const CLIP = 64 / FPS;

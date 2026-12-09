@@ -41,7 +41,7 @@ EXTENT = 0.8  # content stays inside |x|,|y| < EXTENT of the half-cell: a clear 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "textures" / "procedural"
 SCRIPT = "tools/textures/procedural/burst_atlases.py"
-NAMES = ("fireball_burst", "smoke_plume", "debris_burst", "smoke_billow", "smoke_wisp", "dust_kick")
+NAMES = ("fireball_burst", "smoke_plume", "debris_burst", "smoke_billow", "smoke_wisp", "dust_kick", "smoke_column_a", "smoke_column_b")
 SEEDS = {
     "fireball_burst": 901,
     "smoke_plume": 902,
@@ -49,7 +49,10 @@ SEEDS = {
     "smoke_billow": 904,
     "smoke_wisp": 905,
     "dust_kick": 906,
+    "smoke_column_a": 907,
+    "smoke_column_b": 908,
 }
+DATES = {"smoke_column_a": "2026-12-09", "smoke_column_b": "2026-12-09"}
 
 # --------------------------------------------------------------------------------------------- noise
 
@@ -597,6 +600,80 @@ def dust_frame(i: int):
     return c, a
 
 
+# --------------------------------------------------------------------------------------------- smoke_column (v3)
+
+
+def column_lobes(seed: int):
+    """Lobes of the column, in units of the mass scale: a base body, then lobes of very different sizes stacked mostly
+    upward (the mass is taller than wide), with birth times so the top keeps swelling after the base has formed."""
+    rng = np.random.default_rng(seed)
+    # A wide base and a wide middle, so every seed reads as a column of smoke and not a thin snake.
+    lobes = [dict(o=(0.0, 0.0, 0.0), r=0.58, t0=0.0), dict(o=(0.0, 0.8, 0.0), r=0.5, t0=0.12)]
+    for k in range(12):
+        ang = rng.uniform(0, 2 * math.pi)
+        d = rng.uniform(0.25, 0.65)
+        up = rng.uniform(0.0, 2.0) ** 1.1
+        o = (d * math.cos(ang), up, d * math.sin(ang) * 0.6)
+        r = float(np.clip(rng.lognormal(math.log(0.27), 0.5), 0.09, 0.5))
+        lobes.append(dict(o=o, r=r, t0=float(np.clip(0.04 + 0.45 * up / 2.2 + rng.uniform(-0.08, 0.08), 0, 0.6))))
+    w = np.array([lb["r"] ** 3 for lb in lobes])
+    mx = float((w * np.array([lb["o"][0] for lb in lobes])).sum() / w.sum())
+    mz = float((w * np.array([lb["o"][2] for lb in lobes])).sum() / w.sum())
+    # Cap the height of the stack (top of the highest lobe), so no seed climbs out of the cell.
+    top = max(lb["o"][1] + 1.3 * lb["r"] for lb in lobes)
+    s = min(1.0, 1.9 / top)
+    for lb in lobes:
+        lb["o"] = (lb["o"][0] - mx, lb["o"][1] * s, lb["o"][2] - mz)
+    lean = float(rng.choice([-1, 1]) * rng.uniform(0.18, 0.3))
+    return lobes, lean
+
+
+def column_frame(i: int, name: str):
+    """A rising smoke column: lobes of very different sizes swell from a dense base and climb, the top shears to one
+    side, a strong self-shadow gives a lit top and a dark underside, and late the edges tear into wisps and thin out
+    (no holes, no specks). The mass fills most of the cell, so a sprite is mostly smoke, not empty border."""
+    tau = i / (FRAMES - 1)
+    seed = SEEDS[name]
+    nw = Noise(seed)
+    x, y, z = grid()
+    G = 0.17 + 0.25 * (1 - math.exp(-tau / 0.3)) + 0.05 * tau  # the mass scale (half-cell units)
+    cy = -0.4 + 0.08 * (1 - math.exp(-tau / 0.4))  # the base climbs a little
+    lobes, lean = column_lobes(seed)
+    shear = lean * (0.35 + 0.65 * tau)
+    amp = G * (0.18 + 0.5 * tau**1.3)  # the warp grows: the late column is torn into wisps
+    bound = (y > cy - G * 1.5 - amp - 0.08) & (np.abs(z) < 0.85)
+    xa, ya, za = x[bound], y[bound], z[bound]
+    px, py, pz = warp(nw, xa, ya, za, tau, 0.3, amp)
+    sd = np.full(xa.shape, -1.0, np.float32)
+    for lb in lobes:
+        grow = smoothstep(lb["t0"], lb["t0"] + 0.28, tau) if lb["t0"] > 0 else 1.0
+        if lb["t0"] > 0 and tau < lb["t0"]:
+            continue
+        r = G * lb["r"] * (0.3 + 0.7 * grow)
+        oy = G * lb["o"][1] * (0.4 + 0.6 * grow)  # young lobes are born low and rise into place
+        ox = G * lb["o"][0] + shear * oy
+        oz = G * lb["o"][2]
+        d = r - np.sqrt(((px - ox) / 1.15) ** 2 + ((py - cy - oy) / 1.25) ** 2 + (pz - oz) ** 2)
+        sd = smooth_union(sd, d, 0.07 * G + 0.015)
+    # Soft billows of mixed size on the surface (plain fbm: no cauliflower creases); they read through the shadow.
+    sd = sd + G * 0.18 * nw.fbm(px * 1.5 + 2.3, py * 1.5 - 0.5 * tau, pz * 1.5, octaves=3, freq=0.5, gain=0.5)
+    edge = 0.06 + G * (0.2 + 0.22 * tau)
+    rho = smoothstep(-edge, edge, sd) ** 1.4
+    # Wispy edge: fine noise erodes the outer band (more as it ages), stretched upward so it tears into streaks.
+    fine = nw.fbm(px * 2.6 + 7.1, py * 1.3 - 0.9 * tau, pz * 2.6, octaves=4, freq=0.9, gain=0.55)
+    band = 1.0 - smoothstep(0.0, edge * 1.6 + 1e-3, sd)  # 1 at the rim, 0 deep inside
+    rho = rho * (1.0 - band * smoothstep(-0.25 + 0.55 * tau, 0.35 + 0.5 * tau, -fine))
+    # Dissipation: thins evenly, the top and the rim first; never a hard cut.
+    fade = smoothstep(0.42, 1.0, tau)
+    top = smoothstep(cy, cy + 2.6 * G, ya)
+    rho = rho * (1.0 - fade) ** 1.2 * (1.0 - 0.45 * fade * (band + 0.6 * top))
+    # Wisps past the base or the crown fade out softly inside the cell's border (never cut by the frame).
+    rho = rho * smoothstep(-EXTENT + 0.02, -EXTENT + 0.2, ya) * (1.0 - smoothstep(EXTENT - 0.2, EXTENT - 0.02, ya))
+    c, a = lit_march(rho, bound, y, k_light=7.0, sigma=22.0, floor=0.1, span=0.9, sky=(cy - 0.6 * G, cy + 2.4 * G))
+    a = a * (1.0 - smoothstep(0.9, 1.0, tau))
+    return c, a
+
+
 # --------------------------------------------------------------------------------------------- atlas
 
 FRAME_FN = {
@@ -606,6 +683,8 @@ FRAME_FN = {
     "smoke_billow": billow_frame,
     "smoke_wisp": wisp_frame,
     "dust_kick": dust_frame,
+    "smoke_column_a": lambda i: column_frame(i, "smoke_column_a"),
+    "smoke_column_b": lambda i: column_frame(i, "smoke_column_b"),
 }
 
 
@@ -652,7 +731,7 @@ def build(name: str, workers: int):
         "procedural": True,
         "output_licence": "CC0-1.0",
         "ai_generated": False,
-        "date": "2026-12-07",
+        "date": DATES.get(name, "2026-12-07"),
         "flipbook": {"cols": COLS, "rows": ROWS, "frames": FRAMES, "cell": CELL, "loop": False, "alpha": "straight"},
         "padding": f"content inside {EXTENT:.2f} of the half-cell (>= 10 % clear border per cell)",
         "sha256": sha,

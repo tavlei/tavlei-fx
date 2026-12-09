@@ -511536,7 +511536,7 @@ export const effects: Record<string, unknown> = {
           "mode": "billboard",
           "order": -1,
           "texture": {
-            "file": "textures/procedural/smoke_plume.png"
+            "file": "textures/procedural/smoke_column_b.png"
           }
         },
         "rotation": [
@@ -511686,7 +511686,7 @@ export const effects: Record<string, unknown> = {
           "mode": "billboard",
           "order": -1,
           "texture": {
-            "file": "textures/procedural/smoke_plume.png"
+            "file": "textures/procedural/smoke_column_b.png"
           }
         },
         "rotation": [
@@ -511836,7 +511836,7 @@ export const effects: Record<string, unknown> = {
           "mode": "billboard",
           "order": -1,
           "texture": {
-            "file": "textures/procedural/smoke_plume.png"
+            "file": "textures/procedural/smoke_column_b.png"
           }
         },
         "rotation": [
@@ -511986,7 +511986,7 @@ export const effects: Record<string, unknown> = {
           "mode": "billboard",
           "order": -1,
           "texture": {
-            "file": "textures/procedural/smoke_plume.png"
+            "file": "textures/procedural/smoke_column_b.png"
           }
         },
         "rotation": [
@@ -512127,7 +512127,7 @@ export const effects: Record<string, unknown> = {
           "mode": "billboard",
           "order": -1,
           "texture": {
-            "file": "textures/procedural/smoke_plume.png"
+            "file": "textures/procedural/smoke_column_b.png"
           }
         },
         "rotation": [
@@ -512268,7 +512268,7 @@ export const effects: Record<string, unknown> = {
           "mode": "billboard",
           "order": -1,
           "texture": {
-            "file": "textures/procedural/smoke_plume.png"
+            "file": "textures/procedural/smoke_column_b.png"
           }
         },
         "rotation": [
@@ -512404,7 +512404,7 @@ export const effects: Record<string, unknown> = {
           "mode": "billboard",
           "order": -1,
           "texture": {
-            "file": "textures/procedural/smoke_plume.png"
+            "file": "textures/procedural/smoke_column_b.png"
           }
         },
         "rotation": [
@@ -512501,7 +512501,7 @@ export const effects: Record<string, unknown> = {
           "mode": "billboard",
           "order": -1,
           "texture": {
-            "file": "textures/procedural/smoke_plume.png"
+            "file": "textures/procedural/smoke_column_b.png"
           }
         },
         "rotation": [
@@ -512589,7 +512589,7 @@ export const effects: Record<string, unknown> = {
           "mode": "billboard",
           "order": 0,
           "texture": {
-            "file": "textures/procedural/smoke_plume.png"
+            "file": "textures/procedural/smoke_column_b.png"
           }
         },
         "rotation": [
@@ -1650487,12 +1650487,12 @@ export const effects: Record<string, unknown> = {
           "mode": "billboard",
           "order": -1,
           "texture": {
-            "file": "textures/procedural/smoke_plume.png"
+            "file": "textures/procedural/smoke_column_a.png"
           }
         },
         "rotation": [
-          -25,
-          25
+          -8,
+          8
         ],
         "shape": {
           "radius": 0.35,
@@ -1650597,12 +1650597,12 @@ export const effects: Record<string, unknown> = {
           "mode": "billboard",
           "order": -1,
           "texture": {
-            "file": "textures/procedural/smoke_plume.png"
+            "file": "textures/procedural/smoke_column_a.png"
           }
         },
         "rotation": [
-          -25,
-          25
+          -8,
+          8
         ],
         "shape": {
           "radius": 0.35,
