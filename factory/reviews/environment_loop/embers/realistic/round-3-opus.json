@@ -1,0 +1,60 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:20:41.016Z",
+  "critic": "opus",
+  "fxHash": "ac9d7daa5da993efe6c18a6138114afcfb2c605bfc41ad0b194a58587d5c4f8f",
+  "key": {
+    "id": "environment_loop/embers",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/embers",
+    "fixes": [],
+    "light_bg_ok": true,
+    "mean": 7,
+    "notes": "Reads as a small realistic campfire in every frame: white-yellow to orange flame core, warm underlit smoke base that turns into a soft grey column fading at the top, and thin rising ember streaks with varied lifetimes (frames 1-12), and the loop shows no visible jump between frames 12 and 1. The flame is small next to the smoke, and the salmon-tinted smoke base sits over it and muddies the core in frames 2, 6 and 8; on dark the grey column is nearly as eye-catching as the fire (frames 3-4). On the light check the dark ground soot patch is larger than the fire and reads as a grey smudge (frames 1-12), while smoke has no clear top-side lighting (frames 4, 10).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "pass"
+  },
+  "round": 3
+}

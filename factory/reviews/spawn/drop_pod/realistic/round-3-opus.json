@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:20:40.393Z",
+  "critic": "opus",
+  "fxHash": "b194f0619f9394d6ec200ad23b08c349f0abd1cbb231950d8d4d4d9a4b83d091",
+  "key": {
+    "id": "spawn/drop_pod",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "spawn/drop_pod",
+    "fixes": [
+      {
+        "change": "add a dark scorch/crater decal and a low radial dust skirt at the landing point that appear on impact (frame 4) and outlive the smoke; frames 9-12 show the pod on bare ground with no ground interaction",
+        "criterion": "layering_richness",
+        "layer": "decal"
+      },
+      {
+        "change": "light the smoke (brighter top, darker underside, warm fire tint near the base in frames 5-7) and soften its alpha edges; on the light sheet frames 6-9 it reads as flat grey cut-out blobs",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "make the descent read as hot and heavy: thicker, turbulent smoke trail plus a reentry glow on the pod's lower half in frames 2-3, instead of the faint thin grey streak in frames 3-4",
+        "criterion": "timing_weight",
+        "layer": "trail"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clear beat structure: ground marker glow (1-2), pod descent (2-3), compact blackbody fireball with streak sparks at impact (4), smoke that outlives the fire and drifts off (6-12), and the pod stays readable on both backgrounds. Smoke is unlit and flat-edged on the light sheet (6-9), there is no scorch decal or dust skirt at the landing site (9-12), and the descent trail is a faint thin streak (3-4), so the landing lacks weight. The neutral element matches the fire one with no extra problems.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

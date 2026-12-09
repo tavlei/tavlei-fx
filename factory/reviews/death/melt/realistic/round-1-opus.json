@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T23:45:14.549Z",
+  "critic": "opus",
+  "fxHash": "e1e763715f1365e686218089a21c335554650b5f9f2b1e8edfb534de44e2b39f",
+  "key": {
+    "id": "death/melt",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/melt",
+    "fixes": [
+      {
+        "change": "The collapsing body shows hard, jagged polygon shards with stair-step edges (frame 4, also frames 1-3 outline). Replace the hard cut with a noise-eroded dissolve and soft edges so the figure sags and drips downward instead of breaking into spikes.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Smoke reads as flat, evenly grey cotton-ball spheres with no top-side lighting (frames 5-10). Light it brighter on top and darker below, vary the sprite shapes and break up the round puffs with wispier, thinner edges.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "The molten remains form a round dull-orange ball that floats and fades by frame 9 (frames 5-8) instead of a pool. Spread it flat on the ground with a short yellow-white hot core at the melt peak (frames 2-4), then cool through red to a dark scorch or puddle decal that outlives the smoke (frames 9-12).",
+        "criterion": "value_colour",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "The melt reads at frames 1-4 but ends in hard jagged shards at frame 4, and the remains become a round orange ball (frames 5-7) rather than a pool on the ground, with no decal left by frames 9-12. Fire is dim orange with no white-yellow core even at the peak (frames 2-3), and the smoke is flat, unlit cotton-ball puffs (frames 5-11), though it correctly outlives the fire. The poison element (frames 1-12) matches the fire version in shape and problems, is not worse, and its green smoke tint is acceptable.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

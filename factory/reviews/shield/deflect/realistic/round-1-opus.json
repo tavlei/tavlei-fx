@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T23:45:13.618Z",
+  "critic": "opus",
+  "fxHash": "e01098c6c6e2c78018c2e80333c4a923aa178898534d89bf74c49f46736011f5",
+  "key": {
+    "id": "shield/deflect",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/deflect",
+    "fixes": [
+      {
+        "change": "Add the shield surface the recipe needs: a subtle fresnel rim / distortion shell patch at the contact point that ripples outward for 2-4 frames around frame 2-3 and dissolves out, plus a 1-2 frame light flicker; today nothing shows a shield, so it reads as a generic spark impact (frames 2-4).",
+        "criterion": "layering_richness",
+        "layer": "fresnel_rim"
+      },
+      {
+        "change": "Make the contact read bigger and less star-shaped: increase flash/core size ~1.5x and replace the sharp radial star rays with a soft irregular burst so the deflection point is hitbox-sized (frame 2).",
+        "criterion": "readability",
+        "layer": "flash"
+      },
+      {
+        "change": "Light the smoke and break up the stamped puffs: add top-side lighting/normal shading, more puff size/rotation variance, and softer noise-eroded edges with depth fade; currently identical flat grey cauliflower blobs in a fixed 3-puff cluster (frames 7-10, clearest on the light sheet).",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Strong timing: tracer in frame 1, white contact flash frame 2, a directional orange spark jet deflecting up-left in frames 3-4, gravity debris in frames 5-8 and smoke that outlives everything to fade by frame 12. But no shield surface, rim or distortion is visible at any frame (2-4), so it reads as a bullet ricochet rather than a shield deflect, and the frame 2 flash is a small clipped white star. Smoke in frames 7-10 is flat uniform grey with hard cauliflower edges on the light sheet; the lightning element (arcs in frames 2-4, blue-grey smoke) is on par with physical, not worse.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

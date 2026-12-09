@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:20:40.074Z",
+  "critic": "opus",
+  "fxHash": "e3494048fd7683e3990b171c681958706a9f72ae66943f38f09eada33cb32501",
+  "key": {
+    "id": "aura/steam",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/steam",
+    "fixes": [
+      {
+        "change": "Remove or merge the small detached round puffs with scalloped cauliflower edges at the plume base (frames 3, 7, 9, 10): raise min size and add noise-eroded alpha so no single sprite outline reads.",
+        "criterion": "technical",
+        "layer": "smoke"
+      },
+      {
+        "change": "Widen and soften the column so it reads as a body-hugging aura rather than a stack of 3-4 clumps; on the light bg (frames 3-5) raise the darker density so the plume keeps one silhouette instead of faint grey discs.",
+        "criterion": "readability",
+        "layer": "smoke"
+      },
+      {
+        "change": "For water add a thin, fast, low-opacity wisp layer that rises above and stretches/curls before fading (top of frames 4-8 is only blurry blobs), and a soft source at the base so the column does not start abruptly mid-air.",
+        "criterion": "layering_richness",
+        "layer": "linger"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "Water: desaturated blue-grey steam with a lit top side reads as plausible, but the plume is a narrow stack of clumped billboard puffs whose small detached round sprites with scalloped edges are visible at the base (frames 3, 7, 9, 10) and the upper dissipation is only blurred blobs rather than wisps (frames 4-8). On the light background the shape breaks into faint grey discs with dark cores (frames 3-5, 9), so silhouette is weak there. Fire is the stronger element (grey-brown smoke, deep red inner glow and short ember streaks, frames 2-4, 10-11) but shares the same clumped-sprite shape, so water is scored.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

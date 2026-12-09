@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:03:41.128Z",
+  "critic": "opus",
+  "fxHash": "773fcea7531f40abcb0ce656860e560cc675fca1996fefdb6f6a51dcbbd0126d",
+  "key": {
+    "id": "shield/deflect",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "shield/deflect",
+    "fixes": [
+      {
+        "change": "add a visible but subtle shield surface at the contact point: a small distortion shell / fresnel rim patch that flashes in at frame 2 and dissolves by frame 4-5, so the hit reads as a block on a barrier rather than a free-floating impact burst",
+        "criterion": "readability",
+        "layer": "fresnel_rim"
+      },
+      {
+        "change": "add a short desaturated light flicker at the contact (frames 2-3) and a few contact sparks skidding along the shield plane, so the shield-role recipe (rim, distortion, sparks, light) is complete",
+        "criterion": "layering_richness",
+        "layer": "light"
+      },
+      {
+        "change": "desaturate the debris chunks (they read olive-green on dark in frames 5-7) and fade them earlier; in the lightning element replace the round stamped smoke puffs (frames 7-10) with an irregular smoke flipbook or more sprite variation",
+        "criterion": "technical",
+        "layer": "debris"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Incoming tracer (1), near-white flash (2), sparks deflected back toward the attacker (3-4) and grey smoke lingering to frame 12 give good timing and blackbody colours, but no shield surface is visible in any frame (2-4), so it reads as a generic impact, not a deflect. Debris chunks look olive-green and slightly gamey on dark (5-7), and the lightning element's smoke is a stack of identical round puffs (7-10), weaker but not clearly worse than physical. Light-bg sheet keeps silhouette at peak (2-3) with smoke reading dark grey (5-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

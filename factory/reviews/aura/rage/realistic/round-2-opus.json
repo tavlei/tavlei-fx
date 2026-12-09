@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:03:41.744Z",
+  "critic": "opus",
+  "fxHash": "c8adb8b2acb406d612621b60783e444419f25a57482959d8a25074e777f9b8c7",
+  "key": {
+    "id": "aura/rage",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/rage",
+    "fixes": [
+      {
+        "change": "Remove or replace the red dotted lattice/spiral texture on the upper flame sprite (frames 1, 7, 8) and fix the dark fringe on that sprite's edges on light bg (light frames 2, 3, 8, 9): use premultiplied/alpha-ramp blending so edges fade to transparent, not to dark brown.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Merge the two stacked flame sprites into one continuous column: lower the upper flame emitter and widen its overlap with the base fire so no detached blob floats on top (frames 4, 5, 6); on light bg reduce the milky smoke/haze opacity over the base fire so it is not washed out (light frames 5-12).",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Break up the concentric ground glow ellipses visible in the gif and faintly at the base in frames 1-12 with noise erosion and lower opacity, and add a brighter yellow-white core at the flame base to follow blackbody instead of uniform saturated orange (frames 3, 9, 10).",
+        "criterion": "style_fidelity",
+        "layer": "decal"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.2,
+    "notes": "The fire column, grey lit smoke and staggered ember sparks read well on dark (frames 3, 9, 10), but the fire is a uniform saturated orange with no yellow-white core and the upper flame looks like a separate sprite stacked on the base, detaching in frames 4-6. A red dotted lattice pattern shows on the upper flame in frames 1, 7 and 8, and the ground glow reads as concentric gamey ellipses (gif; base of frames 1-12). On the light sheet the base fire is washed out under a milky haze and the upper flame has dark fringed edges (light frames 2, 3, 5-12).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

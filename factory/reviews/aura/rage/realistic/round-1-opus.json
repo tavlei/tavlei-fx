@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T23:45:13.299Z",
+  "critic": "opus",
+  "fxHash": "e58dc84cf9da36e7785216796fb2af5a386a5704796f49028047140d512939f2",
+  "key": {
+    "id": "aura/rage",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/rage",
+    "fixes": [
+      {
+        "change": "Desaturate smoke toward grey-brown and lower its emissive/red tint so it stops glowing saturated red on dark (frames 3-12); keep only a warm underlight from the fire, brighter at the base, darker toward the top.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Make the fire the dominant bright layer: raise flame count/size and give it a white-yellow core -> orange -> deep red blackbody ramp, and reduce smoke opacity/size so the flames are not buried (frames 4-6, 9-12); on light bg the fire is nearly lost (light frames 3-6).",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Thin the smoke column into rising wisps with more lifetime spread instead of one dense red blob around the body, and soften flame sprite edges (noise-eroded fade) so flames do not read as flat cutouts (frames 10-12).",
+        "criterion": "readability",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5,
+    "notes": "Smoke is saturated red and glows like emission on dark (frames 3-12), so the whole aura reads as one low-contrast red blob and the small flames are swallowed; on the light sheet it turns to flat grey puffs with the fire barely visible (light frames 3-6, 9-12). Flame sprites look like flat cutouts with hard edges (frames 10-11) and lack a white-yellow hot core, while the red crackle in frames 1-2 and 7-8 is the only bright accent. Embers and the slow rising motion are good, and the loop from frame 12 back to frame 1 is acceptable but frame 1 is noticeably smaller than the rest.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 4,
+      "technical": 6,
+      "timing_weight": 5,
+      "value_colour": 4
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

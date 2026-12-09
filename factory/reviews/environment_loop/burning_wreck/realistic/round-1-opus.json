@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T23:44:50.626Z",
+  "critic": "opus",
+  "fxHash": "e9b9d8bd5afb0ce1772a69c8b9c65a1c0493f1ebadd4c7b8d88e8a4e3c5ea105",
+  "key": {
+    "id": "environment_loop/burning_wreck",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/burning_wreck",
+    "fixes": [
+      {
+        "change": "Add or strengthen one large subtle heat-haze quad above the flames; no shimmer is visible in any frame (1-12). Also raise the light flicker amplitude on the hull so the fire visibly lights it frame to frame.",
+        "criterion": "layering_richness",
+        "layer": "distortion"
+      },
+      {
+        "change": "Make the fire core taller with more spawn spread across the wreck top. It is a small low patch next to a very large smoke column (frames 1, 5, 9), so smoke dominates the read.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "Keep flame sprites from spawning or drifting below the hull edge (orange leaks under the hull in frame 10). Increase smoke spawn rate or size overlap so the plume does not break into separate detached puffs (frames 2, 5, 6).",
+        "criterion": "technical",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "The fire has a believable blackbody yellow-orange-red palette with streaked embers, and the grey-brown smoke is thick and soft and keeps a continuous lean across the loop (frames 1-12). The flames are small and low compared with the plume (frames 1, 5, 9), heat haze is not visible and hull light flicker is weak, so the layering looks thin for a hero environment loop. Minor artefacts: a flame leaks under the hull in frame 10, detached smoke puffs float off the plume (frames 2, 5, 6), and on the light background the thin upper smoke nearly vanishes (frames 6, 10).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

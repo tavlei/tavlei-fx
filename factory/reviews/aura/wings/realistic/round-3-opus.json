@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:20:42.253Z",
+  "critic": "opus",
+  "fxHash": "de25cba77c9bbb048ab57a8dea75dfbdeb0d8c54b51e4fa54ac1170679ae1f8e",
+  "key": {
+    "id": "aura/wings",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/wings",
+    "fixes": [
+      {
+        "change": "Extend the fire colour-over-life ramp past orange into deep red then near-black at the wing edges and trailing tips, and lower saturation of the mid-wing tan so only the root near the spine stays white-yellow.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Add a slow wing-beat: animate the two wing emitters' rotation/spawn-shape angle up and down a few degrees over the loop so the silhouette visibly lifts and lowers instead of only flickering in place.",
+        "criterion": "timing_weight",
+        "layer": "core"
+      },
+      {
+        "change": "Raise smoke spawn rate and size variance with lower per-sprite opacity so the wingtip smoke reads as a continuous soft plume rather than separate round grey balls.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The two fire wings read clearly as a V/bat-wing shape on dark and light backgrounds with a hot white root and drifting ember streaks (frames 1-12, light sheet 1-12), but the wing body is a near-uniform tan-orange with no deep red-to-dark falloff at the edges (frames 3, 6, 10). The wings barely move across the loop, only slight spread changes (frames 5 vs 8), so the aura flickers rather than living. Wingtip smoke appears as discrete round grey puffs stacked on each tip (frames 3, 5, 7, 11), which looks clumpy rather than a soft plume.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

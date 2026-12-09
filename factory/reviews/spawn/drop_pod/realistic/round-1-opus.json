@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T23:44:35.650Z",
+  "critic": "opus",
+  "fxHash": "8b5412999398225a843f45cddd69470df8965c232260dedc30fc976922af9bfe",
+  "key": {
+    "id": "spawn/drop_pod",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "spawn/drop_pod",
+    "fixes": [
+      {
+        "change": "Replace the flat rimmed ellipse pod (frames 2-5 reads as a clean disc/coin with a ring outline) with a lit, irregular capsule shape with heat-scorched underside; drop the bright rim outline.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Debris renders as hard flat dark triangles on light bg (frames 5-7) and the pod pops out of existence between frames 5 and 6; give debris textured chunk sprites with soft fade and have the pod stay/sink into smoke or fade over several frames instead of vanishing.",
+        "criterion": "technical",
+        "layer": "debris"
+      },
+      {
+        "change": "The white hot-spot on the pod's underside during descent (frames 2-3) is brighter than the impact fireball (frames 4-5); lower the descent glow and raise impact flash/fireball size and value so the contact point is the brightest moment.",
+        "criterion": "value_colour",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Drop, impact and a long lit smoke linger read well (frames 3-12), with blackbody fire at impact (frame 4) and smoke clearly outliving the fireball (frames 6-12). The pod is a flat ellipse with a clean bright rim (frames 2-5), which reads as a gamey disc, and it vanishes abruptly after frame 5; debris shows as hard dark triangles on the light background (frames 5-7). The descent glow (frames 2-3) outshines the small impact fireball (frames 4-5), and the smoke puffs are uniform round clusters (frames 7-9) rather than turbulent shapes.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturated: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

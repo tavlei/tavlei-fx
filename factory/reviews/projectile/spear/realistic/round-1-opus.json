@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T23:45:14.863Z",
+  "critic": "opus",
+  "fxHash": "64984792f1bebdde7e0106f035253ba6c66d7320f947305bc8b5e5fb115061ce",
+  "key": {
+    "id": "projectile/spear",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "projectile/spear",
+    "fixes": [
+      {
+        "change": "Make the spear read as the primary: larger and brighter tip, plus a short velocity-stretched tracer streak. In frames 2-5 it is a hairline sliver that the smoke trail outweighs.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Lower the smoke-trail sprite size, opacity and spawn spacing, and add rotation/size variance and a lit top side. Frames 3-6 show a beaded string of identical round puffs (flat grey discs on light bg), far too heavy for a thrown spear.",
+        "criterion": "style_fidelity",
+        "layer": "trail"
+      },
+      {
+        "change": "Shorten the flash and break up its edge so it is not a clipped round white disc (frame 4). Add an alpha-blended dust/debris burst at the contact point so the impact still reads on the light background, where the flash nearly vanishes (light frame 4).",
+        "criterion": "technical",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6,
+    "notes": "The spear is a hairline in frames 2-5, and the beaded, oversized smoke trail (frames 3-6) dominates the value and attention; on the light sheet the impact is almost lost (frame 4) and the trail reads as flat grey discs (frames 3-4). Timing is good: launch puff in frame 1, flight in 2-3, a one-frame impact in 4, sparks and falling debris in 5-7, and impact smoke that outlives the trail (frames 7-12); a stray red tick below the spear appears in frame 3. The lightning element (arcs in frames 2-5, white bolt in frame 5, blue-grey smoke) is no worse than the default, but its violet sparks in frame 5 lean neon.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

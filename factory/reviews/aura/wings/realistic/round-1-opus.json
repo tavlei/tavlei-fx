@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-08T23:45:13.927Z",
+  "critic": "opus",
+  "fxHash": "234e0342a83790b509e5c0f0158c9409c7cf4d51083d79b1bc02b62f5d962a9b",
+  "key": {
+    "id": "aura/wings",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/wings",
+    "fixes": [
+      {
+        "change": "Give the wing flame a blackbody ramp: white-yellow hot core along the wing roots and leading edge, orange mid, deep red then dark at the feather tips; raise peak value near the spine so the wings are not a uniform muted orange-brown, and lower the additive share so they do not turn into grey-brown smears on the light background.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the straight blurred streak sprites with a turbulent fire flipbook (frame-blended, noise-eroded edges, per-sprite rotation/scale variance) so each feather reads as licking flame rather than a brushed radial fan.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Light the smoke (brighter top, darker underside, slight warm underlight from the wings), spawn it continuously from the feather tips with fade-in instead of discrete puffs appearing above the wings, and lower its opacity/size so it stops forming separate grey clumps.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.8,
+    "notes": "Wings read clearly on dark at frames 3-11, but the flame is a uniform muted orange-brown with no white-yellow hot core (frames 4-7) and on the light sheet becomes grey-brown smudges with grey veils (frames 3-11). Smoke arrives as detached, flatly lit grey puff clusters floating above the wings rather than rising from the flame (frames 2, 4-7, 11), and no heat haze is visible in any frame. The feather fire looks like straight blurred streak sprites in a symmetric fan rather than turbulent sim fire (frames 5-10), with only sparse dot-like embers (frames 3, 7, 9).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 5
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": false
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

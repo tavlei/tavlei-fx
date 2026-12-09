@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:04:00.964Z",
+  "critic": "opus",
+  "fxHash": "b926e47fbf4ac65a771c1d3aaddd0ef23af5fd83f802b48720420607c781c3d7",
+  "key": {
+    "id": "environment_loop/burning_wreck",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/burning_wreck",
+    "fixes": [
+      {
+        "change": "Move the faint ground shadow/scorch ellipse up to sit directly under the wreck base (it floats ~60 px below the hull in every frame, e.g. 1, 5, 9), or remove it, so the wreck no longer looks suspended.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "Replace or reshade the wreck prop: the flat-shaded, uniformly orange-brown low-poly wedge (frames 1-12) reads as a placeholder; darken it to charred near-black with ember-lit edges facing the fire and stronger flicker-driven light variation.",
+        "criterion": "style_fidelity",
+        "layer": null
+      },
+      {
+        "change": "Light the smoke: brighter warm underside where the fire is and brighter top side, darker thick base near the flames; on dark bg it is a uniform mid grey-brown mass with little volume (frames 4, 6, 8).",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Fire flipbook is convincing blackbody orange-yellow with turbulent edges and loops cleanly, with short streak embers (frames 2, 8, 10) and smoke that rises and outlives each flame lick (frames 3-8). The smoke on the dark sheet is flat mid grey with no fire-lit underside or top lighting (frames 4, 6, 8), while the wreck is a crude flat-shaded orange-brown wedge that reads as a placeholder (frames 1-12). A faint shadow ellipse sits well below the hull so the wreck appears to float (frames 1, 5, 9), and the smoke top nearly touches the frame edge in frames 6 and 7.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

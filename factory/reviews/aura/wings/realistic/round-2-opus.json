@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:03:41.438Z",
+  "critic": "opus",
+  "fxHash": "80bf0ebc078a4337a9681b534089e62aa42b45e87aaf6f74cedb5740e47a3d3e",
+  "key": {
+    "id": "aura/wings",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/wings",
+    "fixes": [
+      {
+        "change": "Keep the wing mass steady through the loop: stagger fire spawn/lifetimes so the wings do not shrink to a tiny clump (frame 1) or break into scattered isolated sprite chunks (frames 11-12); a loop aura should never visibly collapse.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Raise the white-yellow inner core value along the wing roots and lower saturation of the outer orange; tighten the fire alpha ramp so edges do not leave dark red-grey translucent fringes on the light background (frames 5-11 light sheet).",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Light the smoke (brighter top side, slightly warm underside from the fire) and break up the uniform round dark-grey puffs into more irregular, thinner wisps that soften with height (frames 4-10).",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Two symmetric fire lobes with rising smoke and sparks read as a burning aura, but the wing shape is a blobby butterfly rather than spread wings, and in a loop it shrinks to a tiny clump (frame 1) and disintegrates into scattered hard sprite chunks (frames 11-12). Fire is mostly saturated orange with little white-yellow core (frames 4-10) and leaves muddy red-grey fringes on the light sheet (frames 5-11). Smoke is flat, unlit, uniformly round dark-grey puffs (frames 4-10); the faint floor glow sits far below and disconnected from the wings (frames 2-11).",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

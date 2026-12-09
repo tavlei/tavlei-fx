@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T00:03:25.221Z",
+  "critic": "opus",
+  "fxHash": "5863590d1b1bddb9963a9fa734671cb770e0dec593b75200a5c52ecfad1db574",
+  "key": {
+    "id": "spawn/drop_pod",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "spawn/drop_pod",
+    "fixes": [
+      {
+        "change": "Keep the pod mesh fully opaque after landing and keep it alive to the end of the effect (or until the smoke thins): it turns see-through in frames 5-6 (light sheet) and is gone from frame 7 on, so the spawned pod vanishes instead of sitting in the crater.",
+        "criterion": "technical",
+        "layer": "mesh_shape"
+      },
+      {
+        "change": "Break up the impact fireball: it reads as one near-round ball with blocky, low-res chunks in frame 4; use 2-3 offset, asymmetric flipbook sprites with frame blending and lower scale on the brightest one.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Lower smoke value/alpha on the dark background by about 20-30% in frames 8-10 so the pale grey cloud stays mid-dark and does not out-shine the impact moment, and darken the lower part of the column where it touches the ground.",
+        "criterion": "readability",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The landing pod becomes semi-transparent in frames 5-6 (light sheet) and is absent from frames 7-12, so the result of the spawn, the pod itself, disappears and a ghosted mesh is visible. The impact fireball in frame 4 is a round, chunky ball rather than a turbulent realistic form, although its blackbody colours, spark streaks and descent trail (frames 3-4) work. The smoke lingers and drifts well (frames 8-12), but on dark it is pale and nearly as bright as the fireball (frames 8-9); the faint scorch under it (frames 10-12) is good.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}
