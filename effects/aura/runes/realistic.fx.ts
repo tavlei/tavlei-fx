@@ -33,7 +33,8 @@ const R = 0.5;
 const COL_A = { file: 'textures/procedural/smoke_column_a.png' } as const;
 const COL_B = { file: 'textures/procedural/smoke_column_b.png' } as const;
 /** Column brightness -> soot greys (the meteor's SOOT): never pale. */
-const SOOT: Gradient = g([0, '#2a2522', 1], [0.45, '#4a423e', 1], [1, '#847a74', 1]);
+/** Column brightness -> soot greys, the darkest key warmed by the runes' glow below; lit tops lighter. */
+const SOOT: Gradient = g([0, '#3a2318', 1], [0.4, '#4e4440', 1], [1, '#8c827c', 1]);
 
 /** Deterministic random (mulberry32). */
 let s = 0x2f6b9d1;
@@ -48,9 +49,9 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 /** Runes: texture, start angle (deg), height offset, bob phase, fixed lean (deg), size, the chord of its surge. */
 type Rune = { name: string; at: number; dy: number; bob: number; lean: number; size: number; surge: number };
 const RUNES: Rune[] = [
-  { name: 'dagaz', at: 10, dy: 0.02, bob: 0.3, lean: -6, size: 0.3, surge: 2 },
-  { name: 'othala', at: 128, dy: 0.09, bob: 2.1, lean: 5, size: 0.32, surge: 7 },
-  { name: 'thurs', at: 236, dy: -0.06, bob: 4.0, lean: 9, size: 0.29, surge: 10 },
+  { name: 'dagaz', at: 10, dy: 0.02, bob: 0.3, lean: -6, size: 0.5, surge: 2 },
+  { name: 'othala', at: 128, dy: 0.09, bob: 2.1, lean: 5, size: 0.54, surge: 7 },
+  { name: 'thurs', at: 236, dy: -0.06, bob: 4.0, lean: 9, size: 0.48, surge: 10 },
 ];
 /** Where rune `r` is at the start of chord `j` (j = N is j = 0 again). */
 const pos = (r: Rune, j: number): Vec3 => {
@@ -69,7 +70,7 @@ const onlyIn = (el: El, id: string, gr: Gradient) => per(id, el === 'fire' ? gr 
 
 /** Scorch (stroke body), bleed colours: muted (defensive). */
 const BODY = { fire: '#47160a', ice: '#123552' };
-const BLEED = { fire: '#b4542a', ice: '#3f86b0' };
+const BLEED = { fire: '#b4542a', ice: '#1f5274' };
 
 const subBase = {
   sub: true as const, anchor: 'source' as const, loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], speed: 0,
@@ -96,14 +97,14 @@ RUNES.forEach((r, k) => {
     const m2 = surge ? 0.98 : lerp(0.5, 0.95, rnd());
     const line = white([0, e0], [0.3, m1], [0.62, m2], [1, e1]);
     const base = { ...subBase, maxParticles: 2, lifetime: T + STEP, velocity: vel, rotation: r.lean };
-    const bleedA = (x: number) => 0.13 * x + 0.06 * surge * (x > 0.9 ? 1 : 0);
+    const bleedA = (x: number) => 0.18 * x + 0.08 * surge * (x > 0.9 ? 1 : 0);
     const bleed = (c: string) => g([0, c, bleedA(e0)], [0.3, c, bleedA(m1)], [0.62, c, bleedA(m2)], [1, c, bleedA(e1)]);
     runeLayers[0]!.push({
-      ...base, id: `${id}_bleed`, size: r.size * 2.1, rotation: [0, 360], colorOverLifetime: hidden,
+      ...base, id: `${id}_bleed`, size: r.size * 1.15, rotation: [0, 360], colorOverLifetime: hidden,
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, material: 'bleed', order: 0 },
     });
     per(`${id}_bleed`, bleed(BLEED.fire), bleed(BLEED.ice));
-    const bodyA = (x: number) => 0.62 + 0.14 * x;
+    const bodyA = (x: number) => 0.74 + 0.16 * x;
     const body = (c: string) => g([0, c, bodyA(e0)], [0.3, c, bodyA(m1)], [0.62, c, bodyA(m2)], [1, c, bodyA(e1)]);
     runeLayers[1]!.push({
       ...base, id: `${id}_body`, size: r.size, colorOverLifetime: hidden,
@@ -112,11 +113,11 @@ RUNES.forEach((r, k) => {
     per(`${id}_body`, body(BODY.fire), body(BODY.ice));
     runeLayers[2]!.push({
       ...base, id: `${id}_core`, size: r.size, colorOverLifetime: line,
-      render: { mode: 'billboard', texture: { file: `textures/toon/rune_${r.name}_core.png` }, blend: 'additive', intensity: 2, material: 'burn', order: 2 },
+      render: { mode: 'billboard', texture: { file: `textures/toon/rune_${r.name}_core.png` }, blend: 'additive', intensity: 2.7, material: 'burn', order: 2 },
     });
     // What the rune sheds on this chord: embers / glints every chord, soot / vapour and drips on some.
     const subs = [`${id}_bleed`, `${id}_body`, `${id}_core`, 'ember', 'glint'];
-    if ((j + k) % 4 === 0) subs.push(((j + k) / 4) % 2 ? 'soot_a' : 'soot_b');
+    if ((j + 2 * k) % 6 === 0) subs.push(((j + 2 * k) / 6) % 2 ? 'soot_a' : 'soot_b');
     if ((j + k) % 3 === 1) subs.push('vapour');
     if ((j + 2 * k) % 4 === 1) subs.push('drip', 'flake');
     carriers.push({
@@ -166,14 +167,14 @@ onlyIn('ice', 'flake', g([0, '#e8f8ff', 1], [0.4, '#9fd4ec', 1], [0.8, '#3f7ea8'
 const sootBase: Emitter = {
   // Fire: thin soot wisps off the burning strokes (the pre-lit column clip on dark soot greys), climbing, swelling and
   // leaning downwind for a few seconds, faint (defensive).
-  ...subBase, id: 'soot_a', maxParticles: 10, lifetime: [2.5, 3.0], speed: [0.02, 0.06], size: [0.62, 0.78], rotation: [-8, 8],
+  ...subBase, id: 'soot_a', maxParticles: 10, lifetime: [3.0, 3.6], speed: [0.02, 0.06], size: [0.85, 1.05], rotation: [-8, 8],
   shape: { type: 'sphere', radius: 0.05 }, velocity: [0.09, 0.3, 0], noise: { strength: 0.08, frequency: 0.6, scrollSpeed: 0.25, octaves: 1 },
   colorOverLifetime: hidden, sizeOverLifetime: [[0, 0.8], [0.5, 1.05], [1, 1.3]],
   // From frame 14 on: the clip's first frames are a small round ball.
   textureSheet: { cols: 8, rows: 8, frames: 52, mode: 'lifetime', cycles: 0.72, startFrame: [13, 16] },
   render: { mode: 'billboard', texture: COL_A, blend: 'alpha', intensity: 1, material: 'soot', order: -1 },
 };
-const SOOT_LOOK = white([0, 0], [0.25, 0.19], [0.55, 0.14], [1, 0]);
+const SOOT_LOOK = white([0, 0], [0.35, 0.1], [0.6, 0.075], [1, 0]);
 const sootB: Emitter = { ...sootBase, id: 'soot_b', render: { ...sootBase.render, texture: COL_B } };
 onlyIn('fire', 'soot_a', SOOT_LOOK);
 onlyIn('fire', 'soot_b', SOOT_LOOK);
@@ -184,7 +185,8 @@ const vapour: Emitter = {
   colorOverLifetime: hidden, sizeOverLifetime: [[0, 0.7], [0.5, 1.3], [1, 1.9]],
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'mist', order: -1 },
 };
-const VAPOUR = g([0, '#8fb4cc', 0], [0.25, '#6690b0', 0.2], [0.6, '#5682a4', 0.13], [1, '#52809f', 0]);
+/** Mid slate blue (about as far from a dark ground as from a light one), so it reads on both. */
+const VAPOUR = g([0, '#5a7c98', 0], [0.25, '#4a6a88', 0.15], [0.6, '#46667f', 0.1], [1, '#46667f', 0]);
 onlyIn('ice', 'vapour', VAPOUR);
 
 // ---- prewarm: what the runes shed before frame 1 ----
@@ -198,9 +200,9 @@ const sootPre: Emitter = {
   ...sootBase, id: 'soot_pre', maxParticles: 6, lifetime: [1.0, 1.6], size: [0.6, 0.8], sizeOverLifetime: [[0, 1], [1, 1.3]],
   textureSheet: { cols: 8, rows: 8, frames: 52, mode: 'lifetime', cycles: 0.6, startFrame: [18, 28] },
 };
-onlyIn('fire', 'soot_pre', white([0, 0.15], [0.5, 0.11], [1, 0]));
+onlyIn('fire', 'soot_pre', white([0, 0.1], [0.5, 0.07], [1, 0]));
 const vapourPre: Emitter = { ...vapour, id: 'vapour_pre', maxParticles: 8, lifetime: [1.0, 1.8], size: [0.7, 0.9], sizeOverLifetime: [[0, 1], [1, 1.4]] };
-onlyIn('ice', 'vapour_pre', g([0, '#6690b0', 0.16], [0.5, '#5682a4', 0.12], [1, '#52809f', 0]));
+onlyIn('ice', 'vapour_pre', g([0, '#4a6a88', 0.11], [0.5, '#46667f', 0.07], [1, '#52809f', 0]));
 const emberPre: Emitter = { ...ember, id: 'ember_pre', maxParticles: 8, lifetime: [0.3, 1.0] };
 onlyIn('fire', 'ember_pre', g([0, '#e8883a', 1], [0.5, '#a8401a', 0.95], [0.85, '#5a1e0c', 0.7], [1, '#3a140a', 0]));
 const glintPre: Emitter = { ...glint, id: 'glint_pre', maxParticles: 8, lifetime: [0.3, 1.0] };
@@ -213,23 +215,16 @@ const pool = (id: string, size: number, rot: number): Emitter => ({
   ...subBase, id, maxParticles: 2, lifetime: P + STEP, size, rotation: rot, colorOverLifetime: hidden,
   render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1, material: 'pool', order: -2 },
 });
-const POOL_A: [number, number][] = [[0, 0.07], [0.2, 0.1], [0.45, 0.06], [0.7, 0.09], [1, 0.07]];
-const POOL_B: [number, number][] = [[0, 0.06], [0.3, 0.04], [0.55, 0.08], [0.8, 0.045], [1, 0.06]];
-const poolA = pool('pool_a', 1.5, 20);
-const poolB = pool('pool_b', 1.1, 140);
+const POOL_A: [number, number][] = [[0, 0.05], [0.2, 0.075], [0.45, 0.045], [0.7, 0.07], [1, 0.05]];
+const POOL_B: [number, number][] = [[0, 0.045], [0.3, 0.03], [0.55, 0.06], [0.8, 0.035], [1, 0.045]];
+const poolA = pool('pool_a', 1.15, 20);
+const poolB = pool('pool_b', 0.8, 140);
 for (const [p, keys] of [[poolA, POOL_A], [poolB, POOL_B]] as const) {
-  per(p.id, keys.map(([t, a]) => ({ t, color: '#a8461e', a })), keys.map(([t, a]) => ({ t, color: '#2e78a8', a })));
+  per(p.id, keys.map(([t, a]) => ({ t, color: '#a8461e', a })), keys.map(([t, a]) => ({ t, color: '#1e5070', a })));
 }
-/** The mark the runes leave on the ground under the unit (under their light): a faint, warped scorch (fire) or frost
- * (ice) patch, steady; it also keeps the ground light readable on a light ground. */
-const mark: Emitter = {
-  ...subBase, id: 'mark', maxParticles: 2, lifetime: P + STEP, size: 1.3, rotation: 75, colorOverLifetime: hidden,
-  render: { mode: 'horizontal', texture: { file: 'textures/procedural/zone_surface_coat.png' }, blend: 'alpha', intensity: 1, order: -3 },
-};
-per('mark', g([0, '#2c1a12', 0.5], [1, '#2c1a12', 0.5]), g([0, '#2a5878', 0.52], [1, '#2a5878', 0.52]));
 const poolSeed: Emitter = {
   ...preSeed('pool_seed', GROUND, 0, 1, 'pool_a'), loop: true,
-  subEmitters: ['mark', 'pool_a', 'pool_b'].map((emitter) => ({ trigger: 'death' as const, emitter })),
+  subEmitters: ['pool_a', 'pool_b'].map((emitter) => ({ trigger: 'death' as const, emitter })),
 };
 const haze: Emitter = {
   // Fire: one faint heat shimmer rising through the orbit.
@@ -241,8 +236,8 @@ onlyIn('fire', 'haze', white([0, 0], [0.3, 0.7], [0.7, 0.6], [1, 0]));
 
 const PRE_AT: Vec3 = [0, CHEST + 0.25, 0];
 emitters.push(
-  poolSeed, mark, poolA, poolB,
-  preSeed('soot_pre_seed', [0.05, CHEST + 0.5, 0], 0.35, 3, 'soot_pre'), sootPre,
+  poolSeed, poolA, poolB,
+  preSeed('soot_pre_seed', [0.05, CHEST + 0.55, 0], 0.3, 2, 'soot_pre'), sootPre,
   preSeed('vapour_pre_seed', [0, CHEST - 0.3, 0], 0.4, 3, 'vapour_pre'), vapourPre,
   ...carriers,
   sootBase, sootB, vapour,
