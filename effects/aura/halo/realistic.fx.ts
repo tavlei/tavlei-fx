@@ -1,15 +1,14 @@
 // aura/halo, realistic (defensive, a seamless loop): a crown of living energy floating above a unit's head. No clean
-// ring: the halo is built from light and matter laid along an uneven loop (radius and height jitter per spot, brighter
-// hot spots and dimmer gaps). A soft, warped additive glow blurs the band; small hot points (near-white where the
-// energy is densest, cooling to the element's deep mid) crawl round it, each spot drifting its own way; a faint dark
-// body under them keeps the shape on a light ground. Fire: small tongues of the generated fire clip
-// (textures/flipbooks/k6lite/fire_torch_a_s702.png on a blackbody ramp, varied size, turn and clip frame) lick up off
-// the loop, embers with a darker warm body ride the heat, thin soot wisps (pre-lit smoke_column_a / _b on the meteor's
-// soot greys) curl off the top for a few seconds, and one subtle heat-haze quad shimmers over it. Lightning: short
-// forked arcs (procedural storm_bolt, its alpha on a dark-rim to blue-white ramp) snap along the loop in flickering
-// beats, crackle sparks flick off and fall, and the wisps are a thin cold ozone haze. A light flickers unevenly.
-// Defensive tier: medium size, muted ramps, low opacity. Loop: every layer is a steady looping emitter with no
-// per-period burst; one-shot prewarm copies fill frame 1. Numbers are art, tuned by eye on the renders; none is a target.
+// ring: one dense hot arc front-right, a sparse cooler side and a gap back-left where it burns out (uneven radius,
+// height and heat per spot). A soft warped additive glow follows the hot arc; small hot streaks (near-white where the
+// energy is densest) crawl along the loop. Fire: tongues of the generated fire clip
+// (textures/flipbooks/k6lite/fire_torch_a_s702.png on a blackbody ramp with dark red bases, so they hold on a light
+// ground) of very different height, lean and clip speed, crowded on the hot arc and sparse elsewhere; ember streaks
+// in a few jets; one subtle heat-haze quad. Lightning: forked arcs (procedural storm_bolt, alpha on a dark-rim to
+// blue-white ramp, under an additive bloom of the same bolt) snap along the loop in flickering beats, crackle streaks
+// flick off and fall. No smoke and no floor decal: a defensive buff, kept clean. A small light flickers.
+// Loop: every layer is a steady looping emitter; one-shot prewarm copies fill frame 1. Numbers are art, tuned by eye
+// on the renders; none is a target.
 import { carry, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -19,8 +18,6 @@ const white = (...keys: [t: number, a: number][]): Gradient => keys.map(([t, a])
 const hidden: Gradient = g([0, '#000000', 0], [1, '#000000', 0]);
 
 const FLAME = { file: 'textures/flipbooks/k6lite/fire_torch_a_s702.png' } as const;
-const COL_A = { file: 'textures/procedural/smoke_column_a.png' } as const;
-const COL_B = { file: 'textures/procedural/smoke_column_b.png' } as const;
 const BOLT = { file: 'textures/procedural/storm_bolt.png' } as const;
 /** The fire atlas: 64 frames at 28.981 fps (its provenance). */
 const FPS = 28.981;
@@ -47,7 +44,8 @@ const JIT = [0.08, -0.12, 0.05, 0.14, -0.06, 0.1, -0.15, 0.02, 0.12, -0.08, 0.06
 const RAD = [1.04, 0.93, 1.08, 0.97, 1.1, 0.95, 1.02, 0.9, 1.06, 0.99, 0.92, 1.07, 0.96, 1.03];
 const DY = [0.01, -0.02, 0.03, 0, -0.03, 0.02, 0.04, -0.01, 0.02, -0.03, 0.01, 0.03, -0.02, 0];
 /** Hot side front-right, a dimmer gap back-left: uneven intensity round the loop. */
-const HEAT = [1, 0.9, 0.55, 0.4, 0.7, 1, 0.8, 0.5, 0.35, 0.6, 0.85, 1, 0.75, 0.6];
+/** One dense hot arc front-right, a sparse cooler side, a dead gap back-left (0 = no light there). */
+const HEAT = [0.9, 1, 1, 1, 0.8, 0.5, 0.35, 0.3, 0.35, 0, 0, 0, 0.3, 0.6];
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
 const SPOTS: Spot[] = Array.from({ length: N }, (_, i) => {
   const a = ((i + JIT[i]!) / N) * 2 * Math.PI;
@@ -86,15 +84,11 @@ const sub = (o: Partial<Emitter> & Pick<Emitter, 'id' | 'lifetime' | 'size' | 'r
 // ---- Colours (element ramps, muted for the defensive tier).
 /** Fire: blackbody on the clip's brightness, a warm red rim (no dark fringe), a white-yellow heart in the dense licks. */
 const BLACKBODY: Gradient = g(
-  [0, '#7a3016', 1], [0.25, '#9a3a16', 1], [0.4, '#c4541c', 1], [0.52, '#e8842e', 1],
+  [0, '#4a1408', 1], [0.22, '#7a2410', 1], [0.4, '#b84a1a', 1], [0.52, '#e8842e', 1],
   [0.64, '#f8b658', 1], [0.76, '#ffdc9a', 1], [0.88, '#fff2d6', 1], [1, '#fffaf0', 1],
 );
-/** Smoke clip brightness -> the meteor's soot greys (never pale). */
-const SOOT: Gradient = g([0, '#2a2522', 1], [0.45, '#4a423e', 1], [1, '#847a74', 1]);
 /** Bolt alpha -> colour: the glow at the channel's edge goes dark indigo-grey (a thin rim), the channel blue-white. */
-const BOLT_RAMP: Gradient = g([0, '#1a1e2a', 1], [0.25, '#323a4e', 1], [0.5, '#9cb0e0', 1], [0.72, '#e6eeff', 1], [1, '#ffffff', 1]);
-/** Cold smoke clip brightness -> slate greys (lit tops, shaded undersides), the lightning's ozone haze. */
-const SLATE: Gradient = g([0, '#262a32', 1], [0.45, '#48505c', 1], [1, '#8a94a2', 1]);
+const BOLT_RAMP: Gradient = g([0, '#10141e', 1], [0.3, '#262e44', 1], [0.5, '#9cb0e0', 1], [0.72, '#e6eeff', 1], [1, '#ffffff', 1]);
 
 // ---- Layers. Back to front within each draw order.
 const subs: Emitter[] = [];
@@ -104,26 +98,16 @@ subs.push(both(sub({
   id: 'glow', maxParticles: 48, lifetime: [1.3, 1.7], size: [0.32, 0.46], rotation: [0, 360],
   velocity: [0, 0.04, 0], sizeOverLifetime: [[0, 0.8], [0.5, 1], [1, 1.15]],
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, material: 'glow', order: -1 },
-}), g([0, '#c4561e', 0], [0.4, '#b04a1a', 0.1], [1, '#8a2e10', 0]), g([0, '#9aaad6', 0], [0.4, '#7c8cc0', 0.035], [1, '#4a5488', 0])));
-
-// Dark body: thin smoky-dark smears stretched along the loop under the light, so the halo holds its shape on a light
-// ground (barely seen on dark). Stretched along each spot's tangent: a broken band, not round dots.
-const BODY_FIRE = g([0, '#4a1c0e', 0], [0.35, '#42180c', 0.62], [1, '#2a0e08', 0]);
-const BODY_LIGHTNING = g([0, '#262c3c', 0], [0.35, '#232a3a', 0.82], [1, '#181c28', 0]);
-SPOTS.forEach((s, i) => {
-  subs.push(both(sub({
-    id: `body${i}`, maxParticles: 4, lifetime: [1.0, 1.4], size: [0.11, 0.15], speed: 0,
-    shape: { type: 'sphere', radius: 0.03 }, velocity: add(scale(s.tan, i % 2 ? -0.5 : 0.5), [0, 0.03, 0]),
-    render: { mode: 'stretched', stretch: 0.55, texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 0 },
-  }), BODY_FIRE, BODY_LIGHTNING));
-});
+}), g([0, '#c4561e', 0], [0.4, '#b04a1a', 0.08], [1, '#8a2e10', 0]), g([0, '#9aaad6', 0], [0.4, '#7c8cc0', 0.025], [1, '#4a5488', 0])));
 
 // Flame tongues (fire): licks of the fire clip rising off the loop at irregular spots (clusters and gaps), each spot its
 // own size, life and turn; random clip frame. [loop fraction, radius factor, size factor, rate].
+// A dense hot arc of tall overlapping flames front-right (0.03..0.3), a sparse side of small low licks, a gap
+// (0.6..0.88) where the halo burns out, and a couple of medium flames closing back in.
 const FLAME_AT: [f: number, r: number, m: number, rate: number][] = [
-  [0.02, 1.02, 1.3, 1.7], [0.085, 0.94, 0.75, 1.0], [0.135, 1.06, 1.05, 1.3], [0.27, 0.97, 0.65, 0.8],
-  [0.35, 1.08, 1.2, 1.5], [0.405, 0.92, 0.85, 1.1], [0.57, 1.0, 0.6, 0.7], [0.655, 1.05, 1.35, 1.8],
-  [0.715, 0.95, 0.9, 1.1], [0.785, 1.03, 1.1, 1.4], [0.905, 0.98, 0.7, 0.9],
+  [0.04, 1.0, 1.05, 1.4], [0.085, 1.04, 1.45, 2.0], [0.13, 0.95, 1.2, 1.7], [0.165, 1.02, 1.6, 2.2],
+  [0.205, 0.97, 1.3, 1.8], [0.245, 1.05, 1.1, 1.5], [0.3, 0.96, 0.85, 1.1], [0.38, 1.02, 0.6, 0.7],
+  [0.44, 1.0, 0.45, 0.5], [0.5, 0.97, 0.55, 0.55], [0.56, 1.04, 0.62, 0.6], [0.86, 0.98, 0.45, 0.5], [0.91, 1.0, 0.75, 0.9], [0.965, 0.95, 0.9, 1.1],
 ];
 const flameSpots = FLAME_AT.map(([f, rf, m, rate], i) => {
   const a = f * 2 * Math.PI;
@@ -131,7 +115,7 @@ const flameSpots = FLAME_AT.map(([f, rf, m, rate], i) => {
   subs.push(only('fire', sub({
     id: `flames${i}`, maxParticles: 8, lifetime: [0.45 + 0.15 * m, 0.7 + 0.3 * m], size: [r3(0.15 * m), r3(0.3 * m)],
     rotation: i % 2 ? [-16, 4] : [-4, 16], velocity: [0, r3(0.12 + 0.06 * m), 0], sizeOverLifetime: [[0, 0.55], [0.3, 1], [1, 0.75]],
-    colorOverLifetime: white([0, 0], [0.2, 0.8], [0.65, 0.6], [1, 0]),
+    colorOverLifetime: white([0, 0], [0.2, 0.86], [0.65, 0.66], [1, 0]),
     textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS * (0.85 + 0.1 * (i % 3)), startFrame: [0, 63] },
     render: { mode: 'billboard', texture: FLAME, blend: 'alpha', intensity: 1.05, material: 'fire', order: 0 },
   })));
@@ -143,6 +127,7 @@ const CORE_FIRE = g([0, '#fff2d0', 0], [0.12, '#ffe2a0', 0.8], [0.45, '#f39a3c',
 const CORE_LIGHTNING = g([0, '#ffffff', 0], [0.08, '#eef3ff', 0.38], [0.2, '#b4c4ea', 0.08], [0.32, '#e6eeff', 0.32], [0.5, '#a4b6e0', 0.08], [0.7, '#6a7cb0', 0.1], [1, '#3c4878', 0]);
 const SWIRL = 0.42;
 SPOTS.forEach((s, i) => {
+  if (!s.heat) return;
   subs.push(both(sub({
     id: `core${i}`, maxParticles: 8, lifetime: [0.35, 0.6], size: [0.02, 0.03 + 0.02 * s.heat],
     shape: { type: 'sphere', radius: 0.025 }, velocity: add(scale(s.tan, SWIRL * (i % 3 ? 1 : 1.4)), [0, 0.09, 0]), noise: { strength: 0.16, frequency: 2.2, scrollSpeed: 0.8, octaves: 2 },
@@ -154,6 +139,7 @@ SPOTS.forEach((s, i) => {
 // Arcs (lightning): forked channels snapping along the loop (stretched along the tangent), flickering: a dark-rimmed
 // blue-white channel (alpha, reads on light) under a soft additive bloom of the same bolt (near-white heart on dark).
 SPOTS.forEach((s, i) => {
+  if (!s.heat) return;
   const arc = {
     maxParticles: 6, lifetime: [0.15, 0.24] as [number, number], speed: 0, velocity: scale(s.tan, i % 2 ? -1.3 : 1.3),
     textureSheet: { cols: 1, rows: 2, mode: 'fps' as const, fps: 0.001, startFrame: [0, 1.99] as [number, number] },
@@ -165,8 +151,14 @@ SPOTS.forEach((s, i) => {
   })));
   subs.push(only('lightning', sub({
     ...arc, id: `arcglow${i}`, size: [0.27, 0.37],
-    colorOverLifetime: g([0, '#dfe8ff', 0.45], [0.35, '#b8c8f0', 0.25], [0.55, '#dfe8ff', 0.4], [1, '#9aaad6', 0]),
+    colorOverLifetime: g([0, '#dfe8ff', 0.3], [0.35, '#b8c8f0', 0.16], [0.55, '#dfe8ff', 0.26], [1, '#9aaad6', 0]),
     render: { mode: 'stretched', stretch: 0.3, texture: BOLT, blend: 'additive', intensity: 1.6, order: 2 },
+  })));
+  // Shade: a dark storm-grey copy of the fork under the channel (its scorched air), so the arcs hold on a light ground.
+  subs.push(only('lightning', sub({
+    ...arc, id: `arcshade${i}`, size: [0.27, 0.37],
+    colorOverLifetime: g([0, '#2c3448', 0.7], [0.35, '#2c3448', 0.5], [0.55, '#2c3448', 0.65], [1, '#2c3448', 0]),
+    render: { mode: 'stretched', stretch: 0.3, texture: BOLT, blend: 'alpha', intensity: 1, order: 0 },
   })));
 });
 
@@ -186,65 +178,20 @@ subs.push(only('lightning', sub({
   render: { mode: 'stretched', stretch: 0.14, texture: 'spark', blend: 'alpha', intensity: 1.4, order: 2 },
 })));
 
-// Wisps: few, thin, long-lived pre-lit smoke columns curling off the top of the halo (soot over fire, a faint cold
-// ozone haze over lightning). Small: the halo is a defensive buff, not a fire.
-const WISP_A: Gradient = white([0, 0], [0.18, 0.28], [0.6, 0.18], [1, 0]);
-const wispBase = (id: string, tex: typeof COL_A, material: string): Emitter => sub({
-  id, maxParticles: 8, lifetime: [2.6, 3.2], size: [0.5, 0.72], rotation: [-8, 8], speed: [0, 0.04],
-  shape: { type: 'sphere', radius: 0.04 }, velocity: [0.07, 0.26, 0], noise: { strength: 0.08, frequency: 0.6, scrollSpeed: 0.3, octaves: 2 },
-  sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.45]], colorOverLifetime: WISP_A,
-  textureSheet: { cols: 8, rows: 8, frames: 52, mode: 'lifetime', cycles: 1 },
-  render: { mode: 'billboard', texture: tex, blend: 'alpha', intensity: 1, material, order: -2 },
-});
-/** Prewarm: a wisp already half risen at the start (later clip frames, grown, fading), as a period earlier left it. */
-const wispPre = (id: string, tex: typeof COL_A, material: string, a: number): Emitter => ({
-  ...wispBase(id, tex, material), lifetime: [1.3, 1.7], size: [0.5, 0.62], velocity: [0.07, 0.3, 0],
-  sizeOverLifetime: [[0, 1], [1, 1.35]], colorOverLifetime: white([0, a], [0.3, 0.9 * a], [1, 0]),
-  textureSheet: { cols: 8, rows: 8, frames: 52, mode: 'lifetime', cycles: 0.5, startFrame: [24, 28] },
-});
-// Soot over fire, a thinner cold ozone haze (slate ramp, lower alpha) over lightning.
-subs.push(
-  only('fire', wispBase('wisp_a', COL_A, 'soot')), only('fire', wispBase('wisp_b', COL_B, 'soot')),
-  only('fire', wispPre('wisp_pre_a', COL_A, 'soot', 0.2)),
-  only('lightning', { ...wispBase('owisp_a', COL_A, 'slate'), colorOverLifetime: white([0, 0], [0.2, 0.22], [0.6, 0.14], [1, 0]) }),
-  only('lightning', { ...wispBase('owisp_b', COL_B, 'slate'), colorOverLifetime: white([0, 0], [0.2, 0.22], [0.6, 0.14], [1, 0]) }),
-);
-
-// Floor light: a soft warped pool of the halo's light on the ground under the unit, slowly breathing. A mid-value tint
-// (alpha), so it reads as lit floor on a dark ground and as a warm/cold tint on a light one.
-subs.push(both(sub({
-  id: 'pool', maxParticles: 6, lifetime: [1.6, 1.9], size: [1.3, 1.6], rotation: [0, 360],
-  render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -3 },
-}), g([0, '#6a3418', 0], [0.35, '#663216', 0.4], [0.7, '#5c2e14', 0.36], [1, '#502812', 0]),
-  g([0, '#34406a', 0], [0.35, '#323e66', 0.46], [0.7, '#2e3a60', 0.42], [1, '#283458', 0])));
-
 /** Spreads a rate per spot (0.8..1.2x), so the spots do not emit in step (no pulsing in unison). */
 const vary = (rate: number, i: number) => r3(rate * (0.8 + 0.4 * ((i * 0.618034) % 1)));
 
 // ---- Seeds: which spots feed which layer, at what rate (hot spots feed more).
 SPOTS.forEach((s, i) => {
-  seed(`glow_s${i}`, s.at, vary(0.9, i), 1, ['glow']);
-  seed(`body_s${i}`, s.at, vary(1.8, i + 3), 1, [`body${i}`]);
+  if (!s.heat) return;
+  seed(`glow_s${i}`, s.at, vary(0.4 + 0.8 * s.heat, i), 1, ['glow']);
   seed(`core_s${i}`, s.at, vary(1.5 + 3 * s.heat, i + 5), i % 2, [`core${i}`]);
   // Embers in a few jets off the hot spots.
   if (i % 4 === 1) seed(`ember_s${i}`, s.at, vary(2.2, i), 0, ['embers']);
-  seed(`arc_s${i}`, s.at, vary(1.6 + 2.4 * s.heat, i), 1, i % 2 ? [`arc${i}`, `arcglow${i}`] : [`arc${i}`, `arcglow${i}`, 'crackle']);
+  seed(`arc_s${i}`, s.at, vary(2.2 + 3 * s.heat, i), 0, i % 2 ? [`arc${i}`, `arcglow${i}`, `arcshade${i}`] : [`arc${i}`, `arcglow${i}`, `arcshade${i}`, 'crackle']);
 });
-// Wisps: six per period, each off its own spot at its own time (bursts repeat every period: no seam); two prewarmed.
-const WISPS: [spot: number, t: number][] = [[0, 0.2], [9, 1.5], [2, 2.6], [7, 3.5]];
-WISPS.forEach(([i, t], k) => {
-  const at = up(SPOTS[i]!.at, 0.06);
-  seeds.push({
-    id: `wisp_s${k}`, phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, rate: 0, bursts: [{ time: t, count: 1 }],
-    lifetime: SEED_S, speed: 0, size: 0.01, shape: { type: 'point' }, space: 'world', velocity: carry(at, SEED_S),
-    colorOverLifetime: hidden, subEmitters: [{ trigger: 'death', emitter: k % 2 ? 'wisp_b' : 'wisp_a' }, { trigger: 'death', emitter: k % 2 ? 'owisp_a' : 'owisp_b' }], render: seedRender,
-  });
-});
-seed('wisp_pre_s0', [0.1, HEAD + 0.45, 0.05], 0, 1, ['wisp_pre_a']);
 // Flames lick up from just above the loop (the clip's flame body sits over its spot).
 for (const f of flameSpots) seed(`flame_s${f.i}`, f.at, vary(1.5 * f.rate, f.i + 7), 2, [`flames${f.i}`]);
-// Floor pool: seeds carry it to the ground under the unit (the source sits 1 m up).
-seed('pool_s', [0, -0.93, 0], 0.8, 1, ['pool']);
 
 // Heat haze: one subtle refraction quad rising over the halo (its seeds carry it there).
 const hazeSub = sub({
@@ -284,9 +231,6 @@ export default defineEffect({
     ] },
     // The fire clip, its brightness on the blackbody ramp.
     fire: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.3 }] },
-    // Smoke columns: brightness picks the soot greys (colour tint from the gradient).
-    slate: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SLATE }, { node: 'soft', distance: 0.3 }] },
-    soot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
     bolt: { nodes: [{ node: 'ramp', input: 'alpha', gradient: BOLT_RAMP }] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.4 }, { node: 'refraction', strength: 0.005, scale: 3, scroll: [0, 0.5], source: 'noise' }] },
   },
