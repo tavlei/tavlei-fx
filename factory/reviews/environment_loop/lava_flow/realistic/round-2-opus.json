@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:49:18.917Z",
+  "critic": "opus",
+  "fxHash": "3929ae5861039c39810ffc74533f5c329b0ed5e8da1db4bf9d5e6a45c11f5f3b",
+  "key": {
+    "id": "environment_loop/lava_flow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/lava_flow",
+    "fixes": [
+      {
+        "change": "Break the uniform brightness of the lava strip: concentrate the white-yellow hot value in one or two thin flowing channels and darken more of the crust plates toward deep red/black, so the band has a focal hot line instead of evenly saturated orange edge to edge (frames 1, 5, 9).",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Desynchronise smoke spawns: lower burst size and raise continuous rate with randomised per-puff delay and lifetime, so smoke density stays steady instead of swinging from a full wall (frames 3, 5, 8) to a few small puffs (frames 4, 6, 9).",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "Light the smoke from below with the lava: add a warm orange-red underside tint and slightly brighter top edge, fading to blue-grey higher up; currently the plumes are flat uniform grey with no glow pickup at their base (frames 2, 3, 8).",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "The glowing crust band reads well on both backgrounds with soft edges, dark rock rims, small flame licks and embers (frames 1, 7, 11), but the whole strip is evenly bright saturated orange with no hot focal channel (frames 1, 5, 9). Smoke arrives in synchronized waves, a full dense wall in frames 3 and 5 versus sparse small puffs in frames 4, 6 and 9, which makes the loop pulse instead of simmer. Smoke plumes are flat grey with no warm underlighting from the lava beneath them (frames 2, 3, 8), so they read as pasted on rather than lit by the scene.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

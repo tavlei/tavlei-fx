@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:23:20.186Z",
+  "critic": "opus",
+  "fxHash": "4930c2cf1c3b3e225c2d0b4015f25a7b198afda6702a3815c31c863b98ab51e8",
+  "key": {
+    "id": "death/disintegrate",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/disintegrate",
+    "fixes": [
+      {
+        "change": "Render embers as velocity-stretched short streaks in a few upward jets instead of a uniform cloud of round dots (frames 4-7); fewer, larger-lifetime streaks.",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      },
+      {
+        "change": "Make the burn-through fire a larger alpha-blended flame flipbook with a white-yellow core grading to orange and deep red, and lower the saturation of the orange crack edges on the body (frame 3 reads as flat saturated orange noise; flames in frames 4-6 are small and blob-like).",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "Brighten the top side of the smoke (lighting) and fade its opacity to zero by the last frame; it is flat mid-grey in frames 8-11 and still clearly present in frame 12.",
+        "criterion": "technical",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clear arc: intact charred body (1), cracks and inner fire (2-3), collapse into embers and debris with ground glow (4-6), then soft lingering smoke and a ground decal (7-12), readable on the light sheet too; lightning element is on par, with white arcs in frames 2, 3 and 5. Main weaknesses are embers drawn as round dots rather than streaks in a uniform sphere (4-7), noisy saturated-orange crack pattern and small blobby flames (3-6), and flat, weakly lit smoke that has not finished fading at frame 12. No gamey ring or hard clipping is visible in any frame.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

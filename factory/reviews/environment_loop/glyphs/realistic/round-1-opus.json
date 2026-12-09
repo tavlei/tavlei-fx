@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:23:20.495Z",
+  "critic": "opus",
+  "fxHash": "f2cad995253fe069938d196ba4c9c01de95fbfae992b2902450eada8b7a5de53",
+  "key": {
+    "id": "environment_loop/glyphs",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/glyphs",
+    "fixes": [
+      {
+        "change": "Stop new rune copies spawning on top of or right next to a live rune: give each glyph slot one rune at a time (or a min spawn distance), so the doubled runes in frames 3, 4, 9, 10 (left rune) and 6, 11, 12 (middle rune) disappear and runes fade in/out in place.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Make the rune strokes read as burning/ember-cut marks instead of even neon tubes: break up stroke width and brightness with noise erosion and a hot-to-dark blackbody ramp along the stroke, lower the uniform outer orange halo.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "Lighten and light the smoke (brighter top side, lower opacity, rise above the runes rather than sitting in front of them) so it stops darkening the middle rune in frames 2, 3, 4, 11; and raise the floor light so it visibly connects to the runes instead of a faint detached disc under them (all frames).",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 5.7,
+    "notes": "The three runes read clearly with white-hot cores and orange falloff on dark (frames 1, 5, 7) and still read, paler, on light; ice is comparable and not worse. Duplicate runes stacked over or beside live ones (frames 3, 4, 9, 10, 11, 12) look like spawn glitches and clutter the silhouette, and the flat grey smoke puffs sit in front of and dim the middle rune (frames 2, 3, 4, 11) with no visible lit top side. The strokes look like even neon tubes rather than burning marks, embers are dots not streaks, and the floor glow is detached far below the runes in every frame (1-12), so the piece reads more stylized-magic than realistic.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

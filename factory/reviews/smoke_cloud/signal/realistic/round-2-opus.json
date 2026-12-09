@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:49:19.231Z",
+  "critic": "opus",
+  "fxHash": "390d80978fd194a712b735ea355e465d54d3c4365d2ec0b477df0f177e4aa50f",
+  "key": {
+    "id": "smoke_cloud/signal",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/signal",
+    "fixes": [
+      {
+        "change": "Extend the canister's smoke emission duration and taper its rate slowly so the column stays attached to the canister until about frame 9, instead of cutting off after frame 5 and leaving a detached plume with stray base puffs in frames 6-9.",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add a low, ground-hugging smoke spill at the canister base (wide, short-lived, alpha) and strengthen top-side lighting on the column so the fire tint reads lit instead of one flat red-brown value on dark (frames 5-8).",
+        "criterion": "layering_richness",
+        "layer": "dust"
+      },
+      {
+        "change": "Restrict the spark/streak emission cone to upward so no bright streak shoots down below the canister into the ground (frames 2-5).",
+        "criterion": "technical",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.7,
+    "notes": "Clear signal-smoke read: canister ignites with small blackbody flame and sparks in frames 2-5, plume rises and builds to a full column at frames 5-8, then fades and lifts away through frames 9-12, and the neutral element looks as good or better with grey lit lobes. Emission stops too early, so the column detaches from the canister by frames 6-8 leaving only small puffs at the base, and the fire-tinted smoke on dark is a fairly uniform red-brown with weak top lighting (frames 5-8), while on light it splits into a red core with grey fringe (frames 5-9). A thin bright streak points down below the canister into the ground in frames 2-5.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

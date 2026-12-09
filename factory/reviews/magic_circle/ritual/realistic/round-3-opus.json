@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T15:07:15.218Z",
+  "critic": "opus",
+  "fxHash": "1393b3a3d19ab49c872cd8a95bffcc73d7d18fc37eec038b88155b1feeb6eb83",
+  "key": {
+    "id": "magic_circle/ritual",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/ritual",
+    "fixes": [
+      {
+        "change": "Stagger flame ignition and extinction: all six flames pop on together between frames 1-2 and all vanish between frames 8-9; ramp size/alpha in over ~0.3 s with per-brazier delay and shrink them out with noise-eroded fade instead of cutting.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the pale beige centre blob with two dark dots (frames 2-9, reads as a face) with a hotter, smaller white-yellow core at the glyph centre, and give the flames a white-yellow inner core so the hottest value sits in the flames/circle rather than a flat orange body.",
+        "criterion": "value_colour",
+        "layer": "glyphs"
+      },
+      {
+        "change": "Light the smoke (brighter top side, warm underside from the flames) and lower its opacity where it crosses the circle; the small round dark puffs spawning at frame 9 and the flat grey masses in frames 7-8 and 10-11 read unlit.",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Peak (frames 3-7) reads as a ritual circle of six flame braziers around an irregular lava-crack glyph with a pooled glow, and smoke correctly outlives the fire through frames 10-12, also readable on light bg (frames 4-8) and in the nature tint, which is not worse than fire. But all flames switch on at once (frame 1-2) and off at once (frame 8-9), leaving small round dark smoke balls popping in at frame 9, and the centre is a washed beige blob with two dark spots (frames 2-9) rather than a hot core. Flames are uniformly saturated orange without a white-yellow core (frames 4-7) and smoke looks flat and unlit (frames 7-8, 10-11), so realistic fidelity stays at acceptable, not shippable.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

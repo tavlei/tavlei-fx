@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T15:07:16.830Z",
+  "critic": "opus",
+  "fxHash": "c09878c339138c6b6e3216b6317e1f33b7368d5d8f640a6e1fbaccbcf3df80ff",
+  "key": {
+    "id": "environment_loop/glyphs",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/glyphs",
+    "fixes": [
+      {
+        "change": "Raise ember count and size and emit them in a few upward jets from each glyph so they read as a layer; now they are near-invisible single pixels (frames 2, 6, 10).",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      },
+      {
+        "change": "Spawn smoke at the glyph tops, smaller at birth and growing, with more overlap so it forms a continuous rising wisp; light it brighter on the top side. Now it floats as separate flat grey balls detached from the fire (frames 1, 5, 9).",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "Add a visible desaturated-orange flicker to the light/floor glow tied to the flame intensity; the floor glow is faint and static across all frames (1-12).",
+        "criterion": "timing_weight",
+        "layer": "light"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "The three glyphs read clearly with a blackbody-ish white-yellow core and orange edges and survive the light sheet and the ice tint (frames 3, 4, 9), but the middle glyph smears into a blob in frames 6 and 12. Smoke is a set of flat, unlit, round grey puffs floating apart from the flames rather than rising from them (frames 1, 5, 7, 9), and embers are barely visible (frames 2, 6, 10). The floor glow is faint and unchanging (frames 1-12), so the loop lacks a flicker and feels thin; ice is no worse than fire.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball (loop: smoke persists)",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

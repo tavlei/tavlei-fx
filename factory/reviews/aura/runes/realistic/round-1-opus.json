@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:23:19.879Z",
+  "critic": "opus",
+  "fxHash": "f0ebd1754e5e46dae9a2085100259a603de5ba27d2e9dcb853c9f25ac2b7c8dd",
+  "key": {
+    "id": "aura/runes",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "aura/runes",
+    "fixes": [
+      {
+        "change": "The ground layer renders on light bg as an opaque, hard-edged grey blob with white holes, identical in every frame (1-12). Switch it to a soft radial-falloff alpha mask, lower its alpha on light bg, and make it pulse or flicker with the runes so it reads as glow, not a stain.",
+        "criterion": "technical",
+        "layer": "decal"
+      },
+      {
+        "change": "The runes are tiny and dim, and the grey smoke puffs above them read as larger and heavier (1-12). Scale the rune sprites up ~1.5-2x, raise the core emissive toward a yellow-white blackbody centre with an orange rim, and add a slow brightness pulse so they stay the brightest element when desaturated.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "The smoke is isolated, round, uniformly dark-grey balls that pop up in clusters (1, 4, 6, 8) and reads unlit. Use fewer, larger and more transparent wisps tinted warm from below by the rune glow, lighter on top, with a longer fade-in and fade-out.",
+        "criterion": "layering_richness",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 5.7,
+    "notes": "Fire (default) is the weaker element: the runes are small, dim orange glyphs that get outweighed by the dark round smoke puffs drifting above them (frames 1, 4, 6, 8, 12), and the aura lacks a bright focal value. On the light background the ground layer is a static, hard-edged grey stain with white holes in every frame (1-12), which hurts readability and cleanliness. Ice reads better: cohesive blue-white vapour around brighter runes (frames 5-12), with the same light-bg ground blob issue.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 5,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

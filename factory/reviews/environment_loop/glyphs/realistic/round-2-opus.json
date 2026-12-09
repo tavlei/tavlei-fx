@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:49:21.711Z",
+  "critic": "opus",
+  "fxHash": "765f6405b1b1a1454d4cb23ad3d780ebaec76ab3e332f912334ac7f51da6281a",
+  "key": {
+    "id": "environment_loop/glyphs",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "environment_loop/glyphs",
+    "fixes": [
+      {
+        "change": "add short alpha-blended flame-tongue flipbook sprites rising 1-2 glyph heights off the glyph strokes so the runes read as burning, not only fire-textured lines (frames 4, 10 show bare glowing outlines with nothing licking upward)",
+        "criterion": "layering_richness",
+        "layer": "core"
+      },
+      {
+        "change": "spawn smoke continuously from the glyph tops as a rising stretched column, brighter on the top side and lit warm from below; remove the small detached round puffs and reduce per-sprite opacity so it no longer reads as separate grey balls floating off to the side",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "lengthen and stagger the glyph dissolve in/out (noise-eroded fade over ~0.5 s) so a whole rune never drops out between adjacent frames",
+        "criterion": "timing_weight",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "Runes are legible with a white-hot core and orange/deep-red edges on dark (frames 4, 10) and stay readable but pale on the light sheet (frames 4, 10), and ice is an acceptable cold blue-white tint with blue-grey smoke (frames 4, 6). Smoke is flat grey blobs detached from the fire, incl. small round balls (frames 2, 3, 6, 9, 12), with no top lighting or rising column, and there are no flame tongues, embers are dots not streaks (frames 1, 7). Whole runes are missing in some frames (left rune in 3 and 9, middle rune in 5 and 11), which reads as runes blinking rather than a steady burning loop.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

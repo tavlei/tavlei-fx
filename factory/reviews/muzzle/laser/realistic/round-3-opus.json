@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T15:07:14.567Z",
+  "critic": "opus",
+  "fxHash": "8574c89988cac64dcf83d972991ed0f76ea11dfa266d199ee03c6ce72143d088",
+  "key": {
+    "id": "muzzle/laser",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/laser",
+    "fixes": [
+      {
+        "change": "The muzzle flame blob around the beam base has a hard cut-out silhouette and a straight vertical sprite edge on its right side (frame 1 light, also frame 2 light). Add a soft radial/noise-eroded alpha falloff so no texture edge or hard outline shows.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "Replace the flat, uniformly saturated red flame shape (frames 1-2) with a blackbody ramp: white-yellow at the muzzle, orange, deep red, then dark at the turbulent edges. Lower its opacity at the edges so it does not read as a solid decal.",
+        "criterion": "style_fidelity",
+        "layer": "core"
+      },
+      {
+        "change": "The early smoke puff is a small, near-round, flat grey ball with a crisp edge (frames 3-6). Start it larger and softer, with irregular wisps, and add top-side lighting so it is not a flat disc.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.2,
+    "notes": "Fire: frames 1-2 read clearly as a muzzle flash with a white core and beam, and the smoke grows and lingers well past the beam (frames 7-12). However, the red flame blob is a flat, saturated cut-out with a hard outline and a visible straight sprite edge (frame 1 dark and light, frame 2 light), and the first smoke puff is a crisp round ball (frames 3-6). The lightning element shows the same hard-edged blob and straight cut (frame 1 light) and is not clearly worse than fire, so fire is the one scored.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 5,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

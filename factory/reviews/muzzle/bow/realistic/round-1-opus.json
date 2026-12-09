@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:23:18.666Z",
+  "critic": "opus",
+  "fxHash": "46cffc834541a47e9eafdf7bf74da83c0360baf9c4089cda7e90ab2c4f7af80f",
+  "key": {
+    "id": "muzzle/bow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/bow",
+    "fixes": [
+      {
+        "change": "Make the release streak read: raise its value and length about 1.5-2x along the shot axis for frames 1-2, so the brightest point is the nock/release point instead of a dim grey mark that is barely visible on dark (frames 1-2).",
+        "criterion": "readability",
+        "layer": "flash"
+      },
+      {
+        "change": "Replace the symmetric three/four-armed cross of frames 1-2 with asymmetric velocity-aligned streaks biased forward along the arrow direction (vary length and angle per sprite), so it no longer reads as a gamey star.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "Strengthen the secondary: more and longer velocity-stretched fibre/dust streaks thrown forward in a narrow cone (frames 2-5 show only a few near-invisible specks), and make the dust puff slightly larger and lighter on its top side so it reads as lit.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6,
+    "notes": "The release flash in frames 1-2 is a small, dim, near-symmetric cross that reads as a star glyph rather than a string snap, and the whole effect occupies a tiny part of the frame, so on dark the peak is weak while the dust puff (frames 6-10) ends up the most visible element. Timing is good: snap in frames 1-2, debris specks 3-5, dust grows 4-9 and fades out by 11, empty 12, with dust clearly outliving the flash. Wind is not better: same thin structure, with teal-tinted dust plus flat yellow-green blobs that drift as disconnected dots (frames 2-9) rather than reading as leaves or debris.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 5,
+      "readability": 5,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring / symmetric star shape",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours (n/a, no fire in a bow release)",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball/flash",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle (none visible)",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

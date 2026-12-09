@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:49:19.851Z",
+  "critic": "opus",
+  "fxHash": "5dfd6f3cb9ce36440f4d4be4367cddcbf39b2e394bef07ea7f3b3ef1a831fde1",
+  "key": {
+    "id": "muzzle/bow",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "muzzle/bow",
+    "fixes": [
+      {
+        "change": "Give the release a compact, brighter focal point at the string/arrow nock in frames 1-2 (raise core opacity and width of the forward air-streak, slightly larger size) so the peak reads at a glance instead of a thin dim smear covering ~0.3% of the frame.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Break up the clean, symmetric vertical crescent in frames 1-2: add noise-eroded edges and asymmetry, lower its peak value and shorten it to 1 frame so it reads as a string snap, not a gamey arc.",
+        "criterion": "style_fidelity",
+        "layer": "flash"
+      },
+      {
+        "change": "Tighten the debris/spark streaks to a forward jet from the release point (reduce spread and downward drift) so they do not scatter far below the source as in frames 4-5; make them dust/fibre coloured and fewer rather than orange sparks.",
+        "criterion": "layering_richness",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.3,
+    "notes": "The release reads as a bow snap in frames 1-2 and the dust puff lingers and fades softly through frames 4-11 with a clean empty frame 12, but the whole effect is very small and dim at peak (frames 1-3) and the vertical arc in frames 1-2 is a clean symmetric crescent the realistic guide forbids. Orange spark streaks in frames 3-5 scatter away below the origin (frame 5) and look detached rather than a jet from the bow. The wind element (teal tint, curved streaks in frames 2-3) is comparable to physical, not worse.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

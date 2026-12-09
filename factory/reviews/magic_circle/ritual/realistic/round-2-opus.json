@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:49:20.168Z",
+  "critic": "opus",
+  "fxHash": "a180d63ebcd71bca6b03a0bce0bb5d6fcfd6a383f4101f9563d051d302a404bc",
+  "key": {
+    "id": "magic_circle/ritual",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/ritual",
+    "fixes": [
+      {
+        "change": "The broad central glow/haze layer renders as a dark grey smudge on the light background (frames 1, 10, 11, also under the circle in 2-9): make it additive-only or drop its alpha-blended darkening, and fix the dark fringes around the flame flipbooks on light bg (frames 2-9) with premultiplied/ramp-blended edges.",
+        "criterion": "technical",
+        "layer": null
+      },
+      {
+        "change": "The clean, bright, uniform-width ellipse ring (frames 3, 4, 6, 7) and the concentric swirl streaks (frames 3, 9) read as a gamey ring: noise-erode and break the ring into ember/char segments, lower its value well below the core, and replace the streaks with a dust/scorch ring.",
+        "criterion": "style_fidelity",
+        "layer": null
+      },
+      {
+        "change": "Break the perfect hexagonal symmetry of the six flames (frames 2-9): jitter position, scale and start time per flame, and make the smoke lit (brighter top, darker base) instead of flat grey puffs (frames 10-12).",
+        "criterion": "value_colour",
+        "layer": null
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Fire reads as a ritual circle with a staggered build (1-2), sustain (3-9) and smoke linger that outlives the flames (10-12), and the blackbody flames and lava-crack sigil are convincing; the nature tint (green flames plus leaves, frames 5-10) is on par with fire, not worse. The main realistic-style breaker is the crisp, evenly bright ellipse ring and swirl trails in frames 3, 4, 6, 7 and 9, along with the exact six-point symmetry of the flames in frames 2-9. On the light sheet the central glow turns into a grey smudge (frames 1, 10, 11) and the flames get dark fringes (frames 2-9), while the smoke in frames 11-12 stays flat and unlit.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 6,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

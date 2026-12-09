@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:49:21.397Z",
+  "critic": "opus",
+  "fxHash": "defa4a88f69ca945a518886a2ae982d959c79173470ba06d20b833244987db05",
+  "key": {
+    "id": "death/disintegrate",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/disintegrate",
+    "fixes": [
+      {
+        "change": "Lightning element: the body dissolves into a sparse cloud of small blue flakes with no bright focal mass (frames 3-5). Add a brief white-blue electrical burn/arc core at the dissolve front in frames 3-5, with more emission and size, so the peak has one clear brightest shape like the fire flipbook does in frames 3-6.",
+        "criterion": "readability",
+        "layer": "core"
+      },
+      {
+        "change": "Lightning element: smoke is warm tan-brown (frames 7-10), which clashes with the saturated periwinkle sparks (frames 4-6). Shift the smoke tint toward neutral or blue-grey and lower spark saturation so the two hues stop competing.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Lightning element: sparks read as round flakes and dots (frames 4-6). Increase velocity stretch or use a pre-stretched streak texture, and emit them in a few jets instead of a uniform column.",
+        "criterion": "style_fidelity",
+        "layer": "sparks"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "Fire (the default) is solid: the charred body burns through with ember edges (frames 2-3), a blackbody flame flipbook peaks in frames 4-6, and lit smoke outlives the fire and fades to black by frame 12, though the flame mass looks slightly boxy (frames 5-6) and the erosion edges are a bit jagged (frame 3). Lightning is clearly weaker and is the one scored: its peak (frames 3-5) is a scatter of saturated blue flakes with no bright focal shape, and the tan smoke (frames 7-10) fights the blue. On the light background both elements stay readable (frames 1-8), and a soft ground scorch stays until frame 12.",
+    "round": 2,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 6,
+      "style_fidelity": 6,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours (fire element)",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "sparks as short streaks, not dots (lightning element)",
+        "ok": false
+      },
+      {
+        "check": "desaturate audit: primary still brightest (lightning element)",
+        "ok": false
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 2
+}

@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:23:18.054Z",
+  "critic": "opus",
+  "fxHash": "c89bc7d749d4a8c0370655f89553a26b9c65074779aaf77ce7bd4d4aa9facd46",
+  "key": {
+    "id": "smoke_cloud/signal",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/signal",
+    "fixes": [
+      {
+        "change": "Fire tint is a flat, fairly saturated orange-red with almost one value across the whole plume (dark frames 5-8). Lower saturation toward red-brown and add real lighting: a brighter top/rim, darker undersides and darker thick cores, so the puffs read as volumes and not flat cards.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      },
+      {
+        "change": "Emission cuts off between frames 8 and 9: the whole column detaches from the canister at once and the plume just hangs and fades by frame 12. Taper the emission rate (thinner, weaker puffs over frames 8-10) and lengthen smoke lifetime and upward drift, so the plume keeps rising and thins out and lingers instead of dying as one blob.",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      },
+      {
+        "change": "The canister flare is only a tiny flicker (frames 2-8) and nothing else supports the smoke. Add a small bright sputtering jet or a few spark streaks at the nozzle while it burns, plus thin low-opacity wisps off the plume edges, so there is a hot source and a secondary layer.",
+        "criterion": "layering_richness",
+        "layer": "core"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.5,
+    "notes": "It reads clearly as a signal-smoke canister: a soft plume rises from frame 2, peaks in frames 5-8 and fades by frame 12, and the neutral grey version holds up well on the light sheet (frames 4-11). But in the fire variant the smoke is a flat, saturated orange-red with little lit/shadow variation (dark frames 5-8), the top puff in frame 7 has a dimmer cut-off patch, and on light bg the fading puffs go milky pink-grey (frames 7, 11, 12). The emission stops abruptly after frame 8, so in frames 9-12 a detached blob hovers with no lingering wisps; the only other layer is a tiny nozzle flame (frames 2-8).",
+    "round": 1,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 6,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}

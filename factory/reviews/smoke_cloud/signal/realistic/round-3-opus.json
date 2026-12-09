@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T15:07:14.246Z",
+  "critic": "opus",
+  "fxHash": "2f90b6f93f60de5aca6a202e3c6da659e65c399092e86850f76d8d29bc95b96c",
+  "key": {
+    "id": "smoke_cloud/signal",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "smoke_cloud/signal",
+    "fixes": [
+      {
+        "change": "add a flickering desaturated-orange point light at the canister nozzle that visibly lights the ground and the lower plume while the flare burns (frames 2-8), so the burning source reads beyond the tiny flame sprite",
+        "criterion": "layering_richness",
+        "layer": "light"
+      },
+      {
+        "change": "raise per-particle rotation, size and flipbook-start variance and add a second flipbook so the plume stops reading as a stack of near-identical chevron-shaped puffs (frames 6-8, 9-10)",
+        "criterion": "style_fidelity",
+        "layer": "smoke"
+      },
+      {
+        "change": "taper the emission rate over ~1 s instead of cutting it, and keep a few thin low wisps at the canister after cutoff, so the column does not detach cleanly from an empty canister (frames 8-9)",
+        "criterion": "timing_weight",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 6.8,
+    "notes": "Clean, soft volumetric signal plume with a small blackbody flare and sparks at the nozzle (frames 2-8) that reads well on both backgrounds and in the neutral element, and the smoke rises, detaches and fades in a believable order (frames 9-12). It is held back by repetitive stacked puff shapes in the column (frames 6-8), no visible light from the flare on ground or smoke (frames 2-8), and an abrupt emitter cutoff that leaves the canister bare at once (frames 8-9). The fire tint smoke is a uniform rust-orange with little value variation inside the plume (frames 5-8), while the neutral element is no worse than the default.",
+    "round": 3,
+    "scores": {
+      "layering_richness": 6,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 7,
+      "timing_weight": 7,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

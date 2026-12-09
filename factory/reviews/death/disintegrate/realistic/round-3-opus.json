@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T15:07:16.508Z",
+  "critic": "opus",
+  "fxHash": "95f7285b87fac64ba74d2529a338a3748ff6ebc1a321539e8779a802a6c82fe6",
+  "key": {
+    "id": "death/disintegrate",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "death/disintegrate",
+    "fixes": [
+      {
+        "change": "The fire flipbook mass has a hard, straight horizontal bottom edge that reads as a sprite card (frames 4-5). Fade the bottom of the sprite with a noise-eroded or gradient alpha mask, or randomise its pivot and rotation so no flat edge shows.",
+        "criterion": "technical",
+        "layer": "core"
+      },
+      {
+        "change": "The fire reads as uniform pale cream-yellow with almost no orange-to-deep-red-to-dark falloff (frames 3-6). Push the colour-over-life ramp so edges and tips go through orange and deep red to dark, and keep white-yellow only in the core.",
+        "criterion": "value_colour",
+        "layer": "core"
+      },
+      {
+        "change": "For lightning, the core blows out to a flat clipped white blob (dark frame 4) and nearly disappears on the light background (light frames 4-5). Lower the peak intensity, shorten it to 1-2 frames, and give the arcs alpha-blended contrast so they hold on light backgrounds.",
+        "criterion": "readability",
+        "layer": "flash"
+      }
+    ],
+    "light_bg_ok": true,
+    "mean": 7.2,
+    "notes": "Strong structure: a held body with an ember at the feet (frame 1), a dissolve with chunk debris and streak sparks (frames 2-4), a fire peak (frames 4-5), and smoke and a scorch decal that clearly outlive the fire (frames 7-11, decal visible on light frames 7-12). The fire core has a hard flat bottom edge that reads as a sprite card (frames 4-5), and it stays pale cream with little blackbody falloff to red and dark (frames 3-6). The lightning element is a bit worse than fire: its core is a clipped white blob (dark frame 4) that washes out on the light sheet (light frames 4-5).",
+    "round": 3,
+    "scores": {
+      "layering_richness": 8,
+      "readability": 7,
+      "style_fidelity": 7,
+      "technical": 6,
+      "timing_weight": 8,
+      "value_colour": 7
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "no visible gamey ring",
+        "ok": true
+      },
+      {
+        "check": "smoke lit and soft-depth-faded",
+        "ok": true
+      },
+      {
+        "check": "blackbody fire colours",
+        "ok": false
+      },
+      {
+        "check": "smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "desaturate audit: primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "escalate"
+  },
+  "round": 3
+}

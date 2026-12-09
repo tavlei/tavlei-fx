@@ -1,0 +1,76 @@
+{
+  "v": 1,
+  "at": "2026-12-09T14:23:19.272Z",
+  "critic": "opus",
+  "fxHash": "d69c1797826a74bc51675a59f13a828d3d7922d19010914e2c97802545098c3c",
+  "key": {
+    "id": "magic_circle/seal",
+    "style": "realistic"
+  },
+  "model": "opus",
+  "result": {
+    "effect_id": "magic_circle/seal",
+    "fixes": [
+      {
+        "change": "Replace the four to six identical flat orange S/Z/M-shaped glyph cut-outs (frames 4-11) with an eroded, ground-burned decal look: lower saturation, add noise-eroded edges and per-glyph variation so they read as smouldering scorched marks, not clip-art stickers.",
+        "criterion": "style_fidelity",
+        "layer": "runes"
+      },
+      {
+        "change": "Fix the blend so sparks/embers do not render as black specks on the light background (light frames 3-6) and remove the dark/white speckled fringe on the rune sprites (light frames 4-8); use premultiplied alpha or a soft additive-with-alpha ramp.",
+        "criterion": "technical",
+        "layer": "sparks"
+      },
+      {
+        "change": "Light the smoke (brighter top side, darker base, warm underside from the fire) and depth-fade it; currently flat grey isolated puffs (frames 6-11) that pop in as separate blobs rather than rising from the perimeter flames.",
+        "criterion": "value_colour",
+        "layer": "smoke"
+      }
+    ],
+    "light_bg_ok": false,
+    "mean": 6.3,
+    "notes": "The contracting double ring (frames 1-3), white flash with streak sparks (frame 3) and staggered fade with ring and runes outliving the smoke (frames 10-12) read clearly as a seal and the timing is good; ice matches fire in quality (frames 4-11). The runes are flat, saturated, identical sticker-like glyphs (frames 4-11) and the ring is a clean thin streak ellipse (frames 1-3, 5-11), which reads gamey for realistic, and the smoke is flat unlit grey puffs (frames 6-11). On the light check, sparks show as black specks (frames 3-6) and rune sprites have dark/white speckled fringes (frames 4-8), and the frame 1-2 ring is very faint.",
+    "round": 1,
+    "scores": {
+      "layering_richness": 7,
+      "readability": 7,
+      "style_fidelity": 5,
+      "technical": 6,
+      "timing_weight": 7,
+      "value_colour": 6
+    },
+    "style": "realistic",
+    "style_checks": [
+      {
+        "check": "realistic: no visible gamey ring",
+        "ok": false
+      },
+      {
+        "check": "realistic: smoke lit and soft-depth-faded",
+        "ok": false
+      },
+      {
+        "check": "realistic: blackbody fire colours",
+        "ok": true
+      },
+      {
+        "check": "realistic: smoke outlives fireball",
+        "ok": true
+      },
+      {
+        "check": "realistic: heat haze subtle",
+        "ok": true
+      },
+      {
+        "check": "all: intensity tier fits gameplay impact",
+        "ok": true
+      },
+      {
+        "check": "all: desaturate audit, primary still brightest",
+        "ok": true
+      }
+    ],
+    "verdict": "revise"
+  },
+  "round": 1
+}
