@@ -34,6 +34,8 @@ const BOLT = { file: 'textures/procedural/storm_bolt.png' } as const;
 const FPS = 28.981;
 
 /** Column brightness -> soot greys (sky_strike/meteor SOOT): never pale. */
+/** Lightning: cold slate greys (ozone smoke), the same values as SOOT. */
+const SLATE: Gradient = g([[0, '#22252a', 1], [0.45, '#40464e', 1], [1, '#7a828c', 1]]);
 const SOOT: Gradient = g([[0, '#2a2522', 1], [0.45, '#4a423e', 1], [1, '#847a74', 1]]);
 /** Body noise -> a mottled dark crust (the same noise drives the burn: the dark troughs go first). */
 const CRUST: Gradient = g([[0, '#1a1817', 1], [0.35, '#2c2826', 1], [0.6, '#433d39', 1], [1, '#5e5652', 1]]);
@@ -56,16 +58,20 @@ const LOOKS: Record<El, Look> = {
     chip: ['#b85a2a', '#4e423c'], scorch: '#1a1210', glow: '#b8501c',
   },
   lightning: {
-    ramp: ['#201c44', '#5450b8', '#90a4f0', '#cfdcff', '#f8faff'],
+    ramp: ['#22203e', '#565498', '#98a6d8', '#d2dcf6', '#f8faff'],
     chip: ['#7a84c0', '#46444e'], scorch: '#14141c', glow: '#5a64c8',
   },
 };
 
 // ---- the figure (death/melt's layout, standing) ----
 /** [id, at, width, life, rotation]: shorter life burns away sooner, so the body goes from the head down. */
-type Part = { id: string; at: Vec3; w: number; life: number; rot: number; leg?: boolean };
+type Part = { id: string; at: Vec3; w: number; life: number; rot: number };
 const PARTS: Part[] = [
-  ...([-1, 1] as const).map((sx): Part => ({ id: `leg_${sx > 0 ? 'r' : 'l'}`, at: [0.1 * sx, 0, 0], w: 0.2, life: 1.3, rot: 0, leg: true })),
+  // Legs as two stacked discs each (no stretched parts: one batch for the whole body).
+  ...([-1, 1] as const).flatMap((sx): Part[] => [
+    { id: `shin_${sx > 0 ? 'r' : 'l'}`, at: [0.1 * sx, 0.13, 0], w: 0.2, life: 1.32, rot: 90 + 40 * sx },
+    { id: `thigh_${sx > 0 ? 'r' : 'l'}`, at: [0.1 * sx, 0.36, 0.005], w: 0.22, life: 1.26, rot: 30 - 50 * sx },
+  ]),
   { id: 'belly', at: [0, 0.66, 0.01], w: 0.46, life: 1.2, rot: 40 },
   { id: 'chest', at: [0, 0.98, 0.015], w: 0.52, life: 1.08, rot: 110 },
   ...([-1, 1] as const).map((sx): Part => ({ id: `shoulder_${sx > 0 ? 'r' : 'l'}`, at: [0.16 * sx, 1.15, 0.02], w: 0.3, life: 0.98, rot: 200 + 60 * sx })),
@@ -74,11 +80,9 @@ const PARTS: Part[] = [
   { id: 'neck', at: [0.01, 1.27, 0.02], w: 0.22, life: 0.92, rot: 20 },
   { id: 'head', at: [0.02, 1.42, 0.02], w: 0.3, life: 0.86, rot: 280 },
 ];
-const LEG_V = 0.01;
-const LEG_STRETCH = 0.44 / LEG_V;
 const CL = 0.05; // carrier life
 /** Hidden carriers share the specks' render, so they cost no extra draw call. */
-const CARRIER_RENDER = { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 } as const;
+const CARRIER_RENDER = { mode: 'stretched', stretch: 0.07, texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 } as const;
 
 function em(o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Emitter>): Emitter {
   return {
@@ -86,8 +90,6 @@ function em(o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Em
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], ...o,
   };
 }
-const partRender = (q: Part, base: Emitter['render']): Emitter['render'] =>
-  q.leg ? { ...base, mode: 'stretched', stretch: LEG_STRETCH } : base;
 const BODY = { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, material: 'char' } as const;
 const EMBERS = { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1.25, material: 'burn' } as const;
 
@@ -136,16 +138,16 @@ const build = (el: El): Emitter[] => {
       .flatMap(([id, tex, bursts]) => [em({
         id: `${id}_at`, phase: 'impact', lifetime: CL, size: 0.01, maxParticles: 4, bursts: [...bursts],
         shape: { type: 'sphere', radius: 0.1 }, velocity: carry([0, 0.8, 0], CL), colorOverLifetime: hidden,
-        subEmitters: [{ trigger: 'death', emitter: id }], render: CARRIER_RENDER,
-      }), em({
-        id, sub: true, maxParticles: 6,
+        subEmitters: [{ trigger: 'death', emitter: id }, { trigger: 'death', emitter: `${id}_cold` }], render: CARRIER_RENDER,
+      }), ...([[id, fire, 'plume'], [`${id}_cold`, bolt, 'cold_plume']] as const).map(([sid, on, mat]) => em({
+        id: sid, sub: true, maxParticles: 6,
         lifetime: [1.75, 2.05], speed: [0.02, 0.06], size: [0.85, 1.25], rotation: [-8, 8], shape: { type: 'sphere', radius: 0.08 },
         velocity: [0.16, 0.55, 0.02], noise: { strength: 0.08, frequency: 0.5, scrollSpeed: 0.2, octaves: 1 },
-        colorOverLifetime: w([[0, 0], [0.18, 0.4], [0.45, 0.32], [0.7, 0.12], [0.85, 0.03], [1, 0]]),
+        colorOverLifetime: only(on, w([[0, 0], [0.18, 0.4], [0.45, 0.32], [0.7, 0.12], [0.85, 0.03], [1, 0]])),
         sizeOverLifetime: [[0, 0.55], [0.4, 1], [1, 1.4]],
         textureSheet: { cols: 8, rows: 8, frames: 56, mode: 'lifetime', cycles: 1 },
-        render: { mode: 'billboard', texture: tex, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
-      })]),
+        render: { mode: 'billboard', texture: tex, blend: 'alpha', intensity: 1, material: mat, order: -1 },
+      }))]),
     // ---- the figure: hidden carriers place each part; the glow under it, the charring body over it ----
     ...PARTS.map((q) => em({
       id: `${q.id}_at`, phase: 'anticipation', lifetime: CL, size: 0.01, velocity: carry(q.at, CL),
@@ -155,17 +157,17 @@ const build = (el: El): Emitter[] => {
     // The hot band: the same part and noise, a threshold that lags the body's, so it shows just behind the burn front.
     ...PARTS.map((q) => em({
       id: `${q.id}_glow`, sub: true, lifetime: q.life, size: q.w, rotation: q.rot,
-      velocity: q.leg ? [0, -LEG_V, 0] : [0, 0.02, 0],
+      velocity: [0, 0.02, 0],
       colorOverLifetime: fire
         ? g([[0, '#f2c890', 0], [0.18, '#f2c890', 0.7], [0.32, '#fff4e0', 1], [0.5, '#f0c488', 1], [0.7, '#cc7a40', 1], [0.88, '#82341a', 0.9], [1, '#4a1a0e', 0]])
         : g([[0, R[3], 0], [0.18, R[3], 0.7], [0.3, R[4], 1], [0.4, R[3], 1], [0.55, R[2], 1], [0.8, R[1], 0.95], [1, R[1], 0]]),
-      render: partRender(q, EMBERS),
+      render: EMBERS,
     })),
     ...PARTS.map((q) => em({
       id: q.id, sub: true, lifetime: q.life, size: q.w, rotation: q.rot,
-      velocity: q.leg ? [0, -LEG_V, 0] : [0, 0.02, 0],
+      velocity: [0, 0.02, 0],
       colorOverLifetime: w([[0, 1], [1, 1]]),
-      render: partRender(q, BODY),
+      render: BODY,
     })),
     // ---- specks off the burning front ----
     ...SOURCES.map(([y, r, t0, t1], i) => em({
@@ -178,11 +180,11 @@ const build = (el: El): Emitter[] => {
     // once, cooling down the ramp to a dark body and winking out.
     ...JETS.map(([v, life], j) => em({
       id: `jet_${j}`, sub: true, maxParticles: 90, bursts: [{ time: 0, count: 1 }],
-      lifetime: life, speed: [0.05, 0.25], size: [0.026, 0.04], shape: { type: 'sphere', radius: 0.04 },
-      velocity: v, gravity: -0.45, noise: { strength: 0.15, frequency: 1.2, scrollSpeed: 0.5, octaves: 1 },
+      lifetime: fire ? life : [life[0] * 0.6, life[1] * 0.6], speed: [0.05, 0.25], size: [0.026, 0.04], shape: { type: 'sphere', radius: 0.04 },
+      velocity: fire ? v : [v[0] * 1.6, v[1] * 1.6, v[2]], gravity: -0.45, noise: { strength: 0.15, frequency: 1.2, scrollSpeed: 0.5, octaves: 1 },
       colorOverLifetime: g([[0, R[4], 0], [0.04, R[4], 1], [0.14, R[3], 1], [0.35, R[2], 1], [0.65, R[1], 0.95], [1, R[0], 0]]),
       sizeOverLifetime: [[0, 0.7], [0.1, 1.15], [0.6, 1], [1, 0.5]],
-      render: { ...CARRIER_RENDER, stretch: 0.07 },
+      render: CARRIER_RENDER,
     })),
     // Ash: charred flakes of the body (weather/ash's tumbling clip on its dark flake ramp), lifting slower than the
     // specks and rocking as they go, so the burn also reads as matter on a light ground.
@@ -199,10 +201,10 @@ const build = (el: El): Emitter[] => {
     // Fire: crackling sparks with a darker warm body; lightning: short fast blue sparks jumping off the body.
     em({
       id: 'sparks', phase: 'impact', maxParticles: 24, bursts: [{ time: 0.1, count: 4 }, { time: 0.35, count: 4 }, { time: 0.6, count: 3 }, { time: 0.8, count: 3 }],
-      lifetime: fire ? [0.5, 0.8] : [0.12, 0.25], speed: fire ? [0.6, 1.3] : [2, 3.5], size: [0.016, 0.026],
-      shape: { type: 'sphere', radius: 0.3 }, velocity: [0, 1.0, 0], gravity: fire ? 3 : 0,
+      lifetime: fire ? [0.5, 0.8] : [0.14, 0.24], speed: fire ? [0.6, 1.3] : [0.6, 1.2], size: [0.016, 0.026],
+      shape: { type: 'sphere', radius: 0.3 }, velocity: fire ? [0, 1.0, 0] : [0.4, 3.2, 0], gravity: fire ? 3 : 0,
       colorOverLifetime: g([[0, R[4], 1], [0.3, R[3], 1], [0.7, R[2], 0.9], [1, R[1], 0]]),
-      render: { ...CARRIER_RENDER, stretch: fire ? 0.05 : 0.08 },
+      render: CARRIER_RENDER,
     }),
     // Charred chips: break off, arc down under gravity, land, shrink away.
     em({
@@ -218,12 +220,12 @@ const build = (el: El): Emitter[] => {
     em({
       id: 'lick_at', phase: 'impact', lifetime: CL, size: 0.01, maxParticles: 8,
       bursts: [{ time: 0.0, count: 1 }, { time: 0.12, count: 2 }, { time: 0.28, count: 2 }, { time: 0.45, count: 2 }, { time: 0.62, count: 2 }, { time: 0.8, count: 1 }],
-      shape: { type: 'sphere', radius: 0.26 }, velocity: carry([0, 0.7, 0], CL), colorOverLifetime: hidden,
+      shape: { type: 'sphere', radius: 0.38 }, velocity: carry([0, 0.75, 0], CL), colorOverLifetime: hidden,
       subEmitters: [{ trigger: 'death', emitter: 'licks' }], render: CARRIER_RENDER,
     }),
     em({
-      id: 'licks', sub: true, maxParticles: 14, lifetime: [0.5, 0.85], size: [0.45, 0.85], rotation: [-12, 12],
-      velocity: [0, 0.3, 0],
+      id: 'licks', sub: true, maxParticles: 14, lifetime: [0.45, 0.9], size: [0.32, 0.8], rotation: [-16, 16], speed: [0.05, 0.25],
+      shape: { type: 'sphere', radius: 0.05 }, velocity: [0, 0.35, 0],
       colorOverLifetime: only(fire, w([[0, 0], [0.12, 0.92], [0.6, 0.8], [1, 0]])),
       sizeOverLifetime: [[0, 0.45], [0.3, 1], [0.7, 1.05], [1, 0.75]],
       textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 63] },
@@ -231,16 +233,23 @@ const build = (el: El): Emitter[] => {
     }),
     // Lightning: short forked arcs crawling over the burning body, a new fork every beat, each flickering out.
     em({
-      id: 'arc_at', phase: 'impact', lifetime: CL, size: 0.01, maxParticles: 6,
-      bursts: [0, 0.07, 0.16, 0.22, 0.3, 0.41, 0.48, 0.58, 0.7, 0.8, 0.95].map((time, i) => ({ time, count: i % 3 === 1 ? 2 : 1 })),
-      shape: { type: 'sphere', radius: 0.42 }, velocity: carry([0, 0.85, 0], CL), colorOverLifetime: hidden,
-      subEmitters: [{ trigger: 'death', emitter: 'arcs' }], render: CARRIER_RENDER,
+      id: 'arc_at', phase: 'impact', lifetime: CL, size: 0.01, maxParticles: 8,
+      bursts: [0, 0.06, 0.12, 0.18, 0.24, 0.3, 0.36, 0.42, 0.5, 0.58, 0.68, 0.8, 0.95].map((time, i) => ({ time, count: i % 3 === 1 ? 2 : 1 })),
+      shape: { type: 'sphere', radius: 0.3 }, velocity: carry([0, 0.85, 0], CL), colorOverLifetime: hidden,
+      subEmitters: [{ trigger: 'death', emitter: 'arcs' }, { trigger: 'death', emitter: 'core' }], render: CARRIER_RENDER,
     }),
     em({
-      id: 'arcs', sub: true, maxParticles: 8, lifetime: [0.06, 0.1], size: [0.3, 0.48], rotation: [0, 360],
+      id: 'arcs', sub: true, maxParticles: 12, lifetime: [0.07, 0.12], size: [0.38, 0.62], rotation: [0, 360],
       colorOverLifetime: only(bolt, g([[0, R[4], 1], [0.35, R[3], 0.9], [0.6, R[4], 0.8], [1, R[2], 0]])),
       textureSheet: { cols: 1, rows: 2, mode: 'fps', fps: 0.001, startFrame: [0, 1.99] },
       render: { mode: 'billboard', texture: BOLT, blend: 'additive', intensity: 2, order: 2 },
+    }),
+    // Lightning: the crackling core on the burn front, a near-white flash under each fork that cools to blue.
+    em({
+      id: 'core', sub: true, maxParticles: 12, lifetime: [0.14, 0.22], size: [0.42, 0.62], rotation: [0, 360],
+      colorOverLifetime: only(bolt, g([[0, '#ffffff', 0.95], [0.3, R[3], 0.7], [0.65, R[2], 0.35], [1, R[1], 0]])),
+      sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.8]],
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.4, material: 'glow', order: 2 },
     }),
     em({
       id: 'haze', phase: 'anticipation', lifetime: 1.8, size: 1.5, bursts: [{ time: 0.1, count: 1 }], velocity: [0, 0.5, 0],
@@ -271,23 +280,24 @@ export default defineEffect({
     // The body: a soft, slightly warped part that the burn front eats through (noise threshold over its life), with a
     // thin dark char line at the front.
     char: { nodes: [
-      { node: 'distortion', strength: 0.06, scale: 1.2, scroll: [0, 0] },
+      { node: 'distortion', strength: 0.035, scale: 1.0, scroll: [0, 0] },
       { node: 'noise', scale: 0.5, scroll: [0, 0], octaves: 2, seed: 17 },
       { node: 'ramp', input: 'mask', gradient: CRUST },
-      { node: 'dissolve', from: 0.02, to: 1, edge: 0.05, edgeColor: '#120c0a' },
+      { node: 'dissolve', from: 0.02, to: 1, edge: 0.09, edgeColor: '#120c0a' },
       { node: 'soft', distance: 0.2 },
     ] },
     // The hot band under it: the same noise, a lagging threshold, charring to black at its own edge.
     burn: { nodes: [
-      { node: 'distortion', strength: 0.06, scale: 1.2, scroll: [0, 0] },
+      { node: 'distortion', strength: 0.035, scale: 1.0, scroll: [0, 0] },
       { node: 'noise', scale: 0.5, scroll: [0, 0], octaves: 2, seed: 17 },
-      { node: 'dissolve', from: 0, to: 0.84, edge: 0.07, edgeColor: '#1e0c08' },
+      { node: 'dissolve', from: 0, to: 0.84, edge: 0.1, edgeColor: '#1e0c08' },
     ] },
     glow: { nodes: [
       { node: 'distortion', strength: 0.2, scale: 1.1, scroll: [0, 0.15] },
       { node: 'noise', scale: 0.8, scroll: [0, 0.1], octaves: 3, seed: 3 },
       { node: 'soft', distance: 0.3 },
     ] },
+    cold_plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SLATE }, { node: 'soft', distance: 0.3 }] },
     plume: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
     clip: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.2 }] },
     flake: { nodes: [{ node: 'ramp', input: 'luma', gradient: FLAKE_DARK }, { node: 'soft', distance: 0.3 }] },
