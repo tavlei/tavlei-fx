@@ -52,7 +52,7 @@ const hop = (id: string, subs: string[], to: [number, number, number], o: { time
 
 // ---- the surface: pieces laid once per period at fixed spots, sizes and turns ----
 /** Surface noise scroll: one whole noise period (8 cells) per loop period, so the flow has no seam. */
-const FLOW = 8 / P;
+const FLOW = 16 / P;
 /** Piece sizes: the noise scale is matched to each size so melt and crust flow at the same world speed. */
 const MOLTEN_SIZE = 0.82;
 const CRUST_SIZE = 0.78;
@@ -104,12 +104,12 @@ const flames: Emitter = {
 };
 
 /** Fumes: thin dark columns curling off the crust. Each spot alternates atlas a / b. */
-const FUME_SPOTS: [x: number, dz: number, rate: number][] = [[-0.85, 0.02, 0.8], [0.35, -0.04, 0.65], [1.05, 0.03, 0.72]];
+const FUME_SPOTS: [x: number, dz: number, rate: number][] = [[-1.2, 0.05, 0.32], [-0.62, -0.06, 0.41], [-0.05, 0.04, 0.28], [0.42, -0.03, 0.37], [0.88, 0.06, 0.3], [1.3, -0.02, 0.36]];
 const FUME_V: [number, number, number] = [0.1, 0.32, 0.02];
 const FUME_SIZE: Curve = [[0, 0.5], [0.4, 1], [1, 1.45]];
-const FUME_ALPHA: [number, number][] = [[0, 0], [0.15, 0.5], [0.6, 0.42], [0.88, 0.18], [1, 0]];
+const FUME_ALPHA: [number, number][] = [[0, 0], [0.18, 0.42], [0.6, 0.34], [0.88, 0.14], [1, 0]];
 const fume = (id: string, tex: { file: string }, life: [number, number], sizeCurve: Curve, alpha: [number, number][], startFrame = 0, cycles = 1): Emitter => ({
-  id, sub: true, anchor: 'source', loop: false, maxParticles: 10, lifetime: life, speed: [0, 0.04], size: [0.8, 1.05],
+  id, sub: true, anchor: 'source', loop: false, maxParticles: 10, lifetime: life, speed: [0, 0.04], size: [0.85, 1.15],
   rotation: [-8, 8], rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.06 }, space: 'world',
   velocity: FUME_V, noise: { strength: 0.04, frequency: 0.5, scrollSpeed: 0.3, octaves: 1 },
   colorOverLifetime: white(alpha), sizeOverLifetime: sizeCurve,
@@ -133,17 +133,42 @@ const tail = (c: [number, number][], f: number, norm: boolean): [number, number]
 const fumes: Emitter[] = FUME_SPOTS.flatMap(([x, dz, rate], k) => {
   const tex = k % 2 ? COL_B : COL_A;
   const base = fume(`fume_${k}`, tex, FUME_LIFE, FUME_SIZE, FUME_ALPHA);
-  // Prewarm: puffs of ages a = 0.5, 1.5, 2.5 ... s placed at time 0 where they would be, mid-clip.
+  // Prewarm: puffs at the steady-state ages (one per 1 / rate s) placed at time 0 where they would be, mid-clip.
   const life = (FUME_LIFE[0] + FUME_LIFE[1]) / 2;
-  const pre = [0.35, 1.0, 1.65, 2.3, 2.95, 3.6].flatMap((a, j): Emitter[] => {
+  const ages = Array.from({ length: Math.floor(life * rate + 0.5) }, (_, j) => (j + 0.3 + 0.2 * (k % 3)) / rate).filter((a) => a < life - 0.3);
+  const pre = ages.flatMap((a, j): Emitter[] => {
     const f = a / life;
     const c = curveAt(FUME_SIZE, f);
     const id = `fume_${k}_pre${j}`;
     const sub = fume(id + '_p', j % 2 ? (k % 2 ? COL_A : COL_B) : tex, [FUME_LIFE[0] - a, FUME_LIFE[1] - a], tail(FUME_SIZE, f, true), tail(FUME_ALPHA, f, false), Math.floor(52 * f), 1 - f);
-    sub.size = [0.8 * c, 1.05 * c];
+    sub.size = [0.85 * c, 1.15 * c];
     return [hop(id, [sub.id], [x + FUME_V[0] * a, GROUND + FUME_V[1] * a, mid(x) + dz + FUME_V[2] * a], { times: [0], once: true }), sub];
   });
-  return [hop(`fumes_${k}`, [base.id], at(x, dz, 0.05), { rate }), base, ...pre];
+  return [hop(`fumes_${k}`, [base.id, 'fume_under'], at(x, dz, 0.05), { rate }), base, ...pre];
+});
+
+/** Underlight: the foot of each fume lit from below by the lava, warm plume shapes added over the soot that cool to
+ * nothing within about half a metre (the lit tops stay the plume's own). */
+const fumeUnder: Emitter = {
+  ...fume('fume_under', COL_A, [1.2, 1.5], [[0, 0.5], [1, 0.95]], [[0, 0], [0.2, 0.6], [0.55, 0.3], [1, 0]]),
+  maxParticles: 12, noise: undefined,
+  render: { mode: 'billboard', texture: COL_A, blend: 'additive', intensity: 1, material: 'underlit', order: 0 },
+};
+
+/** Flow streaks: bright yellow-white threads of melt drawn out along the current in the open channels (under the crust). */
+const slope = (x: number) => 0.17 * 1.7 * Math.cos(x * 1.7 + 0.4);
+const STREAK_V = 0.42;
+const streaks: Emitter[] = XS.slice(0, -1).flatMap((x0, k) => {
+  const x = x0 + 0.15;
+  const n = Math.hypot(1, slope(x));
+  const sub: Emitter = {
+    id: `streak_${k}`, sub: true, anchor: 'source', loop: false, maxParticles: 8, lifetime: [0.9, 1.4], speed: 0,
+    size: [0.05, 0.085], rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.12 }, space: 'world',
+    velocity: [STREAK_V / n, 0, (STREAK_V * slope(x)) / n],
+    colorOverLifetime: g([[0, '#fff2c8', 0], [0.2, '#fff2c8', 0.75], [0.6, '#ffc070', 0.55], [1, '#e06a20', 0]]),
+    render: { mode: 'stretched', stretch: 0.9, texture: 'streak', blend: 'additive', intensity: 1, order: -2 },
+  };
+  return [hop(`streaks_${k}`, [sub.id], at(x, 0, 0.012), { rate: 2.4 + 0.6 * (k % 3), times: [0, 0.1 * k] }), sub];
 });
 
 /** Spatter: a gas pocket pops, molten drops arc up, land, cool to dark chips and shrink away. [x, dz, times]. */
@@ -171,28 +196,28 @@ const popGlow: Emitter = {
 
 const EMBER: Gradient = g([[0, '#ffe2a8', 0], [0.06, '#ffd08a', 1], [0.25, '#e8823a', 1], [0.6, '#a83e18', 1], [1, '#3a160a', 0]]);
 const embers: Emitter = {
-  id: 'embers', sub: true, anchor: 'source', loop: false, maxParticles: 24, lifetime: [1.0, 1.7], speed: [0.05, 0.2],
-  size: [0.022, 0.034], rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.15 }, space: 'world',
-  velocity: [0.08, 0.55, 0], gravity: -0.05, noise: { strength: 0.6, frequency: 1.6, scrollSpeed: 0.6, octaves: 2 },
+  id: 'embers', sub: true, anchor: 'source', loop: false, maxParticles: 48, lifetime: [0.9, 1.5], speed: [0.1, 0.3],
+  size: [0.026, 0.04], rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.15 }, space: 'world',
+  velocity: [0.1, 0.85, 0], gravity: 0.2, noise: { strength: 0.6, frequency: 1.6, scrollSpeed: 0.6, octaves: 2 },
   colorOverLifetime: EMBER,
-  render: { mode: 'stretched', stretch: 0.05, texture: 'spark', blend: 'alpha', intensity: 1.2, order: 1 },
+  render: { mode: 'stretched', stretch: 0.12, texture: 'spark', blend: 'alpha', intensity: 1.3, order: 1 },
 };
 const haze: Emitter = {
-  id: 'haze', sub: true, anchor: 'source', loop: false, maxParticles: 8, lifetime: 2.4, speed: 0, size: 1.5,
+  id: 'haze', sub: true, anchor: 'source', loop: false, maxParticles: 10, lifetime: 2.4, speed: 0, size: 1.8,
   rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world', velocity: [0, 0.18, 0],
   colorOverLifetime: white([[0, 0], [0.3, 1], [0.75, 1], [1, 0]]),
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'heat_haze' },
 };
 
 const above: Emitter[] = [
-  ...fumes,
+  ...fumes, fumeUnder,
   ...LICKS.map(([x, dz, rate], k) => hop(`licks_${k}`, ['flame'], at(x, dz, 0.12), { rate, times: [k * 0.2] })),
   flames,
-  ...[-0.9, 0.25, 1.15].map((x, k) => hop(`hazes_${k}`, ['haze'], at(x, 0, 0.55), { rate: 0.6, times: [0.05 * k] })),
+  ...[-0.9, 0.25, 1.15].map((x, k) => hop(`hazes_${k}`, ['haze'], at(x, 0, 0.55), { rate: 0.8, times: [0.05 * k, 1.2 + 0.05 * k] })),
   haze,
   ...POPS.map(([x, dz, times], k) => hop(`pops_${k}`, ['pop_glow', 'spatter'], at(x, dz, 0.03), { times })),
   popGlow, spatter,
-  ...[-1.2, -0.2, 0.7].map((x, k) => hop(`ember_${k}`, ['embers'], at(x, 0, 0.05), { rate: 1.4 + 0.4 * k, times: [0.1 * k] })),
+  ...[-1.3, -0.55, 0.1, 0.7, 1.25].map((x, k) => hop(`ember_${k}`, ['embers'], at(x, 0.04 * (k % 2 ? 1 : -1), 0.05), { rate: 2.2 + 0.5 * (k % 3), times: [0.1 * k] })),
   embers,
 ];
 
@@ -203,11 +228,11 @@ const flicker: [number, number][] = [
 ];
 
 /** Melt brightness by noise: dark red skin, deep red, muted orange, yellow, white-yellow at the hottest (idle: muted). */
-const MELT: Gradient = g([[0, '#2a0c06', 1], [0.32, '#561808', 1], [0.46, '#8e300e', 1], [0.58, '#c0581c', 1], [0.68, '#e08a3e', 1], [0.8, '#f2c07a', 1], [1, '#fde6b8', 1]]);
+const MELT: Gradient = g([[0, '#4a1406', 1], [0.3, '#962e0c', 1], [0.44, '#d8601a', 1], [0.56, '#f29a3a', 1], [0.67, '#ffcf80', 1], [0.78, '#fff0c8', 1], [1, '#fffaf0', 1]]);
 /** Crust plates: charred near-black with lighter, ash-grey high points. */
 const CRUST_RAMP: Gradient = g([[0, '#120c0a', 1], [0.5, '#2a211e', 1], [0.75, '#3e3430', 1], [1, '#4a403b', 1]]);
 const BLACKBODY: Gradient = g([[0, '#1a0504', 1], [0.3, '#4e1006', 1], [0.48, '#8e220a', 1], [0.6, '#c84212', 1], [0.68, '#ea7a1e', 1], [0.75, '#fbb446', 1], [0.81, '#ffe2a0', 1], [1, '#fff8ec', 1]]);
-const SOOT: Gradient = g([[0, '#181412', 1], [0.45, '#302a27', 1], [1, '#5e5650', 1]]);
+const SOOT: Gradient = g([[0, '#2a2522', 1], [0.45, '#4a423e', 1], [1, '#847a74', 1]]);
 
 export default defineEffect({
   id: 'environment_loop/lava_flow',
@@ -232,7 +257,7 @@ export default defineEffect({
       nodes: [
         { node: 'noise', scale: CRUST_SCALE, scroll: [0, FLOW], octaves: 3, seed: 3 },
         { node: 'ramp', input: 'mask', gradient: CRUST_RAMP },
-        { node: 'dissolve', from: 0.4, to: 0.4, edge: 0.06, edgeColor: '#b0401a' },
+        { node: 'dissolve', from: 0.5, to: 0.5, edge: 0.07, edgeColor: '#e06a20' },
       ],
     },
     levee: {
@@ -242,10 +267,11 @@ export default defineEffect({
         { node: 'dissolve', from: 0.36, to: 0.36, edge: 0.05, edgeColor: '#8a3014' },
       ],
     },
+    underlit: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: g([[0, '#000000', 1], [0.4, '#3a1608', 1], [1, '#a4501e', 1]]) }, { node: 'soft', distance: 0.3 }] },
     flame: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.2 }] },
     fumes: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
-    heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.015, scale: 3, scroll: [0, 0.8], source: 'noise' }] },
+    heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.03, scale: 3, scroll: [0, 0.8], source: 'noise' }] },
   },
-  emitters: [...surface, ...above],
+  emitters: [...surface, ...streaks, ...above],
   lights: [{ id: 'flicker', anchor: 'source', phase: 'loop', color: '#d89060', intensity: flicker, range: 2.2 }],
 });
