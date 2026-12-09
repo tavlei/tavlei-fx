@@ -1,15 +1,15 @@
 // aura/runes, realistic (defensive; a seamless loop): three runes burned into the air circle the body at chest height,
-// once per loop, at uneven spacing and heights, bobbing a little as they go. A rune is three layers: a dark, warped
-// scorch of its stroke (alpha, reads on a light ground too), a thinner line of light along it whose brightness is
-// mottled and flickering (scrolling noise on the element ramp: dark gaps, an orange/cyan body, a few near-white hot
-// spots) and a soft warped bleed of light around it. Orbit: seen from the rig an orbit is a run of chords; each chord
-// is one particle carried to its start and drifting to its end, handed to the next at the same spot. Once per orbit
-// each rune surges (brighter line and bleed). Secondaries, motivated by the runes: fire sheds embers that rise on the
-// heat, a few hot drips falling under gravity, thin soot wisps (smoke_column_a/b on a dark soot ramp) and a faint heat
-// haze; ice sheds frost glints that sift down and a cold vapour that sinks off the runes. A faint, warped glow of the
-// runes' light lies on the ground under the unit and a soft light breathes. Every layer loops (bursts repeat each
-// period), so the loop has no seam; one-shot prewarm copies fill the first frame. Numbers are art, tuned by eye on the
-// renders; none is a target.
+// once per loop, at uneven spacing and heights, bobbing a little as they go. A rune is three layers: a deep red-orange
+// warped stroke (alpha, reads on a light ground too), a thinner line of light down its centre whose colour is picked
+// by scrolling noise on a blackbody ramp (fire: deep red gaps, orange, yellow, near-white hot spots; ice: the cold
+// equivalent), and a soft warped bleed of light around it. Each rune breathes on its own phase (two slow swells per
+// orbit), flickers along its chords and surges once per orbit. Orbit: seen from the rig an orbit is a run of chords;
+// each chord is one particle carried to its start and drifting to its end, handed to the next at the same spot.
+// Secondaries, motivated by the runes: fire sheds embers that rise on the heat, a few hot drips falling under gravity
+// and a faint heat haze (no smoke: magic fire, it would only cover the runes); ice sheds frost glints that sift down
+// and a faint cold vapour that sinks off the runes. A faint, warped glow of the runes' light lies on the ground under
+// the unit and a soft light breathes. Every layer loops (bursts repeat each period), so the loop has no seam; one-shot
+// prewarm copies fill the first frame. Numbers are art, tuned by eye on the renders; none is a target.
 import { carry, STEP, type Vec3 } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
@@ -30,11 +30,6 @@ const CARRY = 0.05;
 const CHEST = 0.26;
 const R = 0.5;
 
-const COL_A = { file: 'textures/procedural/smoke_column_a.png' } as const;
-const COL_B = { file: 'textures/procedural/smoke_column_b.png' } as const;
-/** Column brightness -> soot greys (the meteor's SOOT): never pale. */
-/** Column brightness -> soot greys, the darkest key warmed by the runes' glow below; lit tops lighter. */
-const SOOT: Gradient = g([0, '#3a2318', 1], [0.4, '#4e4440', 1], [1, '#8c827c', 1]);
 
 /** Deterministic random (mulberry32). */
 let s = 0x2f6b9d1;
@@ -69,7 +64,7 @@ const per = (id: string, fire: Gradient, ice: Gradient) => {
 const onlyIn = (el: El, id: string, gr: Gradient) => per(id, el === 'fire' ? gr : hidden, el === 'ice' ? gr : hidden);
 
 /** Scorch (stroke body), bleed colours: muted (defensive). */
-const BODY = { fire: '#47160a', ice: '#123552' };
+const BODY = { fire: '#7a1e0a', ice: '#123552' };
 const BLEED = { fire: '#b4542a', ice: '#1f5274' };
 
 const subBase = {
@@ -93,12 +88,15 @@ RUNES.forEach((r, k) => {
     const surge = j === r.surge ? 1 : 0;
     const e0 = edge[j]!;
     const e1 = edge[j + 1]!;
+    // A slow breath per rune (two per orbit, its own phase) times the flicker; a function of loop time, so the keys
+    // meet at the chord ends and across the loop seam.
+    const breathe = (u: number) => 0.62 + 0.38 * Math.sin((4 * Math.PI * (j + u)) / N + r.bob * 1.7);
     const m1 = surge ? 1 : lerp(0.5, 0.95, rnd());
     const m2 = surge ? 0.98 : lerp(0.5, 0.95, rnd());
-    const line = white([0, e0], [0.3, m1], [0.62, m2], [1, e1]);
+    const line = white([0, e0 * breathe(0)], [0.3, Math.min(1, m1 * breathe(0.3) + 0.3 * surge)], [0.62, Math.min(1, m2 * breathe(0.62) + 0.3 * surge)], [1, e1 * breathe(1)]);
     const base = { ...subBase, maxParticles: 2, lifetime: T + STEP, velocity: vel, rotation: r.lean };
     const bleedA = (x: number) => 0.18 * x + 0.08 * surge * (x > 0.9 ? 1 : 0);
-    const bleed = (c: string) => g([0, c, bleedA(e0)], [0.3, c, bleedA(m1)], [0.62, c, bleedA(m2)], [1, c, bleedA(e1)]);
+    const bleed = (c: string) => g([0, c, bleedA(e0 * breathe(0))], [0.3, c, bleedA(m1 * breathe(0.3))], [0.62, c, bleedA(m2 * breathe(0.62))], [1, c, bleedA(e1 * breathe(1))]);
     runeLayers[0]!.push({
       ...base, id: `${id}_bleed`, size: r.size * 1.15, rotation: [0, 360], colorOverLifetime: hidden,
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, material: 'bleed', order: 0 },
@@ -111,13 +109,17 @@ RUNES.forEach((r, k) => {
       render: { mode: 'billboard', texture: { file: `textures/toon/rune_${r.name}_body.png` }, blend: 'alpha', intensity: 1, material: 'scorch', order: 1 },
     });
     per(`${id}_body`, body(BODY.fire), body(BODY.ice));
-    runeLayers[2]!.push({
-      ...base, id: `${id}_core`, size: r.size, colorOverLifetime: line,
-      render: { mode: 'billboard', texture: { file: `textures/toon/rune_${r.name}_core.png` }, blend: 'additive', intensity: 2.7, material: 'burn', order: 2 },
-    });
-    // What the rune sheds on this chord: embers / glints every chord, soot / vapour and drips on some.
-    const subs = [`${id}_bleed`, `${id}_body`, `${id}_core`, 'ember', 'glint'];
-    if ((j + 2 * k) % 6 === 0) subs.push(((j + 2 * k) / 6) % 2 ? 'soot_a' : 'soot_b');
+    // The line of light, one per element (each its own blackbody / cold ramp): near-white-yellow down the centre of
+    // the stroke over the orange-red body.
+    for (const el of ['fire', 'ice'] as El[]) {
+      runeLayers[2]!.push({
+        ...base, id: `${id}_core_${el[0]}`, size: r.size, colorOverLifetime: hidden,
+        render: { mode: 'billboard', texture: { file: `textures/toon/rune_${r.name}_core.png` }, blend: 'additive', intensity: 1.6, material: `burn_${el}`, order: 2 },
+      });
+      onlyIn(el, `${id}_core_${el[0]}`, line);
+    }
+    // What the rune sheds on this chord: embers / glints every chord, vapour and drips on some.
+    const subs = [`${id}_bleed`, `${id}_body`, `${id}_core_f`, `${id}_core_i`, 'ember', 'glint'];
     if ((j + k) % 3 === 1) subs.push('vapour');
     if ((j + 2 * k) % 4 === 1) subs.push('drip', 'flake');
     carriers.push({
@@ -164,20 +166,6 @@ const flake: Emitter = {
   gravity: 1.2, noise: { strength: 0.15, frequency: 1, scrollSpeed: 0.3, octaves: 1 },
 };
 onlyIn('ice', 'flake', g([0, '#e8f8ff', 1], [0.4, '#9fd4ec', 1], [0.8, '#3f7ea8', 0.8], [1, '#2a5f84', 0]));
-const sootBase: Emitter = {
-  // Fire: thin soot wisps off the burning strokes (the pre-lit column clip on dark soot greys), climbing, swelling and
-  // leaning downwind for a few seconds, faint (defensive).
-  ...subBase, id: 'soot_a', maxParticles: 10, lifetime: [3.0, 3.6], speed: [0.02, 0.06], size: [0.85, 1.05], rotation: [-8, 8],
-  shape: { type: 'sphere', radius: 0.05 }, velocity: [0.09, 0.3, 0], noise: { strength: 0.08, frequency: 0.6, scrollSpeed: 0.25, octaves: 1 },
-  colorOverLifetime: hidden, sizeOverLifetime: [[0, 0.8], [0.5, 1.05], [1, 1.3]],
-  // From frame 14 on: the clip's first frames are a small round ball.
-  textureSheet: { cols: 8, rows: 8, frames: 52, mode: 'lifetime', cycles: 0.72, startFrame: [13, 16] },
-  render: { mode: 'billboard', texture: COL_A, blend: 'alpha', intensity: 1, material: 'soot', order: -1 },
-};
-const SOOT_LOOK = white([0, 0], [0.35, 0.1], [0.6, 0.075], [1, 0]);
-const sootB: Emitter = { ...sootBase, id: 'soot_b', render: { ...sootBase.render, texture: COL_B } };
-onlyIn('fire', 'soot_a', SOOT_LOOK);
-onlyIn('fire', 'soot_b', SOOT_LOOK);
 const vapour: Emitter = {
   // Ice: cold vapour rolling off the runes and sinking slowly, spreading and thinning (blue-grey, never white).
   ...subBase, id: 'vapour', maxParticles: 16, lifetime: [2.6, 3.2], speed: [0.02, 0.06], size: [0.5, 0.65], rotation: [0, 360],
@@ -196,11 +184,6 @@ const preSeed = (id: string, at: Vec3, r: number, count: number, sub: string): E
   speed: 0, size: 0.01, shape: { type: 'sphere', radius: r }, space: 'world', velocity: carry(at, CARRY), colorOverLifetime: hidden,
   subEmitters: [{ trigger: 'death', emitter: sub }], render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
 });
-const sootPre: Emitter = {
-  ...sootBase, id: 'soot_pre', maxParticles: 6, lifetime: [1.0, 1.6], size: [0.6, 0.8], sizeOverLifetime: [[0, 1], [1, 1.3]],
-  textureSheet: { cols: 8, rows: 8, frames: 52, mode: 'lifetime', cycles: 0.6, startFrame: [18, 28] },
-};
-onlyIn('fire', 'soot_pre', white([0, 0.1], [0.5, 0.07], [1, 0]));
 const vapourPre: Emitter = { ...vapour, id: 'vapour_pre', maxParticles: 8, lifetime: [1.0, 1.8], size: [0.7, 0.9], sizeOverLifetime: [[0, 1], [1, 1.4]] };
 onlyIn('ice', 'vapour_pre', g([0, '#4a6a88', 0.11], [0.5, '#46667f', 0.07], [1, '#52809f', 0]));
 const emberPre: Emitter = { ...ember, id: 'ember_pre', maxParticles: 8, lifetime: [0.3, 1.0] };
@@ -237,10 +220,9 @@ onlyIn('fire', 'haze', white([0, 0], [0.3, 0.7], [0.7, 0.6], [1, 0]));
 const PRE_AT: Vec3 = [0, CHEST + 0.25, 0];
 emitters.push(
   poolSeed, poolA, poolB,
-  preSeed('soot_pre_seed', [0.05, CHEST + 0.55, 0], 0.3, 2, 'soot_pre'), sootPre,
   preSeed('vapour_pre_seed', [0, CHEST - 0.3, 0], 0.4, 3, 'vapour_pre'), vapourPre,
   ...carriers,
-  sootBase, sootB, vapour,
+  vapour,
   ...runeLayers[0]!, ...runeLayers[1]!, ...runeLayers[2]!,
   preSeed('ember_pre_seed', PRE_AT, 0.45, 6, 'ember_pre'), emberPre,
   preSeed('glint_pre_seed', [0, CHEST - 0.2, 0], 0.45, 6, 'glint_pre'), glintPre,
@@ -260,6 +242,18 @@ for (const r of [...RUNES].sort((a, b) => a.surge - b.surge)) {
 }
 breath.push([1, 0.32]);
 
+/** Noise -> blackbody along the stroke (the noise sits mostly at 0.3-0.7): deep red gaps, orange, yellow, a near-white
+ * hot line where it is densest. */
+const FIRE_LINE: Gradient = g([0, '#3a0a04', 1], [0.3, '#8a2208', 1], [0.42, '#e0601a', 1], [0.52, '#ffa838', 1], [0.6, '#ffd878', 1], [0.7, '#fff4dc', 1], [1, '#fffcf4', 1]);
+const ICE_LINE: Gradient = g([0, '#0c2438', 1], [0.3, '#1e5e8c', 1], [0.42, '#3fa4d4', 1], [0.52, '#7fd4f0', 1], [0.6, '#c4effa', 1], [0.7, '#f2fcff', 1], [1, '#ffffff', 1]);
+/** The line of light: warped stroke, its colour picked by scrolling noise on the ramp, so it burns unevenly. */
+const burn = (gradient: Gradient) => ({ nodes: [
+  { node: 'distortion' as const, strength: 0.035, scale: 1.6, scroll: [0.05, 0.12] as [number, number] },
+  { node: 'noise' as const, scale: 0.55, scroll: [0.06, 0.45] as [number, number], octaves: 2 as const, seed: 7 },
+  { node: 'ramp' as const, input: 'mask' as const, gradient },
+  { node: 'soft' as const, distance: 0.15 },
+] });
+
 export default defineEffect({
   id: 'aura/runes',
   style: 'realistic',
@@ -274,12 +268,8 @@ export default defineEffect({
   materials: {
     // The line of light: warped stroke, its brightness mottled by scrolling noise on the element ramp (dark gaps,
     // body, a few near-white hot spots), so it reads as burning light, not a clean vector line.
-    burn: { nodes: [
-      { node: 'distortion', strength: 0.035, scale: 1.6, scroll: [0.05, 0.12] },
-      { node: 'noise', scale: 0.55, scroll: [0.04, 0.22], octaves: 2, seed: 7 },
-      { node: 'ramp', input: 'mask', gradient: 'element' },
-      { node: 'soft', distance: 0.15 },
-    ] },
+    burn_fire: burn(FIRE_LINE),
+    burn_ice: burn(ICE_LINE),
     // The scorch under it: the same stroke, wider and warped.
     scorch: { nodes: [{ node: 'distortion', strength: 0.05, scale: 1.3, scroll: [0.03, 0.08] }, { node: 'soft', distance: 0.15 }] },
     // Bleed: the light spilling round the rune, ragged.
@@ -288,7 +278,6 @@ export default defineEffect({
       { node: 'soft', distance: 0.25 },
     ] },
     pool: { nodes: [{ node: 'distortion', strength: 0.3, scale: 0.9, scroll: [0.02, 0.03] }] },
-    soot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
     mist: { nodes: [{ node: 'distortion', strength: 0.22, scale: 0.8, scroll: [0.04, 0.06] }, { node: 'soft', distance: 0.3 }] },
     heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.006, scale: 3, scroll: [0, 0.5], source: 'noise' }] },
   },
