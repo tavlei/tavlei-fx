@@ -1,9 +1,9 @@
 // muzzle/laser, realistic (basic): the firing flash of a laser emitter at the barrel, pointing at `to`. Very short; it
 // hands over to the projectile. Layers:
-// - flash cone: three noise-eroded tongues rooted at the lens and reaching forward along the firing axis (a dark wide
-//   root that keeps the shape on a light background, a mid body in the element's tone, a hot thin tip reaching
-//   furthest), with a near-white additive heart at the lens for two frames;
-// - beam stub: a white-hot thread in a coloured sleeve, rooted at the lens and reaching forward for two to three
+// - flash cone: three noise-eroded tongues rooted at the lens and reaching forward along the firing axis, in blackbody
+//   order (a hot white-yellow thin tip reaching furthest, an orange body, a soft deep-red root with a low-alpha rim;
+//   lightning: blue-white core over a desaturated steel blue), with a near-white additive heart at the lens;
+// - beam stub: a white-hot thread in a coloured sleeve and a soft glow, rooted at the lens and reaching forward for two to three
 //   frames, tapering as it fades (the hand-over); a short soft lens glint;
 // - fire: two splayed flame licks and embers (stretched, darker warm body) that arc down;
 // - lightning: a small crackling arc clip (generated electric arc flipbook) and crackle streaks;
@@ -57,22 +57,26 @@ const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'render'> & Partial<Em
 /** Smoke alpha only (colour comes from the material ramp over the atlas luma). */
 const smokeA = (a: number): Gradient => white([[0, 0], [0.25, a], [0.6, a * 0.7], [0.9, a * 0.3], [1, 0]]);
 
-const look = (p: Palette, el: string): Record<string, Gradient> => ({
+/** Flash ramps, dark to light: fire keeps its blackbody ramp; lightning gets a desaturated steel blue. */
+const STEEL: Palette = ['#1c2230', '#3c4a64', '#7088ac', '#c6d6f2', '#f4f8ff'];
+
+const look = (p: Palette, el: string, f: Palette = el === 'lightning' ? STEEL : p): Record<string, Gradient> => ({
   haze: white([[0, 0], [0.1, 0.9], [0.6, 0.6], [1, 0]]),
   haze_tint: g([[0, p[3], 0], [0.1, p[3], 0.14], [0.6, p[2], 0.06], [1, p[2], 0]]),
   vap_a: only(el, ['fire'], smokeA(0.8)),
   vap_b: only(el, ['fire'], smokeA(0.7)),
   cold_a: only(el, ['lightning'], smokeA(0.8)),
   cold_b: only(el, ['lightning'], smokeA(0.7)),
-  cone_back: g([[0, p[1], 1], [0.4, p[1], 0.85], [0.75, p[0], 0.35], [1, p[0], 0]]),
-  // Lightning's mid blue is close to a light background, so its cone body leans to the deeper blue sooner.
-  cone: el === 'lightning' ? g([[0, p[2], 1], [0.15, p[1], 1], [0.7, p[1], 0.8], [1, p[0], 0]]) : g([[0, p[2], 1], [0.35, p[2], 1], [0.7, p[1], 0.8], [1, p[1], 0]]),
-  cone_hot: g([[0, p[3], 1], [0.3, p[3], 1], [0.65, p[2], 0.8], [1, p[2], 0]]),
+  // Flash cone, blackbody order (fire: white-yellow, orange, deep red, dark; lightning: blue-white to steel blue).
+  cone_back: g([[0, f[1], 0.85], [0.4, f[1], 0.75], [0.75, f[0], 0.35], [1, f[0], 0]]),
+  cone: g([[0, f[2], 1], [0.35, f[2], 1], [0.65, f[1], 0.75], [1, f[0], 0]]),
+  cone_hot: g([[0, f[4], 1], [0.3, f[3], 1], [0.7, f[2], 0.6], [1, f[2], 0]]),
+  glow: g([[0, f[2], 0.5], [0.5, f[1], 0.4], [1, f[0], 0]]),
   licks: only(el, ['fire'], g([[0, p[3], 1], [0.3, p[2], 1], [0.65, p[1], 0.9], [1, p[0], 0]])),
   embers: only(el, ['fire'], g([[0, p[4], 1], [0.2, p[3], 1], [0.5, p[2], 1], [0.8, '#6a2a12', 1], [1, '#3a1a0e', 0]])),
   arcs: only(el, ['lightning'], white([[0, 0.9], [0.25, 1], [0.5, 0.7], [0.7, 0.2], [0.8, 0.8], [1, 0]])),
   crackle: only(el, ['lightning'], g([[0, p[3], 1], [0.3, p[2], 1], [0.6, p[1], 1], [1, p[0], 0]])),
-  sleeve: g([[0, p[1], 1], [0.5, p[1], 0.9], [1, p[0], 0]]),
+  sleeve: g([[0, f[2], 0.9], [0.5, f[1], 0.8], [1, f[0], 0]]),
   bolt: g([[0, '#ffffff', 1], [0.5, p[4], 0.9], [1, p[3], 0]]),
   glint: g([[0, p[4], 0.8], [0.5, p[3], 0.5], [1, p[2], 0]]),
   heart: g([[0, '#ffffff', 1], [0.5, p[4], 0.9], [1, p[3], 0]]),
@@ -108,16 +112,16 @@ const emitters: Emitter[] = [
   // Flash cone: three eroded tongues rooted at the lens, reaching forward (a dark wide root, a mid body, a hot thin
   // tip that reaches furthest), then shrinking back into the lens over two frames.
   em({
-    id: 'cone_back', lifetime: 0.12, size: 0.34, velocity: [-DRIFT, 0, 0], sizeOverLifetime: [[0, 0.6], [0.2, 1], [0.6, 0.8], [1, 0.3]],
-    render: { mode: 'stretched', stretch: reach(0.55), texture: 'disc', blend: 'alpha', intensity: 1, material: 'firm' },
+    id: 'cone_back', lifetime: 0.16, size: 0.5, velocity: [-DRIFT, 0, 0], sizeOverLifetime: [[0, 0.6], [0.2, 1], [0.6, 0.8], [1, 0.3]],
+    render: { mode: 'stretched', stretch: reach(1.0), texture: 'disc', blend: 'alpha', intensity: 1, material: 'ragged' },
   }),
   em({
-    id: 'cone', lifetime: 0.18, size: 0.32, velocity: [-DRIFT, 0.004, 0], sizeOverLifetime: [[0, 0.6], [0.2, 1.05], [0.6, 0.8], [1, 0.3]],
-    render: { mode: 'stretched', stretch: reach(0.95), texture: 'soft_circle', blend: 'alpha', intensity: 1.2, material: 'ragged' },
+    id: 'cone', lifetime: 0.2, size: 0.42, velocity: [-DRIFT, 0.004, 0], sizeOverLifetime: [[0, 0.6], [0.2, 1.05], [0.6, 0.8], [1, 0.3]],
+    render: { mode: 'stretched', stretch: reach(1.25), texture: 'soft_circle', blend: 'alpha', intensity: 1.2, material: 'ragged' },
   }),
   em({
-    id: 'cone_hot', lifetime: 0.15, size: 0.16, velocity: [-DRIFT, -0.003, 0], sizeOverLifetime: [[0, 0.7], [0.25, 1], [1, 0.3]],
-    render: { mode: 'stretched', stretch: reach(1.2), texture: 'soft_circle', blend: 'alpha', intensity: 1.3, material: 'ragged' },
+    id: 'cone_hot', lifetime: 0.17, size: 0.22, velocity: [-DRIFT, -0.003, 0], sizeOverLifetime: [[0, 0.7], [0.25, 1], [1, 0.3]],
+    render: { mode: 'stretched', stretch: reach(1.6), texture: 'soft_circle', blend: 'alpha', intensity: 1.3, material: 'ragged' },
   }),
   // Fire: two short eroded flame licks splayed off the lens (up longer than down) and embers that arc down.
   em({
@@ -146,14 +150,20 @@ const emitters: Emitter[] = [
   }),
   // Beam stub: the hand-over, rooted at the lens and reaching forward for two to three frames, tapering as it fades.
   em({
-    id: 'sleeve', bursts: [{ time: 0.01, count: 1 }], lifetime: 0.26, size: 0.1, velocity: [-DRIFT, 0, 0],
+    id: 'sleeve', bursts: [{ time: 0.01, count: 1 }], lifetime: 0.32, size: 0.17, velocity: [-DRIFT, 0, 0],
     sizeOverLifetime: [[0, 0.8], [0.15, 1], [0.7, 0.7], [1, 0.2]],
-    render: { mode: 'stretched', stretch: reach(1.7), texture: 'soft_circle', blend: 'alpha', intensity: 1.2, material: 'ragged', order: 1 },
+    render: { mode: 'stretched', stretch: reach(2.1), texture: 'soft_circle', blend: 'alpha', intensity: 1.2, material: 'ragged', order: 1 },
   }),
   em({
-    id: 'bolt', bursts: [{ time: 0.01, count: 1 }], lifetime: 0.24, size: 0.045, velocity: [-DRIFT, 0, 0],
+    // Glow sleeve: a soft light bloom around the beam stub, held through the third frame.
+    id: 'glow', bursts: [{ time: 0.01, count: 1 }], lifetime: 0.3, size: 0.24, velocity: [-DRIFT, 0, 0],
+    sizeOverLifetime: [[0, 0.8], [0.15, 1], [0.7, 0.8], [1, 0.3]],
+    render: { mode: 'stretched', stretch: reach(2.1), texture: 'soft_circle', blend: 'alpha', intensity: 1.1, order: 1 },
+  }),
+  em({
+    id: 'bolt', bursts: [{ time: 0.01, count: 1 }], lifetime: 0.3, size: 0.065, velocity: [-DRIFT, 0, 0],
     sizeOverLifetime: [[0, 0.8], [0.15, 1], [0.7, 0.6], [1, 0.15]],
-    render: { mode: 'stretched', stretch: reach(1.7), texture: 'soft_circle', blend: 'additive', intensity: 2, order: 1 },
+    render: { mode: 'stretched', stretch: reach(2.1), texture: 'soft_circle', blend: 'additive', intensity: 2, order: 1 },
   }),
   em({
     // Lens glint: a short soft line through the lens, behind the cone (longer back than forward), two frames.
@@ -162,7 +172,7 @@ const emitters: Emitter[] = [
   }),
   em({
     // Heart: the near-white hot point at the lens, the brightest value, two frames.
-    id: 'heart', lifetime: 0.17, size: 0.2, sizeOverLifetime: [[0, 0.6], [0.2, 1], [0.6, 0.7], [1, 0.2]],
+    id: 'heart', lifetime: 0.17, size: 0.28, sizeOverLifetime: [[0, 0.6], [0.2, 1], [0.6, 0.7], [1, 0.2]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2, order: 2 },
   }),
 ];
