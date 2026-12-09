@@ -1,7 +1,6 @@
 // environment_loop/embers, realistic (fire; idle): a patch of smouldering ground breathing out embers. On the ground a
 // dark char patch with a noise-eroded outline (zone/surface's coat sheet, two copies at different turns) and glowing
-// crack veins in it (zone/surface's vein sheet on a muted ember ramp, two copies breathing half a period apart); a few
-// hot spots on the char breathe up toward pale yellow and back. Small
+// crack veins in it (zone/surface's vein sheet on a muted ember ramp, two copies breathing half a period apart). Small
 // low flames lick up now and then (the generated fire loop, textures/flipbooks/k6lite/fire_torch_a_s702.png, each on
 // its own frame, mapped by brightness onto a desaturated blackbody ramp). Embers rise at two speeds, wander on the heat,
 // flare once and wink out; they are alpha blended with a dark red-brown body so they also read on a light ground. Thin
@@ -41,9 +40,9 @@ const SOOT: Gradient = [
 ];
 /** The smoke's under-lit foot: plume brightness -> dark brown underside, rust, a dull orange lit by the embers. */
 const EMBERLIT: Gradient = [
-  { t: 0, color: '#2a1a12', a: 1 },
-  { t: 0.45, color: '#5a3020', a: 1 },
-  { t: 1, color: '#9a5a34', a: 1 },
+  { t: 0, color: '#3a1e12', a: 1 },
+  { t: 0.45, color: '#7a3e20', a: 1 },
+  { t: 1, color: '#c07a44', a: 1 },
 ];
 /** Vein sheet heat -> glow (zone/surface realistic's ramp, muted for idle): dull red hairlines, orange cracks, a few
  * pale-yellow wide fissures. */
@@ -139,25 +138,17 @@ const veins: Emitter[] = [
   { id: 'veins_b0', phase: 'loop', anchor: 'source', loop: false, maxParticles: 1, ...once, bursts: [{ time: 0, count: 1 }],
     lifetime: P / 2, size: 1.35, rotation: 200, colorOverLifetime: white([[0, 0.51], [0.4, 0.75], [1, 0]]), render: veinRender },
 ];
-const hot: Emitter = {
-  // Hot spots on the coals: soft patches breathing from dull orange up to pale yellow and back down.
-  id: 'hot', phase: 'loop', anchor: 'source', loop: true, maxParticles: 12, lifetime: [2.4, 3.2], speed: 0,
-  size: [0.09, 0.15], rate: 1.6, bursts: [], shape: { type: 'circle', radius: 0.38 }, space: 'world', rotation: [0, 360],
-  colorOverLifetime: g([0, '#8a2e10', 0], [0.25, '#c8622a', 0.7], [0.5, '#e8b068', 0.75], [0.75, '#c8622a', 0.6], [1, '#6a2410', 0]),
-  sizeOverLifetime: [[0, 0.6], [0.5, 1.1], [1, 0.7]],
-  render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -1 },
-};
 
 // ---- smoke ----
 const smoke: Emitter = {
   // Soot: a few large overlapping pre-lit plume sprites (lit tops, shaded undersides) of varied size and clip pace that
   // climb, swell fast with height and shear downwind for a few seconds; uneven cadence (a low rate plus irregular
   // puffs); faint (idle). They fade in above the warm under-lit base.
-  id: 'smoke', phase: 'loop', anchor: 'source', loop: true, maxParticles: 16, lifetime: [3.0, 4.2],
-  speed: [0, 0.03], size: [0.5, 0.85], rate: 1.1,
+  id: 'smoke', phase: 'loop', anchor: 'source', loop: true, maxParticles: 20, lifetime: [3.5, 3.9],
+  speed: [0, 0.02], size: [0.5, 0.8], rate: 1.7,
   bursts: [{ time: 0.4, count: 1 }, { time: 1.55, count: 2 }, { time: 2.3, count: 1 }, { time: 3.9, count: 1 }, { time: 4.6, count: 2 }],
-  rotation: [-30, 30], shape: { type: 'circle', radius: 0.15 }, space: 'world', velocity: [0.2, 0.3, 0],
-  noise: { strength: 0.1, frequency: 0.5, scrollSpeed: 0.2, octaves: 1 },
+  rotation: [-30, 30], shape: { type: 'circle', radius: 0.08 }, space: 'world', velocity: [0.1, 0.32, 0],
+  noise: { strength: 0.06, frequency: 0.5, scrollSpeed: 0.2, octaves: 1 },
   colorOverLifetime: white([[0, 0], [0.12, 0.2], [0.3, 0.36], [0.6, 0.26], [1, 0]]),
   sizeOverLifetime: [[0, 0.5], [0.3, 1.05], [1, 2.3]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
@@ -166,10 +157,10 @@ const smoke: Emitter = {
 const underlit: Emitter = {
   // The smoke's foot, lit from below by the embers: the same plume on a warm ramp (dark brown, rust, dull orange),
   // overlapping the soot's base and fading out as it leaves the glow.
-  id: 'underlit', phase: 'loop', anchor: 'source', loop: true, maxParticles: 8, lifetime: [1.1, 1.5],
-  speed: [0, 0.03], size: [0.42, 0.6], rate: 2.4, bursts: [], rotation: [-30, 30],
-  shape: { type: 'circle', radius: 0.15 }, space: 'world', velocity: [0.14, 0.3, 0],
-  colorOverLifetime: white([[0, 0], [0.2, 0.42], [0.55, 0.3], [1, 0]]),
+  id: 'underlit', phase: 'loop', anchor: 'source', loop: true, maxParticles: 12, lifetime: [1.4, 1.8],
+  speed: [0, 0.02], size: [0.5, 0.7], rate: 3.2, bursts: [], rotation: [-30, 30],
+  shape: { type: 'circle', radius: 0.08 }, space: 'world', velocity: [0.08, 0.3, 0],
+  colorOverLifetime: white([[0, 0], [0.15, 0.62], [0.55, 0.5], [1, 0]]),
   sizeOverLifetime: [[0, 0.5], [0.5, 0.95], [1, 1.25]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume_warm' },
@@ -179,7 +170,7 @@ const underlit: Emitter = {
 const bedGlow: Emitter = {
   // Light spill: a soft warm glow on the char round the fire (about 3x the flames), two copies breathing unevenly.
   id: 'bed_glow', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4, lifetime: [1.4, 1.9], speed: 0,
-  size: [1.3, 1.5], rate: 1.6, bursts: [], rotation: [0, 360], shape: { type: 'point' }, space: 'local',
+  size: [1.0, 1.15], rate: 1.6, bursts: [], rotation: [0, 360], shape: { type: 'point' }, space: 'local',
   colorOverLifetime: g([0, '#a84c20', 0], [0.35, '#a84c20', 0.26], [0.7, '#8a3a18', 0.2], [1, '#8a3a18', 0]),
   render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1, order: -1 },
 };
@@ -243,7 +234,7 @@ const flicker: [number, number][] = [
 ];
 
 const emitters: Emitter[] = [
-  coat, coat2, ...veins, bedGlow, hot,
+  coat, coat2, ...veins, bedGlow,
   ...prewarm(smoke, 4), smoke,
   ...prewarm(underlit, 2), underlit,
   ...prewarm(flameGlow, 1), flameGlow,
@@ -272,5 +263,5 @@ export default defineEffect({
     heat_haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.01, scale: 4, scroll: [0, 0.5], source: 'noise' }] },
   },
   emitters,
-  lights: [{ id: 'flicker', anchor: 'source', phase: 'loop', color: '#d89868', intensity: flicker, range: 1.2 }],
+  lights: [{ id: 'flicker', anchor: 'source', phase: 'loop', color: '#d89868', intensity: flicker, range: 0.75 }],
 });
