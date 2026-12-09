@@ -4,50 +4,6 @@
   "elements": {
     "fire": {
       "gradients": {
-        "coat": [
-          {
-            "a": 0,
-            "color": "#2a201c",
-            "t": 0
-          },
-          {
-            "a": 0.62,
-            "color": "#2a201c",
-            "t": 0.07
-          },
-          {
-            "a": 0.62,
-            "color": "#2a201c",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#2a201c",
-            "t": 0.97
-          }
-        ],
-        "coat2": [
-          {
-            "a": 0,
-            "color": "#2a201c",
-            "t": 0
-          },
-          {
-            "a": 0.55,
-            "color": "#2a201c",
-            "t": 0.07
-          },
-          {
-            "a": 0.55,
-            "color": "#2a201c",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#2a201c",
-            "t": 0.97
-          }
-        ],
         "core": [
           {
             "a": 0,
@@ -85,6 +41,60 @@
             "t": 1
           }
         ],
+        "flame_fire": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0.03
+          },
+          {
+            "a": 0.9,
+            "color": "#ffffff",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0.4
+          },
+          {
+            "a": 0.88,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0.98,
+            "color": "#ffffff",
+            "t": 0.8
+          },
+          {
+            "a": 0.85,
+            "color": "#ffffff",
+            "t": 0.95
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "flame_nature": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "ground_glow": [
           {
             "a": 0,
@@ -92,27 +102,27 @@
             "t": 0
           },
           {
-            "a": 0.3,
+            "a": 0.24,
             "color": "#9a4418",
             "t": 0.12
           },
           {
-            "a": 0.24,
+            "a": 0.19,
             "color": "#9a4418",
             "t": 0.3
           },
           {
-            "a": 0.31,
+            "a": 0.25,
             "color": "#9a4418",
             "t": 0.5
           },
           {
-            "a": 0.25,
+            "a": 0.2,
             "color": "#9a4418",
             "t": 0.7
           },
           {
-            "a": 0.21,
+            "a": 0.17,
             "color": "#9a4418",
             "t": 0.85
           },
@@ -203,48 +213,6 @@
             "t": 1
           }
         ],
-        "rune_fire": [
-          {
-            "a": 0,
-            "color": "#f0f0f0",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#f0f0f0",
-            "t": 0.08
-          },
-          {
-            "a": 0.85,
-            "color": "#d8d8d8",
-            "t": 0.25
-          },
-          {
-            "a": 0.95,
-            "color": "#f4f4f4",
-            "t": 0.4
-          },
-          {
-            "a": 0.8,
-            "color": "#d0d0d0",
-            "t": 0.55
-          },
-          {
-            "a": 0.92,
-            "color": "#e8e8e8",
-            "t": 0.7
-          },
-          {
-            "a": 0.75,
-            "color": "#c8c8c8",
-            "t": 0.8
-          },
-          {
-            "a": 0,
-            "color": "#a0a0a0",
-            "t": 1
-          }
-        ],
         "rune_in_fire": [
           {
             "a": 0,
@@ -259,7 +227,7 @@
           {
             "a": 1,
             "color": "#f0f0f0",
-            "t": 0.7
+            "t": 0.6
           },
           {
             "a": 0,
@@ -286,9 +254,14 @@
             "t": 0
           },
           {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0.08
+          },
+          {
             "a": 0.85,
             "color": "#ffffff",
-            "t": 0.1
+            "t": 0.18
           },
           {
             "a": 0.7,
@@ -317,18 +290,6 @@
           }
         ],
         "rune_inner_nature": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
-        "rune_nature": [
           {
             "a": 0,
             "color": "#ffffff",
@@ -560,50 +521,6 @@
     },
     "nature": {
       "gradients": {
-        "coat": [
-          {
-            "a": 0,
-            "color": "#1c2414",
-            "t": 0
-          },
-          {
-            "a": 0.62,
-            "color": "#1c2414",
-            "t": 0.07
-          },
-          {
-            "a": 0.62,
-            "color": "#1c2414",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#1c2414",
-            "t": 0.97
-          }
-        ],
-        "coat2": [
-          {
-            "a": 0,
-            "color": "#1c2414",
-            "t": 0
-          },
-          {
-            "a": 0.55,
-            "color": "#1c2414",
-            "t": 0.07
-          },
-          {
-            "a": 0.55,
-            "color": "#1c2414",
-            "t": 0.7
-          },
-          {
-            "a": 0,
-            "color": "#1c2414",
-            "t": 0.97
-          }
-        ],
         "core": [
           {
             "a": 0,
@@ -641,6 +558,60 @@
             "t": 1
           }
         ],
+        "flame_fire": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "flame_nature": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0.03
+          },
+          {
+            "a": 0.9,
+            "color": "#ffffff",
+            "t": 0.2
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0.4
+          },
+          {
+            "a": 0.88,
+            "color": "#ffffff",
+            "t": 0.6
+          },
+          {
+            "a": 0.98,
+            "color": "#ffffff",
+            "t": 0.8
+          },
+          {
+            "a": 0.85,
+            "color": "#ffffff",
+            "t": 0.95
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
         "ground_glow": [
           {
             "a": 0,
@@ -648,27 +619,27 @@
             "t": 0
           },
           {
-            "a": 0.3,
+            "a": 0.24,
             "color": "#4a7a2a",
             "t": 0.12
           },
           {
-            "a": 0.24,
+            "a": 0.19,
             "color": "#4a7a2a",
             "t": 0.3
           },
           {
-            "a": 0.31,
+            "a": 0.25,
             "color": "#4a7a2a",
             "t": 0.5
           },
           {
-            "a": 0.25,
+            "a": 0.2,
             "color": "#4a7a2a",
             "t": 0.7
           },
           {
-            "a": 0.21,
+            "a": 0.17,
             "color": "#4a7a2a",
             "t": 0.85
           },
@@ -764,18 +735,6 @@
             "t": 1
           }
         ],
-        "rune_fire": [
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 0
-          },
-          {
-            "a": 0,
-            "color": "#ffffff",
-            "t": 1
-          }
-        ],
         "rune_in_fire": [
           {
             "a": 0,
@@ -802,7 +761,7 @@
           {
             "a": 1,
             "color": "#f0f0f0",
-            "t": 0.7
+            "t": 0.6
           },
           {
             "a": 0,
@@ -829,9 +788,14 @@
             "t": 0
           },
           {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0.08
+          },
+          {
             "a": 0.85,
             "color": "#ffffff",
-            "t": 0.1
+            "t": 0.18
           },
           {
             "a": 0.7,
@@ -856,48 +820,6 @@
           {
             "a": 0,
             "color": "#b0b0b0",
-            "t": 1
-          }
-        ],
-        "rune_nature": [
-          {
-            "a": 0,
-            "color": "#f0f0f0",
-            "t": 0
-          },
-          {
-            "a": 1,
-            "color": "#f0f0f0",
-            "t": 0.08
-          },
-          {
-            "a": 0.85,
-            "color": "#d8d8d8",
-            "t": 0.25
-          },
-          {
-            "a": 0.95,
-            "color": "#f4f4f4",
-            "t": 0.4
-          },
-          {
-            "a": 0.8,
-            "color": "#d0d0d0",
-            "t": 0.55
-          },
-          {
-            "a": 0.92,
-            "color": "#e8e8e8",
-            "t": 0.7
-          },
-          {
-            "a": 0.75,
-            "color": "#c8c8c8",
-            "t": 0.8
-          },
-          {
-            "a": 0,
-            "color": "#a0a0a0",
             "t": 1
           }
         ],
@@ -1126,138 +1048,6 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#2a201c",
-          "t": 0
-        },
-        {
-          "a": 0.62,
-          "color": "#2a201c",
-          "t": 0.07
-        },
-        {
-          "a": 0.62,
-          "color": "#2a201c",
-          "t": 0.7
-        },
-        {
-          "a": 0,
-          "color": "#2a201c",
-          "t": 0.97
-        }
-      ],
-      "id": "coat",
-      "lifetime": 5.58,
-      "loop": false,
-      "maxParticles": 1,
-      "phase": "anticipation",
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "material": "scorch",
-        "mode": "horizontal",
-        "order": -3,
-        "texture": "soft_circle"
-      },
-      "rotation": 30,
-      "shape": {
-        "type": "point"
-      },
-      "size": 3.6,
-      "sizeOverLifetime": [
-        [
-          0,
-          0.8
-        ],
-        [
-          0.16,
-          1
-        ],
-        [
-          1,
-          1.04
-        ]
-      ],
-      "space": "local",
-      "speed": 0
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0.04
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#2a201c",
-          "t": 0
-        },
-        {
-          "a": 0.55,
-          "color": "#2a201c",
-          "t": 0.07
-        },
-        {
-          "a": 0.55,
-          "color": "#2a201c",
-          "t": 0.7
-        },
-        {
-          "a": 0,
-          "color": "#2a201c",
-          "t": 0.97
-        }
-      ],
-      "id": "coat2",
-      "lifetime": 5.54,
-      "loop": false,
-      "maxParticles": 1,
-      "phase": "anticipation",
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "material": "scorch",
-        "mode": "horizontal",
-        "order": -3,
-        "texture": "soft_circle"
-      },
-      "rotation": 165,
-      "shape": {
-        "type": "point"
-      },
-      "size": 2.6,
-      "sizeOverLifetime": [
-        [
-          0,
-          0.8
-        ],
-        [
-          0.16,
-          1
-        ],
-        [
-          1,
-          1.04
-        ]
-      ],
-      "space": "local",
-      "speed": 0
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
           "time": 0.05
         }
       ],
@@ -1268,27 +1058,27 @@
           "t": 0
         },
         {
-          "a": 0.3,
+          "a": 0.24,
           "color": "#9a4418",
           "t": 0.12
         },
         {
-          "a": 0.24,
+          "a": 0.19,
           "color": "#9a4418",
           "t": 0.3
         },
         {
-          "a": 0.31,
+          "a": 0.25,
           "color": "#9a4418",
           "t": 0.5
         },
         {
-          "a": 0.25,
+          "a": 0.2,
           "color": "#9a4418",
           "t": 0.7
         },
         {
-          "a": 0.21,
+          "a": 0.17,
           "color": "#9a4418",
           "t": 0.85
         },
@@ -1318,7 +1108,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 3,
+      "size": 2.6,
       "sizeOverLifetime": [
         [
           0,
@@ -1483,7 +1273,7 @@
       "phase": "anticipation",
       "rate": 0,
       "render": {
-        "blend": "additive",
+        "blend": "alpha",
         "intensity": 1,
         "material": "veins",
         "mode": "horizontal",
@@ -1561,7 +1351,7 @@
       "phase": "anticipation",
       "rate": 0,
       "render": {
-        "blend": "additive",
+        "blend": "alpha",
         "intensity": 1,
         "material": "veins",
         "mode": "horizontal",
@@ -1614,7 +1404,7 @@
         {
           "a": 1,
           "color": "#f0f0f0",
-          "t": 0.7
+          "t": 0.6
         },
         {
           "a": 0,
@@ -1630,7 +1420,7 @@
       "rate": 0,
       "render": {
         "blend": "additive",
-        "intensity": 1.25,
+        "intensity": 1.2,
         "material": "rune_in_fire",
         "mode": "horizontal",
         "order": -1,
@@ -1638,15 +1428,15 @@
           "file": "textures/flipbooks/k6lite/magic_rune_a_s701.png"
         }
       },
-      "rotation": 0,
+      "rotation": 23,
       "shape": {
         "type": "point"
       },
-      "size": 3.4,
+      "size": 1.95,
       "sizeOverLifetime": [
         [
           0,
-          0.94
+          0.9
         ],
         [
           1,
@@ -1659,7 +1449,8 @@
         "cols": 8,
         "fps": 28.981,
         "mode": "fps",
-        "rows": 8
+        "rows": 8,
+        "startFrame": 31
       }
     },
     {
@@ -1667,113 +1458,24 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.78
+          "time": 0.72
         }
       ],
       "colorOverLifetime": [
         {
           "a": 0,
-          "color": "#f0f0f0",
+          "color": "#ffffff",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#f0f0f0",
+          "color": "#ffffff",
           "t": 0.08
         },
         {
           "a": 0.85,
-          "color": "#d8d8d8",
-          "t": 0.25
-        },
-        {
-          "a": 0.95,
-          "color": "#f4f4f4",
-          "t": 0.4
-        },
-        {
-          "a": 0.8,
-          "color": "#d0d0d0",
-          "t": 0.55
-        },
-        {
-          "a": 0.92,
-          "color": "#e8e8e8",
-          "t": 0.7
-        },
-        {
-          "a": 0.75,
-          "color": "#c8c8c8",
-          "t": 0.8
-        },
-        {
-          "a": 0,
-          "color": "#a0a0a0",
-          "t": 1
-        }
-      ],
-      "id": "rune_fire",
-      "lifetime": 3.7199999999999998,
-      "loop": false,
-      "maxParticles": 1,
-      "phase": "anticipation",
-      "rate": 0,
-      "render": {
-        "blend": "additive",
-        "intensity": 1.25,
-        "material": "rune_fire",
-        "mode": "horizontal",
-        "order": -1,
-        "texture": {
-          "file": "textures/flipbooks/k6lite/magic_rune_a_s701.png"
-        }
-      },
-      "rotation": 0,
-      "shape": {
-        "type": "point"
-      },
-      "size": 3.4,
-      "sizeOverLifetime": [
-        [
-          0,
-          1
-        ],
-        [
-          0.8,
-          1
-        ],
-        [
-          1,
-          0.97
-        ]
-      ],
-      "space": "local",
-      "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "fps": 28.981,
-        "mode": "fps",
-        "rows": 8
-      }
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0.55
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
           "color": "#ffffff",
-          "t": 0
-        },
-        {
-          "a": 0.85,
-          "color": "#ffffff",
-          "t": 0.1
+          "t": 0.18
         },
         {
           "a": 0.7,
@@ -1802,14 +1504,14 @@
         }
       ],
       "id": "rune_inner_fire",
-      "lifetime": 3.7,
+      "lifetime": 3.5300000000000002,
       "loop": false,
       "maxParticles": 1,
       "phase": "anticipation",
       "rate": 0,
       "render": {
         "blend": "additive",
-        "intensity": 1.05,
+        "intensity": 1.2,
         "material": "rune_fire",
         "mode": "horizontal",
         "order": -1,
@@ -1825,10 +1527,6 @@
       "sizeOverLifetime": [
         [
           0,
-          0.85
-        ],
-        [
-          0.12,
           1
         ],
         [
@@ -1837,7 +1535,7 @@
         ],
         [
           1,
-          0.9
+          0.92
         ]
       ],
       "space": "local",
@@ -1878,132 +1576,8 @@
       "rate": 0,
       "render": {
         "blend": "additive",
-        "intensity": 1.25,
+        "intensity": 1.2,
         "material": "rune_in_nature",
-        "mode": "horizontal",
-        "order": -1,
-        "texture": {
-          "file": "textures/flipbooks/k6lite/magic_rune_a_s701.png"
-        }
-      },
-      "rotation": 0,
-      "shape": {
-        "type": "point"
-      },
-      "size": 3.4,
-      "sizeOverLifetime": [
-        [
-          0,
-          0.94
-        ],
-        [
-          1,
-          1
-        ]
-      ],
-      "space": "local",
-      "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "fps": 28.981,
-        "mode": "fps",
-        "rows": 8
-      }
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0.78
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 0
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 1
-        }
-      ],
-      "id": "rune_nature",
-      "lifetime": 3.7199999999999998,
-      "loop": false,
-      "maxParticles": 1,
-      "phase": "anticipation",
-      "rate": 0,
-      "render": {
-        "blend": "additive",
-        "intensity": 1.25,
-        "material": "rune_nature",
-        "mode": "horizontal",
-        "order": -1,
-        "texture": {
-          "file": "textures/flipbooks/k6lite/magic_rune_a_s701.png"
-        }
-      },
-      "rotation": 0,
-      "shape": {
-        "type": "point"
-      },
-      "size": 3.4,
-      "sizeOverLifetime": [
-        [
-          0,
-          1
-        ],
-        [
-          0.8,
-          1
-        ],
-        [
-          1,
-          0.97
-        ]
-      ],
-      "space": "local",
-      "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "fps": 28.981,
-        "mode": "fps",
-        "rows": 8
-      }
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0.55
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 0
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
-          "t": 1
-        }
-      ],
-      "id": "rune_inner_nature",
-      "lifetime": 3.7,
-      "loop": false,
-      "maxParticles": 1,
-      "phase": "anticipation",
-      "rate": 0,
-      "render": {
-        "blend": "additive",
-        "intensity": 1.05,
-        "material": "rune_nature",
         "mode": "horizontal",
         "order": -1,
         "texture": {
@@ -2018,19 +1592,11 @@
       "sizeOverLifetime": [
         [
           0,
-          0.85
-        ],
-        [
-          0.12,
-          1
-        ],
-        [
-          0.85,
-          1
+          0.9
         ],
         [
           1,
-          0.9
+          1
         ]
       ],
       "space": "local",
@@ -2047,11 +1613,76 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 3,
+          "count": 1,
+          "time": 0.72
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "rune_inner_nature",
+      "lifetime": 3.5300000000000002,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.2,
+        "material": "rune_nature",
+        "mode": "horizontal",
+        "order": -1,
+        "texture": {
+          "file": "textures/flipbooks/k6lite/magic_rune_a_s701.png"
+        }
+      },
+      "rotation": 23,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.95,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.85,
+          1
+        ],
+        [
+          1,
+          0.92
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 28.981,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": 31
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
           "time": 0.14
         },
         {
-          "count": 2,
+          "count": 1,
           "time": 0.26
         }
       ],
@@ -2143,7 +1774,7 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 2,
+          "count": 1,
           "time": 0
         }
       ],
@@ -2154,12 +1785,12 @@
           "t": 0
         },
         {
-          "a": 0.26,
+          "a": 0.34,
           "color": "#ffffff",
           "t": 0.2
         },
         {
-          "a": 0.2,
+          "a": 0.26,
           "color": "#ffffff",
           "t": 0.6
         },
@@ -2171,13 +1802,13 @@
       ],
       "id": "incense",
       "lifetime": [
-        2.6,
-        3.2
+        2.8,
+        3.4
       ],
       "loop": true,
-      "maxParticles": 6,
+      "maxParticles": 5,
       "phase": "hold",
-      "rate": 1.1,
+      "rate": 0.6,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -2196,8 +1827,8 @@
         "type": "circle"
       },
       "size": [
-        0.85,
-        1.15
+        1.1,
+        1.45
       ],
       "sizeOverLifetime": [
         [
@@ -2246,12 +1877,12 @@
           "t": 0
         },
         {
-          "a": 0.34,
+          "a": 0.5,
           "color": "#ffffff",
           "t": 0.12
         },
         {
-          "a": 0.26,
+          "a": 0.4,
           "color": "#ffffff",
           "t": 0.5
         },
@@ -2263,7 +1894,7 @@
       ],
       "id": "snuff",
       "lifetime": [
-        1.6,
+        1.7,
         2.2
       ],
       "loop": false,
@@ -2293,8 +1924,8 @@
         "type": "sphere"
       },
       "size": [
-        0.6,
-        1.15
+        0.95,
+        1.35
       ],
       "sizeOverLifetime": [
         [
@@ -2470,7 +2101,7 @@
           "t": 1
         }
       ],
-      "id": "flame",
+      "id": "flame_fire",
       "lifetime": [
         2.9899999999999998,
         3.13
@@ -2481,23 +2112,120 @@
       "render": {
         "blend": "alpha",
         "intensity": 1.1,
-        "material": "candle",
+        "material": "flame_fire",
         "mode": "billboard",
         "texture": {
           "file": "textures/flipbooks/k6lite/fire_torch_a_s702.png"
         }
       },
       "rotation": [
-        -9,
-        9
+        -10,
+        10
       ],
       "shape": {
-        "radius": 0.05,
+        "radius": 0.06,
         "type": "sphere"
       },
       "size": [
-        0.28,
-        0.5
+        0.26,
+        0.52
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.2
+        ],
+        [
+          0.04,
+          1.1
+        ],
+        [
+          0.08,
+          1
+        ],
+        [
+          0.3,
+          1.06
+        ],
+        [
+          0.55,
+          0.94
+        ],
+        [
+          0.8,
+          1.04
+        ],
+        [
+          0.94,
+          0.9
+        ],
+        [
+          1,
+          0.15
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 28.981,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": [
+          0,
+          63
+        ]
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "flame_nature",
+      "lifetime": [
+        2.9899999999999998,
+        3.13
+      ],
+      "loop": false,
+      "maxParticles": 14,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.1,
+        "material": "flame_nature",
+        "mode": "billboard",
+        "texture": {
+          "file": "textures/flipbooks/k6lite/fire_torch_a_s702.png"
+        }
+      },
+      "rotation": [
+        -10,
+        10
+      ],
+      "shape": {
+        "radius": 0.06,
+        "type": "sphere"
+      },
+      "size": [
+        0.26,
+        0.52
       ],
       "sizeOverLifetime": [
         [
@@ -2837,9 +2565,9 @@
         }
       ],
       "velocity": [
-        1.7634913907721887e-15,
+        3.7855083461137866,
         0.19999999999999998,
-        28.799999999999997
+        26.93529146977071
       ]
     },
     {
@@ -2882,14 +2610,18 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "flame",
+          "emitter": "flame_fire",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_nature",
           "trigger": "death"
         }
       ],
       "velocity": [
-        1.7634913907721887e-15,
+        3.7855083461137866,
         5.2,
-        28.799999999999997
+        26.93529146977071
       ]
     },
     {
@@ -2937,9 +2669,9 @@
         }
       ],
       "velocity": [
-        1.7634913907721887e-15,
+        3.7855083461137866,
         7.6,
-        28.799999999999997
+        26.93529146977071
       ]
     },
     {
@@ -2947,7 +2679,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.41
+          "time": 0.47000000000000003
         }
       ],
       "colorOverLifetime": [
@@ -2987,9 +2719,9 @@
         }
       ],
       "velocity": [
-        -26.424544961195508,
+        -26.05788594134421,
         0.19999999999999998,
-        12.888111715598871
+        15.657157477265653
       ]
     },
     {
@@ -2997,7 +2729,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.41
+          "time": 0.47000000000000003
         }
       ],
       "colorOverLifetime": [
@@ -3032,14 +2764,18 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "flame",
+          "emitter": "flame_fire",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_nature",
           "trigger": "death"
         }
       ],
       "velocity": [
-        -26.424544961195508,
+        -26.05788594134421,
         5.2,
-        12.888111715598871
+        15.657157477265653
       ]
     },
     {
@@ -3047,7 +2783,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 2.59
+          "time": 2.6499999999999995
         }
       ],
       "colorOverLifetime": [
@@ -3087,9 +2823,9 @@
         }
       ],
       "velocity": [
-        -26.424544961195508,
+        -26.05788594134421,
         7.6,
-        12.888111715598871
+        15.657157477265653
       ]
     },
     {
@@ -3097,7 +2833,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.46
+          "time": 0.39999999999999997
         }
       ],
       "colorOverLifetime": [
@@ -3137,9 +2873,9 @@
         }
       ],
       "velocity": [
-        -25.07571163719352,
+        -22.05239942996411,
         0.19999999999999998,
-        -13.332992383119299
+        -14.87453123232186
       ]
     },
     {
@@ -3147,7 +2883,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.46
+          "time": 0.39999999999999997
         }
       ],
       "colorOverLifetime": [
@@ -3182,14 +2918,18 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "flame",
+          "emitter": "flame_fire",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_nature",
           "trigger": "death"
         }
       ],
       "velocity": [
-        -25.07571163719352,
+        -22.05239942996411,
         5.2,
-        -13.332992383119299
+        -14.87453123232186
       ]
     },
     {
@@ -3197,7 +2937,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 2.6399999999999997
+          "time": 2.58
         }
       ],
       "colorOverLifetime": [
@@ -3237,9 +2977,9 @@
         }
       ],
       "velocity": [
-        -25.07571163719352,
+        -22.05239942996411,
         7.6,
-        -13.332992383119299
+        -14.87453123232186
       ]
     },
     {
@@ -3247,7 +2987,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.51
+          "time": 0.52
         }
       ],
       "colorOverLifetime": [
@@ -3287,9 +3027,9 @@
         }
       ],
       "velocity": [
-        1.5282099222939631,
+        -2.0926942123237673,
         0.19999999999999998,
-        -29.159982414833554
+        -29.926921507794724
       ]
     },
     {
@@ -3297,7 +3037,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.51
+          "time": 0.52
         }
       ],
       "colorOverLifetime": [
@@ -3332,14 +3072,18 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "flame",
+          "emitter": "flame_fire",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_nature",
           "trigger": "death"
         }
       ],
       "velocity": [
-        1.5282099222939631,
+        -2.0926942123237673,
         5.2,
-        -29.159982414833554
+        -29.926921507794724
       ]
     },
     {
@@ -3347,7 +3091,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 2.6899999999999995
+          "time": 2.7
         }
       ],
       "colorOverLifetime": [
@@ -3387,9 +3131,9 @@
         }
       ],
       "velocity": [
-        1.5282099222939631,
+        -2.0926942123237673,
         7.6,
-        -29.159982414833554
+        -29.926921507794724
       ]
     },
     {
@@ -3397,7 +3141,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.56
+          "time": 0.43
         }
       ],
       "colorOverLifetime": [
@@ -3437,9 +3181,9 @@
         }
       ],
       "velocity": [
-        25.01412362418672,
+        25.961147927870044,
         0.19999999999999998,
-        -13.865555139045233
+        -10.488984615645544
       ]
     },
     {
@@ -3447,7 +3191,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.56
+          "time": 0.43
         }
       ],
       "colorOverLifetime": [
@@ -3482,14 +3226,18 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "flame",
+          "emitter": "flame_fire",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_nature",
           "trigger": "death"
         }
       ],
       "velocity": [
-        25.01412362418672,
+        25.961147927870044,
         5.2,
-        -13.865555139045233
+        -10.488984615645544
       ]
     },
     {
@@ -3497,7 +3245,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 2.74
+          "time": 2.6099999999999994
         }
       ],
       "colorOverLifetime": [
@@ -3537,9 +3285,9 @@
         }
       ],
       "velocity": [
-        25.01412362418672,
+        25.961147927870044,
         7.6,
-        -13.865555139045233
+        -10.488984615645544
       ]
     },
     {
@@ -3547,7 +3295,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.6099999999999999
+          "time": 0.49000000000000005
         }
       ],
       "colorOverLifetime": [
@@ -3587,9 +3335,9 @@
         }
       ],
       "velocity": [
-        26.195591811138012,
+        26.572186321765482,
         0.19999999999999998,
-        13.347320692342675
+        15.966180322211677
       ]
     },
     {
@@ -3597,7 +3345,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 0.6099999999999999
+          "time": 0.49000000000000005
         }
       ],
       "colorOverLifetime": [
@@ -3632,14 +3380,18 @@
       "speed": 0,
       "subEmitters": [
         {
-          "emitter": "flame",
+          "emitter": "flame_fire",
+          "trigger": "death"
+        },
+        {
+          "emitter": "flame_nature",
           "trigger": "death"
         }
       ],
       "velocity": [
-        26.195591811138012,
+        26.572186321765482,
         5.2,
-        13.347320692342675
+        15.966180322211677
       ]
     },
     {
@@ -3647,7 +3399,7 @@
       "bursts": [
         {
           "count": 1,
-          "time": 2.79
+          "time": 2.67
         }
       ],
       "colorOverLifetime": [
@@ -3687,9 +3439,9 @@
         }
       ],
       "velocity": [
-        26.195591811138012,
+        26.572186321765482,
         7.6,
-        13.347320692342675
+        15.966180322211677
       ]
     }
   ],
@@ -3765,32 +3517,6 @@
     }
   ],
   "materials": {
-    "candle": {
-      "nodes": [
-        {
-          "blend": true,
-          "node": "flipbook"
-        },
-        {
-          "node": "distortion",
-          "scale": 3.5,
-          "scroll": [
-            0,
-            -0.4
-          ],
-          "strength": 0.03
-        },
-        {
-          "gradient": "element",
-          "input": "luma",
-          "node": "ramp"
-        },
-        {
-          "distance": 0.15,
-          "node": "soft"
-        }
-      ]
-    },
     "dust": {
       "nodes": [
         {
@@ -3820,6 +3546,120 @@
         },
         {
           "distance": 0.3,
+          "node": "soft"
+        }
+      ]
+    },
+    "flame_fire": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "node": "distortion",
+          "scale": 3.5,
+          "scroll": [
+            0,
+            -0.4
+          ],
+          "strength": 0.03
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#b4501c",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#d0661e",
+              "t": 0.25
+            },
+            {
+              "a": 1,
+              "color": "#e88a2e",
+              "t": 0.45
+            },
+            {
+              "a": 1,
+              "color": "#f6b256",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#ffd896",
+              "t": 0.75
+            },
+            {
+              "a": 1,
+              "color": "#fff6e2",
+              "t": 1
+            }
+          ],
+          "input": "luma",
+          "node": "ramp"
+        },
+        {
+          "distance": 0.15,
+          "node": "soft"
+        }
+      ]
+    },
+    "flame_nature": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "node": "distortion",
+          "scale": 3.5,
+          "scroll": [
+            0,
+            -0.4
+          ],
+          "strength": 0.03
+        },
+        {
+          "gradient": [
+            {
+              "a": 1,
+              "color": "#5e9a3c",
+              "t": 0
+            },
+            {
+              "a": 1,
+              "color": "#72b048",
+              "t": 0.25
+            },
+            {
+              "a": 1,
+              "color": "#8cc65e",
+              "t": 0.45
+            },
+            {
+              "a": 1,
+              "color": "#b0dc84",
+              "t": 0.6
+            },
+            {
+              "a": 1,
+              "color": "#d6f0b4",
+              "t": 0.75
+            },
+            {
+              "a": 1,
+              "color": "#f6ffea",
+              "t": 1
+            }
+          ],
+          "input": "luma",
+          "node": "ramp"
+        },
+        {
+          "distance": 0.15,
           "node": "soft"
         }
       ]
@@ -3860,10 +3700,10 @@
         {
           "node": "noise",
           "octaves": 2,
-          "scale": 1.5,
+          "scale": 1,
           "scroll": [
-            0.05,
-            0.03
+            0.06,
+            0.04
           ],
           "seed": 11
         },
@@ -3876,32 +3716,32 @@
             },
             {
               "a": 1,
-              "color": "#100302",
-              "t": 0.3
+              "color": "#0a0201",
+              "t": 0.4
             },
             {
               "a": 1,
-              "color": "#300c05",
-              "t": 0.45
-            },
-            {
-              "a": 1,
-              "color": "#6a260e",
+              "color": "#2a0a04",
               "t": 0.6
             },
             {
               "a": 1,
-              "color": "#b8561e",
+              "color": "#5a1c08",
               "t": 0.78
             },
             {
               "a": 1,
-              "color": "#e49a56",
-              "t": 0.9
+              "color": "#8a3812",
+              "t": 0.88
             },
             {
               "a": 1,
-              "color": "#fff0d8",
+              "color": "#b8561e",
+              "t": 0.95
+            },
+            {
+              "a": 1,
+              "color": "#e0884a",
               "t": 1
             }
           ],
@@ -3911,9 +3751,9 @@
         {
           "edge": 0.3,
           "edgeColor": "#000000",
-          "from": 0.32,
+          "from": 0.42,
           "node": "dissolve",
-          "to": 0.46
+          "to": 0.56
         },
         {
           "distance": 0.1,
@@ -3939,10 +3779,10 @@
         {
           "node": "noise",
           "octaves": 2,
-          "scale": 1.5,
+          "scale": 1,
           "scroll": [
-            0.05,
-            0.03
+            0.06,
+            0.04
           ],
           "seed": 11
         },
@@ -3955,32 +3795,32 @@
             },
             {
               "a": 1,
-              "color": "#100302",
-              "t": 0.3
+              "color": "#0a0201",
+              "t": 0.4
             },
             {
               "a": 1,
-              "color": "#300c05",
-              "t": 0.45
-            },
-            {
-              "a": 1,
-              "color": "#6a260e",
+              "color": "#2a0a04",
               "t": 0.6
             },
             {
               "a": 1,
-              "color": "#b8561e",
+              "color": "#5a1c08",
               "t": 0.78
             },
             {
               "a": 1,
-              "color": "#e49a56",
-              "t": 0.9
+              "color": "#8a3812",
+              "t": 0.88
             },
             {
               "a": 1,
-              "color": "#fff0d8",
+              "color": "#b8561e",
+              "t": 0.95
+            },
+            {
+              "a": 1,
+              "color": "#e0884a",
               "t": 1
             }
           ],
@@ -3990,9 +3830,9 @@
         {
           "edge": 0.3,
           "edgeColor": "#000000",
-          "from": 0.9,
+          "from": 0.95,
           "node": "dissolve",
-          "to": 0.32
+          "to": 0.42
         },
         {
           "distance": 0.1,
@@ -4018,10 +3858,10 @@
         {
           "node": "noise",
           "octaves": 2,
-          "scale": 1.5,
+          "scale": 1,
           "scroll": [
-            0.05,
-            0.03
+            0.06,
+            0.04
           ],
           "seed": 11
         },
@@ -4034,32 +3874,32 @@
             },
             {
               "a": 1,
-              "color": "#030a03",
-              "t": 0.3
+              "color": "#020602",
+              "t": 0.4
             },
             {
               "a": 1,
-              "color": "#0e2a10",
-              "t": 0.45
-            },
-            {
-              "a": 1,
-              "color": "#285822",
+              "color": "#0a220c",
               "t": 0.6
             },
             {
               "a": 1,
-              "color": "#5a9a40",
+              "color": "#1e4a1a",
               "t": 0.78
             },
             {
               "a": 1,
-              "color": "#a8d486",
-              "t": 0.9
+              "color": "#3e7430",
+              "t": 0.88
             },
             {
               "a": 1,
-              "color": "#eefce0",
+              "color": "#5e9c44",
+              "t": 0.95
+            },
+            {
+              "a": 1,
+              "color": "#94c872",
               "t": 1
             }
           ],
@@ -4069,9 +3909,9 @@
         {
           "edge": 0.3,
           "edgeColor": "#000000",
-          "from": 0.9,
+          "from": 0.95,
           "node": "dissolve",
-          "to": 0.32
+          "to": 0.42
         },
         {
           "distance": 0.1,
@@ -4097,10 +3937,10 @@
         {
           "node": "noise",
           "octaves": 2,
-          "scale": 1.5,
+          "scale": 1,
           "scroll": [
-            0.05,
-            0.03
+            0.06,
+            0.04
           ],
           "seed": 11
         },
@@ -4113,32 +3953,32 @@
             },
             {
               "a": 1,
-              "color": "#030a03",
-              "t": 0.3
+              "color": "#020602",
+              "t": 0.4
             },
             {
               "a": 1,
-              "color": "#0e2a10",
-              "t": 0.45
-            },
-            {
-              "a": 1,
-              "color": "#285822",
+              "color": "#0a220c",
               "t": 0.6
             },
             {
               "a": 1,
-              "color": "#5a9a40",
+              "color": "#1e4a1a",
               "t": 0.78
             },
             {
               "a": 1,
-              "color": "#a8d486",
-              "t": 0.9
+              "color": "#3e7430",
+              "t": 0.88
             },
             {
               "a": 1,
-              "color": "#eefce0",
+              "color": "#5e9c44",
+              "t": 0.95
+            },
+            {
+              "a": 1,
+              "color": "#94c872",
               "t": 1
             }
           ],
@@ -4148,26 +3988,13 @@
         {
           "edge": 0.3,
           "edgeColor": "#000000",
-          "from": 0.32,
+          "from": 0.42,
           "node": "dissolve",
-          "to": 0.46
+          "to": 0.56
         },
         {
           "distance": 0.1,
           "node": "soft"
-        }
-      ]
-    },
-    "scorch": {
-      "nodes": [
-        {
-          "node": "distortion",
-          "scale": 1.3,
-          "scroll": [
-            0.005,
-            0.008
-          ],
-          "strength": 0.16
         }
       ]
     },
@@ -4181,17 +4008,22 @@
           "gradient": [
             {
               "a": 1,
-              "color": "#2a2522",
+              "color": "#1c1816",
               "t": 0
             },
             {
               "a": 1,
-              "color": "#4a423e",
-              "t": 0.45
+              "color": "#3a3330",
+              "t": 0.4
             },
             {
               "a": 1,
-              "color": "#847a74",
+              "color": "#6e645e",
+              "t": 0.75
+            },
+            {
+              "a": 1,
+              "color": "#968a82",
               "t": 1
             }
           ],

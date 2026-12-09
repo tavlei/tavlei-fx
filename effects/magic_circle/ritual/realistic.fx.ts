@@ -37,7 +37,9 @@ const white = (...keys: [t: number, a: number][]): Gradient => keys.map(([t, a])
 const none = white([0, 0], [1, 0]);
 
 /** Candles: ground angle (deg), radius (m), flame size: a little uneven, so the ring is hand-set, not stamped. */
-const CANDLES: [number, number, number][] = [[90, 1.44, 0.6], [154, 1.47, 0.54], [208, 1.42, 0.58], [273, 1.46, 0.62], [331, 1.43, 0.55], [27, 1.47, 0.57]];
+const CANDLES: [number, number, number][] = [[82, 1.36, 0.6], [149, 1.52, 0.54], [214, 1.33, 0.58], [266, 1.5, 0.62], [338, 1.4, 0.55], [31, 1.55, 0.57]];
+/** Per-candle light / snuff offset (s): uneven, so they catch and gutter out of step. */
+const JIT = [0, 0.11, 0.04, 0.16, 0.07, 0.13];
 const LIGHT0 = 0.42;
 const LIGHT_STEP = 0.05;
 const SNUFF0 = OUT - 0.25;
@@ -46,7 +48,6 @@ const CARRY_S = 0.06;
 const FLAME_Y = 0.26;
 
 type Look = {
-  coat: string;
   glow: string;
   /** The hot centre of the glyph: the brightest value of the effect. */
   core: string;
@@ -55,7 +56,6 @@ type Look = {
 };
 const LOOKS: Record<string, Look> = {
   fire: {
-    coat: '#2a201c',
     glow: '#9a4418',
     core: '#ffd49a',
     // Embers: hot pale core, dull orange, deep red-brown body (alpha, so they read on light ground), wink out.
@@ -63,7 +63,6 @@ const LOOKS: Record<string, Look> = {
     leaves: false,
   },
   nature: {
-    coat: '#1c2414',
     glow: '#4a7a2a',
     core: '#d6f0aa',
     // Spores: pale green-white, settling into a darker moss green body.
@@ -74,23 +73,22 @@ const LOOKS: Record<string, Look> = {
 
 /** Glyph alpha and brightness over life: the tint's grey steps the clip down its ramp, so the light flickers in heat. */
 const GLYPH: Record<string, Gradient> = {
-  rune_in: g([0, '#ffffff', 0], [0.25, '#ffffff', 0.7], [0.7, '#f0f0f0', 1], [1, '#f0f0f0', 0]),
-  rune: g([0, '#f0f0f0', 0], [0.08, '#f0f0f0', 1], [0.25, '#d8d8d8', 0.85], [0.4, '#f4f4f4', 0.95], [0.55, '#d0d0d0', 0.8], [0.7, '#e8e8e8', 0.92], [0.8, '#c8c8c8', 0.75], [1, '#a0a0a0', 0]),
-  rune_inner: g([0, '#ffffff', 0], [0.1, '#ffffff', 0.85], [0.3, '#e0e0e0', 0.7], [0.5, '#f8f8f8', 0.85], [0.7, '#d8d8d8', 0.65], [0.85, '#e8e8e8', 0.75], [1, '#b0b0b0', 0]),
+  rune_in: g([0, '#ffffff', 0], [0.25, '#ffffff', 0.7], [0.6, '#f0f0f0', 1], [1, '#f0f0f0', 0]),
+  rune_inner: g([0, '#ffffff', 0], [0.08, '#ffffff', 1], [0.18, '#ffffff', 0.85], [0.3, '#e0e0e0', 0.7], [0.5, '#f8f8f8', 0.85], [0.7, '#d8d8d8', 0.65], [0.85, '#e8e8e8', 0.75], [1, '#b0b0b0', 0]),
 };
 const GLYPH_ELEMENTS = ['fire', 'nature'] as const;
+const FLAME_ALPHA: Gradient = white([0, 0], [0.03, 1], [0.2, 0.9], [0.4, 1], [0.6, 0.88], [0.8, 0.98], [0.95, 0.85], [1, 0]);
 
 const look = (l: Look, el: string): Record<string, Gradient> => {
   const out: Record<string, Gradient> = {
-    coat: g([0, l.coat, 0], [0.07, l.coat, 0.62], [0.7, l.coat, 0.62], [0.97, l.coat, 0]),
-    coat2: g([0, l.coat, 0], [0.07, l.coat, 0.55], [0.7, l.coat, 0.55], [0.97, l.coat, 0]),
     core: g([0, l.core, 0], [0.1, l.core, 0.55], [0.25, l.core, 0.42], [0.45, l.core, 0.6], [0.65, l.core, 0.45], [0.85, l.core, 0.52], [1, l.core, 0]),
     pool: g([0, l.glow, 0], [0.04, l.glow, 0.6], [0.3, l.glow, 0.45], [0.5, l.glow, 0.58], [0.75, l.glow, 0.44], [0.95, l.glow, 0.5], [1, l.glow, 0]),
-    ground_glow: g([0, l.glow, 0], [0.12, l.glow, 0.3], [0.3, l.glow, 0.24], [0.5, l.glow, 0.31], [0.7, l.glow, 0.25], [0.85, l.glow, 0.21], [1, l.glow, 0]),
+    ground_glow: g([0, l.glow, 0], [0.12, l.glow, 0.24], [0.3, l.glow, 0.19], [0.5, l.glow, 0.25], [0.7, l.glow, 0.2], [0.85, l.glow, 0.17], [1, l.glow, 0]),
     motes: g(...l.motes),
     leaves: l.leaves ? g([0, '#8ebc62', 0], [0.1, '#8ebc62', 1], [0.6, '#6a9a46', 0.9], [1, '#4e7a34', 0]) : none,
   };
   for (const e of GLYPH_ELEMENTS) for (const [part, gr] of Object.entries(GLYPH)) out[`${part}_${e}`] = e === el ? gr : none;
+  for (const e of GLYPH_ELEMENTS) out[`flame_${e}`] = e === el ? FLAME_ALPHA : none;
   for (const k of CANDLES.keys()) {
     out[`seed_flame${k}`] = none;
     out[`seed_pool${k}`] = none;
@@ -127,18 +125,8 @@ const seed = (id: string, time: number, k: number, y: number, ids: string[]): Om
 const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   // ---- ground ----
   {
-    // Scorched / mossy ground the circle stands on: dark, ragged, with holes; outlives the glyph.
-    id: 'coat', phase: 'anticipation', ...at, ...once(0), lifetime: END - 0.02, size: 3.6, rotation: 30,
-    sizeOverLifetime: [[0, 0.8], [0.16, 1], [1, 1.04]], render: flat('soft_circle', 'alpha', -3, 'scorch'),
-  },
-  {
-    // A second, smaller copy at another turn fills the first one's holes, so the ground under the glyph is whole.
-    id: 'coat2', phase: 'anticipation', ...at, ...once(0.04), lifetime: END - 0.06, size: 2.6, rotation: 165,
-    sizeOverLifetime: [[0, 0.8], [0.16, 1], [1, 1.04]], render: flat('soft_circle', 'alpha', -3, 'scorch'),
-  },
-  {
     // The light the circle bleeds onto the ground: wide, soft, breathing unevenly.
-    id: 'ground_glow', phase: 'anticipation', ...at, ...once(0.05), lifetime: OUT + 0.6, size: 3.0, rotation: [0, 360],
+    id: 'ground_glow', phase: 'anticipation', ...at, ...once(0.05), lifetime: OUT + 0.6, size: 2.6, rotation: [0, 360],
     sizeOverLifetime: [[0, 0.6], [0.15, 1], [0.85, 1], [1, 0.8]], render: flat('soft_circle', 'additive', -2, undefined, 0.9),
   },
   {
@@ -149,36 +137,32 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     // Glowing veins (fire cracks, nature roots) in the ground, two copies at their own turns breathing out of step.
     id: 'veins_a', phase: 'anticipation', ...at, ...once(0.2), lifetime: OUT + 0.3, size: 3.0, rotation: 40,
-    sizeOverLifetime: [[0, 0.9], [0.1, 1], [1, 1]], render: flat(VEINS, 'additive', -2, 'veins'),
+    sizeOverLifetime: [[0, 0.9], [0.1, 1], [1, 1]], render: flat(VEINS, 'alpha', -2, 'veins'),
   },
   {
     id: 'veins_b', phase: 'anticipation', ...at, ...once(0.35), lifetime: OUT + 0.1, size: 2.4, rotation: 215,
-    sizeOverLifetime: [[0, 0.9], [0.1, 1], [1, 1]], render: flat(VEINS, 'additive', -2, 'veins'),
+    sizeOverLifetime: [[0, 0.9], [0.1, 1], [1, 1]], render: flat(VEINS, 'alpha', -2, 'veins'),
   },
   // ---- glyph (one set per element: each has its own brightness ramp) ----
   ...GLYPH_ELEMENTS.flatMap((el): Omit<Emitter, 'colorOverLifetime'>[] => [
     {
-      // Etch-in: the outer glyph burns itself in out of the noise (dissolve runs backwards), handing over to the hold copy.
-      id: `rune_in_${el}`, phase: 'anticipation', ...at, ...once(0.08), lifetime: 1.0, size: 3.4, rotation: 0,
-      sizeOverLifetime: [[0, 0.94], [1, 1]], textureSheet: RUNE_SHEET, render: flat(RUNE, 'additive', -1, `rune_in_${el}`, 1.25),
+      // Etch-in: the glyph burns itself in out of the noise (dissolve runs backwards), handing over to the hold copy.
+      id: `rune_in_${el}`, phase: 'anticipation', ...at, ...once(0.08), lifetime: 1.0, size: 1.95, rotation: 23,
+      sizeOverLifetime: [[0, 0.9], [1, 1]], textureSheet: { ...RUNE_SHEET, startFrame: 31 }, render: flat(RUNE, 'additive', -1, `rune_in_${el}`, 1.2),
     },
     {
-      // Outer glyph: holds, breathes, frays slowly (erosion grows with age), fades and burns out.
-      id: `rune_${el}`, phase: 'anticipation', ...at, ...once(0.78), lifetime: OUT - 0.78 + 0.75, size: 3.4, rotation: 0,
-      sizeOverLifetime: [[0, 1], [0.8, 1], [1, 0.97]], textureSheet: RUNE_SHEET, render: flat(RUNE, 'additive', -1, `rune_${el}`, 1.25),
-    },
-    {
-      // Inner glyph: a smaller copy at its own turn, so the circle reads as nested rings that do not line up.
-      id: `rune_inner_${el}`, phase: 'anticipation', ...at, ...once(0.55), lifetime: OUT - 0.55 + 0.5, size: 1.95, rotation: 23,
-      sizeOverLifetime: [[0, 0.85], [0.12, 1], [0.85, 1], [1, 0.9]], textureSheet: { ...RUNE_SHEET, startFrame: 31 },
-      render: flat(RUNE, 'additive', -1, `rune_${el}`, 1.05),
+      // The glyph: holds, breathes, burns through in large dark gaps that wander (erosion grows with age), so only a
+      // few hot knots and broken arcs remain; fades and burns out.
+      id: `rune_inner_${el}`, phase: 'anticipation', ...at, ...once(0.72), lifetime: OUT - 0.72 + 0.5, size: 1.95, rotation: 23,
+      sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0.92]], textureSheet: { ...RUNE_SHEET, startFrame: 31 },
+      render: flat(RUNE, 'additive', -1, `rune_${el}`, 1.2),
     },
   ]),
   // ---- smoke and dust (behind the flames) ----
   {
     // Dust lifted by the energy as the circle ignites: a few low, small, dark puffs round the rim.
     id: 'dust', phase: 'anticipation', anchor: 'source', loop: false, rate: 0, maxParticles: 9,
-    bursts: [{ time: 0.14, count: 3 }, { time: 0.26, count: 2 }], lifetime: [1.3, 1.7], speed: [0.15, 0.35],
+    bursts: [{ time: 0.14, count: 2 }, { time: 0.26, count: 1 }], lifetime: [1.3, 1.7], speed: [0.15, 0.35],
     size: [0.55, 0.8], rotation: [-25, 25], shape: { type: 'circle', radius: 1.5 }, space: 'world', velocity: [0.05, 0.18, 0],
     sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.3]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
@@ -186,8 +170,8 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   },
   {
     // Incense: thin smoke climbing off the circle while it holds, few overlapping columns, shearing downwind.
-    id: 'incense', phase: 'hold', anchor: 'source', loop: true, rate: 1.1, maxParticles: 6,
-    bursts: [{ time: 0, count: 2 }], lifetime: [2.6, 3.2], speed: [0.02, 0.06], size: [0.85, 1.15], rotation: [-8, 8],
+    id: 'incense', phase: 'hold', anchor: 'source', loop: true, rate: 0.6, maxParticles: 5,
+    bursts: [{ time: 0, count: 1 }], lifetime: [2.8, 3.4], speed: [0.02, 0.06], size: [1.1, 1.45], rotation: [-8, 8],
     shape: { type: 'circle', radius: 0.9 }, space: 'world', velocity: [0.14, 0.38, 0],
     sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
@@ -196,7 +180,7 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   {
     // Snuff smoke: each candle leaves a thin wisp that climbs and widens for seconds after it goes out.
     id: 'snuff', sub: true, anchor: 'source', loop: false, rate: 0, maxParticles: 6 * 3,
-    bursts: [{ time: 0, count: 1 }], lifetime: [1.6, 2.2], speed: [0, 0.05], size: [0.6, 1.15], rotation: [-8, 8],
+    bursts: [{ time: 0, count: 1 }], lifetime: [1.7, 2.2], speed: [0, 0.05], size: [0.95, 1.35], rotation: [-8, 8],
     shape: { type: 'sphere', radius: 0.03 }, space: 'world', velocity: [0.16, 0.42, 0.04],
     noise: { strength: 0.12, frequency: 0.6, scrollSpeed: 0.3, octaves: 1 },
     sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.3]],
@@ -211,15 +195,15 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     sizeOverLifetime: [[0, 0.3], [0.04, 1.1], [0.1, 1], [0.95, 1], [1, 0.4]],
     render: flat('soft_circle', 'additive', -2, undefined, 1),
   },
-  {
+  ...GLYPH_ELEMENTS.map((el): Omit<Emitter, 'colorOverLifetime'> => ({
     // Candle flames: two tongues of the generated fire clip per candle, each on its own frame, size and lean, on the
-    // element's ramp; they flicker, and gutter out a little apart.
-    id: 'flame', sub: true, anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 14, bursts: [{ time: 0, count: 2 }],
-    lifetime: [CANDLE_LIFE - 0.14, CANDLE_LIFE], size: [0.28, 0.5], rotation: [-9, 9], shape: { type: 'sphere', radius: 0.05 }, space: 'world',
+    // element's flame ramp (warm, never dark, at the edges); they flicker and gutter out a little apart.
+    id: `flame_${el}`, sub: true, anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 14, bursts: [{ time: 0, count: 2 }],
+    lifetime: [CANDLE_LIFE - 0.14, CANDLE_LIFE], size: [0.26, 0.52], rotation: [-10, 10], shape: { type: 'sphere', radius: 0.06 }, space: 'world',
     sizeOverLifetime: [[0, 0.2], [0.04, 1.1], [0.08, 1], [0.3, 1.06], [0.55, 0.94], [0.8, 1.04], [0.94, 0.9], [1, 0.15]],
     textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 63] },
-    render: { mode: 'billboard', texture: FLAME, blend: 'alpha', intensity: 1.1, material: 'candle' },
-  },
+    render: { mode: 'billboard', texture: FLAME, blend: 'alpha', intensity: 1.1, material: `flame_${el}` },
+  })),
   // ---- secondaries ----
   {
     // Nature: a few leaves lifted off the circle, tumbling up and drifting back down.
@@ -246,9 +230,9 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   },
   // ---- carriers (hidden): light each candle in turn, then snuff it ----
   ...CANDLES.flatMap((_, k) => [
-    seed(`seed_pool${k}`, LIGHT0 + k * LIGHT_STEP - CARRY_S, k, 0.01, ['pool']),
-    seed(`seed_flame${k}`, LIGHT0 + k * LIGHT_STEP - CARRY_S, k, FLAME_Y, ['flame']),
-    seed(`seed_snuff${k}`, SNUFF0 + k * SNUFF_STEP - CARRY_S + 0.05, k, FLAME_Y + 0.12, ['snuff']),
+    seed(`seed_pool${k}`, LIGHT0 + JIT[k]! - CARRY_S, k, 0.01, ['pool']),
+    seed(`seed_flame${k}`, LIGHT0 + JIT[k]! - CARRY_S, k, FLAME_Y, ['flame_fire', 'flame_nature']),
+    seed(`seed_snuff${k}`, SNUFF0 + JIT[k]! - CARRY_S + 0.05, k, FLAME_Y + 0.12, ['snuff']),
   ]),
 ];
 
@@ -257,9 +241,8 @@ const COLORS: Record<string, Gradient> = {
   veins_a: white([0, 0], [0.12, 0.8], [0.3, 0.5], [0.5, 0.85], [0.72, 0.45], [0.88, 0.6], [1, 0]),
   veins_b: white([0, 0], [0.15, 0.5], [0.35, 0.8], [0.55, 0.4], [0.75, 0.7], [1, 0]),
   dust: white([0, 0], [0.15, 0.24], [0.55, 0.16], [1, 0]),
-  incense: white([0, 0], [0.2, 0.26], [0.6, 0.2], [1, 0]),
-  snuff: white([0, 0], [0.12, 0.34], [0.5, 0.26], [1, 0]),
-  flame: white([0, 0], [0.03, 1], [0.2, 0.9], [0.4, 1], [0.6, 0.88], [0.8, 0.98], [0.95, 0.85], [1, 0]),
+  incense: white([0, 0], [0.2, 0.34], [0.6, 0.26], [1, 0]),
+  snuff: white([0, 0], [0.12, 0.5], [0.5, 0.4], [1, 0]),
   haze: white([0, 0], [0.2, 0.7], [0.8, 0.7], [1, 0]),
 };
 const colorOf = (id: string): Gradient => ELEMENTS.fire![id] ?? COLORS[id] ?? none;
@@ -267,20 +250,26 @@ const colorOf = (id: string): Gradient => ELEMENTS.fire![id] ?? COLORS[id] ?? no
 /** Clip brightness -> glyph light: the clip's filled disc (luma ~0.4) sinks to a dim ember/moss glow, its lines (~0.8)
  * burn mid-bright, the densest knots and the centre go near white. Muted (defensive). */
 const GLYPH_RAMP: Record<string, Gradient> = {
-  fire: g([0, '#000000', 1], [0.3, '#100302', 1], [0.45, '#300c05', 1], [0.6, '#6a260e', 1], [0.78, '#b8561e', 1], [0.9, '#e49a56', 1], [1, '#fff0d8', 1]),
-  nature: g([0, '#000000', 1], [0.3, '#030a03', 1], [0.45, '#0e2a10', 1], [0.6, '#285822', 1], [0.78, '#5a9a40', 1], [0.9, '#a8d486', 1], [1, '#eefce0', 1]),
+  fire: g([0, '#000000', 1], [0.4, '#0a0201', 1], [0.6, '#2a0a04', 1], [0.78, '#5a1c08', 1], [0.88, '#8a3812', 1], [0.95, '#b8561e', 1], [1, '#e0884a', 1]),
+  nature: g([0, '#000000', 1], [0.4, '#020602', 1], [0.6, '#0a220c', 1], [0.78, '#1e4a1a', 1], [0.88, '#3e7430', 1], [0.95, '#5e9c44', 1], [1, '#94c872', 1]),
 };
 /** The glyph material: lines wobble (uv distortion), then a noise erosion eats into them (threshold `from` -> `to` over
  * age) with a soft burnt edge, so the rings break and burn unevenly. */
 const glyphMaterial = (el: string, from: number, to: number) => ({ nodes: [
   { node: 'flipbook' as const, blend: true }, { node: 'distortion' as const, strength: 0.022, scale: 2.4, scroll: [0.02, -0.03] as [number, number] },
-  { node: 'noise' as const, scale: 1.5, scroll: [0.05, 0.03] as [number, number], octaves: 2 as const, seed: 11 },
+  { node: 'noise' as const, scale: 1.0, scroll: [0.06, 0.04] as [number, number], octaves: 2 as const, seed: 11 },
   { node: 'ramp' as const, input: 'luma' as const, gradient: GLYPH_RAMP[el]! },
   { node: 'dissolve' as const, from, to, edge: 0.3, edgeColor: '#000000' }, { node: 'soft' as const, distance: 0.1 },
 ] });
 
-/** Smoke brightness -> dark soot greys (sky_strike/meteor SOOT): never pale. */
-const SOOT: Gradient = g([0, '#2a2522', 1], [0.45, '#4a423e', 1], [1, '#847a74', 1]);
+/** Flame clip brightness -> flame colour: blackbody (fire) or pale green-white (nature); the faint edges stay warm or
+ * leafy mid tones, never dark, so the flames carry no dark fringe on a light ground. */
+const FLAME_RAMP: Record<string, Gradient> = {
+  fire: g([0, '#b4501c', 1], [0.25, '#d0661e', 1], [0.45, '#e88a2e', 1], [0.6, '#f6b256', 1], [0.75, '#ffd896', 1], [1, '#fff6e2', 1]),
+  nature: g([0, '#5e9a3c', 1], [0.25, '#72b048', 1], [0.45, '#8cc65e', 1], [0.6, '#b0dc84', 1], [0.75, '#d6f0b4', 1], [1, '#f6ffea', 1]),
+};
+/** Smoke brightness -> soot: dark underside, mid body, a lit top (sky_strike/meteor SOOT, a little more contrast). */
+const SOOT: Gradient = g([0, '#1c1816', 1], [0.4, '#3a3330', 1], [0.75, '#6e645e', 1], [1, '#968a82', 1]);
 /** Dust brightness -> brown earth dust (sky_strike/meteor DUST). */
 const DUST: Gradient = g([0, '#16120f', 1], [0.45, '#2c261f', 1], [1, '#564a3e', 1]);
 
@@ -300,11 +289,9 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, v]) => [k, { gradients: v }])),
   materials: {
-    ...Object.fromEntries(GLYPH_ELEMENTS.flatMap((el) => [[`rune_in_${el}`, glyphMaterial(el, 0.9, 0.32)], [`rune_${el}`, glyphMaterial(el, 0.32, 0.46)]])),
+    ...Object.fromEntries(GLYPH_ELEMENTS.flatMap((el) => [[`rune_in_${el}`, glyphMaterial(el, 0.95, 0.42)], [`rune_${el}`, glyphMaterial(el, 0.42, 0.56)]])),
     veins: { nodes: [{ node: 'distortion', strength: 0.01, scale: 1.4, scroll: [0.01, 0.015] }, { node: 'ramp', input: 'luma', gradient: 'element' }] },
-    candle: { nodes: [{ node: 'flipbook', blend: true }, { node: 'distortion', strength: 0.03, scale: 3.5, scroll: [0, -0.4] }, { node: 'ramp', input: 'luma', gradient: 'element' }, { node: 'soft', distance: 0.15 }] },
-    // Ground patch: a soft disc whose uvs are warped by slow noise, so its edge is irregular and soft (no polygon, no holes).
-    scorch: { nodes: [{ node: 'distortion', strength: 0.16, scale: 1.3, scroll: [0.005, 0.008] }] },
+    ...Object.fromEntries(GLYPH_ELEMENTS.map((el) => [`flame_${el}`, { nodes: [{ node: 'flipbook', blend: true }, { node: 'distortion', strength: 0.03, scale: 3.5, scroll: [0, -0.4] }, { node: 'ramp', input: 'luma', gradient: FLAME_RAMP[el]! }, { node: 'soft', distance: 0.15 }] }])),
     soot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
     dust: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: DUST }, { node: 'soft', distance: 0.3 }] },
     haze: { nodes: [{ node: 'soft', distance: 0.3 }, { node: 'refraction', strength: 0.008, scale: 4, scroll: [0, 0.5], source: 'noise' }] },
