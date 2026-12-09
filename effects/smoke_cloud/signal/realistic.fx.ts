@@ -19,11 +19,12 @@ const flat = (color: string, a = 1): Gradient => [{ t: 0, color, a }, { t: 1, co
 
 const COL_A = { file: 'textures/procedural/smoke_column_a.png' } as const;
 const COL_B = { file: 'textures/procedural/smoke_column_b.png' } as const;
+const PLUME = { file: 'textures/procedural/smoke_plume.png' } as const;
 const FLAME = { file: 'textures/flipbooks/k6lite/fire_torch_a_s702.png' } as const;
 
 /** Column brightness -> signal red as a value ramp: near-black maroon-brown cores and undersides, deep brown-red,
  * brick body, warm light tops (the lit side carries most of the hue; low saturation overall). */
-const RED_SMOKE: Gradient = g([[0, '#261009', 1], [0.25, '#401a10', 1], [0.5, '#562419', 1], [0.75, '#86402a', 1], [0.92, '#b06a4c', 1], [1, '#c88a6c', 1]]);
+const RED_SMOKE: Gradient = g([[0, '#261009', 1], [0.25, '#401a10', 1], [0.5, '#5e281a', 1], [0.72, '#96482e', 1], [0.88, '#c47a56', 1], [1, '#dca282', 1]]);
 /** Column brightness -> slate signal smoke: dark blue-grey undersides, mid slate body, light grey tops (never white). */
 const GREY_SMOKE: Gradient = g([[0, '#1a1c20', 1], [0.35, '#363940', 1], [0.7, '#5c6068', 1], [1, '#80848c', 1]]);
 /** Flame brightness -> desaturated blackbody: soot edge, deep red, orange, pale yellow, white-yellow core. */
@@ -31,10 +32,10 @@ const BLACKBODY: Gradient = g([[0, '#2a1a14', 1], [0.12, '#5a2412', 1], [0.28, '
 
 // Timing (s).
 const T_POP = 0.3;
-const T_POUR_END = 2.6;
+const T_POUR_END = 3.8;
 /** After the full pour the canister sputters on: thinner, weaker puffs until T_TAPER_END. */
-const T_TAPER_END = 4.2;
-const END = 6.4;
+const T_TAPER_END = 4.8;
+const END = 6.6;
 
 /** Canister: an open olive tin standing on the ground (cone mesh: side surface along +Y from the ground). */
 const CAN = { procedural: 'cone' as const, radiusBottom: 0.075, radiusTop: 0.07, height: 0.24, segments: 10 };
@@ -49,6 +50,8 @@ const look = (el: 'fire' | 'neutral'): Record<string, Gradient> => {
   // Column alpha: in fast, dense while it climbs, thinning out; zero before the clip's last frame.
   const col = w([[0, 0], [0.04, 0], [0.12, 0.92], [0.5, 0.9], [0.72, 0.72], [0.88, 0], [1, 0]]);
   // Taper: the sputtering end of the pour, thinner and weaker, thinning into wisps.
+  // Spill: thin smoke pooling and rolling out low along the ground round the tin.
+  const spill = w([[0, 0], [0.18, 0.5], [0.55, 0.36], [0.92, 0], [1, 0]]);
   const tail = w([[0, 0], [0.04, 0], [0.11, 0.65], [0.5, 0.5], [0.72, 0.3], [0.88, 0], [1, 0]]);
   return {
     stain: g([[0, '#161210', 0], [0.06, '#161210', fire ? 0.6 : 0.4], [0.85, '#1a1614', fire ? 0.55 : 0.35], [1, '#1a1614', 0]]),
@@ -69,9 +72,15 @@ const look = (el: 'fire' | 'neutral'): Record<string, Gradient> => {
       ? g([[0, '#fff8e8', 0], [0.55, '#fff8e8', 0], [0.62, '#fff8e8', 1], [0.8, '#ffd890', 0.9], [1, '#e8903e', 0]])
       : g([[0, '#ffffff', 0], [0.55, '#ffffff', 0], [0.62, '#ffffff', 1], [0.8, '#e8ecf4', 0.9], [1, '#a8b0bc', 0]]),
     flame: only(fire, w([[0, 0], [0.25, 0], [0.35, 0.95], [0.7, 0.85], [1, 0]])),
+    // Sparks stay hidden until they clear the rim: a stretched streak trails behind its head, so at birth it reached
+    // down into the ground under the tin.
     sparks: fire
-      ? g([[0, '#fff2c8', 1], [0.15, '#ffb23a', 1], [0.55, '#c0461a', 0.95], [1, '#5a1a0c', 0]])
-      : g([[0, '#ffffff', 1], [0.2, '#dcdce0', 1], [0.6, '#7a7a84', 0.9], [1, '#3a3a40', 0]]),
+      ? g([[0, '#fff2c8', 0], [0.14, '#fff2c8', 0], [0.2, '#ffd890', 1], [0.35, '#ffb23a', 1], [0.65, '#c0461a', 0.95], [1, '#5a1a0c', 0]])
+      : g([[0, '#ffffff', 0], [0.14, '#ffffff', 0], [0.2, '#ffffff', 1], [0.4, '#dcdce0', 1], [0.7, '#7a7a84', 0.9], [1, '#3a3a40', 0]]),
+    spill_rl: only(fire, spill),
+    spill_rr: only(fire, spill),
+    spill_gl: only(!fire, spill),
+    spill_gr: only(!fire, spill),
     haze: w([[0, 0], [0.15, 0.8], [0.8, 0.7], [1, 0]]),
   };
 };
@@ -93,6 +102,16 @@ const tail = (id: string, tex: typeof COL_A, material: string, rate: number): Em
   ...column(id, tex, material, rate, 1, 0.1), phase: 'linger', maxParticles: 10, lifetime: [2.4, 2.8], size: [0.75, 1.0],
   velocity: [0.24, 0.95, 0.02], noise: { strength: 0.14, frequency: 0.6, scrollSpeed: 0.4, octaves: 2 },
 });
+/** Spill: low plume puffs rolling out along the ground to one side of the tin (dir -1 or 1), stretched along their
+ * sideways drift so they stay flat and low, lifting a little and thinning out. */
+const spill = (id: string, material: string, dir: number): Emitter => ({
+  id, phase: 'hold', anchor: 'source', loop: true, maxParticles: 6,
+  lifetime: [1.3, 1.6], speed: 0, size: [0.36, 0.46], rate: 1.7, bursts: [{ time: 0.1, count: 1 }],
+  shape: { type: 'point' }, space: 'world', velocity: [dir * 0.4, 0.3, dir * 0.08], gravity: 0.3, rotation: [-8, 8],
+  colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.5, 1.1], [1, 1.5]],
+  textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
+  render: { mode: 'stretched', stretch: 0.6, texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
+});
 const emitters: Emitter[] = [
   {
     // Soot stain: the ground darkens round the canister where the flare drips and scorches (noise-eroded, no disc).
@@ -101,6 +120,10 @@ const emitters: Emitter[] = [
     colorOverLifetime: [], sizeOverLifetime: [[0, 0.5], [0.15, 0.7], [0.6, 1], [1, 1.05]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'stain', order: -2 },
   },
+  spill('spill_rl', 'red_spill', -1),
+  spill('spill_rr', 'red_spill', 1),
+  spill('spill_gl', 'grey_spill', -1),
+  spill('spill_gr', 'grey_spill', 1),
   // Column, back to front: a and b sprites mixed (each element has its own ramp).
   column('col_ra', COL_A, 'red', 2.6, 1, 0),
   column('col_ga', COL_A, 'grey', 2.6, 1, 0),
@@ -187,6 +210,8 @@ export default defineEffect({
   materials: {
     red: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: RED_SMOKE }, { node: 'soft', distance: 0.3 }] },
     grey: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: GREY_SMOKE }, { node: 'soft', distance: 0.3 }] },
+    red_spill: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: RED_SMOKE }, { node: 'soft', distance: 0.3 }] },
+    grey_spill: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: GREY_SMOKE }, { node: 'soft', distance: 0.3 }] },
     flame: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: BLACKBODY }, { node: 'soft', distance: 0.1 }] },
     rim: { nodes: [{ node: 'fresnel', power: 2.5, bias: 0 }] },
     stain: { nodes: [
