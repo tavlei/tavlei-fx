@@ -104,12 +104,12 @@ const flames: Emitter = {
 };
 
 /** Fumes: thin dark columns curling off the crust. Each spot alternates atlas a / b. */
-const FUME_SPOTS: [x: number, dz: number, rate: number][] = [[-1.2, 0.05, 0.32], [-0.62, -0.06, 0.41], [-0.05, 0.04, 0.28], [0.42, -0.03, 0.37], [0.88, 0.06, 0.3], [1.3, -0.02, 0.36]];
+const FUME_SPOTS: [x: number, dz: number, rate: number][] = [[-1.2, 0.05, 0.66], [-0.62, -0.06, 0.77], [-0.05, 0.04, 0.58], [0.42, -0.03, 0.81], [0.88, 0.06, 0.62], [1.3, -0.02, 0.72]];
 const FUME_V: [number, number, number] = [0.1, 0.32, 0.02];
 const FUME_SIZE: Curve = [[0, 0.5], [0.4, 1], [1, 1.45]];
-const FUME_ALPHA: [number, number][] = [[0, 0], [0.18, 0.42], [0.6, 0.34], [0.88, 0.14], [1, 0]];
+const FUME_ALPHA: [number, number][] = [[0, 0], [0.2, 0.22], [0.6, 0.18], [0.88, 0.07], [1, 0]];
 const fume = (id: string, tex: { file: string }, life: [number, number], sizeCurve: Curve, alpha: [number, number][], startFrame = 0, cycles = 1): Emitter => ({
-  id, sub: true, anchor: 'source', loop: false, maxParticles: 10, lifetime: life, speed: [0, 0.04], size: [0.85, 1.15],
+  id, sub: true, anchor: 'source', loop: false, maxParticles: 16, lifetime: life, speed: [0, 0.04], size: [0.85, 1.15],
   rotation: [-8, 8], rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.06 }, space: 'world',
   velocity: FUME_V, noise: { strength: 0.04, frequency: 0.5, scrollSpeed: 0.3, octaves: 1 },
   colorOverLifetime: white(alpha), sizeOverLifetime: sizeCurve,
@@ -132,15 +132,17 @@ const tail = (c: [number, number][], f: number, norm: boolean): [number, number]
 };
 const fumes: Emitter[] = FUME_SPOTS.flatMap(([x, dz, rate], k) => {
   const tex = k % 2 ? COL_B : COL_A;
-  const base = fume(`fume_${k}`, tex, FUME_LIFE, FUME_SIZE, FUME_ALPHA);
+  // Each spot has its own lifetime and rate, so their puffs never fall into step.
+  const LIFE: [number, number] = [FUME_LIFE[0] - 0.2 + 0.23 * (k % 4), FUME_LIFE[1] - 0.2 + 0.23 * (k % 4)];
+  const base = fume(`fume_${k}`, tex, LIFE, FUME_SIZE, FUME_ALPHA);
   // Prewarm: puffs at the steady-state ages (one per 1 / rate s) placed at time 0 where they would be, mid-clip.
-  const life = (FUME_LIFE[0] + FUME_LIFE[1]) / 2;
-  const ages = Array.from({ length: Math.floor(life * rate + 0.5) }, (_, j) => (j + 0.3 + 0.2 * (k % 3)) / rate).filter((a) => a < life - 0.3);
+  const life = (LIFE[0] + LIFE[1]) / 2;
+  const ages = Array.from({ length: Math.floor(life * rate + 0.5) }, (_, j) => (j + 0.15 + 0.13 * k) / rate).filter((a) => a < life - 0.3);
   const pre = ages.flatMap((a, j): Emitter[] => {
     const f = a / life;
     const c = curveAt(FUME_SIZE, f);
     const id = `fume_${k}_pre${j}`;
-    const sub = fume(id + '_p', j % 2 ? (k % 2 ? COL_A : COL_B) : tex, [FUME_LIFE[0] - a, FUME_LIFE[1] - a], tail(FUME_SIZE, f, true), tail(FUME_ALPHA, f, false), Math.floor(52 * f), 1 - f);
+    const sub = fume(id + '_p', j % 2 ? (k % 2 ? COL_A : COL_B) : tex, [LIFE[0] - a, LIFE[1] - a], tail(FUME_SIZE, f, true), tail(FUME_ALPHA, f, false), Math.floor(52 * f), 1 - f);
     sub.size = [0.85 * c, 1.15 * c];
     return [hop(id, [sub.id], [x + FUME_V[0] * a, GROUND + FUME_V[1] * a, mid(x) + dz + FUME_V[2] * a], { times: [0], once: true }), sub];
   });
@@ -150,25 +152,37 @@ const fumes: Emitter[] = FUME_SPOTS.flatMap(([x, dz, rate], k) => {
 /** Underlight: the foot of each fume lit from below by the lava, warm plume shapes added over the soot that cool to
  * nothing within about half a metre (the lit tops stay the plume's own). */
 const fumeUnder: Emitter = {
-  ...fume('fume_under', COL_A, [1.2, 1.5], [[0, 0.5], [1, 0.95]], [[0, 0], [0.2, 0.6], [0.55, 0.3], [1, 0]]),
-  maxParticles: 12, noise: undefined,
+  ...fume('fume_under', COL_A, [1.2, 1.5], [[0, 0.5], [1, 0.95]], [[0, 0], [0.2, 0.32], [0.55, 0.16], [1, 0]]),
+  maxParticles: 24, noise: undefined,
   render: { mode: 'billboard', texture: COL_A, blend: 'additive', intensity: 1, material: 'underlit', order: 0 },
 };
 
-/** Flow streaks: bright yellow-white threads of melt drawn out along the current in the open channels (under the crust). */
-const slope = (x: number) => 0.17 * 1.7 * Math.cos(x * 1.7 + 0.4);
+/** Hot channels: one near-white thread of melt meandering down the middle of the stream, and a second, dimmer one along
+ * part of it, drawn over the crust as additive streaks that run downstream; spots are close enough that the streaks
+ * join into a continuous line. Each channel wanders around the stream's centre line by its own `wob`. */
 const STREAK_V = 0.42;
-const streaks: Emitter[] = XS.slice(0, -1).flatMap((x0, k) => {
-  const x = x0 + 0.15;
-  const n = Math.hypot(1, slope(x));
-  const sub: Emitter = {
-    id: `streak_${k}`, sub: true, anchor: 'source', loop: false, maxParticles: 8, lifetime: [0.9, 1.4], speed: 0,
-    size: [0.05, 0.085], rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.12 }, space: 'world',
-    velocity: [STREAK_V / n, 0, (STREAK_V * slope(x)) / n],
-    colorOverLifetime: g([[0, '#fff2c8', 0], [0.2, '#fff2c8', 0.75], [0.6, '#ffc070', 0.55], [1, '#e06a20', 0]]),
-    render: { mode: 'stretched', stretch: 0.9, texture: 'streak', blend: 'additive', intensity: 1, order: -2 },
-  };
-  return [hop(`streaks_${k}`, [sub.id], at(x, 0, 0.012), { rate: 2.4 + 0.6 * (k % 3), times: [0, 0.1 * k] }), sub];
+type Channel = { id: string; x0: number; x1: number; wob: (x: number) => number; rate: number; size: [number, number]; color: Gradient };
+const CHANNELS: Channel[] = [
+  { id: 'hot', x0: -1.6, x1: 1.45, wob: (x) => 0.05 * Math.sin(x * 3.1 + 0.7) + 0.035 * Math.sin(x * 7.3 + 2), rate: 7, size: [0.09, 0.19],
+    color: g([[0, '#fff6e0', 0], [0.15, '#fff2d0', 0.6], [0.5, '#ffd690', 0.48], [0.8, '#f89848', 0.28], [1, '#d85a1c', 0]]) },
+  { id: 'warm', x0: -0.75, x1: 0.95, wob: (x) => -0.13 + 0.05 * Math.sin(x * 2.3 + 2.1), rate: 4.5, size: [0.08, 0.14],
+    color: g([[0, '#ffe0a8', 0], [0.2, '#ffc878', 0.45], [0.6, '#f08a3a', 0.3], [1, '#c8501a', 0]]) },
+];
+const streaks: Emitter[] = CHANNELS.flatMap((c) => {
+  const n = Math.round((c.x1 - c.x0) / 0.22);
+  return Array.from({ length: n + 1 }, (_, k): Emitter[] => {
+    const x = c.x0 + ((c.x1 - c.x0) * k) / n;
+    const h = 0.01;
+    const dzdx = (mid(x + h) + c.wob(x + h) - mid(x - h) - c.wob(x - h)) / (2 * h);
+    const len = Math.hypot(1, dzdx);
+    const sub: Emitter = {
+      id: `${c.id}_${k}`, sub: true, anchor: 'source', loop: false, maxParticles: 10, lifetime: [0.45, 0.65], speed: 0,
+      size: c.size, rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.035 }, space: 'world',
+      velocity: [STREAK_V / len, 0, (STREAK_V * dzdx) / len], colorOverLifetime: c.color,
+      render: { mode: 'stretched', stretch: 0.45, texture: 'streak', blend: 'additive', intensity: 1, order: -1 },
+    };
+    return [hop(`${c.id}_lay${k}`, [sub.id], at(x, c.wob(x), 0.015), { rate: c.rate * (0.45 + 0.75 * (((k * 5) % 7) / 6)), times: [0.03 * k] }), sub];
+  }).flat();
 });
 
 /** Spatter: a gas pocket pops, molten drops arc up, land, cool to dark chips and shrink away. [x, dz, times]. */
@@ -228,7 +242,7 @@ const flicker: [number, number][] = [
 ];
 
 /** Melt brightness by noise: dark red skin, deep red, muted orange, yellow, white-yellow at the hottest (idle: muted). */
-const MELT: Gradient = g([[0, '#4a1406', 1], [0.3, '#962e0c', 1], [0.44, '#d8601a', 1], [0.56, '#f29a3a', 1], [0.67, '#ffcf80', 1], [0.78, '#fff0c8', 1], [1, '#fffaf0', 1]]);
+const MELT: Gradient = g([[0, '#2a0804', 1], [0.35, '#661806', 1], [0.5, '#a0300c', 1], [0.62, '#cc5016', 1], [0.75, '#e27a2a', 1], [1, '#eea050', 1]]);
 /** Crust plates: charred near-black with lighter, ash-grey high points. */
 const CRUST_RAMP: Gradient = g([[0, '#120c0a', 1], [0.5, '#2a211e', 1], [0.75, '#3e3430', 1], [1, '#4a403b', 1]]);
 const BLACKBODY: Gradient = g([[0, '#1a0504', 1], [0.3, '#4e1006', 1], [0.48, '#8e220a', 1], [0.6, '#c84212', 1], [0.68, '#ea7a1e', 1], [0.75, '#fbb446', 1], [0.81, '#ffe2a0', 1], [1, '#fff8ec', 1]]);
@@ -257,7 +271,7 @@ export default defineEffect({
       nodes: [
         { node: 'noise', scale: CRUST_SCALE, scroll: [0, FLOW], octaves: 3, seed: 3 },
         { node: 'ramp', input: 'mask', gradient: CRUST_RAMP },
-        { node: 'dissolve', from: 0.5, to: 0.5, edge: 0.07, edgeColor: '#e06a20' },
+        { node: 'dissolve', from: 0.45, to: 0.45, edge: 0.07, edgeColor: '#b8401a' },
       ],
     },
     levee: {
