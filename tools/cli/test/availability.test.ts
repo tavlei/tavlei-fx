@@ -45,3 +45,18 @@ describe('runtime availability', () => {
     expect(!status.ok && status.didYouMean.includes('status/burn')).toBe(false);
   });
 });
+
+it('discovers authored styles and extra palettes without indexing informational neutral', () => {
+  const core = loadCore(repoRoot);
+  const hits = findEffects(core, 'summon tech', { style: 'stylized_realistic' }).hits;
+  expect(hits.map(h => h.key)).toContain('magic_circle/summon:tech:stylized_realistic:basic');
+  expect(showEffect(core, 'slash/claw:ice')).toMatchObject({ ok: true });
+  expect(showEffect(core, 'slash/claw:neutral').ok).toBe(false);
+  expect(showEffect(core, 'telegraph/circle:neutral').ok).toBe(true);
+  expect(showEffect(core, 'telegraph/circle:fire').ok).toBe(true);
+  expect(core.index.cells.filter(c => c.id === 'slash/arc' && c.style === 'toon' && c.element === 'physical')
+    .map(c => c.intensity).sort()).toEqual(['basic', 'damage']);
+  const extra = core.index.cells.find(c => c.key === 'magic_circle/summon:tech:stylized_realistic:basic');
+  expect(extra?.rank).toBeUndefined();
+  expect(extra?.demand).toBeUndefined();
+});
