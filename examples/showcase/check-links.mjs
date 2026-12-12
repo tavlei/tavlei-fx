@@ -54,6 +54,13 @@ try {
   console.log('PASS spotlight search');
   await library.getByRole('searchbox').fill('meteor');
   await library.locator('[data-id="sky_strike/meteor"]').click();
+  await search.fill('Singularity');
+  assert.ok(await library.locator('.launch').isHidden());
+  assert.ok(await library.locator('.variant').isHidden());
+  assert.ok(await library.locator('.replay').isVisible());
+  await search.fill('');
+  assert.ok(await library.locator('.launch').isVisible());
+  assert.equal(await library.locator('.launch').textContent(), 'Play Meteor');
   await library.getByLabel('Element', { exact: true }).selectOption('ice');
   assert.equal(new URL(library.url()).searchParams.get('element'), 'ice');
   await library.reload();

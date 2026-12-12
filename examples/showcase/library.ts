@@ -84,8 +84,16 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
     b.onclick = () => { if (!panel.hidden) setOpen(false); play(p); };
     quick.append(b);
   });
-  const mark = () => list.querySelectorAll('button').forEach(b =>
-    b.classList.toggle('chosen', b.dataset.shot ? b.dataset.shot === current?.shot : b.dataset.id === current?.id));
+  const variant = root.querySelector<HTMLElement>('.variant')!;
+  const mark = () => {
+    let visible = false;
+    list.querySelectorAll('button').forEach(b => {
+      const chosen = !!current && (b.dataset.shot ? b.dataset.shot === current.shot : b.dataset.id === current.id);
+      b.classList.toggle('chosen', chosen);
+      if (chosen) visible = true;
+    });
+    launch.hidden = variant.hidden = !visible;
+  };
   const select = (p: Pick) => {
     play(p);
     if (!panel.hidden && (p.id.startsWith('aura/') || innerWidth <= 850 || innerHeight < 600)) setOpen(false);
@@ -154,14 +162,14 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   return (p: Pick | null) => {
     current = p;
     quick.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(p?.shot === shows[i]!.shot)));
-    clear.hidden = replay.hidden = launch.hidden = !p;
-    root.querySelector<HTMLElement>('.variant')!.hidden = !p;
+    clear.hidden = replay.hidden = !p;
     if (p) {
       look.replaceChildren(...options(registry.styles(p.id)));
       look.value = p.style;
       element.replaceChildren(...options(Object.keys(registry.get(p.id, p.style)!.elements)));
       element.value = p.element;
-      launch.textContent = 'Play ' + title(p.id);
+      const index = p.shot ? shows.findIndex(show => show.shot === p.shot) : -1;
+      launch.textContent = 'Play ' + (index < 0 ? title(p.id) : shotNames[index]);
     }
     mark();
   };
