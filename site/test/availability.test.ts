@@ -43,3 +43,14 @@ it('keeps only authored combinations in pages, routing, synonyms and agent outpu
     expect(text).not.toContain('phrase2');
   }
 });
+
+it('renders extra FXIR palettes and styles with taxonomy synonyms and authored intensity', () => {
+  const data = loadSiteData(join(import.meta.dirname, '../..'));
+  const summon = data.effects.find(e => e.id === 'magic_circle/summon')!;
+  expect(summon.styles).toContainEqual({ name: 'stylized_realistic', elements: ['tech'] });
+  expect(summon.intensities).toContain('basic');
+  const claw = data.effects.find(e => e.id === 'slash/claw')!;
+  expect(claw.elements).toContain('ice');
+  expect(claw.elements).not.toContain('neutral');
+  expect(claw.synonyms.en).toContain('ice');
+});

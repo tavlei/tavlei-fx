@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { load as yamlLoad } from 'js-yaml';
-import { loadCore } from '../../tools/cli/src/core';
+import { loadSiteCatalog } from '../../tools/cli/src/core';
 import { LANGS, type Lang } from './config';
 
 export interface Axis { id: string; name: string; description?: string; flavor?: string; attach?: string[]; lifecycle?: string; phases?: string[]; anatomy?: string[]; }
@@ -29,8 +29,9 @@ const uniq = (xs: string[]) => [...new Set(xs)];
 export function loadSiteData(root: string): SiteData {
   const cat = JSON.parse(readFileSync(resolve(root, 'catalog.json'), 'utf8')) as { cells: Cell[] };
   // Match CLI/MCP before grouping. The JSON catalog includes planned variants and localized synonyms.
-  const available = new Set(loadCore(root).index.cells.map(c => c.key));
-  const authored = cat.cells.filter(c => available.has(c.key));
+  const { keys, extra } = loadSiteCatalog(root);
+  const authored = cat.cells.filter(c => keys.has(c.key));
+  authored.push(...extra);
   const byId = new Map<string, Cell[]>();
   for (const c of authored) (byId.get(c.id) ?? byId.set(c.id, []).get(c.id)!).push(c);
   const effects: Effect[] = [...byId.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, cells]) => {
