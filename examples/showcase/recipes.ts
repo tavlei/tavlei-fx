@@ -74,6 +74,24 @@ export function layerMask(shot: string, bits?: string | null) {
   return bits?.length === count && /^[01]+$/.test(bits) && bits.includes('1') ? bits : '1'.repeat(count);
 }
 
+// Construct the prompt only from local recipe metadata and validated selection bits.
+export function agentPrompt(shot: string, bits?: string) {
+  const match = combos.find(([key]) => key === shot);
+  if (!match) throw Error('Unknown arena combo');
+  const mask = layerMask(shot, bits);
+  const preset = '?show=' + shot + (mask.includes('0') ? '&layers=' + mask : '');
+  const selected = recipes[shot].filter((_, i) => mask[i] === '1');
+  const details = selected.map(l => l.ref + (l.impact ? ' + ' + l.impact : '') + ' (' + l.style + ')');
+  return [
+    'Add the Tavlei FX ' + match[1] + ' combo to my three.js project using exactly these layers — ' + details.join(', ') + '.',
+    'Use the local Tavlei FX checkout and skills/tavlei-fx/SKILL.md. If the checkout is missing, ask for its location.',
+    'From the checkout run npm run --silent arena:combo -- "' + preset + '" - to get the module.',
+    'Use the matching runtime and textures. Reuse my scene and render loop. Keep gameplay logic unchanged.',
+    selected.some(l => l.handle) ? 'Call the returned stop function when the ability ends.' : '',
+    'Keep updating through the fade. Verify playback, replay and texture loading in the browser.',
+  ].filter(Boolean).join(' ');
+}
+
 // Preview and copy use one list of enabled layers and exactly the same placements.
 export function castCombo(fx: Fx, shot: string, bits: string | undefined, flash: () => void) {
   const mask = layerMask(shot, bits);

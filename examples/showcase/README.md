@@ -54,7 +54,7 @@ The generic placement in the arena is a preview, not engine parity approval.
 
 ## Remix a combo
 
-Open a named preset and choose Layers. Toggle individual effects or use Restore all.
+Open a named preset and choose Layers. Use Copy AI prompt to paste a three.js integration request into your coding agent. It includes a local export command and only the active layers. The agent needs access to a Tavlei FX checkout. Toggle individual effects or use Restore all.
 At least one layer stays enabled. Replay, Copy code and Copy preset (Copy link when hosted)
 all use the current selection. For example, `?show=void&layers=101` keeps the black hole and
 shockwave without the ground portal. Bit order follows the layer list. Invalid masks reset to all layers.

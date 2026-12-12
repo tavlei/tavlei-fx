@@ -94,7 +94,10 @@ header em { color:#efc37d; font-style:normal }
 .layer-list label { display:flex; align-items:center; gap:10px; min-height:34px; padding-inline:4px; cursor:pointer }
 .layer-list label:hover { background:#433351 }
 .layer-list input { width:17px; height:17px; margin:0; accent-color:#ffcb78 }
-#layers .restore { width:100% }
+.layer-actions { display:grid; grid-template-columns: 2fr 3fr; gap:5px }
+#layers .layer-actions button { padding:7px 3px; min-height:34px }
+#layers .prompt { color:#1e1321; background:#ffdb92; border-color:#ffe8b3 }
+#layers .prompt:hover { background:#ffebbb }
 #layers .restore:disabled { opacity:.5 }
 @media(max-width:415px) {
   .rail { gap:3px }
@@ -115,7 +118,7 @@ header em { color:#efc37d; font-style:normal }
   #layers { position:fixed; bottom:6px; left:3vw; width:94vw; padding:8px 10px }
   #layers .layer-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:3px 0 }
   #layers .layer-list label { min-height:32px; font-size:12px; gap:4px }
-  #layers .restore { padding:5px }
+  #layers .layer-actions button { padding:5px 2px }
 }
 @media(max-height:500px) {
   #layers { inset:auto auto 5px 3vw; width:min(340px,94vw); max-height:calc(100dvh - 94px) }

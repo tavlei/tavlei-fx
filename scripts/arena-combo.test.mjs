@@ -6,7 +6,7 @@ import { parseCombo } from './parse-combo.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { combos, recipes, castCombo } from '../examples/showcase/recipes.ts';
+import { agentPrompt, combos, recipes, castCombo } from '../examples/showcase/recipes.ts';
 import { generateCombo } from './generate-combo.ts';
 
 function recorder() {
@@ -90,6 +90,11 @@ test('shared URLs and offline queries preserve every nonempty selection', () => 
     const n = recipes[key].length;
     for (let i = 1; i < 2 ** n; i++) {
       const bits = i.toString(2).padStart(n, '0');
+      const prompt = agentPrompt(key, bits);
+      const selection = parseCombo(prompt.match(/"(\?show=[^"]+)"/)[1]);
+      assert.equal(selection.key, key);
+      assert.equal(selection.mask ?? '1'.repeat(n), bits);
+      assert.equal(prompt.includes('returned stop function'), selection.layers.some(layer => layer.handle));
       const query = '?show=' + key + '&layers=' + bits;
       for (const prefix of ['', 'https://example.invalid/play/', 'file:///local.html']) {
         const parsed = parseCombo(prefix + query + '#preview');

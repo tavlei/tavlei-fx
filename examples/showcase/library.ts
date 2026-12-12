@@ -1,4 +1,4 @@
-import { combos, recipes, layerMask } from './recipes';
+import { agentPrompt, combos, recipes, layerMask } from './recipes';
 import { defaultRegistry, type EffectId, type Style, type Element as FxElement } from 'tavlei-fx';
 
 export type Pick = { shot?: string; layers?: string; id: EffectId; style: Style; element: FxElement };
@@ -54,7 +54,10 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
     <section id="layers" aria-label="Combo layers" hidden>
       <div class="library-head">Layers<button class="dismiss" aria-label="Close layers">×</button></div>
       <div class="layer-list"></div>
-      <button class="restore">Restore all</button>
+      <div class="layer-actions">
+        <button class="restore">Restore all</button>
+        <button class="prompt" aria-label="Copy AI prompt" title="Copy instructions for a three.js coding agent"><span role="status">Copy AI prompt</span></button>
+      </div>
     </section>
     <section id="catalog" hidden aria-label="Effect library">
       <div class="library-head"><strong>Effect library</strong><button class="close" aria-label="Close library">×</button></div>
@@ -79,6 +82,26 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   const editor = root.querySelector<HTMLElement>('#layers')!;
   const optionsBox = editor.querySelector<HTMLElement>('.layer-list')!;
   const allLayers = editor.querySelector<HTMLButtonElement>('.restore')!;
+  const promptButton = editor.querySelector<HTMLButtonElement>('.prompt')!;
+  const feedback = promptButton.querySelector('span')!;
+  let timer: number | undefined;
+  const resetPrompt = () => {
+    window.clearTimeout(timer);
+    feedback.textContent = 'Copy AI prompt';
+  };
+  promptButton.onclick = async () => {
+    if (!current?.shot) return;
+    const prompt = agentPrompt(current.shot, current.layers);
+    try {
+      await navigator.clipboard.writeText(prompt);
+      if (!current?.shot || agentPrompt(current.shot, current.layers) !== prompt) return;
+      window.clearTimeout(timer);
+      feedback.textContent = 'Prompt copied';
+      timer = window.setTimeout(resetPrompt, 1800);
+    } catch {
+      window.prompt('Copy this prompt for your coding agent', prompt);
+    }
+  };
   let editing = '';
   const expand = (open: boolean) => {
     editor.hidden = !open;
@@ -96,6 +119,7 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   };
   allLayers.onclick = () => { if (editing) remix(layerMask(editing)); };
   const syncEditor = (p: Pick | null) => {
+    resetPrompt();
     mix.hidden = !p?.shot;
     if (!p?.shot) { expand(false); editing = ''; return; }
     const shot = p.shot;
