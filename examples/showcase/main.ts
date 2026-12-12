@@ -86,7 +86,7 @@ async function main(): Promise<void> {
     },
     {
       name: 'beam', label: 'Holy beam', code: "fx.play('beam/pillar:holy', { from, to })",
-      run: () => fx.play('beam/pillar:holy', { from: hand(), to: at(enemy, 0, 0) }),
+      run: () => fx.play('beam/pillar:holy', { from: hand(), to: at(enemy, 0, 0.025) }),
     },
     {
       name: 'slash', label: 'Sword slash', code: "fx.play('slash/arc', { from, to })",
