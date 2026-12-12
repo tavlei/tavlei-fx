@@ -1,3 +1,4 @@
+import { showFallback } from './fallback';
 import { createCues } from './cues';
 import { castCombo } from './recipes';
 import { shows, shotNames, highlights, key, mountLibrary, readPick, registry, title, type Pick } from './library';
@@ -28,10 +29,17 @@ async function main(): Promise<void> {
   if (capture) document.body.classList.add('capture');
 
   // 1. Any three.js renderer works: the classic WebGLRenderer (GLSL) or WebGPURenderer (TSL).
-  const renderer: FxRenderer =
-    params.get('renderer') === 'webgpu'
+  let renderer: FxRenderer;
+  try {
+    renderer = params.get('renderer') === 'webgpu'
       ? await createRenderer(canvas)
       : new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: !!capture });
+  } catch (error) {
+    if (capture) throw error;
+    console.error(error);
+    showFallback(readPick(params));
+    return;
+  }
   if (renderer instanceof THREE.WebGLRenderer) {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;

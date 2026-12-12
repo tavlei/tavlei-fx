@@ -131,3 +131,14 @@ header em { color:#efc37d; font-style:normal }
   #layers { inset:auto auto 5px 3vw; width:min(340px,94vw); max-height:calc(100dvh - 94px) }
 }
 @media(max-width:375px) { .cue { top:113px } }
+
+.fallback { height:100%; overflow:auto; padding:clamp(16px,5vw,64px); font-size:16px }
+.fallback > div { max-width:620px; margin:auto }
+.fallback strong { color:#ffdb92; font:22px Georgia,serif }
+.fallback h1 { margin-bottom:0; line-height:1.1 }
+.fallback h2 { font-size:21px; margin-top:32px }
+.fallback p { color:#d5cde5 }
+.fallback button { border:0; border-radius:6px; background:#ffdb92; color:#1e1321; padding:12px 24px }
+.fallback label { display:block; margin-top:16px }
+.fallback select, .fallback textarea { display:block; width:100%; margin-top:6px; padding:10px; font:inherit; border:1px solid #827695; border-radius:6px; background:#201c35; color:white }
+.fallback textarea { resize:vertical; overflow-wrap:anywhere; user-select:text }

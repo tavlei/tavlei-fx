@@ -87,3 +87,5 @@ node examples/showcase/check-agent.mjs
 ```
 
 The first browser check covers the welcome page, replay and remix controls. The second covers keyboard navigation, copying the starter command and AI prompt, and the clipboard fallback. For a built standalone project, see [the production preview checks](../../README.md#start-a-standalone-threejs-demo).
+
+If the renderer cannot start, the arena offers Retry and selectable text for a starter command and coding agent prompt. Shared combo links preserve the chosen layers. Run `node examples/showcase/check-fallback.mjs` after the offline build to test this path in Chromium with WebGL disabled.
