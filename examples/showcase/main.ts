@@ -120,8 +120,10 @@ async function main(): Promise<void> {
 
   const codeEl = document.getElementById('code')!;
   const ui = document.getElementById('ui')!;
-  const spell = params.get('spell');
-  const shared = spell === 'fireball' || spell === 'frost' ? spell : null;
+  // A fresh tab can replay one-shots. Toggle actions depend on local state.
+  const shareable = new Set(['fireball', 'frost', 'beam', 'slash', 'coin', 'storm']);
+  const spell = params.get('spell') ?? '';
+  const shared = shareable.has(spell) ? spell : null;
   let auto = !capture && !shared;
   const copy = document.createElement('button');
   copy.textContent = 'Copy link';
@@ -129,7 +131,7 @@ async function main(): Promise<void> {
   const spellUrl = (name: string) => {
     const url = new URL(location.pathname, location.href);
     if (params.get('renderer') === 'webgpu') url.searchParams.set('renderer', 'webgpu');
-    if (name === 'fireball' || name === 'frost') url.searchParams.set('spell', name);
+    if (shareable.has(name)) url.searchParams.set('spell', name);
     return url;
   };
   copy.onclick = async () => {
@@ -154,7 +156,7 @@ async function main(): Promise<void> {
     if (name === 'frost' || name === 'fireball') stage.castOrb(name === 'frost', hand(), chest());
     if (name === 'fireball' || name === 'frost') stage.flash(hero.position.x, name === 'frost' ? '#62d8ff' : '#ff8723', 10);
     a.run();
-    copy.hidden = name !== 'fireball' && name !== 'frost';
+    copy.hidden = !shareable.has(name);
     copy.dataset.spell = name;
     copy.textContent = 'Copy link';
     copyCode.textContent = 'Copy code';

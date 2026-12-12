@@ -31,7 +31,8 @@ frame.
 
 ## Share a spell
 
-Select Fireball or Frost orb and press Copy link. The recipient sees the selected spell once with autoplay off.
+Select Fireball, Frost orb, Holy beam, Sword slash, Coin pickup or Thunderbolt and press Copy link.
+Shield and torches are local toggles. The recipient sees the selected spell once with autoplay off.
 Copy code copies the displayed API example. Slow motion runs the scene at quarter speed locally.
 From the repository root, after building the web package and installing Playwright Chromium, run
 `node examples/showcase/check-links.mjs` to exercise sharing in a second tab at two viewport sizes.

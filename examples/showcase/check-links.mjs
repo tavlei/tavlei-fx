@@ -47,6 +47,30 @@ try {
     await page.mouse.up();
     await page.mouse.dblclick(165, 250);
     await page.waitForFunction(() => window.__hits >= 2);
+    const replay = await context.newPage();
+    await replay.setViewportSize({ width, height });
+    for (const [key, id, code] of [
+      ['3', 'beam', 'beam/pillar:holy'], ['4', 'slash', 'slash/arc'],
+      ['6', 'coin', 'pickup/coin'], ['8', 'storm', 'sky_strike/lightning_strike'],
+    ]) {
+      await page.bringToFront();
+      await page.keyboard.press(key);
+      assert.equal(page.url(), base + '?spell=' + id);
+      await page.getByText('Copy link', { exact: true }).click();
+      const url = await page.evaluate(() => navigator.clipboard.readText());
+      assert.equal(url, page.url());
+      await replay.goto(url);
+      await replay.waitForFunction(() => window.__ready);
+      assert.ok((await replay.locator('#code').textContent()).includes(code));
+      assert.equal(await replay.locator('#ui button.on').count(), 0);
+      console.log('PASS', id, width, height);
+    }
+    await replay.close();
+    for (const key of ['5', '7']) {
+      await page.keyboard.press(key);
+      assert.equal(page.url(), base);
+      assert.ok(await page.getByText('Copy link', { exact: true }).isHidden());
+    }
     assert.deepEqual(errors, []);
     await page.close();
   }
