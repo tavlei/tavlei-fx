@@ -36,3 +36,15 @@ Shield and torches are local toggles. The recipient sees the selected spell once
 Copy code copies the displayed API example. Slow motion runs the scene at quarter speed locally.
 From the repository root, after building the web package and installing Playwright Chromium, run
 `node examples/showcase/check-links.mjs` to exercise sharing in a second tab at two viewport sizes.
+
+## Effect library
+
+Open Effects to browse the installed registry by name, category, style and element. Pick a row to play it.
+Replay restarts the selection, Stop clears the temporary preview. The four named presets layer multiple
+effects and use close-up cameras. Drag to return to the manual camera. Examples:
+
+- `?show=wings` (Phoenix), `?show=meteor`, `?show=void`, `?show=frost`
+- `?fx=sky_strike/meteor&style=realistic&element=ice`
+
+The library includes alternate palettes from the runtime, including neutral previews.
+The generic placement in the arena is a preview, not engine parity approval.

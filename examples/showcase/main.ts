@@ -1,9 +1,10 @@
+import { shows, shotNames, highlights, key, mountLibrary, readPick, registry, title, type Pick } from './library';
 import { createSky } from './sky';
 import { buildStage } from './stage';
 import { createActors } from './actors';
 import { initHud } from './hud';
 import * as THREE from 'three';
-import { createFx, createRenderer, type FxLoop, type FxRenderer } from 'tavlei-fx';
+import { texturesReady, createFx, createRenderer, type EffectId, type FxLoop, type FxRenderer } from 'tavlei-fx';
 
 declare global {
   interface Window {
@@ -124,7 +125,8 @@ async function main(): Promise<void> {
   const shareable = new Set(['fireball', 'frost', 'beam', 'slash', 'coin', 'storm']);
   const spell = params.get('spell') ?? '';
   const shared = shareable.has(spell) ? spell : null;
-  let auto = !capture && !shared;
+  const linked = readPick(params);
+  let auto = !capture && !shared && !linked;
   const notice = document.createElement('div');
   notice.className = 'copy-notice';
   notice.setAttribute('role', 'status');
@@ -140,7 +142,8 @@ async function main(): Promise<void> {
   const spellUrl = (name: string) => {
     const url = new URL(location.pathname, location.href);
     if (params.get('renderer') === 'webgpu') url.searchParams.set('renderer', 'webgpu');
-    if (shareable.has(name)) url.searchParams.set('spell', name);
+    if (active) new URLSearchParams(key(active)).forEach((value, k) => url.searchParams.set(k, value));
+    else if (shareable.has(name)) url.searchParams.set('spell', name);
     return url;
   };
   copy.onclick = async () => {
@@ -161,6 +164,7 @@ async function main(): Promise<void> {
   const cast = (name: string): void => {
     const a = actions.find((x) => x.name === name);
     if (!a) throw new Error(`no action "${name}": ${actions.map((x) => x.name).join(', ')}`);
+    if (active) reset();
     actors.cast(name);
     if (name === 'frost' || name === 'fireball') stage.castOrb(name === 'frost', hand(), chest());
     if (name === 'fireball' || name === 'frost') stage.flash(hero.position.x, name === 'frost' ? '#62d8ff' : '#ff8723', 10);
@@ -199,13 +203,135 @@ async function main(): Promise<void> {
   ui.append(copy, copyCode, slow);
   let autoT = 0;
   let autoI = 0;
-  const autoOrder = ['fireball', 'storm', 'frost', 'slash', 'coin', 'shield', 'beam'];
+  const autoOrder = ['fireball', 'storm', 'frost', 'slash', 'coin', 'beam'];
   const autoBtn = document.createElement('button');
   autoBtn.innerHTML = '<kbd>A</kbd>Autoplay';
   autoBtn.onclick = () => (auto = !auto);
   ui.append(autoBtn);
   initHud(notice);
+  // The wide camera stays untouched for ordinary library previews and custom recordings.
+  const home = camera.position.clone();
+  const homeRotation = camera.quaternion.clone();
+  let shotTime = 0;
+  let shot = '';
+  const restYaw = hero.rotation.y;
+  function focusShot(dt: number) {
+    if (!shot || cam) return;
+    shotTime += dt;
+    const drift = Math.min(1, shotTime / 3);
+    const x = shot === 'wings' ? hero.position.x : 0;
+    const y = shot === 'wings' ? .88 : shot === 'void' ? 1.14 : .55;
+    const z = shot === 'wings' ? 4.1 : shot === 'void' ? 4.65 : 5.1;
+    const portrait = Math.max(1, Math.min(1.48, .85 / camera.aspect));
+    camera.position.set(x + (drift - .5) * .86, y + (shot === 'frost' ? 2.85 : 1.04), z * portrait - .4 * drift);
+    camera.lookAt(x, y, 0);
+    camera.zoom = Math.min(1, camera.aspect / .8);
+    camera.updateProjectionMatrix();
+  }
+  function releaseShot() {
+    if (!shot) return;
+    hero.rotation.y = restYaw;
+    shot = '';
+    if (cam) return;
+    camera.position.copy(home);
+    camera.quaternion.copy(homeRotation);
+    camera.zoom = capture ? 1 : Math.min(1, camera.aspect / 1.24);
+    camera.updateProjectionMatrix();
+  }
+  let active: Pick | null = null;
+  let preview: ReturnType<typeof createFx> | undefined;
+  let ready = false;
+  const reset = () => {
+    preview?.dispose();
+    releaseShot();
+    preview = undefined;
+    ready = false;
+    active = null;
+    showSelection(null);
+  };
+  function previewEffect(p: Pick, manual = true) {
+    if (manual) auto = false;
+    reset();
+    active = p;
+    const def = registry.get(p.id, p.style)!;
+    const role = def.taxonomy.role;
+    const attach = def.taxonomy.attach[0];
+    const travel = attach === 'from_to' || attach === 'direction' || attach === 'weapon';
+    const target = ['sky_strike', 'impact', 'impact_surface', 'death', 'status'].includes(role);
+    const caster = attach === 'caster' || attach === 'unit' || role === 'aura';
+    const height = p.id === 'vortex/black_hole' ? 1.4 :
+      ['impact', 'aura', 'status', 'pickup', 'world_ui', 'cast'].includes(role) ? 0.9 : 0.025;
+    const pos: Vec3 = p.shot === 'meteor' || p.shot === 'frost' ? [0,.025,0] : target ? at(enemy, 0, height) : caster ? at(hero, 0, height) : [0, height, 0];
+    const ref = `${p.id}:${p.element}` as const;
+    const loop = def.taxonomy.lifecycle === 'loop' && !travel;
+    const args = travel ? { from: hand(), to: role === 'beam' ? at(enemy, 0, 0.025) : chest() } : { at: pos };
+    const instance = createFx({ scene, renderer, camera, registry });
+    preview = instance;
+    if (!p.shot) instance.shakeCamera = camera;
+    let secondary = '';
+    const fxAt = (id: EffectId, at: Vec3, sustained = false) => {
+      if (sustained) instance.loop(id, at, { style: 'realistic' });
+      else instance.play(id, { at, style: 'realistic' });
+      const coords = '[' + at.join(', ') + ']';
+      secondary += sustained ? `\nfx.loop('${id}', ${coords}, { style: 'realistic' })`
+        : `\nfx.play('${id}', { at: ${coords}, style: 'realistic' })`;
+    };
+    shot = p.shot ?? '';
+    shotTime = 0;
+    if (shot) focusShot(0);
+    if (shot === 'wings') {
+      hero.rotation.y = .12;
+      instance.loop('aura/wings:fire', at(hero, 0, .66), { style: 'toon' });
+      secondary += "\nfx.loop('aura/wings:fire', [" + hero.position.x + ", .66, 0], { style: 'toon' })";
+      fxAt('magic_circle/ritual', at(hero, 0, .025));
+      fxAt('aura/runes', at(hero, 0, .5), true);
+    } else if (shot === 'void') {
+      fxAt('portal/ground', [0,.025,0], true);
+      fxAt('nova/shockwave', [0,1.4,0]);
+    } else if (shot === 'frost') {
+      fxAt('weather/snow', [0,.02,0], true);
+      fxAt('aoe/eruption', [0,.05,0]);
+      fxAt('nova/ring', [0,.1,0]);
+    } else if (shot === 'meteor') {
+      fxAt('magic_circle/seal', [0,.025,0]);
+    }
+    if (loop) instance.loop(ref, pos, { style: p.style });
+    else instance.play(ref, { ...args, style: p.style }).onHit(() => {
+      if (p.shot === 'meteor') {
+        instance.play('explosion/large', { at: [0,.45,0], style: 'realistic' });
+        stage.flash(0, '#ff7516', 24);
+      } else if (target || travel) impact(p.element === 'ice' ? '#62d8ff' : '#ffae65', 8);
+    });
+    const label = p.shot ? shotNames[shows.findIndex(item => item.shot === p.shot)]! : title(p.id);
+    copy.dataset.spell = p.id;
+    copy.dataset.label = label;
+    copy.hidden = false;
+    showSelection(p);
+    codeEl.textContent = loop
+      ? `const loop = fx.loop('${ref}', [${pos.join(', ')}], { style: '${p.style}' })\n// loop.stop()`
+      : `fx.play('${ref}', { ${travel ? 'from, to' : 'at: [' + pos.join(', ') + ']'}, style: '${p.style}' })`;
+    if (p.shot === 'meteor') codeEl.textContent += ".onHit(() => fx.play('explosion/large', { at: [0,.45,0], style: 'realistic' }))";
+    codeEl.textContent += secondary;
+    if (manual && !capture && location.protocol !== 'file:') history.replaceState(history.state, '', spellUrl(p.id));
+    void texturesReady().then(() => {
+      if (preview !== instance) return;
+      ready = true;
+      if (travel || target) actors.cast(p.id);
+    });
+  }
+  const showSelection = capture ? () => {} : mountLibrary(p => previewEffect(p), () => {
+    auto = false;
+    reset();
+    copy.hidden = true;
+    copy.dataset.label = 'Choose an effect';
+    copy.dataset.spell = '';
+    codeEl.textContent = '';
+    if (location.protocol !== 'file:') history.replaceState(history.state, '', spellUrl(''));
+  }, () => { auto = false; });
+  showSelection(null);
+
   addEventListener('keydown', (e) => {
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.ctrlKey || e.metaKey || e.altKey) return;
     const n = Number(e.key);
     if (n >= 1 && n <= actions.length) select(actions[n - 1]!.name);
     if (e.key.toLowerCase() === 'a') auto = !auto;
@@ -216,6 +342,7 @@ async function main(): Promise<void> {
     let drag: { id: number; x: number; y: number } | undefined;
     let yaw = 0, elevation = 0, distance = 1;
     const pose = () => {
+      releaseShot();
       camera.position.set(8.4 * distance * Math.sin(yaw), .85 + distance * (2.45 + elevation), 8.4 * distance * Math.cos(yaw));
       camera.lookAt(0, .85, 0);
     };
@@ -257,17 +384,29 @@ async function main(): Promise<void> {
 
   const frame = (dt: number): void => {
     if (!capture && slow.classList.contains('on')) dt *= 0.25;
-    if (auto) {
+    if (auto && (!active || ready)) {
       autoT -= dt;
       if (autoT <= 0) {
-        cast(autoOrder[autoI++ % autoOrder.length]!);
-        autoT = 2.2;
+        const i = autoI++ % (highlights.length + autoOrder.length);
+        if (i < highlights.length) {
+          const p = shows[i] ?? highlights[i]!;
+          previewEffect(p, false);
+          autoT = Math.max(2.5, Math.min(5, registry.get(p.id, p.style)!.duration));
+        } else {
+          cast(autoOrder[i - highlights.length]!);
+          autoT = 2.2;
+        }
       }
     }
     autoBtn.classList.toggle('on', auto);
     elapsed += dt;
     actors.update(elapsed, dt);
     stage.update(elapsed, dt, torches.length > 0);
+    if (ready) {
+      focusShot(dt);
+      const steps = Math.max(1, Math.ceil(dt * 30));
+      for (let i = 0; i < steps; i++) preview?.update(dt / steps);
+    }
     fx.update(dt); // required: steps every effect, status, loop and camera shake
     renderer.render(scene, camera);
   };
@@ -275,10 +414,15 @@ async function main(): Promise<void> {
   if (capture) {
     // Deterministic stepping for recordings: the page renders only when told to.
     window.__step = (dt) => frame(dt);
-    if (capture !== 'none') for (const name of capture.split(',')) cast(name);
+    if (linked) {
+      cast('torch');
+      previewEffect(linked);
+      await texturesReady();
+    } else if (capture !== 'none') for (const name of capture.split(',')) cast(name);
   } else {
     cast('torch');
-    if (shared) cast(shared);
+    if (linked) previewEffect(linked);
+    else if (shared) cast(shared);
     const timer = new THREE.Timer();
     timer.connect(document);
     renderer.setAnimationLoop(time => {

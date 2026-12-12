@@ -73,8 +73,7 @@ export function initHud(notice: HTMLElement): void {
   const copy = buttons[spells.length];
   const sync = () => {
     const active = spells.findIndex(([id]) => id === copy.dataset.spell);
-    if (active < 0) return;
-    name.dataset.label = spells[active][1];
+    name.dataset.label = active < 0 ? copy.dataset.label : spells[active][1];
     buttons.slice(0, spells.length).forEach((b, i) => b.classList.toggle('selected', i === active));
   };
   new MutationObserver(sync).observe(copy, { attributes: true, attributeFilter: ['data-spell'] });

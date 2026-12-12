@@ -1,0 +1,151 @@
+import { defaultRegistry, type EffectId, type Style, type Element as FxElement } from 'tavlei-fx';
+
+export type Pick = { shot?: string; id: EffectId; style: Style; element: FxElement };
+export const registry = defaultRegistry();
+const ids = registry.ids();
+const pretty = (s: string) => s.replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
+export const title = (id: string) => pretty(id.split('/')[1]!);
+export function pick(id: string, style = registry.defaultStyle(id), element?: string): Pick | null {
+  const def = style && registry.get(id, style);
+  if (!def) return null;
+  const name = element ?? def.defaultElement;
+  if (!Object.hasOwn(def.elements, name)) return null;
+  return { id: id as EffectId, style: style as Style, element: name as FxElement };
+}
+export function readPick(params: URLSearchParams) {
+  const special = shows.find(item => item.shot === params.get('show'));
+  if (special) return special;
+  return pick(params.get('fx') ?? '', params.get('style') ?? undefined, params.get('element') ?? undefined);
+}
+export function key(p: Pick) {
+  if (p.shot) return 'show=' + p.shot;
+  return new URLSearchParams({ fx: p.id, style: p.style, element: p.element }).toString();
+}
+
+const featured = [
+  'sky_strike/meteor', 'vortex/black_hole', 'aura/wings', 'sky_strike/barrage',
+  'nova/pulse', 'ground_slam/quake', 'vortex/tornado', 'magic_circle/ritual',
+  'explosion/large', 'portal/vertical', 'aoe/eruption', 'sky_strike/lightning_strike',
+];
+export const highlights = featured.map(id => pick(id, 'realistic')!).filter(Boolean);
+
+export const shows: Pick[] = ['meteor', 'void', 'wings', 'frost'].map((shot, i) => ({
+  ...highlights[[0, 1, 2, 4][i]!]!, shot,
+}));
+export const shotNames = ['Meteorfall', 'Singularity', 'Phoenix', 'Ice Nova'];
+
+export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: () => void) {
+  const root = document.createElement('section');
+  root.className = 'library';
+  root.innerHTML = `
+    <div class="rail"><button class="browse" aria-controls="catalog" aria-expanded="false">✦ Effects <b></b></button>
+    <button class="replay" hidden>↻ Replay</button><button class="stop" hidden>Stop</button></div>
+    <section id="catalog" hidden aria-label="Effect library">
+      <div class="library-head"><strong>Effect library</strong><button class="close" aria-label="Close library">×</button></div>
+      <input type="search" aria-label="Search effects" placeholder="Search meteor, wings, fire…">
+      <div class="filters"><select aria-label="Category"></select><select aria-label="Style"></select></div>
+      <div class="results" aria-live="polite"></div><div class="choices"></div>
+      <div class="variant"><select aria-label="Effect style"></select><select aria-label="Element"></select></div>
+      <button class="launch">Play again</button>
+    </section>`;
+  document.querySelector('#hud')!.append(root);
+  const browse = root.querySelector<HTMLButtonElement>('.browse')!;
+  browse.querySelector('b')!.textContent = String(ids.length);
+  const panel = root.querySelector<HTMLElement>('#catalog')!;
+  const search = root.querySelector('input')!;
+  const [role, style, look, element] = Array.from(root.querySelectorAll('select'));
+  const list = root.querySelector<HTMLElement>('.choices')!;
+  const replay = root.querySelector<HTMLButtonElement>('.replay')!;
+  const clear = root.querySelector<HTMLButtonElement>('.stop')!;
+  const launch = root.querySelector<HTMLButtonElement>('.launch')!;
+  let current: Pick | null = null;
+  const setOpen = (open: boolean) => {
+    panel.hidden = !open;
+    browse.setAttribute('aria-expanded', String(open));
+    if (open) { pause(); if (innerWidth > 850) search.focus(); }
+    else browse.focus({ preventScroll: true });
+  };
+  browse.onclick = () => setOpen(panel.hidden);
+  root.querySelector<HTMLButtonElement>('.close')!.onclick = () => setOpen(false);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+  const options = (values: string[]) => values.map(v => new Option(pretty(v), v));
+  role.add(new Option('All categories', ''));
+  role.add(new Option('✦ Featured', '*'));
+  role.append(...options([...new Set(ids.map(id => id.split('/')[0]!))]));
+  style.add(new Option('All styles', ''));
+  style.append(...options([...new Set(ids.flatMap(id => registry.styles(id)))].sort()));
+  const quick = document.createElement('div');
+  quick.className = 'specials';
+  const dock = document.querySelector('.dock')!;
+  dock.prepend(quick);
+  shows.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.textContent = shotNames[i];
+    b.onclick = () => { if (!panel.hidden) setOpen(false); play(p); };
+    quick.append(b);
+  });
+  const mark = () => list.querySelectorAll('button').forEach(b =>
+    b.classList.toggle('chosen', b.dataset.id === current?.id));
+  const select = (p: Pick) => {
+    play(p);
+    if (!panel.hidden && (p.id.startsWith('aura/') || innerWidth <= 850 || innerHeight < 600)) setOpen(false);
+  };
+  function render() {
+    const words = search.value.toLowerCase().trim().split(/\s+/);
+    const matches = [...featured, ...ids.filter(id => !featured.includes(id))].filter(id => {
+      if (role.value === '*' ? !featured.includes(id) : role.value && !id.startsWith(role.value + '/')) return false;
+      const styles = registry.styles(id).filter(s => !style.value || s === style.value);
+      return styles.some(s => Object.keys(registry.get(id, s)!.elements)
+        .some(el => words.every(w => id.includes(w) || el.includes(w))));
+    });
+    root.querySelector('.results')!.textContent = matches.length
+      ? matches.length + (matches.length === 1 ? ' effect' : ' effects') + (!role.value && !search.value && !style.value ? ' · Featured first' : '')
+      : 'No matches. Try a different filter.';
+    const buttons = matches.map(id => {
+      const b = document.createElement('button');
+      b.dataset.id = id;
+      const featuredPick = highlights.find(p => p.id === id);
+      b.textContent = (featuredPick ? '✦ ' : '') + title(id);
+      const sub = document.createElement('small');
+      sub.textContent = pretty(id.split('/')[0]!);
+      b.append(sub);
+      b.onclick = () => {
+        const styles = registry.styles(id);
+        const preferred = style.value || featuredPick?.style || registry.defaultStyle(id)!;
+        const variants = [preferred, ...styles.filter(s => !style.value && s !== preferred)];
+        for (const s of variants) {
+          const def = registry.get(id, s)!;
+          const el = Object.keys(def.elements).find(el => words.every(w => id.includes(w) || el.includes(w)));
+          if (el) return select(pick(id, s, words.every(w => id.includes(w)) ? undefined : el)!);
+        }
+        select(pick(id, preferred)!);
+      };
+      return b;
+    });
+    list.replaceChildren(...buttons);
+    list.scrollTop = 0;
+    mark();
+  }
+  search.oninput = render;
+  search.onkeydown = e => { if (e.key === 'Enter') list.querySelector('button')?.click(); };
+  role.onchange = style.onchange = render;
+  look.onchange = () => { if (current) play(pick(current.id, look.value)!); };
+  element.onchange = () => { if (current) play(pick(current.id, current.style, element.value)!); };
+  replay.onclick = launch.onclick = () => { if (current) select(current); };
+  clear.onclick = stop;
+  render();
+  return (p: Pick | null) => {
+    current = p;
+    quick.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(p?.shot === shows[i]!.shot)));
+    clear.hidden = replay.hidden = launch.hidden = !p;
+    root.querySelector<HTMLElement>('.variant')!.hidden = !p;
+    if (p) {
+      look.replaceChildren(...options(registry.styles(p.id)));
+      look.value = p.style;
+      element.replaceChildren(...options(Object.keys(registry.get(p.id, p.style)!.elements)));
+      element.value = p.element;
+      launch.textContent = 'Play ' + title(p.id);
+    }
+    mark();
+  };
+}

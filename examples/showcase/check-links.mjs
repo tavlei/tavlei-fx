@@ -28,6 +28,27 @@ try {
     console.log('PASS', spell, 'impact timing');
   }
   await scene.close();
+  const library = await context.newPage();
+  const faults = [];
+  library.on('pageerror', e => faults.push(e.message));
+  await library.goto(base + '?show=wings');
+  await library.waitForFunction(() => window.__ready);
+  assert.match(await library.locator('#code').textContent(), /aura\/wings/);
+  await library.locator('.browse').click();
+  const registryCount = Number(await library.locator('.browse b').textContent());
+  assert.equal(await library.locator('.choices button').count(), registryCount);
+  await library.getByRole('searchbox').fill('meteor');
+  await library.locator('[data-id="sky_strike/meteor"]').click();
+  await library.getByLabel('Element', { exact: true }).selectOption('ice');
+  assert.equal(new URL(library.url()).searchParams.get('element'), 'ice');
+  await library.reload();
+  await library.waitForFunction(() => window.__ready);
+  assert.match(await library.locator('#code').textContent(), /meteor:ice/);
+  await library.locator('.stop').click();
+  assert.equal(library.url(), base);
+  assert.deepEqual(faults, []);
+  console.log('PASS library', registryCount);
+  await library.close();
   for (const [width, height, spell, element] of [[320, 568, 'frost', 'ice'], [390, 844, 'fireball', 'fire']]) {
     const page = await context.newPage();
     await page.setViewportSize({ width, height });
