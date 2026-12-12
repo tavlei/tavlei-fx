@@ -1711011,6 +1711011,18 @@ export const effects: Record<string, unknown> = {
               "color": "#000000",
               "t": 1
             }
+          ],
+          "spotter_late": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
           ]
         }
       },
@@ -1711391,6 +1711403,18 @@ export const effects: Record<string, unknown> = {
               "color": "#000000",
               "t": 1
             }
+          ],
+          "spotter_late": [
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#000000",
+              "t": 1
+            }
           ]
         }
       }
@@ -1711428,8 +1711452,8 @@ export const effects: Record<string, unknown> = {
         ],
         "id": "hit_mark",
         "lifetime": [
-          2.6,
-          3
+          1.7,
+          1.9
         ],
         "loop": false,
         "maxParticles": 34,
@@ -1711450,8 +1711474,8 @@ export const effects: Record<string, unknown> = {
           "type": "point"
         },
         "size": [
-          0.7,
-          1
+          0.6,
+          0.82
         ],
         "sizeOverLifetime": [
           [
@@ -1711563,8 +1711587,8 @@ export const effects: Record<string, unknown> = {
         ],
         "id": "hit_smoke",
         "lifetime": [
-          2.2,
-          2.5
+          1.65,
+          1.88
         ],
         "loop": false,
         "maxParticles": 34,
@@ -1711588,8 +1711612,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          1,
-          1.35
+          0.62,
+          0.84
         ],
         "sizeOverLifetime": [
           [
@@ -1711661,8 +1711685,8 @@ export const effects: Record<string, unknown> = {
         ],
         "id": "hit_smoke_ice",
         "lifetime": [
-          2.2,
-          2.5
+          1.65,
+          1.88
         ],
         "loop": false,
         "maxParticles": 34,
@@ -1711686,8 +1711710,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          1,
-          1.35
+          0.62,
+          0.84
         ],
         "sizeOverLifetime": [
           [
@@ -1711731,71 +1711755,47 @@ export const effects: Record<string, unknown> = {
           },
           {
             "count": 1,
-            "time": 0.37
-          },
-          {
-            "count": 2,
-            "time": 0.45999999999999996
+            "time": 0.4
           },
           {
             "count": 1,
-            "time": 0.52
+            "time": 0.48
           },
           {
             "count": 1,
-            "time": 0.6
+            "time": 0.55
           },
           {
-            "count": 2,
-            "time": 0.71
+            "count": 1,
+            "time": 0.62
           },
           {
-            "count": 2,
-            "time": 0.76
-          },
-          {
-            "count": 2,
+            "count": 1,
             "time": 0.8500000000000001
           },
           {
-            "count": 2,
-            "time": 0.9299999999999999
+            "count": 1,
+            "time": 0.9199999999999999
           },
           {
-            "count": 2,
-            "time": 1
+            "count": 1,
+            "time": 0.99
           },
           {
-            "count": 2,
-            "time": 1.04
+            "count": 1,
+            "time": 1.06
           },
           {
-            "count": 2,
+            "count": 1,
             "time": 1.13
           },
           {
-            "count": 2,
-            "time": 1.22
+            "count": 1,
+            "time": 1.2
           },
           {
             "count": 1,
-            "time": 1.3
-          },
-          {
-            "count": 1,
-            "time": 1.36
-          },
-          {
-            "count": 1,
-            "time": 1.45
-          },
-          {
-            "count": 1,
-            "time": 1.54
-          },
-          {
-            "count": 2,
-            "time": 1.6500000000000001
+            "time": 1.27
           }
         ],
         "colorOverLifetime": [
@@ -1711815,6 +1711815,136 @@ export const effects: Record<string, unknown> = {
         "loop": false,
         "maxParticles": 32,
         "phase": "telegraph",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "soft_circle"
+        },
+        "shape": {
+          "radius": 1.15,
+          "type": "circle"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "round_trail",
+            "trigger": "birth"
+          },
+          {
+            "emitter": "round",
+            "trigger": "birth"
+          },
+          {
+            "emitter": "hit_mark",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_smoke",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_smoke_ice",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_glow",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_kick",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_kick_ice",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_burst",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_burst_ice",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_fire",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_core",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_chips",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_sparks",
+            "trigger": "death"
+          },
+          {
+            "emitter": "hit_flash",
+            "trigger": "death"
+          }
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.1433333333333333
+          },
+          {
+            "count": 1,
+            "time": 0.22333333333333338
+          },
+          {
+            "count": 1,
+            "time": 0.29333333333333345
+          },
+          {
+            "count": 1,
+            "time": 0.3633333333333333
+          },
+          {
+            "count": 1,
+            "time": 0.43333333333333335
+          },
+          {
+            "count": 1,
+            "time": 0.5033333333333334
+          },
+          {
+            "count": 1,
+            "time": 0.5733333333333333
+          },
+          {
+            "count": 1,
+            "time": 0.6433333333333333
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#000000",
+            "t": 1
+          }
+        ],
+        "id": "spotter_late",
+        "lifetime": 1.0666666666666667,
+        "loop": false,
+        "maxParticles": 32,
+        "phase": "impact",
         "rate": 0,
         "render": {
           "blend": "alpha",
@@ -1712259,8 +1712389,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.75,
-          1.15
+          0.67,
+          0.94
         ],
         "sizeOverLifetime": [
           [
@@ -1712352,8 +1712482,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.75,
-          1.15
+          0.67,
+          0.94
         ],
         "sizeOverLifetime": [
           [
@@ -1712440,8 +1712570,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.75,
-          1.15
+          0.67,
+          0.94
         ],
         "sizeOverLifetime": [
           [
@@ -1712598,8 +1712728,8 @@ export const effects: Record<string, unknown> = {
           "type": "point"
         },
         "size": [
-          0.7,
-          1
+          0.52,
+          0.72
         ],
         "sizeOverLifetime": [
           [
@@ -1712678,8 +1712808,8 @@ export const effects: Record<string, unknown> = {
           "type": "point"
         },
         "size": [
-          0.7,
-          1
+          0.52,
+          0.72
         ],
         "sizeOverLifetime": [
           [
@@ -1713009,24 +1713139,24 @@ export const effects: Record<string, unknown> = {
             4
           ],
           [
-            0.15,
+            0.14,
             7
           ],
           [
-            0.3,
-            3
+            0.24,
+            2
           ],
           [
-            0.45,
+            0.4,
             8
           ],
           [
-            0.6,
-            4
+            0.58,
+            2
           ],
           [
-            0.75,
-            6
+            0.8,
+            8
           ],
           [
             1,
@@ -1713343,14 +1713473,14 @@ export const effects: Record<string, unknown> = {
         "start": 0
       },
       {
-        "end": 2.966666666666667,
+        "end": 3.326666666666666,
         "name": "impact",
         "start": 1.3666666666666667
       },
       {
         "end": 4,
         "name": "linger",
-        "start": 2.966666666666667
+        "start": 3.326666666666666
       },
       {
         "end": 5,
