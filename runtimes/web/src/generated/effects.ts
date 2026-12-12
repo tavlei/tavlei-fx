@@ -2030639,7 +2030639,7 @@ export const effects: Record<string, unknown> = {
             "t": 0
           },
           {
-            "a": 0.16,
+            "a": 0.24,
             "color": "#d2501a",
             "t": 0.5
           },
@@ -2030674,10 +2030674,15 @@ export const effects: Record<string, unknown> = {
       },
       {
         "anchor": "source",
-        "bursts": [],
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
         "colorOverLifetime": [
           {
-            "a": 0,
+            "a": 0.92,
             "color": "#ffffff",
             "t": 0
           },
@@ -2030687,17 +2030692,22 @@ export const effects: Record<string, unknown> = {
             "t": 0.5
           },
           {
+            "a": 0.92,
+            "color": "#ffffff",
+            "t": 0.965
+          },
+          {
             "a": 0,
             "color": "#ffffff",
             "t": 1
           }
         ],
         "id": "flame",
-        "lifetime": 4.416686794796591,
+        "lifetime": 4.416666666666667,
         "loop": true,
         "maxParticles": 3,
         "phase": "loop",
-        "rate": 0.452828125,
+        "rate": 0,
         "render": {
           "blend": "alpha",
           "intensity": 1.1,
@@ -2030710,12 +2030720,12 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.5,
+        "size": 1.72,
         "space": "local",
         "speed": 0,
         "textureSheet": {
           "cols": 8,
-          "fps": 28.981,
+          "fps": 29.09090909090909,
           "mode": "fps",
           "rows": 8
         }
@@ -2030724,7 +2030734,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [
           {
-            "count": 2,
+            "count": 5,
             "time": 0
           }
         ],
@@ -2030735,14 +2030745,14 @@ export const effects: Record<string, unknown> = {
             "t": 0
           },
           {
-            "a": 0.9,
+            "a": 1,
             "color": "#ffffff",
-            "t": 0.3
+            "t": 0.18
           },
           {
-            "a": 0.9,
+            "a": 0.95,
             "color": "#ffffff",
-            "t": 0.7
+            "t": 0.66
           },
           {
             "a": 0,
@@ -2030752,13 +2030762,13 @@ export const effects: Record<string, unknown> = {
         ],
         "id": "tongues",
         "lifetime": [
-          0.9,
-          1.3
+          0.46,
+          0.59
         ],
         "loop": true,
-        "maxParticles": 6,
+        "maxParticles": 12,
         "phase": "loop",
-        "rate": 3.2,
+        "rate": 10,
         "render": {
           "blend": "alpha",
           "intensity": 1.05,
@@ -2030770,12 +2030780,12 @@ export const effects: Record<string, unknown> = {
           }
         },
         "shape": {
-          "radius": 0.45,
+          "radius": 0.43,
           "type": "sphere"
         },
         "size": [
-          0.6,
-          0.85
+          0.56,
+          0.88
         ],
         "space": "local",
         "speed": 0,
@@ -2030788,7 +2030798,12 @@ export const effects: Record<string, unknown> = {
             0,
             63
           ]
-        }
+        },
+        "velocity": [
+          0,
+          0.23,
+          0
+        ]
       },
       {
         "anchor": "source",
@@ -2030838,8 +2030853,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.02,
-          0.035
+          0.034,
+          0.059
         ],
         "space": "world",
         "speed": [
@@ -2065752,139 +2065767,139 @@ export const effects: Record<string, unknown> = {
           "ice_loop_0": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
           "ice_loop_1": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
           "ice_loop_10": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
           "ice_loop_2": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
           "ice_loop_3": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
           "ice_loop_4": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
           "ice_loop_5": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
           "ice_loop_6": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
           "ice_loop_7": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
           "ice_loop_8": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
           "ice_loop_9": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
           "ice_outro_0": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
@@ -2065896,7 +2065911,7 @@ export const effects: Record<string, unknown> = {
           "ice_outro_1": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
@@ -2065908,7 +2065923,7 @@ export const effects: Record<string, unknown> = {
           "ice_outro_10": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
@@ -2065920,7 +2065935,7 @@ export const effects: Record<string, unknown> = {
           "ice_outro_2": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
@@ -2065932,7 +2065947,7 @@ export const effects: Record<string, unknown> = {
           "ice_outro_3": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
@@ -2065944,7 +2065959,7 @@ export const effects: Record<string, unknown> = {
           "ice_outro_4": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
@@ -2065956,7 +2065971,7 @@ export const effects: Record<string, unknown> = {
           "ice_outro_5": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
@@ -2065968,7 +2065983,7 @@ export const effects: Record<string, unknown> = {
           "ice_outro_6": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
@@ -2065980,7 +2065995,7 @@ export const effects: Record<string, unknown> = {
           "ice_outro_7": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
@@ -2065992,7 +2066007,7 @@ export const effects: Record<string, unknown> = {
           "ice_outro_8": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
@@ -2066004,7 +2066019,7 @@ export const effects: Record<string, unknown> = {
           "ice_outro_9": [
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0
             },
             {
@@ -2066021,12 +2066036,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
@@ -2066038,12 +2066053,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
@@ -2066055,12 +2066070,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
@@ -2066072,12 +2066087,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
@@ -2066089,12 +2066104,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
@@ -2066106,12 +2066121,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
@@ -2066123,12 +2066138,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
@@ -2066140,12 +2066155,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
@@ -2066157,12 +2066172,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
@@ -2066174,12 +2066189,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
@@ -2066191,12 +2066206,12 @@ export const effects: Record<string, unknown> = {
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 0.5
             },
             {
               "a": 0.8,
-              "color": "#1d4a66",
+              "color": "#146490",
               "t": 1
             }
           ],
@@ -2066568,12 +2066583,12 @@ export const effects: Record<string, unknown> = {
               "t": 0
             },
             {
-              "a": 0.058,
+              "a": 0.038,
               "color": "#c8e4ee",
               "t": 0.2
             },
             {
-              "a": 0.042,
+              "a": 0.026,
               "color": "#bcdae6",
               "t": 0.6
             },
@@ -2066590,12 +2066605,12 @@ export const effects: Record<string, unknown> = {
               "t": 0
             },
             {
-              "a": 0.058,
+              "a": 0.038,
               "color": "#c8e4ee",
               "t": 0.2
             },
             {
-              "a": 0.042,
+              "a": 0.026,
               "color": "#bcdae6",
               "t": 0.6
             },
@@ -2066674,8 +2066689,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.45,
-          0.6
+          0.33,
+          0.47
         ],
         "sizeOverLifetime": [
           [
@@ -2066698,7 +2066713,7 @@ export const effects: Record<string, unknown> = {
         ],
         "velocity": [
           0,
-          -0.7,
+          -1.05,
           0
         ]
       },
@@ -2066772,8 +2066787,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.45,
-          0.6
+          0.33,
+          0.47
         ],
         "sizeOverLifetime": [
           [
@@ -2066796,7 +2066811,7 @@ export const effects: Record<string, unknown> = {
         ],
         "velocity": [
           0,
-          -0.7,
+          -1.05,
           0
         ]
       },
@@ -2066816,12 +2066831,12 @@ export const effects: Record<string, unknown> = {
             "t": 0
           },
           {
-            "a": 0.058,
+            "a": 0.038,
             "color": "#c8e4ee",
             "t": 0.2
           },
           {
-            "a": 0.042,
+            "a": 0.026,
             "color": "#bcdae6",
             "t": 0.6
           },
@@ -2066864,8 +2066879,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.55,
-          0.75
+          0.4,
+          0.59
         ],
         "sizeOverLifetime": [
           [
@@ -2066888,7 +2066903,7 @@ export const effects: Record<string, unknown> = {
         ],
         "velocity": [
           0,
-          -0.7,
+          -1.05,
           0
         ]
       },
@@ -2066913,12 +2066928,12 @@ export const effects: Record<string, unknown> = {
             "t": 0
           },
           {
-            "a": 0.058,
+            "a": 0.038,
             "color": "#c8e4ee",
             "t": 0.2
           },
           {
-            "a": 0.042,
+            "a": 0.026,
             "color": "#bcdae6",
             "t": 0.6
           },
@@ -2066961,8 +2066976,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.55,
-          0.75
+          0.4,
+          0.59
         ],
         "sizeOverLifetime": [
           [
@@ -2066985,7 +2067000,7 @@ export const effects: Record<string, unknown> = {
         ],
         "velocity": [
           0,
-          -0.7,
+          -1.05,
           0
         ]
       },
@@ -2067177,12 +2067192,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2067198,14 +2067213,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.92,
+            "height": 1.04,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           12,
@@ -2067253,12 +2067270,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2067274,14 +2067291,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.66,
+            "height": 0.87,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -168,
@@ -2067329,12 +2067348,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2067350,14 +2067369,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.92,
+            "height": 1.04,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           18,
@@ -2067367,7 +2067388,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.8,
+        "size": 0.95,
         "sizeOverLifetime": [
           [
             0,
@@ -2067405,12 +2067426,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2067426,14 +2067447,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.66,
+            "height": 0.87,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -162,
@@ -2067443,7 +2067466,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.8,
+        "size": 0.95,
         "sizeOverLifetime": [
           [
             0,
@@ -2067481,12 +2067504,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2067502,14 +2067525,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.92,
+            "height": 1.04,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -20,
@@ -2067557,12 +2067582,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2067578,14 +2067603,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.66,
+            "height": 0.87,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           160,
@@ -2067633,12 +2067660,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2067654,14 +2067681,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           0,
@@ -2067709,12 +2067738,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2067730,14 +2067759,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           10,
@@ -2067785,12 +2067816,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2067806,14 +2067837,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -35,
@@ -2067861,12 +2067894,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2067882,14 +2067915,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           140,
@@ -2067937,12 +2067972,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2067958,14 +2067993,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           30,
@@ -2068008,12 +2068045,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2068029,14 +2068066,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.92,
+            "height": 1.04,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           12,
@@ -2068061,12 +2068100,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2068082,14 +2068121,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.66,
+            "height": 0.87,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -168,
@@ -2068114,12 +2068155,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2068135,14 +2068176,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.92,
+            "height": 1.04,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           18,
@@ -2068152,7 +2068195,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.8,
+        "size": 0.95,
         "space": "local",
         "speed": 0
       },
@@ -2068167,12 +2068210,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2068188,14 +2068231,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.66,
+            "height": 0.87,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -162,
@@ -2068205,7 +2068250,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.8,
+        "size": 0.95,
         "space": "local",
         "speed": 0
       },
@@ -2068220,12 +2068265,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2068241,14 +2068286,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.92,
+            "height": 1.04,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -20,
@@ -2068273,12 +2068320,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2068294,14 +2068341,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.66,
+            "height": 0.87,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           160,
@@ -2068326,12 +2068375,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2068347,14 +2068396,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           0,
@@ -2068379,12 +2068430,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2068400,14 +2068451,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           10,
@@ -2068432,12 +2068485,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2068453,14 +2068506,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -35,
@@ -2068485,12 +2068540,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2068506,14 +2068561,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           140,
@@ -2068538,12 +2068595,12 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -2068559,14 +2068616,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           30,
@@ -2068612,15 +2068671,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.925,
+            "height": 1.045,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           12,
@@ -2068666,15 +2068727,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.665,
+            "height": 0.875,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -168,
@@ -2068720,15 +2068783,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.925,
+            "height": 1.045,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           18,
@@ -2068738,7 +2068803,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.8,
+        "size": 0.95,
         "space": "local",
         "speed": 0
       },
@@ -2068774,15 +2068839,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.665,
+            "height": 0.875,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -162,
@@ -2068792,7 +2068859,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.8,
+        "size": 0.95,
         "space": "local",
         "speed": 0
       },
@@ -2068828,15 +2068895,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.925,
+            "height": 1.045,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -20,
@@ -2068882,15 +2068951,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.665,
+            "height": 0.875,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           160,
@@ -2068915,7 +2068986,7 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -2068936,14 +2069007,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.92,
+            "height": 1.04,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           12,
@@ -2068968,7 +2069041,7 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -2068989,14 +2069062,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.66,
+            "height": 0.87,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -168,
@@ -2069021,7 +2069096,7 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -2069042,14 +2069117,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.92,
+            "height": 1.04,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           18,
@@ -2069059,7 +2069136,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.8,
+        "size": 0.95,
         "space": "local",
         "speed": 0
       },
@@ -2069074,7 +2069151,7 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -2069095,14 +2069172,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.66,
+            "height": 0.87,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -162,
@@ -2069112,7 +2069191,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.8,
+        "size": 0.95,
         "space": "local",
         "speed": 0
       },
@@ -2069127,7 +2069206,7 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -2069148,14 +2069227,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.92,
+            "height": 1.04,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -20,
@@ -2069180,7 +2069261,7 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -2069201,14 +2069282,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.66,
+            "height": 0.87,
             "procedural": "cone",
-            "radiusBottom": 0.42,
+            "radiusBottom": 0.46,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           160,
@@ -2069233,7 +2069316,7 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -2069254,14 +2069337,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           0,
@@ -2069286,7 +2069371,7 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -2069307,14 +2069392,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           10,
@@ -2069339,7 +2069426,7 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -2069360,14 +2069447,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -35,
@@ -2069392,7 +2069481,7 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -2069413,14 +2069502,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           140,
@@ -2069445,7 +2069536,7 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -2069466,14 +2069557,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "ice",
           "mesh": {
-            "height": 0.56,
+            "height": 0.73,
             "procedural": "cone",
-            "radiusBottom": 0.065,
+            "radiusBottom": 0.084,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           30,
@@ -2069519,15 +2069612,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.925,
+            "height": 1.045,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           12,
@@ -2069573,15 +2069668,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.665,
+            "height": 0.875,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -168,
@@ -2069627,15 +2069724,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.925,
+            "height": 1.045,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           18,
@@ -2069645,7 +2069744,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.8,
+        "size": 0.95,
         "space": "local",
         "speed": 0
       },
@@ -2069681,15 +2069780,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.665,
+            "height": 0.875,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -162,
@@ -2069699,7 +2069800,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.8,
+        "size": 0.95,
         "space": "local",
         "speed": 0
       },
@@ -2069735,15 +2069836,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.925,
+            "height": 1.045,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           -20,
@@ -2069789,15 +2069892,17 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rime",
           "mesh": {
-            "height": 0.665,
+            "height": 0.875,
             "procedural": "cone",
-            "radiusBottom": 0.424,
+            "radiusBottom": 0.464,
             "radiusTop": 0,
             "segments": 6
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "disc"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           160,
@@ -2069866,7 +2069971,7 @@ export const effects: Record<string, unknown> = {
           360
         ],
         "shape": {
-          "radius": 0.34,
+          "radius": 0.4,
           "type": "sphere"
         },
         "size": [
@@ -2069883,7 +2069988,7 @@ export const effects: Record<string, unknown> = {
             1.5
           ]
         ],
-        "space": "world",
+        "space": "local",
         "speed": [
           0.02,
           0.06
@@ -2069954,7 +2070059,7 @@ export const effects: Record<string, unknown> = {
           360
         ],
         "shape": {
-          "radius": 0.34,
+          "radius": 0.4,
           "type": "sphere"
         },
         "size": [
@@ -2069971,7 +2070076,7 @@ export const effects: Record<string, unknown> = {
             1.5
           ]
         ],
-        "space": "world",
+        "space": "local",
         "speed": [
           0.02,
           0.06
@@ -2070037,7 +2070142,7 @@ export const effects: Record<string, unknown> = {
           360
         ],
         "shape": {
-          "radius": 0.34,
+          "radius": 0.4,
           "type": "sphere"
         },
         "size": [
@@ -2070054,7 +2070159,7 @@ export const effects: Record<string, unknown> = {
             1.5
           ]
         ],
-        "space": "world",
+        "space": "local",
         "speed": [
           0.02,
           0.06
@@ -2070314,7 +2070419,7 @@ export const effects: Record<string, unknown> = {
           360
         ],
         "shape": {
-          "radius": 0.3,
+          "radius": 0.44,
           "type": "sphere"
         },
         "size": [
@@ -2070362,7 +2070467,7 @@ export const effects: Record<string, unknown> = {
           360
         ],
         "shape": {
-          "radius": 0.3,
+          "radius": 0.44,
           "type": "sphere"
         },
         "size": [
@@ -2070496,12 +2070601,12 @@ export const effects: Record<string, unknown> = {
           "texture": "spark"
         },
         "shape": {
-          "radius": 0.28,
+          "radius": 0.46,
           "type": "sphere"
         },
         "size": [
-          0.02,
-          0.03
+          0.044,
+          0.075
         ],
         "space": "local",
         "speed": 0,
@@ -2070559,12 +2070664,12 @@ export const effects: Record<string, unknown> = {
           "texture": "spark"
         },
         "shape": {
-          "radius": 0.28,
+          "radius": 0.46,
           "type": "sphere"
         },
         "size": [
-          0.02,
-          0.03
+          0.044,
+          0.075
         ],
         "space": "local",
         "speed": 0,
@@ -2071207,9 +2071312,9 @@ export const effects: Record<string, unknown> = {
       "ice": {
         "nodes": [
           {
-            "bias": 0.45,
+            "bias": 0.64,
             "node": "fresnel",
-            "power": 1.5
+            "power": 1.35
           }
         ]
       },
@@ -2071251,9 +2071356,9 @@ export const effects: Record<string, unknown> = {
             "seed": 5
           },
           {
-            "bias": 0.05,
+            "bias": 0.12,
             "node": "fresnel",
-            "power": 2.6
+            "power": 2.1
           }
         ]
       },

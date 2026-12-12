@@ -236,139 +236,139 @@
         "ice_loop_0": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
         "ice_loop_1": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
         "ice_loop_10": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
         "ice_loop_2": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
         "ice_loop_3": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
         "ice_loop_4": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
         "ice_loop_5": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
         "ice_loop_6": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
         "ice_loop_7": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
         "ice_loop_8": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
         "ice_loop_9": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
         "ice_outro_0": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -380,7 +380,7 @@
         "ice_outro_1": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -392,7 +392,7 @@
         "ice_outro_10": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -404,7 +404,7 @@
         "ice_outro_2": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -416,7 +416,7 @@
         "ice_outro_3": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -428,7 +428,7 @@
         "ice_outro_4": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -440,7 +440,7 @@
         "ice_outro_5": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -452,7 +452,7 @@
         "ice_outro_6": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -464,7 +464,7 @@
         "ice_outro_7": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -476,7 +476,7 @@
         "ice_outro_8": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -488,7 +488,7 @@
         "ice_outro_9": [
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0
           },
           {
@@ -505,12 +505,12 @@
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -522,12 +522,12 @@
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -539,12 +539,12 @@
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -556,12 +556,12 @@
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -573,12 +573,12 @@
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -590,12 +590,12 @@
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -607,12 +607,12 @@
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -624,12 +624,12 @@
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -641,12 +641,12 @@
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -658,12 +658,12 @@
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -675,12 +675,12 @@
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 0.5
           },
           {
             "a": 0.8,
-            "color": "#1d4a66",
+            "color": "#146490",
             "t": 1
           }
         ],
@@ -1052,12 +1052,12 @@
             "t": 0
           },
           {
-            "a": 0.058,
+            "a": 0.038,
             "color": "#c8e4ee",
             "t": 0.2
           },
           {
-            "a": 0.042,
+            "a": 0.026,
             "color": "#bcdae6",
             "t": 0.6
           },
@@ -1074,12 +1074,12 @@
             "t": 0
           },
           {
-            "a": 0.058,
+            "a": 0.038,
             "color": "#c8e4ee",
             "t": 0.2
           },
           {
-            "a": 0.042,
+            "a": 0.026,
             "color": "#bcdae6",
             "t": 0.6
           },
@@ -1158,8 +1158,8 @@
         "type": "sphere"
       },
       "size": [
-        0.45,
-        0.6
+        0.33,
+        0.47
       ],
       "sizeOverLifetime": [
         [
@@ -1182,7 +1182,7 @@
       ],
       "velocity": [
         0,
-        -0.7,
+        -1.05,
         0
       ]
     },
@@ -1256,8 +1256,8 @@
         "type": "sphere"
       },
       "size": [
-        0.45,
-        0.6
+        0.33,
+        0.47
       ],
       "sizeOverLifetime": [
         [
@@ -1280,7 +1280,7 @@
       ],
       "velocity": [
         0,
-        -0.7,
+        -1.05,
         0
       ]
     },
@@ -1300,12 +1300,12 @@
           "t": 0
         },
         {
-          "a": 0.058,
+          "a": 0.038,
           "color": "#c8e4ee",
           "t": 0.2
         },
         {
-          "a": 0.042,
+          "a": 0.026,
           "color": "#bcdae6",
           "t": 0.6
         },
@@ -1348,8 +1348,8 @@
         "type": "sphere"
       },
       "size": [
-        0.55,
-        0.75
+        0.4,
+        0.59
       ],
       "sizeOverLifetime": [
         [
@@ -1372,7 +1372,7 @@
       ],
       "velocity": [
         0,
-        -0.7,
+        -1.05,
         0
       ]
     },
@@ -1397,12 +1397,12 @@
           "t": 0
         },
         {
-          "a": 0.058,
+          "a": 0.038,
           "color": "#c8e4ee",
           "t": 0.2
         },
         {
-          "a": 0.042,
+          "a": 0.026,
           "color": "#bcdae6",
           "t": 0.6
         },
@@ -1445,8 +1445,8 @@
         "type": "sphere"
       },
       "size": [
-        0.55,
-        0.75
+        0.4,
+        0.59
       ],
       "sizeOverLifetime": [
         [
@@ -1469,7 +1469,7 @@
       ],
       "velocity": [
         0,
-        -0.7,
+        -1.05,
         0
       ]
     },
@@ -1661,12 +1661,12 @@
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0.5
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -1682,14 +1682,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.92,
+          "height": 1.04,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         12,
@@ -1737,12 +1739,12 @@
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0.5
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -1758,14 +1760,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.66,
+          "height": 0.87,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -168,
@@ -1813,12 +1817,12 @@
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0.5
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -1834,14 +1838,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.92,
+          "height": 1.04,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         18,
@@ -1851,7 +1857,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.8,
+      "size": 0.95,
       "sizeOverLifetime": [
         [
           0,
@@ -1889,12 +1895,12 @@
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0.5
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -1910,14 +1916,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.66,
+          "height": 0.87,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -162,
@@ -1927,7 +1935,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.8,
+      "size": 0.95,
       "sizeOverLifetime": [
         [
           0,
@@ -1965,12 +1973,12 @@
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0.5
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -1986,14 +1994,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.92,
+          "height": 1.04,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -20,
@@ -2041,12 +2051,12 @@
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0.5
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2062,14 +2072,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.66,
+          "height": 0.87,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         160,
@@ -2117,12 +2129,12 @@
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0.5
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2138,14 +2150,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         0,
@@ -2193,12 +2207,12 @@
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0.5
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2214,14 +2228,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         10,
@@ -2269,12 +2285,12 @@
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0.5
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2290,14 +2306,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -35,
@@ -2345,12 +2363,12 @@
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0.5
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2366,14 +2384,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         140,
@@ -2421,12 +2441,12 @@
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0.5
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2442,14 +2462,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         30,
@@ -2492,12 +2514,12 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2513,14 +2535,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.92,
+          "height": 1.04,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         12,
@@ -2545,12 +2569,12 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2566,14 +2590,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.66,
+          "height": 0.87,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -168,
@@ -2598,12 +2624,12 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2619,14 +2645,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.92,
+          "height": 1.04,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         18,
@@ -2636,7 +2664,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.8,
+      "size": 0.95,
       "space": "local",
       "speed": 0
     },
@@ -2651,12 +2679,12 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2672,14 +2700,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.66,
+          "height": 0.87,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -162,
@@ -2689,7 +2719,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.8,
+      "size": 0.95,
       "space": "local",
       "speed": 0
     },
@@ -2704,12 +2734,12 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2725,14 +2755,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.92,
+          "height": 1.04,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -20,
@@ -2757,12 +2789,12 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2778,14 +2810,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.66,
+          "height": 0.87,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         160,
@@ -2810,12 +2844,12 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2831,14 +2865,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         0,
@@ -2863,12 +2899,12 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2884,14 +2920,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         10,
@@ -2916,12 +2954,12 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2937,14 +2975,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -35,
@@ -2969,12 +3009,12 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -2990,14 +3030,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         140,
@@ -3022,12 +3064,12 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 1
         }
       ],
@@ -3043,14 +3085,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         30,
@@ -3096,15 +3140,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.925,
+          "height": 1.045,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         12,
@@ -3150,15 +3196,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.665,
+          "height": 0.875,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -168,
@@ -3204,15 +3252,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.925,
+          "height": 1.045,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         18,
@@ -3222,7 +3272,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.8,
+      "size": 0.95,
       "space": "local",
       "speed": 0
     },
@@ -3258,15 +3308,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.665,
+          "height": 0.875,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -162,
@@ -3276,7 +3328,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.8,
+      "size": 0.95,
       "space": "local",
       "speed": 0
     },
@@ -3312,15 +3364,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.925,
+          "height": 1.045,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -20,
@@ -3366,15 +3420,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.665,
+          "height": 0.875,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         160,
@@ -3399,7 +3455,7 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
@@ -3420,14 +3476,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.92,
+          "height": 1.04,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         12,
@@ -3452,7 +3510,7 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
@@ -3473,14 +3531,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.66,
+          "height": 0.87,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -168,
@@ -3505,7 +3565,7 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
@@ -3526,14 +3586,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.92,
+          "height": 1.04,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         18,
@@ -3543,7 +3605,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.8,
+      "size": 0.95,
       "space": "local",
       "speed": 0
     },
@@ -3558,7 +3620,7 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
@@ -3579,14 +3641,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.66,
+          "height": 0.87,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -162,
@@ -3596,7 +3660,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.8,
+      "size": 0.95,
       "space": "local",
       "speed": 0
     },
@@ -3611,7 +3675,7 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
@@ -3632,14 +3696,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.92,
+          "height": 1.04,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -20,
@@ -3664,7 +3730,7 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
@@ -3685,14 +3751,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.66,
+          "height": 0.87,
           "procedural": "cone",
-          "radiusBottom": 0.42,
+          "radiusBottom": 0.46,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         160,
@@ -3717,7 +3785,7 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
@@ -3738,14 +3806,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         0,
@@ -3770,7 +3840,7 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
@@ -3791,14 +3861,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         10,
@@ -3823,7 +3895,7 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
@@ -3844,14 +3916,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -35,
@@ -3876,7 +3950,7 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
@@ -3897,14 +3971,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         140,
@@ -3929,7 +4005,7 @@
       "colorOverLifetime": [
         {
           "a": 0.8,
-          "color": "#1d4a66",
+          "color": "#146490",
           "t": 0
         },
         {
@@ -3950,14 +4026,16 @@
         "intensity": 1,
         "material": "ice",
         "mesh": {
-          "height": 0.56,
+          "height": 0.73,
           "procedural": "cone",
-          "radiusBottom": 0.065,
+          "radiusBottom": 0.084,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         30,
@@ -4003,15 +4081,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.925,
+          "height": 1.045,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         12,
@@ -4057,15 +4137,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.665,
+          "height": 0.875,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -168,
@@ -4111,15 +4193,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.925,
+          "height": 1.045,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         18,
@@ -4129,7 +4213,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.8,
+      "size": 0.95,
       "space": "local",
       "speed": 0
     },
@@ -4165,15 +4249,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.665,
+          "height": 0.875,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -162,
@@ -4183,7 +4269,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 0.8,
+      "size": 0.95,
       "space": "local",
       "speed": 0
     },
@@ -4219,15 +4305,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.925,
+          "height": 1.045,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         -20,
@@ -4273,15 +4361,17 @@
         "intensity": 1,
         "material": "rime",
         "mesh": {
-          "height": 0.665,
+          "height": 0.875,
           "procedural": "cone",
-          "radiusBottom": 0.424,
+          "radiusBottom": 0.464,
           "radiusTop": 0,
           "segments": 6
         },
         "mode": "mesh",
         "order": 1,
-        "texture": "disc"
+        "texture": {
+          "file": "textures/toon/solid.png"
+        }
       },
       "rotation3d": [
         160,
@@ -4350,7 +4440,7 @@
         360
       ],
       "shape": {
-        "radius": 0.34,
+        "radius": 0.4,
         "type": "sphere"
       },
       "size": [
@@ -4367,7 +4457,7 @@
           1.5
         ]
       ],
-      "space": "world",
+      "space": "local",
       "speed": [
         0.02,
         0.06
@@ -4438,7 +4528,7 @@
         360
       ],
       "shape": {
-        "radius": 0.34,
+        "radius": 0.4,
         "type": "sphere"
       },
       "size": [
@@ -4455,7 +4545,7 @@
           1.5
         ]
       ],
-      "space": "world",
+      "space": "local",
       "speed": [
         0.02,
         0.06
@@ -4521,7 +4611,7 @@
         360
       ],
       "shape": {
-        "radius": 0.34,
+        "radius": 0.4,
         "type": "sphere"
       },
       "size": [
@@ -4538,7 +4628,7 @@
           1.5
         ]
       ],
-      "space": "world",
+      "space": "local",
       "speed": [
         0.02,
         0.06
@@ -4798,7 +4888,7 @@
         360
       ],
       "shape": {
-        "radius": 0.3,
+        "radius": 0.44,
         "type": "sphere"
       },
       "size": [
@@ -4846,7 +4936,7 @@
         360
       ],
       "shape": {
-        "radius": 0.3,
+        "radius": 0.44,
         "type": "sphere"
       },
       "size": [
@@ -4980,12 +5070,12 @@
         "texture": "spark"
       },
       "shape": {
-        "radius": 0.28,
+        "radius": 0.46,
         "type": "sphere"
       },
       "size": [
-        0.02,
-        0.03
+        0.044,
+        0.075
       ],
       "space": "local",
       "speed": 0,
@@ -5043,12 +5133,12 @@
         "texture": "spark"
       },
       "shape": {
-        "radius": 0.28,
+        "radius": 0.46,
         "type": "sphere"
       },
       "size": [
-        0.02,
-        0.03
+        0.044,
+        0.075
       ],
       "space": "local",
       "speed": 0,
@@ -5691,9 +5781,9 @@
     "ice": {
       "nodes": [
         {
-          "bias": 0.45,
+          "bias": 0.64,
           "node": "fresnel",
-          "power": 1.5
+          "power": 1.35
         }
       ]
     },
@@ -5735,9 +5825,9 @@
           "seed": 5
         },
         {
-          "bias": 0.05,
+          "bias": 0.12,
           "node": "fresnel",
-          "power": 2.6
+          "power": 2.1
         }
       ]
     },
