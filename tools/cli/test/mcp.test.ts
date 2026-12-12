@@ -16,11 +16,28 @@ async function connect() {
 const json = (r: unknown) => JSON.parse(((r as { content: { text: string }[] }).content[0]!).text);
 
 describe('MCP server', () => {
-  it('lists three tools with short descriptions', async () => {
+  it('lists tools with short descriptions', async () => {
     const c = await connect();
     const { tools } = await c.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(['find_effect', 'list_effects', 'show_effect']);
+    expect(tools.map((t) => t.name).sort()).toEqual(['find_effect', 'list_combos', 'list_effects', 'show_combo', 'show_effect']);
     for (const t of tools) expect((t.description ?? '').length).toBeLessThan(500);
+  });
+  it('lists combos and returns only selected layers, code and package assets', async () => {
+    const c = await connect();
+    const list = json(await c.callTool({ name: 'list_combos', arguments: {} }));
+    expect(list.combos).toHaveLength(8);
+    expect(list.combos).toContainEqual({ key: 'void', title: 'Singularity', layers: ['Black hole', 'Portal', 'Shockwave'] });
+    const show = (selection: string) => c.callTool({ name: 'show_combo', arguments: { selection } });
+    const portal = json(await show('https://example.invalid/?show=void&layers=010&unused=BADINPUT'));
+    expect(portal.layers).toEqual(['Portal']);
+    expect(portal.textures).toEqual(['assets/textures/flipbooks/k6lite/portal_swirl_violet_s633.png']);
+    expect(portal.source).toContain('portal/ground');
+    expect(portal.source).not.toMatch(/BADINPUT|black_hole|shockwave|import type/);
+    expect(json(await show('Meteorfall')).source).toContain('explosion/large');
+    for (const bad of ['unknown', '?show=void&layers=000', '?show=void&show=wings']) {
+      expect((await show(bad)).isError).toBe(true);
+    }
+    await c.close();
   });
   it('find_effect accepts only positive safe integer limits', async () => {
     const c = await connect();

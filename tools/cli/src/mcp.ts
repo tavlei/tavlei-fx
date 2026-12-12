@@ -1,3 +1,4 @@
+import { listCombos, showCombo } from './arena.mjs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
@@ -51,6 +52,32 @@ export function createServer(core: Core = loadCore()): McpServer {
     async ({ role }) => {
       const r = listEffects(core, { role });
       return text(r, !!role && r.effects.length === 0);
+    },
+  );
+
+  server.registerTool(
+    'list_combos',
+    {
+      description: 'List named three.js arena combos, their keys and ordered layers. Use show_combo to obtain one module or remix.',
+      inputSchema: {},
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    async () => text(listCombos()),
+  );
+
+  server.registerTool(
+    'show_combo',
+    {
+      description: 'Return a three.js playCombo module and package-relative PNG paths for a named arena combo or shared selection. No network or file writes. Pass your Fx instance and an optional position. Call the returned stop function when loops should end.',
+      inputSchema: {
+        selection: z.string().describe('Combo name, key or shared link, e.g. Singularity or ?show=void&layers=010'),
+        language: z.enum(['js', 'ts']).optional().describe('Source language, default js'),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    async ({ selection, language }) => {
+      const result = showCombo(core.root, selection, language);
+      return result ? text(result) : text({ error: 'Invalid combo or layer selection. Use list_combos for names and layer order.' }, true);
     },
   );
 

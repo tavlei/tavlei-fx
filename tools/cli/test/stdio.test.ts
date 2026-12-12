@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { once } from 'node:events';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +8,7 @@ import { expect, it } from 'vitest';
 const bin = fileURLToPath(new URL('../bin/tavlei-fx.mjs', import.meta.url));
 
 it('serves sequential MCP requests and exits cleanly on stdin EOF', async () => {
-  const child = spawn(process.execPath, [bin, 'mcp'], { timeout: 15_000 });
+  const child = spawn(process.execPath, [bin, 'mcp'], { timeout: 15_000, cwd: tmpdir() });
   const closed = once(child, 'close');
   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
   let diagnostics = '';
@@ -30,6 +31,14 @@ it('serves sequential MCP requests and exits cleanly on stdin EOF', async () => 
     expect(await receive()).toMatchObject({
       id: 2, result: { tools: expect.arrayContaining([expect.objectContaining({ name: 'find_effect' })]) },
     });
+    send({ id: 3, method: 'tools/call', params: {
+      name: 'show_combo', arguments: { selection: '?show=void&layers=010', language: 'ts' },
+    } });
+    const response = await receive();
+    expect(response.result.isError, JSON.stringify(response)).not.toBe(true);
+    const combo = JSON.parse(response.result.content[0].text);
+    expect(combo.source).toContain("import type { Fx } from 'tavlei-fx/game'");
+    expect(combo.textures).toHaveLength(1);
     child.stdin.end();
     expect(await closed, diagnostics).toEqual([0, null]);
     expect(diagnostics).toBe('');

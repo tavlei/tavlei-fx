@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { globSync, readFileSync } from 'node:fs';
 import { arenaQuery, parseCombo } from './parse-combo';
 
@@ -9,12 +10,12 @@ function definition(path: string, files: Set<string>) {
 }
 
 // Resolve only authored layer IDs, including the secondary effect played on impact.
-export function comboAssets({ layers }: NonNullable<ReturnType<typeof parseCombo>>) {
+export function comboAssets({ layers }: NonNullable<ReturnType<typeof parseCombo>>, root = process.cwd()) {
   const definitions: Record<string, unknown> = {};
   const files = new Set<string>();
   for (const { ref, style, impact } of layers) {
     for (const id of [ref.split(':')[0], impact].filter(Boolean)) {
-      definitions[id + '/' + style] = definition('effects/' + id + '/' + style + '.fx.json', files);
+      definitions[id + '/' + style] = definition(join(root, 'effects', id!, style + '.fx.json'), files);
     }
   }
   return { definitions, files };
