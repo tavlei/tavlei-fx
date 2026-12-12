@@ -166,6 +166,10 @@ async function main(): Promise<void> {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let auto = !capture && !shared && !linked;
   let paused = auto && motion.matches;
+  // Keep the frame clock current while paused, but redraw only after a visible change.
+  let dirty = true;
+  const invalidate = () => { dirty = true; };
+  canvas.addEventListener('webglcontextrestored', invalidate);
   const notice = document.createElement('div');
   notice.className = 'copy-notice';
   notice.setAttribute('role', 'status');
@@ -210,6 +214,8 @@ async function main(): Promise<void> {
     if (name === 'frost' || name === 'fireball') stage.castOrb(name === 'frost', hand(), chest());
     if (name === 'fireball' || name === 'frost') stage.flash(hero.position.x, name === 'frost' ? '#62d8ff' : '#ff8723', 10);
     a.run();
+    invalidate();
+    if (paused) void texturesReady().then(invalidate);
     copy.hidden = !shareable.has(name);
     copy.dataset.spell = name;
     copy.dataset.label = a.label;
@@ -275,6 +281,8 @@ async function main(): Promise<void> {
   freeze.className = 'freeze';
   const setPaused = (value: boolean) => {
     paused = value;
+    invalidate();
+    if (paused) void texturesReady().then(invalidate);
     const label = value ? 'Resume animation' : 'Pause animation';
     freeze.title = label + ' (P)';
     freeze.setAttribute('aria-label', label);
@@ -344,6 +352,7 @@ async function main(): Promise<void> {
   let preview: ReturnType<typeof createFx> | undefined;
   let ready = false;
   const reset = (switching = false) => {
+    invalidate();
     cues.select('');
     preview?.dispose();
     if (active?.id === 'beam/heal') setStance(...homeX);
@@ -425,6 +434,7 @@ async function main(): Promise<void> {
     void texturesReady().then(() => {
       if (preview !== instance) return;
       ready = true;
+      invalidate();
       cues.start();
       if (travel || target) actors.cast(p.id);
     });
@@ -453,6 +463,7 @@ async function main(): Promise<void> {
     let drag: { id: number; x: number; y: number } | undefined;
     let yaw = 0, elevation = 0, distance = 1;
     const pose = () => {
+      invalidate();
       releaseShot();
       camera.position.set(8.4 * distance * Math.sin(yaw), .85 + distance * (2.45 + elevation), 8.4 * distance * Math.cos(yaw));
       camera.lookAt(0, .85, 0);
@@ -489,6 +500,8 @@ async function main(): Promise<void> {
       camera.zoom = Math.min(1, camera.aspect / 1.24);
     }
     camera.updateProjectionMatrix();
+    if (paused && shot) focusShot(0);
+    invalidate();
   };
   resize();
   addEventListener('resize', resize);
@@ -500,6 +513,8 @@ async function main(): Promise<void> {
       autoBtn.classList.toggle('on', cycling);
     }
     if (paused) {
+      if (!dirty) return;
+      dirty = false;
       renderer.render(scene, camera);
       return;
     }
