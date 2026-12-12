@@ -1,7 +1,7 @@
 // Plays `projectile/orb:fire` from the left of the scene to the right. `?renderer=webgpu` draws with WebGPURenderer
 // (its WebGL2 backend where WebGPU is missing); the default is the classic WebGLRenderer.
 import * as THREE from 'three';
-import { createFx, createRenderer, type FxRenderer } from 'tavlei-fx';
+import { createFx, createRenderer, texturesReady, type FxRenderer } from 'tavlei-fx';
 
 declare global {
   interface Window {
@@ -15,7 +15,8 @@ window.__ready = false;
 async function main(): Promise<void> {
   const canvas = document.createElement('canvas');
   document.body.append(canvas);
-  const useWebGpu = new URLSearchParams(location.search).get('renderer') === 'webgpu';
+  const params = new URLSearchParams(location.search);
+  const useWebGpu = params.get('renderer') === 'webgpu';
   const renderer: FxRenderer = useWebGpu
     ? await createRenderer(canvas)
     : new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -28,10 +29,15 @@ async function main(): Promise<void> {
   camera.lookAt(0, 1, 0);
 
   const fx = createFx({ scene, renderer, camera });
-  fx.play('projectile/orb:fire', { from: [-3, 1, 0], to: [3, 1, 0] }).onHit(() => {
+  // ?effect=blizzard exercises the two file textures listed in vite.config.ts.
+  const play = params.get('effect') === 'blizzard'
+    ? fx.play('aoe/blizzard:ice', { at: [0, 1, 0] })
+    : fx.play('projectile/orb:fire', { from: [-3, 1, 0], to: [3, 1, 0] });
+  play.onHit(() => {
     window.__hits++;
   });
 
+  await texturesReady();
   const clock = new THREE.Clock();
   renderer.setAnimationLoop(() => {
     fx.update(Math.min(clock.getDelta(), 0.1)); // required: steps every effect
