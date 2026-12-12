@@ -30,6 +30,19 @@ Add `?show=void` to see Singularity or `?show=wings` for Phoenix. Open `Effects`
 
 [More arena controls](examples/showcase/README.md) · [Small Vite example](examples/vite/README.md)
 
+## Start a standalone three.js demo
+
+From the checkout, run `npm ci` once and `npm run build -w tavlei-fx` after switching revisions. Use an unused directory whose parent exists.
+
+```sh
+npm run arena:starter -- Singularity ../singularity
+cd ../singularity
+npm install
+npm run dev
+```
+
+The starter packs the current web build into the new project. It needs no checkout at runtime. The generated Vite config serves the effect textures in development and emits them in production. Run `npm run build -- --base /demo/` in the starter and serve the resulting dist directory at /demo/. To verify this Singularity build with Playwright Chromium, run `node scripts/check-singularity.mjs ../singularity` from the checkout. This checks the first cast, stopping and replay at phone width. Use `npm run --silent arena:combo -- --list` for alternative names. The starter shows the visual effect alone, without arena characters or sound.
+
 ## Ask a coding agent
 
 Give the agent the path to this checkout and the [Tavlei FX skill](skills/tavlei-fx/SKILL.md). Try this request.

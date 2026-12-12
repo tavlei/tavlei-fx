@@ -18,6 +18,7 @@
     "site"
   ],
   "scripts": {
+    "arena:starter": "tsx scripts/arena-starter.ts",
     "arena:combo": "tsx scripts/arena-combo.ts",
     "arena:offline": "node scripts/arena-offline.mjs",
     "test": "npm run test --workspaces --if-present && npm run test:examples",
