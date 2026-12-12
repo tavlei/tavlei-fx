@@ -281,11 +281,14 @@ async function main(): Promise<void> {
     preview = instance;
     if (!p.shot) instance.shakeCamera = camera;
     let secondary = '';
-    const fxAt = (id: EffectId, at: Vec3, sustained = false) => {
-      if (sustained) instance.loop(id, at, { style: 'realistic' });
-      else instance.play(id, { at, style: 'realistic' });
+    const handles = loop ? ['loop'] : [];
+    const fxAt = (id: EffectId, at: Vec3, handle?: string) => {
+      if (handle) {
+        handles.push(handle);
+        instance.loop(id, at, { style: 'realistic' });
+      } else instance.play(id, { at, style: 'realistic' });
       const coords = '[' + at.join(', ') + ']';
-      secondary += sustained ? `\nfx.loop('${id}', ${coords}, { style: 'realistic' })`
+      secondary += handle ? `\nconst ${handle} = fx.loop('${id}', ${coords}, { style: 'realistic' })`
         : `\nfx.play('${id}', { at: ${coords}, style: 'realistic' })`;
     };
     shot = p.shot ?? '';
@@ -294,14 +297,15 @@ async function main(): Promise<void> {
     if (shot === 'wings') {
       hero.rotation.y = .12;
       instance.loop('aura/wings:fire', at(hero, 0, .66), { style: 'toon' });
-      secondary += "\nfx.loop('aura/wings:fire', [" + hero.position.x + ", .66, 0], { style: 'toon' })";
+      handles.push('fireWings');
+      secondary += "\nconst fireWings = fx.loop('aura/wings:fire', [" + hero.position.x + ", .66, 0], { style: 'toon' })";
       fxAt('magic_circle/ritual', at(hero, 0, .025));
-      fxAt('aura/runes', at(hero, 0, .5), true);
+      fxAt('aura/runes', at(hero, 0, .5), 'runes');
     } else if (shot === 'void') {
-      fxAt('portal/ground', [0,.025,0], true);
+      fxAt('portal/ground', [0,.025,0], 'portal');
       fxAt('nova/shockwave', [0,1.4,0]);
     } else if (shot === 'frost') {
-      fxAt('weather/snow', [0,.02,0], true);
+      fxAt('weather/snow', [0,.02,0], 'snow');
       fxAt('aoe/eruption', [0,.05,0]);
       fxAt('nova/ring', [0,.1,0]);
     } else if (shot === 'meteor') {
@@ -320,10 +324,10 @@ async function main(): Promise<void> {
     copy.hidden = false;
     showSelection(p);
     codeEl.textContent = loop
-      ? `const loop = fx.loop('${ref}', [${pos.join(', ')}], { style: '${p.style}' })\n// loop.stop()`
+      ? `const loop = fx.loop('${ref}', [${pos.join(', ')}], { style: '${p.style}' })`
       : `fx.play('${ref}', { ${travel ? 'from, to' : 'at: [' + pos.join(', ') + ']'}, style: '${p.style}' })`;
     if (p.shot === 'meteor') codeEl.textContent += ".onHit(() => fx.play('explosion/large', { at: [0,.45,0], style: 'realistic' }))";
-    codeEl.textContent += secondary;
+    codeEl.textContent += secondary + handles.map(name => `\n// ${name}.stop()`).join('');
     if (manual && !capture && location.protocol !== 'file:') history.replaceState(history.state, '', spellUrl(p.id));
     void texturesReady().then(() => {
       if (preview !== instance) return;

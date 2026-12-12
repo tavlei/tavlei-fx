@@ -43,6 +43,14 @@ try {
     assert.equal(await library.locator('.choices button').first().getAttribute('data-shot', { timeout: 2500 }), shot);
     await search.press('Enter');
     assert.equal(library.url(), base + '?show=' + shot);
+    const snippet = await library.locator('#code').textContent();
+    const loopCount = (snippet.match(/fx\.loop\(/g) ?? []).length;
+    const handles = [...snippet.matchAll(/const (\w+) = fx\.loop\(/g)].map(m => m[1]);
+    assert.equal(handles.length, loopCount, shot + ' must retain every loop');
+    assert.equal(new Set(handles).size, loopCount);
+    for (const handle of handles) {
+      assert.ok(snippet.includes('// ' + handle + '.stop()'), shot + ' cleanup for ' + handle);
+    }
     if (await search.isHidden()) await library.locator('.browse').click();
   }
   await search.fill('singularity');
