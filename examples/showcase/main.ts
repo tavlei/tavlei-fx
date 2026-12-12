@@ -505,7 +505,13 @@ async function main(): Promise<void> {
 
   // A bounded orbit keeps the duel readable and leaves recording views untouched.
   if (!capture && !cam) {
-    let drag: { id: number; x: number; y: number } | undefined;
+    const pointers = new Map<number, THREE.Vector2>();
+    const span = () => {
+      const [a, b] = pointers.values();
+      return Math.max(1, a!.distanceTo(b!));
+    };
+    let pinchStart = 1, pinchDistance = 1;
+    const zoom = (value: number) => THREE.MathUtils.clamp(value, .84, 1.18);
     const pose = () => {
       invalidate();
       if (shot) { focusShot(0); return; }
@@ -515,21 +521,34 @@ async function main(): Promise<void> {
     canvas.style.touchAction = 'none';
     canvas.style.cursor = 'grab';
     canvas.onpointerdown = e => {
+      if (pointers.size >= 2) return;
       canvas.setPointerCapture(e.pointerId);
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      pointers.set(e.pointerId, new THREE.Vector2(e.clientX, e.clientY));
+      if (pointers.size === 2) {
+        pinchStart = span();
+        pinchDistance = distance;
+      }
       canvas.style.cursor = 'grabbing';
     };
     canvas.onpointermove = e => {
-      if (drag?.id !== e.pointerId) return;
-      yaw = THREE.MathUtils.clamp(yaw - (e.clientX - drag.x) * .004, -.55, .55);
-      elevation = THREE.MathUtils.clamp(elevation + (e.clientY - drag.y) * .012, -1.1, 2.4);
-      drag.x = e.clientX;
-      drag.y = e.clientY;
+      const previous = pointers.get(e.pointerId);
+      if (!previous) return;
+      if (pointers.size === 1) {
+        yaw = THREE.MathUtils.clamp(yaw - (e.clientX - previous.x) * .004, -.55, .55);
+        elevation = THREE.MathUtils.clamp(elevation + (e.clientY - previous.y) * .012, -1.1, 2.4);
+      }
+      previous.set(e.clientX, e.clientY);
+      // Use the initial span so reversing a clamped pinch returns to the original view.
+      if (pointers.size === 2) distance = zoom(pinchDistance * (pinchStart / span()));
       pose();
     };
-    canvas.onlostpointercapture = () => { drag = undefined; canvas.style.cursor = 'grab'; };
+    const release = (e: PointerEvent) => {
+      pointers.delete(e.pointerId);
+      if (!pointers.size) canvas.style.cursor = 'grab';
+    };
+    canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = release;
     canvas.onwheel = e => {
-      distance = THREE.MathUtils.clamp(distance + e.deltaY * .0006, .84, 1.18);
+      distance = zoom(distance + e.deltaY * .0006);
       pose();
     };
     canvas.ondblclick = () => { resetOrbit(); pose(); };
