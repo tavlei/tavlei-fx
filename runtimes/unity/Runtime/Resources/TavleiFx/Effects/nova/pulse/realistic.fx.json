@@ -86,7 +86,7 @@
         }
       ],
       "id": "ring",
-      "lifetime": 0.6,
+      "lifetime": 0.38,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -100,7 +100,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 4,
+      "size": 3.2,
       "sizeOverLifetime": [
         [
           0,
@@ -131,7 +131,7 @@
         {
           "a": 1,
           "color": "#ffffff",
-          "t": 0.8
+          "t": 0.76
         },
         {
           "a": 0,
@@ -140,14 +140,14 @@
         }
       ],
       "id": "frost",
-      "lifetime": 2,
+      "lifetime": 2.15,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
       "rate": 0,
       "render": {
         "blend": "alpha",
-        "intensity": 1.2,
+        "intensity": 0.9,
         "material": "clip",
         "mode": "horizontal",
         "texture": {
@@ -157,7 +157,29 @@
       "shape": {
         "type": "point"
       },
-      "size": 2.8,
+      "size": 3.06,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.22
+        ],
+        [
+          0.13,
+          1
+        ],
+        [
+          0.24,
+          0.84
+        ],
+        [
+          0.43,
+          1.08
+        ],
+        [
+          1,
+          1.1
+        ]
+      ],
       "space": "local",
       "speed": 0,
       "textureSheet": {
@@ -170,8 +192,71 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 30,
+          "count": 1,
+          "time": 0.12
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#5ec4e6",
+          "t": 0
+        },
+        {
+          "a": 0.94,
+          "color": "#f2fcff",
+          "t": 0.28
+        },
+        {
+          "a": 0,
+          "color": "#b5ebf7",
+          "t": 1
+        }
+      ],
+      "id": "rebound",
+      "lifetime": 1.48,
+      "loop": false,
+      "maxParticles": 1,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.8,
+        "mode": "horizontal",
+        "order": 1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.84,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.13
+        ],
+        [
+          0.32,
+          1
+        ],
+        [
+          1,
+          0.45
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 16,
           "time": 0.02
+        },
+        {
+          "count": 10,
+          "time": 0.28
         }
       ],
       "collision": {
@@ -211,7 +296,7 @@
         "blend": "alpha",
         "intensity": 1,
         "mode": "billboard",
-        "texture": "star"
+        "texture": "spark"
       },
       "rotation": [
         0,
@@ -223,13 +308,13 @@
         "type": "cone"
       },
       "size": [
-        0.04,
-        0.08
+        0.05,
+        0.11
       ],
       "space": "world",
       "speed": [
-        2,
-        3.6
+        1.6,
+        2.8
       ]
     }
   ],
@@ -273,8 +358,43 @@
       "nodes": [
         {
           "blend": true,
-          "node": "flipbook",
-          "recolor": true
+          "node": "flipbook"
+        },
+        {
+          "gradient": [
+            {
+              "a": 0,
+              "color": "#0c2438",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#2a6f9c",
+              "t": 0.18
+            },
+            {
+              "a": 1,
+              "color": "#2a6f9c",
+              "t": 0.25
+            },
+            {
+              "a": 1,
+              "color": "#5ec4e6",
+              "t": 0.72
+            },
+            {
+              "a": 1,
+              "color": "#b5ebf7",
+              "t": 0.96
+            },
+            {
+              "a": 1,
+              "color": "#459ada",
+              "t": 1
+            }
+          ],
+          "input": "alpha",
+          "node": "ramp"
         }
       ]
     }
