@@ -63,7 +63,7 @@ export function findEffects(core: Core, phrase: string, opts: { style?: string; 
 
 export type CellInfo = { key: string; element: string; style: string; intensity: string; status?: string };
 export type ShowResult =
-  | { ok: true; id: string; cells: CellInfo[]; authored: string[] }
+  | { ok: true; id: string; cells: CellInfo[]; authored: string[]; variants: { style: string; element: string }[] }
   | { ok: false; error: string; didYouMean: string[] };
 
 export function showEffect(core: Core, raw: string): ShowResult {
@@ -71,15 +71,23 @@ export function showEffect(core: Core, raw: string): ShowResult {
   const all = core.index.cells.filter((c) => c.id === id);
   const cells = element ? all.filter((c) => c.element === element) : all;
   // FXIR can define additional elements without ranked catalog cells.
-  const authored = [...(core.files.get(id) ?? [])]
-    .filter(([, elements]) => !element || elements.has(element))
-    .map(([style]) => `effects/${id}/${style}.fx.json`).sort();
-  if (!authored.length) {
-    const why = all.length ? `no ${id} cell with element "${element}"` : `unknown effect id "${id}"`;
-    return { ok: false, error: why, didYouMean: all.length ? [...new Set(all.map((c) => `${id}:${c.element}`))].slice(0, 3) : didYouMean(core, [id]) };
+  const styles = core.files.get(id);
+  if (!styles) return { ok: false, error: `unknown effect id "${id}"`, didYouMean: didYouMean(core, [id]) };
+  const variants = [...styles.keys()].sort().flatMap(style =>
+    [...styles.get(style)!].sort()
+      .filter(name => !element || name === element)
+      .map(name => ({ style, element: name })));
+  if (!variants.length) {
+    const names = new Set([...styles.values()].flatMap(values => [...values]));
+    return {
+      ok: false, error: `no ${id} cell with element "${element}"`,
+      didYouMean: [...names].sort().slice(0, 3).map(name => `${id}:${name}`),
+    };
   }
+  const authored = [...new Set(variants.map(v => `effects/${id}/${v.style}.fx.json`))];
   return {
     ok: true,
+    variants,
     id,
     cells: cells.map((c) => ({ key: c.key, element: c.element, style: c.style, intensity: c.intensity, status: c.status })),
     authored,

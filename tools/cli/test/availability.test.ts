@@ -56,4 +56,13 @@ describe('runtime availability', () => {
     const status = showEffect(core, 'status/burn');
     expect(!status.ok && status.didYouMean.includes('status/burn')).toBe(false);
   });
+  it('reports exact authored pairs without inventing intensities or mixing styles', () => {
+    const r = showEffect(core, 'projectile/orb');
+    expect(r.ok && r.variants).toEqual([
+      { style: 'extra', element: 'water' },
+      { style: 'toon', element: 'fire' },
+      { style: 'toon', element: 'ice' },
+    ]);
+    expect(r.ok && r.cells).toHaveLength(1);
+  });
 });

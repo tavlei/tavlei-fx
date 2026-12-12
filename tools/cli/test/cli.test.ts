@@ -36,4 +36,10 @@ describe('tavlei-fx CLI', () => {
     expect(r.code).toBe(1);
     expect(r.err).toContain('Did you mean: projectile/orb');
   });
+  it('shows authored elements even when their intensity is not cataloged', () => {
+    const r = run('show', 'weather/rain');
+    expect(r.code).toBe(0);
+    expect(r.out).toContain('neutral toon');
+    expect(r.out.match(/water toon/g)).toHaveLength(1);
+  });
 });

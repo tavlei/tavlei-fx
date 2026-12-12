@@ -50,4 +50,10 @@ describe('MCP server', () => {
     const j = json(await c.callTool({ name: 'list_effects', arguments: { role: 'nova' } }));
     expect(j.effects.some((e: { id: string }) => e.id === 'nova/ring')).toBe(true);
   });
+  it('show_effect lists the playable variants separately from ranked cells', async () => {
+    const c = await connect();
+    const r = json(await c.callTool({ name: 'show_effect', arguments: { id: 'weather/rain:neutral' } }));
+    expect(r.variants).toContainEqual({ element: 'neutral', style: 'toon' });
+    expect(r.variants.every((v: { element: string }) => v.element === 'neutral')).toBe(true);
+  });
 });
