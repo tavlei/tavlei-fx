@@ -173,7 +173,16 @@ async function main(): Promise<void> {
   const linked = readPick(params);
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let auto = !capture && !shared && !linked;
-  let paused = auto && motion.matches;
+  const unavailable = auto && ['show', 'fx', 'spell'].some(k => params.has(k));
+  let paused = auto && (motion.matches || unavailable);
+  const presetNotice = document.createElement('div');
+  if (unavailable) {
+    presetNotice.className = 'preset-status';
+    presetNotice.setAttribute('role', 'status');
+    presetNotice.setAttribute('aria-label', 'Preset');
+    document.querySelector('#hud')!.prepend(presetNotice);
+    presetNotice.textContent = 'Preset unavailable. Choose a spell or open Effects.';
+  }
   // Keep the frame clock current while paused, but redraw only after a visible change.
   let dirty = true;
   const invalidate = () => { dirty = true; };
@@ -290,6 +299,7 @@ async function main(): Promise<void> {
   freeze.className = 'freeze';
   const setPaused = (value: boolean) => {
     paused = value;
+    if (!paused) presetNotice.remove();
     invalidate();
     if (paused) void texturesReady().then(invalidate);
     const label = value ? 'Resume animation' : 'Pause animation';
