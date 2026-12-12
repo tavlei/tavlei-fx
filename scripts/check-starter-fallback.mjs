@@ -26,6 +26,10 @@ try {
     assert.ok(await page.locator('canvas').isHidden());
     await source.focus();
     assert.ok(await source.evaluate(el => el.selectionEnd - el.selectionStart === el.value.length));
+    const language = page.getByLabel('Language');
+    await language.selectOption('combo.ts');
+    assert.equal(await page.getByLabel('combo.ts').inputValue(), readFileSync(resolve(root, 'combo.ts'), 'utf8'));
+    await language.selectOption('combo.mjs');
     await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Retry' }).click()]);
     assert.equal(await source.inputValue(), expected);
     for (const width of [320, 1366]) {

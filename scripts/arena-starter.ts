@@ -52,7 +52,7 @@ write('README.md', [
   'Open the local URL printed by Vite. With reduced motion enabled, press Play to begin. ' +
     'Use Pause, Resume and Replay.' + (hasLoops ? ' Stop loops ends continuous emission and lets particles fade.' : ''),
   '',
-  'If WebGL 2 cannot start, select the source in the preview to copy the exported module. Retry after enabling graphics acceleration.',
+  'Choose Code, select JavaScript or TypeScript, then focus the source to select it for copying. The source also works without WebGL 2. Retry after enabling graphics acceleration.',
   '',
   'For a production preview, run `npm run build` then `npm run preview`. ' +
     'The Vite plugin in `vite.config.js` serves the textures locally and copies them into the build.',
@@ -101,22 +101,47 @@ button:first-child{background:#e2d5ff;color:#181527}
 body.fallback header{position:static}
 body.fallback{padding:5vh 6vw}
 main{max-width:760px}
+dialog{box-sizing:border-box;width:min(92vw,760px);max-height:92dvh;background:#100e21;color:inherit;border:1px solid #736596;border-radius:16px}
+dialog::backdrop{background:#050310cc}
+#source label{display:block}
+select{font:inherit;margin:0 0 12px 6px}
+dialog textarea{max-height:48dvh}
+@media(max-width:420px){footer button{font-size:14px;padding:12px 6px}}
 textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0 16px;padding:12px;background:#161326;color:inherit;border:1px solid #736596;line-height:1.5}
 </style>
 <canvas></canvas><header><small>TAVLEI FX${variant}</small><h1>${title}</h1></header>
 <main hidden>
 <h2>3D preview unavailable</h2>
 <p>Try a browser with WebGL 2 and hardware acceleration enabled. You can still copy this module into your three.js project. See README.md for setup.</p>
-<label>combo.mjs<textarea rows="12" readonly></textarea></label>
 <button id="retry">Retry</button>
 </main>
-<footer><button id="replay">Play</button> <button id="pause" disabled>Pause</button> ${hasLoops ? '<button id="stop" disabled>Stop loops</button>' : ''}</footer>
+<dialog aria-label="Combo source">
+<section id="source">
+<label>Language<select><option value="combo.mjs">JavaScript</option><option value="combo.ts">TypeScript</option></select></label>
+<label><span>combo.mjs</span><textarea rows="12" readonly></textarea></label>
+</section>
+<form method="dialog"><button>Close</button></form>
+</dialog>
+<footer><button id="replay">Play</button> <button id="pause" disabled>Pause</button> ${hasLoops ? '<button id="stop" disabled>Stop loops</button>' : ''}<button id="code">Code</button></footer>
 <script type="module" src="./main.js"></script></html>`);
 write('main.js', `import * as THREE from 'three'
 import { createFxWithRegistry, createRegistry, texturesReady } from 'tavlei-fx'
 import definitions from './effects.json'
 import { playCombo } from './combo.mjs'
 import source from './combo.mjs?raw'
+import typedSource from './combo.ts?raw'
+
+const dialog = document.querySelector('dialog')
+const language = dialog.querySelector('select')
+const filename = dialog.querySelector('span')
+const field = dialog.querySelector('textarea')
+function showSource() {
+  filename.textContent = language.value
+  field.value = language.value === 'combo.ts' ? typedSource : source
+}
+language.onchange = showSource
+field.onfocus = () => field.select()
+showSource()
 
 const canvas = document.querySelector('canvas')
 let renderer
@@ -128,9 +153,7 @@ try {
   document.querySelector('footer').remove()
   document.body.classList.add('fallback')
   document.querySelector('main').hidden = false
-  const field = document.querySelector('textarea')
-  field.value = source
-  field.onfocus = () => field.select()
+  document.querySelector('#retry').before(document.querySelector('#source'))
   document.querySelector('#retry').onclick = () => location.reload()
 }
 if (renderer) start(renderer)
@@ -183,9 +206,23 @@ function start(renderer) {
     pauseButton.disabled = false
     setPaused(paused)
   }
+  let resumeAfterCode = false
+  document.querySelector('#code').onclick = () => {
+    resumeAfterCode = !paused
+    if (resumeAfterCode) setPaused(true)
+    dialog.showModal()
+  }
+  dialog.onclose = () => {
+    if (!resumeAfterCode) return
+    if (pauseButton.disabled) paused = false // replay starts after textures load
+    else setPaused(false)
+  }
   pauseButton.onclick = () => setPaused(!paused)
   motion.addEventListener('change', () => {
-    if (motion.matches && fx) setPaused(true)
+    if (motion.matches && fx) {
+      resumeAfterCode = false
+      setPaused(true)
+    }
   })
   replayButton.onclick = replay
   if (stopButton) stopButton.onclick = () => {
