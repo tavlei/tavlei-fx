@@ -88,12 +88,23 @@ export function singlePrompt(code: string) {
   ].filter(Boolean).join(' ');
 }
 
-// Construct the prompt only from local recipe metadata and validated selection bits.
-export function agentPrompt(shot: string, bits?: string) {
+// Never interpolate the page URL or unchecked query values into shell commands.
+function selection(shot: string, bits?: string) {
   const match = combos.find(([key]) => key === shot);
   if (!match) throw Error('Unknown arena combo');
   const mask = layerMask(shot, bits);
   const preset = '?show=' + shot + (mask.includes('0') ? '&layers=' + mask : '');
+  return { match, mask, preset };
+}
+
+export function starterCommand(shot: string, bits?: string) {
+  const { mask, preset } = selection(shot, bits);
+  const suffix = mask.includes('0') ? '-' + mask : '';
+  return 'npm run arena:starter -- "' + preset + '" ../' + shot + suffix + '-demo';
+}
+
+export function agentPrompt(shot: string, bits?: string) {
+  const { match, mask, preset } = selection(shot, bits);
   const selected = recipes[shot].filter((_, i) => mask[i] === '1');
   const details = selected.map(l => l.ref + (l.impact ? ' + ' + l.impact : '') + ' (' + l.style + ')');
   return [

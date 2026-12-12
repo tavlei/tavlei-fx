@@ -99,6 +99,8 @@ header em { color:#efc37d; font-style:normal }
 .layer-list label { display:flex; align-items:center; gap:10px; min-height:34px; padding-inline:4px; cursor:pointer }
 .layer-list label:hover { background:#433351 }
 .layer-list input { width:17px; height:17px; margin:0; accent-color:#ffcb78 }
+.layer-actions .starter { grid-column:1 / -1 }
+#starter-help { display:block; text-align:center; font-size:12px; color:#e0d6ed; margin-top:4px }
 .layer-actions { display:grid; grid-template-columns: 2fr 3fr; gap:5px }
 #layers .layer-actions button { padding:7px 3px; min-height:34px }
 .rail .single-prompt, #layers .prompt { color:#1e1321; background:#ffdb92; border-color:#ffe8b3 }

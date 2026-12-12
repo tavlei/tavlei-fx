@@ -6,7 +6,7 @@ import { parseCombo } from './parse-combo.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { agentPrompt, combos, recipes, castCombo } from '../examples/showcase/recipes.ts';
+import { starterCommand, agentPrompt, combos, recipes, castCombo } from '../examples/showcase/recipes.ts';
 import { generateCombo } from './generate-combo.ts';
 
 function recorder() {
@@ -98,6 +98,9 @@ test('shared URLs and offline queries preserve every nonempty selection', () => 
     for (let i = 1; i < 2 ** n; i++) {
       const bits = i.toString(2).padStart(n, '0');
       const prompt = agentPrompt(key, bits);
+      const command = starterCommand(key, bits);
+      const suffix = bits.includes('0') ? '-' + bits : '';
+      assert.equal(command, 'npm run arena:starter -- "' + prompt.match(/"(\?show=[^"]+)"/)[1] + '" ../' + key + suffix + '-demo');
       const selection = parseCombo(prompt.match(/"(\?show=[^"]+)"/)[1]);
       assert.equal(selection.key, key);
       assert.equal(selection.mask ?? '1'.repeat(n), bits);
@@ -122,6 +125,8 @@ test('shared URLs and offline queries preserve every nonempty selection', () => 
 });
 
 test('portal link exports only the selected module, texture and control', t => {
+  assert.throws(() => starterCommand('void;extra'), /Unknown/);
+  assert.doesNotMatch(starterCommand('void', '010;extra'), /extra/);
   const dir = mkdtempSync(join(tmpdir(), 'arena-link-'));
   const archive = join(dir, 'fixture.tgz');
   const target = join(dir, 'starter');

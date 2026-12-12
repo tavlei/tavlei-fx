@@ -47,6 +47,10 @@ try {
   await page.goto(pathToFileURL('out/Tavlei-Arena.html').href + '?show=void&layers=010&junk=BADINPUT');
   await page.waitForFunction(() => window.__ready);
   await page.locator('.mix').click();
+  const starter = page.getByRole('button', { name: 'Copy starter command' });
+  assert.equal(await starter.count(), 1);
+  await starter.press('Enter');
+  assert.equal(await page.evaluate(() => window.copied), 'npm run arena:starter -- "?show=void&layers=010" ../void-010-demo');
   const copy = page.getByRole('button', { name: 'Copy AI prompt' });
   assert.equal(await copy.count(), 1);
   await copy.focus();
@@ -60,6 +64,12 @@ try {
   await page.locator('.restore').click();
   assert.equal(await copy.innerText(), 'Copy AI prompt');
   await page.evaluate(() => { window.deny = true; });
+  const manual = page.waitForEvent('dialog');
+  const press = starter.click();
+  const command = await manual;
+  assert.equal(command.defaultValue(), 'npm run arena:starter -- "?show=void" ../void-demo');
+  await command.dismiss();
+  await press;
   const dialog = page.waitForEvent('dialog');
   const click = copy.click();
   const fallback = await dialog;
@@ -76,6 +86,12 @@ try {
   await page.locator('.mix').click();
   for (const [width, height] of [[320,568],[390,700],[740,360],[1280,720]]) {
     await page.setViewportSize({ width, height });
+    await starter.click();
+    assert.equal(await page.evaluate(() => window.copied), 'npm run arena:starter -- "?show=tempest" ../tempest-demo');
+    assert.ok(await starter.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight && el.scrollWidth <= el.clientWidth;
+    }));
     await copy.click();
     assert.match(await page.evaluate(() => window.copied), /Tempest/);
     assert.ok(await copy.evaluate(el => {

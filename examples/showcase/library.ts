@@ -1,4 +1,4 @@
-import { agentPrompt, singlePrompt, combos, recipes, layerMask } from './recipes';
+import { starterCommand, agentPrompt, singlePrompt, combos, recipes, layerMask } from './recipes';
 import { defaultRegistry, type EffectId, type Style, type Element as FxElement } from 'tavlei-fx';
 
 export type Pick = { shot?: string; layers?: string; id: EffectId; style: Style; element: FxElement };
@@ -58,7 +58,9 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
       <div class="layer-actions">
         <button class="restore">Restore all</button>
         <button class="prompt" aria-label="Copy AI prompt" title="Copy instructions for a three.js coding agent"><span aria-live="polite">Copy AI prompt</span></button>
+        <button class="starter" aria-label="Copy starter command" aria-describedby="starter-help"><span aria-live="polite">Copy starter command</span></button>
       </div>
+      <small id="starter-help">Run in Tavlei FX after npm ci</small>
     </section>
     <section id="catalog" hidden aria-label="Effect library">
       <div class="library-head"><strong>Effect library</strong><button class="close" aria-label="Close library">×</button></div>
@@ -85,26 +87,31 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   const allLayers = editor.querySelector<HTMLButtonElement>('.restore')!;
   const singleButton = root.querySelector<HTMLButtonElement>('.single-prompt')!;
   const comboButton = editor.querySelector<HTMLButtonElement>('.prompt')!;
+  const starter = editor.querySelector<HTMLButtonElement>('.starter')!;
   let request = '';
+  let command = '';
   let timer: number | undefined;
   const resetPrompt = () => {
     window.clearTimeout(timer);
+    starter.querySelector('span')!.textContent = 'Copy starter command';
     singleButton.querySelector('span')!.textContent = 'AI prompt';
     comboButton.querySelector('span')!.textContent = 'Copy AI prompt';
   };
-  for (const button of [singleButton, comboButton]) {
+  for (const button of [singleButton, comboButton, starter]) {
+    const value = () => button === starter ? command : request;
     button.onclick = async () => {
       pause();
-      const prompt = request;
+      const prompt = value();
       if (!prompt) return;
       try {
         await navigator.clipboard.writeText(prompt);
-        if (request !== prompt) return;
-        window.clearTimeout(timer);
-        button.querySelector('span')!.textContent = button === singleButton ? 'Copied' : 'Prompt copied';
+        if (value() !== prompt) return;
+        resetPrompt();
+        button.querySelector('span')!.textContent = button === starter ? 'Command copied' : button === singleButton ? 'Copied' : 'Prompt copied';
         timer = window.setTimeout(resetPrompt, 1800);
       } catch {
-        if (request === prompt) window.prompt('Copy this prompt for your coding agent', prompt);
+        if (value() === prompt) window.prompt(button === starter
+          ? 'Copy this command for the Tavlei FX checkout' : 'Copy this prompt for your coding agent', prompt);
       }
     };
   }
@@ -309,6 +316,7 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   render();
   return (p: Pick | null, snippet = '') => {
     current = p;
+    command = p?.shot ? starterCommand(p.shot, p.layers) : '';
     request = p?.shot ? agentPrompt(p.shot, p.layers) : snippet ? singlePrompt(snippet) : '';
     singleButton.hidden = !request || !!p?.shot;
     syncEditor(p);
