@@ -25,7 +25,8 @@
     "assets": "tsx ../../spec/bin/fx-build.ts --assets ../../effects",
     "build": "npm run assets && tsup",
     "prepack": "npm run build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:pack": "node test/pack.mjs"
   },
   "dependencies": {
     "three.quarks": "0.18.0"
