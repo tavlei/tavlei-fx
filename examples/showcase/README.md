@@ -21,6 +21,8 @@ npm i && npm run dev
 | 8 | Thunderbolt | `fx.play('sky_strike/lightning_strike:lightning', { at })` |
 | A | Autoplay | |
 
+Select a number key and use AI prompt or Copy code. The snippets include example coordinates. For the fireball, supply the target's scene object as `enemy` so the burn follows it for three seconds. The shield example uses a fixed center. For a moving character, pass a child Object3D at chest height to `fx.loop`. Run `node examples/showcase/check-shortcuts.mjs` after rebuilding the offline arena.
+
 URL options:
 - `?renderer=webgpu` draws with `WebGPURenderer` (WebGL2 backend where WebGPU is missing).
 - `?capture=<action,...>&w=640&h=360&cam=x,y,z,lookX,lookY,lookZ` hides the UI and steps time only through

@@ -74,13 +74,14 @@ export function layerMask(shot: string, bits?: string | null) {
   return bits?.length === count && /^[01]+$/.test(bits) && bits.includes('1') ? bits : '1'.repeat(count);
 }
 
-// Only use the snippet emitted by previewEffect, never raw URL or search input.
+// Only use the snippet emitted by the preview or shortcut, never raw URL or search input.
 export function singlePrompt(code: string) {
   return [
     'Integrate this Tavlei FX effect in my three.js game using the selected style and element.',
     'Use the local Tavlei FX checkout and skills/tavlei-fx/SKILL.md. Ask for the checkout if missing.',
     'Use the regular web package and its matching textures. Reuse my scene and render loop.',
     'Adapt the arena coordinates to my game. Keep gameplay logic unchanged.',
+    code.includes('fx.status(enemy,') ? 'Use the target THREE.Object3D as enemy for the three-second burn after impact.' : '',
     code.split('\n')[0],
     code.startsWith('const loop =') ? 'Call loop.stop() when the ability ends.' : '',
     'Keep updating through the fade. Verify playback, replay and texture loading in the browser.',

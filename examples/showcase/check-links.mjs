@@ -201,7 +201,9 @@ try {
     const notice = page.getByRole('status');
     await page.getByRole('button', { name: 'Copy code', exact: true }).press('Enter');
     await notice.filter({ hasText: 'Code copied' }).waitFor();
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.locator('#code').innerText());
+    // Windows clipboard text uses CRLF even when the displayed snippet uses LF.
+    const clipboardCode = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(clipboardCode.replaceAll('\r\n', '\n'), await page.locator('#code').innerText());
     await page.getByText('Copy link', { exact: true }).click();
     await page.getByText('Link copied', { exact: true }).waitFor();
     assert.equal(await notice.textContent(), 'Link copied');

@@ -51,13 +51,13 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
     <div class="rail"><button class="browse" aria-controls="catalog" aria-expanded="false">✦ Effects <b></b></button>
     <button class="replay" hidden>↻ Replay</button><button class="stop" hidden>Stop</button>
     <button class="mix" hidden aria-expanded="false" aria-controls="layers">Layers</button>
-    <button class="single-prompt" hidden aria-label="Copy AI prompt" title="Copy instructions for a three.js coding agent"><span role="status">AI prompt</span></button></div>
+    <button class="single-prompt" hidden aria-label="Copy AI prompt" title="Copy instructions for a three.js coding agent"><span aria-live="polite">AI prompt</span></button></div>
     <section id="layers" aria-label="Combo layers" hidden>
       <div class="library-head">Layers<button class="dismiss" aria-label="Close layers">×</button></div>
       <div class="layer-list"></div>
       <div class="layer-actions">
         <button class="restore">Restore all</button>
-        <button class="prompt" aria-label="Copy AI prompt" title="Copy instructions for a three.js coding agent"><span role="status">Copy AI prompt</span></button>
+        <button class="prompt" aria-label="Copy AI prompt" title="Copy instructions for a three.js coding agent"><span aria-live="polite">Copy AI prompt</span></button>
       </div>
     </section>
     <section id="catalog" hidden aria-label="Effect library">
@@ -94,6 +94,7 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   };
   for (const button of [singleButton, comboButton]) {
     button.onclick = async () => {
+      pause();
       const prompt = request;
       if (!prompt) return;
       try {
@@ -296,7 +297,7 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   render();
   return (p: Pick | null, snippet = '') => {
     current = p;
-    request = p?.shot ? agentPrompt(p.shot, p.layers) : p && snippet ? singlePrompt(snippet) : '';
+    request = p?.shot ? agentPrompt(p.shot, p.layers) : snippet ? singlePrompt(snippet) : '';
     singleButton.hidden = !request || !!p?.shot;
     syncEditor(p);
     quick.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(p?.shot === shows[i]!.shot)));

@@ -79,13 +79,15 @@ async function main(): Promise<void> {
   const at = (o: THREE.Object3D, dx: number, dy: number): Vec3 => [o.position.x + dx, o.position.y + dy, o.position.z];
   const hand = (): Vec3 => at(hero, 0.45, 1.0);
   const chest = (): Vec3 => at(enemy, -0.2, 0.85);
+  const point = (v: Vec3) => v.map(x => Number(x.toFixed(6))).join(', ');
+  const pathCode = (from: Vec3, to: Vec3) => `from: [${point(from)}], to: [${point(to)}]`;
   const torches: FxLoop[] = [];
   let shield: FxLoop | null = null;
 
-  // 4. Each action is one call. The code shown on screen is the call itself.
+  // Evaluate snippet coordinates after resetting the previous preview's stance.
   const actions: { name: string; label: string; code: string; run: () => void }[] = [
     {
-      name: 'fireball', label: 'Fireball → burn', code: "fx.play('projectile/orb:fire', { from, to }).onHit(() => fx.status(enemy, 'status/burn', { seconds: 3 }))",
+      name: 'fireball', label: 'Fireball → burn', get code() { return `fx.play('projectile/orb:fire', { ${pathCode(hand(), chest())} }).onHit(() => fx.status(enemy, 'status/burn', { seconds: 3 }))\n// enemy is the target THREE.Object3D in your scene`; },
       run: () =>
         fx.play('projectile/orb:fire', { from: hand(), to: chest() }).onHit(() => {
           impact();
@@ -93,19 +95,19 @@ async function main(): Promise<void> {
         }),
     },
     {
-      name: 'frost', label: 'Frost orb', code: "fx.play('projectile/orb:ice', { from, to })",
+      name: 'frost', label: 'Frost orb', get code() { return `fx.play('projectile/orb:ice', { ${pathCode(hand(), chest())} })`; },
       run: () => fx.play('projectile/orb:ice', { from: hand(), to: chest() }).onHit(() => impact('#4adcff')),
     },
     {
-      name: 'beam', label: 'Holy beam', code: "fx.play('beam/pillar:holy', { from, to })",
+      name: 'beam', label: 'Holy beam', get code() { return `fx.play('beam/pillar:holy', { ${pathCode(hand(), at(enemy, 0, .025))} })`; },
       run: () => fx.play('beam/pillar:holy', { from: hand(), to: at(enemy, 0, 0.025) }).onHit(() => impact('#ffce66', 7)),
     },
     {
-      name: 'slash', label: 'Sword slash', code: "fx.play('slash/arc', { from, to })",
+      name: 'slash', label: 'Sword slash', get code() { return `fx.play('slash/arc', { ${pathCode(at(enemy, -2.4, 1), at(enemy, .1, 1))} })`; },
       run: () => fx.play('slash/arc', { from: at(enemy, -2.4, 1), to: at(enemy, 0.1, 1) }).onHit(() => impact('#ff89a1', 10)),
     },
     {
-      name: 'shield', label: 'Shield on/off', code: "const shield = fx.loop('shield/dome:arcane', at)   // shield.stop()",
+      name: 'shield', label: 'Shield on/off', get code() { return `const loop = fx.loop('shield/dome:arcane', [${point(at(hero, 0, shieldCenter.position.y))}])\n// loop.stop()`; },
       run: () => {
         if (shield && !shield.done) {
           shield.stop();
@@ -114,7 +116,7 @@ async function main(): Promise<void> {
       },
     },
     {
-      name: 'coin', label: 'Coin pickup', code: "fx.play('pickup/coin', { at })",
+      name: 'coin', label: 'Coin pickup', code: "fx.play('pickup/coin', { at: [0, 0.9, 1] })",
       run: () => fx.play('pickup/coin', { at: [0, 0.9, 1] }),
     },
     {
@@ -125,21 +127,21 @@ async function main(): Promise<void> {
       },
     },
     {
-      name: 'storm', label: 'Thunderbolt', code: "fx.play('sky_strike/lightning_strike:lightning', { at })",
+      name: 'storm', label: 'Thunderbolt', get code() { return `fx.play('sky_strike/lightning_strike:lightning', { at: [${point(at(enemy, 0, 0))}] })`; },
       run: () => fx.play('sky_strike/lightning_strike:lightning', { at: at(enemy, 0, 0) }).onHit(() => impact('#4adcff')),
     },
   ];
 
   // Keep the old spell names playable from bookmarks and recordings.
   const strike = (name: string, label: string, id: EffectRef, pos: () => Vec3, color: string) => ({
-    name, label, code: `fx.play('${id}', { at, style: 'toon' })`,
+    name, label, get code() { return `fx.play('${id}', { at: [${point(pos())}], style: 'toon' })`; },
     run: () => fx.play(id, { at: pos(), style: 'toon' }).onHit(() => impact(color, 7)),
   });
   actions.push(
     strike('sun', 'Sun Lance', 'sky_strike/orbital_beam:holy', () => at(enemy, 0, .025), '#ffd551'),
     {
       name: 'combo', label: 'Arc Flurry',
-      code: "fx.play('slash/combo:lightning', { from, to, style: 'toon' })",
+      get code() { return `fx.play('slash/combo:lightning', { ${pathCode(at(enemy, -1.85, .95), chest())}, style: 'toon' })`; },
       run: () => fx.play('slash/combo:lightning', {
         from: at(enemy, -1.85, .95), to: chest(), style: 'toon',
       }).onHit(() => impact('#bf8fff', 9)),
@@ -209,6 +211,7 @@ async function main(): Promise<void> {
     copy.dataset.spell = name;
     copy.dataset.label = a.label;
     codeEl.textContent = a.code;
+    if (!capture && name !== 'torch') showSelection(null, codeEl.textContent);
   };
   window.__cast = cast;
   shortcuts.forEach((a, i) => {
@@ -382,9 +385,8 @@ async function main(): Promise<void> {
       else instance.play(ref, { ...args, style: p.style }).onHit(() => {
         if (target || (travel && !path)) impact(p.element === 'ice' ? '#62d8ff' : '#ffae65', 8);
       });
-      const point = (v: Vec3) => v.map(x => Number(x.toFixed(6))).join(', ');
       const placement = 'from' in args
-        ? `from: [${point(args.from)}], to: [${point(args.to)}]`
+        ? pathCode(args.from, args.to)
         : 'at: [' + point(args.at) + ']';
       codeEl.textContent = loop
         ? `const loop = fx.loop('${ref}', [${point(pos)}], { style: '${p.style}' })\n// loop.stop()`
