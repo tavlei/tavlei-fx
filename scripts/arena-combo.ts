@@ -32,11 +32,12 @@ if (name === '--vite') {
     key, title, layers: recipes[key].map(layer => layer.title),
   })), null, 2));
 } else if (!match || extra.length) {
-  console.error('Expected an arena name or link, optional output.mjs (or -) and optional nonempty binary layer mask. Use --list.');
+  console.error('Expected an arena name or link, optional output.mjs, output.ts or - and optional nonempty binary layer mask. Use --list.');
   process.exitCode = 1;
 } else {
   const { key, mask: selected } = match;
-  const source = generateCombo(key, selected);
+  if (output && /\.d\.m?ts$/i.test(output)) throw Error('Choose a source file, not a declaration file.');
+  const source = generateCombo(key, selected, !!output && /\.m?ts$/i.test(output));
   if (!output || output === '-') process.stdout.write(source);
   else writeFileSync(output, source, { flag: 'wx' });
 }

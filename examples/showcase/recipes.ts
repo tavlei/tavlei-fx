@@ -112,6 +112,7 @@ export function agentPrompt(shot: string, bits?: string) {
     'Add the Tavlei FX ' + match[1] + ' combo to my three.js project using exactly these layers — ' + details.join(', ') + '.',
     'Use the local Tavlei FX checkout and skills/tavlei-fx/SKILL.md. If the checkout is missing, ask for its location.',
     'From the checkout run npm run --silent arena:combo -- "' + preset + '" - to get the module.',
+    'For TypeScript, replace the final dash with a new .ts file path to generate typed code.',
     'Run npm run --silent arena:combo -- --textures "' + preset + '" for the PNG paths relative to the matching package.',
     'Serve those assets in development and production. Reuse my scene and render loop. Keep gameplay logic unchanged.',
     selected.some(l => l.handle) ? 'Call the returned stop function when the ability ends.' : '',

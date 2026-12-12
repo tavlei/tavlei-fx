@@ -317,3 +317,20 @@ test('copied catalogue links select exactly the files of their published style',
   assert.equal(textureSelection('data:text/plain,' + link), undefined);
   assert.equal(textureSelection('?fx=aoe%2Fblizzard'), undefined);
 });
+
+test('TypeScript file exports keep the same executable combo as JS', async t => {
+  const { transformSync } = await import('esbuild');
+  const dir = mkdtempSync(join(tmpdir(), 'arena ts '));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const run = name => spawnSync(process.execPath, ['--import', 'tsx', 'scripts/arena-combo.ts',
+    '?show=void&layers=010', join(dir, name)], { encoding: 'utf8' });
+  assert.equal(run('portal.d.ts').status, 1);
+  for (const ext of ['ts', 'mts', 'mjs']) {
+    const file = 'portal.' + ext;
+    const r = run(file);
+    assert.equal(r.status, 0, r.stderr);
+    const code = readFileSync(join(dir, file), 'utf8');
+    assert.equal(code.includes('fx: Fx, at: [number, number, number]'), ext !== 'mjs');
+    assert.equal(transformSync(code, { loader: 'ts' }).code, transformSync(generateCombo('void', '010')).code);
+  }
+});

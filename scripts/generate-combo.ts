@@ -1,17 +1,20 @@
 import { recipes, combos } from '../examples/showcase/recipes';
 
-export function generateCombo(key: string, mask?: string) {
+export function generateCombo(key: string, mask?: string, typed = false) {
   const [, title] = combos.find(([shot]) => shot === key)!;
   const enabled = recipes[key].filter((_, i) => !mask || mask[i] === '1');
   const origin = enabled[0].at;
   const point = (at: number[]) => 'point(' + at.join(', ') + ')';
   const lines = [
     '// Tavlei FX / ' + title + '. Keep fx.update(dt) running through the fade.',
-    '/** @param {import("tavlei-fx").Fx} fx @param {[number, number, number]} [at] */',
-    'export function playCombo(fx, at = [' + origin.join(', ') + ']) {',
+    typed ? "import type { Fx } from 'tavlei-fx'" :
+      '/** @param {import("tavlei-fx").Fx} fx @param {[number, number, number]} [at] */',
+    'export function playCombo(' + (typed ? 'fx: Fx, at: [number, number, number]' : 'fx, at') +
+      ' = [' + origin.join(', ') + ']) {',
     '  const [x, y, z] = at',
-    '  /** @param {number} a @param {number} b @param {number} c @returns {[number, number, number]} */',
-    '  const point = (a, b, c) => [x + (a - (' + origin[0] + ')), y + (b - (' + origin[1] + ')), z + (c - (' + origin[2] + '))]',
+    ...(typed ? [] : ['  /** @param {number} a @param {number} b @param {number} c @returns {[number, number, number]} */']),
+    '  const point = ' + (typed ? '(a: number, b: number, c: number): [number, number, number]' : '(a, b, c)') +
+      ' => [x + (a - (' + origin[0] + ')), y + (b - (' + origin[1] + ')), z + (c - (' + origin[2] + '))]',
   ];
   const stops: string[] = [];
   for (const { ref, at, handle, style, impact } of enabled) {

@@ -74,6 +74,8 @@ npm run --silent arena:combo -- --textures Singularity
 npm run --silent arena:combo -- Singularity "/absolute/game/src/singularity.mjs"
 ```
 
+For TypeScript, choose a new `.ts` or `.mts` output file instead of `.mjs`. The module imports the `Fx` type and accepts an optional three-number position. Standard output stays JavaScript. With TypeScript 5.9.3, full dependency checks still report TS2416 in `three.quarks` (QuarksLoader). The generated modules pass strict checks with `skipLibCheck`.
+
 In an existing Vite game, run `npm run --silent arena:combo -- --vite "/absolute/game/fx-textures.mjs" Singularity Phoenix aoe/blizzard/toon` from this checkout. Add the generated default export to the Vite plugins array. Choose a new file path and list every combo or quoted selection you use.
 
 For a catalogue effect, pass the effect ID and style together, for example `npm run --silent arena:combo -- --textures aoe/blizzard/toon`. Both `--textures` and `--vite` also accept the quoted catalogue link from Copy link or Copy preset, for example `"?fx=aoe%2Fblizzard&style=toon&element=ice"`. Keep all three fields. The `--textures` command prints the PNG paths relative to the installed package. Use the same combo name or quoted arena query for the texture list and the module. [Serve the files in Vite](skills/tavlei-fx/references/threejs.md#file-textures-in-vite) in both development and production.
