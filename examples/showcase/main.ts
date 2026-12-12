@@ -125,6 +125,15 @@ async function main(): Promise<void> {
   const spell = params.get('spell') ?? '';
   const shared = shareable.has(spell) ? spell : null;
   let auto = !capture && !shared;
+  const notice = document.createElement('div');
+  notice.className = 'copy-notice';
+  notice.setAttribute('role', 'status');
+  let clearNotice: number | undefined;
+  const copied = (message: string) => {
+    window.clearTimeout(clearNotice);
+    notice.textContent = message;
+    clearNotice = window.setTimeout(() => { notice.textContent = ''; }, 1800);
+  };
   const copy = document.createElement('button');
   copy.textContent = 'Copy link';
   copy.hidden = true;
@@ -139,7 +148,7 @@ async function main(): Promise<void> {
     auto = false;
     try {
       await navigator.clipboard.writeText(url.href);
-      copy.textContent = 'Copied';
+      copied('Link copied');
     } catch {
       window.prompt('Copy this link', url.href);
     }
@@ -158,8 +167,6 @@ async function main(): Promise<void> {
     a.run();
     copy.hidden = !shareable.has(name);
     copy.dataset.spell = name;
-    copy.textContent = 'Copy link';
-    copyCode.textContent = 'Copy code';
     codeEl.textContent = a.code;
   };
   window.__cast = cast;
@@ -177,7 +184,7 @@ async function main(): Promise<void> {
     const code = codeEl.textContent ?? '';
     try {
       await navigator.clipboard.writeText(code);
-      copyCode.textContent = 'Code copied';
+      copied('Code copied');
     } catch {
       window.prompt('Copy this code', code);
     }
@@ -197,7 +204,7 @@ async function main(): Promise<void> {
   autoBtn.innerHTML = '<kbd>A</kbd>Autoplay';
   autoBtn.onclick = () => (auto = !auto);
   ui.append(autoBtn);
-  initHud();
+  initHud(notice);
   addEventListener('keydown', (e) => {
     const n = Number(e.key);
     if (n >= 1 && n <= actions.length) select(actions[n - 1]!.name);

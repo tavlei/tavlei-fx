@@ -37,9 +37,13 @@ try {
     await page.getByText(spell === 'frost' ? 'Frost orb' : 'Fireball → burn').click();
     assert.equal(page.url(), base + '?spell=' + spell);
     assert.equal(await page.evaluate(() => document.body.scrollWidth), width);
-    await page.getByText('Copy code', { exact: true }).click();
+    const notice = page.getByRole('status');
+    await page.getByRole('button', { name: 'Copy code', exact: true }).press('Enter');
+    await notice.filter({ hasText: 'Code copied' }).waitFor();
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.locator('#code').innerText());
     await page.getByText('Copy link', { exact: true }).click();
+    await page.getByText('Link copied', { exact: true }).waitFor();
+    assert.equal(await notice.textContent(), 'Link copied');
     const link = await page.evaluate(() => navigator.clipboard.readText());
     assert.equal(link, page.url());
     const recipient = await context.newPage();

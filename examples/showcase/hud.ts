@@ -26,7 +26,7 @@ const glyphs = [
   'M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18',
 ];
 
-export function initHud(): void {
+export function initHud(notice: HTMLElement): void {
   if (document.body.classList.contains('capture')) return;
   const ui = document.getElementById('ui')!;
   const code = document.getElementById('code')!;
@@ -37,7 +37,7 @@ export function initHud(): void {
   dock.className = 'dock';
   const name = document.createElement('div');
   name.className = 'spell-name';
-  dock.append(name, slots);
+  dock.append(name, slots, notice);
   const tools = document.createElement('div');
   tools.className = 'tools';
   ui.append(dock, tools);
