@@ -9,10 +9,7 @@ function selectCombo() {
   const key = combo.value;
   const dir = '../' + key + '-demo';
   preview.href = 'Tavlei-Arena.html?show=' + key;
-  document.getElementById('commands')!.textContent = [
-    'npm ci', 'npm run arena:starter -- ' + key + ' ' + dir,
-    'cd ' + dir, 'npm install', 'npm run dev',
-  ].join('\n');
+  document.getElementById('command')!.textContent = 'npm run arena:demo -- ' + key + ' ' + dir;
   document.getElementById('prompt')!.textContent = agentPrompt(key);
   document.querySelectorAll('[role=status]').forEach(node => { node.textContent = ''; });
 }

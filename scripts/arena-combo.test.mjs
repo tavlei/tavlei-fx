@@ -215,3 +215,20 @@ test('starter builds missing outputs once and verifies the result before packing
   assert.equal(incomplete.status, 1);
   assert.match(incomplete.stderr, /Web build did not produce runtimes\/web\/dist\/index.js/);
 });
+
+test('demo refuses occupied destinations before install or dev', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'demo occupied '));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const npm = join(dir, 'fake.cjs');
+  writeFileSync(npm, "require('node:fs').writeFileSync(process.argv[1] + '.called', 'called')");
+  const run = (...args) => spawnSync(process.execPath, ['--import', 'tsx', 'scripts/arena-starter.ts', '--dev', ...args], {
+    encoding: 'utf8', env: { ...process.env, npm_execpath: npm },
+  });
+  const result = run('?show=void&layers=010', dir);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /destination already exists/);
+  const extra = run('void', join(dir, 'demo'), 'custom.tgz');
+  assert.notEqual(extra.status, 0);
+  assert.match(extra.stderr, /Expected/);
+  assert.throws(() => readFileSync(npm + '.called'), { code: 'ENOENT' });
+});

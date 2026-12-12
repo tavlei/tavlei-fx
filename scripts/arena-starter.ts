@@ -1,12 +1,14 @@
+import { execFileSync } from 'node:child_process';
 import { ensureStarterBuild, packStarter } from './pack-starter';
 import { accessSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parseCombo } from './parse-combo';
 import { generateCombo } from './generate-combo';
 
-const [name, folder, archive, ...extra] = process.argv.slice(2);
+const launch = process.argv[2] === '--dev';
+const [name, folder, archive, ...extra] = process.argv.slice(launch ? 3 : 2);
 const match = parseCombo(name);
-if (!match || !folder || extra.length) {
+if (!match || !folder || extra.length || (launch && archive !== undefined)) {
   throw Error('Expected "Singularity" new-folder [path/to/tavlei-fx.tgz]');
 }
 const { key, title, mask, layers } = match;
@@ -190,4 +192,13 @@ if (stopButton) stopButton.onclick = () => {
 }
 if (!motion.matches) replay()
 `);
-console.log(title, dir, files.size, 'texture candidates. Run npm install and npm run dev there.');
+if (launch) {
+  // Start only after this invocation created the directory and finished writing the project.
+  const npm = process.env.npm_execpath!;
+  const run = (...args: string[]) => execFileSync(process.execPath, [npm, ...args], { cwd: dir, stdio: 'inherit' });
+  console.log('Installing', title, 'in', dir);
+  run('install');
+  run('run', 'dev');
+} else {
+  console.log(title, dir, files.size, 'texture candidates. Run npm install and npm run dev there.');
+}

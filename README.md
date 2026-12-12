@@ -32,6 +32,10 @@ Add `?show=void` to see Singularity or `?show=wings` for Phoenix. Open `Effects`
 
 ## Start a standalone three.js demo
 
+For a local preview, run `npm ci` once in the checkout, then `npm run arena:demo -- Singularity ../singularity-demo`. This creates a new project, installs its dependencies and starts Vite. Open the printed address. For subsequent runs, use `npm run dev` in the generated folder.
+
+To export without launching Vite, use `arena:starter` below.
+
 Run `npm ci` once in the checkout. The first starter builds the web runtime. Later exports reuse it while the runtime sources, build outputs and selected textures match. Use an unused directory whose parent exists.
 
 ```sh

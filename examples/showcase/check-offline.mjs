@@ -35,11 +35,8 @@ try {
       await page.getByText('Copy prompt', { exact: true }).click();
       const prompt = await page.evaluate(() => window.copied);
       assert.ok(prompt.includes(name + ' combo') && prompt.includes('"?show=' + key + '"'));
-      await page.getByText('Copy commands', { exact: true }).click();
-      assert.equal(await page.evaluate(() => window.copied), [
-        'npm ci', 'npm run arena:starter -- ' + key + ' ../' + key + '-demo',
-        'cd ../' + key + '-demo', 'npm install', 'npm run dev',
-      ].join('\n'));
+      await page.getByText('Copy command', { exact: true }).click();
+      assert.equal(await page.evaluate(() => window.copied), 'npm run arena:demo -- ' + key + ' ../' + key + '-demo');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
