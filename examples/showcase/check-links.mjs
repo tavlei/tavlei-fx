@@ -198,7 +198,7 @@ try {
     await page.getByText(spell === 'frost' ? 'Frost orb' : 'Fireball → burn').click();
     assert.equal(page.url(), base + '?spell=' + spell);
     assert.equal(await page.evaluate(() => document.body.scrollWidth), width);
-    const notice = page.getByRole('status');
+    const notice = page.getByRole('status', { name: 'Clipboard' });
     await page.getByRole('button', { name: 'Copy code', exact: true }).press('Enter');
     await notice.filter({ hasText: 'Code copied' }).waitFor();
     // Windows clipboard text uses CRLF even when the displayed snippet uses LF.

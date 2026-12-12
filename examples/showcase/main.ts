@@ -181,6 +181,7 @@ async function main(): Promise<void> {
   const notice = document.createElement('div');
   notice.className = 'copy-notice';
   notice.setAttribute('role', 'status');
+  notice.setAttribute('aria-label', 'Clipboard');
   let clearNotice: number | undefined;
   const copied = (message: string) => {
     window.clearTimeout(clearNotice);
@@ -303,6 +304,7 @@ async function main(): Promise<void> {
     const status = document.createElement('div');
     status.className = 'graphics-status';
     status.setAttribute('role', 'status');
+    status.setAttribute('aria-label', 'Graphics');
     document.body.append(status);
     canvas.addEventListener('webglcontextlost', event => {
       event.preventDefault();

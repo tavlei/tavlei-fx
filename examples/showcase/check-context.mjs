@@ -35,7 +35,7 @@ try {
       canvas.addEventListener('webglcontextlost', () => resolve(), { once: true });
       window.loss.loseContext();
     }));
-    const status = page.locator('.graphics-status');
+    const status = page.getByRole('status', { name: 'Graphics' });
     assert.ok(await status.isVisible(), 'show a recovery message');
     if (!paused) assert.ok(await page.evaluate(() => window.clip.paused));
     const before = await count();
