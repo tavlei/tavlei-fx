@@ -1,7 +1,7 @@
 // Run from the checkout with node --import tsx --test scripts/arena-combo.test.mjs
-import { rmSync, mkdtempSync, writeFileSync, readFileSync, unlinkSync, rmdirSync } from 'node:fs';
+import { mkdirSync, rmSync, mkdtempSync, writeFileSync, readFileSync, unlinkSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { parseCombo } from './parse-combo.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -161,6 +161,9 @@ test('portal link exports only the selected module, texture and control', t => {
 test('starter builds missing outputs once and verifies the result before packing', t => {
   const dir = mkdtempSync(join(tmpdir(), 'arena-build-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
+  mkdirSync(join(dir, 'textures'));
+  writeFileSync(join(dir, 'textures/fire.png'), 'fixture');
+  writeFileSync(join(dir, 'textures/fire.png.provenance.json'), 'fixture');
   const npm = join(dir, 'fake-npm.cjs');
   writeFileSync(npm, `
     const fs = require('node:fs');
@@ -188,6 +191,19 @@ test('starter builds missing outputs once and verifies the result before packing
     assert.equal(calls(), before);
   }
   assert.equal(calls(), '+++');
+  for (const [i, file] of ['runtimes/web/src/api.ts', 'spec/src/fxir.ts', 'package-lock.json',
+                           'runtimes/web/dist/index.js', 'runtimes/web/dist/index.d.ts',
+                           'runtimes/web/assets/textures/fire.png'].entries()) {
+    const path = join(dir, file);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, 'changed' + i);
+    const before = calls();
+    const result = check();
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(calls(), before + '+', file);
+    assert.equal(check().status, 0);
+    assert.equal(calls(), before + '+');
+  }
   unlinkSync(join(dir, 'runtimes/web/dist/index.js'));
   writeFileSync(npm, '// simulate successful exit without producing output');
   const incomplete = check();

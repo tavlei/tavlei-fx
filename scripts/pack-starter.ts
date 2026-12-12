@@ -1,21 +1,44 @@
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { globSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { buildSync } from 'esbuild';
 
-// npm ci publishes assets but does not build the JS entry or declarations.
+// The generated demo uses the checkout's source definitions alongside the built runtime.
+// Validate both sides of the build, even when a branch switch preserves output files.
+function buildFingerprint() {
+  const hash = createHash('sha256');
+  const files = globSync([
+    'runtimes/web/src/**/*.ts', 'spec/src/**/*.ts', 'runtimes/web/tsup.config.ts',
+    'runtimes/web/tsconfig.json', 'runtimes/web/package.json', 'package-lock.json',
+    'runtimes/web/dist/index.js', 'runtimes/web/dist/index.d.ts',
+  ]);
+  for (const file of files.sort()) {
+    const data = readFileSync(file);
+    hash.update(JSON.stringify([file, data.length])).update(data);
+  }
+  return hash.digest('hex');
+}
+
 export function ensureStarterBuild(textures: Set<string>, npm: string) {
+  const stamp = 'out/starter-build.sha256';
   const required = ['dist/index.js', 'dist/index.d.ts'];
   for (const texture of textures) {
     required.push('assets/' + texture, 'assets/' + texture + '.provenance.json');
   }
-  const missing = () => required.find(file => !existsSync(join('runtimes/web', file)));
-  if (!missing()) return;
+  const outdated = () => required.find(file => {
+    const built = join('runtimes/web', file);
+    if (!existsSync(built)) return true;
+    return file.startsWith('assets/') && !readFileSync(built).equals(readFileSync(file.slice(7)));
+  });
+  if (!outdated() && existsSync(stamp) && readFileSync(stamp, 'utf8') === buildFingerprint()) return;
   console.error('Building the web runtime for the starter...');
   execFileSync(process.execPath, [npm, 'run', 'build', '-w', 'tavlei-fx'], { stdio: 'inherit' });
-  const absent = missing();
+  const absent = outdated();
   if (absent) throw Error('Web build did not produce runtimes/web/' + absent);
+  mkdirSync(dirname(stamp), { recursive: true });
+  writeFileSync(stamp, buildFingerprint());
 }
 
 // Keep the full library and its registry untouched. This private package belongs to one demo.
