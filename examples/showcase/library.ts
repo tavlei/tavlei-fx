@@ -314,10 +314,10 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
     if (e.detail === 0) browse.focus({ preventScroll: true });
   };
   render();
-  return (p: Pick | null, snippet = '') => {
+  return (p: Pick | null, snippet = '', shortcutAssets: string[] = []) => {
     current = p;
     command = p?.shot ? starterCommand(p.shot, p.layers) : '';
-    request = p?.shot ? agentPrompt(p.shot, p.layers) : snippet ? singlePrompt(snippet, p ? p.id + '/' + p.style : undefined) : '';
+    request = p?.shot ? agentPrompt(p.shot, p.layers) : snippet ? singlePrompt(snippet, p ? [p.id + '/' + p.style] : shortcutAssets) : '';
     singleButton.hidden = !request || !!p?.shot;
     syncEditor(p);
     quick.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(p?.shot === shows[i]!.shot)));

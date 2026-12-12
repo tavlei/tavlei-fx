@@ -93,9 +93,9 @@ async function main(): Promise<void> {
   let shield: FxLoop | null = null;
 
   // Evaluate snippet coordinates after resetting the previous preview's stance.
-  const actions: { name: string; label: string; code: string; run: () => void }[] = [
+  const actions: { name: string; label: string; assets: EffectId[]; code: string; run: () => void }[] = [
     {
-      name: 'fireball', label: 'Fireball → burn', get code() { return `fx.play('projectile/orb:fire', { ${pathCode(hand(), chest())} }).onHit(() => fx.status(enemy, 'status/burn', { seconds: 3 }))\n// enemy is the target THREE.Object3D in your scene`; },
+      name: 'fireball', assets: ['projectile/orb', 'status/burn'], label: 'Fireball → burn', get code() { return `fx.play('projectile/orb:fire', { ${pathCode(hand(), chest())} }).onHit(() => fx.status(enemy, 'status/burn', { seconds: 3 }))\n// enemy is the target THREE.Object3D in your scene`; },
       run: () =>
         fx.play('projectile/orb:fire', { from: hand(), to: chest() }).onHit(() => {
           impact();
@@ -103,19 +103,19 @@ async function main(): Promise<void> {
         }),
     },
     {
-      name: 'frost', label: 'Frost orb', get code() { return `fx.play('projectile/orb:ice', { ${pathCode(hand(), chest())} })`; },
+      name: 'frost', assets: ['projectile/orb'], label: 'Frost orb', get code() { return `fx.play('projectile/orb:ice', { ${pathCode(hand(), chest())} })`; },
       run: () => fx.play('projectile/orb:ice', { from: hand(), to: chest() }).onHit(() => impact('#4adcff')),
     },
     {
-      name: 'beam', label: 'Holy beam', get code() { return `fx.play('beam/pillar:holy', { ${pathCode(hand(), at(enemy, 0, .025))} })`; },
+      name: 'beam', assets: ['beam/pillar'], label: 'Holy beam', get code() { return `fx.play('beam/pillar:holy', { ${pathCode(hand(), at(enemy, 0, .025))} })`; },
       run: () => fx.play('beam/pillar:holy', { from: hand(), to: at(enemy, 0, 0.025) }).onHit(() => impact('#ffce66', 7)),
     },
     {
-      name: 'slash', label: 'Sword slash', get code() { return `fx.play('slash/arc', { ${pathCode(at(enemy, -2.4, 1), at(enemy, .1, 1))} })`; },
+      name: 'slash', assets: ['slash/arc'], label: 'Sword slash', get code() { return `fx.play('slash/arc', { ${pathCode(at(enemy, -2.4, 1), at(enemy, .1, 1))} })`; },
       run: () => fx.play('slash/arc', { from: at(enemy, -2.4, 1), to: at(enemy, 0.1, 1) }).onHit(() => impact('#ff89a1', 10)),
     },
     {
-      name: 'shield', label: 'Shield on/off', get code() { return `const loop = fx.loop('shield/dome:arcane', [${point(at(hero, 0, shieldCenter.position.y))}])\n// loop.stop()`; },
+      name: 'shield', assets: ['shield/dome'], label: 'Shield on/off', get code() { return `const loop = fx.loop('shield/dome:arcane', [${point(at(hero, 0, shieldCenter.position.y))}])\n// loop.stop()`; },
       run: () => {
         if (shield && !shield.done) {
           shield.stop();
@@ -124,31 +124,31 @@ async function main(): Promise<void> {
       },
     },
     {
-      name: 'coin', label: 'Coin pickup', code: "fx.play('pickup/coin', { at: [0, 0.9, 1] })",
+      name: 'coin', assets: ['pickup/coin'], label: 'Coin pickup', code: "fx.play('pickup/coin', { at: [0, 0.9, 1] })",
       run: () => fx.play('pickup/coin', { at: [0, 0.9, 1] }),
     },
     {
-      name: 'torch', label: 'Torches on/off', code: "fx.loop('environment_loop/torch:fire', at)",
+      name: 'torch', assets: ['environment_loop/torch'], label: 'Torches on/off', code: "fx.loop('environment_loop/torch:fire', at)",
       run: () => {
         if (torches.length) torches.splice(0).forEach((t) => t.stop());
         else for (const p of posts) torches.push(fx.loop('environment_loop/torch:fire', p.toArray() as Vec3));
       },
     },
     {
-      name: 'storm', label: 'Thunderbolt', get code() { return `fx.play('sky_strike/lightning_strike:lightning', { at: [${point(at(enemy, 0, 0))}] })`; },
+      name: 'storm', assets: ['sky_strike/lightning_strike'], label: 'Thunderbolt', get code() { return `fx.play('sky_strike/lightning_strike:lightning', { at: [${point(at(enemy, 0, 0))}] })`; },
       run: () => fx.play('sky_strike/lightning_strike:lightning', { at: at(enemy, 0, 0) }).onHit(() => impact('#4adcff')),
     },
   ];
 
   // Keep the old spell names playable from bookmarks and recordings.
   const strike = (name: string, label: string, id: EffectRef, pos: () => Vec3, color: string) => ({
-    name, label, get code() { return `fx.play('${id}', { at: [${point(pos())}], style: 'toon' })`; },
+    name, label, assets: [id.split(':')[0] as EffectId], get code() { return `fx.play('${id}', { at: [${point(pos())}], style: 'toon' })`; },
     run: () => fx.play(id, { at: pos(), style: 'toon' }).onHit(() => impact(color, 7)),
   });
   actions.push(
     strike('sun', 'Sun Lance', 'sky_strike/orbital_beam:holy', () => at(enemy, 0, .025), '#ffd551'),
     {
-      name: 'combo', label: 'Arc Flurry',
+      name: 'combo', assets: ['slash/combo'], label: 'Arc Flurry',
       get code() { return `fx.play('slash/combo:lightning', { ${pathCode(at(enemy, -1.85, .95), chest())}, style: 'toon' })`; },
       run: () => fx.play('slash/combo:lightning', {
         from: at(enemy, -1.85, .95), to: chest(), style: 'toon',
@@ -156,7 +156,7 @@ async function main(): Promise<void> {
     },
     strike('eclipse', 'Eclipse', 'sky_strike/eclipse:dark', () => at(enemy, 0, .025), '#c979ff'),
     {
-      name: 'spikes', label: 'Ember Spikes',
+      name: 'spikes', assets: ['ground_slam/spikes'], label: 'Ember Spikes',
       code: "fx.play('ground_slam/spikes:fire', { at: [0, 0.025, 0], style: 'toon' })",
       run: () => fx.play('ground_slam/spikes:fire', { at: [0, .025, 0], style: 'toon' }),
     },
@@ -238,7 +238,8 @@ async function main(): Promise<void> {
     copy.dataset.spell = name;
     copy.dataset.label = a.label;
     codeEl.textContent = a.code;
-    if (!capture && name !== 'torch') showSelection(null, codeEl.textContent);
+    if (!capture && name !== 'torch') showSelection(null, codeEl.textContent,
+      a.assets.map(id => id + '/' + registry.defaultStyle(id)));
   };
   window.__cast = cast;
   shortcuts.forEach((a, i) => {

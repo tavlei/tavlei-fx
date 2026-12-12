@@ -76,23 +76,24 @@ export function layerMask(shot: string, bits?: string | null) {
 
 const frameInstructions = 'Run fx.update(dt) once per frame with dt in seconds, including during fade-out. Reuse any existing update call. Verify playback, replay and texture loading in the browser.';
 
-function registryInstructions(input: string) {
+function registryInstructions(...selections: string[]) {
+  const inputs = selections.map(s => '"' + s + '"').join(' ');
   return [
     'Keep an existing full registry. For a selective registry, merge the exported definitions into the game registry without losing other effects or impacts.',
     'Run from the checkout with new output paths in the game. For Vite, add the generated plugin only if texture serving is missing. Include all required selections in both commands.',
-    'npm run --silent arena:combo -- --registry effects.json "' + input + '"',
-    'npm run --silent arena:combo -- --vite fx-textures.mjs "' + input + '"',
+    'npm run --silent arena:combo -- --registry effects.json ' + inputs,
+    'npm run --silent arena:combo -- --vite fx-textures.mjs ' + inputs,
   ].join('\n');
 }
 
 // Only use the snippet emitted by the preview or shortcut, never raw URL or search input.
-export function singlePrompt(code: string, effectStyle?: string) {
+export function singlePrompt(code: string, assets: string[]) {
   return [
     'Integrate this Tavlei FX effect in my three.js game using the selected style and element.',
     'Use the local Tavlei FX checkout and skills/tavlei-fx/SKILL.md. Ask for the checkout if missing.',
     'Use the regular web package and its matching textures. Reuse my scene and render loop.',
-    effectStyle ? 'From the checkout run npm run --silent arena:combo -- --textures ' + effectStyle + ' for the package-relative PNG paths.' : '',
-    effectStyle ? registryInstructions(effectStyle) : '',
+    ...assets.map(key => 'From the checkout run npm run --silent arena:combo -- --textures ' + key + ' for the package-relative PNG paths.'),
+    assets.length ? registryInstructions(...assets) : '',
     'Adapt the arena coordinates to my game. Keep gameplay logic unchanged.',
     code.includes('fx.status(enemy,') ? 'Use the target THREE.Object3D as enemy for the three-second burn after impact.' : '',
     code.split('\n')[0],

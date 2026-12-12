@@ -32,7 +32,13 @@ try {
     assert.ok(prompt.includes(code.split('\n')[0]), prompt);
     assert.equal(prompt.includes('Object3D'), i === 0);
     assert.equal(prompt.includes('loop.stop()'), i === 4);
-    assert.doesNotMatch(prompt, /portal\/ground|arena:combo/);
+    assert.doesNotMatch(prompt, /portal\/ground/);
+    const keys = [id.split(':')[0] + '/toon'];
+    if (i === 0) keys.push('status/burn/toon');
+    const inputs = keys.map(key => '"' + key + '"').join(' ');
+    assert.ok(prompt.includes('--registry effects.json ' + inputs + '\n'), prompt);
+    assert.ok(prompt.includes('--vite fx-textures.mjs ' + inputs + '\n'), prompt);
+    for (const key of keys) assert.ok(prompt.includes('--textures ' + key + ' '), prompt);
     assert.ok(await copy.evaluate(el => el.getBoundingClientRect().right <= innerWidth));
   }
   await page.locator('.specials button').nth(1).click();
