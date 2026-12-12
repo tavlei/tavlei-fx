@@ -17,18 +17,24 @@ try {
     page.setDefaultTimeout(5000);
     const errors = [];
     page.on('pageerror', err => errors.push(err.message));
+    await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
     const response = await page.goto(server.resolvedUrls.local[0]);
     assert.equal(response.status(), 200);
     const source = page.getByLabel('combo.mjs');
     await source.waitFor();
     assert.equal(await source.inputValue(), expected);
-    assert.equal(await page.getByRole('button').count(), 1);
+
     assert.ok(await page.locator('canvas').isHidden());
     await source.focus();
     assert.ok(await source.evaluate(el => el.selectionEnd - el.selectionStart === el.value.length));
-    const language = page.getByLabel('Language');
+    const language = page.getByLabel('Content');
     await language.selectOption('combo.ts');
     assert.equal(await page.getByLabel('combo.ts').inputValue(), readFileSync(resolve(root, 'combo.ts'), 'utf8'));
+    await language.selectOption('AI prompt');
+    await page.getByRole('button', { name: 'Copy', exact: true }).click();
+    await page.getByText('Selected. Copy manually.').waitFor();
+    assert.ok(await page.getByRole('textbox', { name: 'AI prompt' }).evaluate(el =>
+      document.activeElement === el && el.selectionEnd - el.selectionStart === el.value.length && el.value.includes('playCombo')));
     await language.selectOption('combo.mjs');
     await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Retry' }).click()]);
     assert.equal(await source.inputValue(), expected);

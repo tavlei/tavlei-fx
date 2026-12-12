@@ -39,6 +39,15 @@ write('package.json', JSON.stringify({
 const query = '?show=' + key + (mask ? '&layers=' + mask : '');
 const list = layers.map(({ title, ref, style, impact }) =>
   '- ' + title + ' — `' + ref + '`' + (impact ? ' → `' + impact + '` on hit' : '') + ' (' + style + ')');
+const task =
+  'Integrate the ' + title + ' selection (' + query + ') from the attached starter folder into my three.js game. ' +
+    'Read `main.js` for the registry setup. Use `combo.ts` for TypeScript or `combo.mjs` for JavaScript, as in the preview. ' +
+    'Use the matching `effects.json` and texture paths from `vite.config.js`. ' +
+    'Keep my scene, camera, renderer and gameplay logic. Use the full Tavlei FX package if my game already has it. ' +
+    'Call `playCombo(fx, at)` at the chosen world position. ' +
+    (hasLoops ? 'Save the returned function and call it when the ability ends. ' : '') +
+    'Run `fx.update(dt)` once per frame with seconds, including during fade-out. ' +
+    'Verify the effect and replay in a browser and check that all textures load.';
 write('README.md', [
   '# ' + title + variant + ' · Tavlei FX',
   '',
@@ -52,7 +61,7 @@ write('README.md', [
   'Open the local URL printed by Vite. With reduced motion enabled, press Play to begin. ' +
     'Use Pause, Resume and Replay.' + (hasLoops ? ' Stop loops ends continuous emission and lets particles fade.' : ''),
   '',
-  'Choose Code, select JavaScript or TypeScript, then focus the source to select it for copying. The source also works without WebGL 2. Retry after enabling graphics acceleration.',
+  'Choose Code, select JavaScript, TypeScript or AI prompt, then press Copy. Give the agent access to this starter folder. The source also works without WebGL 2. Retry after enabling graphics acceleration.',
   '',
   'For a production preview, run `npm run build` then `npm run preview`. ' +
     'The Vite plugin in `vite.config.js` serves the textures locally and copies them into the build.',
@@ -72,14 +81,7 @@ write('README.md', [
   '',
   '## Task for a coding agent',
   '',
-  '> Integrate the ' + title + ' selection from this folder into my three.js game. ' +
-    'Read `main.js` for the registry setup. Use `combo.ts` for TypeScript or `combo.mjs` for JavaScript, as in the preview. ' +
-    'Use the matching `effects.json` and texture paths from `vite.config.js`. ' +
-    'Keep my scene, camera, renderer and gameplay logic. Use the full Tavlei FX package if my game already has it. ' +
-    'Call `playCombo(fx, at)` at the chosen world position. ' +
-    (hasLoops ? 'Save the returned function and call it when the ability ends. ' : '') +
-    'Run `fx.update(dt)` once per frame with seconds, including during fade-out. ' +
-    'Verify the effect and replay in a browser and check that all textures load.',
+  '> ' + task,
   '',
 ].join('\n'));
 write('effects.json', JSON.stringify(definitions));
@@ -105,7 +107,10 @@ dialog{box-sizing:border-box;width:min(92vw,760px);max-height:92dvh;background:#
 dialog::backdrop{background:#050310cc}
 #source label{display:block}
 select{font:inherit;margin:0 0 12px 6px}
-dialog textarea{max-height:48dvh}
+dialog textarea{max-height:40dvh}
+dialog form{display:inline;margin-left:8px}
+#source output{display:block;font-size:14px;min-height:20px}
+main form{display:none}
 @media(max-width:420px){footer button{font-size:14px;padding:12px 6px}}
 textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0 16px;padding:12px;background:#161326;color:inherit;border:1px solid #736596;line-height:1.5}
 </style>
@@ -117,10 +122,11 @@ textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0 16px;paddin
 </main>
 <dialog aria-label="Combo source">
 <section id="source">
-<label>Language<select><option value="combo.mjs">JavaScript</option><option value="combo.ts">TypeScript</option></select></label>
+<label>Content<select><option value="combo.mjs">JavaScript</option><option value="combo.ts">TypeScript</option><option value="AI prompt">AI prompt</option></select></label>
 <label><span>combo.mjs</span><textarea rows="12" readonly></textarea></label>
+<button id="copy">Copy</button><form method="dialog"><button>Close</button></form>
+<output aria-live="polite"></output>
 </section>
-<form method="dialog"><button>Close</button></form>
 </dialog>
 <footer><button id="replay">Play</button> <button id="pause" disabled>Pause</button> ${hasLoops ? '<button id="stop" disabled>Stop loops</button>' : ''}<button id="code">Code</button></footer>
 <script type="module" src="./main.js"></script></html>`);
@@ -132,14 +138,30 @@ import source from './combo.mjs?raw'
 import typedSource from './combo.ts?raw'
 
 const dialog = document.querySelector('dialog')
-const language = dialog.querySelector('select')
+const content = dialog.querySelector('select')
+const feedback = dialog.querySelector('output')
+const task = ${JSON.stringify(task)}
 const filename = dialog.querySelector('span')
 const field = dialog.querySelector('textarea')
 function showSource() {
-  filename.textContent = language.value
-  field.value = language.value === 'combo.ts' ? typedSource : source
+  filename.textContent = content.value
+  feedback.textContent = ''
+  field.value = content.value === 'AI prompt' ? task : content.value === 'combo.ts' ? typedSource : source
 }
-language.onchange = showSource
+content.onchange = showSource
+dialog.querySelector('#copy').onclick = async () => {
+  const text = field.value
+  feedback.textContent = ''
+  try {
+    await navigator.clipboard.writeText(text)
+    if (text === field.value) feedback.textContent = 'Copied'
+  } catch {
+    if (text !== field.value) return
+    field.focus()
+    field.select()
+    feedback.textContent = 'Selected. Copy manually.'
+  }
+}
 field.onfocus = () => field.select()
 showSource()
 
@@ -210,6 +232,7 @@ function start(renderer) {
   document.querySelector('#code').onclick = () => {
     resumeAfterCode = !paused
     if (resumeAfterCode) setPaused(true)
+    feedback.textContent = ''
     dialog.showModal()
   }
   dialog.onclose = () => {

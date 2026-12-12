@@ -33,18 +33,29 @@ try {
   assert.ok(await pause.isDisabled());
   if (await stop.count()) assert.ok(await stop.isDisabled());
   await idle();
+  await page.context().grantPermissions(['clipboard-write', 'clipboard-read']);
   const code = page.getByRole('button', { name: 'Code', exact: true });
   const dialog = page.getByRole('dialog', { name: 'Combo source' });
   await code.press('Enter');
   await dialog.waitFor();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  for (const file of ['combo.mjs', 'combo.ts']) {
-    await dialog.getByLabel('Language').focus();
-    await dialog.getByLabel('Language').selectOption(file);
-    const field = dialog.getByLabel(file);
-    assert.equal(await field.inputValue(), readFileSync(resolve(root, file), 'utf8'));
+  const guide = readFileSync(resolve(root, 'README.md'), 'utf8');
+  const prompt = guide.split('## Task for a coding agent')[1].trim().slice(2);
+  assert.ok(prompt.includes(guide.match(/\?show=[^"]+/)[0]));
+  for (const file of ['combo.mjs', 'combo.ts', 'AI prompt']) {
+    await dialog.getByLabel('Content').focus();
+    await dialog.getByLabel('Content').selectOption(file);
+    const field = dialog.getByRole('textbox', { name: file, exact: true });
+    const expected = file === 'AI prompt' ? prompt : readFileSync(resolve(root, file), 'utf8');
+    assert.equal(await field.inputValue(), expected);
     await page.keyboard.press('Tab');
     assert.ok(await field.evaluate(el => el.selectionEnd - el.selectionStart === el.value.length));
+    await dialog.getByRole('button', { name: 'Copy', exact: true }).click();
+    await dialog.getByText('Copied', { exact: true }).waitFor();
+    // Windows clipboard text uses CRLF.
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(copied.replaceAll('\r\n', '\n'), expected);
+    assert.ok(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth));
   }
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
