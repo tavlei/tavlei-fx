@@ -1726793,8 +1726793,8 @@ export const effects: Record<string, unknown> = {
               "t": 0.4
             },
             {
-              "a": 0.3,
-              "color": "#a3200c",
+              "a": 0.48,
+              "color": "#ee5a14",
               "t": 0.75
             },
             {
@@ -1726996,17 +1726996,17 @@ export const effects: Record<string, unknown> = {
           "m_flame": [
             {
               "a": 0,
-              "color": "#ff9a50",
+              "color": "#e85318",
               "t": 0
             },
             {
               "a": 0.95,
-              "color": "#ff9a50",
+              "color": "#e85318",
               "t": 0.1
             },
             {
               "a": 0.95,
-              "color": "#ff9a50",
+              "color": "#e85318",
               "t": 1
             }
           ],
@@ -1727305,14 +1727305,14 @@ export const effects: Record<string, unknown> = {
               "t": 0.4
             },
             {
-              "a": 0.1,
+              "a": 0.38,
               "color": "#5ec4e6",
               "t": 0.7
             },
             {
               "a": 0,
               "color": "#5ec4e6",
-              "t": 0.85
+              "t": 1
             }
           ],
           "embers": [
@@ -1727508,17 +1727508,17 @@ export const effects: Record<string, unknown> = {
           "m_flame": [
             {
               "a": 0,
-              "color": "#4aa8d4",
+              "color": "#1479ba",
               "t": 0
             },
             {
               "a": 0.95,
-              "color": "#4aa8d4",
+              "color": "#1479ba",
               "t": 0.1
             },
             {
               "a": 0.95,
-              "color": "#4aa8d4",
+              "color": "#1479ba",
               "t": 1
             }
           ],
@@ -1727920,8 +1727920,8 @@ export const effects: Record<string, unknown> = {
             "t": 0.4
           },
           {
-            "a": 0.3,
-            "color": "#a3200c",
+            "a": 0.48,
+            "color": "#ee5a14",
             "t": 0.75
           },
           {
@@ -1727931,7 +1727931,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "crater",
-        "lifetime": 1.8,
+        "lifetime": 2.32,
         "loop": false,
         "maxParticles": 2,
         "phase": "impact",
@@ -1727951,7 +1727951,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.4,
+        "size": 1.94,
         "sizeOverLifetime": [
           [
             0,
@@ -1728044,8 +1728044,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          1.6,
-          2.1
+          1.25,
+          1.65
         ],
         "sizeOverLifetime": [
           [
@@ -1728154,8 +1728154,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          1.6,
-          2.1
+          1.25,
+          1.65
         ],
         "sizeOverLifetime": [
           [
@@ -1728246,8 +1728246,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          1.5,
-          2
+          1.22,
+          1.58
         ],
         "sizeOverLifetime": [
           [
@@ -1728334,8 +1728334,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          1.5,
-          2
+          1.22,
+          1.58
         ],
         "sizeOverLifetime": [
           [
@@ -1728740,17 +1728740,17 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0,
-            "color": "#ff9a50",
+            "color": "#e85318",
             "t": 0
           },
           {
             "a": 0.95,
-            "color": "#ff9a50",
+            "color": "#e85318",
             "t": 0.1
           },
           {
             "a": 0.95,
-            "color": "#ff9a50",
+            "color": "#e85318",
             "t": 1
           }
         ],
@@ -1728761,14 +1728761,14 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
-          "intensity": 1.3,
+          "intensity": 1,
           "mode": "billboard",
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.62,
+        "size": 0.83,
         "space": "world",
         "speed": 0,
         "sub": true,
@@ -1728795,20 +1728795,20 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
-          "lifetime": 0.42,
+          "lifetime": 0.62,
           "minVertexDistance": 0,
           "width": [
             [
               0,
-              0.15
+              0.28
             ],
             [
               0.12,
-              0.8
+              1.05
             ],
             [
               0.45,
-              0.5
+              0.72
             ],
             [
               1,
@@ -1729009,8 +1729009,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          1.9,
-          2.4
+          1.6,
+          2.1
         ],
         "sizeOverLifetime": [
           [
@@ -1729107,8 +1729107,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          1.9,
-          2.4
+          1.6,
+          2.1
         ],
         "sizeOverLifetime": [
           [
