@@ -45,7 +45,7 @@ describe('effect build', { timeout: 300_000 }, () => {
     if (v.ok) {
       expect(Object.keys(v.fx.elements).sort()).toEqual(['fire', 'ice']);
       expect(v.fx.emitters.map((e) => e.id)).toEqual([
-        'charge_glow', 'core', 'trail', 'impact_flash', 'impact_sparks', 'linger_smoke',
+        'charge_glow', 'mantle', 'core', 'streak', 'trail', 'impact_flash', 'impact_sparks', 'linger_smoke',
       ]);
     }
   });
