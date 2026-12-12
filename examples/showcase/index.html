@@ -15,6 +15,12 @@
       #code { position: fixed; left: 16px; top: 14px; font: 13px ui-monospace, monospace; color: #9fb3d9; background: #0d0f13b3; padding: 6px 10px; border-radius: 6px; white-space: pre; }
       #help { position: fixed; right: 16px; top: 14px; opacity: 0.55; font-size: 12px; text-align: right; }
       @media (max-width: 1000px) { #help { display: none; } }
+      @media (max-width: 760px) {
+        #ui { width: 96vw; gap: 4px; bottom: 8px; }
+        #ui button { font-size: 12px; padding: 7px 8px; }
+        #ui kbd { display: none; }
+        #code { left: 8px; right: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; }
+      }
       body.capture #ui, body.capture #help, body.capture #code { display: none; }
     </style>
   </head>

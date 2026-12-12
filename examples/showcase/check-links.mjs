@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+import { createServer } from 'vite';
+
+// Run from the repository root after building tavlei-fx.
+const server = await createServer({
+  root: fileURLToPath(new URL('.', import.meta.url)),
+  server: { host: '127.0.0.1', port: 0 },
+});
+let browser;
+try {
+  await server.listen();
+  browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+  const base = server.resolvedUrls.local[0];
+  const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+  for (const [width, height, spell, element] of [[320, 568, 'frost', 'ice'], [390, 844, 'fireball', 'fire']]) {
+    const page = await context.newPage();
+    await page.setViewportSize({ width, height });
+    const initial = spell === 'frost' ? 'fireball' : 'frost';
+    await page.goto(base + '?spell=' + initial + '&extra=discard#private');
+    await page.waitForFunction(() => window.__ready);
+    await page.getByText(spell === 'frost' ? 'Frost orb' : 'Fireball → burn').click();
+    assert.equal(page.url(), base + '?spell=' + spell);
+    assert.equal(await page.evaluate(() => document.body.scrollWidth), width);
+    await page.getByText('Copy code', { exact: true }).click();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.locator('#code').innerText());
+    await page.getByText('Copy link', { exact: true }).click();
+    const link = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(link, page.url());
+    const recipient = await context.newPage();
+    await recipient.goto(link);
+    await recipient.waitForFunction(() => window.__hits > 0);
+    assert.ok((await recipient.locator('#code').innerText()).includes('orb:' + element));
+    assert.equal(await recipient.locator('#ui button.on').count(), 0);
+    console.log('PASS', spell, width, height);
+    await recipient.close();
+    await page.close();
+  }
+} finally {
+  await browser?.close();
+  await server.close();
+}

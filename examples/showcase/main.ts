@@ -129,21 +129,71 @@ async function main(): Promise<void> {
 
   const codeEl = document.getElementById('code')!;
   const ui = document.getElementById('ui')!;
+  const spell = params.get('spell');
+  const shared = spell === 'fireball' || spell === 'frost' ? spell : null;
+  let auto = !capture && !shared;
+  const copy = document.createElement('button');
+  copy.textContent = 'Copy link';
+  copy.hidden = true;
+  const spellUrl = (name: string) => {
+    const url = new URL(location.origin + location.pathname);
+    if (params.get('renderer') === 'webgpu') url.searchParams.set('renderer', 'webgpu');
+    if (name === 'fireball' || name === 'frost') url.searchParams.set('spell', name);
+    return url;
+  };
+  copy.onclick = async () => {
+    const url = spellUrl(copy.dataset.spell!);
+    auto = false;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      copy.textContent = 'Copied';
+    } catch {
+      window.prompt('Copy this link', url.href);
+    }
+  };
+  const select = (name: string) => {
+    auto = false;
+    cast(name);
+    if (!capture) history.replaceState(history.state, "", spellUrl(name));
+  };
   const cast = (name: string): void => {
     const a = actions.find((x) => x.name === name);
     if (!a) throw new Error(`no action "${name}": ${actions.map((x) => x.name).join(', ')}`);
     a.run();
+    copy.hidden = name !== 'fireball' && name !== 'frost';
+    copy.dataset.spell = name;
+    copy.textContent = 'Copy link';
+    copyCode.textContent = 'Copy code';
     codeEl.textContent = a.code;
   };
   window.__cast = cast;
   actions.forEach((a, i) => {
     const b = document.createElement('button');
     b.innerHTML = `<kbd>${i + 1}</kbd>${a.label}`;
-    b.onclick = () => cast(a.name);
+    b.onclick = () => select(a.name);
     ui.append(b);
   });
 
-  let auto = !capture;
+  const copyCode = document.createElement('button');
+  copyCode.textContent = 'Copy code';
+  copyCode.onclick = async () => {
+    auto = false;
+    const code = codeEl.textContent ?? '';
+    try {
+      await navigator.clipboard.writeText(code);
+      copyCode.textContent = 'Code copied';
+    } catch {
+      window.prompt('Copy this code', code);
+    }
+  };
+  const slow = document.createElement('button');
+  slow.textContent = 'Slow motion ¼×';
+  slow.setAttribute('aria-pressed', 'false');
+  slow.onclick = () => {
+    const active = slow.classList.toggle('on');
+    slow.setAttribute('aria-pressed', String(active));
+  };
+  ui.append(copy, copyCode, slow);
   let autoT = 0;
   let autoI = 0;
   const autoOrder = ['fireball', 'beam', 'frost', 'slash', 'coin', 'fireball', 'shield'];
@@ -153,7 +203,7 @@ async function main(): Promise<void> {
   ui.append(autoBtn);
   addEventListener('keydown', (e) => {
     const n = Number(e.key);
-    if (n >= 1 && n <= actions.length) cast(actions[n - 1]!.name);
+    if (n >= 1 && n <= actions.length) select(actions[n - 1]!.name);
     if (e.key.toLowerCase() === 'a') auto = !auto;
   });
 
@@ -162,12 +212,17 @@ async function main(): Promise<void> {
     const h = capture ? Number(params.get('h') ?? 360) : innerHeight;
     renderer.setSize(w, h, !!capture);
     camera.aspect = w / h;
+    // Preserve the recording camera and custom close-ups. Fit both characters in portrait.
+    if (!capture && cam?.length !== 6) {
+      camera.zoom = Math.min(1, camera.aspect / 1.42);
+    }
     camera.updateProjectionMatrix();
   };
   resize();
   addEventListener('resize', resize);
 
   const frame = (dt: number): void => {
+    if (!capture && slow.classList.contains('on')) dt *= 0.25;
     if (auto) {
       autoT -= dt;
       if (autoT <= 0) {
@@ -186,6 +241,7 @@ async function main(): Promise<void> {
     if (capture !== 'none') for (const name of capture.split(',')) cast(name);
   } else {
     cast('torch');
+    if (shared) cast(shared);
     const clock = new THREE.Clock();
     renderer.setAnimationLoop(() => frame(Math.min(clock.getDelta(), 0.1)));
   }
