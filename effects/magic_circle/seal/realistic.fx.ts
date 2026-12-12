@@ -63,9 +63,9 @@ const hideIf = (on: boolean, gr: Gradient): Gradient => (on ? gr : gr.map((k) =>
 /** Uneven glyph sites inside the band: [angle (deg), distance (m), size (m), rune shape, birth after the lock (s)]. */
 const RUNES: [number, number, number, string, number][] = [
   [22, 0.64, 0.6, 'dagaz', 0.02],
-  [91, 0.56, 0.4, 'othala', 0.07],
+  [91, 0.56, 0.52, 'othala', 0.07],
   [158, 0.66, 0.54, 'othala', 0.04],
-  [227, 0.6, 0.36, 'dagaz', 0.1],
+  [227, 0.6, 0.49, 'dagaz', 0.1],
   [301, 0.62, 0.48, 'dagaz', 0.06],
 ];
 /** Per rune: [rotation jitter (deg), heat (peak alpha of the hot line)]: uneven, never stamped copies. */
@@ -302,10 +302,10 @@ export default defineEffect({
     ] },
     // Glyph: the rune strokes warped as if burned by hand, mottled hot and dim, charring at broken edges.
     glyph: { nodes: [
-      { node: 'distortion', strength: 0.07, scale: 2.2, scroll: [0.04, 0.06] },
+      { node: 'distortion', strength: 0.026, scale: 2.2, scroll: [0.04, 0.06] },
       { node: 'noise', scale: 2.4, scroll: [0.12, 0.08], octaves: 3, seed: 4 },
       { node: 'ramp', input: 'mask', gradient: 'element' },
-      { node: 'dissolve', from: 0.1, to: 0.5, edge: 0.18, edgeColor: '#1a0f0a' },
+      { node: 'dissolve', from: 0.02, to: 0.32, edge: 0.07, edgeColor: '#1a0f0a' },
     ] },
     // Char: the rune's fat outline as a scorched mark, warped and eaten by noise into a ragged smudge.
     char: { nodes: [

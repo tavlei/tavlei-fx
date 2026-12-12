@@ -1037287,7 +1037287,7 @@ export const effects: Record<string, unknown> = {
         "phase": "anticipation",
         "rate": 0,
         "render": {
-          "blend": "additive",
+          "blend": "alpha",
           "intensity": 1.2,
           "material": "rune_in_fire",
           "mode": "horizontal",
@@ -1037300,7 +1037300,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.95,
+        "size": 2.35,
         "sizeOverLifetime": [
           [
             0,
@@ -1037378,7 +1037378,7 @@ export const effects: Record<string, unknown> = {
         "phase": "anticipation",
         "rate": 0,
         "render": {
-          "blend": "additive",
+          "blend": "alpha",
           "intensity": 1.2,
           "material": "rune_fire",
           "mode": "horizontal",
@@ -1037391,7 +1037391,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.95,
+        "size": 2.35,
         "sizeOverLifetime": [
           [
             0,
@@ -1037443,7 +1037443,7 @@ export const effects: Record<string, unknown> = {
         "phase": "anticipation",
         "rate": 0,
         "render": {
-          "blend": "additive",
+          "blend": "alpha",
           "intensity": 1.2,
           "material": "rune_in_nature",
           "mode": "horizontal",
@@ -1037456,7 +1037456,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.95,
+        "size": 2.35,
         "sizeOverLifetime": [
           [
             0,
@@ -1037504,7 +1037504,7 @@ export const effects: Record<string, unknown> = {
         "phase": "anticipation",
         "rate": 0,
         "render": {
-          "blend": "additive",
+          "blend": "alpha",
           "intensity": 1.2,
           "material": "rune_nature",
           "mode": "horizontal",
@@ -1037517,7 +1037517,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.95,
+        "size": 2.35,
         "sizeOverLifetime": [
           [
             0,
@@ -1039578,50 +1039578,50 @@ export const effects: Record<string, unknown> = {
           {
             "gradient": [
               {
-                "a": 1,
+                "a": 0,
                 "color": "#000000",
                 "t": 0
               },
               {
-                "a": 1,
+                "a": 0.02,
                 "color": "#0a0201",
                 "t": 0.4
               },
               {
-                "a": 1,
+                "a": 0.22,
                 "color": "#2a0a04",
                 "t": 0.6
               },
               {
-                "a": 1,
+                "a": 0.62,
                 "color": "#5a1c08",
-                "t": 0.78
+                "t": 0.72
               },
               {
                 "a": 1,
                 "color": "#8a3812",
-                "t": 0.88
+                "t": 0.8
               },
               {
                 "a": 1,
                 "color": "#b8561e",
-                "t": 0.95
+                "t": 0.87
               },
               {
                 "a": 1,
                 "color": "#e0884a",
-                "t": 1
+                "t": 0.95
               }
             ],
             "input": "luma",
             "node": "ramp"
           },
           {
-            "edge": 0.3,
+            "edge": 0.07,
             "edgeColor": "#000000",
-            "from": 0.42,
+            "from": 0.16,
             "node": "dissolve",
-            "to": 0.56
+            "to": 0.35
           },
           {
             "distance": 0.1,
@@ -1039657,50 +1039657,50 @@ export const effects: Record<string, unknown> = {
           {
             "gradient": [
               {
-                "a": 1,
+                "a": 0,
                 "color": "#000000",
                 "t": 0
               },
               {
-                "a": 1,
+                "a": 0.02,
                 "color": "#0a0201",
                 "t": 0.4
               },
               {
-                "a": 1,
+                "a": 0.22,
                 "color": "#2a0a04",
                 "t": 0.6
               },
               {
-                "a": 1,
+                "a": 0.62,
                 "color": "#5a1c08",
-                "t": 0.78
+                "t": 0.72
               },
               {
                 "a": 1,
                 "color": "#8a3812",
-                "t": 0.88
+                "t": 0.8
               },
               {
                 "a": 1,
                 "color": "#b8561e",
-                "t": 0.95
+                "t": 0.87
               },
               {
                 "a": 1,
                 "color": "#e0884a",
-                "t": 1
+                "t": 0.95
               }
             ],
             "input": "luma",
             "node": "ramp"
           },
           {
-            "edge": 0.3,
+            "edge": 0.07,
             "edgeColor": "#000000",
-            "from": 0.95,
+            "from": 0.68,
             "node": "dissolve",
-            "to": 0.42
+            "to": 0.16
           },
           {
             "distance": 0.1,
@@ -1039736,50 +1039736,50 @@ export const effects: Record<string, unknown> = {
           {
             "gradient": [
               {
-                "a": 1,
+                "a": 0,
                 "color": "#000000",
                 "t": 0
               },
               {
-                "a": 1,
+                "a": 0.02,
                 "color": "#020602",
                 "t": 0.4
               },
               {
-                "a": 1,
+                "a": 0.22,
                 "color": "#0a220c",
                 "t": 0.6
               },
               {
-                "a": 1,
+                "a": 0.62,
                 "color": "#1e4a1a",
-                "t": 0.78
+                "t": 0.72
               },
               {
                 "a": 1,
                 "color": "#3e7430",
-                "t": 0.88
+                "t": 0.8
               },
               {
                 "a": 1,
                 "color": "#5e9c44",
-                "t": 0.95
+                "t": 0.87
               },
               {
                 "a": 1,
                 "color": "#94c872",
-                "t": 1
+                "t": 0.95
               }
             ],
             "input": "luma",
             "node": "ramp"
           },
           {
-            "edge": 0.3,
+            "edge": 0.07,
             "edgeColor": "#000000",
-            "from": 0.95,
+            "from": 0.68,
             "node": "dissolve",
-            "to": 0.42
+            "to": 0.16
           },
           {
             "distance": 0.1,
@@ -1039815,50 +1039815,50 @@ export const effects: Record<string, unknown> = {
           {
             "gradient": [
               {
-                "a": 1,
+                "a": 0,
                 "color": "#000000",
                 "t": 0
               },
               {
-                "a": 1,
+                "a": 0.02,
                 "color": "#020602",
                 "t": 0.4
               },
               {
-                "a": 1,
+                "a": 0.22,
                 "color": "#0a220c",
                 "t": 0.6
               },
               {
-                "a": 1,
+                "a": 0.62,
                 "color": "#1e4a1a",
-                "t": 0.78
+                "t": 0.72
               },
               {
                 "a": 1,
                 "color": "#3e7430",
-                "t": 0.88
+                "t": 0.8
               },
               {
                 "a": 1,
                 "color": "#5e9c44",
-                "t": 0.95
+                "t": 0.87
               },
               {
                 "a": 1,
                 "color": "#94c872",
-                "t": 1
+                "t": 0.95
               }
             ],
             "input": "luma",
             "node": "ramp"
           },
           {
-            "edge": 0.3,
+            "edge": 0.07,
             "edgeColor": "#000000",
-            "from": 0.42,
+            "from": 0.16,
             "node": "dissolve",
-            "to": 0.56
+            "to": 0.35
           },
           {
             "distance": 0.1,
@@ -1047604,7 +1047604,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.58,
+        "size": 0.754,
         "sizeOverLifetime": [
           [
             0,
@@ -1047774,7 +1047774,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.522,
+        "size": 0.7105,
         "sizeOverLifetime": [
           [
             0,
@@ -1047999,7 +1047999,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.44800000000000006,
+        "size": 0.5824,
         "sizeOverLifetime": [
           [
             0,
@@ -1048135,7 +1048135,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.4032,
+        "size": 0.5488000000000001,
         "sizeOverLifetime": [
           [
             0,
@@ -1048377,7 +1048377,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.4,
+        "size": 0.52,
         "sizeOverLifetime": [
           [
             0,
@@ -1048551,7 +1048551,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 0.36,
+        "size": 0.49,
         "sizeOverLifetime": [
           [
             0,
@@ -1049916,7 +1049916,7 @@ export const effects: Record<string, unknown> = {
               0.04,
               0.06
             ],
-            "strength": 0.07
+            "strength": 0.026
           },
           {
             "node": "noise",
@@ -1049934,11 +1049934,11 @@ export const effects: Record<string, unknown> = {
             "node": "ramp"
           },
           {
-            "edge": 0.18,
+            "edge": 0.07,
             "edgeColor": "#1a0f0a",
-            "from": 0.1,
+            "from": 0.02,
             "node": "dissolve",
-            "to": 0.5
+            "to": 0.32
           }
         ]
       },
