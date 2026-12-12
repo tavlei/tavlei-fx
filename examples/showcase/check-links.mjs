@@ -37,6 +37,21 @@ try {
   await library.locator('.browse').click();
   const registryCount = Number(await library.locator('.browse b').textContent());
   assert.equal(await library.locator('.choices button').count(), registryCount);
+  const search = library.getByRole('searchbox');
+  for (const [name, shot] of [['Singularity', 'void'], ['PHOENIX', 'wings'], ['Meteorfall', 'meteor'], ['Ice Nova', 'frost']]) {
+    await search.fill(name);
+    assert.equal(await library.locator('.choices button').first().getAttribute('data-shot', { timeout: 2500 }), shot);
+    await search.press('Enter');
+    assert.equal(library.url(), base + '?show=' + shot);
+    if (await search.isHidden()) await library.locator('.browse').click();
+  }
+  await search.fill('singularity');
+  await library.getByLabel('Style', { exact: true }).selectOption('toon');
+  assert.equal(await library.locator('.choices [data-shot]').count(), 0);
+  await library.getByLabel('Style', { exact: true }).selectOption('');
+  await search.fill('');
+  assert.equal(await library.locator('.choices button').count(), registryCount);
+  console.log('PASS spotlight search');
   await library.getByRole('searchbox').fill('meteor');
   await library.locator('[data-id="sky_strike/meteor"]').click();
   await library.getByLabel('Element', { exact: true }).selectOption('ice');

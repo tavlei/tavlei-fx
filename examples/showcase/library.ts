@@ -85,7 +85,7 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
     quick.append(b);
   });
   const mark = () => list.querySelectorAll('button').forEach(b =>
-    b.classList.toggle('chosen', b.dataset.id === current?.id));
+    b.classList.toggle('chosen', b.dataset.shot ? b.dataset.shot === current?.shot : b.dataset.id === current?.id));
   const select = (p: Pick) => {
     play(p);
     if (!panel.hidden && (p.id.startsWith('aura/') || innerWidth <= 850 || innerHeight < 600)) setOpen(false);
@@ -98,7 +98,24 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
       return styles.some(s => Object.keys(registry.get(id, s)!.elements)
         .some(el => words.every(w => id.includes(w) || el.includes(w))));
     });
-    root.querySelector('.results')!.textContent = matches.length
+    // A named combination plays the complete show, not just its base effect.
+    const combos = shows.flatMap((p, i) => {
+      if (!search.value.trim() || !words.every(w => shotNames[i].toLowerCase().includes(w))) return [];
+      if (role.value && role.value !== '*' && !p.id.startsWith(role.value + '/')) return [];
+      if (style.value && style.value !== p.style) return [];
+      const b = document.createElement('button');
+      b.dataset.shot = p.shot;
+      b.textContent = shotNames[i];
+      const sub = document.createElement('small');
+      sub.textContent = 'Combo';
+      b.append(sub);
+      b.onclick = () => { setOpen(false); play(p); };
+      return [b];
+    });
+    const total = combos.length + matches.length;
+    root.querySelector('.results')!.textContent = combos.length
+      ? total + (total === 1 ? ' result' : ' results')
+      : matches.length
       ? matches.length + (matches.length === 1 ? ' effect' : ' effects') + (!role.value && !search.value && !style.value ? ' · Featured first' : '')
       : 'No matches. Try a different filter.';
     const buttons = matches.map(id => {
@@ -122,7 +139,7 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
       };
       return b;
     });
-    list.replaceChildren(...buttons);
+    list.replaceChildren(...combos, ...buttons);
     list.scrollTop = 0;
     mark();
   }
