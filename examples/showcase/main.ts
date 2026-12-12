@@ -206,6 +206,10 @@ async function main(): Promise<void> {
     const h = capture ? Number(params.get('h') ?? 360) : innerHeight;
     renderer.setSize(w, h, !!capture);
     camera.aspect = w / h;
+    // Preserve the recording camera and custom close-ups. Fit both characters in portrait.
+    if (!capture && cam?.length !== 6) {
+      camera.zoom = Math.min(1, camera.aspect / 1.42);
+    }
     camera.updateProjectionMatrix();
   };
   resize();
