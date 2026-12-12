@@ -42,8 +42,8 @@ def corona(t):
         u = min(1, max(0, (t - 0.03 * (i % 3)) * 1.13))
         h = (0.64 if i % 2 else 0.54) * sin(pi * u) ** 0.52
         for w, color in [
-            (0.092, "#9d202b"),
-            (0.072, "#ff5317"),
+            (0.094, "#8c162a"),
+            (0.065, "#ff5317"),
             (0.034, "#ffdb46"),
             (0.012, "#fffdd5"),
         ]:
@@ -53,7 +53,8 @@ def corona(t):
                     for j in range(41):
                         v = (j if sign < 0 else 40 - j) / 40
                         b = side * (0.32 * (1 - v) + max(0, u - 0.53) * 0.48 * v)
-                        r = 0.23 + h * sin(v * pi / 2) + sign * w * (1 - u) * (0.5 + v)
+                        r = 0.23 + h * sin(v * pi / 2) + sign * w * (1 - u**3) * (0.45 + v * 0.6)
+                        b += side * sign * w * (1 - u**3) * (1 - v**2) * 1.24
                         pts.append(polar(a + b + 0.16 * v, r))
                 poly(color, pts)
         gem(a + 0.16, 0.37 + 0.48 * u, 0.13 * (1 - u), 0.05 * (1 - u), "#ffb52e")
