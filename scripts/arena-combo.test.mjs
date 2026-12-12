@@ -66,7 +66,7 @@ test('standalone controls match the exported loops', t => {
   const dir = mkdtempSync(join(tmpdir(), 'arena-controls-'));
   const archive = join(dir, 'fixture.tgz');
   writeFileSync(archive, 'fixture');
-  t.after(() => { unlinkSync(archive); rmdirSync(dir); });
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   for (const [key] of combos) {
     const target = join(dir, key);
     const r = spawnSync(process.execPath, ['--import', 'tsx', 'scripts/arena-starter.ts', key, target, archive], { encoding: 'utf8' });
@@ -78,7 +78,14 @@ test('standalone controls match the exported loops', t => {
     const page = readFileSync(join(target, 'index.html'), 'utf8');
     const code = readFileSync(join(target, 'combo.mjs'), 'utf8');
     assert.equal(page.includes('id="stop"'), code.includes('fx.loop('), key);
-    for (const file of ['index.html', 'combo.mjs', 'main.js', 'effects.json', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
+    const guide = readFileSync(join(target, 'README.md'), 'utf8');
+    assert.ok(guide.includes('?show=' + key + '"'));
+    for (const { ref, style, impact } of recipes[key]) {
+      assert.ok(guide.includes(ref) && guide.includes(style));
+      if (impact) assert.ok(guide.includes(impact));
+    }
+    assert.equal(guide.includes('Stop loops'), page.includes('id="stop"'));
+    for (const file of ['README.md', 'index.html', 'combo.mjs', 'main.js', 'effects.json', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
       unlinkSync(join(target, file));
     }
     rmdirSync(target);
@@ -120,7 +127,7 @@ test('portal link exports only the selected module, texture and control', t => {
   const target = join(dir, 'starter');
   writeFileSync(archive, 'fixture');
   t.after(() => {
-    for (const file of ['index.html', 'combo.mjs', 'main.js', 'effects.json', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
+    for (const file of ['README.md', 'index.html', 'combo.mjs', 'main.js', 'effects.json', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
       unlinkSync(join(target, file));
     }
     rmdirSync(target);
@@ -146,6 +153,9 @@ test('portal link exports only the selected module, texture and control', t => {
   const html = readFileSync(join(target, 'index.html'), 'utf8');
   assert.match(html, /id="stop"/);
   assert.match(html, /1 of 3/);
+  const guide = readFileSync(join(target, 'README.md'), 'utf8');
+  assert.ok(guide.includes(input) && guide.includes('portal/ground'));
+  assert.doesNotMatch(guide, /black_hole|shockwave|example.invalid/);
 });
 
 test('starter builds missing outputs once and verifies the result before packing', t => {

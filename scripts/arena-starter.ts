@@ -42,6 +42,47 @@ write('package.json', JSON.stringify({
   dependencies: { three: '0.187.0', 'tavlei-fx': 'file:./tavlei-fx.tgz' },
   devDependencies: { vite: '8.4.1' },
 }, null, 2));
+const query = '?show=' + key + (mask ? '&layers=' + mask : '');
+const list = layers.map(({ title, ref, style, impact }) =>
+  '- ' + title + ' — `' + ref + '`' + (impact ? ' → `' + impact + '` on hit' : '') + ' (' + style + ')');
+write('README.md', [
+  '# ' + title + variant + ' · Tavlei FX',
+  '',
+  'Run these commands in this folder with Node.js 22.12+ and npm. Keep `tavlei-fx.tgz` beside `package.json`.',
+  '',
+  '```sh',
+  'npm install',
+  'npm run dev',
+  '```',
+  '',
+  'Open the local URL printed by Vite. With reduced motion enabled, press Play to begin. ' +
+    'Use Pause, Resume and Replay.' + (hasLoops ? ' Stop loops ends continuous emission and lets particles fade.' : ''),
+  '',
+  'For a production preview, run `npm run build` then `npm run preview`. ' +
+    'The Vite plugin in `vite.config.js` serves the textures locally and copies them into the build.',
+  '',
+  '## Selected layers',
+  '',
+  ...list,
+  '',
+  'To recreate this selection from a Tavlei FX checkout, run `npm ci` there and choose a new destination:',
+  '',
+  '```sh',
+  'npm run arena:starter -- "' + query + '" ../' + key + '-demo',
+  '```',
+  '',
+  '## Task for a coding agent',
+  '',
+  '> Integrate the ' + title + ' selection from this folder into my three.js game. ' +
+    'Read `main.js` for the registry setup and `combo.mjs` for the exact calls. ' +
+    'Use the matching `effects.json` and texture paths from `vite.config.js`. ' +
+    'Keep my scene, camera, renderer and gameplay logic. Use the full Tavlei FX package if my game already has it. ' +
+    'Call `playCombo(fx, at)` at the chosen world position. ' +
+    (hasLoops ? 'Save the returned function and call it when the ability ends. ' : '') +
+    'Run `fx.update(dt)` once per frame with seconds, including during fade-out. ' +
+    'Verify the effect and replay in a browser and check that all textures load.',
+  '',
+].join('\n'));
 write('effects.json', JSON.stringify(definitions));
 write('combo.mjs', generateCombo(key, mask));
 write('vite.config.js', `import { readFileSync } from 'node:fs'
