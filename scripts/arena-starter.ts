@@ -1,3 +1,4 @@
+import { viteTextures } from './vite-textures';
 import { comboAssets } from './combo-assets';
 import { execFileSync } from 'node:child_process';
 import { ensureStarterBuild, packStarter } from './pack-starter';
@@ -80,30 +81,7 @@ write('README.md', [
 ].join('\n'));
 write('effects.json', JSON.stringify(definitions));
 write('combo.mjs', generateCombo(key, mask));
-write('vite.config.js', `import { readFileSync } from 'node:fs'
-const root = import.meta.resolve('tavlei-fx/package.json')
-const files = ${JSON.stringify([...files])}.map(name => ({
-  fileName: 'assets/' + name,
-  source: readFileSync(new URL('assets/' + name, root))
-}))
-export default {
-  appType: 'mpa',
-  plugins: [{
-    name: 'combo-textures',
-    configureServer(server) {
-      server.middlewares.use((req, res, next) => {
-        const file = files.find(f => req.url?.split('?')[0].endsWith('/' + f.fileName))
-        if (!file) return next()
-        res.setHeader('Content-Type', 'image/png')
-        res.end(file.source)
-      })
-    },
-    generateBundle() {
-      for (const file of files) this.emitFile({ type: 'asset', ...file })
-    }
-  }]
-}
-`);
+write('vite.config.js', viteTextures(files, true));
 write('index.html', `<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} · Tavlei FX</title>

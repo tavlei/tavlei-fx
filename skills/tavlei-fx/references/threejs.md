@@ -53,7 +53,15 @@ npm run preview -- --base /demo/
 
 Open the preview origin at `/demo/?effect=blizzard`. In Network, check that both PNGs return `200 image/png`. A successful hit callback or an HTML response with status 200 cannot verify the textures.
 
-For an arena combo, run `npm run --silent arena:combo -- --textures "?show=void&layers=010"` in the checkout with the same selection as the exported module. The result is a JSON array of paths relative to the installed package. In the example plugin, replace the two frost names and their path construction with the returned list as follows. Keep the existing manifest lookup, middleware and build hook.
+For an existing Vite game, generate one plugin from the Tavlei FX checkout. Use a new path in the game and pass every combo or shared selection you need. Overlapping PNGs are emitted once.
+
+```sh
+npm run --silent arena:combo -- --vite "/absolute/game/fx-textures.mjs" Phoenix "?show=void&layers=010"
+```
+
+Import `textures` from `./fx-textures.mjs` in the game's Vite config and add it to the existing plugins array. Keep other plugins and the Three dedupe setting. Test both dev and production. The generated module is a build plugin, so keep it out of the browser entry point. Regenerate it at a new path when the selection changes.
+
+For manual setup, run `npm run --silent arena:combo -- --textures "?show=void&layers=010"` in the checkout with the same selection as the exported module. The result is a JSON array of paths relative to the installed package. In the example plugin, replace the two frost names and their path construction with the returned list as follows. Keep the existing manifest lookup, middleware and build hook.
 
 ```js
 const paths = ["assets/textures/flipbooks/k6lite/portal_swirl_violet_s633.png"]

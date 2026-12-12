@@ -74,6 +74,8 @@ npm run --silent arena:combo -- --textures Singularity
 npm run --silent arena:combo -- Singularity "/absolute/game/src/singularity.mjs"
 ```
 
+In an existing Vite game, run `npm run --silent arena:combo -- --vite "/absolute/game/fx-textures.mjs" Singularity Phoenix` from this checkout. Add the generated default export to the Vite plugins array. Choose a new file path and list every combo or quoted selection you use.
+
 The `--textures` command prints the PNG paths relative to the installed package. Use the same combo name or quoted arena query for the texture list and the module. [Serve the files in Vite](skills/tavlei-fx/references/threejs.md#file-textures-in-vite) in both development and production.
 
 Import `playCombo` from the generated file. Call `const stopLoops = playCombo(fx, [0, 1.4, 0])` once and `stopLoops()` when the ability ends. Keep calling `fx.update(dt)` through the fade. An optional binary mask after the file path selects the same layers as an arena link. Existing files are protected.

@@ -1,3 +1,4 @@
+import { viteTextures } from './vite-textures';
 import { comboAssets } from './combo-assets';
 import { parseCombo } from './parse-combo';
 import { generateCombo } from './generate-combo';
@@ -7,7 +8,17 @@ import { combos, recipes } from '../examples/showcase/recipes';
 const [name, output, mask, ...extra] = process.argv.slice(2);
 const match = parseCombo(name, mask);
 
-if (name === '--textures') {
+if (name === '--vite') {
+  const inputs = process.argv.slice(4);
+  const files = new Set<string>();
+  if (!output || !inputs.length) throw Error('Expected --vite new-plugin.mjs combo [combo ...]');
+  for (const input of inputs) {
+    const selection = parseCombo(input);
+    if (!selection) throw Error('Expected an arena name or link');
+    for (const file of comboAssets(selection).files) files.add(file);
+  }
+  writeFileSync(output, viteTextures(files), { flag: 'wx' });
+} else if (name === '--textures') {
   const selection = parseCombo(output);
   if (!selection || mask !== undefined || extra.length) {
     console.error('Expected --textures followed by one combo name or shared link.');

@@ -257,3 +257,22 @@ test('texture CLI lists selected package assets, including impact dependencies',
     assert.equal(invalid.stdout, '');
   }
 });
+
+test('Vite plugin merges selected assets without overwriting an existing file', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'arena vite '));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const file = join(dir, 'textures.mjs');
+  const run = (...inputs) => spawnSync(process.execPath, ['--import', 'tsx', 'scripts/arena-combo.ts', '--vite', file, ...inputs], { encoding: 'utf8' });
+  assert.equal(run().status, 1);
+  assert.equal(run('Phoenix', '?show=void&layers=000').status, 1);
+  const link = 'https://example.invalid/?show=void&layers=010&other=BADINPUT';
+  const ok = run(link, 'Phoenix', link);
+  assert.equal(ok.status, 0, ok.stderr);
+  const source = readFileSync(file, 'utf8');
+  assert.match(source, /export default/);
+  assert.equal(source.match(/portal_swirl/g)?.length, 1);
+  assert.doesNotMatch(source, /BADINPUT|void_tendrils/);
+  assert.match(source, /fire/);
+  assert.equal(run('Meteorfall').status, 1);
+  assert.equal(readFileSync(file, 'utf8'), source);
+});
