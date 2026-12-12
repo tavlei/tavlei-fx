@@ -67,13 +67,13 @@ write('README.md', [
   'npm run arena:starter -- "' + query + '" ../' + key + '-demo',
   '```',
   '',
-  archive ? 'For TypeScript, use the declarations supplied by your custom archive.' :
+  archive ? 'The TypeScript module requires your custom archive to export the Fx type from `tavlei-fx/game`.' :
     'For TypeScript, import the Fx type from `tavlei-fx/game`. The compact package exposes only createFxWithRegistry, createRegistry and texturesReady at both entry points.',
   '',
   '## Task for a coding agent',
   '',
   '> Integrate the ' + title + ' selection from this folder into my three.js game. ' +
-    'Read `main.js` for the registry setup and `combo.mjs` for the exact calls. ' +
+    'Read `main.js` for the registry setup. Use `combo.ts` for TypeScript or `combo.mjs` for JavaScript, as in the preview. ' +
     'Use the matching `effects.json` and texture paths from `vite.config.js`. ' +
     'Keep my scene, camera, renderer and gameplay logic. Use the full Tavlei FX package if my game already has it. ' +
     'Call `playCombo(fx, at)` at the chosen world position. ' +
@@ -84,6 +84,7 @@ write('README.md', [
 ].join('\n'));
 write('effects.json', JSON.stringify(definitions));
 write('combo.mjs', generateCombo(key, mask));
+write('combo.ts', generateCombo(key, mask, true));
 write('vite.config.js', viteTextures(files, true));
 write('index.html', `<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

@@ -80,13 +80,15 @@ test('standalone controls match the exported loops', t => {
     const code = readFileSync(join(target, 'combo.mjs'), 'utf8');
     assert.equal(page.includes('id="stop"'), code.includes('fx.loop('), key);
     const guide = readFileSync(join(target, 'README.md'), 'utf8');
+    assert.equal(readFileSync(join(target, 'combo.ts'), 'utf8'), generateCombo(key, undefined, true));
+    assert.ok(guide.includes('combo.ts'));
     assert.ok(guide.includes('?show=' + key + '"'));
     for (const { ref, style, impact } of recipes[key]) {
       assert.ok(guide.includes(ref) && guide.includes(style));
       if (impact) assert.ok(guide.includes(impact));
     }
     assert.equal(guide.includes('Stop loops'), page.includes('id="stop"'));
-    for (const file of ['README.md', 'index.html', 'combo.mjs', 'main.js', 'effects.json', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
+    for (const file of ['README.md', 'index.html', 'combo.mjs', 'combo.ts', 'main.js', 'effects.json', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
       unlinkSync(join(target, file));
     }
     rmdirSync(target);
@@ -136,7 +138,7 @@ test('portal link exports only the selected module, texture and control', t => {
   const target = join(dir, 'starter');
   writeFileSync(archive, 'fixture');
   t.after(() => {
-    for (const file of ['README.md', 'index.html', 'combo.mjs', 'main.js', 'effects.json', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
+    for (const file of ['README.md', 'index.html', 'combo.mjs', 'combo.ts', 'main.js', 'effects.json', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
       unlinkSync(join(target, file));
     }
     rmdirSync(target);
@@ -151,6 +153,7 @@ test('portal link exports only the selected module, texture and control', t => {
   };
   const snippet = cli('arena-combo.ts', input, '-');
   cli('arena-starter.ts', 'https://example.invalid/demo/' + input, target, archive);
+  assert.equal(readFileSync(join(target, 'combo.ts'), 'utf8'), generateCombo('void', '010', true));
   assert.equal(snippet, readFileSync(join(target, 'combo.mjs'), 'utf8'));
   assert.match(snippet, /portal\/ground/);
   assert.doesNotMatch(snippet, /black_hole|shockwave/);
