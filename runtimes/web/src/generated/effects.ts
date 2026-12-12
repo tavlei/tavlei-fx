@@ -627104,7 +627104,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "bank_0",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -627202,7 +627202,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "bank_1",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -627300,7 +627300,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "bank_2",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -627398,7 +627398,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "bank_3",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -627496,7 +627496,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "bank_4",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -627594,7 +627594,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "bank_5",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -627692,7 +627692,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "bank_6",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -627790,7 +627790,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "bank_7",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -627913,7 +627913,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "glow_0",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -628034,7 +628034,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "glow_1",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -628155,7 +628155,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "glow_2",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -628276,7 +628276,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "glow_3",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -628372,7 +628372,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "molten_0",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -628471,7 +628471,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "molten_1",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -628570,7 +628570,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "molten_2",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -628669,7 +628669,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "molten_3",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -628768,7 +628768,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "molten_4",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -628867,7 +628867,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "molten_5",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -628966,7 +628966,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "molten_6",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -629065,7 +629065,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "molten_7",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -629164,7 +629164,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "crust_0",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -629263,7 +629263,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "crust_1",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -629362,7 +629362,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "crust_2",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -629461,7 +629461,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "crust_3",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -629560,7 +629560,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "crust_4",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -629659,7 +629659,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "crust_5",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -629758,7 +629758,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "crust_6",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -629857,7 +629857,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "crust_7",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -629956,7 +629956,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_0",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -630055,7 +630055,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_1",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -630154,7 +630154,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_2",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -630253,7 +630253,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_3",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -630352,7 +630352,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_4",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -630451,7 +630451,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_5",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -630550,7 +630550,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_6",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -630649,7 +630649,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_7",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -630748,7 +630748,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_8",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -630847,7 +630847,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_9",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -630946,7 +630946,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_10",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -631045,7 +631045,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_11",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -631144,7 +631144,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_12",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -631243,7 +631243,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_13",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -631342,7 +631342,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_14",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,
@@ -631441,7 +631441,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "levee_15",
-        "lifetime": 16,
+        "lifetime": 16.016666666666666,
         "loop": false,
         "maxParticles": 2,
         "rate": 0,

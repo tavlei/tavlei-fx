@@ -78,7 +78,7 @@
         }
       ],
       "id": "bank_0",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -176,7 +176,7 @@
         }
       ],
       "id": "bank_1",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -274,7 +274,7 @@
         }
       ],
       "id": "bank_2",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -372,7 +372,7 @@
         }
       ],
       "id": "bank_3",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -470,7 +470,7 @@
         }
       ],
       "id": "bank_4",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -568,7 +568,7 @@
         }
       ],
       "id": "bank_5",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -666,7 +666,7 @@
         }
       ],
       "id": "bank_6",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -764,7 +764,7 @@
         }
       ],
       "id": "bank_7",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -887,7 +887,7 @@
         }
       ],
       "id": "glow_0",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -1008,7 +1008,7 @@
         }
       ],
       "id": "glow_1",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -1129,7 +1129,7 @@
         }
       ],
       "id": "glow_2",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -1250,7 +1250,7 @@
         }
       ],
       "id": "glow_3",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -1346,7 +1346,7 @@
         }
       ],
       "id": "molten_0",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -1445,7 +1445,7 @@
         }
       ],
       "id": "molten_1",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -1544,7 +1544,7 @@
         }
       ],
       "id": "molten_2",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -1643,7 +1643,7 @@
         }
       ],
       "id": "molten_3",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -1742,7 +1742,7 @@
         }
       ],
       "id": "molten_4",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -1841,7 +1841,7 @@
         }
       ],
       "id": "molten_5",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -1940,7 +1940,7 @@
         }
       ],
       "id": "molten_6",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -2039,7 +2039,7 @@
         }
       ],
       "id": "molten_7",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -2138,7 +2138,7 @@
         }
       ],
       "id": "crust_0",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -2237,7 +2237,7 @@
         }
       ],
       "id": "crust_1",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -2336,7 +2336,7 @@
         }
       ],
       "id": "crust_2",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -2435,7 +2435,7 @@
         }
       ],
       "id": "crust_3",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -2534,7 +2534,7 @@
         }
       ],
       "id": "crust_4",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -2633,7 +2633,7 @@
         }
       ],
       "id": "crust_5",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -2732,7 +2732,7 @@
         }
       ],
       "id": "crust_6",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -2831,7 +2831,7 @@
         }
       ],
       "id": "crust_7",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -2930,7 +2930,7 @@
         }
       ],
       "id": "levee_0",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -3029,7 +3029,7 @@
         }
       ],
       "id": "levee_1",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -3128,7 +3128,7 @@
         }
       ],
       "id": "levee_2",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -3227,7 +3227,7 @@
         }
       ],
       "id": "levee_3",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -3326,7 +3326,7 @@
         }
       ],
       "id": "levee_4",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -3425,7 +3425,7 @@
         }
       ],
       "id": "levee_5",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -3524,7 +3524,7 @@
         }
       ],
       "id": "levee_6",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -3623,7 +3623,7 @@
         }
       ],
       "id": "levee_7",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -3722,7 +3722,7 @@
         }
       ],
       "id": "levee_8",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -3821,7 +3821,7 @@
         }
       ],
       "id": "levee_9",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -3920,7 +3920,7 @@
         }
       ],
       "id": "levee_10",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -4019,7 +4019,7 @@
         }
       ],
       "id": "levee_11",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -4118,7 +4118,7 @@
         }
       ],
       "id": "levee_12",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -4217,7 +4217,7 @@
         }
       ],
       "id": "levee_13",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -4316,7 +4316,7 @@
         }
       ],
       "id": "levee_14",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
@@ -4415,7 +4415,7 @@
         }
       ],
       "id": "levee_15",
-      "lifetime": 16,
+      "lifetime": 16.016666666666666,
       "loop": false,
       "maxParticles": 2,
       "rate": 0,
