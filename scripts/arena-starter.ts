@@ -1,5 +1,5 @@
-import { execFileSync } from 'node:child_process';
-import { accessSync, copyFileSync, renameSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { packStarter } from './pack-starter';
+import { accessSync, copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseCombo } from './parse-combo';
 import { generateCombo } from './generate-combo';
@@ -33,11 +33,7 @@ mkdirSync(dir); // Only a new directory. Never replace application files.
 const write = (file: string, text: string) => writeFileSync(join(dir, file), text, { flag: 'wx' });
 const target = join(dir, 'tavlei-fx.tgz');
 if (archive) copyFileSync(archive, target);
-else {
-  const packed = execFileSync(process.execPath, [process.env.npm_execpath!, 'pack', './runtimes/web',
-    '--ignore-scripts', '--pack-destination', dir, '--silent'], { encoding: 'utf8' }).trim();
-  renameSync(join(dir, packed), target);
-}
+else packStarter(target, files, process.env.npm_execpath!);
 write('package.json', JSON.stringify({
   name: 'arena-' + key, private: true, type: 'module',
   scripts: { dev: 'vite', build: 'vite build', preview: 'vite preview' },

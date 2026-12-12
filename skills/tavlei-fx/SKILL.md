@@ -13,7 +13,7 @@ description: Use when adding or adapting 3D game VFX in three.js or Unity 6 URP 
 
 ## Match a named arena combo in three.js
 
-For a new standalone three.js demo, build the web package first, then run `npm run arena:starter -- Singularity ../singularity` in the checkout. In that new directory run `npm install` and `npm run dev`. For an existing game, use the module export below instead.
+For a new standalone three.js demo, build the web package first, then run `npm run arena:starter -- Singularity ../singularity` in the checkout. In that new directory run `npm install` and `npm run dev`. The starter archive only includes the explicit registry API and selected textures. Regenerate it when changing presets. For an existing game, use the regular web package and module export below instead.
 
 For an arena name such as Singularity, Phoenix or Ice Nova, run `npm run --silent arena:combo -- --list` in the checkout first. Each name represents multiple effects. Follow the [three.js installation steps](references/threejs.md), then run `npm run --silent arena:combo -- Singularity "/absolute/game/src/singularity.mjs"` with a new file path. For shared combos, pass the whole copied URL or offline query as one literal argument instead of the name in either command. Example: `npm run --silent arena:combo -- "?show=void&layers=010" "/absolute/game/src/portal.mjs"`. Do not append another mask or fetch the link. Existing files are never replaced.
 
