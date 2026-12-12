@@ -14,6 +14,8 @@ const spells = [
     '<ellipse cx="31" cy="34" rx="19" ry="24" transform="rotate(25 31 34)"/><ellipse cx="31" cy="34" rx="13" ry="19" fill="#af530a" stroke="#fff085" stroke-width="2" transform="rotate(25 31 34)"/><path d="M38 18 38 36 24 50 23 30Z"/><path fill="#fff" d="M46 1 48 10 58 13 48 16 46 25 43 16 33 13 43 10Z"/>'],
   ['torch', 'Torches', '#ff4714', '#ffbe37',
     '<path d="M31 2Q54 13 43 25L51 19Q54 31 42 38H23Q7 30 18 14L21 23Q35 15 31 2Z"/><path fill="#fffaab" d="M31 14Q33 21 26 28L24 25Q20 36 32 39Q47 36 36 21L37 29Q37 19 31 14Z"/><path d="M14 37 50 37 43 44 22 44ZM25 47H39L35 63H29Z"/>'],
+  ['storm', 'Thunderbolt', '#7655ff', '#85edff',
+    '<path d="M37 1 7 36 26 34 15 63 58 22 37 25 52 1Z"/><path fill="#fff" d="M39 7 18 31 33 29 24 51 49 27 32 30Z"/><path fill="#dbffff" d="M9 6 11 13 18 15 11 17 9 23 7 17 1 15 7 13Z"/>'],
 ] as const;
 
 const glyphs = [

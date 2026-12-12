@@ -34,7 +34,7 @@ header em { color:#efc37d; font-style:normal }
   header svg { width:22px }
   .spell kbd { display:none }
   .slots { padding:7px }
-  .spell { width:min(11.9vw,8.5vh); border-radius:6px }
+  .spell { width:min(10.3vw,8.5vh); border-radius:6px }
 }
 @media(max-width:355px) { header span { display:none } }
 @media(max-height:500px) { .dock { bottom:7px; gap:4px } .spell-name { font-size:14px } .slots { padding:5px 9px } .spell kbd { display:none } header,.tools { top:3px } }

@@ -221,4 +221,3 @@ export function createActors(scene: T.Scene) {
     },
   };
 }
-

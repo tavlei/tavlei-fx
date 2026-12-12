@@ -35,6 +35,19 @@ try {
     assert.equal(await recipient.locator('#ui button.on').count(), 0);
     console.log('PASS', spell, width, height);
     await recipient.close();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    assert.equal(await page.locator('.slots button').count(), 8);
+    await page.keyboard.press('8');
+    await page.waitForFunction(() => document.getElementById('code').textContent.includes('lightning_strike'));
+    await page.mouse.move(90, 260);
+    await page.mouse.down();
+    await page.mouse.move(180, 300);
+    await page.mouse.up();
+    await page.mouse.dblclick(165, 250);
+    await page.waitForFunction(() => window.__hits >= 2);
+    assert.deepEqual(errors, []);
     await page.close();
   }
 } finally {

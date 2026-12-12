@@ -1,6 +1,6 @@
 # tavlei-fx showcase
 
-A small arena that plays every effect in the library through the public API. The README GIFs are recorded from it.
+A moonlit duel built with Three.js and the public Tavlei FX API. Drag to orbit, scroll to zoom, and double-click to reset. The scene uses procedural geometry and canvas textures.
 
 ```bash
 # in the repo root
@@ -18,6 +18,7 @@ npm i && npm run dev
 | 5 | Shield on/off | `const shield = fx.loop('shield/dome:arcane', at)` … `shield.stop()` |
 | 6 | Coin pickup | `fx.play('pickup/coin', { at })` |
 | 7 | Torches on/off | `fx.loop('environment_loop/torch:fire', at)` |
+| 8 | Thunderbolt | `fx.play('sky_strike/lightning_strike:lightning', { at })` |
 | A | Autoplay | |
 
 URL options:

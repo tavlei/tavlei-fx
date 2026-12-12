@@ -1,7 +1,7 @@
-// A small arena that plays every tavlei-fx effect through the public API.
-//   keys 1-7 (or the buttons) cast an action, A toggles autoplay.
-//   ?renderer=webgpu  draws with WebGPURenderer (its WebGL2 backend where WebGPU is missing).
-//   ?capture=<action> hides the UI and steps time only through window.__step(dt) (used to record the README GIFs).
+import { createSky } from './sky';
+import { buildStage } from './stage';
+import { createActors } from './actors';
+import { initHud } from './hud';
 import * as THREE from 'three';
 import { createFx, createRenderer, type FxLoop, type FxRenderer } from 'tavlei-fx';
 
@@ -29,47 +29,34 @@ async function main(): Promise<void> {
     params.get('renderer') === 'webgpu'
       ? await createRenderer(canvas)
       : new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: !!capture });
+  if (renderer instanceof THREE.WebGLRenderer) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+  }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 
   // 2. An ordinary scene: ground, a hero, an enemy, two torch posts.
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#0d0f13');
-  scene.fog = new THREE.Fog('#0d0f13', 12, 26);
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera.position.set(0, 2.3, 7.2);
-  camera.lookAt(0, 0.8, 0);
+  createSky(scene);
+  scene.fog = new THREE.Fog('#655887', 10, 25);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(0, 3.3, 8.4);
+  camera.lookAt(0, 0.85, 0);
   const cam = params.get('cam')?.split(',').map(Number); // ?cam=x,y,z,lookX,lookY,lookZ (close-ups for recordings)
   if (cam?.length === 6) {
     camera.position.set(cam[0]!, cam[1]!, cam[2]!);
     camera.lookAt(cam[3]!, cam[4]!, cam[5]!);
   }
 
-  scene.add(new THREE.HemisphereLight('#8090b0', '#101014', 0.9));
-  const key = new THREE.DirectionalLight('#ffffff', 1.2);
-  key.position.set(3, 6, 4);
-  scene.add(key);
-
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 64), new THREE.MeshStandardMaterial({ color: '#23262e', roughness: 1 }));
-  ground.rotation.x = -Math.PI / 2;
-  scene.add(ground);
-
-  const body = (color: string, x: number): THREE.Group => {
-    const g = new THREE.Group();
-    const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.5, 6, 16), new THREE.MeshStandardMaterial({ color, roughness: 0.6 }));
-    m.position.y = 0.53;
-    g.add(m);
-    g.position.set(x, 0, 0);
-    scene.add(g);
-    return g;
-  };
-  const hero = body('#4c6fd6', -2.4);
-  const enemy = body('#b04646', 2.4);
-
-  const posts: THREE.Vector3[] = [new THREE.Vector3(-4.2, 1.6, -2.2), new THREE.Vector3(4.2, 1.6, -2.2)];
-  for (const p of posts) {
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 1.6, 8), new THREE.MeshStandardMaterial({ color: '#3a3028' }));
-    post.position.set(p.x, 0.8, p.z);
-    scene.add(post);
+  const stage = buildStage(scene);
+  const { posts } = stage;
+  const actors = createActors(scene);
+  const { hero, enemy } = actors;
+  let elapsed = 0;
+  function impact(ice = false): void {
+    window.__hits++;
+    actors.hit();
+    stage.flash(enemy.position.x, ice ? '#4adcff' : '#ff5918', 16);
   }
 
   // 3. One `fx` per scene. `update(dt)` every frame steps all effects.
@@ -78,8 +65,8 @@ async function main(): Promise<void> {
 
   type Vec3 = [number, number, number]; // a target is [x, y, z] or an Object3D (followed while the effect plays)
   const at = (o: THREE.Object3D, dx: number, dy: number): Vec3 => [o.position.x + dx, o.position.y + dy, o.position.z];
-  const hand = (): Vec3 => at(hero, 0.45, 0.8);
-  const chest = (): Vec3 => at(enemy, -0.2, 0.7);
+  const hand = (): Vec3 => at(hero, 0.45, 1.0);
+  const chest = (): Vec3 => at(enemy, -0.2, 0.85);
   const torches: FxLoop[] = [];
   let shield: FxLoop | null = null;
 
@@ -89,13 +76,13 @@ async function main(): Promise<void> {
       name: 'fireball', label: 'Fireball → burn', code: "fx.play('projectile/orb:fire', { from, to }).onHit(() => fx.status(enemy, 'status/burn', { seconds: 3 }))",
       run: () =>
         fx.play('projectile/orb:fire', { from: hand(), to: chest() }).onHit(() => {
-          window.__hits++;
+          impact();
           fx.status(enemy, 'status/burn', { seconds: 3 });
         }),
     },
     {
       name: 'frost', label: 'Frost orb', code: "fx.play('projectile/orb:ice', { from, to })",
-      run: () => fx.play('projectile/orb:ice', { from: hand(), to: chest() }).onHit(() => window.__hits++),
+      run: () => fx.play('projectile/orb:ice', { from: hand(), to: chest() }).onHit(() => impact(true)),
     },
     {
       name: 'beam', label: 'Holy beam', code: "fx.play('beam/pillar:holy', { from, to })",
@@ -125,6 +112,10 @@ async function main(): Promise<void> {
         else for (const p of posts) torches.push(fx.loop('environment_loop/torch:fire', p.toArray() as Vec3));
       },
     },
+    {
+      name: 'storm', label: 'Thunderbolt', code: "fx.play('sky_strike/lightning_strike:lightning', { at })",
+      run: () => fx.play('sky_strike/lightning_strike:lightning', { at: at(enemy, 0, 0) }).onHit(() => impact(true)),
+    },
   ];
 
   const codeEl = document.getElementById('code')!;
@@ -136,7 +127,7 @@ async function main(): Promise<void> {
   copy.textContent = 'Copy link';
   copy.hidden = true;
   const spellUrl = (name: string) => {
-    const url = new URL(location.origin + location.pathname);
+    const url = new URL(location.pathname, location.href);
     if (params.get('renderer') === 'webgpu') url.searchParams.set('renderer', 'webgpu');
     if (name === 'fireball' || name === 'frost') url.searchParams.set('spell', name);
     return url;
@@ -154,11 +145,14 @@ async function main(): Promise<void> {
   const select = (name: string) => {
     auto = false;
     cast(name);
-    if (!capture) history.replaceState(history.state, "", spellUrl(name));
+    if (!capture && location.protocol !== 'file:') history.replaceState(history.state, '', spellUrl(name));
   };
   const cast = (name: string): void => {
     const a = actions.find((x) => x.name === name);
     if (!a) throw new Error(`no action "${name}": ${actions.map((x) => x.name).join(', ')}`);
+    actors.cast(name);
+    if (name === 'frost' || name === 'fireball') stage.castOrb(name === 'frost', hand(), chest());
+    if (name === 'fireball' || name === 'frost') stage.flash(hero.position.x, name === 'frost' ? '#62d8ff' : '#ff8723', 10);
     a.run();
     copy.hidden = name !== 'fireball' && name !== 'frost';
     copy.dataset.spell = name;
@@ -196,17 +190,48 @@ async function main(): Promise<void> {
   ui.append(copy, copyCode, slow);
   let autoT = 0;
   let autoI = 0;
-  const autoOrder = ['fireball', 'beam', 'frost', 'slash', 'coin', 'fireball', 'shield'];
+  const autoOrder = ['fireball', 'storm', 'frost', 'slash', 'coin', 'shield', 'beam'];
   const autoBtn = document.createElement('button');
   autoBtn.innerHTML = '<kbd>A</kbd>Autoplay';
   autoBtn.onclick = () => (auto = !auto);
   ui.append(autoBtn);
+  initHud();
   addEventListener('keydown', (e) => {
     const n = Number(e.key);
     if (n >= 1 && n <= actions.length) select(actions[n - 1]!.name);
     if (e.key.toLowerCase() === 'a') auto = !auto;
   });
 
+  // A bounded orbit keeps the duel readable and leaves recording views untouched.
+  if (!capture && !cam) {
+    let drag: { id: number; x: number; y: number } | undefined;
+    let yaw = 0, elevation = 0, distance = 1;
+    const pose = () => {
+      camera.position.set(8.4 * distance * Math.sin(yaw), .85 + distance * (2.45 + elevation), 8.4 * distance * Math.cos(yaw));
+      camera.lookAt(0, .85, 0);
+    };
+    canvas.style.touchAction = 'none';
+    canvas.style.cursor = 'grab';
+    canvas.onpointerdown = e => {
+      canvas.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      canvas.style.cursor = 'grabbing';
+    };
+    canvas.onpointermove = e => {
+      if (drag?.id !== e.pointerId) return;
+      yaw = THREE.MathUtils.clamp(yaw - (e.clientX - drag.x) * .004, -.55, .55);
+      elevation = THREE.MathUtils.clamp(elevation + (e.clientY - drag.y) * .012, -1.1, 2.4);
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      pose();
+    };
+    canvas.onlostpointercapture = () => { drag = undefined; canvas.style.cursor = 'grab'; };
+    canvas.onwheel = e => {
+      distance = THREE.MathUtils.clamp(distance + e.deltaY * .0006, .84, 1.18);
+      pose();
+    };
+    canvas.ondblclick = () => { yaw = elevation = 0; distance = 1; pose(); };
+  }
   const resize = (): void => {
     const w = capture ? Number(params.get('w') ?? 640) : innerWidth;
     const h = capture ? Number(params.get('h') ?? 360) : innerHeight;
@@ -214,7 +239,7 @@ async function main(): Promise<void> {
     camera.aspect = w / h;
     // Preserve the recording camera and custom close-ups. Fit both characters in portrait.
     if (!capture && cam?.length !== 6) {
-      camera.zoom = Math.min(1, camera.aspect / 1.42);
+      camera.zoom = Math.min(1, camera.aspect / 1.24);
     }
     camera.updateProjectionMatrix();
   };
@@ -231,6 +256,9 @@ async function main(): Promise<void> {
       }
     }
     autoBtn.classList.toggle('on', auto);
+    elapsed += dt;
+    actors.update(elapsed, dt);
+    stage.update(elapsed, dt, torches.length > 0);
     fx.update(dt); // required: steps every effect, status, loop and camera shake
     renderer.render(scene, camera);
   };
@@ -242,8 +270,12 @@ async function main(): Promise<void> {
   } else {
     cast('torch');
     if (shared) cast(shared);
-    const clock = new THREE.Clock();
-    renderer.setAnimationLoop(() => frame(Math.min(clock.getDelta(), 0.1)));
+    const timer = new THREE.Timer();
+    timer.connect(document);
+    renderer.setAnimationLoop(time => {
+      timer.update(time);
+      frame(Math.min(timer.getDelta(), 0.1));
+    });
   }
   window.__ready = true;
 }
