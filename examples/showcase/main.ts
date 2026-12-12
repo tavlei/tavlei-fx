@@ -135,9 +135,14 @@ async function main(): Promise<void> {
   const copy = document.createElement('button');
   copy.textContent = 'Copy link';
   copy.hidden = true;
+  const spellUrl = (name: string) => {
+    const url = new URL(location.origin + location.pathname);
+    if (params.get('renderer') === 'webgpu') url.searchParams.set('renderer', 'webgpu');
+    if (name === 'fireball' || name === 'frost') url.searchParams.set('spell', name);
+    return url;
+  };
   copy.onclick = async () => {
-    const url = new URL(location.href);
-    url.searchParams.set('spell', copy.dataset.spell!);
+    const url = spellUrl(copy.dataset.spell!);
     auto = false;
     try {
       await navigator.clipboard.writeText(url.href);
@@ -149,6 +154,7 @@ async function main(): Promise<void> {
   const select = (name: string) => {
     auto = false;
     cast(name);
+    if (!capture) history.replaceState(history.state, "", spellUrl(name));
   };
   const cast = (name: string): void => {
     const a = actions.find((x) => x.name === name);
