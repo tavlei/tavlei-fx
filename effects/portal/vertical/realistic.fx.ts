@@ -1,23 +1,41 @@
-// portal/vertical, realistic: a standing gate from a generated cyan energy swirl (Kandinsky 6 Lite video, recut as a
-// seamless loop -> 8x8 flipbook, textures/flipbooks/k6lite/portal_swirl_s621.png), added over the scene like the
-// light it is, with authored layers: a soft halo behind, motes drawn into the swirl, a flash and a ring when it opens
-// and closes, and a steady light. The flipbook carries its own colour (white tint). Copies of the clip start one clip
-// length apart and live two lengths with a triangle fade, so the two live copies always show the same frame and their
-// alphas sum to 1: no restart or cross-fade shows. Numbers are art, tuned by eye on the renders; none is a target.
+// portal/vertical: Keep the cyan iris distinct from the light it casts.
+// The existing K6 Lite atlas supplies the colour. Alpha compositing preserves its detail on bright surfaces.
 import { defineEffect } from '../../../spec/src/dsl';
-import type { Gradient } from '../../../spec/src/fxir';
+import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** taxonomy/element.yaml tech ramp, dark to light. */
 const T = ['#06203a', '#0f60c0', '#18c8e8', '#8af0ff', '#f0feff'] as const;
 const white = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
 const SWIRL = { file: 'textures/flipbooks/k6lite/portal_swirl_s621.png' } as const;
-/** The atlas: 64 frames at 28.981 fps (its provenance), so one clip length is 64 / 28.981 s. */
-const FPS = 28.981;
-const CLIP = 64 / FPS;
-
 const INTRO = 0.5;
 const LOOP_END = 4.9;
 const END = 5.6;
+
+// Each loop starts one copy. Keep it alive through the boundary step and fit two 64-frame turns
+// to the loop. The opening runs the last 15 frames before the first full turn.
+const period = LOOP_END - INTRO;
+const phases = ['intro', 'loop', 'outro'] as const;
+function surface(id: string, size: number, render: Emitter['render'], color: string, alpha: number): Emitter[] {
+  return phases.map((phase): Emitter => {
+    const loop = phase === 'loop';
+    const opening = phase === 'intro';
+    const lifetime = loop ? period + 1 / 60 : opening ? INTRO : END - LOOP_END;
+    const opacity: [number, number][] = loop ? [[0, alpha], [1, alpha]]
+      : opening ? [[0, 0], [.65, alpha], [1, alpha]] : [[0, alpha], [.68, alpha], [1, 0]];
+    return {
+      id: loop ? id : id + '_' + phase, phase, anchor: 'source', loop, maxParticles: 2,
+      lifetime, speed: 0, size, rate: 0, bursts: [{ time: 0, count: 1 }],
+      shape: { type: 'point' }, space: 'local',
+      colorOverLifetime: render.material === 'clip' ? white(opacity) : opacity.map(([t, a]) => ({ t, color, a })),
+      sizeOverLifetime: loop ? [[0, 1], [1, 1]] : opening
+        ? [[0, .04], [.72, 1.04], [1, 1]] : [[0, 1], [.25, .92], [.84, .09], [1, 0]],
+      ...(render.material === 'clip' ? { textureSheet: {
+        cols: 8, rows: 8, mode: 'fps' as const, fps: 128 / period, startFrame: opening ? 49 : 0,
+      } } : {}),
+      render,
+    };
+  });
+}
 
 export default defineEffect({
   id: 'portal/vertical',
@@ -51,33 +69,19 @@ export default defineEffect({
       sizeOverLifetime: [[0, 0.3], [1, 1]],
       render: { mode: 'billboard', texture: 'ring', blend: 'additive', intensity: 1.4 },
     },
-    {
-      // Halo: a wide soft glow behind the swirl.
-      id: 'halo', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
-      lifetime: 1, speed: 0, size: 3.6, rate: 2, bursts: [{ time: 0, count: 2 }], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [{ t: 0, color: T[2], a: 0 }, { t: 0.5, color: T[2], a: 0.22 }, { t: 1, color: T[2], a: 0 }],
-      render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: -1 },
-    },
-    {
-      // Backing: a dark disc under the swirl (alpha blend), so the added light still reads on a light background.
-      id: 'backing', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
-      lifetime: 1, speed: 0, size: 2.5, rate: 2, bursts: [{ time: 0, count: 2 }], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [{ t: 0, color: T[1], a: 0 }, { t: 0.5, color: T[1], a: 0.7 }, { t: 1, color: T[1], a: 0 }],
-      render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -2 },
-    },
-    {
-      // The generated swirl: a copy every clip length, living two, triangle fade (see the header).
-      id: 'swirl', phase: 'loop', anchor: 'source', loop: true, maxParticles: 3,
-      lifetime: 2 * CLIP, speed: 0, size: 2.8, rate: 1 / CLIP, bursts: [],
-      shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: white([[0, 0], [0.5, 1], [1, 0]]),
-      textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS },
-      render: { mode: 'billboard', texture: SWIRL, blend: 'additive', intensity: 1.5, material: 'clip' },
-    },
+    ...surface('swirl', 2.95, {
+      mode: 'billboard', texture: SWIRL, blend: 'alpha', intensity: 0.74, material: 'clip',
+    }, '#ffffff', 1),
+    ...surface('halo', 3.85, {
+      mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1.25, order: -1,
+    }, T[2], .42),
+    ...surface('backing', 3.95, {
+      mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -2,
+    }, T[0], 1),
     {
       // Motes: small sparks that drift in from the rim and vanish at the centre.
       id: 'motes', phase: 'loop', anchor: 'source', loop: true, maxParticles: 30,
-      lifetime: [0.7, 1], speed: [-1.6, -1.1], size: [0.03, 0.06], rate: 18, bursts: [],
+      lifetime: [0.7, 1], speed: [-1.6, -1.1], size: [0.043, 0.08], rate: 18, bursts: [],
       shape: { type: 'circle', radius: 1.5 }, space: 'local',
       colorOverLifetime: [{ t: 0, color: T[3], a: 0 }, { t: 0.25, color: T[4], a: 1 }, { t: 1, color: T[3], a: 0 }],
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2 },
