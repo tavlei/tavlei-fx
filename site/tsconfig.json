@@ -5,5 +5,6 @@
     "outDir": "../out/tsc/site",
     "types": ["node"]
   },
+  "references": [{ "path": "../tools/cli" }],
   "include": ["src", "test", "scripts"]
 }
