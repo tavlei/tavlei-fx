@@ -2,9 +2,9 @@
 // attacker (source) to the shielded unit (target); everything is aimed (local +X runs attacker to target). The barrier
 // face at the target leans 20 degrees, so the round ricochets up and back toward the attacker. Anticipation: a small
 // hot slug with a thin amber ribbon flies in, and the air over the barrier face wobbles faintly (one heat-haze quad).
-// Impact: the barrier shows where it is struck: one refraction quad ripples out from the contact, and a short stretch of
+// Impact: the barrier shows where it is struck: one refraction quad ripples out from the contact, and a broad section of
 // the shell's curve through the contact shows as a soft, noise-eroded crescent sheet (dark body, impact-lit glow; no
-// clean ring) that dissolves over three frames, under a flickering light. A soft ragged flash (textures/procedural/contact_burst.png, warped, over a
+// clean ring) that dissolves as the glow fades, under a flickering light. A soft ragged flash (textures/procedural/contact_burst.png, warped, over a
 // darker torn shell) with a few hot streaks skidding up the face, and a soft white-hot core cooling over three frames. The round leaves along its new path as a hot head drawing a tapering ribbon that droops a little
 // under gravity. Physical: blackbody metal sparks (alpha, cooling to dark red so they hold on a light ground) spray
 // along the new path in uneven jets, fall and skip on the ground, and dark lit metal chips arc out, land, settle and
@@ -242,7 +242,7 @@ const build = (L: Look): Emitter[] => {
       sizeOverLifetime: [[0, 0.5], [0.4, 1.1], [1, 1.5]],
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'ripple' },
     },
-    // the barrier itself: a short stretch of the shell's curve through the contact (a crescent mesh round the shell's
+    // the barrier itself: a broad section of the shell's curve through the contact (a crescent mesh round the shell's
     // centre behind the face, soft-masked so it is brightest at the contact and fades out along the curve, noise-eroded
     // so it is a broken, uneven sheet, never a clean ring): a faint dark body under an impact-lit glow, waking with the
     // hit, widening a little and dissolving over three frames
@@ -257,11 +257,11 @@ const build = (L: Look): Emitter[] => {
       shape: { type: 'point' }, id, lifetime: k === 0 ? 0.5 : 0.45, size: 1, space: 'world', rotation3d: [90, RIM_DEG, 0],
       colorOverLifetime: k === 0
         ? g([0, L.SHELL, 1], [0.4, L.SHELL, 0.8], [1, L.SHELL, 0])
-        : g([0, HOT[0], 1], [0.15, HOT[1], 0.8], [0.45, P[3], 0.45], [1, P[2], 0]),
+        : g([0, HOT[0], 1], [0.25, HOT[1], 0.9], [0.58, P[3], 0.52], [1, P[2], 0]),
       sizeOverLifetime: [[0, 0.97], [1, 1.03]],
       render: {
-        mode: 'mesh', mesh: { procedural: 'crescent', radius: SHELL_R + (k === 0 ? 0.03 : 0), width: k === 0 ? 0.42 : 0.3, arc: k === 0 ? 90 : 70, segments: 32 },
-        texture: 'soft_circle', blend: k === 0 ? 'alpha' : 'additive', intensity: k === 0 ? 1 : 1.6, cull: 'none', material: 'rim',
+        mode: 'mesh', mesh: { procedural: 'crescent', radius: SHELL_R + (k === 0 ? 0.03 : 0), width: k === 0 ? 0.26 : 0.17, arc: k === 0 ? 132 : 126, segments: 48 },
+        texture: { file: 'textures/toon/solid.png' }, blend: k === 0 ? 'alpha' : 'additive', intensity: k === 0 ? 1 : 1.15, cull: 'none', material: 'rim',
         ...(k === 0 ? {} : { order: 1 }),
       },
     })),
@@ -352,7 +352,7 @@ export default defineEffect({
     flare: { nodes: [{ node: 'distortion', strength: 0.12, scale: 1.4, scroll: [0, 0.2] }, { node: 'soft', distance: 0.4 }] },
     // Rim: the shell's glow warped and eaten by noise into a broken, uneven sheet; depth-faded.
     rim: { nodes: [
-      { node: 'distortion', strength: 0.15, scale: 2.5, scroll: [0.2, 0] },
+      { node: 'distortion', strength: 0.08, scale: 2.5, scroll: [0.2, 0] },
       { node: 'noise', scale: 3, scroll: [0.3, 0], octaves: 3, seed: 21 },
       { node: 'dissolve', from: 0.05, to: 0.55, edge: 0.3, edgeColor: '#5a5450' },
       { node: 'soft', distance: 0.3 },

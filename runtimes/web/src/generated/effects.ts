@@ -1664230,14 +1664230,14 @@ export const effects: Record<string, unknown> = {
               "t": 0
             },
             {
-              "a": 0.8,
+              "a": 0.9,
               "color": "#adb7df",
-              "t": 0.15
+              "t": 0.25
             },
             {
-              "a": 0.45,
+              "a": 0.52,
               "color": "#d4e0f5",
-              "t": 0.45
+              "t": 0.58
             },
             {
               "a": 0,
@@ -1664806,14 +1664806,14 @@ export const effects: Record<string, unknown> = {
               "t": 0
             },
             {
-              "a": 0.8,
+              "a": 0.9,
               "color": "#9a9aa4",
-              "t": 0.15
+              "t": 0.25
             },
             {
-              "a": 0.45,
+              "a": 0.52,
               "color": "#d4d4da",
-              "t": 0.45
+              "t": 0.58
             },
             {
               "a": 0,
@@ -1665382,14 +1665382,14 @@ export const effects: Record<string, unknown> = {
               "t": 0
             },
             {
-              "a": 0.8,
+              "a": 0.9,
               "color": "#e9c492",
-              "t": 0.15
+              "t": 0.25
             },
             {
-              "a": 0.45,
+              "a": 0.52,
               "color": "#e7cb9e",
-              "t": 0.45
+              "t": 0.58
             },
             {
               "a": 0,
@@ -1666509,14 +1666509,16 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "rim",
           "mesh": {
-            "arc": 90,
+            "arc": 132,
             "procedural": "crescent",
             "radius": 1.1300000000000001,
-            "segments": 32,
-            "width": 0.42
+            "segments": 48,
+            "width": 0.26
           },
           "mode": "mesh",
-          "texture": "soft_circle"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           90,
@@ -1666557,14 +1666559,14 @@ export const effects: Record<string, unknown> = {
             "t": 0
           },
           {
-            "a": 0.8,
+            "a": 0.9,
             "color": "#e9c492",
-            "t": 0.15
+            "t": 0.25
           },
           {
-            "a": 0.45,
+            "a": 0.52,
             "color": "#e7cb9e",
-            "t": 0.45
+            "t": 0.58
           },
           {
             "a": 0,
@@ -1666580,18 +1666582,20 @@ export const effects: Record<string, unknown> = {
         "render": {
           "blend": "additive",
           "cull": "none",
-          "intensity": 1.6,
+          "intensity": 1.15,
           "material": "rim",
           "mesh": {
-            "arc": 70,
+            "arc": 126,
             "procedural": "crescent",
             "radius": 1.1,
-            "segments": 32,
-            "width": 0.3
+            "segments": 48,
+            "width": 0.17
           },
           "mode": "mesh",
           "order": 1,
-          "texture": "soft_circle"
+          "texture": {
+            "file": "textures/toon/solid.png"
+          }
         },
         "rotation3d": [
           90,
@@ -1668010,7 +1668014,7 @@ export const effects: Record<string, unknown> = {
               0.2,
               0
             ],
-            "strength": 0.15
+            "strength": 0.08
           },
           {
             "node": "noise",
