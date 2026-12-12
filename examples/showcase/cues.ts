@@ -11,6 +11,7 @@ export function createCues(replay: () => void) {
   button.setAttribute('aria-pressed', 'false');
   document.querySelector('#hud')!.append(button);
   let enabled = false;
+  let suspended = false;
   let playing: HTMLAudioElement | undefined;
   let url = '';
   let rate = 1;
@@ -30,6 +31,11 @@ export function createCues(replay: () => void) {
     button.title = enabled ? 'Mute preset sound' : 'Replay with sound';
   }
   toggle(false);
+  function play(clip: HTMLAudioElement) {
+    clip.play().catch(() => {
+      if (clip === playing && !suspended) toggle(false);
+    });
+  }
   button.onclick = () => {
     toggle(!enabled);
     if (enabled) replay();
@@ -46,9 +52,14 @@ export function createCues(replay: () => void) {
       if (!enabled || !url || document.hidden) return;
       const clip = playing = new Audio(url);
       clip.playbackRate = rate;
-      clip.play().catch(() => {
-        if (clip === playing) toggle(false);
-      });
+      if (!suspended) play(clip);
+    },
+    pause(value: boolean) {
+      suspended = value;
+      const clip = playing;
+      if (!clip || clip.ended) return;
+      if (value) clip.pause();
+      else if (enabled && !document.hidden) play(clip);
     },
     slow(value: boolean) {
       rate = value ? .25 : 1;

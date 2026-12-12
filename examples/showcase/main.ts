@@ -163,7 +163,9 @@ async function main(): Promise<void> {
   const spell = params.get('spell') ?? '';
   const shared = shareable.has(spell) ? spell : null;
   const linked = readPick(params);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let auto = !capture && !shared && !linked;
+  let paused = auto && motion.matches;
   const notice = document.createElement('div');
   notice.className = 'copy-notice';
   notice.setAttribute('role', 'status');
@@ -195,6 +197,7 @@ async function main(): Promise<void> {
     }
   };
   const select = (name: string) => {
+    if (paused) setPaused(false);
     auto = false;
     cast(name);
     if (!capture && location.protocol !== 'file:') history.replaceState(history.state, '', spellUrl(name));
@@ -256,7 +259,8 @@ async function main(): Promise<void> {
   const autoBtn = document.createElement('button');
   autoBtn.innerHTML = '<kbd>A</kbd>Autoplay';
   const toggleAuto = () => {
-    auto = !auto;
+    auto = paused || !auto;
+    if (paused) setPaused(false);
     if (auto && !capture && !offline) {
       // A rotating reel has no single preset URL. Copy link still uses the active frame.
       const url = new URL(location.pathname, location.href);
@@ -267,6 +271,25 @@ async function main(): Promise<void> {
   autoBtn.onclick = toggleAuto;
   ui.append(autoBtn);
   initHud(notice, copyCode);
+  const freeze = document.createElement('button');
+  freeze.className = 'freeze';
+  const setPaused = (value: boolean) => {
+    paused = value;
+    const label = value ? 'Resume animation' : 'Pause animation';
+    freeze.title = label + ' (P)';
+    freeze.setAttribute('aria-label', label);
+    freeze.setAttribute('aria-keyshortcuts', 'P');
+    freeze.classList.toggle('paused', value);
+    cues.pause(value);
+  };
+  if (!capture) {
+    document.querySelector('.tools')!.append(freeze);
+    freeze.onclick = () => setPaused(!paused);
+    setPaused(paused);
+    motion.addEventListener('change', () => {
+      if (motion.matches) setPaused(true);
+    });
+  }
   // The wide camera stays untouched for ordinary library previews and custom recordings.
   const home = camera.position.clone();
   const homeRotation = camera.quaternion.clone();
@@ -283,7 +306,7 @@ async function main(): Promise<void> {
   function focusShot(dt: number) {
     if (!shot || cam) return;
     shotTime += dt;
-    const drift = Math.min(1, shotTime / 3);
+    const drift = !capture && motion.matches ? .5 : Math.min(1, shotTime / 3);
     const view = composition[shot];
     // Narrow views frame the spell itself. Preserve its horizontal span across phone ratios.
     if (camera.aspect < 0.9 && shot !== 'wings') {
@@ -338,6 +361,7 @@ async function main(): Promise<void> {
     'world_ui/range_ring', 'world_ui/selection_ring', 'world_ui/spawn_point',
   ]);
   function previewEffect(p: Pick, manual = true) {
+    if (manual && paused) setPaused(false);
     if (manual) auto = false;
     reset(true);
     active = p;
@@ -421,6 +445,7 @@ async function main(): Promise<void> {
     const n = Number(e.key);
     if (n >= 1 && n <= shortcuts.length) select(shortcuts[n - 1]!.name);
     if (e.key.toLowerCase() === 'a') toggleAuto();
+    if (!capture && !e.repeat && e.key.toLowerCase() === 'p') setPaused(!paused);
   });
 
   // A bounded orbit keeps the duel readable and leaves recording views untouched.
@@ -469,6 +494,15 @@ async function main(): Promise<void> {
   addEventListener('resize', resize);
 
   const frame = (dt: number): void => {
+    const cycling = auto && !paused;
+    if (autoBtn.getAttribute('aria-pressed') !== String(cycling)) {
+      autoBtn.setAttribute('aria-pressed', String(cycling));
+      autoBtn.classList.toggle('on', cycling);
+    }
+    if (paused) {
+      renderer.render(scene, camera);
+      return;
+    }
     if (!capture && slow.classList.contains('on')) dt *= 0.25;
     if (auto && (!active || ready)) {
       autoT -= dt;
@@ -484,7 +518,6 @@ async function main(): Promise<void> {
         }
       }
     }
-    autoBtn.classList.toggle('on', auto);
     elapsed += dt;
     actors.update(elapsed, dt);
     stage.update(elapsed, dt, torches.length > 0);
@@ -507,6 +540,11 @@ async function main(): Promise<void> {
     } else if (capture !== 'none') for (const name of capture.split(',')) cast(name);
   } else {
     cast('torch');
+    if (paused) {
+      codeEl.textContent = '';
+      copy.dataset.label = 'Choose a spell';
+      copy.dataset.spell = '';
+    }
     if (linked) previewEffect(linked);
     else if (shared) cast(shared);
     const timer = new THREE.Timer();

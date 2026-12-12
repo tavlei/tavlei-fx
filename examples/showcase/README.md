@@ -20,6 +20,9 @@ npm i && npm run dev
 | 7 | Ember Spikes | `fx.play('ground_slam/spikes:fire', { at: [0, .025, 0], style: 'toon' })` |
 | 8 | Thunderbolt | `fx.play('sky_strike/lightning_strike:lightning', { at })` |
 | A | Autoplay | |
+| P | Pause or resume animation and preset audio | |
+
+With reduced motion enabled, the unlinked arena opens on a still frame. Choose a spell to play it or press P to start the reel. Shared spell links still play the requested effect. Reduced motion also holds the preset camera still. Turning the preference on during playback pauses the scene. The capture API keeps its original timing.
 
 Select a number key and use AI prompt or Copy code. The snippets include example coordinates. For the fireball, supply the target's scene object as `enemy` so the burn follows it for three seconds. The shield example uses a fixed center. For a moving character, pass a child Object3D at chest height to `fx.loop`. Run `node examples/showcase/check-shortcuts.mjs` after rebuilding the offline arena.
 
