@@ -38,6 +38,15 @@ Give the agent the path to this checkout and the [Tavlei FX skill](skills/tavlei
 
 The skill explains how to search, check styles and connect playback to your game's update loop.
 
+For the same Singularity as the arena, use the three.js setup below and run this in the checkout:
+
+```sh
+npm run --silent arena:combo -- --list
+npm run --silent arena:combo -- Singularity "/absolute/game/src/singularity.mjs"
+```
+
+Import `playCombo` from the generated file. Call `const stopLoops = playCombo(fx, [0, 1.4, 0])` once and `stopLoops()` when the ability ends. Keep calling `fx.update(dt)` through the fade. An optional binary mask after the file path selects the same layers as an arena link. Existing files are protected.
+
 ## three.js
 
 From the checkout root, run `npm ci` and `npm run build -w tavlei-fx` if you skipped the development server setup. Then run `npm install three@0.187.0 "/absolute/path/to/tavlei-fx/runtimes/web"` in your app. Use its existing scene, renderer and camera.

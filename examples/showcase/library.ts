@@ -1,4 +1,4 @@
-import { recipes, layerMask } from './recipes';
+import { combos, recipes, layerMask } from './recipes';
 import { defaultRegistry, type EffectId, type Style, type Element as FxElement } from 'tavlei-fx';
 
 export type Pick = { shot?: string; layers?: string; id: EffectId; style: Style; element: FxElement };
@@ -37,16 +37,6 @@ const featured = [
 export const highlights = featured.map(id => pick(id, 'realistic')!).filter(Boolean);
 
 // Name each combo's base effect explicitly so changing the catalogue cannot change a shared link.
-const combos = [
-  ['meteor', 'Meteorfall', 'sky_strike/meteor', 'realistic', 'fire'],
-  ['void', 'Singularity', 'vortex/black_hole', 'realistic', 'void'],
-  ['wings', 'Phoenix', 'aura/wings', 'realistic', 'fire'],
-  ['frost', 'Ice Nova', 'nova/pulse', 'realistic', 'ice'],
-  ['inferno', 'Firestorm', 'vortex/tornado', 'realistic', 'fire'],
-  ['gate', 'Star Gate', 'portal/vertical', 'realistic', 'tech'],
-  ['bloom', 'Life Bloom', 'aoe/lotus', 'toon', 'nature'],
-  ['tempest', 'Tempest', 'vortex/tornado', 'realistic', 'lightning'],
-] as const;
 export const shows: Pick[] = combos.map(([shot, , id, style, element]) => {
   const base = pick(id, style, element);
   if (!base) throw new Error('Unavailable arena combo: ' + shot);

@@ -9,6 +9,17 @@ const floor: Point = [0, .025, 0];
 const layer = (title: string, ref: EffectRef, at: Point, handle?: string, style: Style = 'realistic'): Layer =>
   ({ title, ref, at, handle, style });
 
+export const combos = [
+  ['meteor', 'Meteorfall', 'sky_strike/meteor', 'realistic', 'fire'],
+  ['void', 'Singularity', 'vortex/black_hole', 'realistic', 'void'],
+  ['wings', 'Phoenix', 'aura/wings', 'realistic', 'fire'],
+  ['frost', 'Ice Nova', 'nova/pulse', 'realistic', 'ice'],
+  ['inferno', 'Firestorm', 'vortex/tornado', 'realistic', 'fire'],
+  ['gate', 'Star Gate', 'portal/vertical', 'realistic', 'tech'],
+  ['bloom', 'Life Bloom', 'aoe/lotus', 'toon', 'nature'],
+  ['tempest', 'Tempest', 'vortex/tornado', 'realistic', 'lightning'],
+] as const;
+
 // A meteor and its impact share a trigger. Treat the pair as one editable layer.
 export const recipes: Record<string, Layer[]> = {
   meteor: [

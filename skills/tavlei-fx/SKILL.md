@@ -11,6 +11,12 @@ description: Use when adding or adapting 3D game VFX in three.js or Unity 6 URP 
 - Use Node.js 22.23 with npm. In a fresh checkout run `npm ci` at its root. Keep the CLI and runtime on the same revision. Avoid fetching an unrelated registry package.
 - Inspect the game's renderer, frame loop, scene units and ability events. For `three` or `@react-three/fiber` follow [three.js](references/threejs.md). For Unity 6 check that URP is active and follow [Unity](references/unity.md).
 
+## Match a named arena combo in three.js
+
+For an arena name such as Singularity, Phoenix or Ice Nova, run `npm run --silent arena:combo -- --list` in the checkout first. Each name represents multiple effects. Follow the [three.js installation steps](references/threejs.md), then run `npm run --silent arena:combo -- Singularity "/absolute/game/src/singularity.mjs"` with a new file path. For a shared preset, use its show key and optional layers mask after the output path, e.g. `void "/absolute/game/src/portal.mjs" 010`. Existing files are never replaced.
+
+Import `playCombo` from the generated module. Call `const stopLoops = playCombo(fx, [0, 1.4, 0])` once for Singularity. The position anchors the first enabled layer. Omit it for arena coordinates. Call `stopLoops()` when the ability ends. One-shots finish naturally. Keep updating and rendering through the fade. Verify texture requests and replay. Audio and camera are arena-only.
+
 ## Find a match
 
 Run in the checkout root. Try the user's words first.
