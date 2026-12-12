@@ -518,6 +518,36 @@ async function main(): Promise<void> {
       camera.position.set(8.4 * distance * Math.sin(yaw), .85 + distance * (2.45 + elevation), 8.4 * distance * Math.cos(yaw));
       camera.lookAt(0, .85, 0);
     };
+    const orbit = (turn: number, rise: number) => {
+      yaw = THREE.MathUtils.clamp(yaw + turn, -.55, .55);
+      elevation = THREE.MathUtils.clamp(elevation + rise, -1.1, 2.4);
+    };
+    canvas.tabIndex = 0;
+    canvas.setAttribute('aria-label', 'Arena camera');
+    const hint = document.createElement('div');
+    hint.id = 'camera-keys';
+    hint.textContent = 'Arrow keys to orbit · + / − to zoom · Home to reset';
+    canvas.after(hint);
+    canvas.setAttribute('aria-describedby', hint.id);
+    canvas.onfocus = () => { hint.hidden = false; };
+    canvas.onkeydown = e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+      switch (e.key) {
+        case 'ArrowLeft': orbit(-.08, 0); break;
+        case 'ArrowRight': orbit(.08, 0); break;
+        case 'ArrowUp': orbit(0, .24); break;
+        case 'ArrowDown': orbit(0, -.24); break;
+        case '+':
+        case '=': distance = zoom(distance - .04); break;
+        case '-': distance = zoom(distance + .04); break;
+        case 'Home': resetOrbit(); break;
+        case 'Escape': hint.hidden = true; return;
+        default: return;
+      }
+      e.preventDefault();
+      hint.hidden = true;
+      pose();
+    };
     canvas.style.touchAction = 'none';
     canvas.style.cursor = 'grab';
     canvas.onpointerdown = e => {
@@ -534,8 +564,7 @@ async function main(): Promise<void> {
       const previous = pointers.get(e.pointerId);
       if (!previous) return;
       if (pointers.size === 1) {
-        yaw = THREE.MathUtils.clamp(yaw - (e.clientX - previous.x) * .004, -.55, .55);
-        elevation = THREE.MathUtils.clamp(elevation + (e.clientY - previous.y) * .012, -1.1, 2.4);
+        orbit((previous.x - e.clientX) * .004, (e.clientY - previous.y) * .012);
       }
       previous.set(e.clientX, e.clientY);
       // Use the initial span so reversing a clamped pinch returns to the original view.

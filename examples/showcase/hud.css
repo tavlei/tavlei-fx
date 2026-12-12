@@ -144,3 +144,7 @@ header em { color:#efc37d; font-style:normal }
 .fallback textarea { resize:vertical; overflow-wrap:anywhere; user-select:text }
 
 .graphics-status:not(:empty) { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:min(88vw,380px); background:#100e21f5; color:#fff1cf; border:1px solid #ac925b; border-radius:12px; padding:16px; text-align:center; pointer-events:none }
+
+canvas:focus-visible { outline:3px solid #ffdb85; outline-offset:-4px }
+#camera-keys { display:none }
+canvas:focus-visible + #camera-keys { display:block; position:fixed; top:25%; left:50%; transform:translateX(-50%); width:max-content; max-width:90vw; padding:6px 12px; text-align:center; background:#100e21ee; border-radius:8px; pointer-events:none }
