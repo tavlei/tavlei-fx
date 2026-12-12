@@ -68,6 +68,24 @@ try {
   assert.match(await library.locator('#code').textContent(), /meteor:ice/);
   await library.locator('.stop').click();
   assert.equal(library.url(), base);
+  // Style changes keep the current element unless that style lacks it.
+  for (const [id, fromStyle, toStyle, expected] of [
+    ['zone/wall', 'realistic', 'toon', 'ice'],
+    ['projectile/orb', 'toon', 'realistic', 'lightning'],
+  ]) {
+    await library.goto(base + '?' + new URLSearchParams({ fx: id, style: fromStyle, element: 'ice' }));
+    await library.waitForFunction(() => window.__ready);
+    await library.locator('.browse').click();
+    const element = library.getByLabel('Element', { exact: true });
+    assert.equal(await element.inputValue(), 'ice');
+    await library.getByLabel('Effect style', { exact: true }).selectOption(toStyle);
+    assert.equal(await element.inputValue(), expected);
+    const params = new URL(library.url()).searchParams;
+    assert.equal(params.get('element'), expected);
+    assert.equal(params.get('style'), toStyle);
+    assert.ok((await library.locator('#code').textContent()).includes(id + ':' + expected));
+  }
+  console.log('PASS style changes');
   assert.deepEqual(faults, []);
   console.log('PASS library', registryCount);
   await library.close();

@@ -154,7 +154,11 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   search.oninput = render;
   search.onkeydown = e => { if (e.key === 'Enter') list.querySelector('button')?.click(); };
   role.onchange = style.onchange = render;
-  look.onchange = () => { if (current) play(pick(current.id, look.value)!); };
+  look.onchange = () => {
+    if (!current) return;
+    const next = pick(current.id, look.value, current.element) ?? pick(current.id, look.value);
+    if (next) play(next);
+  };
   element.onchange = () => { if (current) play(pick(current.id, current.style, element.value)!); };
   replay.onclick = launch.onclick = () => { if (current) select(current); };
   clear.onclick = stop;
