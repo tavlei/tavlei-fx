@@ -33,22 +33,24 @@ const STEP = 0.02;
  * its own X), so each crystal's waist is one closed hexagon, not two offset rims. */
 type Half = { tilt: [number, number, number]; s: number; h: number; r?: number };
 const HALVES: Half[] = [
-  { tilt: [12, 0, 15], s: 1, h: 0.92 },
-  { tilt: [-168, 0, -15], s: 1, h: 0.66 },
-  { tilt: [18, 40, -28], s: 0.8, h: 0.92 },
-  { tilt: [-162, -40, 28], s: 0.8, h: 0.66 },
-  { tilt: [-20, -35, 34], s: 0.73, h: 0.92 },
-  { tilt: [160, 35, -34], s: 0.73, h: 0.66 },
+  { tilt: [12, 0, 15], s: 1, h: 1.04 },
+  { tilt: [-168, 0, -15], s: 1, h: 0.87 },
+  { tilt: [18, 40, -28], s: 0.95, h: 1.04 },
+  { tilt: [-162, -40, 28], s: 0.95, h: 0.87 },
+  { tilt: [-20, -35, 34], s: 0.73, h: 1.04 },
+  { tilt: [160, 35, -34], s: 0.73, h: 0.87 },
   // Small single spikes jutting out of the cocoon at odd angles, so its outline is never a clean bipyramid.
-  { tilt: [0, 30, 62], s: 1.1, h: 0.56, r: 0.065 },
-  { tilt: [10, -60, -70], s: 1, h: 0.56, r: 0.065 },
-  { tilt: [-35, 80, 40], s: 0.88, h: 0.56, r: 0.065 },
-  { tilt: [140, 10, 58], s: 0.9, h: 0.56, r: 0.065 },
-  { tilt: [30, 120, -48], s: 1.05, h: 0.56, r: 0.065 },
+  { tilt: [0, 30, 62], s: 1.1, h: 0.73, r: 0.084 },
+  { tilt: [10, -60, -70], s: 1, h: 0.73, r: 0.084 },
+  { tilt: [-35, 80, 40], s: 0.88, h: 0.73, r: 0.084 },
+  { tilt: [140, 10, 58], s: 0.9, h: 0.73, r: 0.084 },
+  { tilt: [30, 120, -48], s: 1.05, h: 0.73, r: 0.084 },
 ];
 const cone = (r: number, h: number) => ({ procedural: 'cone' as const, radiusBottom: r, radiusTop: 0, height: h, segments: 6 });
 
-const ICE_BODY = '#1d4a66';
+// Cone UVs cover the entire rectangle. A disc mask cuts both the waist and the tip.
+const FACE = { file: 'textures/toon/solid.png' } as const;
+const ICE_BODY = '#146490';
 const ICE_CRACKED = '#3f7c9c';
 const RIM_C = '#cdeef8';
 
@@ -69,13 +71,13 @@ function shards(phase: IcePhase): Emitter[] {
   const body = HALVES.map((h, i): Emitter => ({
     ...base, ...timing, ...grow, id: `ice_${phase}_${i}`, phase, size: h.s, rotation3d: h.tilt,
     colorOverLifetime: bodyColor,
-    render: { mode: 'mesh', mesh: cone(h.r ?? 0.42, h.h), texture: 'disc', blend: 'alpha', intensity: 1, cull: 'none', material: 'ice' },
+    render: { mode: 'mesh', mesh: cone(h.r ?? 0.46, h.h), texture: FACE, blend: 'alpha', intensity: 1, cull: 'none', material: 'ice' },
   }));
   // Rime: a noisy frost crust over the faces, thickest where they turn edge-on.
   const rim = phase === 'proc' ? [] : HALVES.filter((h) => !h.r).map((h, i): Emitter => ({
     ...base, ...timing, id: `rim_${phase}_${i}`, phase, size: h.s, rotation3d: h.tilt,
     colorOverLifetime: phase === 'loop' ? flat(RIM_C, 0.7) : g([0, RIM_C, 0.7], [1, '#eaf8fc', 0.9]),
-    render: { mode: 'mesh', mesh: cone((h.r ?? 0.42) + 0.004, h.h + 0.005), texture: 'disc', blend: 'additive', intensity: 1, cull: 'back', material: 'rime', order: 1 },
+    render: { mode: 'mesh', mesh: cone((h.r ?? 0.46) + 0.004, h.h + 0.005), texture: FACE, blend: 'additive', intensity: 1, cull: 'back', material: 'rime', order: 1 },
   }));
   return [...body, ...rim];
 }
@@ -88,24 +90,24 @@ const pre = (e: Emitter, count: number, lifetime: Emitter['lifetime']): Emitter 
 // Cold vapour: pale, thin, poured off the ice; sinks and creeps out along the ground.
 const vapour: Emitter = {
   id: 'vapour', phase: 'loop', anchor: 'source', loop: true, maxParticles: 20, rate: 6, bursts: [],
-  lifetime: [1.6, 2.2], speed: [0.05, 0.15], size: [0.55, 0.75], rotation: [0, 360],
-  shape: { type: 'sphere', radius: 0.35 }, space: 'world', velocity: [0, -0.7, 0], gravity: 0.3,
+  lifetime: [1.6, 2.2], speed: [0.05, 0.15], size: [0.4, 0.59], rotation: [0, 360],
+  shape: { type: 'sphere', radius: 0.35 }, space: 'world', velocity: [0, -1.05, 0], gravity: 0.3,
   collision: { plane: 'ground', bounce: 0, dampen: 0.3, lifetimeLoss: 0 },
   noise: { strength: 0.1, frequency: 0.7, scrollSpeed: 0.25, octaves: 2 },
-  colorOverLifetime: g([0, '#d4ecf4', 0], [0.2, '#c8e4ee', 0.058], [0.6, '#bcdae6', 0.042], [1, '#b0d2e2', 0]),
+  colorOverLifetime: g([0, '#d4ecf4', 0], [0.2, '#c8e4ee', 0.038], [0.6, '#bcdae6', 0.026], [1, '#b0d2e2', 0]),
   sizeOverLifetime: [[0, 0.7], [0.5, 1.3], [1, 1.9]],
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'mist', order: -1 },
 };
 // Under it, a denser cold-blue tongue of falling air, stretched along its fall: the vapour's shape on a light ground.
 const pour: Emitter = {
-  ...vapour, id: 'pour', rate: 3, maxParticles: 10, size: [0.45, 0.6],
+  ...vapour, id: 'pour', rate: 3, maxParticles: 10, size: [0.33, 0.47],
   colorOverLifetime: g([0, '#1a4058', 0], [0.15, '#1a4058', 0.42], [0.6, '#183a50', 0.26], [1, '#183a50', 0]),
   render: { mode: 'stretched', stretch: 0.4, texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'pour', order: -2 },
 };
 // Glints running up the facets.
 const glints: Emitter = {
   id: 'glints', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6, rate: 3, bursts: [],
-  lifetime: [0.25, 0.4], speed: 0, size: [0.02, 0.03], shape: { type: 'sphere', radius: 0.28 }, space: 'local',
+  lifetime: [0.25, 0.4], speed: 0, size: [0.044, 0.075], shape: { type: 'sphere', radius: 0.46 }, space: 'local',
   velocity: [0, 1.1, 0], colorOverLifetime: g([0, I[4], 0], [0.3, I[4], 1], [0.7, I[3], 0.6], [1, I[2], 0]),
   render: { mode: 'stretched', stretch: 0.1, texture: 'spark', blend: 'additive', intensity: 1.6, order: 2 },
 };
@@ -121,7 +123,7 @@ const motes: Emitter = {
 const slide: Emitter = {
   id: 'slide', phase: 'loop', anchor: 'source', loop: true, maxParticles: 14, rate: 7, bursts: [],
   lifetime: [0.9, 1.3], speed: [0.02, 0.06], size: [0.2, 0.32], rotation: [0, 360],
-  shape: { type: 'sphere', radius: 0.34 }, space: 'world', velocity: [0, -0.42, 0], gravity: 0.2,
+  shape: { type: 'sphere', radius: 0.4 }, space: 'local', velocity: [0, -0.42, 0], gravity: 0.2,
   noise: { strength: 0.08, frequency: 1, scrollSpeed: 0.3, octaves: 2 },
   colorOverLifetime: g([0, '#5f8aa0', 0], [0.25, '#5f8aa0', 0.32], [0.7, '#5f8aa0', 0.18], [1, '#5f8aa0', 0]),
   sizeOverLifetime: [[0, 0.6], [1, 1.5]],
@@ -134,7 +136,7 @@ const WAVES: [number, number][] = [[0, 3], [0.25, 4], [0.5, 6], [0.75, 9], [0.95
 /** Rime crystals: fine white flecks fixed on the ice (local space), one steady set per loop and one through the cracks. */
 const rime: Emitter = {
   id: 'rime', phase: 'loop', anchor: 'source', loop: true, maxParticles: 44, rate: 0, bursts: [{ time: 0, count: 40 }],
-  lifetime: PERIOD + STEP, speed: 0, size: [0.03, 0.06], rotation: [0, 360], shape: { type: 'sphere', radius: 0.3 }, space: 'local',
+  lifetime: PERIOD + STEP, speed: 0, size: [0.03, 0.06], rotation: [0, 360], shape: { type: 'sphere', radius: 0.44 }, space: 'local',
   colorOverLifetime: flat('#e6f6fb', 0.75),
   render: { mode: 'billboard', texture: 'spark', blend: 'additive', intensity: 1.1, order: 2 },
 };
@@ -247,9 +249,9 @@ export default defineEffect({
   elements: { ice: { gradients: Object.fromEntries(emitters.map((e) => [e.id, e.colorOverLifetime])) } },
   materials: {
     // Thick ice: faces seen edge-on are denser than faces turned to the camera.
-    ice: { nodes: [{ node: 'fresnel', power: 1.5, bias: 0.45 }] },
+    ice: { nodes: [{ node: 'fresnel', power: 1.35, bias: 0.64 }] },
     // Rime: patchy frost broken up by noise, brightest on the edge-on facets, a thin trace over the faces.
-    rime: { nodes: [{ node: 'noise', scale: 4, scroll: [0, 0], octaves: 3, seed: 5 }, { node: 'fresnel', power: 2.6, bias: 0.05 }] },
+    rime: { nodes: [{ node: 'noise', scale: 4, scroll: [0, 0], octaves: 3, seed: 5 }, { node: 'fresnel', power: 2.1, bias: 0.12 }] },
     // Vapour: softly warped edges, depth-faded.
     mist: { nodes: [{ node: 'distortion', strength: 0.12, scale: 0.7, scroll: [0.04, 0.06] }, { node: 'soft', distance: 0.4 }] },
     // The pour: smooth and depth-faded, no warp, so it never breaks into spots.
