@@ -30,7 +30,15 @@ code,pre{font:14px/1.6 monospace;color:#ddc8ff;white-space:pre-wrap;overflow-wra
 pre{margin-bottom:0}
 details{margin-top:12px}
 summary{cursor:pointer;color:#d7c3ff}
-#note{font-size:14px}
+
+select{background:#242033;color:inherit;font:inherit;padding:9px;border:1px solid #84749e;border-radius:6px;max-width:100%}
+select:focus-visible{outline:3px solid #ffc760}
+section div{min-width:0}
+section p{overflow-wrap:anywhere}
+summary{margin-bottom:8px}
+[role=status]{font-size:14px;color:#ffdc91}
+#open{display:inline-block}
+
  @media(max-width:640px){nav{display:grid;grid-template-columns:1fr 1fr}
 nav a:nth-child(2){grid-column:span 2;grid-row:1;aspect-ratio:1.75;background-size:300% auto}
 nav span{padding:24px 10px 8px;font-size:15px}
@@ -60,37 +68,42 @@ header span{font-size:11px}
 </nav>
 <section>
 <div>
-<h2>Try it in your game</h2>
-<p>Open Effects, choose a spell and select Copy code. Connect the snippet to your scene and call <code>fx.update(dt)</code> every frame.</p>
-<details>
-<summary>Set up three.js from a checkout</summary>
-<pre>npm ci
-npm run build -w tavlei-fx
-cd examples/vite
-npm install
-npm run dev</pre>
-</details>
+<h2><label for="combo">Choose a combo</label></h2>
+<select id="combo"></select>
 </div>
-<a href="Tavlei-Arena.html?spell=fireball">Play fireball ↗</a>
+<a id="open">Preview in arena &rarr;</a>
 </section>
 <section>
 <div>
-<h2>Give your coding agent a first task</h2>
-<p id="prompt">Read skills/tavlei-fx/SKILL.md in the Tavlei FX checkout. Find a fireball and verify the style and element with the CLI. Cast it from the player to an enemy. On impact, show flames for three seconds. Keep damage in game logic. Run the scene and verify one hit and no lingering flames.</p>
-<div id="note" role="status">
+<h2>Try a new three.js project</h2>
+<p>Run from the root of a fresh Tavlei FX checkout with Node.js 22. The commands create a new folder alongside the checkout. Choose a different path if it already exists. Installation requires internet access.</p>
+<details>
+<summary>Show commands</summary>
+<pre id="commands"></pre>
+</details>
+<div role="status" id="commands-status"></div>
 </div>
+<button data-copy="commands">Copy commands</button>
+</section>
+<section>
+<div>
+<h2>Add it to your game</h2>
+<p>Give your coding agent access to the Tavlei FX checkout and paste this request into your project chat.</p>
+<details>
+<summary>Read prompt</summary>
+<p id="prompt"></p>
+</details>
+<div role="status" id="prompt-status"></div>
 </div>
-<button>Copy prompt</button>
+<button data-copy="prompt">Copy prompt</button>
+</section>
+<section>
+<div>
+<h2>Looking for one effect?</h2>
+<p>Open Effects, choose a spell and select Copy code. Connect the snippet to your scene and call <code>fx.update(dt)</code> every frame.</p>
+</div>
+<a href="Tavlei-Arena.html?spell=fireball">Play fireball &nearr;</a>
 </section>
 </main>
-<script>document.querySelector('button').onclick= async () => {
-  const t=document.querySelector('#prompt').textContent;
-  try {
-    await navigator.clipboard.writeText(t);
-    document.querySelector('#note').textContent='Copied';
-  } catch {
-    window.prompt('Copy this task', t);
-  }
-};
-</script>
+<script>{{welcome}}</script>
 </html>
