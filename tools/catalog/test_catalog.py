@@ -185,3 +185,17 @@ def test_batch3_ranks_after_batch2_at_equal_demand(cells, tax):
         if a["demand"] == b["demand"]:
             assert not (a["id"] in b3 and b["id"] in b2), (a["key"], b["key"])
     assert any(c["id"] in b3 for c in rest) and any(c["id"] in b2 for c in rest)
+
+
+def test_spell_lab_toon_contract(cells, tax):
+    spells = {
+        "nova/solar_flare": "fire", "nova/time_fracture": "arcane",
+        "sky_strike/eclipse": "dark", "line_wave/crystal_spine": "ice",
+        "aoe/lotus": "nature", "vortex/fire_whirl": "fire",
+    }
+    assert {c["key"] for c in cells if c["id"] in spells} == {
+        f"{name}:{element}:toon:damage" for name, element in spells.items()
+    }
+    for name in spells:
+        role, variant = name.split("/")
+        assert tax["roles"][role]["variant_briefs"][variant]
