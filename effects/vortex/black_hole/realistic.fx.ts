@@ -68,11 +68,11 @@ export default defineEffect({
       render: { mode: 'billboard', texture: HOLE, blend: 'additive', intensity: 1.2, material: 'clip' },
     },
     {
-      // The black core over the clip's centre (alpha blend), through the loop.
-      id: 'core', phase: 'loop', anchor: 'source', loop: true, maxParticles: 3,
-      lifetime: 1, speed: 0, size: 0.5, rate: 2, bursts: [{ time: 0, count: 2 }],
+      // Keep each disc opaque until the next is visible, then fade the last discs on stop.
+      id: 'core', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6,
+      lifetime: 0.8, speed: 0, size: 0.5, rate: 5, bursts: [{ time: 0, count: 1 }],
       shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [{ t: 0, color: V[0], a: 0.5 }, { t: 0.5, color: V[0], a: 0.95 }, { t: 1, color: V[0], a: 0.5 }],
+      colorOverLifetime: [{ t: 0, color: V[0], a: 1 }, { t: 0.34, color: V[0], a: 1 }, { t: 1, color: V[0], a: 0 }],
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
     },
     {
