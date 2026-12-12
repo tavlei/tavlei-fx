@@ -1,6 +1,6 @@
 // slash/flurry, realistic (physical, wind): four fast, strong sword cuts in quick succession, each at its own angle and
 // sweep direction, each through its own spot near the target, the last one the biggest. The cuts are staggered: each
-// lands about one frame after the previous one and is mostly gone before the next one peaks, so no two read as an X.
+// lands about a tenth of a second after the previous one and is mostly gone before the next one peaks, so no two read as an X.
 // Every cut is a motion-blurred arc (crescent meshes with a procedural tapered smear: a white-hot blade edge on the
 // outer rim over a streaky, noise-eroded body that thins and fades toward both tips; the element's ramp on the
 // texture's alpha gives the value) over a darker tapered body a little wider than the smear, so it reads on a light
@@ -63,10 +63,10 @@ interface Cut { k: string; t: number; phi: number; cw: boolean; r: number; w: nu
 /** Each cut lands about one rig frame after the previous one and is mostly gone before the next one peaks; each passes
  * through its own spot near the target (`at`), so no two cuts overlap as an X and every hit lands somewhere new. */
 const CUTS: Cut[] = [
-  { k: 'a', t: 0.02, phi: 125, cw: true, r: 1.25, w: 0.62, span: 100, power: 1, life: 0.1, at: [-0.36, 0.22, 0] },
-  { k: 'b', t: 0.135, phi: 240, cw: false, r: 1.2, w: 0.64, span: 100, power: 1.05, life: 0.1, at: [0.16, 0.08, 0] },
-  { k: 'c', t: 0.25, phi: 345, cw: true, r: 1.15, w: 0.66, span: 105, power: 1.1, life: 0.1, at: [-0.2, -0.24, 0] },
-  { k: 'd', t: 0.365, phi: 50, cw: true, r: 1.5, w: 0.85, span: 110, power: 1.3, life: 0.125, at: [0.0, 0.06, 0] },
+  { k: 'a', t: 0.02, phi: 125, cw: true, r: 1.25, w: 0.62, span: 118, power: 1, life: 0.126, at: [-0.36, 0.22, 0] },
+  { k: 'b', t: 0.135, phi: 240, cw: false, r: 1.2, w: 0.64, span: 118, power: 1.05, life: 0.126, at: [0.16, 0.08, 0] },
+  { k: 'c', t: 0.25, phi: 345, cw: true, r: 1.15, w: 0.66, span: 125, power: 1.1, life: 0.126, at: [-0.2, -0.24, 0] },
+  { k: 'd', t: 0.365, phi: 50, cw: true, r: 1.68, w: 1.04, span: 142, power: 1.3, life: 0.19, at: [0.0, 0.06, 0] },
 ];
 /** Impact phase start (effect seconds). */
 const IMPACT = 0.1;
