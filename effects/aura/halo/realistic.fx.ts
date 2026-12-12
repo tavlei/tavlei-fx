@@ -27,7 +27,9 @@ const P = 4;
 
 /** Halo centre above the source (the waist), its mean radius. */
 const HEAD = 0.86;
-const R = 0.46;
+const R = 0.61;
+// Tilt the crown towards the viewer. Keep the flames and the bolt tangents on the same plane.
+const slope = .13;
 
 type El = 'fire' | 'lightning';
 /** Which element shows each emitter (absent = both); the other element gets a hidden gradient. */
@@ -45,15 +47,15 @@ const RAD = [1.04, 0.93, 1.08, 0.97, 1.1, 0.95, 1.02, 0.9, 1.06, 0.99, 0.92, 1.0
 const DY = [0.01, -0.02, 0.03, 0, -0.03, 0.02, 0.04, -0.01, 0.02, -0.03, 0.01, 0.03, -0.02, 0];
 /** Hot side front-right, a dimmer gap back-left: uneven intensity round the loop. */
 /** One dense hot arc front-right, a sparse cooler side, a dead gap back-left (0 = no light there). */
-const HEAT = [0.9, 1, 1, 1, 0.8, 0.5, 0.35, 0.3, 0.35, 0, 0, 0, 0.3, 0.6];
+const HEAT = [0.9, 1, 1, 1, 0.8, 0.5, 0.35, 0.46, 0.48, 0.37, 0, 0.36, 0.48, 0.6];
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
 const SPOTS: Spot[] = Array.from({ length: N }, (_, i) => {
   const a = ((i + JIT[i]!) / N) * 2 * Math.PI;
   const r = R * RAD[i]!;
   return {
     a,
-    at: [r3(r * Math.cos(a)), r3(HEAD + DY[i]!), r3(r * Math.sin(a))],
-    tan: [r3(-Math.sin(a)), 0, r3(Math.cos(a))],
+    at: [r3(r * Math.cos(a)), r3(HEAD + DY[i]! - slope * r * Math.sin(a)), r3(r * Math.sin(a))],
+    tan: [r3(-Math.sin(a)), r3(-slope * Math.cos(a)), r3(Math.cos(a))],
     heat: HEAT[i]!,
   };
 });
@@ -95,26 +97,26 @@ const subs: Emitter[] = [];
 
 // Soft glow: wide, faint additive blobs along the loop that blur its silhouette (warped and noise-broken, no round halo).
 subs.push(both(sub({
-  id: 'glow', maxParticles: 48, lifetime: [1.3, 1.7], size: [0.32, 0.46], rotation: [0, 360],
+  id: 'glow', maxParticles: 48, lifetime: [1.3, 1.7], size: [0.4, 0.55], rotation: [0, 360],
   velocity: [0, 0.04, 0], sizeOverLifetime: [[0, 0.8], [0.5, 1], [1, 1.15]],
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, material: 'glow', order: -1 },
-}), g([0, '#c4561e', 0], [0.4, '#b04a1a', 0.08], [1, '#8a2e10', 0]), g([0, '#9aaad6', 0], [0.4, '#7c8cc0', 0.025], [1, '#4a5488', 0])));
+}), g([0, '#c4561e', 0], [0.4, '#b04a1a', 0.16], [1, '#8a2e10', 0]), g([0, '#9aaad6', 0], [0.4, '#7c8cc0', 0.065], [1, '#4a5488', 0])));
 
 // Flame tongues (fire): licks of the fire clip rising off the loop at irregular spots (clusters and gaps), each spot its
 // own size, life and turn; random clip frame. [loop fraction, radius factor, size factor, rate].
 // A dense hot arc of tall overlapping flames front-right (0.03..0.3), a sparse side of small low licks, a gap
-// (0.6..0.88) where the halo burns out, and a couple of medium flames closing back in.
+// (0.6..0.82) where the halo burns out, and a couple of medium flames closing back in.
 const FLAME_AT: [f: number, r: number, m: number, rate: number][] = [
-  [0.04, 1.0, 1.05, 1.4], [0.085, 1.04, 1.45, 2.0], [0.13, 0.95, 1.2, 1.7], [0.165, 1.02, 1.6, 2.2],
+  [0.04, 1.0, 1.08, 1.4], [0.085, 1.04, 1.45, 2.0], [0.13, 0.95, 1.2, 1.7], [0.165, 1.02, 1.6, 2.2],
   [0.205, 0.97, 1.3, 1.8], [0.245, 1.05, 1.1, 1.5], [0.3, 0.96, 0.85, 1.1], [0.38, 1.02, 0.6, 0.7],
-  [0.44, 1.0, 0.45, 0.5], [0.5, 0.97, 0.55, 0.55], [0.56, 1.04, 0.62, 0.6], [0.86, 0.98, 0.45, 0.5], [0.91, 1.0, 0.75, 0.9], [0.965, 0.95, 0.9, 1.1],
+  [0.44, 1.0, 0.74, 1.2], [0.5, 0.97, 0.94, 1.45], [0.56, 1.04, 0.82, 1.2], [0.83, 0.98, 0.65, 1.1], [0.91, 1.0, 0.75, 0.9], [0.965, 0.95, 0.9, 1.1],
 ];
 const flameSpots = FLAME_AT.map(([f, rf, m, rate], i) => {
   const a = f * 2 * Math.PI;
-  const at: Vec3 = [r3(R * rf * Math.cos(a)), r3(HEAD + 0.07 + 0.04 * (m - 1)), r3(R * rf * Math.sin(a))];
+  const at: Vec3 = [r3(R * rf * Math.cos(a)), r3(HEAD + 0.085 + 0.04 * (m - 1) - slope * R * rf * Math.sin(a)), r3(R * rf * Math.sin(a))];
   subs.push(only('fire', sub({
-    id: `flames${i}`, maxParticles: 8, lifetime: [0.45 + 0.15 * m, 0.7 + 0.3 * m], size: [r3(0.15 * m), r3(0.3 * m)],
-    rotation: i % 2 ? [-16, 4] : [-4, 16], velocity: [0, r3(0.12 + 0.06 * m), 0], sizeOverLifetime: [[0, 0.55], [0.3, 1], [1, 0.75]],
+    id: `flames${i}`, maxParticles: 8, lifetime: [0.6 + 0.15 * m, 0.83 + 0.3 * m], size: [r3(0.2 * m), r3(0.32 * m)],
+    rotation: i % 2 ? [-16, 4] : [-4, 16], velocity: [0, r3(0.075 + 0.06 * m), 0], sizeOverLifetime: [[0, 0.55], [0.3, 1], [1, 0.75]],
     colorOverLifetime: white([0, 0], [0.2, 0.86], [0.65, 0.66], [1, 0]),
     textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS * (0.85 + 0.1 * (i % 3)), startFrame: [0, 63] },
     render: { mode: 'billboard', texture: FLAME, blend: 'alpha', intensity: 1.05, material: 'fire', order: 0 },
@@ -123,16 +125,16 @@ const flameSpots = FLAME_AT.map(([f, rf, m, rate], i) => {
 });
 
 // Hot points: small bright motes crawling round the loop (each spot drifts along its tangent), near-white at birth.
-const CORE_FIRE = g([0, '#fff2d0', 0], [0.12, '#ffe2a0', 0.8], [0.45, '#f39a3c', 0.5], [0.8, '#b8401a', 0.25], [1, '#8a2a10', 0]);
+const CORE_FIRE = g([0, '#fff2d0', 0], [0.12, '#ffb733', 1], [0.45, '#e95c0d', .88], [0.8, '#9d310c', .55], [1, '#8a2a10', 0]);
 const CORE_LIGHTNING = g([0, '#ffffff', 0], [0.08, '#eef3ff', 0.38], [0.2, '#b4c4ea', 0.08], [0.32, '#e6eeff', 0.32], [0.5, '#a4b6e0', 0.08], [0.7, '#6a7cb0', 0.1], [1, '#3c4878', 0]);
-const SWIRL = 0.42;
+const SWIRL = 0.54;
 SPOTS.forEach((s, i) => {
   if (!s.heat) return;
   subs.push(both(sub({
-    id: `core${i}`, maxParticles: 8, lifetime: [0.35, 0.6], size: [0.02, 0.03 + 0.02 * s.heat],
-    shape: { type: 'sphere', radius: 0.025 }, velocity: add(scale(s.tan, SWIRL * (i % 3 ? 1 : 1.4)), [0, 0.09, 0]), noise: { strength: 0.16, frequency: 2.2, scrollSpeed: 0.8, octaves: 2 },
+    id: `core${i}`, maxParticles: 8, lifetime: [0.55, 0.8], size: [0.064, 0.093 + 0.034 * s.heat],
+    shape: { type: 'sphere', radius: 0.025 }, velocity: add(scale(s.tan, SWIRL * (i % 3 ? 1 : 1.4)), [0, 0.09, 0]), noise: { strength: 0.055, frequency: 2.2, scrollSpeed: 0.8, octaves: 2 },
     sizeOverLifetime: [[0, 0.7], [0.3, 1], [1, 0.6]],
-    render: { mode: 'stretched', stretch: 0.32, texture: 'spark', blend: 'additive', intensity: 1.2, order: 1 },
+    render: { mode: 'stretched', stretch: 0.65, texture: 'soft_circle', blend: 'alpha', intensity: 1.2, order: 1 },
   }), CORE_FIRE, CORE_LIGHTNING));
 });
 
@@ -185,13 +187,13 @@ const vary = (rate: number, i: number) => r3(rate * (0.8 + 0.4 * ((i * 0.618034)
 SPOTS.forEach((s, i) => {
   if (!s.heat) return;
   seed(`glow_s${i}`, s.at, vary(0.4 + 0.8 * s.heat, i), 1, ['glow']);
-  seed(`core_s${i}`, s.at, vary(1.5 + 3 * s.heat, i + 5), i % 2, [`core${i}`]);
+  seed(`core_s${i}`, s.at, vary(2 + 2.5 * s.heat, i + 5), i % 2, [`core${i}`]);
   // Embers in a few jets off the hot spots.
   if (i % 4 === 1) seed(`ember_s${i}`, s.at, vary(2.2, i), 0, ['embers']);
   seed(`arc_s${i}`, s.at, vary(2.2 + 3 * s.heat, i), 0, i % 2 ? [`arc${i}`, `arcglow${i}`, `arcshade${i}`] : [`arc${i}`, `arcglow${i}`, `arcshade${i}`, 'crackle']);
 });
 // Flames lick up from just above the loop (the clip's flame body sits over its spot).
-for (const f of flameSpots) seed(`flame_s${f.i}`, f.at, vary(1.5 * f.rate, f.i + 7), 2, [`flames${f.i}`]);
+for (const f of flameSpots) seed(`flame_s${f.i}`, f.at, vary(1.65 * f.rate, f.i + 7), 2, [`flames${f.i}`]);
 
 // Heat haze: one subtle refraction quad rising over the halo (its seeds carry it there).
 const hazeSub = sub({

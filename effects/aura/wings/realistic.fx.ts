@@ -11,6 +11,7 @@
 // path (prewarm), so the wings are full from the first frame to the last. Defensive tier: translucent flames, the body
 // stays visible. FXIR has no emitter offset: hidden carriers fly from the anchor to each root and fire their layer there
 // on death. Numbers are art, tuned by eye on the renders; none is a target.
+import { carry } from '../../../spec/src/bands';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient, Vec3 } from '../../../spec/src/fxir';
 
@@ -27,7 +28,7 @@ const FLAME_SHEET = { cols: 8, rows: 8, mode: 'fps' as const, fps: 26, startFram
 const PLUME_SHEET = { cols: 8, rows: 8, frames: 64, mode: 'lifetime' as const, cycles: 1 };
 /** Clip brightness -> full blackbody: dark red-brown rags (a dark warm body that reads on a light ground), deep red,
  * orange, yellow, a white-yellow core in the densest flame. */
-const WING: Gradient = ramp([0, '#241812'], [0.1, '#3e2618'], [0.22, '#7a4224'], [0.36, '#c06a32'], [0.5, '#eea050'], [0.64, '#ffd88a'], [0.78, '#fff4d6'], [0.9, '#ffffff']);
+const WING: Gradient = ramp([0, '#241812'], [0.1, '#3e2618'], [0.22, '#963410'], [0.36, '#ee6314'], [0.5, '#ffb043'], [0.64, '#ffd88a'], [0.78, '#fff4d6'], [0.9, '#ffffff']);
 /** Plume brightness -> warm soot greys (the meteor recipe): lit tops, shaded undersides, never pale. */
 const SOOT = ramp([0, '#2a2522'], [0.45, '#4a423e'], [1, '#847a74']);
 /** Embers: bright core, dull orange, dark red-brown; alpha blended so they also read on a light background. */
@@ -39,14 +40,15 @@ const END = 4.6;
 /** Seconds a hidden carrier flies to put its layer at a root point. */
 const SEED_S = 0.05;
 /** Shoulder-blade root of the right wing (local to the waist anchor; the back is -z). */
-const ROOT: Vec3 = [0.1, 0.5, -0.28];
+const ROOT: Vec3 = [0.085, 0.36, -0.28];
 /** The leading edge runs out and a little up from the root; feather roots sit along it. */
-const ARM_DEG = 32;
-const ARM_LEN = 0.85;
+const ARM_DEG = 38;
+const ARM_LEN = 1.02;
 /** Right-wing feathers: place along the leading edge (0..1), angle (degrees from +x, counter-clockwise), reach (m).
  * Swept back: they trail out and down, the outer ones longest and flattest. */
 const FEATHERS: [t: number, deg: number, len: number][] = [
-  [1, 14, 0.85], [0.84, -2, 0.9], [0.67, -17, 0.85], [0.5, -31, 0.76], [0.33, -45, 0.66], [0.16, -59, 0.55], [0, -72, 0.44],
+  [1, 24, 1.05], [0.85, 5, 1.15], [0.68, -14, 1.18], [0.51, -32, 1.06],
+  [0.34, -48, .92], [0.17, -63, .76], [0, -77, .59],
 ];
 /** Flame life (s): a flame crosses its feather in this time. */
 const LIFE = 1.0;
@@ -58,7 +60,7 @@ const EMBER_RENDER = { mode: 'stretched', stretch: 0.06, texture: 'spark', blend
 const emitters: Emitter[] = [];
 const carrierTo = (id: string, at: Vec3, sub: string, o: Partial<Emitter>): Emitter => ({
   ...BASE, id, phase: 'loop', loop: true, maxParticles: 4, rate: 0, bursts: [],
-  lifetime: SEED_S, size: 0.01, velocity: [at[0] / SEED_S, at[1] / SEED_S, at[2] / SEED_S],
+  lifetime: SEED_S, size: 0.01, velocity: carry(at, SEED_S),
   colorOverLifetime: HIDDEN, subEmitters: [{ trigger: 'death', emitter: sub }], render: EMBER_RENDER, ...o,
 });
 
@@ -128,7 +130,7 @@ feed(sub({
 
 const ar = (ARM_DEG * Math.PI) / 180;
 /** Flame look along a feather: white at the root, straw, cooling to brown at the tip; alpha falls off early. */
-const FEATHER_LOOK = g([0, '#ffffff', 0], [0.08, '#ffffff', 0.78], [0.35, '#ffffff', 0.64], [0.62, '#ffffff', 0.32], [0.85, '#ffffff', 0.1], [1, '#ffffff', 0]);
+const FEATHER_LOOK = g([0, '#ffffff', 0], [0.08, '#ffffff', 0.78], [0.35, '#ffffff', 0.85], [0.62, '#ffffff', 0.68], [0.85, '#ffffff', 0.32], [1, '#ffffff', 0]);
 for (const side of [1, -1] as const) {
   const s = side > 0 ? 'r' : 'l';
   const lean = (d: number) => (side > 0 ? d : 180 - d);
@@ -137,9 +139,9 @@ for (const side of [1, -1] as const) {
   const vl = (ARM_LEN * 0.95) / LIFE;
   feed(sub({
     id: `edge_${s}`, maxParticles: 18, lifetime: [LIFE * 0.85, LIFE * 1.1], speed: [0, 0.05],
-    size: [0.24, 0.32], rotation: [lean(ARM_DEG) - 90 - 8, lean(ARM_DEG) - 90 + 8],
+    size: [0.265, 0.365], rotation: [lean(ARM_DEG) - 90 - 8, lean(ARM_DEG) - 90 + 8],
     shape: { type: 'sphere', radius: 0.03 }, velocity: [Math.cos(lr) * vl, Math.sin(lr) * vl, 0],
-    noise: { strength: 0.08, frequency: 1.1, scrollSpeed: 0.5, octaves: 2 },
+    noise: { strength: 0.04, frequency: 1.1, scrollSpeed: 0.5, octaves: 2 },
     sizeOverLifetime: [[0, 0.8], [0.3, 1], [1, 0.75]], textureSheet: FLAME_SHEET,
     colorOverLifetime: g([0, '#ffffff', 0], [0.08, '#ffffff', 0.85], [0.6, '#ffffff', 0.7], [1, '#ffffff', 0]),
     render: flame(),
@@ -150,25 +152,25 @@ for (const side of [1, -1] as const) {
     const r = (deg * Math.PI) / 180;
     const dir: Vec3 = [Math.cos(r), Math.sin(r), 0];
     const root: Vec3 = [(ROOT[0] + Math.cos(ar) * ARM_LEN * t) * side, ROOT[1] + Math.sin(ar) * ARM_LEN * t, ROOT[2] - 0.012 * i];
-    const v = (len * 0.75) / LIFE;
+    const v = (len * 0.79) / LIFE;
     // Flames ride out along the feather, tip pointing outward (the clip's flame points up: rotate by deg - 90), each
     // its own size, tilt and clip frame; they thin and cool towards the feather tip.
     feed(sub({
       id: `f_${s}${i}`, maxParticles: 14, lifetime: [LIFE * 0.8, LIFE * 1.1], speed: [0, 0.05],
-      size: [0.14 * len + 0.1, 0.2 * len + 0.12], rotation: [deg - 90 - 9, deg - 90 + 9],
+      size: [0.145 * len + 0.11, 0.205 * len + 0.145], rotation: [deg - 90 - 9, deg - 90 + 9],
       shape: { type: 'sphere', radius: 0.03 }, velocity: [dir[0] * v, dir[1] * v, 0],
-      noise: { strength: 0.08, frequency: 1.1, scrollSpeed: 0.5, octaves: 2 },
-      sizeOverLifetime: [[0, 0.7], [0.25, 1], [0.7, 0.9], [1, 0.65]], textureSheet: FLAME_SHEET,
+      noise: { strength: 0.04, frequency: 1.1, scrollSpeed: 0.5, octaves: 2 },
+      sizeOverLifetime: [[0, 0.7], [0.25, 1], [0.7, 0.93], [1, 0.24]], textureSheet: FLAME_SHEET,
       colorOverLifetime: FEATHER_LOOK, render: flame(),
-    }), root, 9 + 1.5 * (i % 2), [0.25, 0.5, 0.75], 2);
+    }), root, 11 + (i % 2), [0.25, 0.5, 0.75], 2);
     if (i === 0 || i === 2) {
       // Soot: a thin, dark, pre-lit plume wisp leaving the outer feather tips, fading in, rising and shearing outward.
-      const tip: Vec3 = [root[0] + dir[0] * len * 0.75, root[1] + dir[1] * len * 0.75 + 0.05, root[2] - 0.05];
+      const tip: Vec3 = [root[0] + dir[0] * len * 0.79, root[1] + dir[1] * len * 0.79 + 0.05, root[2] - 0.05];
       feed(sub({
-        id: `soot_${s}${i}`, maxParticles: 6, lifetime: [1.9, 2.3], speed: [0.02, 0.06], size: [0.45, 0.6], rotation: [-25, 25],
-        shape: { type: 'sphere', radius: 0.1 }, velocity: [0.2 * side, 0.4, 0],
+        id: `soot_${s}${i}`, maxParticles: 6, lifetime: [1.9, 2.3], speed: [0.02, 0.06], size: [0.26, 0.39], rotation: [-25, 25],
+        shape: { type: 'sphere', radius: 0.1 }, velocity: [0.05 * side, 0.17, 0],
         sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.6]], textureSheet: PLUME_SHEET,
-        colorOverLifetime: w([0, 0], [0.3, 0.16], [0.55, 0.12], [0.85, 0.04], [1, 0]),
+        colorOverLifetime: w([0, 0], [0.3, 0.08], [0.55, 0.06], [0.85, 0.04], [1, 0]),
         render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material: 'plume', order: -1 },
       }), tip, 1.1 + 0.2 * i, [0.7, 1.4]);
     }
@@ -190,7 +192,7 @@ for (const side of [1, -1] as const) {
     shape: { type: 'sphere', radius: 0.45 }, velocity: [0.1 * side, 0.55, 0],
     noise: { strength: 0.6, frequency: 1.5, scrollSpeed: 0.6, octaves: 2 },
     colorOverLifetime: EMBER, render: EMBER_RENDER,
-  }), [0.85 * side, 0.65, -0.32], 16, [0.3, 0.7], 3);
+  }), [0.76 * side, 0.64, -0.32], 11, [0.3, 0.7], 3);
 }
 
 /** Light flicker over the loop phase: slow uneven beats, same value at both ends. */
