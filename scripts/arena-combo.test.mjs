@@ -331,6 +331,7 @@ test('TypeScript file exports keep the same executable combo as JS', async t => 
     assert.equal(r.status, 0, r.stderr);
     const code = readFileSync(join(dir, file), 'utf8');
     assert.equal(code.includes('fx: Fx, at: [number, number, number]'), ext !== 'mjs');
+    assert.equal(code.includes("from 'tavlei-fx/game'"), ext !== 'mjs');
     assert.equal(transformSync(code, { loader: 'ts' }).code, transformSync(generateCombo('void', '010')).code);
   }
 });

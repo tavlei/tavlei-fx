@@ -48,6 +48,13 @@ try {
     console.warn('Dependency-only diagnostic:', d.message);
   }
   assert.deepEqual(check(example), baseline);
+  const game = example.replaceAll("'tavlei-fx'", "'tavlei-fx/game'");
+  assert.deepEqual(check(game), []);
+  const badGame = check(game + `
+    declare const player: import('tavlei-fx/game').Fx;
+    player.play('projectile/not-an-effect:fire', {});
+  `);
+  assert.deepEqual(badGame.map(d => d.code), [2345]);
   const slim = `
     import { createFxWithRegistry, createRegistry } from 'tavlei-fx';
     declare const options: import('tavlei-fx').FxOptions;

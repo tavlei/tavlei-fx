@@ -14,16 +14,22 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./game": {
+      "types": "./dist/game.d.ts",
+      "import": "./game.js",
+      "default": "./game.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
+    "game.js",
     "dist",
     "assets"
   ],
   "sideEffects": false,
   "scripts": {
     "assets": "tsx ../../spec/bin/fx-build.ts --assets ../../effects",
-    "build": "npm run assets && tsup",
+    "build": "npm run assets && tsup && tsup --config tsup.game.config.ts",
     "prepack": "npm run build",
     "test": "vitest run",
     "test:pack": "node test/pack.mjs"

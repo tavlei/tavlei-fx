@@ -74,7 +74,7 @@ npm run --silent arena:combo -- --textures Singularity
 npm run --silent arena:combo -- Singularity "/absolute/game/src/singularity.mjs"
 ```
 
-For TypeScript, choose a new `.ts` or `.mts` output file instead of `.mjs`. The module imports the `Fx` type and accepts an optional three-number position. Standard output stays JavaScript. With TypeScript 5.9.3, full dependency checks still report TS2416 in `three.quarks` (QuarksLoader). The generated modules pass strict checks with `skipLibCheck`.
+For TypeScript, choose a new `.ts` or `.mts` output file instead of `.mjs`. The module imports the `Fx` type and accepts an optional three-number position. Standard output stays JavaScript. For strict TypeScript projects, import `createFx`, `Fx` and other gameplay helpers from `tavlei-fx/game`. This entry shares the runtime with `tavlei-fx` and excludes the advanced batching and particle types. Importing the root entry still exposes the `three.quarks` QuarksLoader TS2416 error with TypeScript 5.9.3.
 
 In an existing Vite game, run `npm run --silent arena:combo -- --vite "/absolute/game/fx-textures.mjs" Singularity Phoenix aoe/blizzard/toon` from this checkout. Add the generated default export to the Vite plugins array. Choose a new file path and list every combo or quoted selection you use.
 

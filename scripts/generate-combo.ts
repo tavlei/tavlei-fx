@@ -7,7 +7,7 @@ export function generateCombo(key: string, mask?: string, typed = false) {
   const point = (at: number[]) => 'point(' + at.join(', ') + ')';
   const lines = [
     '// Tavlei FX / ' + title + '. Keep fx.update(dt) running through the fade.',
-    typed ? "import type { Fx } from 'tavlei-fx'" :
+    typed ? "import type { Fx } from 'tavlei-fx/game'" :
       '/** @param {import("tavlei-fx").Fx} fx @param {[number, number, number]} [at] */',
     'export function playCombo(' + (typed ? 'fx: Fx, at: [number, number, number]' : 'fx, at') +
       ' = [' + origin.join(', ') + ']) {',
