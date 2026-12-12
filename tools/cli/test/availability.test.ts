@@ -29,13 +29,25 @@ describe('runtime availability', () => {
   writeFileSync(join(dir, 'stylized_realistic.fx.json'), JSON.stringify({
     id: 'projectile/not_orb', style: 'stylized_realistic', elements: { ice: {} },
   }));
+  writeFileSync(join(dir, 'extra.fx.json'), JSON.stringify({
+    id: 'projectile/orb', style: 'extra', elements: { water: {} },
+  }));
   const core = loadCore(root);
+  it('resolves an authored style missing from the catalog', () => {
+    expect(showEffect(core, 'projectile/orb:water')).toMatchObject({
+      ok: true, cells: [], authored: ['effects/projectile/orb/extra.fx.json'],
+    });
+  });
   it('filters before ranking and applying the result limit', () => {
     expect(findEffects(core, 'orb', { limit: 1 }).hits.map(h => h.key)).toEqual([cells[3]!.key]);
     expect(findEffects(core, 'orb', { style: 'realistic' }).hits).toEqual([]);
   });
   it('lists only playable cells and reports only matching files', () => {
     expect(listEffects(core).effects).toEqual([{ id: 'projectile/orb', cells: 1 }]);
+    // Fire exists in the authored file but has no catalog intensity.
+    expect(showEffect(core, 'projectile/orb:fire')).toMatchObject({
+      ok: true, cells: [], authored: ['effects/projectile/orb/toon.fx.json'],
+    });
     expect(showEffect(core, 'projectile/orb:dark').ok).toBe(false);
     expect(showEffect(core, 'projectile/orb:ice')).toMatchObject({
       authored: ['effects/projectile/orb/toon.fx.json'],

@@ -1,5 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   buildSearchIndex,
@@ -13,32 +13,33 @@ import {
 } from '@tavlei-fx/spec';
 
 /** Shared by the CLI and the MCP server: both print exactly what these functions return. */
-export type Core = { root: string; index: SearchIndex };
+export type Core = { root: string; index: SearchIndex; files: Map<string, Map<string, Set<string>>> };
 
 export const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 export function loadCore(root: string = repoRoot): Core {
   // The authoring catalog also lists planned variants. Intersect before scoring and limiting,
   // reading each style only once and retaining just its element names.
-  const available = new Map<string, Set<string>>();
-  const cells = loadCatalog(join(root, 'catalog.yaml')).filter(({ id, style, element }) => {
-    const path = join(root, 'effects', id, style + '.fx.json');
-    let elements = available.get(path);
-    if (!elements) {
-      elements = new Set<string>();
-      if (existsSync(path)) {
-        const fx = JSON.parse(readFileSync(path, 'utf8')) as Fxir;
-        if (fx.id === id && fx.style === style) elements = new Set(Object.keys(fx.elements));
-      }
-      available.set(path, elements);
-    }
-    return elements.has(element);
-  });
+  const files: Core['files'] = new Map();
+  const dir = join(root, 'effects');
+  for (const file of existsSync(dir) ? readdirSync(dir, { recursive: true, encoding: 'utf8' }) : []) {
+    const parts = file.split(sep);
+    if (parts.length !== 3 || !file.endsWith('.fx.json')) continue;
+    const id = parts.slice(0, 2).join('/');
+    const style = parts[2]!.slice(0, -'.fx.json'.length);
+    const fx = JSON.parse(readFileSync(join(dir, file), 'utf8')) as Fxir;
+    if (fx.id !== id || fx.style !== style) continue;
+    const styles = files.get(id) ?? new Map<string, Set<string>>();
+    styles.set(style, new Set(Object.keys(fx.elements)));
+    files.set(id, styles);
+  }
+  const cells = loadCatalog(join(root, 'catalog.yaml')).filter(({ id, style, element }) =>
+    files.get(id)?.get(style)?.has(element));
   const index = buildSearchIndex(loadTaxonomy(join(root, 'taxonomy')), cells);
   // The taxonomy contributes status ids even when the catalog has no matching cells.
   const ids = new Set(cells.map(c => c.id));
   index.vocabulary = index.vocabulary.filter(word => !word.includes('/') || ids.has(word));
-  return { root, index };
+  return { root, index, files };
 }
 
 /** `projectile/orb` or the short form `projectile/orb:fire`. */
@@ -69,7 +70,11 @@ export function showEffect(core: Core, raw: string): ShowResult {
   const { id, element } = parseId(raw);
   const all = core.index.cells.filter((c) => c.id === id);
   const cells = element ? all.filter((c) => c.element === element) : all;
-  if (!cells.length) {
+  // FXIR can define additional elements without ranked catalog cells.
+  const authored = [...(core.files.get(id) ?? [])]
+    .filter(([, elements]) => !element || elements.has(element))
+    .map(([style]) => `effects/${id}/${style}.fx.json`).sort();
+  if (!authored.length) {
     const why = all.length ? `no ${id} cell with element "${element}"` : `unknown effect id "${id}"`;
     return { ok: false, error: why, didYouMean: all.length ? [...new Set(all.map((c) => `${id}:${c.element}`))].slice(0, 3) : didYouMean(core, [id]) };
   }
@@ -77,7 +82,7 @@ export function showEffect(core: Core, raw: string): ShowResult {
     ok: true,
     id,
     cells: cells.map((c) => ({ key: c.key, element: c.element, style: c.style, intensity: c.intensity, status: c.status })),
-    authored: [...new Set(cells.map(c => `effects/${id}/${c.style}.fx.json`))].sort(),
+    authored,
   };
 }
 
