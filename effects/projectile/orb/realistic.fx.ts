@@ -1,6 +1,6 @@
 // projectile/orb, realistic: a flying ball of violet-blue plasma from a generated clip (Kandinsky 6 Lite video, recut
 // as a seamless loop -> 8x8 flipbook, textures/flipbooks/k6lite/plasma_ball_s571.png) carried along the flight and
-// added like light, with authored layers: a short charge at the hand, a glowing wake and crackling sparks shed along
+// alpha blended, with authored layers: a short charge at the hand, a glowing wake and crackling sparks shed along
 // the path, and on hit a flash, a ring, sparks that bounce and a fading glow. The flipbook carries its own colour
 // (white tint); one copy plays the clip at its own fps for the whole flight (the clip loops seamlessly). Numbers are
 // art, tuned by eye on the renders; none is a target.
@@ -57,7 +57,7 @@ export default defineEffect({
       colorOverLifetime: white([[0, 0.4], [0.1, 1], [0.95, 1], [1, 0]]),
       sizeOverLifetime: [[0, 0.6], [0.12, 1], [1, 1]],
       textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS },
-      render: { mode: 'billboard', texture: PLASMA, blend: 'additive', intensity: 1.5, material: 'clip' },
+      render: { mode: 'billboard', texture: PLASMA, blend: 'alpha', intensity: 1.15, material: 'clip' },
     },
     {
       // Backing: a dark core behind the plasma (alpha blend) so it reads on light backgrounds.
@@ -95,7 +95,7 @@ export default defineEffect({
       lifetime: 0.35, size: 2.2, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
       colorOverLifetime: [{ t: 0, color: L[4], a: 0.9 }, { t: 1, color: L[2], a: 0 }],
       sizeOverLifetime: [[0, 0.2], [1, 1]],
-      render: { mode: 'billboard', texture: 'ring', blend: 'additive', intensity: 1.6 },
+      render: { mode: 'billboard', texture: 'ring', blend: 'alpha', intensity: 1 },
     },
     {
       id: 'hit_sparks', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 40,

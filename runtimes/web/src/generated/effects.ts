@@ -355311,8 +355311,8 @@ export const effects: Record<string, unknown> = {
         "phase": "loop",
         "rate": 0.452828125,
         "render": {
-          "blend": "additive",
-          "intensity": 1.3,
+          "blend": "alpha",
+          "intensity": 1.15,
           "material": "clip",
           "mode": "billboard",
           "texture": {
@@ -355454,8 +355454,8 @@ export const effects: Record<string, unknown> = {
         "phase": "outro",
         "rate": 0,
         "render": {
-          "blend": "additive",
-          "intensity": 1.8,
+          "blend": "alpha",
+          "intensity": 1,
           "mode": "billboard",
           "texture": "ring"
         },
@@ -1407441,8 +1407441,8 @@ export const effects: Record<string, unknown> = {
         "phase": "travel",
         "rate": 0,
         "render": {
-          "blend": "additive",
-          "intensity": 1.5,
+          "blend": "alpha",
+          "intensity": 1.15,
           "material": "clip",
           "mode": "billboard",
           "texture": {
@@ -1407698,8 +1407698,8 @@ export const effects: Record<string, unknown> = {
         "phase": "impact",
         "rate": 0,
         "render": {
-          "blend": "additive",
-          "intensity": 1.6,
+          "blend": "alpha",
+          "intensity": 1,
           "mode": "billboard",
           "texture": "ring"
         },

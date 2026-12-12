@@ -1,6 +1,6 @@
 // cast/charge, realistic: a charge building at the caster's hands from a generated violet-blue plasma starburst
 // (Kandinsky 6 Lite video, recut as a seamless loop -> 8x8 flipbook, textures/flipbooks/k6lite/plasma_ball_s573.png),
-// added like light, with authored layers: a dark backing (reads on light backgrounds), thin arcs of sparks drawn in
+// alpha blended, with authored layers: a dark backing (reads on light backgrounds), thin arcs of sparks drawn in
 // from around the hands, a growing outer glow, and a light that swells. The flipbook carries its own colour (white
 // tint). Copies start one clip length apart and live two with a triangle fade, so the two live copies show the same
 // frame and sum to 1: no restart shows. Numbers are art, tuned by eye on the renders; none is a target.
@@ -57,7 +57,7 @@ export default defineEffect({
       shape: { type: 'point' }, space: 'local',
       colorOverLifetime: white([[0, 0], [0.5, 1], [1, 0]]),
       textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS },
-      render: { mode: 'billboard', texture: PLASMA, blend: 'additive', intensity: 1.3, material: 'clip' },
+      render: { mode: 'billboard', texture: PLASMA, blend: 'alpha', intensity: 1.15, material: 'clip' },
     },
     {
       // Arcs: thin sparks pulled into the core, a steady stream.
@@ -78,7 +78,7 @@ export default defineEffect({
       lifetime: 0.35, size: 2, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
       colorOverLifetime: [{ t: 0, color: L[4], a: 1 }, { t: 1, color: L[2], a: 0 }],
       sizeOverLifetime: [[0, 0.6], [1, 1.3]],
-      render: { mode: 'billboard', texture: 'ring', blend: 'additive', intensity: 1.8 },
+      render: { mode: 'billboard', texture: 'ring', blend: 'alpha', intensity: 1 },
     },
   ],
   lights: [
