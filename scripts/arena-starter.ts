@@ -60,6 +60,8 @@ write('README.md', [
   'Open the local URL printed by Vite. With reduced motion enabled, press Play to begin. ' +
     'Use Pause, Resume and Replay.' + (hasLoops ? ' Stop loops ends continuous emission and lets particles fade.' : ''),
   '',
+  'If WebGL 2 cannot start, select the source in the preview to copy the exported module. Retry after enabling graphics acceleration.',
+  '',
   'For a production preview, run `npm run build` then `npm run preview`. ' +
     'The Vite plugin in `vite.config.js` serves the textures locally and copies them into the build.',
   '',
@@ -123,74 +125,103 @@ small{color:#c6b6ff;letter-spacing:.18em}
 button{color:inherit;background:#211e33;border:1px solid #736596;padding:12px clamp(8px,2.4vw,22px);border-radius:24px;font:inherit;cursor:pointer}
 button:disabled{opacity:.5;cursor:default}
 button:first-child{background:#e2d5ff;color:#181527}
+body.fallback header{position:static}
+body.fallback{padding:5vh 6vw}
+main{max-width:760px}
+textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0 16px;padding:12px;background:#161326;color:inherit;border:1px solid #736596;line-height:1.5}
 </style>
 <canvas></canvas><header><small>TAVLEI FX${variant}</small><h1>${title}</h1></header>
+<main hidden>
+<h2>3D preview unavailable</h2>
+<p>Try a browser with WebGL 2 and hardware acceleration enabled. You can still copy this module into your three.js project. See README.md for setup.</p>
+<label>combo.mjs<textarea rows="12" readonly></textarea></label>
+<button id="retry">Retry</button>
+</main>
 <footer><button id="replay">Play</button> <button id="pause" disabled>Pause</button> ${hasLoops ? '<button id="stop" disabled>Stop loops</button>' : ''}</footer>
 <script type="module" src="./main.js"></script></html>`);
 write('main.js', `import * as THREE from 'three'
 import { createFxWithRegistry, createRegistry, texturesReady } from 'tavlei-fx'
 import definitions from './effects.json'
 import { playCombo } from './combo.mjs'
+import source from './combo.mjs?raw'
 
-const registry = createRegistry(definitions)
-const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas'), antialias: true })
-const scene = new THREE.Scene()
-scene.background = new THREE.Color('#090914')
-const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100)
-const x = ${key === 'wings' ? -2.4 : 0}
-function resize() {
-  const {clientWidth: w, clientHeight: h} = renderer.domElement
-  renderer.setSize(w, h, false)
-  camera.aspect = w / h
-  camera.position.set(x, 2.5, Math.max(6, ${key === 'wings' ? 5.6 : 4} / camera.aspect))
-  camera.lookAt(x, 1, 0)
-  camera.updateProjectionMatrix()
-  if (paused && fx) renderer.render(scene, camera)
+const canvas = document.querySelector('canvas')
+let renderer
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
+} catch (error) {
+  console.error(error)
+  canvas.remove()
+  document.querySelector('footer').remove()
+  document.body.classList.add('fallback')
+  document.querySelector('main').hidden = false
+  const field = document.querySelector('textarea')
+  field.value = source
+  field.onfocus = () => field.select()
+  document.querySelector('#retry').onclick = () => location.reload()
 }
-const motion = matchMedia('(prefers-reduced-motion: reduce)')
-const replayButton = document.querySelector('#replay')
-const pauseButton = document.querySelector('#pause')
-let fx, stop, last, paused = true
-resize()
-window.addEventListener('resize', resize)
-const stopButton = document.querySelector('#stop')
-function frame(now) {
-  fx.update(Math.max(0, Math.min(0.1, (now - last) / 1000)))
-  last = now
-  renderer.render(scene, camera)
+if (renderer) start(renderer)
+
+function start(renderer) {
+  const registry = createRegistry(definitions)
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color('#090914')
+  const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 100)
+  const x = ${key === 'wings' ? -2.4 : 0}
+  function resize() {
+    const {clientWidth: w, clientHeight: h} = renderer.domElement
+    renderer.setSize(w, h, false)
+    camera.aspect = w / h
+    camera.position.set(x, 2.5, Math.max(6, ${key === 'wings' ? 5.6 : 4} / camera.aspect))
+    camera.lookAt(x, 1, 0)
+    camera.updateProjectionMatrix()
+    if (paused && fx) renderer.render(scene, camera)
+  }
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const replayButton = document.querySelector('#replay')
+  const pauseButton = document.querySelector('#pause')
+  let fx, stop, last, paused = true
+  resize()
+  window.addEventListener('resize', resize)
+  const stopButton = document.querySelector('#stop')
+  function frame(now) {
+    fx.update(Math.max(0, Math.min(0.1, (now - last) / 1000)))
+    last = now
+    renderer.render(scene, camera)
+  }
+  function setPaused(value) {
+    paused = value
+    pauseButton.textContent = paused ? 'Resume' : 'Pause'
+    last = performance.now()
+    renderer.setAnimationLoop(paused ? null : frame)
+  }
+  async function replay() {
+    paused = false
+    replayButton.textContent = 'Replay'
+    pauseButton.disabled = true
+    pauseButton.textContent = 'Pause'
+    renderer.setAnimationLoop(null)
+    fx?.dispose()
+    const current = fx = createFxWithRegistry({ scene, renderer, camera, registry })
+    stop = playCombo(fx)
+    if (stopButton) stopButton.disabled = false
+    await texturesReady()
+    if (current !== fx) return
+    pauseButton.disabled = false
+    setPaused(paused)
+  }
+  pauseButton.onclick = () => setPaused(!paused)
+  motion.addEventListener('change', () => {
+    if (motion.matches && fx) setPaused(true)
+  })
+  replayButton.onclick = replay
+  if (stopButton) stopButton.onclick = () => {
+    stop?.()
+    stop = undefined
+    stopButton.disabled = true
+  }
+  if (!motion.matches) replay()
 }
-function setPaused(value) {
-  paused = value
-  pauseButton.textContent = paused ? 'Resume' : 'Pause'
-  last = performance.now()
-  renderer.setAnimationLoop(paused ? null : frame)
-}
-async function replay() {
-  paused = false
-  replayButton.textContent = 'Replay'
-  pauseButton.disabled = true
-  pauseButton.textContent = 'Pause'
-  renderer.setAnimationLoop(null)
-  fx?.dispose()
-  const current = fx = createFxWithRegistry({ scene, renderer, camera, registry })
-  stop = playCombo(fx)
-  if (stopButton) stopButton.disabled = false
-  await texturesReady()
-  if (current !== fx) return
-  pauseButton.disabled = false
-  setPaused(paused)
-}
-pauseButton.onclick = () => setPaused(!paused)
-motion.addEventListener('change', () => {
-  if (motion.matches && fx) setPaused(true)
-})
-replayButton.onclick = replay
-if (stopButton) stopButton.onclick = () => {
-  stop?.()
-  stop = undefined
-  stopButton.disabled = true
-}
-if (!motion.matches) replay()
 `);
 if (launch) {
   // Start only after this invocation created the directory and finished writing the project.
