@@ -2255814,7 +2255814,7 @@ export const effects: Record<string, unknown> = {
         "anchor": "source",
         "bursts": [
           {
-            "count": 2,
+            "count": 1,
             "time": 0
           }
         ],
@@ -2255827,20 +2255827,20 @@ export const effects: Record<string, unknown> = {
           {
             "a": 1,
             "color": "#0a0620",
-            "t": 0.5
+            "t": 0.34
           },
           {
-            "a": 1,
+            "a": 0,
             "color": "#0a0620",
             "t": 1
           }
         ],
         "id": "core",
-        "lifetime": 1,
+        "lifetime": 0.8,
         "loop": true,
-        "maxParticles": 3,
+        "maxParticles": 6,
         "phase": "loop",
-        "rate": 2,
+        "rate": 5,
         "render": {
           "blend": "alpha",
           "intensity": 1,
