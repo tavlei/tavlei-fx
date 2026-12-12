@@ -1,5 +1,5 @@
 // Run from the checkout with node --import tsx --test scripts/arena-combo.test.mjs
-import { mkdtempSync, writeFileSync, readFileSync, unlinkSync, rmdirSync } from 'node:fs';
+import { rmSync, mkdtempSync, writeFileSync, readFileSync, unlinkSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parseCombo } from './parse-combo.ts';
@@ -146,4 +146,41 @@ test('portal link exports only the selected module, texture and control', t => {
   const html = readFileSync(join(target, 'index.html'), 'utf8');
   assert.match(html, /id="stop"/);
   assert.match(html, /1 of 3/);
+});
+
+test('starter builds missing outputs once and verifies the result before packing', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'arena-build-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const npm = join(dir, 'fake-npm.cjs');
+  writeFileSync(npm, `
+    const fs = require('node:fs');
+    require('node:assert/strict').deepEqual(process.argv.slice(2), ['run', 'build', '-w', 'tavlei-fx']);
+    fs.appendFileSync('calls', '+');
+    for (const file of ['dist/index.js', 'dist/index.d.ts', 'assets/textures/fire.png',
+                        'assets/textures/fire.png.provenance.json']) {
+      const out = 'runtimes/web/' + file;
+      fs.mkdirSync(require('node:path').dirname(out), { recursive: true });
+      fs.writeFileSync(out, 'fixture');
+    }
+  `);
+  const check = () => spawnSync(process.execPath, ['--import', 'tsx', '-e', `
+    const { ensureStarterBuild } = require('./scripts/pack-starter.ts');
+    process.chdir(process.argv[1]);
+    ensureStarterBuild(new Set(['textures/fire.png']), process.argv[2]);
+  `, dir, npm], { encoding: 'utf8' });
+  const calls = () => readFileSync(join(dir, 'calls'), 'utf8');
+  for (const missing of [null, 'dist/index.d.ts', 'assets/textures/fire.png.provenance.json']) {
+    if (missing) unlinkSync(join(dir, 'runtimes/web', missing));
+    const result = check();
+    assert.equal(result.status, 0, result.stderr);
+    const before = calls();
+    assert.equal(check().status, 0);
+    assert.equal(calls(), before);
+  }
+  assert.equal(calls(), '+++');
+  unlinkSync(join(dir, 'runtimes/web/dist/index.js'));
+  writeFileSync(npm, '// simulate successful exit without producing output');
+  const incomplete = check();
+  assert.equal(incomplete.status, 1);
+  assert.match(incomplete.stderr, /Web build did not produce runtimes\/web\/dist\/index.js/);
 });

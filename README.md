@@ -32,7 +32,7 @@ Add `?show=void` to see Singularity or `?show=wings` for Phoenix. Open `Effects`
 
 ## Start a standalone three.js demo
 
-From the checkout, run `npm ci` once and `npm run build -w tavlei-fx` after switching revisions. Use an unused directory whose parent exists.
+Run `npm ci` once in the checkout. The starter builds the web runtime automatically if its JavaScript, declarations or required assets are missing. After switching revisions, run `npm run build -w tavlei-fx` to refresh existing files. Use an unused directory whose parent exists.
 
 ```sh
 npm run arena:starter -- Singularity ../singularity

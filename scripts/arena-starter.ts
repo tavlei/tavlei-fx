@@ -1,6 +1,6 @@
-import { packStarter } from './pack-starter';
-import { accessSync, copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { ensureStarterBuild, packStarter } from './pack-starter';
+import { accessSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { parseCombo } from './parse-combo';
 import { generateCombo } from './generate-combo';
 
@@ -24,10 +24,12 @@ for (const { ref, style, impact } of layers) {
 }
 const hasLoops = layers.some(layer => layer.handle);
 const dir = resolve(folder);
+if (existsSync(dir)) throw Error('Starter destination already exists. Choose a new directory.');
+accessSync(dirname(dir));
 if (archive) accessSync(archive);
 else {
   if (!process.env.npm_execpath) throw Error('Run via npm run arena:starter or provide an archive.');
-  accessSync('runtimes/web/dist/index.js');
+  ensureStarterBuild(files, process.env.npm_execpath);
 }
 mkdirSync(dir); // Only a new directory. Never replace application files.
 const write = (file: string, text: string) => writeFileSync(join(dir, file), text, { flag: 'wx' });
