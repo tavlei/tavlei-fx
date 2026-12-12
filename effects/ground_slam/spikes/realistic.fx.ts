@@ -112,7 +112,7 @@ const BOLTS: Layer[] = [
   },
 ];
 
-const layers: Layer[] = [
+const authored: Layer[] = [
   {
     // the scar under the cluster: dark, lumpy, stays to the end
     id: 'scar', look: (p) => g([0, p.mark, 0.6], [0.03, p.mark, 0.8], [0.45, p.mark, 0.45], [0.7, p.mark, 0.1], [1, p.mark, 0]),
@@ -270,6 +270,19 @@ const layers: Layer[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'heat_haze' },
   },
 ];
+
+// Carry the final burst into its owning phase, including crumble exactly at the boundary.
+const layers = authored.flatMap((layer): Layer[] => {
+  const crumble = layer.id === 'crumble';
+  if (!crumble && layer.id !== 'embers' && layer.id !== 'frost') return [layer];
+  const bursts = layer.bursts!;
+  const last = bursts[bursts.length - 1]!;
+  return [
+    { ...layer, bursts: bursts.slice(0, -1) },
+    { ...layer, id: layer.id + '_late', phase: crumble ? 'dissipation' : 'hold',
+      bursts: [{ ...last, time: +(last.time - (crumble ? 0.75 : 0.23)).toFixed(3) }] },
+  ];
+});
 
 const gradientsFor = (el: El): Record<string, Gradient> => Object.fromEntries(layers.map((l) => [l.id, l.look(PAL[el], el)]));
 const emitters: Emitter[] = layers.map(({ look: _look, ...e }) => ({ ...e, colorOverLifetime: gradientsFor('earth')[e.id]! }));
