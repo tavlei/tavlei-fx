@@ -830283,17 +830283,17 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0.6,
+            "a": 0.3,
             "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 1,
+            "a": 0.72,
             "color": "#ffffff",
-            "t": 0.06
+            "t": 0.14
           },
           {
-            "a": 0.9,
+            "a": 0.45,
             "color": "#ffffff",
             "t": 0.6
           },
@@ -830322,7 +830322,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 2.4,
+        "size": 2.05,
         "sizeOverLifetime": [
           [
             0,
@@ -830341,7 +830341,7 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "textureSheet": {
           "cols": 8,
-          "fps": 30.7203,
+          "fps": 38.99115,
           "mode": "fps",
           "rows": 8
         },
@@ -830361,17 +830361,17 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0.3,
+            "a": 0.35,
             "color": "#ffffff",
             "t": 0
           },
           {
-            "a": 0.55,
+            "a": 0.95,
             "color": "#ffffff",
-            "t": 0.06
+            "t": 0.14
           },
           {
-            "a": 0.45,
+            "a": 0.85,
             "color": "#ffffff",
             "t": 0.6
           },
@@ -830401,7 +830401,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 2.4,
+        "size": 2.05,
         "sizeOverLifetime": [
           [
             0,
@@ -830420,7 +830420,7 @@ export const effects: Record<string, unknown> = {
         "speed": 0,
         "textureSheet": {
           "cols": 8,
-          "fps": 30.7203,
+          "fps": 38.99115,
           "mode": "fps",
           "rows": 8
         },
@@ -830494,8 +830494,8 @@ export const effects: Record<string, unknown> = {
             "t": 0
           },
           {
-            "a": 0.5,
-            "color": "#fde49a",
+            "a": 0.75,
+            "color": "#f2b638",
             "t": 0.4
           },
           {
@@ -830511,8 +830511,8 @@ export const effects: Record<string, unknown> = {
         "phase": "impact",
         "rate": 0,
         "render": {
-          "blend": "additive",
-          "intensity": 1.3,
+          "blend": "alpha",
+          "intensity": 1,
           "mode": "horizontal",
           "texture": "ring"
         },
@@ -830553,8 +830553,13 @@ export const effects: Record<string, unknown> = {
             "t": 0.2
           },
           {
+            "a": 1,
+            "color": "#f2b638",
+            "t": 0.68
+          },
+          {
             "a": 0,
-            "color": "#fde49a",
+            "color": "#b87418",
             "t": 1
           }
         ],
@@ -830568,18 +830573,19 @@ export const effects: Record<string, unknown> = {
         "phase": "linger",
         "rate": 0,
         "render": {
-          "blend": "additive",
-          "intensity": 1.8,
+          "blend": "alpha",
+          "intensity": 1,
           "mode": "billboard",
-          "texture": "spark"
+          "order": 2,
+          "texture": "soft_circle"
         },
         "shape": {
-          "radius": 0.5,
+          "radius": 0.96,
           "type": "sphere"
         },
         "size": [
-          0.03,
-          0.05
+          0.085,
+          0.16
         ],
         "space": "world",
         "speed": [
@@ -830588,7 +830594,7 @@ export const effects: Record<string, unknown> = {
         ],
         "velocity": [
           0,
-          0.7,
+          1.1,
           0
         ]
       }
@@ -830675,12 +830681,12 @@ export const effects: Record<string, unknown> = {
           {
             "gradient": [
               {
-                "a": 1,
+                "a": 0.08,
                 "color": "#2a1404",
                 "t": 0
               },
               {
-                "a": 1,
+                "a": 0.42,
                 "color": "#8a4c0e",
                 "t": 0.45
               },
