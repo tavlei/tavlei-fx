@@ -125,7 +125,10 @@ export function buildPages(data: SiteData, cfg: SiteConfig): Page[] {
         { t: 'slot', text: s.videoPlaceholder },
         { t: 'p', text: `${s.elementsLabel}: ${list(e.elements.map(elName))}` },
         { t: 'ul', items: e.elements.map((x) => ({ text: elName(x), href: elementPath(l, x) })) },
-        { t: 'p', text: `${s.stylesLabel}: ${list(e.styles.map(human))}` },
+        { t: 'p', text: s.stylesLabel },
+        { t: 'ul', items: e.styles.map(style => ({
+          text: `${human(style.name)} — ${list(style.elements.map(elName))}`,
+        })) },
         { t: 'p', text: `${s.intensityLabel}: ${list(e.intensities.map(human))}` },
         { t: 'h2', text: s.codeHeading },
         { t: 'slot', text: s.codePlaceholder },
