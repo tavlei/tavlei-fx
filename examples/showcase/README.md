@@ -1,6 +1,6 @@
 # tavlei-fx showcase
 
-A small arena that plays every effect in the library through the public API. The README GIFs are recorded from it.
+A moonlit duel built with Three.js and the public Tavlei FX API. Drag to orbit, scroll to zoom, and double-click to reset. The scene uses procedural geometry and canvas textures.
 
 ```bash
 # in the repo root
@@ -18,6 +18,7 @@ npm i && npm run dev
 | 5 | Shield on/off | `const shield = fx.loop('shield/dome:arcane', at)` … `shield.stop()` |
 | 6 | Coin pickup | `fx.play('pickup/coin', { at })` |
 | 7 | Torches on/off | `fx.loop('environment_loop/torch:fire', at)` |
+| 8 | Thunderbolt | `fx.play('sky_strike/lightning_strike:lightning', { at })` |
 | A | Autoplay | |
 
 URL options:
@@ -30,7 +31,22 @@ frame.
 
 ## Share a spell
 
-Select Fireball or Frost orb and press Copy link. The recipient sees the selected spell once with autoplay off.
+Select Fireball, Frost orb, Holy beam, Sword slash, Coin pickup or Thunderbolt and press Copy link.
+Shield and torches are local toggles. The recipient sees the selected spell once with autoplay off.
 Copy code copies the displayed API example. Slow motion runs the scene at quarter speed locally.
 From the repository root, after building the web package and installing Playwright Chromium, run
 `node examples/showcase/check-links.mjs` to exercise sharing in a second tab at two viewport sizes.
+
+## Effect library
+
+Open Effects to browse the installed registry by name, category, style and element. Pick a row to play it.
+From the search field, press Down or Up to enter the results. Use the arrow keys, Home or End to browse,
+Enter to play, Tab to leave the results and Escape to close the library.
+Replay restarts the selection, Stop clears the temporary preview. The four named presets layer multiple
+effects and use close-up cameras. Drag to return to the manual camera. Examples:
+
+- `?show=wings` (Phoenix), `?show=meteor`, `?show=void`, `?show=frost`
+- `?fx=sky_strike/meteor&style=realistic&element=ice`
+
+The library includes alternate palettes from the runtime, including neutral previews.
+The generic placement in the arena is a preview, not engine parity approval.

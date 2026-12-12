@@ -1,33 +1,25 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>tavlei-fx showcase</title>
-    <style>
-      html, body { margin: 0; height: 100%; background: #0d0f13; color: #e8eaf0; font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
-      canvas { display: block; width: 100%; height: 100%; }
-      #ui { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 96vw; }
-      #ui button { background: #1b1f28cc; color: inherit; border: 1px solid #2f3542; border-radius: 8px; padding: 8px 12px; cursor: pointer; font: inherit; }
-      #ui button:hover { border-color: #6b7a99; }
-      #ui button.on { border-color: #b48cff; color: #d9c6ff; }
-      #ui kbd { opacity: 0.55; margin-right: 6px; font: 12px ui-monospace, monospace; }
-      #code { position: fixed; left: 16px; top: 14px; font: 13px ui-monospace, monospace; color: #9fb3d9; background: #0d0f13b3; padding: 6px 10px; border-radius: 6px; white-space: pre; }
-      #help { position: fixed; right: 16px; top: 14px; opacity: 0.55; font-size: 12px; text-align: right; }
-      @media (max-width: 1000px) { #help { display: none; } }
-      @media (max-width: 760px) {
-        #ui { width: 96vw; gap: 4px; bottom: 8px; }
-        #ui button { font-size: 12px; padding: 7px 8px; }
-        #ui kbd { display: none; }
-        #code { left: 8px; right: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; }
-      }
-      body.capture #ui, body.capture #help, body.capture #code { display: none; }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Tavlei FX · Spell Arena</title>
+    <link rel="stylesheet" href="./hud.css">
   </head>
   <body>
-    <div id="code"></div>
-    <div id="help">tavlei-fx showcase · keys 1–7 · A: autoplay</div>
-    <div id="ui"></div>
+    <div id="hud">
+      <header>
+        <svg viewBox="0 0 42 46" fill="none" aria-hidden="true">
+          <path fill="currentColor" d="M1 7 21 1 41 7 35 14 25 10 21 41 17 10 7 14Z"/>
+          <path stroke="currentColor" stroke-width="2" d="m3 16 9 5 4 14-9-9m32-10-9 5-4 14 9-9"/>
+          <path fill="#fff4cc" d="m21 0 3 6-3 5-3-5Z"/>
+        </svg>
+        <span>Tavlei <em>FX</em></span>
+      </header>
+      <div id="ui"></div>
+      <pre id="code" hidden></pre>
+    </div>
     <script type="module" src="/main.ts"></script>
   </body>
 </html>
