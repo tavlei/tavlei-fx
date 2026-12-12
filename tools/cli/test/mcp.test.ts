@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { repoRoot } from '../src/core';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { describe, expect, it } from 'vitest';
@@ -24,6 +27,16 @@ describe('MCP server', () => {
     const j = json(await c.callTool({ name: 'find_effect', arguments: { phrase: 'fireball', limit: 2 } }));
     expect(j.hits[0].id).toBe('projectile/orb');
   });
+  it.each(['firestorm', 'gas explosion'])('find_effect resolves %s hits to authored FXIR', async (phrase) => {
+    const c = await connect();
+    const { hits } = json(await c.callTool({ name: 'find_effect', arguments: { phrase } }));
+    expect(hits.length).toBeGreaterThan(0);
+    for (const { id, style, element } of hits) {
+      const fx = JSON.parse(readFileSync(join(repoRoot, 'effects', id, style + '.fx.json'), 'utf8'));
+      expect(fx).toMatchObject({ id, style });
+      expect(Object.hasOwn(fx.elements, element)).toBe(true);
+    }
+  });
   it('show_effect and its error', async () => {
     const c = await connect();
     const ok = json(await c.callTool({ name: 'show_effect', arguments: { id: 'projectile/orb:fire' } }));
@@ -36,5 +49,11 @@ describe('MCP server', () => {
     const c = await connect();
     const j = json(await c.callTool({ name: 'list_effects', arguments: { role: 'nova' } }));
     expect(j.effects.some((e: { id: string }) => e.id === 'nova/ring')).toBe(true);
+  });
+  it('show_effect lists the playable variants separately from ranked cells', async () => {
+    const c = await connect();
+    const r = json(await c.callTool({ name: 'show_effect', arguments: { id: 'weather/rain:neutral' } }));
+    expect(r.variants).toContainEqual({ element: 'neutral', style: 'toon' });
+    expect(r.variants.every((v: { element: string }) => v.element === 'neutral')).toBe(true);
   });
 });

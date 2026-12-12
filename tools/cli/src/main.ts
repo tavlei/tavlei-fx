@@ -61,6 +61,9 @@ export async function main(argv: string[]): Promise<number> {
     else {
       out(r.id);
       for (const c of r.cells) out(`  ${c.element} ${c.style}/${c.intensity}${c.status ? `  (${c.status})` : ''}`);
+      for (const v of r.variants) {
+        if (!r.cells.some(c => c.element === v.element && c.style === v.style)) out(`  ${v.element} ${v.style}`);
+      }
       for (const f of r.authored) out(`  file: ${f}`);
     }
     return 0;

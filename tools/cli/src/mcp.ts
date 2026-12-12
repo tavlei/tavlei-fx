@@ -32,7 +32,7 @@ export function createServer(core: Core = loadCore()): McpServer {
     'show_effect',
     {
       description:
-        'Show one catalog effect: its element/style/intensity variants and authored effect files. Use after find_effect to check it exists before relying on it. Example id: "projectile/orb" or the short form "projectile/orb:fire". Unknown id returns an error with didYouMean.',
+        'Show playable element/style pairs in variants, ranked intensities in cells, and source files in authored. A playable variant may have no catalog cell. Use after find_effect to check it exists before relying on it. Example id: "projectile/orb" or the short form "projectile/orb:fire". Unknown id returns an error with didYouMean.',
       inputSchema: { id: z.string().describe('role/variant, optionally :element, e.g. "projectile/orb:fire"') },
     },
     async ({ id }) => {
