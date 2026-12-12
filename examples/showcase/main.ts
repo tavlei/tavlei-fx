@@ -219,6 +219,18 @@ async function main(): Promise<void> {
     if (!shot || cam) return;
     shotTime += dt;
     const drift = Math.min(1, shotTime / 3);
+    // Narrow views frame the spell itself. Preserve its horizontal span across phone ratios.
+    if (camera.aspect < 0.9 && shot !== 'wings') {
+      const overhead = shot === 'frost';
+      const center = shot === 'meteor' ? 1.22 : overhead ? .24 : 1.2;
+      const distance = shot === 'meteor' ? 6.35 : overhead ? 4.65 : 5.55;
+      const height = overhead ? 5.5 : center + (shot === 'meteor' ? 1.1 : .65);
+      camera.position.set((drift - .5) * .32, height, distance - .24 * drift);
+      camera.lookAt(0, center, 0);
+      camera.zoom = camera.aspect / (9 / 16);
+      camera.updateProjectionMatrix();
+      return;
+    }
     const x = shot === 'wings' ? hero.position.x : 0;
     const y = shot === 'wings' ? .88 : shot === 'void' ? 1.14 : .55;
     const z = shot === 'wings' ? 4.1 : shot === 'void' ? 4.65 : 5.1;
