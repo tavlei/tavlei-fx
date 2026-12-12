@@ -78,7 +78,7 @@ const emitters: Emitter[] = [
   {
     // Shell: darker slate lobes under the flash along the blow, so the peak keeps a ragged shape on a light ground.
     id: 'shell', phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 6,
-    lifetime: [0.24, 0.3], speed: [0.2, 0.6], size: [0.85, 1.1], bursts: [{ time: AT, count: 5 }], rotation: [0, 360],
+    lifetime: [0.24, 0.3], speed: [0.2, 0.6], size: [0.92, 1.16], bursts: [{ time: AT, count: 5 }], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.16 }, space: 'world', velocity: [-BLOW[0] * 0.8, -BLOW[1] * 0.8, 0],
     colorOverLifetime: [{ t: 0, color: S.deep, a: 1 }, { t: 0.4, color: S.dark, a: 0.95 }, { t: 0.75, color: S.dark, a: 0.5 }, { t: 1, color: S.dark, a: 0 }],
     sizeOverLifetime: [[0, 0.55], [0.25, 1], [1, 1.1]],
@@ -87,14 +87,14 @@ const emitters: Emitter[] = [
   {
     // Flash: one ragged soft flash stretched along the blow, two frames.
     id: 'flash', phase: 'impact', anchor: 'target', ...one(AT), space: 'world',
-    lifetime: 0.24, size: 0.62, velocity: [BLOW[0] * 4, BLOW[1] * 4, 0],
+    lifetime: 0.28, size: 0.72, velocity: [BLOW[0] * 4, BLOW[1] * 4, 0],
     colorOverLifetime: [{ t: 0, color: S.white, a: 1 }, { t: 0.4, color: S.white, a: 1 }, { t: 0.7, color: S.pale, a: 0.8 }, { t: 1, color: S.light, a: 0 }],
     sizeOverLifetime: [[0, 0.8], [0.25, 1], [1, 0.75]],
-    render: { mode: 'stretched', stretch: 0.12, texture: 'soft_circle', blend: 'alpha', intensity: 1.4, material: 'backing', order: 1 },
+    render: { mode: 'stretched', stretch: 0.21, texture: 'soft_circle', blend: 'alpha', intensity: 1.4, material: 'backing', order: 1 },
   },
   // Main jet out the far side of the blow, long and dense; a short spray kicked back up the other way.
-  jet('jet', 48, [3.8, 1.0, 0.8], [0.4, 2.0], [0.35, 0.65], [0.045, 0.07], 0.075, AT),
-  jet('kick', 12, [-1.8, 2.8, -0.3], [0.2, 1.0], [0.25, 0.45], [0.036, 0.05], 0.045, AT + 0.015),
+  jet('jet', 48, [3.8, 1.0, 0.8], [0.4, 2.0], [0.35, 0.65], [0.065, 0.095], 0.11, AT),
+  jet('kick', 12, [-1.8, 2.8, -0.3], [0.2, 1.0], [0.25, 0.45], [0.05, 0.075], 0.08, AT + 0.015),
   {
     // Core: the white-hot contact point, the brightest thing in the peak frame.
     id: 'core', phase: 'impact', anchor: 'target', ...one(AT), space: 'world',

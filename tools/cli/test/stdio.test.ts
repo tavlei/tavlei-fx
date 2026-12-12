@@ -1,0 +1,39 @@
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { createInterface } from 'node:readline';
+import { fileURLToPath } from 'node:url';
+import { expect, it } from 'vitest';
+
+const bin = fileURLToPath(new URL('../bin/tavlei-fx.mjs', import.meta.url));
+
+it('serves sequential MCP requests and exits cleanly on stdin EOF', async () => {
+  const child = spawn(process.execPath, [bin, 'mcp'], { timeout: 15_000 });
+  const closed = once(child, 'close');
+  const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
+  let diagnostics = '';
+  child.stderr.setEncoding('utf8').on('data', chunk => { diagnostics += chunk; });
+  const send = (message: object) => child.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...message }) + '\n');
+  const receive = async () => {
+    const line = await lines.next();
+    if (line.done) throw new Error('MCP server closed before responding: ' + diagnostics);
+    return JSON.parse(line.value);
+  };
+
+  try {
+    send({
+      id: 1, method: 'initialize',
+      params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'test', version: '1' } },
+    });
+    expect(await receive()).toMatchObject({ id: 1, result: { serverInfo: { name: 'tavlei-fx' } } });
+    send({ method: 'notifications/initialized' });
+    send({ id: 2, method: 'tools/list' });
+    expect(await receive()).toMatchObject({
+      id: 2, result: { tools: expect.arrayContaining([expect.objectContaining({ name: 'find_effect' })]) },
+    });
+    child.stdin.end();
+    expect(await closed, diagnostics).toEqual([0, null]);
+    expect(diagnostics).toBe('');
+  } finally {
+    if (child.exitCode === null && child.signalCode === null) child.kill();
+  }
+}, 20_000);

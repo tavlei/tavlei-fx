@@ -114,7 +114,381 @@
       "anchor": "source",
       "bursts": [
         {
-          "count": 2,
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0.65
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "swirl_intro",
+      "lifetime": 0.5,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "intro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 0.82,
+        "material": "clip",
+        "mode": "horizontal",
+        "texture": {
+          "file": "textures/flipbooks/k6lite/portal_swirl_violet_s633.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.04,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.04
+        ],
+        [
+          0.72,
+          1.04
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 29.09090909090909,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": 49
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "swirl",
+      "lifetime": 4.416666666666667,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 0.82,
+        "material": "clip",
+        "mode": "horizontal",
+        "texture": {
+          "file": "textures/flipbooks/k6lite/portal_swirl_violet_s633.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.04,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 29.09090909090909,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0.68
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "swirl_outro",
+      "lifetime": 0.6999999999999993,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "outro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 0.82,
+        "material": "clip",
+        "mode": "horizontal",
+        "texture": {
+          "file": "textures/flipbooks/k6lite/portal_swirl_violet_s633.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.04,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          0.92
+        ],
+        [
+          0.84,
+          0.09
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "fps": 29.09090909090909,
+        "mode": "fps",
+        "rows": 8,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f09af0",
+          "t": 0
+        },
+        {
+          "a": 0.38,
+          "color": "#f09af0",
+          "t": 0.65
+        },
+        {
+          "a": 0.38,
+          "color": "#f09af0",
+          "t": 1
+        }
+      ],
+      "id": "lip_intro",
+      "lifetime": 0.5,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "intro",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.05,
+        "material": "ripples",
+        "mode": "horizontal",
+        "order": 1,
+        "texture": "ring"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.13,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.04
+        ],
+        [
+          0.72,
+          1.04
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.38,
+          "color": "#f09af0",
+          "t": 0
+        },
+        {
+          "a": 0.38,
+          "color": "#f09af0",
+          "t": 1
+        }
+      ],
+      "id": "lip",
+      "lifetime": 4.416666666666667,
+      "loop": true,
+      "maxParticles": 2,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.05,
+        "material": "ripples",
+        "mode": "horizontal",
+        "order": 1,
+        "texture": "ring"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.13,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.38,
+          "color": "#f09af0",
+          "t": 0
+        },
+        {
+          "a": 0.38,
+          "color": "#f09af0",
+          "t": 0.68
+        },
+        {
+          "a": 0,
+          "color": "#f09af0",
+          "t": 1
+        }
+      ],
+      "id": "lip_outro",
+      "lifetime": 0.6999999999999993,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "outro",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.05,
+        "material": "ripples",
+        "mode": "horizontal",
+        "order": 1,
+        "texture": "ring"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.13,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          0.92
+        ],
+        [
+          0.84,
+          0.09
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
           "time": 0
         }
       ],
@@ -125,22 +499,22 @@
           "t": 0
         },
         {
-          "a": 0.7,
+          "a": 0.96,
           "color": "#1c1048",
-          "t": 0.5
+          "t": 0.65
         },
         {
-          "a": 0,
+          "a": 0.96,
           "color": "#1c1048",
           "t": 1
         }
       ],
-      "id": "backing",
-      "lifetime": 1,
-      "loop": true,
-      "maxParticles": 4,
-      "phase": "loop",
-      "rate": 2,
+      "id": "backing_intro",
+      "lifetime": 0.5,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "intro",
+      "rate": 0,
       "render": {
         "blend": "alpha",
         "intensity": 1,
@@ -151,57 +525,136 @@
       "shape": {
         "type": "point"
       },
-      "size": 2.6,
+      "size": 3.45,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.04
+        ],
+        [
+          0.72,
+          1.04
+        ],
+        [
+          1,
+          1
+        ]
+      ],
       "space": "local",
       "speed": 0
     },
     {
       "anchor": "source",
-      "bursts": [],
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
       "colorOverLifetime": [
         {
-          "a": 0,
-          "color": "#ffffff",
+          "a": 0.96,
+          "color": "#1c1048",
           "t": 0
         },
         {
-          "a": 1,
-          "color": "#ffffff",
-          "t": 0.5
-        },
-        {
-          "a": 0,
-          "color": "#ffffff",
+          "a": 0.96,
+          "color": "#1c1048",
           "t": 1
         }
       ],
-      "id": "swirl",
-      "lifetime": 4.416686794796591,
+      "id": "backing",
+      "lifetime": 4.416666666666667,
       "loop": true,
-      "maxParticles": 3,
+      "maxParticles": 2,
       "phase": "loop",
-      "rate": 0.452828125,
+      "rate": 0,
       "render": {
-        "blend": "additive",
-        "intensity": 1.5,
-        "material": "clip",
+        "blend": "alpha",
+        "intensity": 1,
         "mode": "horizontal",
-        "texture": {
-          "file": "textures/flipbooks/k6lite/portal_swirl_violet_s633.png"
-        }
+        "order": -2,
+        "texture": "soft_circle"
       },
       "shape": {
         "type": "point"
       },
-      "size": 3,
+      "size": 3.45,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
       "space": "local",
-      "speed": 0,
-      "textureSheet": {
-        "cols": 8,
-        "fps": 28.981,
-        "mode": "fps",
-        "rows": 8
-      }
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.96,
+          "color": "#1c1048",
+          "t": 0
+        },
+        {
+          "a": 0.96,
+          "color": "#1c1048",
+          "t": 0.68
+        },
+        {
+          "a": 0,
+          "color": "#1c1048",
+          "t": 1
+        }
+      ],
+      "id": "backing_outro",
+      "lifetime": 0.6999999999999993,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "outro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.45,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.25,
+          0.92
+        ],
+        [
+          0.84,
+          0.09
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "local",
+      "speed": 0
     },
     {
       "anchor": "source",
@@ -243,8 +696,8 @@
         "type": "circle"
       },
       "size": [
-        0.03,
-        0.06
+        0.043,
+        0.08
       ],
       "space": "world",
       "speed": [
@@ -378,6 +831,19 @@
           "blend": true,
           "node": "flipbook",
           "recolor": true
+        }
+      ]
+    },
+    "ripples": {
+      "nodes": [
+        {
+          "node": "distortion",
+          "scale": 6,
+          "scroll": [
+            0.19,
+            -0.26
+          ],
+          "strength": 0.022
         }
       ]
     }

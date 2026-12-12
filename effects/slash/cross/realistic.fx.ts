@@ -111,7 +111,7 @@ const STARBURST = { file: 'textures/flipbooks/k6lite/electric_arc_s562.png' } as
 
 /** Cut times (impact phase seconds); B crosses A a beat later. */
 const TA = 0.04;
-const TB = 0.21;
+const TB = 0.165;
 
 const layers: Layer[] = [
   {
@@ -126,8 +126,8 @@ const layers: Layer[] = [
     shape: { type: 'sphere', radius: 0.28 }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 0.85], [0.3, 1.1], [1, 1.9]],
     velocity: [0.05, 0.18, 0.05], render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'dust_breakup' },
   },
-  ...cut({ k: 'a', t: TA, deg: -38, bend: 7, len: 2.2, width: 0.11, life: 0.26, power: 0.9, sparks: 10 }),
-  ...cut({ k: 'b', t: TB, deg: 44, bend: -8, len: 2.4, width: 0.13, life: 0.28, power: 1.05, sparks: 12 }),
+  ...cut({ k: 'a', t: TA, deg: -38, bend: 7, len: 2.6, width: 0.17, life: 0.365, power: 0.9, sparks: 10 }),
+  ...cut({ k: 'b', t: TB, deg: 44, bend: -8, len: 2.72, width: 0.18, life: 0.32, power: 1.05, sparks: 12 }),
   {
     // where the cuts cross: a white-hot flare, 2-3 frames, the brightest moment
     id: 'flare', look: 'flare', phase: 'impact', anchor: 'target', ...once(TB + 0.005), lifetime: 0.1, size: 0.45,

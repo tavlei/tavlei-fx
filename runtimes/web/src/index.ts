@@ -1,3 +1,4 @@
+export { defaultRegistry } from './registry';
 export {
   createFx, createRegistry,
   type Fx, type FxPlay, type FxLoop, type FxStatus, type FxHitEvent, type FxOptions, type FxRegistry,

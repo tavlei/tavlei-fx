@@ -385,8 +385,9 @@ values:
     lifecycle: one_shot
     phases: [telegraph, travel, impact, linger, dissipation]
     anatomy: [core, trail, flash, ring, debris, smoke, decal, light]
-    variants: [meteor, lightning_strike, orbital_beam, barrage, airstrike, artillery, hail, arrow_rain, sword_rain, smite, anvil, rockfall]
+    variants: [meteor, lightning_strike, orbital_beam, barrage, airstrike, artillery, hail, arrow_rain, sword_rain, smite, anvil, rockfall, eclipse]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      eclipse: "a disk occludes a bright rim overhead and a column of shadow strikes below"
       airstrike: "a line of bomb blasts walking along the ground after a jet streak passes overhead"
       artillery: "incoming shell streak, then a heavy blast with dirt thrown high"
       hail: "shower of ice chunks falling in an area, bouncing and shattering"
@@ -422,8 +423,9 @@ values:
     lifecycle: one_shot
     phases: [telegraph, impact, linger, dissipation]
     anatomy: [flash, ring, core, debris, smoke, decal, light]
-    variants: [circle, eruption, spikes, acid_rain, blizzard, firestorm, quicksand, bramble, cross, cage]
+    variants: [circle, eruption, spikes, acid_rain, blizzard, firestorm, quicksand, bramble, cross, cage, lotus]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      lotus: "overlapping whorls of pointed petals unfold from the ground in successive tiers"
       acid_rain: "local cloud that rains green droplets; each drop sizzles where it lands"
       blizzard: "swirling snow and ice shards inside a circle, frost spreading on the ground"
       firestorm: "fireballs raining in a circle and a ring of flame at the edge"
@@ -449,8 +451,10 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [flash, ring, sparks, smoke, distortion]
-    variants: [ring, pulse, shockwave, shard, flashbang, sonic, knockback, star]
+    variants: [ring, pulse, shockwave, shard, flashbang, sonic, knockback, star, solar_flare, time_fracture]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      time_fracture: "clock ticks race around the caster, freeze, then rewind into the centre"
+      solar_flare: "arched loops of plasma whip out from a small sun and snap at their tips"
       shard: "sharp shards burst outward radially from the caster and skid to a stop"
       flashbang: "blinding white flash, a bright ring and a smoke puff left in the middle"
       # launch batch 3 (07.12.2026)
@@ -498,8 +502,9 @@ values:
     lifecycle: one_shot
     phases: [travel, dissipation]
     anatomy: [mesh_shape, core, debris, smoke]
-    variants: [wave, fissure, wall, burning_trail, frost_path, thorn_line, tidal, geysers]
+    variants: [wave, fissure, wall, burning_trail, frost_path, thorn_line, tidal, geysers, crystal_spine]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      crystal_spine: "a staggered ridge of rising facets advances along the ground and splinters at the crest"
       burning_trail: "a line of flames left on the ground along a path, burning down from the start"
       frost_path: "a strip of ice and frost crystals spreads along the ground in a line"
       thorn_line: "vines and thorns burst out of the ground one after another along a line"
@@ -522,8 +527,9 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, smoke, debris, sparks, distortion]
-    variants: [tornado, whirlwind, black_hole, whirlpool, blades]
+    variants: [tornado, whirlwind, black_hole, whirlpool, blades, fire_whirl]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
+      fire_whirl: "two braided ribbons of flame climb a hollow funnel and break into embers"
       blades: "spinning ring of blades whirling around a center"
     synonyms:
       en: [tornado, whirlwind, vortex, cyclone, swirl]

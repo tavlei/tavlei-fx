@@ -18,6 +18,7 @@
     "site"
   ],
   "scripts": {
+    "arena:offline": "node scripts/arena-offline.mjs",
     "test": "npm run test --workspaces --if-present && npm run test:examples",
     "test:examples": "vitest run --dir examples/vite",
     "typecheck": "tsc -b spec compiler runtimes/web tools/render tools/parity tools/budget tools/meshes tools/cli tools/gallery tools/factory skills site",
@@ -44,6 +45,7 @@
   },
   "devDependencies": {
     "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "5.1.2"

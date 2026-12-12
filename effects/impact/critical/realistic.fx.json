@@ -386,8 +386,8 @@
         "type": "sphere"
       },
       "size": [
-        0.85,
-        1.1
+        0.92,
+        1.16
       ],
       "sizeOverLifetime": [
         [
@@ -445,7 +445,7 @@
         }
       ],
       "id": "flash",
-      "lifetime": 0.24,
+      "lifetime": 0.28,
       "loop": false,
       "maxParticles": 1,
       "phase": "impact",
@@ -456,13 +456,13 @@
         "material": "backing",
         "mode": "stretched",
         "order": 1,
-        "stretch": 0.12,
+        "stretch": 0.21,
         "texture": "soft_circle"
       },
       "shape": {
         "type": "point"
       },
-      "size": 0.62,
+      "size": 0.72,
       "sizeOverLifetime": [
         [
           0,
@@ -541,7 +541,7 @@
         "intensity": 1.25,
         "mode": "stretched",
         "order": 1,
-        "stretch": 0.075,
+        "stretch": 0.11,
         "texture": "soft_circle"
       },
       "shape": {
@@ -549,8 +549,8 @@
         "type": "sphere"
       },
       "size": [
-        0.045,
-        0.07
+        0.065,
+        0.095
       ],
       "sizeOverLifetime": [
         [
@@ -629,7 +629,7 @@
         "intensity": 1.25,
         "mode": "stretched",
         "order": 1,
-        "stretch": 0.045,
+        "stretch": 0.08,
         "texture": "soft_circle"
       },
       "shape": {
@@ -637,8 +637,8 @@
         "type": "sphere"
       },
       "size": [
-        0.036,
-        0.05
+        0.05,
+        0.075
       ],
       "sizeOverLifetime": [
         [

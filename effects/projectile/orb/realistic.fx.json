@@ -153,8 +153,8 @@
       "phase": "travel",
       "rate": 0,
       "render": {
-        "blend": "additive",
-        "intensity": 1.5,
+        "blend": "alpha",
+        "intensity": 1.15,
         "material": "clip",
         "mode": "billboard",
         "texture": {
@@ -410,8 +410,8 @@
       "phase": "impact",
       "rate": 0,
       "render": {
-        "blend": "additive",
-        "intensity": 1.6,
+        "blend": "alpha",
+        "intensity": 1,
         "mode": "billboard",
         "texture": "ring"
       },

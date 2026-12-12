@@ -1,60 +1,76 @@
-# tavlei-fx in three.js
+# Tavlei FX in three.js
 
-npm package `tavlei-fx`, peer dependency `three`. Works with the classic `WebGLRenderer` and with `WebGPURenderer`;
-`createFx` picks the material path from the renderer you pass.
+## Install from a checkout
 
-## Install
+In the Tavlei FX root, run `npm ci` once and `npm run build -w tavlei-fx` after switching revisions. If Node runs out of heap, retry with `NODE_OPTIONS=--max-old-space-size=8192` in the build environment.
 
-Available at launch: `npm i tavlei-fx`.
-Before launch (private repo, a local checkout): run `npm run build -w tavlei-fx` in the checkout, then `npm i <path to the checkout>/runtimes/web`.
+In your game's directory, substitute the actual checkout path. Check the project's existing Three version before changing it. The web package declares `>=0.187.0 <0.188.0`.
 
-## Calls
+```sh
+npm install three@0.187.0 "/absolute/path/to/tavlei-fx/runtimes/web"
+```
 
-```ts
-import * as THREE from 'three';
-import { createFx } from 'tavlei-fx';
+With a local package link, include `resolve: { dedupe: ['three'] }` in Vite's config. The checkout needs to remain accessible while building.
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);
-const fx = createFx({ scene, renderer, camera });
+## First frame to impact
 
-// one-shot at a point (an Object3D or a position)
-fx.play('nova/ring:ice', { at: player });
+This is a complete browser entry point for a blank Vite app. In an existing game, reuse the renderer, scene, camera and animation loop. Refresh the blank example to cast again.
 
-// A → B; onHit fires once on arrival, also if the target was removed mid-flight
-fx.play('projectile/orb:fire', { from: player, to: enemy }).onHit((e) => enemy.userData.hp -= 10);
+```js
+import * as THREE from 'three'
+import { createFx } from 'tavlei-fx'
 
-// status overlay; calling again extends the time
-fx.status(enemy, 'status/burn', { seconds: 3 });
+const renderer = new THREE.WebGLRenderer({ antialias: true })
+renderer.setSize(innerWidth, innerHeight)
+document.body.appendChild(renderer.domElement)
+const scene = new THREE.Scene()
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100)
+camera.position.z = 8
+const fx = createFx({ scene, renderer, camera })
+const clock = new THREE.Clock()
 
-// lasts until stop()
-const torch = fx.loop('environment_loop/torch', wallTorch);
+fx.play('projectile/orb:fire', { from: [-1.5, 0, 0], to: [1.5, 0, 0] })
+  .onHit(() => console.log('impact'))
 
-const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
-  fx.update(clock.getDelta()); // required: steps every effect
-  renderer.render(scene, camera);
-});
+  fx.update(Math.min(clock.getDelta(), 0.1))
+  renderer.render(scene, camera)
+})
 ```
 
-Options: `element`, `style`, `seed` on `play`; `element`, `style` on `loop` and `status`;
-`createFx({ ..., style: 'realistic' })` sets the default style; without it each effect plays toon, else realistic, else the alphabetically first. An unknown style throws an error naming the available styles. Handles: `.onHit`, `.on(phase, cb)`, `.onDone`,
-`.stop()`. Opt-in feel: `fx.shakeCamera = camera; fx.onHitstop = (s) => ...;`. `fx.dispose()` on teardown.
+Call `fx.update` once per frame in seconds. On scene teardown stop the loop you own and call `fx.dispose()`. With React Three Fiber, create one instance in an effect with the scene, gl and camera from `useThree()`, store it in a ref, update it via `useFrame` and dispose it in the effect cleanup.
 
-## react-three-fiber
+## File textures in Vite
 
-```tsx
-import { useThree, useFrame } from '@react-three/fiber';
-import { useMemo, useEffect } from 'react';
-import { createFx } from 'tavlei-fx';
+The fireball above is procedural. For `aoe/blizzard:ice`, the runtime also requests two PNGs. The checkout's `examples/vite/vite.config.ts` serves them during development and emits them during production builds. To try it after building the web package, run these from the checkout root:
 
-export function useFx() {
-  const { scene, gl, camera } = useThree();
-  const fx = useMemo(() => createFx({ scene, renderer: gl, camera }), [scene, gl, camera]);
-  useFrame((_, dt) => fx.update(dt));
-  useEffect(() => () => fx.dispose(), [fx]);
-  return fx;
-}
-// in a component: const fx = useFx(); fx.play('impact/spark', { at: hitPoint });
+```sh
+cd examples/vite
+npm install
+npm run build -- --base /demo/
+npm run preview -- --base /demo/
 ```
+
+Open the preview origin at `/demo/?effect=blizzard`. In Network, check that both PNGs return `200 image/png`. A successful hit callback or an HTML response with status 200 cannot verify the textures.
+
+For your own Vite app, bring over the example's texture plugin and extend its file list as needed. Alternatively, for production only, keep Vite's default JS chunks under `dist/assets/` and run the following from the app root after each build. This copies only the blizzard files. Change `dist` if you use another output directory.
+
+```sh
+node -e "const fs=require('node:fs'),dir='assets/textures/toon/';fs.mkdirSync('dist/'+dir,{recursive:true});for(const file of ['frost_flake.png','frost_shard.png'])fs.copyFileSync('node_modules/tavlei-fx/'+dir+file,'dist/'+dir+file)"
+```
+
+Serve the entire output under the configured base. Keep missing assets out of the HTML fallback route.
+
+## During play
+
+```js
+// player, enemy and wallTorch are objects in the scene.
+fx.play('nova/ring:ice', { at: player })
+fx.play('projectile/orb:fire', { from: player, to: enemy })
+  .onHit(() => fx.status(enemy, 'status/burn', { seconds: 3 }))
+const torch = fx.loop('environment_loop/torch', wallTorch)
+// When extinguished:
+torch.stop()
+```
+
+Keep stepping through the outro after `stop()`. Use `style` and `element` options for a specific look. A missing style throws. Only set a default style on `createFx` if all effects used in this scene have it.

@@ -1,24 +1,41 @@
-// portal/ground, realistic: a gate lying open on the ground from a generated violet energy swirl with bright rings
-// (Kandinsky 6 Lite video, recut as a seamless loop -> 8x8 flipbook, textures/flipbooks/k6lite/portal_swirl_violet_s633.png),
-// laid flat and added like light, with authored layers: a dark backing disc (so it reads on light ground), a soft
-// glow, motes rising off the rim, an opening flash ring and a closing collapse. The flipbook carries its own colour
-// (white tint). Copies start one clip length apart and live two with a triangle fade: the two live copies always
-// show the same frame and their alphas sum to 1, so no restart shows. Previewed from the elevated rig view. Numbers
-// are art, tuned by eye on the renders; none is a target.
+// portal/ground: Lay the violet gate flat, with a soft raised lip and drifting sparks.
+// The existing K6 Lite atlas supplies the colour. Alpha compositing preserves its detail on bright surfaces.
 import { defineEffect } from '../../../spec/src/dsl';
-import type { Gradient } from '../../../spec/src/fxir';
+import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
 /** taxonomy/element.yaml arcane ramp, dark to light. */
 const A = ['#1c1048', '#6a2ec8', '#c04adc', '#f09af0', '#fff2ff'] as const;
 const white = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) => ({ t, color: '#ffffff', a }));
 const SWIRL = { file: 'textures/flipbooks/k6lite/portal_swirl_violet_s633.png' } as const;
-/** The atlas: 64 frames at 28.981 fps (its provenance). */
-const FPS = 28.981;
-const CLIP = 64 / FPS;
-
 const INTRO = 0.5;
 const LOOP_END = 4.9;
 const END = 5.6;
+
+// Each loop starts one copy. Keep it alive through the boundary step and fit two 64-frame turns
+// to the loop. The opening runs the last 15 frames before the first full turn.
+const period = LOOP_END - INTRO;
+const phases = ['intro', 'loop', 'outro'] as const;
+function surface(id: string, size: number, render: Emitter['render'], color: string, alpha: number): Emitter[] {
+  return phases.map((phase): Emitter => {
+    const loop = phase === 'loop';
+    const opening = phase === 'intro';
+    const lifetime = loop ? period + 1 / 60 : opening ? INTRO : END - LOOP_END;
+    const opacity: [number, number][] = loop ? [[0, alpha], [1, alpha]]
+      : opening ? [[0, 0], [.65, alpha], [1, alpha]] : [[0, alpha], [.68, alpha], [1, 0]];
+    return {
+      id: loop ? id : id + '_' + phase, phase, anchor: 'source', loop, maxParticles: 2,
+      lifetime, speed: 0, size, rate: 0, bursts: [{ time: 0, count: 1 }],
+      shape: { type: 'point' }, space: 'local',
+      colorOverLifetime: render.material === 'clip' ? white(opacity) : opacity.map(([t, a]) => ({ t, color, a })),
+      sizeOverLifetime: loop ? [[0, 1], [1, 1]] : opening
+        ? [[0, .04], [.72, 1.04], [1, 1]] : [[0, 1], [.25, .92], [.84, .09], [1, 0]],
+      ...(render.material === 'clip' ? { textureSheet: {
+        cols: 8, rows: 8, mode: 'fps' as const, fps: 128 / period, startFrame: opening ? 49 : 0,
+      } } : {}),
+      render,
+    };
+  });
+}
 
 export default defineEffect({
   id: 'portal/ground',
@@ -36,7 +53,10 @@ export default defineEffect({
   defaultElement: 'arcane',
   elements: { arcane: { gradients: {} } },
   // recolor: its own element keeps the clip's colour; any other element maps the clip's brightness onto its ramp.
-  materials: { clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }] } },
+  materials: {
+    clip: { nodes: [{ node: 'flipbook', blend: true, recolor: true }] },
+    ripples: { nodes: [{ node: 'distortion', strength: 0.022, scale: 6, scroll: [.19, -.26] }] },
+  },
   emitters: [
     {
       id: 'open_ring', phase: 'intro', anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 1,
@@ -52,26 +72,19 @@ export default defineEffect({
       sizeOverLifetime: [[0, 0.3], [1, 1]],
       render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.5 },
     },
-    {
-      // Backing: a dark disc under the swirl (alpha blend), so the added light still reads on light ground.
-      id: 'backing', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
-      lifetime: 1, speed: 0, size: 2.6, rate: 2, bursts: [{ time: 0, count: 2 }], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [{ t: 0, color: A[0], a: 0 }, { t: 0.5, color: A[0], a: 0.7 }, { t: 1, color: A[0], a: 0 }],
-      render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -2 },
-    },
-    {
-      // The generated swirl, flat on the ground: a copy every clip length, living two, triangle fade.
-      id: 'swirl', phase: 'loop', anchor: 'source', loop: true, maxParticles: 3,
-      lifetime: 2 * CLIP, speed: 0, size: 3, rate: 1 / CLIP, bursts: [],
-      shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: white([[0, 0], [0.5, 1], [1, 0]]),
-      textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS },
-      render: { mode: 'horizontal', texture: SWIRL, blend: 'additive', intensity: 1.5, material: 'clip' },
-    },
+    ...surface('swirl', 3.04, {
+      mode: 'horizontal', texture: SWIRL, blend: 'alpha', intensity: 0.82, material: 'clip',
+    }, '#ffffff', 1),
+    ...surface('lip', 3.13, {
+      mode: 'horizontal', texture: 'ring', material: 'ripples', blend: 'additive', intensity: 1.05, order: 1,
+    }, A[3], .38),
+    ...surface('backing', 3.45, {
+      mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -2,
+    }, A[0], .96),
     {
       // Motes rising off the rim.
       id: 'motes', phase: 'loop', anchor: 'source', loop: true, maxParticles: 40,
-      lifetime: [1, 1.5], speed: [0, 0.1], size: [0.03, 0.06], rate: 20, bursts: [],
+      lifetime: [1, 1.5], speed: [0, 0.1], size: [0.043, 0.08], rate: 20, bursts: [],
       shape: { type: 'circle', radius: 1.2 }, space: 'world', velocity: [0, 0.9, 0],
       colorOverLifetime: [{ t: 0, color: A[3], a: 0 }, { t: 0.2, color: A[4], a: 1 }, { t: 1, color: A[2], a: 0 }],
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 2 },

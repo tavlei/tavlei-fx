@@ -1,8 +1,8 @@
 // nova/shockwave, realistic: an electric discharge bursting out of the caster, from a generated electric arc loop
 // (Kandinsky 6 Lite video, recut as a seamless loop -> 8x8 flipbook, textures/flipbooks/k6lite/electric_arc_a_s704.png:
-// a dense blue-white starburst of arcs) added like light at the centre, with authored layers: a gathering glow and
+// a dense blue-white starburst of arcs) composited in colour at the centre, with authored layers: a gathering glow and
 // sparks pulled in, then a hot flash, a ground ring and a second, wider ring racing out, sparks flung along the
-// ground, and a light that hits hard and decays. The starburst grows fast at the release and crackles while it
+// ground, and a light that hits hard and decays. The starburst contracts before a second discharge, then
 // fades. The flipbook carries its own colour (white tint). Elevated rig view. Numbers are art, tuned by eye on the
 // renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -52,18 +52,18 @@ export default defineEffect({
     {
       // Backing: a dark core behind the burst (alpha blend) so it reads on light backgrounds.
       id: 'backing', phase: 'impact', anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 1,
-      lifetime: 0.7, size: 1.6, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [{ t: 0, color: L[0], a: 0.6 }, { t: 1, color: L[0], a: 0 }],
+      lifetime: 1, size: 2.32, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
+      colorOverLifetime: [{ t: 0, color: L[0], a: .72 }, { t: 1, color: L[0], a: 0 }],
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -2 },
     },
     {
       // The generated starburst: grows fast at the release, crackles while it fades.
       id: 'burst', phase: 'impact', anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 1,
-      lifetime: 0.85, size: 2.6, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: white([[0, 0.5], [0.08, 1], [0.45, 0.8], [1, 0]]),
-      sizeOverLifetime: [[0, 0.35], [0.12, 1], [1, 1.15]],
+      lifetime: 1.04, size: 2.98, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
+      colorOverLifetime: white([[0, .62], [.08, 1], [.28, .62], [.36, 1], [.62, .92], [1, 0]]),
+      sizeOverLifetime: [[0, .24], [.09, .88], [.28, .57], [.36, 1.08], [.75, 1], [1, .84]],
       textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS },
-      render: { mode: 'billboard', texture: ARC, blend: 'additive', intensity: 1.7, material: 'clip' },
+      render: { mode: 'billboard', texture: ARC, blend: 'alpha', intensity: 1.08, material: 'clip' },
     },
     {
       id: 'flash', phase: 'impact', anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 1,
@@ -81,16 +81,16 @@ export default defineEffect({
       render: { mode: 'horizontal', texture: 'ring', blend: 'additive', intensity: 2 },
     },
     {
-      id: 'ring_wide', phase: 'impact', anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 1,
-      lifetime: 0.7, size: 4.3, bursts: [{ time: 0.08, count: 1 }], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [{ t: 0, color: L[3], a: 0.6 }, { t: 1, color: L[1], a: 0 }],
+      id: 'ring_wide', phase: 'hold', anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 1,
+      lifetime: .66, size: 3.95, bursts: [{ time: .14, count: 1 }], shape: { type: 'point' }, space: 'local',
+      colorOverLifetime: [{ t: 0, color: L[1], a: .95 }, { t: 1, color: L[1], a: 0 }],
       sizeOverLifetime: [[0, 0.15], [1, 1]],
-      render: { mode: 'horizontal', texture: 'ring', blend: 'additive', intensity: 1.4 },
+      render: { mode: 'horizontal', texture: 'ring', blend: 'alpha', intensity: 1 },
     },
     {
       // Sparks flung out along the ground.
       id: 'sparks', phase: 'impact', anchor: 'source', loop: false, rate: 0, maxParticles: 60,
-      lifetime: [0.3, 0.55], speed: [2.5, 4], size: [0.025, 0.04], bursts: [{ time: 0, count: 50 }],
+      lifetime: [0.3, 0.55], speed: [2.4, 3.35], size: [0.04, 0.065], bursts: [{ time: 0, count: 34 }],
       shape: { type: 'circle', radius: 0.2 }, space: 'world', gravity: 3,
       collision: { plane: 'ground', bounce: 0.4, dampen: 0.3, lifetimeLoss: 0.2 },
       colorOverLifetime: [{ t: 0, color: L[4], a: 1 }, { t: 0.5, color: L[3], a: 1 }, { t: 1, color: L[2], a: 0 }],

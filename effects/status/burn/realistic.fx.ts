@@ -2,7 +2,7 @@
 // -> 8x8 flipbook, textures/flipbooks/k6lite/fire_torch_a_s702.png, shared with environment_loop/brazier): one large flame on the body and smaller tongues
 // that come and go around it, with authored layers: a warm glow, embers trailing up, a flickering light, a flare-up
 // when the burn is applied again (proc) and a last puff of embers as it goes out. The flipbook carries its own colour
-// (white tint). Main flame copies start one clip length apart and live two with a triangle fade, so no restart shows;
+// (white tint). The main flame runs two full turns per period, starting at ignition;
 // the tongues start at random frames in random spots, so they read as flames shifting over the body. Numbers are art,
 // tuned by eye on the renders; none is a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -14,7 +14,7 @@ const white = (keys: [t: number, a: number][]): Gradient => keys.map(([t, a]) =>
 const FLAME = { file: 'textures/flipbooks/k6lite/fire_torch_a_s702.png' } as const;
 /** The atlas: 64 frames at 28.981 fps (its provenance). */
 const FPS = 28.981;
-const CLIP = 64 / FPS;
+
 
 const LOOP_END = 4.4;
 const END = 5;
@@ -47,31 +47,31 @@ export default defineEffect({
       id: 'glow', phase: 'loop', anchor: 'source', loop: true, maxParticles: 4,
       lifetime: 1, speed: 0, size: [1.9, 2.1], rate: 2, bursts: [{ time: 0, count: 2 }],
       shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [{ t: 0, color: F[2], a: 0 }, { t: 0.5, color: F[2], a: 0.16 }, { t: 1, color: F[2], a: 0 }],
+      colorOverLifetime: [{ t: 0, color: F[2], a: 0 }, { t: 0.5, color: F[2], a: 0.24 }, { t: 1, color: F[2], a: 0 }],
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1, order: -2 },
     },
     {
-      // The generated flame on the body: a copy every clip length, living two, triangle fade.
+      // The generated flame on the body: one sustained layer, active from the first frame.
       id: 'flame', phase: 'loop', anchor: 'source', loop: true, maxParticles: 3,
-      lifetime: 2 * CLIP, speed: 0, size: 1.5, rate: 1 / CLIP, bursts: [],
+      lifetime: LOOP_END + 1 / 60, speed: 0, size: 1.72, rate: 0, bursts: [{ time: 0, count: 1 }],
       shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: white([[0, 0], [0.5, 1], [1, 0]]),
-      textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS },
+      colorOverLifetime: white([[0, .92], [.5, 1], [.965, .92], [1, 0]]),
+      textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: 128 / LOOP_END },
       render: { mode: 'billboard', texture: FLAME, blend: 'alpha', intensity: 1.1, material: 'clip' },
     },
     {
       // Tongues: smaller copies of the flame that flare up and die in random spots around the body.
-      id: 'tongues', phase: 'loop', anchor: 'source', loop: true, maxParticles: 6,
-      lifetime: [0.9, 1.3], speed: 0, size: [0.6, 0.85], rate: 3.2, bursts: [{ time: 0, count: 2 }],
-      shape: { type: 'sphere', radius: 0.45 }, space: 'local',
-      colorOverLifetime: white([[0, 0], [0.3, 0.9], [0.7, 0.9], [1, 0]]),
+      id: 'tongues', phase: 'loop', anchor: 'source', loop: true, maxParticles: 12,
+      lifetime: [.46, .59], speed: 0, size: [0.56, 0.88], rate: 10, bursts: [{ time: 0, count: 5 }],
+      shape: { type: 'sphere', radius: 0.43 }, space: 'local', velocity: [0, .23, 0],
+      colorOverLifetime: white([[0, 0], [0.18, 1], [0.66, .95], [1, 0]]),
       textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 63] },
       render: { mode: 'billboard', texture: FLAME, blend: 'alpha', intensity: 1.05, material: 'clip', order: 1 },
     },
     {
       // Embers trailing up off the body.
       id: 'embers', phase: 'loop', anchor: 'source', loop: true, maxParticles: 30,
-      lifetime: [0.7, 1.2], speed: [0.3, 0.7], size: [0.02, 0.035], rate: 16, bursts: [],
+      lifetime: [0.7, 1.2], speed: [0.3, 0.7], size: [0.034, 0.059], rate: 16, bursts: [],
       shape: { type: 'sphere', radius: 0.4 }, space: 'world', velocity: [0, 1.4, 0], gravity: -0.3,
       noise: { strength: 0.8, frequency: 2, scrollSpeed: 1, octaves: 2 },
       colorOverLifetime: [{ t: 0, color: F[4], a: 1 }, { t: 0.5, color: F[3], a: 1 }, { t: 1, color: F[2], a: 0 }],

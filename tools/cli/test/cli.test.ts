@@ -16,6 +16,19 @@ describe('tavlei-fx CLI', () => {
     expect(j.hits.length).toBeLessThanOrEqual(2);
     expect(j.hits[0].id).toBe('projectile/orb');
   });
+  it.each(['0.5', '1.5', '9007199254740992', 'Infinity', '0', '-1'])('rejects invalid --limit %s before searching', (limit) => {
+    const r = run('find', 'ice nova', '--limit', limit, '--json');
+    expect(r.code).toBe(2);
+    expect(r.out).toBe('');
+    expect(r.err).toContain('--limit');
+    expect(r.err).not.toContain('Did you mean');
+    if (limit !== '-1') expect(r.err.trim()).toBe('--limit must be a positive safe integer');
+  });
+  it('accepts the largest safe integer as a limit', () => {
+    const r = run('find', 'ice nova', '--limit', String(Number.MAX_SAFE_INTEGER), '--json');
+    expect(r.code).toBe(0);
+    expect(JSON.parse(r.out).hits.length).toBeGreaterThan(0);
+  });
   it('find prints text', () => {
     const r = run('find', 'ice nova');
     expect(r.code).toBe(0);
@@ -35,5 +48,11 @@ describe('tavlei-fx CLI', () => {
     const r = run('show', 'projectle/orb');
     expect(r.code).toBe(1);
     expect(r.err).toContain('Did you mean: projectile/orb');
+  });
+  it('shows authored elements even when their intensity is not cataloged', () => {
+    const r = run('show', 'weather/rain');
+    expect(r.code).toBe(0);
+    expect(r.out).toContain('neutral toon');
+    expect(r.out.match(/water toon/g)).toHaveLength(1);
   });
 });

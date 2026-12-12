@@ -8,7 +8,7 @@
 // dies away again (many small staggered bursts that ramp up and down). Cool near-white snow, never grey ash.
 // Loop: steady rates whose count per loop period is a whole number, random start positions, wide lifetime ranges, so
 // there is no seam and no cohort pulse; the gusts are bursts inside the loop phase (they repeat every period) and are
-// gone at the loop's ends. Intro: a prewarm burst of every steady layer, so frame 1 already looks like steady snow;
+// allowed to finish across the loop boundary. Intro: a prewarm burst of every steady layer, so frame 1 already looks like steady snow;
 // frame 12 (outro, still snowing at the loop rate) matches it. Numbers are art, tuned by eye on the renders; none is
 // a target.
 import { defineEffect } from '../../../spec/src/dsl';
@@ -17,10 +17,10 @@ import type { Emitter, Gradient } from '../../../spec/src/fxir';
 /** taxonomy/element.yaml ice ramp (#0c2438 #2a6f9c #5ec4e6 #b5ebf7 #f2fcff) as a cool cast on snow: the flake body a
  * near-white with a faint cool tint, a small soft fleck with no rim: bright on a dark ground, a faint grey-blue fleck
  * on a light one (the texture's slightly darker core), never a blue disc or grey ash. The far sheet and gust streaks a step cooler and deeper. */
-const FLAKE = '#a4b6c9';
-const FAR = '#7c96b0';
+const FLAKE = '#a3bfd8';
+const FAR = '#718ca7';
 const GUST = '#6e88a4';
-const NEAR = '#7a8c9e';
+const NEAR = '#99afc7';
 const FLAKE_TEX = { file: 'textures/procedural/snow_flake.png' } as const;
 const SOFT_TEX = { file: 'textures/procedural/snow_flake_soft.png' } as const;
 
@@ -28,9 +28,9 @@ const INTRO = 0.6;
 const LOOP_END = 4.6;
 const END = 5.2;
 /** Fall with a light wind to the right (m/s). */
-const FALL: [number, number, number] = [0.22, -0.75, 0];
+const FALL: [number, number, number] = [0.1, -0.5, 0];
 /** Slow sway: a low-frequency noise field pushes the flakes side to side. */
-const SWAY = { strength: 0.35, frequency: 0.6, scrollSpeed: 0.3, octaves: 2 as const };
+const SWAY = { strength: 0.46, frequency: 0.6, scrollSpeed: 0.3, octaves: 2 as const };
 /** Gust times inside the 4 s loop period (s from the loop start). */
 const GUSTS = [0.2, 2.3];
 
@@ -60,37 +60,37 @@ const gustBursts = (scale: number) => GUSTS.flatMap((t) => GUST_RAMP.map((n, i) 
 const emitters: Emitter[] = [
   // Far sheet: fine faint flakes across the whole frame, behind the action.
   ...both({
-    id: 'far', anchor: 'source', loop: true, rate: 120, bursts: [], maxParticles: 700,
-    lifetime: [3.5, 5.5], speed: [0, 0.05], size: [0.03, 0.04],
+    id: 'far', anchor: 'source', loop: true, rate: 94, bursts: [], maxParticles: 700,
+    lifetime: [3.5, 5.5], speed: [0, 0.05], size: [0.022, 0.038],
     shape: { type: 'circle', radius: 4.2 }, space: 'world', velocity: FALL, noise: SWAY,
     colorOverLifetime: fadeLine(FAR, 0.8),
     render: { mode: 'stretched', stretch: 0.03, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
-  }, 480),
+  }, 350),
   // Mid volume: the body of the snowfall, clump flakes tumbling through the space around the target.
   ...both({
-    id: 'mid', anchor: 'source', loop: true, rate: 240, bursts: [], maxParticles: 1500,
-    lifetime: [3.5, 5.5], speed: [0, 0.08], size: [0.1, 0.14], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 3.8 }, space: 'world', velocity: [0.2, -0.6, 0], noise: SWAY,
-    colorOverLifetime: fadeLine(FLAKE, 0.88),
+    id: 'mid', anchor: 'source', loop: true, rate: 136, bursts: [], maxParticles: 1500,
+    lifetime: [3.5, 5.5], speed: [0, 0.08], size: [0.042, 0.106], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 3.8 }, space: 'world', velocity: [0.27, -0.75, 0], noise: SWAY,
+    colorOverLifetime: fadeLine(FLAKE, 0.84),
     render: { mode: 'billboard', texture: FLAKE_TEX, blend: 'alpha', intensity: 1 },
-  }, 480),
+  }, 380),
   // Gusts: thin streaks of flakes blown to the right, twice per loop, building and dying over a few frames.
   {
-    id: 'gust', phase: 'loop', anchor: 'source', loop: true, rate: 0, bursts: gustBursts(1.2), maxParticles: 500,
+    id: 'gust', phase: 'loop', anchor: 'source', loop: true, rate: 0, bursts: gustBursts(.9), maxParticles: 500,
     lifetime: [1.0, 1.6], speed: [0, 0.1], size: [0.035, 0.05], rotation: [0, 360],
     shape: { type: 'circle', radius: 3.6 }, space: 'world', velocity: [1.8, -0.9, 0],
     noise: { strength: 0.6, frequency: 0.8, scrollSpeed: 0.8, octaves: 2 },
     colorOverLifetime: fadeLine(GUST, 0.6),
-    render: { mode: 'stretched', stretch: 0.12, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+    render: { mode: 'stretched', stretch: 0.068, texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   // Near: a few big out-of-focus flakes falling faster past the camera (parallax), faint so they never hide the view.
   ...both({
-    id: 'near', anchor: 'source', loop: true, rate: 24, bursts: [], maxParticles: 120,
-    lifetime: [2.4, 3.4], speed: [0, 0.1], size: [0.45, 0.7], rotation: [0, 360],
-    shape: { type: 'sphere', radius: 4.6 }, space: 'world', velocity: [0.4, -1.3, 0], noise: SWAY,
-    colorOverLifetime: fadeLine(NEAR, 0.14),
+    id: 'near', anchor: 'source', loop: true, rate: 14, bursts: [], maxParticles: 120,
+    lifetime: [2.4, 3.4], speed: [0, 0.1], size: [0.23, 0.44], rotation: [0, 360],
+    shape: { type: 'sphere', radius: 4.6 }, space: 'world', velocity: [0.48, -1.35, 0], noise: SWAY,
+    colorOverLifetime: fadeLine(NEAR, 0.26),
     render: { mode: 'billboard', texture: SOFT_TEX, blend: 'alpha', intensity: 1, order: 1 },
-  }, 45),
+  }, 32),
 ];
 
 export default defineEffect({

@@ -88,3 +88,51 @@ aliases:
       ja: [地震]
     variant: ground_slam/quake
     unverified: true
+  - terms:
+      ru: [солнечная вспышка]
+      en: [solar flare]
+    variant: nova/solar_flare
+    element: fire
+    unverified: true
+  - terms:
+      ru: [разлом времени]
+      en: [time fracture]
+    variant: nova/time_fracture
+    element: arcane
+    unverified: true
+  - terms:
+      ru: [цветущий лотос]
+      en: [lotus bloom]
+    variant: aoe/lotus
+    element: nature
+    unverified: true
+  - terms:
+      ru: [затмение]
+      en: [eclipse]
+    variant: sky_strike/eclipse
+    element: dark
+    unverified: true
+  - terms:
+      ru: [ледяной хребет]
+      en: [crystal spine]
+    variant: line_wave/crystal_spine
+    element: ice
+    unverified: true
+  - terms:
+      ru: [огненный вихрь]
+      en: [fire whirl]
+    variant: vortex/fire_whirl
+    element: fire
+    unverified: true
+  - terms:
+      ru: [золотые крылья]
+      en: [golden wings]
+    variant: aura/wings
+    element: holy
+    unverified: true
+  - terms:
+      ru: [огненный шторм]
+      en: [fire storm]
+    variant: aoe/firestorm
+    element: fire
+    unverified: true

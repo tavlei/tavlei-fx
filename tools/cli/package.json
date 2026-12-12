@@ -6,7 +6,7 @@
   "license": "MIT",
   "bin": { "tavlei-fx": "bin/tavlei-fx.mjs" },
   "scripts": {
-    "test": "vitest run"
+    "test": "vitest run --maxWorkers=1"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

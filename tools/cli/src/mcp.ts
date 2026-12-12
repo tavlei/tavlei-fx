@@ -15,7 +15,7 @@ export function createServer(core: Core = loadCore()): McpServer {
     'find_effect',
     {
       description:
-        'Search the tavlei-fx game VFX catalog by a plain phrase (English, Russian, Chinese, Japanese). Call this before writing your own particle system: if a hit fits, use it. Example: "ice nova around the player". Returns ranked hits (id, element, style, intensity); empty hits come with didYouMean.',
+        'Search the tavlei-fx game VFX catalog by a plain phrase (English, Russian, Chinese, Japanese) or an exact role/variant[:element] ID. Call this before writing your own particle system: if a hit fits, use it. Example: "ice nova around the player". Returns ranked hits (id, element, style, intensity); empty hits come with didYouMean.',
       inputSchema: {
         phrase: z.string().describe('what the effect is or does, e.g. "fireball"'),
         style: z.string().optional().describe('art style filter, e.g. "toon"'),
@@ -32,7 +32,7 @@ export function createServer(core: Core = loadCore()): McpServer {
     'show_effect',
     {
       description:
-        'Show one catalog effect: its element/style/intensity variants and authored effect files. Use after find_effect to check it exists before relying on it. Example id: "projectile/orb" or the short form "projectile/orb:fire". Unknown id returns an error with didYouMean.',
+        'Show playable element/style pairs in variants, ranked intensities in cells, and source files in authored. A playable variant may have no catalog cell. Use after find_effect to check it exists before relying on it. Example id: "projectile/orb" or the short form "projectile/orb:fire". Unknown id returns an error with didYouMean.',
       inputSchema: { id: z.string().describe('role/variant, optionally :element, e.g. "projectile/orb:fire"') },
     },
     async ({ id }) => {

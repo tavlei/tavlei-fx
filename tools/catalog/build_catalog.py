@@ -359,6 +359,16 @@ ROLE_ELEMENTS: dict[str, list[str]] = {
     "smoke_cloud": ["neutral", "earth", "poison", "fire"], "splash": ["water", "poison", "blood"],
     "screen": ["neutral", "ice", "fire", "blood"],
 }
+# Toon-only spell studies. Do not infer an unplanned realistic version from the role.
+SPELL_STUDIES = {
+    ("nova", "solar_flare"): "fire",
+    ("nova", "time_fracture"): "arcane",
+    ("aoe", "lotus"): "nature",
+    ("sky_strike", "eclipse"): "dark",
+    ("line_wave", "crystal_spine"): "ice",
+    ("vortex", "fire_whirl"): "fire",
+}
+
 VARIANT_ELEMENTS: dict[tuple[str, str], list[str]] = {
     ("impact", "magic"): ["arcane", "fire", "ice", "lightning", "holy", "dark"],
     ("impact", "critical"): ["neutral"], ("impact", "parry"): ["physical"], ("impact", "block"): ["physical"],
@@ -625,6 +635,9 @@ def generated_specs(tax: dict) -> list[tuple[str, str, str, str, str]]:
                         specs.append((role, sid, s["element"], style, ROLE_INTENSITY["status"]))
             continue
         for v in variants_of(tax, role):
+            if (role, v) in SPELL_STUDIES:
+                specs.append((role, v, SPELL_STUDIES[role, v], "toon", "damage"))
+                continue
             two = LAUNCH_IDS.get((role, v))
             elems = two[0] if two else VARIANT_ELEMENTS.get((role, v), ROLE_ELEMENTS.get(role, ["neutral"]))
             intensity = (two[1] if two else None) or VARIANT_INTENSITY.get((role, v), ROLE_INTENSITY[role])

@@ -58,10 +58,10 @@ const meshRender = (mesh: NonNullable<Emitter['render']['mesh']>) => ({
   mode: 'mesh' as const, mesh, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1, cull: 'none' as const,
 });
 /** Arrowhead standing over the spot, pointing down at it: a four-segment crescent whose outer edge is `top` m above the
- * spot and whose point is `top - len` m above it, `wide` m across; turned upright (+X to +Y) to face the camera. */
-const arrow = (top: number, len: number, wide: number) => ({
+ * spot and whose point is `top - len` m above it, spanning `arc` degrees; turned upright (+X to +Y) to face the camera. */
+const arrow = (top: number, len: number, arc: number) => ({
   textureSheet: FLAT, rotation3d: [90, 90, 0] as [number, number, number],
-  render: meshRender({ procedural: 'crescent', radius: top, width: len, arc: (2 * Math.asin(wide / 2 / top) * 180) / Math.PI, segments: 4 }),
+  render: meshRender({ procedural: 'crescent', radius: top, width: len, arc, segments: 4 }),
 });
 /** Flat ring around the spot. */
 const ring = (inner: number, outer: number) => ({ textureSheet: FLAT, render: meshRender({ procedural: 'ring', inner, outer, segments: 48 }) });
@@ -77,11 +77,13 @@ const persist = (d: Piece): Emitter => ({
 const flashing = (base: string, flash: string, a: number, b: number, alpha = 1): Gradient =>
   bandsAt([[0, base, alpha], [F(a), flash, alpha], [F(b), base, alpha]]);
 
-/** Arrowheads bottom to top: outer edge height, length, width, when the running light reaches it (frame). */
+/** Arrowheads bottom to top: outer edge height, length, arcs (outline, fill, shine), when the running light reaches it (frame). */
+// Each arc is 2 * asin(width / (2 * radius)) in degrees. Store the angles directly
+// so the mesh parameters are identical across runtimes.
 const ARROWS = [
-  { top: 0.8, len: 0.4, wide: 0.56, at: 4.6 },
-  { top: 1.22, len: 0.33, wide: 0.44, at: 3.7 },
-  { top: 1.58, len: 0.27, wide: 0.33, at: 2.8 },
+  { top: 0.8, len: 0.4, outline: 47.230349423666745, fill: 40.97463022944533, shine: 20.9513633927798, at: 4.6 }, // 0.56 m wide
+  { top: 1.22, len: 0.33, outline: 25.436638593724958, fill: 20.777715630939227, shine: 10.607640116510366, at: 3.7 }, // 0.44 m wide
+  { top: 1.58, len: 0.27, outline: 15.810865110253529, fill: 11.988698604441819, shine: 6.1021116577323316, at: 2.8 }, // 0.33 m wide
 ];
 const PAD = 0.045;
 /** Upper arrowheads are a step darker per level (the one nearest the spot holds the highest value). */
@@ -98,15 +100,15 @@ const PIECES: Piece[] = [
   ...ARROWS.flatMap((a, i): Piece[] => [
     {
       id: `arrow_ink${i}`, curve: STACK, colour: (c) => bandsAt([[0, c.ink, 1]]),
-      em: { size: 1, ...arrow(a.top + PAD, a.len + 2.2 * PAD, a.wide + 2.6 * PAD) },
+      em: { size: 1, ...arrow(a.top + PAD, a.len + 2.2 * PAD, a.outline) },
     },
     {
       id: `arrow${i}`, curve: STACK, colour: (c) => flashing(i === 0 ? c.body : dim(c.body, c.ink, i), c.hi, a.at, a.at + 0.9),
-      em: { size: 1, ...arrow(a.top, a.len, a.wide) },
+      em: { size: 1, ...arrow(a.top, a.len, a.fill) },
     },
     {
       id: `arrow_core${i}`, curve: STACK, colour: (c) => flashing(i === 0 ? c.hi : dim(c.hi, c.body, i), c.core, a.at, a.at + 0.9),
-      em: { size: 1, ...arrow(a.top - 0.03, a.len * 0.42, a.wide * 0.5) },
+      em: { size: 1, ...arrow(a.top - 0.03, a.len * 0.42, a.shine) },
     },
   ]),
 ];

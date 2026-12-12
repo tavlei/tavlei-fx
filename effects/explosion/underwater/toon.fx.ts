@@ -9,6 +9,7 @@
 // behind it; all layers are alpha-blended flat bands, the only additive layer a low glow. Numbers are art, tuned by eye
 // on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
+import { fan } from '../../../spec/src/fan';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -58,13 +59,6 @@ const CROWN_TIERS = [0.3, 0.55, 0.8, 1];
 const CROWN_UP = 3.7;
 const CROWN_OUT = 2.3;
 
-/** Flat fan: `n` copies of an emitter thrown along their own horizontal direction (a ring flat on the surface). */
-const fan = (e: Emitter, n: number, v: number, turn = 0): Emitter[] =>
-  Array.from({ length: n }, (_, i) => {
-    const a = ((i + turn) / n) * Math.PI * 2;
-    const [vx, vy, vz] = e.velocity ?? [0, 0, 0];
-    return { ...e, id: `${e.id}_${i}`, velocity: [vx + Math.cos(a) * v, vy, vz + Math.sin(a) * v] as [number, number, number] };
-  });
 
 /** Bubble: one big bubble swelling up out of the water, wobbling (squash), overshooting, popping at its death. It
  * rises on a fixed path (no randomness), so its rim, body, cap and glint bands move as one; its death fires the burst. */

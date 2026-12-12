@@ -193,3 +193,18 @@ describe('suggest ("Did you mean")', () => {
     expect(suggest(index, 'zzzzzzzzzzzzzzzz')).toEqual([]);
   });
 });
+
+it.each([
+  ['солнечная вспышка', 'solar flare', 'nova/solar_flare', 'fire'],
+  ['разлом времени', 'time fracture', 'nova/time_fracture', 'arcane'],
+  ['цветущий лотос', 'lotus bloom', 'aoe/lotus', 'nature'],
+  ['затмение', 'eclipse', 'sky_strike/eclipse', 'dark'],
+  ['ледяной хребет', 'crystal spine', 'line_wave/crystal_spine', 'ice'],
+  ['огненный вихрь', 'fire whirl', 'vortex/fire_whirl', 'fire'],
+  ['золотые крылья', 'golden wings', 'aura/wings', 'holy'],
+  ['огненный шторм', 'fire storm', 'aoe/firestorm', 'fire'],
+])('resolves %s and %s as the first hit', (ru, en, id, element) => {
+  for (const phrase of [ru, en]) {
+    expect(searchEffects(index, phrase)[0]).toMatchObject({ id, element, style: 'toon' });
+  }
+});

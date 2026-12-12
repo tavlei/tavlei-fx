@@ -1,7 +1,7 @@
 // environment_loop/fireflies, realistic (nature; idle): fireflies over a dusk meadow. Fourteen insects drift in slow flight
 // round the placement point, each with its own rhythm: a dim yellow-green glow, a short bright flash, a dark gap,
 // another flash, then gone. Each firefly is a small hot lantern (alpha) on a dark olive body (reads on a light ground)
-// with a tight additive glow round it. The flashes are staggered, then once per loop six fireflies flash together
+// with a soft amber-green glow round it. The flashes are staggered, then once per loop six fireflies flash together
 // (the synchronised peak) and the meadow goes quiet for a beat. Faint pollen drifts
 // under them. A faint yellow-green light breathes with the flashes. Idle tier: small, soft, low saturation.
 // Loop: every firefly is scripted, not random. A hidden seed particle carries it to its own start point, and its flight
@@ -16,8 +16,8 @@ const g = (...keys: [t: number, color: string, a: number][]): Gradient => keys.m
 /** taxonomy/element.yaml nature ramp, dark to light: #0c2810 #2a6a22 #5ab83a #b4e68a #f0ffd8. Firefly light is a
  * yellow-green bioluminescence: dim glow in the ramp's mid, the flash toward its pale end with a warmer yellow. */
 const DIM = '#5a8a22';
-const LIT = '#b0d23c';
-const HOT = '#e8f25a';
+const LIT = '#c3d84a';
+const HOT = '#fff8a0';
 const BODY = '#2c3818';
 
 const INTRO = 0.5;
@@ -30,9 +30,11 @@ const SYNC = 2.26;
 
 /** Seconds the hidden seed flies to carry a firefly to its start point. */
 const SEED_S = 0.1;
+// Centre triggers between 60 Hz simulation ticks so rounding at a wrap cannot shift a flash by a step.
+const trigger = (seconds: number) => (Math.floor(seconds * 60 + 1e-6) + .5) / 60;
 
 /** One scripted firefly: seed time in the loop, start offset from the placement point, drift (m/s), gravity (m/s²,
- * + sinks), flash times (loop time; may run past the period end). Life ends 0.35 s after its last flash. */
+ * + sinks), flash times (loop time; may run past the period end). Life ends 0.4 s after its last flash. */
 type Fly = { t: number; at: Vec3; v: Vec3; grav: number; flashes: number[] };
 const FLIES: Fly[] = [
   { t: 0.05, at: [-0.85, -0.6, 0.2], v: [0.1, 0.06, 0], grav: -0.02, flashes: [0.99, SYNC] },
@@ -86,9 +88,9 @@ function clip(k: [number, number][], from: number): [t: number, l: number][] {
 }
 
 const shade = (l: number) => (l >= 0.8 ? HOT : l >= 0.45 ? LIT : DIM);
-const coreGrad = (p: [number, number][]): Gradient => g(...p.map(([t, l]): [number, string, number] => [t, shade(l), l <= 0 ? 0 : Math.min(1, 0.3 + 0.85 * l)]));
+const coreGrad = (p: [number, number][]): Gradient => g(...p.map(([t, l]): [number, string, number] => [t, shade(l), l <= 0 ? 0 : Math.min(1, 0.4 + 0.9 * l)]));
 /** The glow's light holds no blue, so it tints a pale sky as far out as it brightens a dark one. */
-const haloGrad = (p: [number, number][]): Gradient => g(...p.map(([t, l]): [number, string, number] => [t, l >= 0.8 ? '#d6ee14' : l >= 0.45 ? '#a6c80c' : '#5a8a06', 0.26 * l * l]));
+const haloGrad = (p: [number, number][]): Gradient => g(...p.map(([t, l]): [number, string, number] => [t, l >= 0.8 ? '#d6ee14' : l >= 0.45 ? '#a6c80c' : '#5a8a06', 0.44 * l * l]));
 const bodyGrad = (L: number, from: number): Gradient =>
   g(...clip([[0, 0], [0.25, 0.95], [L - 0.25, 0.95], [L, 0]], from).map(([t, a]): [number, string, number] => [t, BODY, a]));
 
@@ -102,8 +104,8 @@ function fly(id: string, f: Fly, phase: PhaseName, loop: boolean, seedAt: number
   const life = L - age;
   const keys = clip(levelKeys(f), age);
   const pos: Vec3 = [
-    f.at[0] + f.v[0] * age,
-    f.at[1] + f.v[1] * age - 0.5 * f.grav * age * age,
+    1.22 * f.at[0] + f.v[0] * age,
+    1.14 * f.at[1] + .1 + f.v[1] * age - 0.5 * f.grav * age * age,
     f.at[2] + f.v[2] * age,
   ];
   const v: Vec3 = [f.v[0], f.v[1] - f.grav * age, f.v[2]];
@@ -112,11 +114,11 @@ function fly(id: string, f: Fly, phase: PhaseName, loop: boolean, seedAt: number
     lifetime: life, speed: 0, size, shape: { type: 'point' }, space: 'world', velocity: v, gravity: f.grav,
     colorOverLifetime, render,
   });
-  const body = sub('body', 0.17, bodyGrad(L, age), { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 });
-  const glow = sub('glow', 0.24, haloGrad(keys), { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 });
-  const core = sub('core', 0.07, coreGrad(keys), { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.3, order: 2 });
+  const body = sub('body', 0.23, bodyGrad(L, age), { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 });
+  const glow = sub('glow', 0.33, haloGrad(keys), { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 1 });
+  const core = sub('core', 0.106, coreGrad(keys), { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.55, order: 2 });
   const seed: Emitter = {
-    id, phase, anchor: 'source', loop, maxParticles: 2, rate: 0, bursts: [{ time: seedAt, count: 1 }],
+    id, phase, anchor: 'source', loop, maxParticles: 2, rate: 0, bursts: [{ time: trigger(seedAt), count: 1 }],
     lifetime: SEED_S, speed: 0, size: 0.01, shape: { type: 'point' }, space: 'world',
     velocity: [pos[0] / SEED_S, pos[1] / SEED_S, pos[2] / SEED_S],
     colorOverLifetime: g([0, '#000000', 0], [1, '#000000', 0]),
@@ -147,13 +149,13 @@ const steady = (e: Emitter): Emitter[] => [
 
 // Pollen: tiny pale motes drifting and slowly sinking, catching the light (faint: the fireflies are the subject).
 const spores: Emitter = {
-  id: 'spores', phase: 'loop', anchor: 'source', loop: true, maxParticles: 24, rate: 4, bursts: [],
-  lifetime: [4.5, 5.5], speed: [0.02, 0.08], size: [0.012, 0.018], rotation: [0, 360], shape: { type: 'sphere', radius: 1.1 },
+  id: 'spores', phase: 'loop', anchor: 'source', loop: true, maxParticles: 10, rate: 2, bursts: [],
+  lifetime: [2.4, 3.2], speed: [0.02, 0.08], size: [0.012, 0.016], rotation: [0, 360], shape: { type: 'sphere', radius: 1.1 },
   space: 'world', velocity: [0.08, -0.04, 0], noise: { strength: 0.12, frequency: 0.8, scrollSpeed: 0.2, octaves: 2 },
   colorOverLifetime: g([0, '#8c9c66', 0], [0.15, '#8c9c66', 0.4], [0.8, '#76885a', 0.32], [1, '#76885a', 0]),
   render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
 };
-const sporesPre: Emitter = { ...spores, id: 'spores_pre', phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0, count: 16 }], lifetime: [1, 2.3], colorOverLifetime: g([0, '#8c9c66', 0.36], [0.8, '#76885a', 0.32], [1, '#76885a', 0]) };
+const sporesPre: Emitter = { ...spores, id: 'spores_pre', phase: 'intro', loop: false, rate: 0, bursts: [{ time: 0, count: 6 }], lifetime: [1, 2.3], colorOverLifetime: g([0, '#8c9c66', 0.36], [0.8, '#76885a', 0.32], [1, '#76885a', 0]) };
 
 const emitters: Emitter[] = [sporesPre, ...steady(spores), ...swarm];
 

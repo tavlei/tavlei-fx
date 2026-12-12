@@ -147,15 +147,15 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
   ...GLYPH_ELEMENTS.flatMap((el): Omit<Emitter, 'colorOverLifetime'>[] => [
     {
       // Etch-in: the glyph burns itself in out of the noise (dissolve runs backwards), handing over to the hold copy.
-      id: `rune_in_${el}`, phase: 'anticipation', ...at, ...once(0.08), lifetime: 1.0, size: 1.95, rotation: 23,
-      sizeOverLifetime: [[0, 0.9], [1, 1]], textureSheet: { ...RUNE_SHEET, startFrame: 31 }, render: flat(RUNE, 'additive', -1, `rune_in_${el}`, 1.2),
+      id: `rune_in_${el}`, phase: 'anticipation', ...at, ...once(0.08), lifetime: 1.0, size: 2.35, rotation: 23,
+      sizeOverLifetime: [[0, 0.9], [1, 1]], textureSheet: { ...RUNE_SHEET, startFrame: 31 }, render: flat(RUNE, 'alpha', -1, `rune_in_${el}`, 1.2),
     },
     {
       // The glyph: holds, breathes, burns through in large dark gaps that wander (erosion grows with age), so only a
       // few hot knots and broken arcs remain; fades and burns out.
-      id: `rune_inner_${el}`, phase: 'anticipation', ...at, ...once(0.72), lifetime: OUT - 0.72 + 0.5, size: 1.95, rotation: 23,
+      id: `rune_inner_${el}`, phase: 'anticipation', ...at, ...once(0.72), lifetime: OUT - 0.72 + 0.5, size: 2.35, rotation: 23,
       sizeOverLifetime: [[0, 1], [0.85, 1], [1, 0.92]], textureSheet: { ...RUNE_SHEET, startFrame: 31 },
-      render: flat(RUNE, 'additive', -1, `rune_${el}`, 1.2),
+      render: flat(RUNE, 'alpha', -1, `rune_${el}`, 1.2),
     },
   ]),
   // ---- smoke and dust (behind the flames) ----
@@ -250,8 +250,8 @@ const colorOf = (id: string): Gradient => ELEMENTS.fire![id] ?? COLORS[id] ?? no
 /** Clip brightness -> glyph light: the clip's filled disc (luma ~0.4) sinks to a dim ember/moss glow, its lines (~0.8)
  * burn mid-bright, the densest knots and the centre go near white. Muted (defensive). */
 const GLYPH_RAMP: Record<string, Gradient> = {
-  fire: g([0, '#000000', 1], [0.4, '#0a0201', 1], [0.6, '#2a0a04', 1], [0.78, '#5a1c08', 1], [0.88, '#8a3812', 1], [0.95, '#b8561e', 1], [1, '#e0884a', 1]),
-  nature: g([0, '#000000', 1], [0.4, '#020602', 1], [0.6, '#0a220c', 1], [0.78, '#1e4a1a', 1], [0.88, '#3e7430', 1], [0.95, '#5e9c44', 1], [1, '#94c872', 1]),
+  fire: g([0, '#000000', 0], [0.4, '#0a0201', 0.02], [0.6, '#2a0a04', 0.22], [0.72, '#5a1c08', 0.62], [0.8, '#8a3812', 1], [0.87, '#b8561e', 1], [0.95, '#e0884a', 1]),
+  nature: g([0, '#000000', 0], [0.4, '#020602', 0.02], [0.6, '#0a220c', 0.22], [0.72, '#1e4a1a', 0.62], [0.8, '#3e7430', 1], [0.87, '#5e9c44', 1], [0.95, '#94c872', 1]),
 };
 /** The glyph material: lines wobble (uv distortion), then a noise erosion eats into them (threshold `from` -> `to` over
  * age) with a soft burnt edge, so the rings break and burn unevenly. */
@@ -259,7 +259,7 @@ const glyphMaterial = (el: string, from: number, to: number) => ({ nodes: [
   { node: 'flipbook' as const, blend: true }, { node: 'distortion' as const, strength: 0.022, scale: 2.4, scroll: [0.02, -0.03] as [number, number] },
   { node: 'noise' as const, scale: 1.0, scroll: [0.06, 0.04] as [number, number], octaves: 2 as const, seed: 11 },
   { node: 'ramp' as const, input: 'luma' as const, gradient: GLYPH_RAMP[el]! },
-  { node: 'dissolve' as const, from, to, edge: 0.3, edgeColor: '#000000' }, { node: 'soft' as const, distance: 0.1 },
+  { node: 'dissolve' as const, from, to, edge: 0.07, edgeColor: '#000000' }, { node: 'soft' as const, distance: 0.1 },
 ] });
 
 /** Flame clip brightness -> flame colour: blackbody (fire) or pale green-white (nature); the faint edges stay warm or
@@ -289,7 +289,7 @@ export default defineEffect({
   defaultElement: 'fire',
   elements: Object.fromEntries(Object.entries(ELEMENTS).map(([k, v]) => [k, { gradients: v }])),
   materials: {
-    ...Object.fromEntries(GLYPH_ELEMENTS.flatMap((el) => [[`rune_in_${el}`, glyphMaterial(el, 0.95, 0.42)], [`rune_${el}`, glyphMaterial(el, 0.42, 0.56)]])),
+    ...Object.fromEntries(GLYPH_ELEMENTS.flatMap((el) => [[`rune_in_${el}`, glyphMaterial(el, 0.68, 0.16)], [`rune_${el}`, glyphMaterial(el, 0.16, 0.35)]])),
     veins: { nodes: [{ node: 'distortion', strength: 0.01, scale: 1.4, scroll: [0.01, 0.015] }, { node: 'ramp', input: 'luma', gradient: 'element' }] },
     ...Object.fromEntries(GLYPH_ELEMENTS.map((el) => [`flame_${el}`, { nodes: [{ node: 'flipbook', blend: true }, { node: 'distortion', strength: 0.03, scale: 3.5, scroll: [0, -0.4] }, { node: 'ramp', input: 'luma', gradient: FLAME_RAMP[el]! }, { node: 'soft', distance: 0.15 }] }])),
     soot: { nodes: [{ node: 'flipbook', blend: true }, { node: 'ramp', input: 'luma', gradient: SOOT }, { node: 'soft', distance: 0.3 }] },
