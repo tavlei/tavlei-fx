@@ -134,8 +134,8 @@
       "phase": "loop",
       "rate": 0.452828125,
       "render": {
-        "blend": "additive",
-        "intensity": 1.3,
+        "blend": "alpha",
+        "intensity": 1.15,
         "material": "clip",
         "mode": "billboard",
         "texture": {
@@ -277,8 +277,8 @@
       "phase": "outro",
       "rate": 0,
       "render": {
-        "blend": "additive",
-        "intensity": 1.8,
+        "blend": "alpha",
+        "intensity": 1,
         "mode": "billboard",
         "texture": "ring"
       },
