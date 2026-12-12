@@ -57,6 +57,9 @@ describe('MCP server', () => {
           const res = await c.callTool({ name: 'show_combo', arguments: { selection } });
           const data = json(res);
           expect(res.structuredContent).toEqual(data);
+          const calls = [...String(data.source).matchAll(/fx\.(?:loop|play)\('([^']+)'.*?style: '([^']+)'/g)];
+          const keys = calls.map(([, id, style]) => id!.split(':')[0] + '/' + style);
+          expect(data.registryKeys).toEqual([...new Set(keys)].sort());
           expect(data.layers).toEqual(layers.filter((_: string, n: number) => bits[n] === '1'));
           expect(data.preset).toBe(bits.includes('0') ? selection : '?show=' + key);
           expect(data.source).toContain('at = [' + data.origin.join(', ') + ']');

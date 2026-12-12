@@ -108,6 +108,10 @@ test('shared URLs and offline queries preserve every nonempty selection', () => 
       assert.equal(command, 'npm run arena:starter -- "' + prompt.match(/"(\?show=[^"]+)"/)[1] + '" ../' + key + suffix + '-demo');
       const selection = parseCombo(prompt.match(/"(\?show=[^"]+)"/)[1]);
       assert.ok(prompt.includes('--textures "' + prompt.match(/"(\?show=[^"]+)"/)[1] + '"'));
+      assert.ok(prompt.includes('--registry effects.json "' + args.selection + '"'));
+      assert.ok(prompt.includes('--vite fx-textures.mjs "' + args.selection + '"'));
+      assert.ok(prompt.includes('playCombo(fx, at)'));
+      assert.ok(prompt.includes('fx.update(dt) once per frame'));
       assert.equal(selection.key, key);
       assert.equal(selection.mask ?? '1'.repeat(n), bits);
       assert.equal(prompt.includes('returned stop function'), selection.layers.some(layer => layer.handle));

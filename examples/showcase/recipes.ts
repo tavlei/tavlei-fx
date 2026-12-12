@@ -74,6 +74,17 @@ export function layerMask(shot: string, bits?: string | null) {
   return bits?.length === count && /^[01]+$/.test(bits) && bits.includes('1') ? bits : '1'.repeat(count);
 }
 
+const frameInstructions = 'Run fx.update(dt) once per frame with dt in seconds, including during fade-out. Reuse any existing update call. Verify playback, replay and texture loading in the browser.';
+
+function registryInstructions(input: string) {
+  return [
+    'Keep an existing full registry. For a selective registry, merge the exported definitions into the game registry without losing other effects or impacts.',
+    'Run from the checkout with new output paths in the game. For Vite, add the generated plugin only if texture serving is missing. Include all required selections in both commands.',
+    'npm run --silent arena:combo -- --registry effects.json "' + input + '"',
+    'npm run --silent arena:combo -- --vite fx-textures.mjs "' + input + '"',
+  ].join('\n');
+}
+
 // Only use the snippet emitted by the preview or shortcut, never raw URL or search input.
 export function singlePrompt(code: string, effectStyle?: string) {
   return [
@@ -81,12 +92,13 @@ export function singlePrompt(code: string, effectStyle?: string) {
     'Use the local Tavlei FX checkout and skills/tavlei-fx/SKILL.md. Ask for the checkout if missing.',
     'Use the regular web package and its matching textures. Reuse my scene and render loop.',
     effectStyle ? 'From the checkout run npm run --silent arena:combo -- --textures ' + effectStyle + ' for the package-relative PNG paths.' : '',
+    effectStyle ? registryInstructions(effectStyle) : '',
     'Adapt the arena coordinates to my game. Keep gameplay logic unchanged.',
     code.includes('fx.status(enemy,') ? 'Use the target THREE.Object3D as enemy for the three-second burn after impact.' : '',
     code.split('\n')[0],
     code.startsWith('const loop =') ? 'Call loop.stop() when the ability ends.' : '',
-    'Keep updating through the fade. Verify playback, replay and texture loading in the browser.',
-  ].filter(Boolean).join(' ');
+    frameInstructions,
+  ].filter(Boolean).join('\n');
 }
 
 // Never interpolate the page URL or unchecked query values into shell commands.
@@ -111,14 +123,16 @@ export function agentPrompt(shot: string, bits?: string) {
   return [
     'Add the Tavlei FX ' + match[1] + ' combo to my three.js project using exactly these layers — ' + details.join(', ') + '.',
     'If Tavlei FX MCP is connected, call show_combo ' + JSON.stringify({ selection: preset }) +
-      ' and use the returned source and textures. For TypeScript add "language":"ts" to the arguments.',
+      ' and use the returned source and textures. Check registryKeys for required definitions. For TypeScript add "language":"ts" to the arguments.',
     'Otherwise use the Tavlei FX checkout and skills/tavlei-fx/SKILL.md. Ask for the checkout if missing.',
     'From the checkout run these commands to get the module and package-relative PNG paths. For TypeScript replace the final dash in the first command with a new .ts path.',
     'npm run --silent arena:combo -- "' + preset + '" -',
     'npm run --silent arena:combo -- --textures "' + preset + '"',
+    registryInstructions(preset),
+    'Call playCombo(fx, at) once per cast with at set to the world position [x, y, z].',
     'Serve those assets in development and production. Reuse my scene and render loop. Keep gameplay logic unchanged.',
     selected.some(l => l.handle) ? 'Call the returned stop function when the ability ends.' : '',
-    'Keep updating through the fade. Verify playback, replay and texture loading in the browser.',
+    frameInstructions,
   ].filter(Boolean).join('\n');
 }
 

@@ -35,9 +35,11 @@ try {
     await copy.click();
     const text = await page.evaluate(() => window.copied);
     assert.ok(text.includes(snippet.split('\n')[0]), text);
+    assert.ok(text.includes('fx.update(dt) once per frame'));
     assert.equal(text.includes('loop.stop()'), loop);
     assert.doesNotMatch(text, /BADINPUT/);
     const style = snippet.match(/style: '([^']+)'/)[1];
+    assert.ok(text.includes('--registry effects.json "' + id + '/' + style + '"'));
     assert.ok(text.includes('--textures ' + id + '/' + style + ' '), text);
     assert.ok(await copy.evaluate(el => el.getBoundingClientRect().right <= innerWidth && el.offsetHeight < 45));
     await page.getByText('Copy code', { exact: true }).click();

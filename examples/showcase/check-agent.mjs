@@ -1,3 +1,6 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { tmpdir } from 'node:os';
@@ -123,6 +126,14 @@ try {
       assert.ok(text.includes(data.title));
       assert.ok(text.includes('arena:combo -- "' + data.preset + '" -'));
       assert.ok(text.includes('--textures "' + data.preset + '"'));
+      assert.ok(text.includes('--registry effects.json "' + data.preset + '"'));
+      assert.equal(text.includes('returned stop function'), data.loopCount > 0);
+      const dir = mkdtempSync(join(tmpdir(), 'combo-handoff-'));
+      try {
+        const path = join(dir, 'effects.json');
+        execFileSync(process.execPath, ['--import', 'tsx', 'scripts/arena-combo.ts', '--registry', path, data.preset]);
+        assert.deepEqual(Object.keys(JSON.parse(readFileSync(path, 'utf8'))).sort(), data.registryKeys);
+      } finally { rmSync(dir, { recursive: true, force: true }); }
       if (count === 1) {
         assert.match(data.source, /portal\/ground/);
         assert.doesNotMatch(data.source, /black_hole|shockwave/);
