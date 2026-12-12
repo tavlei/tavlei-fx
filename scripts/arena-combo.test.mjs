@@ -1,4 +1,4 @@
-// Run from the checkout with node --import tsx --test scripts/arena-combo.test.mjs
+// Run from the checkout with npm run test:arena. Also included in npm test.
 import { mkdirSync, rmSync, mkdtempSync, writeFileSync, readFileSync, unlinkSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';

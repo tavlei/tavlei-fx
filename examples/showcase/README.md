@@ -73,3 +73,17 @@ Keep calling `fx.update(dt)` through the fade after stopping the loop handles.
 The snippets contain the visual layers only. Firestorm and Tempest offer optional opening
 audio on full presets. Click Sound to enable it and replay. Partial mixes are silent.
 See [audio credits](audio/sources.md).
+
+## Verify combo exports
+
+From the checkout root, run `npm run test:arena` after `npm ci`. The same tests run at the start of `npm test`. They compare the preview calls with the generated module for every nonempty layer selection, including translated positions, impacts and loop cleanup. They also check command generation, starter files and rebuild behavior. These checks use a recording stub and do not render frames.
+
+For browser coverage, use Playwright Chromium and run these commands from the checkout root.
+
+```sh
+npm run arena:offline
+node examples/showcase/check-offline.mjs
+node examples/showcase/check-agent.mjs
+```
+
+The first browser check covers the welcome page, replay and remix controls. The second covers keyboard navigation, copying the starter command and AI prompt, and the clipboard fallback. For a built standalone project, see [the production preview checks](../../README.md#start-a-standalone-threejs-demo).
