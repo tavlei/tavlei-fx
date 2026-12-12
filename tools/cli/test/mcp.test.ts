@@ -22,6 +22,19 @@ describe('MCP server', () => {
     expect(tools.map((t) => t.name).sort()).toEqual(['find_effect', 'list_effects', 'show_effect']);
     for (const t of tools) expect((t.description ?? '').length).toBeLessThan(500);
   });
+  it('find_effect accepts only positive safe integer limits', async () => {
+    const c = await connect();
+    try {
+      const find = (limit: number) => c.callTool({ name: 'find_effect', arguments: { phrase: 'ice nova', limit } });
+      for (const limit of [0.5, 1.5, 0, -1, Number.MAX_SAFE_INTEGER + 1]) {
+        expect((await find(limit)).isError).toBe(true);
+      }
+      expect(json(await find(1)).hits).toHaveLength(1);
+      expect(json(await find(Number.MAX_SAFE_INTEGER)).hits.length).toBeGreaterThan(1);
+    } finally {
+      await c.close();
+    }
+  });
   it('find_effect', async () => {
     const c = await connect();
     const j = json(await c.callTool({ name: 'find_effect', arguments: { phrase: 'fireball', limit: 2 } }));

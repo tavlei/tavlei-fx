@@ -20,17 +20,24 @@ function fail(message: string, didYouMean: string[]): number {
 /** Returns the process exit code. */
 export async function main(argv: string[]): Promise<number> {
   const [cmd, ...rest] = argv;
-  const { values, positionals } = parseArgs({
-    args: rest,
-    allowPositionals: true,
-    options: {
-      style: { type: 'string' },
-      limit: { type: 'string' },
-      role: { type: 'string' },
-      json: { type: 'boolean' },
-    },
-  });
-
+  let values, positionals;
+  try {
+    ({ values, positionals } = parseArgs({
+      args: rest,
+      allowPositionals: true,
+      options: {
+        style: { type: 'string' },
+        limit: { type: 'string' },
+        role: { type: 'string' },
+        json: { type: 'boolean' },
+      },
+    }));
+  } catch (error) {
+    // parseArgs rejects a separate negative argument such as "--limit -1" before numeric validation.
+    if (!(error instanceof Error) || !('code' in error) || !String(error.code).startsWith('ERR_PARSE_ARGS_')) throw error;
+    err(error.message);
+    return 2;
+  }
   if (cmd === 'mcp') {
     await serveStdio();
     return new Promise<number>(() => {}); // runs until stdin closes
@@ -39,19 +46,21 @@ export async function main(argv: string[]): Promise<number> {
     err(USAGE);
     return 2;
   }
-  const core = loadCore();
-
   if (cmd === 'find') {
     const phrase = positionals.join(' ').trim();
     if (!phrase) return (err(USAGE), 2);
     const limit = values.limit === undefined ? undefined : Number(values.limit);
-    if (limit !== undefined && !(limit > 0)) return (err('--limit must be a positive number'), 2);
-    const r = findEffects(core, phrase, { style: values.style, limit });
+    if (limit !== undefined && (!Number.isSafeInteger(limit) || limit <= 0)) {
+      err('--limit must be a positive safe integer');
+      return 2;
+    }
+    const r = findEffects(loadCore(), phrase, { style: values.style, limit });
     if (values.json) out(JSON.stringify(r, null, 2));
     else for (const h of r.hits) out(`${h.id}:${h.element}  ${h.style}/${h.intensity}  score ${h.score}  [${h.matched.join(' ')}]`);
     return r.hits.length ? 0 : fail(values.json ? '' : `No effect matches "${phrase}".`, r.didYouMean);
   }
 
+  const core = loadCore();
   if (cmd === 'show') {
     const id = positionals[0];
     if (!id) return (err(USAGE), 2);
