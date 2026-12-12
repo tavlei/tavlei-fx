@@ -57,6 +57,7 @@ header em { color:#efc37d; font-style:normal }
 .results { font-size:12px; color:#cebda4 }
 .choices { overflow:auto; min-height:0; overscroll-behavior:contain; scrollbar-color:#866c52 transparent; flex:1 }
 .choices button { width:100%; display:flex; justify-content:space-between; align-items:center; gap:5px; background:transparent; border-color:transparent; text-align:left; min-height:36px }
+.choices button:focus-visible { outline:2px solid #ffdb85; outline-offset:-3px }
 .choices small { font-size:11px; color:#d5bb94; text-align:right }
 @media(max-width:850px),(max-height:600px) {
   #catalog { position:fixed; inset:6px auto auto 3vw; height:calc(100dvh - 12px); max-height:610px; overflow:auto }

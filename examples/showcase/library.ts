@@ -44,7 +44,7 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
       <div class="library-head"><strong>Effect library</strong><button class="close" aria-label="Close library">×</button></div>
       <input type="search" aria-label="Search effects" placeholder="Search meteor, wings, fire…">
       <div class="filters"><select aria-label="Category"></select><select aria-label="Style"></select></div>
-      <div class="results" aria-live="polite"></div><div class="choices"></div>
+      <div class="results" aria-live="polite"></div><div class="choices" role="group" aria-label="Results, use arrow keys to browse"></div>
       <div class="variant"><select aria-label="Effect style"></select><select aria-label="Element"></select></div>
       <button class="launch">Play again</button>
     </section>`;
@@ -147,12 +147,44 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
       };
       return b;
     });
-    list.replaceChildren(...combos, ...buttons);
+    const rows = [...combos, ...buttons];
+    rows.forEach((row, i) => { row.tabIndex = i === 0 ? 0 : -1; });
+    list.replaceChildren(...rows);
     list.scrollTop = 0;
     mark();
   }
   search.oninput = render;
-  search.onkeydown = e => { if (e.key === 'Enter') list.querySelector('button')?.click(); };
+  // Keep the variant controls one Tab away, even with the whole library visible.
+  list.addEventListener('focusin', e => {
+    if (!(e.target instanceof HTMLButtonElement)) return;
+    const previous = list.querySelector<HTMLButtonElement>('button[tabindex="0"]');
+    if (previous) previous.tabIndex = -1;
+    e.target.tabIndex = 0;
+  });
+  search.onkeydown = e => {
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const first = list.firstElementChild as HTMLButtonElement | null;
+    if (e.key === 'Enter') first?.click();
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const next = e.key === 'ArrowDown' ? first : list.lastElementChild;
+      if (next instanceof HTMLElement) next.focus();
+    }
+  };
+  list.onkeydown = e => {
+    const row = e.target;
+    if (!(row instanceof HTMLButtonElement) || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    let next: Element | null;
+    switch (e.key) {
+      case 'ArrowUp': next = row.previousElementSibling ?? search; break;
+      case 'ArrowDown': next = row.nextElementSibling; break;
+      case 'Home': next = list.firstElementChild; break;
+      case 'End': next = list.lastElementChild; break;
+      default: return;
+    }
+    e.preventDefault();
+    if (next instanceof HTMLElement) next.focus();
+  };
   role.onchange = style.onchange = render;
   look.onchange = () => {
     if (!current) return;

@@ -40,6 +40,8 @@ From the repository root, after building the web package and installing Playwrig
 ## Effect library
 
 Open Effects to browse the installed registry by name, category, style and element. Pick a row to play it.
+From the search field, press Down or Up to enter the results. Use the arrow keys, Home or End to browse,
+Enter to play, Tab to leave the results and Escape to close the library.
 Replay restarts the selection, Stop clears the temporary preview. The four named presets layer multiple
 effects and use close-up cameras. Drag to return to the manual camera. Examples:
 
