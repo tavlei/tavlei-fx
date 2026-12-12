@@ -78,14 +78,17 @@ See [audio credits](audio/sources.md).
 
 From the checkout root, run `npm run test:arena` after `npm ci`. The same tests run at the start of `npm test`. They compare the preview calls with the generated module for every nonempty layer selection, including translated positions, impacts and loop cleanup. They also check command generation, starter files and rebuild behavior. These checks use a recording stub and do not render frames.
 
-For browser coverage, use Playwright Chromium and run these commands from the checkout root.
+From the checkout root after `npm ci`, install Chromium once and run the offline suite.
 
 ```sh
-npm run arena:offline
-node examples/showcase/check-offline.mjs
-node examples/showcase/check-agent.mjs
+npx playwright install chromium
+npm run test:arena:offline
 ```
 
-The first browser check covers the welcome page, replay and remix controls. The second covers keyboard navigation, copying the starter command and AI prompt, and the clipboard fallback. For a built standalone project, see [the production preview checks](../../README.md#start-a-standalone-threejs-demo).
+This rebuilds the offline files in `out/` and runs the browser checks one at a time. Coverage includes presets and remixes, MCP handoff, clipboard fallback, keyboard and touch controls, reduced motion, invalid links and graphics recovery. The command stops at the first failure. To retry one check against the same build, run the script printed after `Running`, for example `node examples/showcase/check-agent.mjs`.
+
+For hosted links, follow the showcase setup above through dependency installation, then run `node examples/showcase/check-links.mjs` from the checkout root. It starts its own local Vite server.
+
+For a built standalone project, see [the production preview checks](../../README.md#start-a-standalone-threejs-demo).
 
 If the renderer cannot start, the arena offers Retry and selectable text for a starter command and coding agent prompt. Shared combo links preserve the chosen layers. Run `node examples/showcase/check-fallback.mjs` after the offline build to test this path in Chromium with WebGL disabled.
