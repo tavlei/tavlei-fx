@@ -48,6 +48,8 @@ const look = (l: Look, el: 'water' | 'poison'): Record<string, Gradient> => ({
   crown_water: sheet(el === 'water'),
   crown_poison: sheet(el === 'poison'),
   carrier: g([[0, l.body, 0], [1, l.body, 0]]),
+  carrier_late: g([[0, l.body, 0], [1, l.body, 0]]),
+  carrier_drop_late: g([[0, l.body, 0], [1, l.body, 0]]),
   carrier_drop: g([[0, l.body, 0], [1, l.body, 0]]),
   wet_spot: g([[0, l.spot, 0], [0.04, l.spot, 0.5], [0.8, l.spot, 0.45], [1, l.spot, 0]]),
   ripple: g([[0, l.body, 0.75], [0.4, l.body, 0.45], [1, l.body, 0]]),
@@ -70,12 +72,14 @@ const sub = { sub: true, phase: undefined, anchor: 'target' as const, loop: fals
 /** Ground layers run on the impact phase, which spans the three landings, bursting at each one. */
 const hit = { phase: 'impact' as const, anchor: 'target' as const, loop: false, rate: 0 };
 const deathOf = (...ids: string[]) => ids.map((emitter) => ({ trigger: 'death' as const, emitter }));
-const carrier = (id: string, times: number[], subs: string[]): Omit<Emitter, 'colorOverLifetime'> => ({
-  id, phase: 'anticipation', anchor: 'target', loop: false, rate: 0, maxParticles: 3, speed: 0,
-  lifetime: CARRY, size: 0.01, velocity: [0, H / CARRY, 0], bursts: times.map((time) => ({ time: +time.toFixed(3), count: 1 })),
-  shape: { type: 'point' }, space: 'world', subEmitters: deathOf(...subs),
-  render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
-});
+const carrier = (id: string, times: number[], subs: string[]): Omit<Emitter, 'colorOverLifetime'>[] =>
+  (['anticipation', 'impact'] as const).map((phase) => ({
+    id: phase === 'anticipation' ? id : id + '_late', phase, anchor: 'target', loop: false, rate: 0, maxParticles: 3, speed: 0,
+    lifetime: CARRY, size: 0.01, velocity: [0, H / CARRY, 0], bursts: times.filter(t => (t < T0) === (phase === 'anticipation'))
+      .map(t => ({ time: +(phase === 'anticipation' ? t : t - T0).toFixed(3), count: 1 })),
+    shape: { type: 'point' }, space: 'world', subEmitters: deathOf(...subs),
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
+  }));
 /** One burst per landing (plus a delay). */
 const landings = (count: number, delay = 0) => AT.map((time) => ({ time: +(time + delay).toFixed(3), count }));
 const swell: [number, number][] = [[0, 0.15], [0.6, 0.85], [0.9, 1.08], [1, 1]];
@@ -124,8 +128,8 @@ const emitters: Omit<Emitter, 'colorOverLifetime'>[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'vapour', order: -1 },
   },
   // Carriers: invisible, they lift the bead and the drop to the drip height (a sub emitter is born where its carrier dies).
-  carrier('carrier', START, ['bead_rim', 'bead', 'bead_glint']),
-  carrier('carrier_drop', START.map((s, i) => s + HANG[i]!), ['drop_rim', 'drop', 'drop_glint']),
+  ...carrier('carrier', START, ['bead_rim', 'bead', 'bead_glint']),
+  ...carrier('carrier_drop', START.map((s, i) => s + HANG[i]!), ['drop_rim', 'drop', 'drop_glint']),
   // Bead: gathers, swells and sags, then lets go (the drop takes over where it vanishes).
   bead('bead_rim', 0.11, 'alpha'),
   bead('bead', 0.095, 'alpha'),

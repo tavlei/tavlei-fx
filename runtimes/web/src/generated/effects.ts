@@ -1984351,6 +1984351,30 @@ export const effects: Record<string, unknown> = {
               "t": 1
             }
           ],
+          "carrier_drop_late": [
+            {
+              "a": 0,
+              "color": "#62803a",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#62803a",
+              "t": 1
+            }
+          ],
+          "carrier_late": [
+            {
+              "a": 0,
+              "color": "#62803a",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#62803a",
+              "t": 1
+            }
+          ],
           "crown": [
             {
               "a": 0.6,
@@ -1984633,6 +1984657,30 @@ export const effects: Record<string, unknown> = {
             }
           ],
           "carrier_drop": [
+            {
+              "a": 0,
+              "color": "#4f8cc0",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#4f8cc0",
+              "t": 1
+            }
+          ],
+          "carrier_drop_late": [
+            {
+              "a": 0,
+              "color": "#4f8cc0",
+              "t": 0
+            },
+            {
+              "a": 0,
+              "color": "#4f8cc0",
+              "t": 1
+            }
+          ],
+          "carrier_late": [
             {
               "a": 0,
               "color": "#4f8cc0",
@@ -1985117,10 +1985165,6 @@ export const effects: Record<string, unknown> = {
           {
             "count": 1,
             "time": 0.62
-          },
-          {
-            "count": 1,
-            "time": 1.2
           }
         ],
         "colorOverLifetime": [
@@ -1985178,15 +1985222,69 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
+            "time": 0.227
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#4f8cc0",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#4f8cc0",
+            "t": 1
+          }
+        ],
+        "id": "carrier_late",
+        "lifetime": 0.02,
+        "loop": false,
+        "maxParticles": 3,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "soft_circle"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "bead_rim",
+            "trigger": "death"
+          },
+          {
+            "emitter": "bead",
+            "trigger": "death"
+          },
+          {
+            "emitter": "bead_glint",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          0,
+          75,
+          0
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 1,
             "time": 0.4
           },
           {
             "count": 1,
             "time": 0.9
-          },
-          {
-            "count": 1,
-            "time": 1.5
           }
         ],
         "colorOverLifetime": [
@@ -1985206,6 +1985304,64 @@ export const effects: Record<string, unknown> = {
         "loop": false,
         "maxParticles": 3,
         "phase": "anticipation",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "billboard",
+          "texture": "soft_circle"
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 0.01,
+        "space": "world",
+        "speed": 0,
+        "subEmitters": [
+          {
+            "emitter": "drop_rim",
+            "trigger": "death"
+          },
+          {
+            "emitter": "drop",
+            "trigger": "death"
+          },
+          {
+            "emitter": "drop_glint",
+            "trigger": "death"
+          }
+        ],
+        "velocity": [
+          0,
+          75,
+          0
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0.527
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 0,
+            "color": "#4f8cc0",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#4f8cc0",
+            "t": 1
+          }
+        ],
+        "id": "carrier_drop_late",
+        "lifetime": 0.02,
+        "loop": false,
+        "maxParticles": 3,
+        "phase": "impact",
         "rate": 0,
         "render": {
           "blend": "alpha",
@@ -1999788,14 +1999944,14 @@ export const effects: Record<string, unknown> = {
     },
     "phases": [
       {
-        "end": 0.2,
+        "end": 0.35,
         "name": "impact",
         "start": 0
       },
       {
         "end": 0.8,
         "name": "hold",
-        "start": 0.2
+        "start": 0.35
       },
       {
         "end": 1.4,

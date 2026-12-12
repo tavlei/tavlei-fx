@@ -205,14 +205,14 @@
   },
   "phases": [
     {
-      "end": 0.2,
+      "end": 0.35,
       "name": "impact",
       "start": 0
     },
     {
       "end": 0.8,
       "name": "hold",
-      "start": 0.2
+      "start": 0.35
     },
     {
       "end": 1.4,
