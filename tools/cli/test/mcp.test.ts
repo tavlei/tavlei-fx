@@ -30,6 +30,8 @@ describe('MCP server', () => {
     const show = (selection: string) => c.callTool({ name: 'show_combo', arguments: { selection } });
     const portal = json(await show('https://example.invalid/?show=void&layers=010&unused=BADINPUT'));
     expect(portal.layers).toEqual(['Portal']);
+    expect(portal.registryKeys).toEqual(['portal/ground/realistic']);
+    expect(json(await show('?show=meteor&layers=10')).registryKeys).toEqual(['explosion/large/realistic', 'sky_strike/meteor/realistic']);
     expect(portal.textures).toEqual(['assets/textures/flipbooks/k6lite/portal_swirl_violet_s633.png']);
     expect(portal.source).toContain('portal/ground');
     expect(portal.source).not.toMatch(/BADINPUT|black_hole|shockwave|import type/);

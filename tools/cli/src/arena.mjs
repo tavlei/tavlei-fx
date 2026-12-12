@@ -14,13 +14,14 @@ export function showCombo(root, selection, language = 'js') {
   const match = parseCombo(selection);
   if (!match) return;
   const { key, title, layers, mask } = match;
-  const { files } = comboAssets(match, root);
+  const { definitions, files } = comboAssets(match, root);
   return {
     key, title, layers: layers.map(layer => layer.title), language,
     origin: [...layers[0].at],
     loopCount: layers.filter(layer => layer.handle).length,
     preset: '?show=' + key + (mask?.includes('0') ? '&layers=' + mask : ''),
     source: generateCombo(key, mask, language === 'ts'),
+    registryKeys: Object.keys(definitions).sort(),
     textures: [...files].sort().map(file => 'assets/' + file),
   };
 }

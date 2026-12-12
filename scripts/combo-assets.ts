@@ -22,9 +22,9 @@ export function comboAssets({ layers }: NonNullable<ReturnType<typeof parseCombo
 }
 
 let catalogue: Map<string, string> | undefined;
-export function textureSelection(input?: string) {
+export function assetSelection(input?: string) {
   const match = parseCombo(input);
-  if (match) return comboAssets(match).files;
+  if (match) return comboAssets(match);
   if (!input) return;
   // Match a published path exactly, including case on Windows. Never open user input.
   catalogue ??= new Map(globSync('effects/*/*/*.fx.json').map(path => [
@@ -47,5 +47,9 @@ export function textureSelection(input?: string) {
   const files = new Set<string>();
   const def = definition(path, files);
   if (element !== null && !Object.hasOwn(def.elements, element)) return;
-  return files;
+  return { definitions: { [key]: def }, files };
+}
+
+export function textureSelection(input?: string) {
+  return assetSelection(input)?.files;
 }

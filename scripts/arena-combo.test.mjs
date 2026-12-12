@@ -340,3 +340,22 @@ test('TypeScript file exports keep the same executable combo as JS', async t => 
     assert.equal(transformSync(code, { loader: 'ts' }).code, transformSync(generateCombo('void', '010')).code);
   }
 });
+
+test('registry combines selected definitions, including impacts, without overwriting', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'arena-registry-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const file = join(dir, 'effects.json');
+  const run = (...inputs) => spawnSync(process.execPath, ['--import', 'tsx', 'scripts/arena-combo.ts',
+    '--registry', file, ...inputs], { encoding: 'utf8' });
+  const meteor = '?show=meteor&layers=10';
+  assert.notEqual(run(meteor, '../missing').status, 0);
+  assert.throws(() => readFileSync(file), /ENOENT/);
+  const ok = run(meteor, '?fx=aoe%2Fblizzard&style=toon&element=ice', meteor, 'aoe/blizzard/toon');
+  assert.equal(ok.status, 0, ok.stderr);
+  const before = readFileSync(file, 'utf8');
+  const data = JSON.parse(before);
+  assert.deepEqual(Object.keys(data).sort(), ['aoe/blizzard/toon', 'explosion/large/realistic', 'sky_strike/meteor/realistic']);
+  for (const key of Object.keys(data)) assert.deepEqual(data[key], JSON.parse(readFileSync('effects/' + key + '.fx.json', 'utf8')));
+  assert.match(run('Phoenix').stderr, /EEXIST/);
+  assert.equal(readFileSync(file, 'utf8'), before);
+});

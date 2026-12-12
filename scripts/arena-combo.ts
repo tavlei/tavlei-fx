@@ -1,5 +1,5 @@
 import { viteTextures } from './vite-textures';
-import { textureSelection } from './combo-assets';
+import { assetSelection, textureSelection } from './combo-assets';
 import { parseCombo } from './parse-combo';
 import { generateCombo } from './generate-combo';
 import { writeFileSync } from 'node:fs';
@@ -8,16 +8,18 @@ import { combos, recipes } from '../examples/showcase/recipes';
 const [name, output, mask, ...extra] = process.argv.slice(2);
 const match = parseCombo(name, mask);
 
-if (name === '--vite') {
+if (name === '--vite' || name === '--registry') {
+  const definitions: Record<string, unknown> = {};
   const inputs = process.argv.slice(4);
   const files = new Set<string>();
-  if (!output || !inputs.length) throw Error('Expected --vite new-plugin.mjs combo [combo ...]');
+  if (!output || !inputs.length) throw Error('Expected ' + name + ' new-file combo [combo ...]');
   for (const input of inputs) {
-    const selection = textureSelection(input);
+    const selection = assetSelection(input);
     if (!selection) throw Error('Expected a combo, copied arena link or effect ID/style');
-    for (const file of selection) files.add(file);
+    Object.assign(definitions, selection.definitions);
+    for (const file of selection.files) files.add(file);
   }
-  writeFileSync(output, viteTextures(files), { flag: 'wx' });
+  writeFileSync(output, name === '--vite' ? viteTextures(files) : JSON.stringify(definitions), { flag: 'wx' });
 } else if (name === '--textures') {
   const selection = textureSelection(output);
   if (!selection || mask !== undefined || extra.length) {

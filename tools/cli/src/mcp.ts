@@ -80,6 +80,7 @@ export function createServer(core: Core = loadCore()): McpServer {
       },
       outputSchema: {
         ...combo, language, source: z.string(), textures: z.array(z.string()),
+        registryKeys: z.array(z.string()).describe('Required effect ID/style keys including impacts for a selective registry'),
         preset: z.string().describe('Portable arena query without host or unrelated parameters'),
         origin: z.array(z.number()).length(3).describe('Default x, y, z anchor of the first enabled layer'),
         loopCount: z.number().int().nonnegative().describe('Number of active loop handles stopped by the returned function'),

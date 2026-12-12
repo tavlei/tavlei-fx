@@ -80,6 +80,15 @@ npm run --silent arena:combo -- Singularity "/absolute/game/src/singularity.mjs"
 
 For TypeScript, choose a new `.ts` or `.mts` output file instead of `.mjs`. The module imports the `Fx` type and accepts an optional three-number position. Standard output stays JavaScript. For strict TypeScript projects, import `createFx`, `Fx` and other gameplay helpers from `tavlei-fx/game`. This entry shares the runtime with `tavlei-fx` and excludes the advanced batching and particle types. Importing the root entry still exposes the `three.quarks` QuarksLoader TS2416 error with TypeScript 5.9.3.
 
+To build a selective registry directly for an existing game, use a new file path and list every selection the game needs. This example includes only the portal layer of Singularity, both Meteorfall layers including the impact, and a standalone blizzard.
+
+```sh
+npm run --silent arena:combo -- --registry ../game/effects.json "?show=void&layers=010" Meteorfall aoe/blizzard/toon
+npm run --silent arena:combo -- --vite ../game/fx-textures.mjs "?show=void&layers=010" Meteorfall aoe/blizzard/toon
+```
+
+Import the JSON into `createRegistry` as shown above. The export deduplicates definitions by effect ID and style. The PNG files still come from the installed package. The MCP tool `show_combo` returns the required keys for each combo in `registryKeys` without sending the full definitions.
+
 In an existing Vite game, run `npm run --silent arena:combo -- --vite "/absolute/game/fx-textures.mjs" Singularity Phoenix aoe/blizzard/toon` from this checkout. Add the generated default export to the Vite plugins array. Choose a new file path and list every combo or quoted selection you use.
 
 For a catalogue effect, pass the effect ID and style together, for example `npm run --silent arena:combo -- --textures aoe/blizzard/toon`. Both `--textures` and `--vite` also accept the quoted catalogue link from Copy link or Copy preset, for example `"?fx=aoe%2Fblizzard&style=toon&element=ice"`. Keep all three fields. The `--textures` command prints the PNG paths relative to the installed package. Use the same combo name or quoted arena query for the texture list and the module. [Serve the files in Vite](skills/tavlei-fx/references/threejs.md#file-textures-in-vite) in both development and production.
