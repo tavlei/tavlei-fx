@@ -110,14 +110,16 @@ export function agentPrompt(shot: string, bits?: string) {
   const details = selected.map(l => l.ref + (l.impact ? ' + ' + l.impact : '') + ' (' + l.style + ')');
   return [
     'Add the Tavlei FX ' + match[1] + ' combo to my three.js project using exactly these layers — ' + details.join(', ') + '.',
-    'Use the local Tavlei FX checkout and skills/tavlei-fx/SKILL.md. If the checkout is missing, ask for its location.',
-    'From the checkout run npm run --silent arena:combo -- "' + preset + '" - to get the module.',
-    'For TypeScript, replace the final dash with a new .ts file path to generate typed code.',
-    'Run npm run --silent arena:combo -- --textures "' + preset + '" for the PNG paths relative to the matching package.',
+    'If Tavlei FX MCP is connected, call show_combo ' + JSON.stringify({ selection: preset }) +
+      ' and use the returned source and textures. For TypeScript add "language":"ts" to the arguments.',
+    'Otherwise use the Tavlei FX checkout and skills/tavlei-fx/SKILL.md. Ask for the checkout if missing.',
+    'From the checkout run these commands to get the module and package-relative PNG paths. For TypeScript replace the final dash in the first command with a new .ts path.',
+    'npm run --silent arena:combo -- "' + preset + '" -',
+    'npm run --silent arena:combo -- --textures "' + preset + '"',
     'Serve those assets in development and production. Reuse my scene and render loop. Keep gameplay logic unchanged.',
     selected.some(l => l.handle) ? 'Call the returned stop function when the ability ends.' : '',
     'Keep updating through the fade. Verify playback, replay and texture loading in the browser.',
-  ].filter(Boolean).join(' ');
+  ].filter(Boolean).join('\n');
 }
 
 // Preview and copy use one list of enabled layers and exactly the same placements.

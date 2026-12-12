@@ -1,6 +1,9 @@
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { tmpdir } from 'node:os';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // Run after npm run arena:offline.
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
@@ -100,6 +103,33 @@ try {
         el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight;
     }));
   }
+  const client = new Client({ name: 'arena-handoff', version: '1' });
+  try {
+    await client.connect(new StdioClientTransport({
+      command: process.execPath,
+      args: [fileURLToPath(new URL('../../tools/cli/bin/tavlei-fx.mjs', import.meta.url)), 'mcp'],
+      cwd: tmpdir(),
+    }));
+    await client.listTools();
+    for (const [text, count] of [[prompt, 1], [full, 3], [await page.evaluate(() => window.copied), 6]]) {
+      const match = text.match(/show_combo (\{[^}]+\})/);
+      assert.ok(match, 'copied request must include MCP arguments');
+      const args = JSON.parse(match[1]);
+      const result = await client.callTool({ name: 'show_combo', arguments: args });
+      assert.ok(!result.isError);
+      const data = result.structuredContent;
+      assert.equal(data.preset, args.selection);
+      assert.equal(data.layers.length, count);
+      assert.ok(text.includes(data.title));
+      assert.ok(text.includes('arena:combo -- "' + data.preset + '" -'));
+      assert.ok(text.includes('--textures "' + data.preset + '"'));
+      if (count === 1) {
+        assert.match(data.source, /portal\/ground/);
+        assert.doesNotMatch(data.source, /black_hole|shockwave/);
+        assert.equal(data.textures.length, 1);
+      }
+    }
+  } finally { await client.close(); }
   assert.deepEqual(errors, []);
-  console.log('OK: selected layers, restore, clipboard fallback, keyboard, portrait, landscape, desktop');
+  console.log('OK: MCP module handoff, selected layers, restore, clipboard fallback, keyboard, portrait, landscape, desktop');
 } finally { await browser.close(); }
