@@ -403,57 +403,6 @@
       "colorOverLifetime": [
         {
           "a": 0,
-          "color": "#000000",
-          "t": 0
-        },
-        {
-          "a": 0,
-          "color": "#000000",
-          "t": 1
-        }
-      ],
-      "id": "mantle_seed",
-      "lifetime": 0.06,
-      "loop": true,
-      "maxParticles": 16,
-      "phase": "loop",
-      "rate": 1,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "billboard",
-        "texture": "soft_circle"
-      },
-      "shape": {
-        "radius": 0.06,
-        "type": "sphere"
-      },
-      "size": 0.01,
-      "space": "world",
-      "speed": 0,
-      "subEmitters": [
-        {
-          "emitter": "mantle",
-          "trigger": "death"
-        }
-      ],
-      "velocity": [
-        0,
-        -10,
-        0
-      ]
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
           "color": "#ffffff",
           "t": 0
         },
@@ -470,9 +419,10 @@
       ],
       "id": "mantle",
       "lifetime": 2,
-      "loop": false,
-      "maxParticles": 5,
-      "rate": 0,
+      "loop": true,
+      "maxParticles": 3,
+      "phase": "loop",
+      "rate": 1,
       "render": {
         "blend": "alpha",
         "intensity": 1.1,
@@ -485,15 +435,15 @@
       },
       "rotation": 0,
       "shape": {
-        "type": "point"
+        "radius": 0.06,
+        "type": "sphere"
       },
       "size": [
         1.15,
         1.35
       ],
-      "space": "world",
+      "space": "local",
       "speed": 0,
-      "sub": true,
       "textureSheet": {
         "cols": 8,
         "fps": 28.981,
@@ -506,58 +456,7 @@
       },
       "velocity": [
         0,
-        0,
-        0
-      ]
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#000000",
-          "t": 0
-        },
-        {
-          "a": 0,
-          "color": "#000000",
-          "t": 1
-        }
-      ],
-      "id": "mantle_pre_seed",
-      "lifetime": 0.06,
-      "loop": false,
-      "maxParticles": 16,
-      "phase": "loop",
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "billboard",
-        "texture": "soft_circle"
-      },
-      "shape": {
-        "radius": 0.06,
-        "type": "sphere"
-      },
-      "size": 0.01,
-      "space": "world",
-      "speed": 0,
-      "subEmitters": [
-        {
-          "emitter": "mantle_pre",
-          "trigger": "death"
-        }
-      ],
-      "velocity": [
-        0,
-        -10,
+        -0.24,
         0
       ]
     },
@@ -585,6 +484,7 @@
       "lifetime": 1,
       "loop": false,
       "maxParticles": 1,
+      "phase": "loop",
       "rate": 0,
       "render": {
         "blend": "alpha",
@@ -598,15 +498,15 @@
       },
       "rotation": 0,
       "shape": {
-        "type": "point"
+        "radius": 0.06,
+        "type": "sphere"
       },
       "size": [
         1.15,
         1.35
       ],
-      "space": "world",
+      "space": "local",
       "speed": 0,
-      "sub": true,
       "textureSheet": {
         "cols": 8,
         "fps": 28.981,
@@ -619,7 +519,7 @@
       },
       "velocity": [
         0,
-        0,
+        -0.24,
         0
       ]
     },
@@ -628,57 +528,6 @@
       "bursts": [
         {
           "count": 4,
-          "time": 0
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#000000",
-          "t": 0
-        },
-        {
-          "a": 0,
-          "color": "#000000",
-          "t": 1
-        }
-      ],
-      "id": "tongues_seed",
-      "lifetime": 0.06,
-      "loop": true,
-      "maxParticles": 16,
-      "phase": "loop",
-      "rate": 4,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "billboard",
-        "texture": "soft_circle"
-      },
-      "shape": {
-        "radius": 0.22,
-        "type": "sphere"
-      },
-      "size": 0.01,
-      "space": "world",
-      "speed": 0,
-      "subEmitters": [
-        {
-          "emitter": "tongues",
-          "trigger": "death"
-        }
-      ],
-      "velocity": [
-        0,
-        -11,
-        0
-      ]
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
           "time": 0
         }
       ],
@@ -709,9 +558,10 @@
         0.6,
         1.1
       ],
-      "loop": false,
-      "maxParticles": 17,
-      "rate": 0,
+      "loop": true,
+      "maxParticles": 12,
+      "phase": "loop",
+      "rate": 4,
       "render": {
         "blend": "alpha",
         "intensity": 1.1,
@@ -727,7 +577,8 @@
         12
       ],
       "shape": {
-        "type": "point"
+        "radius": 0.22,
+        "type": "sphere"
       },
       "size": [
         0.7,
@@ -747,9 +598,8 @@
           0.9
         ]
       ],
-      "space": "world",
+      "space": "local",
       "speed": 0,
-      "sub": true,
       "textureSheet": {
         "cols": 8,
         "fps": 28.981,
@@ -762,7 +612,7 @@
       },
       "velocity": [
         0,
-        0.08,
+        -0.23,
         0
       ]
     },
@@ -776,57 +626,6 @@
         {
           "count": 2,
           "time": 2.1
-        }
-      ],
-      "colorOverLifetime": [
-        {
-          "a": 0,
-          "color": "#000000",
-          "t": 0
-        },
-        {
-          "a": 0,
-          "color": "#000000",
-          "t": 1
-        }
-      ],
-      "id": "flare_seed",
-      "lifetime": 0.06,
-      "loop": true,
-      "maxParticles": 16,
-      "phase": "loop",
-      "rate": 0,
-      "render": {
-        "blend": "alpha",
-        "intensity": 1,
-        "mode": "billboard",
-        "texture": "soft_circle"
-      },
-      "shape": {
-        "radius": 0.2,
-        "type": "sphere"
-      },
-      "size": 0.01,
-      "space": "world",
-      "speed": 0,
-      "subEmitters": [
-        {
-          "emitter": "flare",
-          "trigger": "death"
-        }
-      ],
-      "velocity": [
-        0,
-        -11,
-        0
-      ]
-    },
-    {
-      "anchor": "source",
-      "bursts": [
-        {
-          "count": 1,
-          "time": 0
         }
       ],
       "colorOverLifetime": [
@@ -856,8 +655,9 @@
         0.5,
         0.8
       ],
-      "loop": false,
+      "loop": true,
       "maxParticles": 2,
+      "phase": "loop",
       "rate": 0,
       "render": {
         "blend": "alpha",
@@ -874,7 +674,8 @@
         12
       ],
       "shape": {
-        "type": "point"
+        "radius": 0.2,
+        "type": "sphere"
       },
       "size": [
         0.9,
@@ -894,9 +695,8 @@
           0.9
         ]
       ],
-      "space": "world",
+      "space": "local",
       "speed": 0,
-      "sub": true,
       "textureSheet": {
         "cols": 8,
         "fps": 28.981,
@@ -909,7 +709,7 @@
       },
       "velocity": [
         0,
-        0.08,
+        -0.23,
         0
       ]
     },
