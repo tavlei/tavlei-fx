@@ -20,6 +20,7 @@ for (const { ref, style, impact } of recipes[key]) {
     });
   }
 }
+const hasLoops = recipes[key].some(layer => layer.handle);
 const dir = resolve(folder);
 if (archive) accessSync(archive);
 else {
@@ -76,10 +77,11 @@ header,footer{position:absolute;left:6vw}header{top:5vh}footer{bottom:6vh}
 h1{font-size:clamp(24px,5vw,48px);font-weight:500;letter-spacing:-.04em;margin:.1em 0}
 small{color:#c6b6ff;letter-spacing:.18em}
 button{color:inherit;background:#211e33;border:1px solid #736596;padding:12px 22px;border-radius:24px;font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
 button:first-child{background:#e2d5ff;color:#181527}
 </style>
 <canvas></canvas><header><small>TAVLEI FX</small><h1>${title}</h1></header>
-<footer><button id="replay">Replay</button> <button id="stop">Stop loops</button></footer>
+<footer><button id="replay">Replay</button> ${hasLoops ? '<button id="stop">Stop loops</button>' : ''}</footer>
 <script type="module" src="./main.js"></script></html>`);
 write('main.js', `import * as THREE from 'three'
 import { createFx, texturesReady } from 'tavlei-fx'
@@ -94,18 +96,20 @@ function resize() {
   const {clientWidth: w, clientHeight: h} = renderer.domElement
   renderer.setSize(w, h, false)
   camera.aspect = w / h
-  camera.position.set(x, 2.5, Math.max(6, 4 / camera.aspect))
+  camera.position.set(x, 2.5, Math.max(6, ${key === 'wings' ? 5.6 : 4} / camera.aspect))
   camera.lookAt(x, 1, 0)
   camera.updateProjectionMatrix()
 }
 resize()
 window.addEventListener('resize', resize)
+const stopButton = document.querySelector('#stop')
 let fx, stop, last
 async function replay() {
   renderer.setAnimationLoop(null)
   fx?.dispose()
   const current = fx = createFx({ scene, renderer, camera })
   stop = playCombo(fx)
+  if (stopButton) stopButton.disabled = false
   await texturesReady()
   if (current !== fx) return
   last = performance.now()
@@ -116,7 +120,11 @@ async function replay() {
   })
 }
 document.querySelector('#replay').onclick = replay
-document.querySelector('#stop').onclick = () => { stop?.(); stop = undefined }
+if (stopButton) stopButton.onclick = () => {
+  stop?.()
+  stop = undefined
+  stopButton.disabled = true
+}
 replay()
 `);
 console.log(title, dir, files.size, 'texture candidates. Run npm install and npm run dev there.');

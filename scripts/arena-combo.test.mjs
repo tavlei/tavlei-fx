@@ -60,3 +60,22 @@ test('rejects unknown names, empty selections and existing destinations', t => {
     assert.equal(readFileSync(dest, "utf8"), "preserve");
   }
 });
+
+test('standalone controls match the exported loops', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'arena-controls-'));
+  const archive = join(dir, 'fixture.tgz');
+  writeFileSync(archive, 'fixture');
+  t.after(() => { unlinkSync(archive); rmdirSync(dir); });
+  for (const [key] of combos) {
+    const target = join(dir, key);
+    const r = spawnSync(process.execPath, ['--import', 'tsx', 'scripts/arena-starter.ts', key, target, archive], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+    const page = readFileSync(join(target, 'index.html'), 'utf8');
+    const code = readFileSync(join(target, 'combo.mjs'), 'utf8');
+    assert.equal(page.includes('id="stop"'), code.includes('fx.loop('), key);
+    for (const file of ['index.html', 'combo.mjs', 'main.js', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
+      unlinkSync(join(target, file));
+    }
+    rmdirSync(target);
+  }
+});
