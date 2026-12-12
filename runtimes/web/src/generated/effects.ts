@@ -1802670,7 +1802670,7 @@ export const effects: Record<string, unknown> = {
           },
           {
             "count": 8,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1802779,7 +1802779,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "smear_a_a",
-        "lifetime": 0.38,
+        "lifetime": 0.485,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1802789,13 +1802789,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "smear",
           "mode": "stretched",
-          "stretch": 0.7168333333333337,
+          "stretch": 0.7298333333333337,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.38720000000000004,
+        "size": 0.5984,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1802835,7 +1802835,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "smear_a_b",
-        "lifetime": 0.38,
+        "lifetime": 0.485,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1802845,13 +1802845,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "smear",
           "mode": "stretched",
-          "stretch": 0.5976666666666668,
+          "stretch": 0.6156666666666669,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.2992,
+        "size": 0.46240000000000003,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1802886,7 +1802886,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_a_a",
-        "lifetime": 0.442,
+        "lifetime": 0.6204999999999999,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1802896,13 +1802896,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "body_erode",
           "mode": "stretched",
-          "stretch": 0.8064833333333334,
+          "stretch": 0.8863833333333334,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.22022000000000003,
+        "size": 0.3403400000000001,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1802937,7 +1802937,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_a_at",
-        "lifetime": 0.442,
+        "lifetime": 0.6204999999999999,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1802947,13 +1802947,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "body_erode",
           "mode": "stretched",
-          "stretch": 0.43083333333333346,
+          "stretch": 0.4138333333333332,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.31460000000000005,
+        "size": 0.48620000000000013,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1802988,7 +1802988,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_a_b",
-        "lifetime": 0.442,
+        "lifetime": 0.6204999999999999,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1802998,13 +1802998,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "body_erode",
           "mode": "stretched",
-          "stretch": 0.6648583333333334,
+          "stretch": 0.7341750000000001,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.17017,
+        "size": 0.26299,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803039,7 +1803039,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_a_bt",
-        "lifetime": 0.442,
+        "lifetime": 0.6204999999999999,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803049,13 +1803049,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "body_erode",
           "mode": "stretched",
-          "stretch": 0.36208333333333337,
+          "stretch": 0.35425000000000006,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.2431,
+        "size": 0.37570000000000003,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803090,7 +1803090,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "glow_a_a",
-        "lifetime": 0.182,
+        "lifetime": 0.2555,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803099,13 +1803099,13 @@ export const effects: Record<string, unknown> = {
           "blend": "additive",
           "intensity": 1.08,
           "mode": "stretched",
-          "stretch": 0.8085000000000002,
+          "stretch": 0.8895000000000002,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.21780000000000002,
+        "size": 0.33660000000000007,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803140,7 +1803140,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "glow_a_b",
-        "lifetime": 0.182,
+        "lifetime": 0.2555,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803149,13 +1803149,13 @@ export const effects: Record<string, unknown> = {
           "blend": "additive",
           "intensity": 1.08,
           "mode": "stretched",
-          "stretch": 0.6664166666666668,
+          "stretch": 0.7365833333333335,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.1683,
+        "size": 0.26010000000000005,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803195,7 +1803195,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "core_a_a",
-        "lifetime": 0.26,
+        "lifetime": 0.365,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803205,13 +1803205,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.8,
           "material": "blade_erode",
           "mode": "stretched",
-          "stretch": 0.9194166666666669,
+          "stretch": 1.0609166666666667,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.0847,
+        "size": 0.13090000000000002,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803251,7 +1803251,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "core_a_at",
-        "lifetime": 0.26,
+        "lifetime": 0.365,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803261,13 +1803261,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.8,
           "material": "blade_erode",
           "mode": "stretched",
-          "stretch": 0.5921666666666668,
+          "stretch": 0.6631666666666667,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.12100000000000001,
+        "size": 0.18700000000000003,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803307,7 +1803307,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "core_a_b",
-        "lifetime": 0.26,
+        "lifetime": 0.365,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803317,13 +1803317,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.8,
           "material": "blade_erode",
           "mode": "stretched",
-          "stretch": 0.752125,
+          "stretch": 0.8690416666666667,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.06545,
+        "size": 0.10115,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803363,7 +1803363,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "core_a_bt",
-        "lifetime": 0.26,
+        "lifetime": 0.365,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803373,13 +1803373,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.8,
           "material": "blade_erode",
           "mode": "stretched",
-          "stretch": 0.48674999999999996,
+          "stretch": 0.5469166666666668,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.0935,
+        "size": 0.14450000000000002,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803423,18 +1803423,18 @@ export const effects: Record<string, unknown> = {
           "blend": "additive",
           "intensity": 1.4400000000000002,
           "mode": "stretched",
-          "stretch": 0.032850000000000004,
+          "stretch": 0.03132692307692308,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.10890000000000001,
+        "size": 0.16830000000000003,
         "space": "world",
         "speed": 0,
         "velocity": [
-          18.857680615446473,
-          -11.330837648021191,
+          22.28634981825492,
+          -13.390989947661408,
           0
         ]
       },
@@ -1803473,18 +1803473,18 @@ export const effects: Record<string, unknown> = {
           "blend": "additive",
           "intensity": 1.4400000000000002,
           "mode": "stretched",
-          "stretch": 0.026975000000000002,
+          "stretch": 0.02579807692307692,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.08415,
+        "size": 0.13005000000000003,
         "space": "world",
         "speed": 0,
         "velocity": [
-          -18.857680615446473,
-          11.330837648021191,
+          -22.28634981825492,
+          13.390989947661408,
           0
         ]
       },
@@ -1803493,7 +1803493,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.196
+            "time": 0.259
           }
         ],
         "colorOverLifetime": [
@@ -1803529,13 +1803529,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.4,
           "material": "scar_erode",
           "mode": "stretched",
-          "stretch": 20.407200000000007,
+          "stretch": 23.589600000000004,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.07260000000000001,
+        "size": 0.11220000000000002,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803549,7 +1803549,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.196
+            "time": 0.259
           }
         ],
         "colorOverLifetime": [
@@ -1803585,13 +1803585,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.4,
           "material": "scar_erode",
           "mode": "stretched",
-          "stretch": 16.689200000000003,
+          "stretch": 19.3156,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.056100000000000004,
+        "size": 0.0867,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803677,7 +1803677,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.22
+            "time": 0.17500000000000002
           }
         ],
         "colorOverLifetime": [
@@ -1803703,7 +1803703,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "smear_b_a",
-        "lifetime": 0.4,
+        "lifetime": 0.44,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803713,13 +1803713,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "smear",
           "mode": "stretched",
-          "stretch": 0.7526666666666667,
+          "stretch": 0.7572000000000002,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.45760000000000006,
+        "size": 0.6336,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803733,7 +1803733,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.22
+            "time": 0.17500000000000002
           }
         ],
         "colorOverLifetime": [
@@ -1803759,7 +1803759,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "smear_b_b",
-        "lifetime": 0.4,
+        "lifetime": 0.44,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803769,13 +1803769,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "smear",
           "mode": "stretched",
-          "stretch": 0.6293333333333333,
+          "stretch": 0.6392000000000002,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.3536,
+        "size": 0.4895999999999999,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803789,7 +1803789,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1803810,7 +1803810,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_b_a",
-        "lifetime": 0.47600000000000003,
+        "lifetime": 0.544,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803820,13 +1803820,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "body_erode",
           "mode": "stretched",
-          "stretch": 0.8631166666666668,
+          "stretch": 0.9237000000000001,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.26026000000000005,
+        "size": 0.36036,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803840,7 +1803840,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1803861,7 +1803861,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_b_at",
-        "lifetime": 0.47600000000000003,
+        "lifetime": 0.544,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803871,13 +1803871,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "body_erode",
           "mode": "stretched",
-          "stretch": 0.4461666666666666,
+          "stretch": 0.42779999999999996,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.3718000000000001,
+        "size": 0.5148,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803891,7 +1803891,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1803912,7 +1803912,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_b_b",
-        "lifetime": 0.47600000000000003,
+        "lifetime": 0.544,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803922,13 +1803922,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "body_erode",
           "mode": "stretched",
-          "stretch": 0.7124083333333334,
+          "stretch": 0.7652833333333335,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.20110999999999998,
+        "size": 0.27846,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803942,7 +1803942,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1803963,7 +1803963,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_b_bt",
-        "lifetime": 0.47600000000000003,
+        "lifetime": 0.544,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1803973,13 +1803973,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1,
           "material": "body_erode",
           "mode": "stretched",
-          "stretch": 0.3765833333333333,
+          "stretch": 0.3666333333333334,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.2873,
+        "size": 0.3978,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1803993,7 +1803993,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1804014,7 +1804014,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "glow_b_a",
-        "lifetime": 0.196,
+        "lifetime": 0.22399999999999998,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1804023,13 +1804023,13 @@ export const effects: Record<string, unknown> = {
           "blend": "additive",
           "intensity": 1.26,
           "mode": "stretched",
-          "stretch": 0.8655,
+          "stretch": 0.927,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.2574,
+        "size": 0.35640000000000005,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1804043,7 +1804043,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1804064,7 +1804064,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "glow_b_b",
-        "lifetime": 0.196,
+        "lifetime": 0.22399999999999998,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1804073,13 +1804073,13 @@ export const effects: Record<string, unknown> = {
           "blend": "additive",
           "intensity": 1.26,
           "mode": "stretched",
-          "stretch": 0.71425,
+          "stretch": 0.7678333333333335,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.1989,
+        "size": 0.2754,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1804093,7 +1804093,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1804119,7 +1804119,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "core_b_a",
-        "lifetime": 0.28,
+        "lifetime": 0.32,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1804129,13 +1804129,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 2.1,
           "material": "blade_erode",
           "mode": "stretched",
-          "stretch": 0.9965833333333334,
+          "stretch": 1.1085,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.10010000000000001,
+        "size": 0.1386,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1804149,7 +1804149,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1804175,7 +1804175,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "core_b_at",
-        "lifetime": 0.28,
+        "lifetime": 0.32,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1804185,13 +1804185,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 2.1,
           "material": "blade_erode",
           "mode": "stretched",
-          "stretch": 0.6368333333333334,
+          "stretch": 0.6918000000000001,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.14300000000000002,
+        "size": 0.198,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1804205,7 +1804205,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1804231,7 +1804231,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "core_b_b",
-        "lifetime": 0.28,
+        "lifetime": 0.32,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1804241,13 +1804241,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 2.1,
           "material": "blade_erode",
           "mode": "stretched",
-          "stretch": 0.8155416666666667,
+          "stretch": 0.9080833333333335,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.07735,
+        "size": 0.10709999999999999,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1804261,7 +1804261,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1804287,7 +1804287,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "core_b_bt",
-        "lifetime": 0.28,
+        "lifetime": 0.32,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -1804297,13 +1804297,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 2.1,
           "material": "blade_erode",
           "mode": "stretched",
-          "stretch": 0.5239166666666666,
+          "stretch": 0.5706333333333334,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.1105,
+        "size": 0.153,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1804317,7 +1804317,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.175
+            "time": 0.13
           }
         ],
         "colorOverLifetime": [
@@ -1804347,18 +1804347,18 @@ export const effects: Record<string, unknown> = {
           "blend": "additive",
           "intensity": 1.6800000000000002,
           "mode": "stretched",
-          "stretch": 0.0324375,
+          "stretch": 0.031248529411764703,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.1287,
+        "size": 0.17820000000000003,
         "space": "world",
         "speed": 0,
         "velocity": [
-          19.416407864998735,
-          14.106846055019354,
+          22.00526224699857,
+          15.98775886235527,
           0
         ]
       },
@@ -1804367,7 +1804367,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.175
+            "time": 0.13
           }
         ],
         "colorOverLifetime": [
@@ -1804397,18 +1804397,18 @@ export const effects: Record<string, unknown> = {
           "blend": "additive",
           "intensity": 1.6800000000000002,
           "mode": "stretched",
-          "stretch": 0.02665625,
+          "stretch": 0.025737499999999996,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.09945,
+        "size": 0.1377,
         "space": "world",
         "speed": 0,
         "velocity": [
-          -19.416407864998735,
-          -14.106846055019354,
+          -22.00526224699857,
+          -15.98775886235527,
           0
         ]
       },
@@ -1804417,7 +1804417,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.378
+            "time": 0.357
           }
         ],
         "colorOverLifetime": [
@@ -1804453,13 +1804453,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.4,
           "material": "scar_erode",
           "mode": "stretched",
-          "stretch": 22.1304,
+          "stretch": 24.649920000000005,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.0858,
+        "size": 0.1188,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1804473,7 +1804473,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.378
+            "time": 0.357
           }
         ],
         "colorOverLifetime": [
@@ -1804509,13 +1804509,13 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.4,
           "material": "scar_erode",
           "mode": "stretched",
-          "stretch": 18.1044,
+          "stretch": 20.18512,
           "texture": "spark"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.0663,
+        "size": 0.09179999999999999,
         "space": "world",
         "speed": 0,
         "velocity": [
@@ -1804529,7 +1804529,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 12,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "collision": {
@@ -1804601,7 +1804601,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.215
+            "time": 0.17
           }
         ],
         "colorOverLifetime": [
@@ -1804664,7 +1804664,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 4,
-            "time": 0.215
+            "time": 0.17
           }
         ],
         "colorOverLifetime": [
@@ -1804732,7 +1804732,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 1,
-            "time": 0.21
+            "time": 0.165
           }
         ],
         "colorOverLifetime": [
@@ -1804797,7 +1804797,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 3,
-            "time": 0.22
+            "time": 0.17500000000000002
           }
         ],
         "colorOverLifetime": [
@@ -1804870,7 +1804870,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 18,
-            "time": 0.24
+            "time": 0.195
           }
         ],
         "colorOverLifetime": [
@@ -1804936,7 +1804936,7 @@ export const effects: Record<string, unknown> = {
           },
           {
             "count": 1,
-            "time": 0.215
+            "time": 0.17
           }
         ],
         "colorOverLifetime": [
@@ -1805002,7 +1805002,7 @@ export const effects: Record<string, unknown> = {
           },
           {
             "count": 10,
-            "time": 0.22
+            "time": 0.17500000000000002
           }
         ],
         "collision": {
@@ -1805064,7 +1805064,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 6,
-            "time": 0.24
+            "time": 0.195
           }
         ],
         "colorOverLifetime": [
@@ -1805133,7 +1805133,7 @@ export const effects: Record<string, unknown> = {
         "bursts": [
           {
             "count": 8,
-            "time": 0.22
+            "time": 0.17500000000000002
           }
         ],
         "collision": {
@@ -1823900,8 +1823900,8 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "velocity": [
-          -48.225,
-          -54.45,
+          -54.012,
+          -61.344,
           0
         ]
       },
@@ -1823931,7 +1823931,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_a",
-        "lifetime": 0.11,
+        "lifetime": 0.139,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1823940,7 +1823940,7 @@ export const effects: Record<string, unknown> = {
           "cull": "none",
           "intensity": 1,
           "mesh": {
-            "arc": 100,
+            "arc": 118,
             "procedural": "crescent",
             "radius": 1.28,
             "segments": 36,
@@ -1823995,7 +1823995,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "cut_a",
-        "lifetime": 0.1,
+        "lifetime": 0.126,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1824005,7 +1824005,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.5,
           "material": "smear",
           "mesh": {
-            "arc": 100,
+            "arc": 118,
             "procedural": "crescent",
             "radius": 1.25,
             "segments": 36,
@@ -1824060,7 +1824060,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "edge_a",
-        "lifetime": 0.06,
+        "lifetime": 0.076,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1824069,7 +1824069,7 @@ export const effects: Record<string, unknown> = {
           "cull": "none",
           "intensity": 2,
           "mesh": {
-            "arc": 100,
+            "arc": 118,
             "procedural": "crescent",
             "radius": 1.262,
             "segments": 36,
@@ -1824119,7 +1824119,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_b",
-        "lifetime": 0.11,
+        "lifetime": 0.139,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1824128,7 +1824128,7 @@ export const effects: Record<string, unknown> = {
           "cull": "none",
           "intensity": 1,
           "mesh": {
-            "arc": 100,
+            "arc": 118,
             "procedural": "crescent",
             "radius": 1.23,
             "segments": 36,
@@ -1824183,7 +1824183,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "cut_b",
-        "lifetime": 0.1,
+        "lifetime": 0.126,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1824193,7 +1824193,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.5750000000000002,
           "material": "smear",
           "mesh": {
-            "arc": 100,
+            "arc": 118,
             "procedural": "crescent",
             "radius": 1.2,
             "segments": 36,
@@ -1824248,7 +1824248,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "edge_b",
-        "lifetime": 0.06,
+        "lifetime": 0.076,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1824257,7 +1824257,7 @@ export const effects: Record<string, unknown> = {
           "cull": "none",
           "intensity": 2.1,
           "mesh": {
-            "arc": 100,
+            "arc": 118,
             "procedural": "crescent",
             "radius": 1.212,
             "segments": 36,
@@ -1824307,7 +1824307,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_c",
-        "lifetime": 0.11,
+        "lifetime": 0.139,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1824316,7 +1824316,7 @@ export const effects: Record<string, unknown> = {
           "cull": "none",
           "intensity": 1,
           "mesh": {
-            "arc": 105,
+            "arc": 125,
             "procedural": "crescent",
             "radius": 1.18,
             "segments": 36,
@@ -1824371,7 +1824371,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "cut_c",
-        "lifetime": 0.1,
+        "lifetime": 0.126,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1824381,7 +1824381,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.6500000000000001,
           "material": "smear",
           "mesh": {
-            "arc": 105,
+            "arc": 125,
             "procedural": "crescent",
             "radius": 1.15,
             "segments": 36,
@@ -1824436,7 +1824436,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "edge_c",
-        "lifetime": 0.06,
+        "lifetime": 0.076,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1824445,7 +1824445,7 @@ export const effects: Record<string, unknown> = {
           "cull": "none",
           "intensity": 2.2,
           "mesh": {
-            "arc": 105,
+            "arc": 125,
             "procedural": "crescent",
             "radius": 1.162,
             "segments": 36,
@@ -1824495,7 +1824495,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "body_d",
-        "lifetime": 0.138,
+        "lifetime": 0.209,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1824504,11 +1824504,11 @@ export const effects: Record<string, unknown> = {
           "cull": "none",
           "intensity": 1,
           "mesh": {
-            "arc": 110,
+            "arc": 142,
             "procedural": "crescent",
-            "radius": 1.53,
+            "radius": 1.71,
             "segments": 36,
-            "width": 0.808
+            "width": 0.988
           },
           "mode": "mesh",
           "texture": {
@@ -1824559,7 +1824559,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "cut_d",
-        "lifetime": 0.125,
+        "lifetime": 0.19,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1824569,11 +1824569,11 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.9500000000000002,
           "material": "smear",
           "mesh": {
-            "arc": 110,
+            "arc": 142,
             "procedural": "crescent",
-            "radius": 1.5,
+            "radius": 1.68,
             "segments": 36,
-            "width": 0.85
+            "width": 1.04
           },
           "mode": "mesh",
           "texture": {
@@ -1824624,7 +1824624,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "edge_d",
-        "lifetime": 0.075,
+        "lifetime": 0.114,
         "loop": false,
         "maxParticles": 1,
         "rate": 0,
@@ -1824633,11 +1824633,11 @@ export const effects: Record<string, unknown> = {
           "cull": "none",
           "intensity": 2.6,
           "mesh": {
-            "arc": 110,
+            "arc": 142,
             "procedural": "crescent",
-            "radius": 1.512,
+            "radius": 1.692,
             "segments": 36,
-            "width": 0.34
+            "width": 0.416
           },
           "mode": "mesh",
           "texture": {
