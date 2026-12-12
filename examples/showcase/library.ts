@@ -29,10 +29,23 @@ const featured = [
 ];
 export const highlights = featured.map(id => pick(id, 'realistic')!).filter(Boolean);
 
-export const shows: Pick[] = ['meteor', 'void', 'wings', 'frost'].map((shot, i) => ({
-  ...highlights[[0, 1, 2, 4][i]!]!, shot,
-}));
-export const shotNames = ['Meteorfall', 'Singularity', 'Phoenix', 'Ice Nova'];
+// Name each combo's base effect explicitly so changing the catalogue cannot change a shared link.
+const combos = [
+  ['meteor', 'Meteorfall', 'sky_strike/meteor', 'realistic', 'fire'],
+  ['void', 'Singularity', 'vortex/black_hole', 'realistic', 'void'],
+  ['wings', 'Phoenix', 'aura/wings', 'realistic', 'fire'],
+  ['frost', 'Ice Nova', 'nova/pulse', 'realistic', 'ice'],
+  ['inferno', 'Firestorm', 'vortex/fire_whirl', 'toon', 'fire'],
+  ['gate', 'Star Gate', 'portal/vertical', 'realistic', 'tech'],
+  ['bloom', 'Life Bloom', 'aoe/lotus', 'toon', 'nature'],
+  ['tempest', 'Tempest', 'vortex/tornado', 'toon', 'lightning'],
+] as const;
+export const shows: Pick[] = combos.map(([shot, , id, style, element]) => {
+  const base = pick(id, style, element);
+  if (!base) throw new Error('Unavailable arena combo: ' + shot);
+  return { ...base, shot };
+});
+export const shotNames = combos.map(([, label]) => label);
 
 export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: () => void) {
   const root = document.createElement('section');

@@ -4,7 +4,7 @@ import { buildStage } from './stage';
 import { createActors } from './actors';
 import { initHud } from './hud';
 import * as THREE from 'three';
-import { texturesReady, createFx, createRenderer, type EffectId, type FxLoop, type FxRenderer } from 'tavlei-fx';
+import { texturesReady, createFx, createRenderer, type EffectId, type EffectRef, type FxLoop, type FxRenderer } from 'tavlei-fx';
 
 declare global {
   interface Window {
@@ -128,10 +128,34 @@ async function main(): Promise<void> {
     },
   ];
 
+  // Keep the old spell names playable from bookmarks and recordings.
+  const strike = (name: string, label: string, id: EffectRef, pos: () => Vec3, color: string) => ({
+    name, label, code: `fx.play('${id}', { at, style: 'toon' })`,
+    run: () => fx.play(id, { at: pos(), style: 'toon' }).onHit(() => impact(color, 7)),
+  });
+  actions.push(
+    strike('sun', 'Sun Lance', 'sky_strike/orbital_beam:holy', () => at(enemy, 0, .025), '#ffd551'),
+    {
+      name: 'combo', label: 'Arc Flurry',
+      code: "fx.play('slash/combo:lightning', { from, to, style: 'toon' })",
+      run: () => fx.play('slash/combo:lightning', {
+        from: at(enemy, -1.85, .95), to: chest(), style: 'toon',
+      }).onHit(() => impact('#bf8fff', 9)),
+    },
+    strike('eclipse', 'Eclipse', 'sky_strike/eclipse:dark', () => at(enemy, 0, .025), '#c979ff'),
+    {
+      name: 'spikes', label: 'Ember Spikes',
+      code: "fx.play('ground_slam/spikes:fire', { at: [0, 0.025, 0], style: 'toon' })",
+      run: () => fx.play('ground_slam/spikes:fire', { at: [0, .025, 0], style: 'toon' }),
+    },
+  );
+  const shortcuts = ['fireball', 'frost', 'sun', 'combo', 'shield', 'eclipse', 'spikes', 'storm']
+    .map(name => actions.find(a => a.name === name)!);
+
   const codeEl = document.getElementById('code')!;
   const ui = document.getElementById('ui')!;
   // A fresh tab can replay one-shots. Toggle actions depend on local state.
-  const shareable = new Set(['fireball', 'frost', 'beam', 'slash', 'coin', 'storm']);
+  const shareable = new Set(actions.filter(a => a.name !== 'shield' && a.name !== 'torch').map(a => a.name));
   const spell = params.get('spell') ?? '';
   const shared = shareable.has(spell) ? spell : null;
   const linked = readPick(params);
@@ -181,10 +205,11 @@ async function main(): Promise<void> {
     a.run();
     copy.hidden = !shareable.has(name);
     copy.dataset.spell = name;
+    copy.dataset.label = a.label;
     codeEl.textContent = a.code;
   };
   window.__cast = cast;
-  actions.forEach((a, i) => {
+  shortcuts.forEach((a, i) => {
     const b = document.createElement('button');
     b.innerHTML = `<kbd>${i + 1}</kbd>${a.label}`;
     b.onclick = () => select(a.name);
@@ -214,7 +239,13 @@ async function main(): Promise<void> {
   ui.append(copy, copyCode, slow);
   let autoT = 0;
   let autoI = 0;
-  const autoOrder = ['fireball', 'storm', 'frost', 'slash', 'coin', 'beam'];
+  // Open on a sustained silhouette rather than a brief impact.
+  const reel = [
+    ...shows.filter(s => s.shot === 'void'),
+    ...shows.filter(s => s.shot !== 'void'),
+    ...highlights.filter(p => !shows.some(s => s.id === p.id)),
+  ];
+  const autoOrder = shortcuts.filter(a => shareable.has(a.name)).map(a => a.name);
   const autoBtn = document.createElement('button');
   autoBtn.innerHTML = '<kbd>A</kbd>Autoplay';
   autoBtn.onclick = () => (auto = !auto);
@@ -226,27 +257,36 @@ async function main(): Promise<void> {
   let shotTime = 0;
   let shot = '';
   const restYaw = hero.rotation.y;
+  // Target height and distance in world units. Keep the floor ring above the dock.
+  const composition: Record<string, [number, number, number, number]> = {
+    gate: [.52, 6.35, .50, 7.85],
+    inferno: [.62, 5.65, .56, 6.35],
+    tempest: [.88, 6.45, .90, 7.0],
+    bloom: [.06, 5.65, -.22, 6.25],
+  };
   function focusShot(dt: number) {
     if (!shot || cam) return;
     shotTime += dt;
     const drift = Math.min(1, shotTime / 3);
+    const view = composition[shot];
     // Narrow views frame the spell itself. Preserve its horizontal span across phone ratios.
     if (camera.aspect < 0.9 && shot !== 'wings') {
-      const overhead = shot === 'frost';
-      const center = shot === 'meteor' ? 1.22 : overhead ? .24 : 1.2;
-      const distance = shot === 'meteor' ? 6.35 : overhead ? 4.65 : 5.55;
+      const overhead = shot === 'frost' || shot === 'bloom';
+      const center = view?.[2] ?? (shot === 'meteor' ? 1.22 : overhead ? .24 : 1.2);
+      const distance = view?.[3] ?? (shot === 'meteor' ? 6.35 : overhead ? 4.65 : 5.55);
       const height = overhead ? 5.5 : center + (shot === 'meteor' ? 1.1 : .65);
       camera.position.set((drift - .5) * .32, height, distance - .24 * drift);
       camera.lookAt(0, center, 0);
-      camera.zoom = camera.aspect / (9 / 16);
+      const fit = shot === 'bloom' ? .79 : shot === 'void' ? .89 : 1;
+      camera.zoom = fit * camera.aspect / (9 / 16);
       camera.updateProjectionMatrix();
       return;
     }
     const x = shot === 'wings' ? hero.position.x : 0;
-    const y = shot === 'wings' ? .88 : shot === 'void' ? 1.14 : .55;
-    const z = shot === 'wings' ? 4.1 : shot === 'void' ? 4.65 : 5.1;
+    const y = view?.[0] ?? (shot === 'wings' ? .88 : shot === 'void' ? 1.14 : .55);
+    const z = view?.[1] ?? (shot === 'wings' ? 4.1 : shot === 'void' ? 4.65 : 5.1);
     const portrait = Math.max(1, Math.min(1.48, .85 / camera.aspect));
-    camera.position.set(x + (drift - .5) * .86, y + (shot === 'frost' ? 2.85 : 1.04), z * portrait - .4 * drift);
+    camera.position.set(x + (drift - .5) * .86, y + (shot === 'frost' || shot === 'bloom' ? 2.85 : 1.04), z * portrait - .4 * drift);
     camera.lookAt(x, y, 0);
     camera.zoom = Math.min(1, camera.aspect / .8);
     camera.updateProjectionMatrix();
@@ -318,14 +358,14 @@ async function main(): Promise<void> {
     if (!p.shot) instance.shakeCamera = camera;
     let secondary = '';
     const handles = loop ? ['loop'] : [];
-    const fxAt = (id: EffectId, at: Vec3, handle?: string) => {
+    const fxAt = (id: EffectRef, at: Vec3, handle?: string, style: 'realistic' | 'stylized_realistic' | 'toon' = 'realistic') => {
       if (handle) {
         handles.push(handle);
-        instance.loop(id, at, { style: 'realistic' });
-      } else instance.play(id, { at, style: 'realistic' });
+        instance.loop(id, at, { style });
+      } else instance.play(id, { at, style });
       const coords = '[' + at.join(', ') + ']';
-      secondary += handle ? `\nconst ${handle} = fx.loop('${id}', ${coords}, { style: 'realistic' })`
-        : `\nfx.play('${id}', { at: ${coords}, style: 'realistic' })`;
+      secondary += handle ? `\nconst ${handle} = fx.loop('${id}', ${coords}, { style: '${style}' })`
+        : `\nfx.play('${id}', { at: ${coords}, style: '${style}' })`;
     };
     shot = p.shot ?? '';
     shotTime = 0;
@@ -344,6 +384,19 @@ async function main(): Promise<void> {
       fxAt('weather/snow', [0,.02,0], 'snow');
       fxAt('aoe/eruption', [0,.05,0]);
       fxAt('nova/ring', [0,.1,0]);
+    } else if (shot === 'inferno') {
+      fxAt('aoe/spikes:fire', [0,.025,0]);
+      fxAt('vortex/tornado:fire', [0,.04,0], 'vortex');
+    } else if (shot === 'gate') {
+      fxAt('magic_circle/summon:tech', [0,.025,0], 'seal', 'stylized_realistic');
+      fxAt('nova/shockwave:lightning', [0,.92,0]);
+    } else if (shot === 'bloom') {
+      fxAt('heal/burst:nature', [0,.18,0]);
+      fxAt('aoe/eruption:nature', [0,.05,0], undefined, 'toon');
+    } else if (shot === 'tempest') {
+      fxAt('weather/rain:water', [0,.025,0], 'rain');
+      fxAt('sky_strike/lightning_strike:lightning', [0,.025,0]);
+      fxAt('vortex/tornado:lightning', [0,.025,0], 'cloud');
     } else if (shot === 'meteor') {
       fxAt('magic_circle/seal', [0,.025,0]);
     }
@@ -388,7 +441,7 @@ async function main(): Promise<void> {
   addEventListener('keydown', (e) => {
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.ctrlKey || e.metaKey || e.altKey) return;
     const n = Number(e.key);
-    if (n >= 1 && n <= actions.length) select(actions[n - 1]!.name);
+    if (n >= 1 && n <= shortcuts.length) select(shortcuts[n - 1]!.name);
     if (e.key.toLowerCase() === 'a') auto = !auto;
   });
 
@@ -442,13 +495,13 @@ async function main(): Promise<void> {
     if (auto && (!active || ready)) {
       autoT -= dt;
       if (autoT <= 0) {
-        const i = autoI++ % (highlights.length + autoOrder.length);
-        if (i < highlights.length) {
-          const p = shows[i] ?? highlights[i]!;
+        const i = autoI++ % (reel.length + autoOrder.length);
+        if (i < reel.length) {
+          const p = reel[i]!;
           previewEffect(p, false);
           autoT = Math.max(2.5, Math.min(5, registry.get(p.id, p.style)!.duration));
         } else {
-          cast(autoOrder[i - highlights.length]!);
+          cast(autoOrder[i - reel.length]!);
           autoT = 2.2;
         }
       }

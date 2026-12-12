@@ -25,7 +25,7 @@ try {
   assert.match(await page.evaluate(() => window.copied), /skills\/tavlei-fx\/SKILL.md/);
   await page.getByRole('link', { name: /Phoenix/ }).click();
   await page.waitForFunction(() => window.__ready);
-  for (const [i, shot] of ['meteor', 'void', 'wings', 'frost'].entries()) {
+  for (const [i, shot] of ['meteor', 'void', 'wings', 'frost', 'inferno', 'gate', 'bloom', 'tempest'].entries()) {
     await page.locator('.specials button').nth(i).click();
     await page.getByText('Copy preset', { exact: true }).click();
     assert.equal(await page.evaluate(() => window.copied), '?show=' + shot);

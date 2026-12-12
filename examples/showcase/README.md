@@ -13,11 +13,11 @@ npm i && npm run dev
 |---|---|---|
 | 1 | Fireball, sets the enemy on fire on hit | `fx.play('projectile/orb:fire', { from, to }).onHit(() => fx.status(enemy, 'status/burn', { seconds: 3 }))` |
 | 2 | Frost orb | `fx.play('projectile/orb:ice', { from, to })` |
-| 3 | Holy beam | `fx.play('beam/pillar:holy', { from, to })` |
-| 4 | Sword slash | `fx.play('slash/arc', { from, to })` |
+| 3 | Sun Lance | `fx.play('sky_strike/orbital_beam:holy', { at, style: 'toon' })` |
+| 4 | Arc Flurry | `fx.play('slash/combo:lightning', { from, to, style: 'toon' })` |
 | 5 | Shield on/off | `const shield = fx.loop('shield/dome:arcane', at)` … `shield.stop()` |
-| 6 | Coin pickup | `fx.play('pickup/coin', { at })` |
-| 7 | Torches on/off | `fx.loop('environment_loop/torch:fire', at)` |
+| 6 | Eclipse | `fx.play('sky_strike/eclipse:dark', { at, style: 'toon' })` |
+| 7 | Ember Spikes | `fx.play('ground_slam/spikes:fire', { at: [0, .025, 0], style: 'toon' })` |
 | 8 | Thunderbolt | `fx.play('sky_strike/lightning_strike:lightning', { at })` |
 | A | Autoplay | |
 
@@ -31,8 +31,8 @@ frame.
 
 ## Share a spell
 
-Select Fireball, Frost orb, Holy beam, Sword slash, Coin pickup or Thunderbolt and press Copy link.
-Shield and torches are local toggles. The recipient sees the selected spell once with autoplay off.
+On a hosted arena, select any numbered spell except Shield and press Copy link.
+Shield is a local toggle. Existing links with ?spell=beam, ?spell=slash and ?spell=coin still work. The recipient sees the selected spell once with autoplay off.
 Copy code copies the displayed API example. Slow motion runs the scene at quarter speed locally.
 From the repository root, after building the web package and installing Playwright Chromium, run
 `node examples/showcase/check-links.mjs` to exercise sharing in a second tab at two viewport sizes.
@@ -42,10 +42,11 @@ From the repository root, after building the web package and installing Playwrig
 Open Effects to browse the installed registry by name, category, style and element. Pick a row to play it.
 From the search field, press Down or Up to enter the results. Use the arrow keys, Home or End to browse,
 Enter to play, Tab to leave the results and Escape to close the library.
-Replay restarts the selection, Stop clears the temporary preview. The four named presets layer multiple
+Replay restarts the selection, Stop clears the temporary preview. The eight named presets layer multiple
 effects and use close-up cameras. Drag to return to the manual camera. Examples:
 
 - `?show=wings` (Phoenix), `?show=meteor`, `?show=void`, `?show=frost`
+- `?show=inferno` (Firestorm), `?show=gate` (Star Gate), `?show=bloom` (Life Bloom), `?show=tempest` (Tempest)
 - `?fx=sky_strike/meteor&style=realistic&element=ice`
 
 The library includes alternate palettes from the runtime, including neutral previews.

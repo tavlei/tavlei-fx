@@ -69,7 +69,8 @@ try {
   await focused(library.locator('.browse'));
   await library.locator('.browse').click();
   console.log('PASS library keyboard navigation');
-  for (const [name, shot] of [['Singularity', 'void'], ['PHOENIX', 'wings'], ['Meteorfall', 'meteor'], ['Ice Nova', 'frost']]) {
+  for (const [name, shot] of [['Singularity', 'void'], ['PHOENIX', 'wings'], ['Meteorfall', 'meteor'], ['Ice Nova', 'frost'],
+    ['Firestorm', 'inferno'], ['Star Gate', 'gate'], ['Life Bloom', 'bloom'], ['Tempest', 'tempest']]) {
     await search.fill(name);
     assert.equal(await library.locator('.choices button').first().getAttribute('data-shot', { timeout: 2500 }), shot);
     await search.press('Enter');
@@ -219,8 +220,8 @@ try {
     const replay = await context.newPage();
     await replay.setViewportSize({ width, height });
     for (const [key, id, code] of [
-      ['3', 'beam', 'beam/pillar:holy'], ['4', 'slash', 'slash/arc'],
-      ['6', 'coin', 'pickup/coin'], ['8', 'storm', 'sky_strike/lightning_strike'],
+      ['3', 'sun', 'sky_strike/orbital_beam:holy'], ['4', 'combo', 'slash/combo:lightning'],
+      ['6', 'eclipse', 'sky_strike/eclipse:dark'], ['7', 'spikes', 'ground_slam/spikes:fire'], ['8', 'storm', 'sky_strike/lightning_strike'],
     ]) {
       await page.bringToFront();
       await page.keyboard.press(key);
@@ -235,7 +236,7 @@ try {
       console.log('PASS', id, width, height);
     }
     await replay.close();
-    for (const key of ['5', '7']) {
+    for (const key of ['5']) {
       await page.keyboard.press(key);
       assert.equal(page.url(), base);
       assert.ok(await page.getByText('Copy link', { exact: true }).isHidden());

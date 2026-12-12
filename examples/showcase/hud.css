@@ -73,3 +73,16 @@ header em { color:#efc37d; font-style:normal }
 .specials button:hover,.specials button[aria-pressed=true] { color:var(--tint); box-shadow:inset 0 0 9px #fff3,0 0 12px color-mix(in srgb,var(--tint) 55%,transparent) }
 @media(max-width:600px),(max-height:500px) { .specials { gap:3px } .specials button { font-size:clamp(11px,3vw,13px); padding:7px 1.65vw } }
 @media(max-height:420px) { .spell-name { display:none } }
+
+.specials button:nth-child(5) { --tint:#ff7343 }
+.specials button:nth-child(6) { --tint:#53f4f9 }
+.specials button:nth-child(7) { --tint:#89ef9f }
+.specials button:nth-child(8) { --tint:#ae9cff }
+@media(max-width:980px) {
+  .specials { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; width:min(96vw,480px) }
+  .specials button { padding:8px 0; font-size:clamp(11px,3.3vw,14px); white-space:nowrap }
+}
+@media(max-height:500px) and (min-width:610px) {
+  .specials { display:flex; width:auto }
+  .specials button { padding:5px .72vw; font-size:11px }
+}
