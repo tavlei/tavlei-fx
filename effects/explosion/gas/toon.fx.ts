@@ -8,6 +8,7 @@
 // Light-background read: every layer is alpha-blended flat bands with the dark green outline band outermost; the only
 // additive layer is a low glow under the flash. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
+import { fan } from '../../../spec/src/fan';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -55,13 +56,6 @@ const DURATION = 2.6;
 const POP_V = carry([0, 0.55, 0], T);
 const BURST = [...Array.from({ length: 8 }, (_, i) => `roll_outline_${i}`), ...Array.from({ length: 8 }, (_, i) => `roll_${i}`), 'cloud_outline', 'cloud', 'cloud_top', 'glow', 'ring_outline', 'ring', 'drips', 'flash_back', 'flash'].map((emitter) => ({ trigger: 'death' as const, emitter }));
 
-/** Flat fan: `n` copies of an emitter thrown along their own horizontal direction (a ring flat on the ground). */
-const fan = (e: Emitter, n: number, v: number, turn = 0): Emitter[] =>
-  Array.from({ length: n }, (_, i) => {
-    const a = ((i + turn) / n) * Math.PI * 2;
-    const [vx, vy, vz] = e.velocity ?? [0, 0, 0];
-    return { ...e, id: `${e.id}_${i}`, velocity: [vx + Math.cos(a) * v, vy, vz + Math.sin(a) * v] as [number, number, number] };
-  });
 
 /** Bubbles: fixed paths (no randomness), so the dark ring and its pale fill move as one. [x, z, vy, time, size]. */
 const BUBBLES: [number, number, number, number, number][] = [

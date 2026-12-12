@@ -78,14 +78,18 @@ const settled = (color: string, a: number, hide: number): Gradient => [
 type Layer = Emitter & { life: number; a: number; color: string };
 /** Prewarm buckets: the remaining lives of a settled fog are spread evenly over [0, life]; each bucket is one burst.
  * Geometric bounds keep each bucket's hidden drop (FALL / shortest life, as a share of life) short for all its lives. */
-const BUCKETS = 8;
-const MIN_LIFE = 0.08;
+// 0.08 ** (1 - k / 8). Store the geometric boundaries once because fractional
+// powers differ in the last bit across Node versions, changing every dependent fade.
+const LIFE_BOUNDS = [
+  0.08, 0.10969927027048293, 0.15042412372345573, 0.20626770754424917, 0.282842712474619,
+  0.3878454894973716, 0.5318295896944989, 0.7292664737217109, 1,
+] as const;
 
 /** A loop layer, its prewarm copies (bursts whose lifetimes cover the whole life, already faded in) and its outro copy. */
 const both = (L: Layer): Emitter[] => {
   const { life, a, color, ...e } = L;
-  const intro = Array.from({ length: BUCKETS }, (_, k): Emitter => {
-    const lo = life * MIN_LIFE ** (1 - k / BUCKETS), hi = life * MIN_LIFE ** (1 - (k + 1) / BUCKETS);
+  const intro = Array.from({ length: LIFE_BOUNDS.length - 1 }, (_, k): Emitter => {
+    const lo = life * LIFE_BOUNDS[k]!, hi = life * LIFE_BOUNDS[k + 1]!;
     const hide = e.collision ? FALL / lo : 0;
     return {
       ...e, id: `${e.id}_in${k}`, phase: 'intro', rate: 0, bursts: [{ time: 0, count: Math.max(1, Math.round(e.rate * (hi - lo))) }], lifetime: [lo, hi],

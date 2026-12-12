@@ -62,16 +62,23 @@ const leg = (id: string, deg: number, len: number, ratio: number, grad: Gradient
   ];
 };
 
-/** Skid fan rays: [angle from +X in degrees (up is +), speed m/s, width]. Fixed, so each outline sits under its body. */
-const FAN: [number, number, number][] = [
-  [12, 5.2, 0.12], [20, 6.6, 0.14], [27, 5.6, 0.13], [33, 7.2, 0.16], [40, 6.0, 0.14],
-  [47, 6.8, 0.13], [55, 5.4, 0.13], [63, 6.2, 0.12], [72, 4.8, 0.1],
+/** Skid fan rays: [unit XY direction, speed m/s, width]. Fixed, so each outline sits under its body. */
+const FAN: [[number, number], number, number][] = [
+  [[0.9781476007338057, 0.20791169081775931], 5.2, 0.12], // 12 degrees
+  [[0.9396926207859084, 0.3420201433256687], 6.6, 0.14], // 20 degrees
+  [[0.8910065241883679, 0.4539904997395468], 5.6, 0.13], // 27 degrees
+  [[0.838670567945424, 0.5446390350150271], 7.2, 0.16], // 33 degrees
+  [[0.766044443118978, 0.6427876096865393], 6, 0.14], // 40 degrees
+  [[0.6819983600624985, 0.7313537016191705], 6.8, 0.13], // 47 degrees
+  [[0.573576436351046, 0.8191520442889918], 5.4, 0.13], // 55 degrees
+  [[0.45399049973954686, 0.8910065241883678], 6.2, 0.12], // 63 degrees
+  [[0.30901699437494745, 0.9510565162951535], 4.8, 0.1], // 72 degrees
 ];
 const fan = (p: Palette, back: boolean): Emitter[] =>
-  FAN.map(([deg, v, w], i) =>
+  FAN.map(([[x, y], v, w], i) =>
     em({
       id: `fan${back ? '_back' : ''}_${i}`, phase: 'impact', lifetime: 0.2, size: back ? w * 1.5 : w,
-      bursts: [{ time: 0.02, count: 1 }], velocity: [Math.cos(rad(deg)) * v, Math.sin(rad(deg)) * v, 0], gravity: 11,
+      bursts: [{ time: 0.02, count: 1 }], velocity: [x * v, y * v, 0], gravity: 11,
       // Hidden for the first steps, while a stretched tail still reaches back across the contact point.
       colorOverLifetime: back
         ? bandsAt([[0, p[0], 0], [0.28, p[0], 0.9], [0.65, p[1], 0.8]])

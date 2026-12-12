@@ -9,6 +9,7 @@
 // Light-background read: alpha-blended flat bands, outer bands the darkest; the only additive layer is a low glow.
 // Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
+import { fan } from '../../../spec/src/fan';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -53,14 +54,6 @@ const H = 1.5;
 const FLIGHT = 0.14;
 const SHELL_V = carry([0, H, 0], FLIGHT);
 const T = FLIGHT; // impact time
-/** Flat fan: `n` copies of an emitter, each thrown along its own horizontal direction (FXIR shapes spread in the
- * camera plane; a ring flat in the world needs a velocity per direction). Copies keep the base id's gradient. */
-const fan = (e: Emitter, n: number, v: number, turn = 0): Emitter[] =>
-  Array.from({ length: n }, (_, i) => {
-    const a = ((i + turn) / n) * Math.PI * 2;
-    const [vx, vy, vz] = e.velocity ?? [0, 0, 0];
-    return { ...e, id: `${e.id}_${i}`, velocity: [vx + Math.cos(a) * v, vy, vz + Math.sin(a) * v] as [number, number, number] };
-  });
 const baseId = (id: string) => id.replace(/_\d+$/, '');
 const RING_N = 10;
 const DUST_N = 8;

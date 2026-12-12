@@ -53,11 +53,23 @@ const SPOTS: [number, number, number][] = [
   [-0.78, 0.38, 10], [-0.22, 0.8, 37], [0.5, 0.62, 64], [0.92, 0.02, 21],
   [0.28, -0.18, 52], [-0.42, -0.12, 3], [-0.86, -0.55, 41], [0.12, -0.82, 28],
 ];
-/** Rivets on the boundary ring. */
-const RIVETS = 10;
+/** Boundary rivets at 0.2 + i * 2pi/10 radians. Keep the unit directions independent of the radius. */
+const RIVET_DIRECTIONS = [
+  [0.9800665778412416, 0.19866933079506122],
+  [0.6761156143683099, 0.7367955455941375],
+  [0.11391146653120064, 0.9934909047357762],
+  [-0.49180298981248144, 0.8707065057822322],
+  [-0.9096654198166136, 0.4153418158455323],
+  [-0.9800665778412416, -0.19866933079506127],
+  [-0.6761156143683099, -0.7367955455941376],
+  [-0.11391146653120054, -0.9934909047357762],
+  [0.49180298981248133, -0.8707065057822322],
+  [0.9096654198166136, -0.4153418158455324],
+] as const;
+const RIVETS = RIVET_DIRECTIONS.length;
 const rivetAt = (i: number): [number, number] => {
-  const a = (2 * Math.PI * i) / RIVETS + 0.2;
-  return [Math.cos(a) * R, Math.sin(a) * R];
+  const [x, z] = RIVET_DIRECTIONS[i]!;
+  return [x * R, z * R];
 };
 
 const em = (o: Pick<Emitter, 'id' | 'lifetime' | 'size' | 'colorOverLifetime' | 'render'> & Partial<Emitter>): Emitter => ({

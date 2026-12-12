@@ -75,9 +75,14 @@ const DRIPS: [number, number, number, number][] = [
   [-0.22, 0.85, 0.2, 0.0], [0.23, 0.74, 0.2, 0.06], [-0.25, 0.6, 0.2, 0.14], [0.26, 0.46, 0.2, 0.22], [-0.27, 0.36, 0.2, 0.3],
 ];
 
-/** Puddle lobes: [direction (rad, in the ground plane), size, spawn time in the impact phase, lifetime]. */
-const LOBES: [number, number, number, number][] = [
-  [0.2, 0.95, 0.0, 1.05], [1.3, 0.78, 0.06, 0.95], [2.3, 0.9, 0.03, 1.1], [3.3, 0.74, 0.1, 0.9], [4.3, 0.86, 0.05, 1.0], [5.3, 0.7, 0.12, 0.85],
+/** Puddle lobes: [unit XZ direction, size, spawn time in the impact phase, lifetime]. */
+const LOBES: [[number, number], number, number, number][] = [
+  [[0.9800665778412416, 0.19866933079506122], 0.95, 0, 1.05], // 0.2 rad
+  [[0.26749882862458735, 0.963558185417193], 0.78, 0.06, 0.95], // 1.3 rad
+  [[-0.6662760212798241, 0.7457052121767203], 0.9, 0.03, 1.1], // 2.3 rad
+  [[-0.9874797699088649, -0.1577456941432482], 0.74, 0.1, 0.9], // 3.3 rad
+  [[-0.40079917207997545, -0.9161659367494549], 0.86, 0.05, 1], // 4.3 rad
+  [[0.5543743361791608, -0.8322674422239013], 0.7, 0.12, 0.85], // 5.3 rad
 ];
 const build = (el: El): Emitter[] => {
   const p = muted(RAMPS[el], 0.3);
@@ -88,11 +93,11 @@ const build = (el: El): Emitter[] => {
     // The puddle under everything: six lobes that slide outward from the feet as the body slumps, so it spreads as an
     // irregular lobed pool (a glowing rim band under a darker molten body band; gaps between the lobes show the
     // ground), then each lobe shrinks away smoothly at its own pace; a small hot centre goes last.
-    ...(['shell', 'rim', 'fill'] as const).flatMap((kind) => LOBES.map(([ang, sz, t, life], i) => em({
+    ...(['shell', 'rim', 'fill'] as const).flatMap((kind) => LOBES.map(([[x, z], sz, t, life], i) => em({
       id: kind === 'shell' ? `lobe_shell_${i}` : kind === 'rim' ? `lobe_rim_${i}` : `lobe_${i}`, phase: 'impact',
       lifetime: life * 1.25,
       size: sz * (kind === 'shell' ? 1.26 : kind === 'rim' ? 1.18 : 1), rotation: i * 47, bursts: [{ time: t, count: 1 }], space: 'world',
-      velocity: [Math.cos(ang) * 0.4, 0, Math.sin(ang) * 0.4],
+      velocity: [x * 0.4, 0, z * 0.4],
       colorOverLifetime: kind === 'shell'
         ? bandsAt([[0, edge, 1], [0.8, edge, 0.6]])
         : kind === 'rim'

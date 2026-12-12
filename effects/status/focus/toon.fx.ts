@@ -7,6 +7,7 @@
 // Every part sits at the head: it is born where an unseen carrier, sent up from the body centre, dies
 // (spec/src/bands.ts `carry`). Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry, type Vec3 } from '../../../spec/src/bands';
+import { OCTANT_CENTERS } from '../../../spec/src/fan';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -130,9 +131,8 @@ const LINE_V = (LINE_R - LINE_STOP) / LINE_LIFE;
 const SNAP: [number, number][] = [[0, 0.3], [0.3, 1.25], [1, 1.7]];
 const SNAP_CORE: [number, number][] = [[0, 0.3], [0.26, 1.25], [0.88, 1.7], [1, 1.76]];
 const flare = (tag: string, phase: Phase, t0: number): Emitter[] => {
-  const lines = Array.from({ length: 8 }, (_, i): Emitter[] => {
-    const a = (i / 8) * 2 * Math.PI + Math.PI / 8;
-    const dir: Vec3 = [Math.cos(a), Math.sin(a), 0];
+  const lines = OCTANT_CENTERS.map(([x, y], i): Emitter[] => {
+    const dir: Vec3 = [x, y, 0];
     const at: Vec3 = [FACE[0] + LINE_R * dir[0], FACE[1] + LINE_R * dir[1], FACE[2]];
     const v: Vec3 = [-LINE_V * dir[0], -LINE_V * dir[1], 0];
     return [
