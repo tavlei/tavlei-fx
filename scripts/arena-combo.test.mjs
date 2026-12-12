@@ -71,10 +71,14 @@ test('standalone controls match the exported loops', t => {
     const target = join(dir, key);
     const r = spawnSync(process.execPath, ['--import', 'tsx', 'scripts/arena-starter.ts', key, target, archive], { encoding: 'utf8' });
     assert.equal(r.status, 0, r.stderr);
+    const definitions = JSON.parse(readFileSync(join(target, 'effects.json'), 'utf8'));
+    const expected = new Set(recipes[key].flatMap(({ref, style, impact}) =>
+      [ref, impact].filter(Boolean).map(id => id.split(':')[0] + '/' + style)));
+    assert.deepEqual(new Set(Object.keys(definitions)), expected);
     const page = readFileSync(join(target, 'index.html'), 'utf8');
     const code = readFileSync(join(target, 'combo.mjs'), 'utf8');
     assert.equal(page.includes('id="stop"'), code.includes('fx.loop('), key);
-    for (const file of ['index.html', 'combo.mjs', 'main.js', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
+    for (const file of ['index.html', 'combo.mjs', 'main.js', 'effects.json', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
       unlinkSync(join(target, file));
     }
     rmdirSync(target);
@@ -111,7 +115,7 @@ test('portal link exports only the selected module, texture and control', t => {
   const target = join(dir, 'starter');
   writeFileSync(archive, 'fixture');
   t.after(() => {
-    for (const file of ['index.html', 'combo.mjs', 'main.js', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
+    for (const file of ['index.html', 'combo.mjs', 'main.js', 'effects.json', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
       unlinkSync(join(target, file));
     }
     rmdirSync(target);
@@ -129,6 +133,8 @@ test('portal link exports only the selected module, texture and control', t => {
   assert.equal(snippet, readFileSync(join(target, 'combo.mjs'), 'utf8'));
   assert.match(snippet, /portal\/ground/);
   assert.doesNotMatch(snippet, /black_hole|shockwave/);
+  assert.deepEqual(Object.keys(JSON.parse(readFileSync(join(target, 'effects.json'), 'utf8'))),
+    ['portal/ground/realistic']);
   const config = readFileSync(join(target, 'vite.config.js'), 'utf8');
   assert.match(config, /portal_swirl/);
   assert.doesNotMatch(config, /void_tendrils|electric_arc/);

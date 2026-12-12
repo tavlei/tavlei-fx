@@ -89,9 +89,9 @@ class FxImpl implements Fx {
   /** One set of particle batches for every play (made at the first play, so an unused `createFx` draws no uuid). */
   private batch: FxBatch | null = null;
 
-  constructor(private o: FxOptions) {
+  constructor(private o: FxOptions, registry: FxRegistry) {
     this.kind = rendererKind(o.renderer);
-    this.registry = o.registry ?? defaultRegistry();
+    this.registry = registry;
     this.style = o.style;
   }
 
@@ -293,5 +293,10 @@ class FxImpl implements Fx {
 
 /** `renderer` may be a classic `WebGLRenderer` (GLSL materials) or a `WebGPURenderer` (TSL materials). */
 export function createFx(o: FxOptions): Fx {
-  return new FxImpl(o);
+  return new FxImpl(o, o.registry ?? defaultRegistry());
+}
+
+/** Requires a supplied registry so bundlers can drop the built-in effect catalogue. */
+export function createFxWithRegistry(o: FxOptions & { registry: FxRegistry }): Fx {
+  return new FxImpl(o, o.registry);
 }

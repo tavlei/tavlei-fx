@@ -1,9 +1,16 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 const root = resolve(process.argv[2]);
+// Catch a regression where the default registry keeps every authored effect in the bundle.
+const assets = resolve(root, 'dist/assets');
+const code = readdirSync(assets).filter(name => name.endsWith('.js'))
+  .map(name => readFileSync(resolve(assets, name), 'utf8')).join('\n');
+assert.ok(code.includes('vortex/black_hole/realistic'), 'missing Singularity definition');
+assert.ok(!code.includes('aoe/acid_rain/toon'), 'unrelated catalogue data in the Singularity bundle');
 const require = createRequire(resolve(root, 'package.json'));
 const { preview, createServer } = await import(pathToFileURL(require.resolve('vite')).href);
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import type { Fxir } from '@tavlei-fx/spec';
-import { createFx, createRegistry, type Fx } from '../src/index';
+import { createFx, createFxWithRegistry, createRegistry, type Fx } from '../src/index';
 import { effectIds, type Style } from '../src/generated/ids';
 import type { Pool } from '../src/pool';
 import type { FxInstance } from '../src/effect';
@@ -50,6 +50,20 @@ const loopFx = (): Fxir =>
     ],
     emitters: base.emitters.map((e) => ({ ...e, phase: 'loop' as const })),
   });
+
+it('plays only the supplied registry through the catalogue-free entry point', () => {
+  const scene = new THREE.Scene();
+  const registry = createRegistry({ 'projectile/orb/toon': variant({ id: 'projectile/orb' }) });
+  const fx = createFxWithRegistry({ scene, renderer: webgl, registry });
+  try {
+    expect(() => fx.play('nova/shockwave', { at: POS })).toThrow(/unknown effect/i);
+    fx.play('projectile/orb', { from: POS, to: [1, 0, 0] });
+    fx.update(DT);
+    expect(scene.children.length).toBeGreaterThan(0);
+  } finally {
+    fx.dispose();
+  }
+});
 
 function setup(fxs: Record<string, Fxir> = {}, o: { style?: Style } = {}) {
   const scene = new THREE.Scene();

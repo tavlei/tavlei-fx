@@ -48,6 +48,14 @@ try {
     console.warn('Dependency-only diagnostic:', d.message);
   }
   assert.deepEqual(check(example), baseline);
+  const slim = `
+    import { createFxWithRegistry, createRegistry } from 'tavlei-fx';
+    declare const options: import('tavlei-fx').FxOptions;
+    createFxWithRegistry({ ...options, registry: createRegistry({}) });
+  `;
+  assert.deepEqual(check(slim), baseline);
+  assert.deepEqual(check(slim + 'createFxWithRegistry(options);')
+    .filter(d => d.file?.endsWith('/main.ts')).map(d => d.code), [2345]);
   const negative = check(example + `
     declare const fx: import('tavlei-fx').Fx;
     fx.play('projectile/not-an-effect:fire', {});

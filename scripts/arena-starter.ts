@@ -11,11 +11,12 @@ if (!match || !folder || extra.length) {
 }
 const { key, title, mask, layers } = match;
 const variant = mask?.includes('0') ? ' / ' + layers.length + ' of ' + mask.length : '';
+const definitions: Record<string, unknown> = {};
 const files = new Set<string>();
 for (const { ref, style, impact } of layers) {
   for (const id of [ref.split(':')[0], impact].filter(Boolean)) {
     const data = readFileSync(`effects/${id}/${style}.fx.json`, 'utf8');
-    JSON.parse(data, (field, value) => {
+    definitions[id + '/' + style] = JSON.parse(data, (field, value) => {
       if (field === 'file' && typeof value === 'string' && /^textures\/[\w/-]+\.png$/.test(value)) files.add(value);
       return value;
     });
@@ -43,6 +44,7 @@ write('package.json', JSON.stringify({
   dependencies: { three: '0.187.0', 'tavlei-fx': 'file:./tavlei-fx.tgz' },
   devDependencies: { vite: '8.4.1' },
 }, null, 2));
+write('effects.json', JSON.stringify(definitions));
 write('combo.mjs', generateCombo(key, mask));
 write('vite.config.js', `import { readFileSync } from 'node:fs'
 const root = import.meta.resolve('tavlei-fx/package.json')
@@ -85,9 +87,11 @@ button:first-child{background:#e2d5ff;color:#181527}
 <footer><button id="replay">Replay</button> ${hasLoops ? '<button id="stop">Stop loops</button>' : ''}</footer>
 <script type="module" src="./main.js"></script></html>`);
 write('main.js', `import * as THREE from 'three'
-import { createFx, texturesReady } from 'tavlei-fx'
+import { createFxWithRegistry, createRegistry, texturesReady } from 'tavlei-fx'
+import definitions from './effects.json'
 import { playCombo } from './combo.mjs'
 
+const registry = createRegistry(definitions)
 const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas'), antialias: true })
 const scene = new THREE.Scene()
 scene.background = new THREE.Color('#090914')
@@ -108,7 +112,7 @@ let fx, stop, last
 async function replay() {
   renderer.setAnimationLoop(null)
   fx?.dispose()
-  const current = fx = createFx({ scene, renderer, camera })
+  const current = fx = createFxWithRegistry({ scene, renderer, camera, registry })
   stop = playCombo(fx)
   if (stopButton) stopButton.disabled = false
   await texturesReady()
