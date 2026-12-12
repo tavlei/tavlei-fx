@@ -1,17 +1,18 @@
 import { execFileSync } from 'node:child_process';
 import { accessSync, copyFileSync, renameSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { combos, recipes } from '../examples/showcase/recipes';
+import { parseCombo } from './parse-combo';
 import { generateCombo } from './generate-combo';
 
 const [name, folder, archive, ...extra] = process.argv.slice(2);
-const match = combos.find(([key, title]) => key === name || title.toLowerCase() === name?.toLowerCase());
+const match = parseCombo(name);
 if (!match || !folder || extra.length) {
   throw Error('Expected "Singularity" new-folder [path/to/tavlei-fx.tgz]');
 }
-const [key, title] = match;
+const { key, title, mask, layers } = match;
+const variant = mask?.includes('0') ? ' / ' + layers.length + ' of ' + mask.length : '';
 const files = new Set<string>();
-for (const { ref, style, impact } of recipes[key]) {
+for (const { ref, style, impact } of layers) {
   for (const id of [ref.split(':')[0], impact].filter(Boolean)) {
     const data = readFileSync(`effects/${id}/${style}.fx.json`, 'utf8');
     JSON.parse(data, (field, value) => {
@@ -20,7 +21,7 @@ for (const { ref, style, impact } of recipes[key]) {
     });
   }
 }
-const hasLoops = recipes[key].some(layer => layer.handle);
+const hasLoops = layers.some(layer => layer.handle);
 const dir = resolve(folder);
 if (archive) accessSync(archive);
 else {
@@ -42,7 +43,7 @@ write('package.json', JSON.stringify({
   dependencies: { three: '0.187.0', 'tavlei-fx': 'file:./tavlei-fx.tgz' },
   devDependencies: { vite: '8.4.1' },
 }, null, 2));
-write('combo.mjs', generateCombo(key));
+write('combo.mjs', generateCombo(key, mask));
 write('vite.config.js', `import { readFileSync } from 'node:fs'
 const root = import.meta.resolve('tavlei-fx/package.json')
 const files = ${JSON.stringify([...files])}.map(name => ({
@@ -80,7 +81,7 @@ button{color:inherit;background:#211e33;border:1px solid #736596;padding:12px 22
 button:disabled{opacity:.5;cursor:default}
 button:first-child{background:#e2d5ff;color:#181527}
 </style>
-<canvas></canvas><header><small>TAVLEI FX</small><h1>${title}</h1></header>
+<canvas></canvas><header><small>TAVLEI FX${variant}</small><h1>${title}</h1></header>
 <footer><button id="replay">Replay</button> ${hasLoops ? '<button id="stop">Stop loops</button>' : ''}</footer>
 <script type="module" src="./main.js"></script></html>`);
 write('main.js', `import * as THREE from 'three'

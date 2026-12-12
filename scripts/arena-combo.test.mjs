@@ -2,6 +2,7 @@
 import { mkdtempSync, writeFileSync, readFileSync, unlinkSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { parseCombo } from './parse-combo.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -78,4 +79,60 @@ test('standalone controls match the exported loops', t => {
     }
     rmdirSync(target);
   }
+});
+
+test('shared URLs and offline queries preserve every nonempty selection', () => {
+  for (const [key] of combos) {
+    const n = recipes[key].length;
+    for (let i = 1; i < 2 ** n; i++) {
+      const bits = i.toString(2).padStart(n, '0');
+      const query = '?show=' + key + '&layers=' + bits;
+      for (const prefix of ['', 'https://example.invalid/play/', 'file:///local.html']) {
+        const parsed = parseCombo(prefix + query + '#preview');
+        assert.equal(parsed.key, key);
+        assert.equal(parsed.mask, bits);
+        assert.deepEqual(parsed.layers, recipes[key].filter((_, j) => bits[j] === '1'));
+      }
+    }
+  }
+  assert.equal(parseCombo('show=void').layers.length, 3);
+  assert.equal(parseCombo('Ice Nova').key, 'frost');
+  for (const invalid of ['?show=missing', '?show=void&layers=000', '?show=void&layers=',
+    '?show=void&layers=11', '?show=void&show=gate', '?show=void&layers=001&layers=010',
+    '?show=void&fx=other', 'javascript:noop?show=void', '?show=void&layers=xxx']) {
+    assert.equal(parseCombo(invalid), undefined, invalid);
+  }
+  assert.equal(parseCombo('?show=void&layers=010', '111'), undefined);
+});
+
+test('portal link exports only the selected module, texture and control', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'arena-link-'));
+  const archive = join(dir, 'fixture.tgz');
+  const target = join(dir, 'starter');
+  writeFileSync(archive, 'fixture');
+  t.after(() => {
+    for (const file of ['index.html', 'combo.mjs', 'main.js', 'vite.config.js', 'package.json', 'tavlei-fx.tgz']) {
+      unlinkSync(join(target, file));
+    }
+    rmdirSync(target);
+    unlinkSync(archive);
+    rmdirSync(dir);
+  });
+  const input = '?show=void&layers=010';
+  const cli = (script, ...args) => {
+    const result = spawnSync(process.execPath, ['--import', 'tsx', 'scripts/' + script, ...args], { encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout;
+  };
+  const snippet = cli('arena-combo.ts', input, '-');
+  cli('arena-starter.ts', 'https://example.invalid/demo/' + input, target, archive);
+  assert.equal(snippet, readFileSync(join(target, 'combo.mjs'), 'utf8'));
+  assert.match(snippet, /portal\/ground/);
+  assert.doesNotMatch(snippet, /black_hole|shockwave/);
+  const config = readFileSync(join(target, 'vite.config.js'), 'utf8');
+  assert.match(config, /portal_swirl/);
+  assert.doesNotMatch(config, /void_tendrils|electric_arc/);
+  const html = readFileSync(join(target, 'index.html'), 'utf8');
+  assert.match(html, /id="stop"/);
+  assert.match(html, /1 of 3/);
 });

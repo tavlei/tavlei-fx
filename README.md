@@ -43,6 +43,13 @@ npm run dev
 
 The starter packs the current web build into the new project. It needs no checkout at runtime. The generated Vite config serves the effect textures in development and emits them in production. Run `npm run build -- --base /demo/` in the starter and serve the resulting dist directory at /demo/. To verify this Singularity build with Playwright Chromium, run `node scripts/check-singularity.mjs ../singularity` from the checkout. This checks the first cast, stopping and replay at phone width. Use `npm run --silent arena:combo -- --list` for alternative names. The starter shows the visual effect alone, without arena characters or sound.
 
+Both commands also accept a copied arena combo URL or offline preset instead of a name. Quote it as one argument. Only the query is read, and no page is fetched. These examples keep just the ground portal from Singularity.
+
+```sh
+npm run arena:starter -- "?show=void&layers=010" ../portal
+npm run --silent arena:combo -- "?show=void&layers=010" ../portal.mjs
+```
+
 ## Ask a coding agent
 
 Give the agent the path to this checkout and the [Tavlei FX skill](skills/tavlei-fx/SKILL.md). Try this request.
