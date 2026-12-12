@@ -18,7 +18,12 @@ try {
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
     value: { writeText: async text => { window.copied = text; } },
   }));
-  await page.goto(pathToFileURL('out/Tavlei-Arena.html').href + '?show=wings');
+  await page.goto(pathToFileURL('out/Start.html').href);
+  assert.match(await page.locator('header').innerText(), /\d+ effects/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.getByText('Copy prompt', { exact: true }).click();
+  assert.match(await page.evaluate(() => window.copied), /skills\/tavlei-fx\/SKILL.md/);
+  await page.getByRole('link', { name: /Phoenix/ }).click();
   await page.waitForFunction(() => window.__ready);
   for (const [i, shot] of ['meteor', 'void', 'wings', 'frost'].entries()) {
     await page.locator('.specials button').nth(i).click();

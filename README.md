@@ -17,7 +17,7 @@ npm ci
 npm run arena:offline
 ```
 
-Open `out/Tavlei-Arena.html`. Offline, `Copy preset` copies only the query (for example `?show=void`). Append it to another copy of the arena in the address bar. Hosted builds offer `Copy link` instead. For a live development server instead, run these from the checkout root after `npm ci` and open the URL Vite prints.
+Open `out/Start.html` to choose a scene or give your agent a task. Keep `Start.html`, `arena-preview.webp` and `Tavlei-Arena.html` together when moving the demo. You can also open `out/Tavlei-Arena.html` on its own. Offline, `Copy preset` copies only the query (for example `?show=void`). Append it to another copy of the arena in the address bar. Hosted builds offer `Copy link` instead. For a live development server instead, run these from the checkout root after `npm ci` and open the URL Vite prints.
 
 ```sh
 npm run build -w tavlei-fx

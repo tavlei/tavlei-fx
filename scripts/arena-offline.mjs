@@ -60,3 +60,7 @@ if (!html.includes(script) || html.includes('href="./hud.css"')) throw Error('Sh
 mkdirSync('out', { recursive: true });
 writeFileSync('out/Tavlei-Arena.html', html);
 console.log('out/Tavlei-Arena.html', Object.keys(effects).length, 'definitions,', Object.keys(textures).length, 'textures');
+const count = new Set(Object.values(effects).map(fx => fx.id)).size;
+writeFileSync('out/Start.html', read('examples/showcase/start.html').replace('{{count}}', String(count)));
+writeFileSync('out/arena-preview.webp', readFileSync('docs/media/arena-preview.webp'));
+console.log('Open out/Start.html or share the three files together.');
