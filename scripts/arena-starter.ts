@@ -74,15 +74,15 @@ write('index.html', `<!doctype html>
 <style>
 body{margin:0;background:#090914;color:#faf6ed;font:16px system-ui}
 canvas{display:block;width:100vw;height:100dvh}
-header,footer{position:absolute;left:6vw}header{top:5vh}footer{bottom:6vh}
+header,footer{position:absolute;left:6vw}header{top:5vh}footer{bottom:6vh;right:6vw;display:flex;flex-wrap:wrap;gap:6px}
 h1{font-size:clamp(24px,5vw,48px);font-weight:500;letter-spacing:-.04em;margin:.1em 0}
 small{color:#c6b6ff;letter-spacing:.18em}
-button{color:inherit;background:#211e33;border:1px solid #736596;padding:12px 22px;border-radius:24px;font:inherit;cursor:pointer}
+button{color:inherit;background:#211e33;border:1px solid #736596;padding:12px clamp(8px,2.4vw,22px);border-radius:24px;font:inherit;cursor:pointer}
 button:disabled{opacity:.5;cursor:default}
 button:first-child{background:#e2d5ff;color:#181527}
 </style>
 <canvas></canvas><header><small>TAVLEI FX${variant}</small><h1>${title}</h1></header>
-<footer><button id="replay">Replay</button> ${hasLoops ? '<button id="stop">Stop loops</button>' : ''}</footer>
+<footer><button id="replay">Play</button> <button id="pause" disabled>Pause</button> ${hasLoops ? '<button id="stop" disabled>Stop loops</button>' : ''}</footer>
 <script type="module" src="./main.js"></script></html>`);
 write('main.js', `import * as THREE from 'three'
 import { createFxWithRegistry, createRegistry, texturesReady } from 'tavlei-fx'
@@ -102,12 +102,31 @@ function resize() {
   camera.position.set(x, 2.5, Math.max(6, ${key === 'wings' ? 5.6 : 4} / camera.aspect))
   camera.lookAt(x, 1, 0)
   camera.updateProjectionMatrix()
+  if (paused && fx) renderer.render(scene, camera)
 }
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const replayButton = document.querySelector('#replay')
+const pauseButton = document.querySelector('#pause')
+let fx, stop, last, paused = true
 resize()
 window.addEventListener('resize', resize)
 const stopButton = document.querySelector('#stop')
-let fx, stop, last
+function frame(now) {
+  fx.update(Math.max(0, Math.min(0.1, (now - last) / 1000)))
+  last = now
+  renderer.render(scene, camera)
+}
+function setPaused(value) {
+  paused = value
+  pauseButton.textContent = paused ? 'Resume' : 'Pause'
+  last = performance.now()
+  renderer.setAnimationLoop(paused ? null : frame)
+}
 async function replay() {
+  paused = false
+  replayButton.textContent = 'Replay'
+  pauseButton.disabled = true
+  pauseButton.textContent = 'Pause'
   renderer.setAnimationLoop(null)
   fx?.dispose()
   const current = fx = createFxWithRegistry({ scene, renderer, camera, registry })
@@ -115,19 +134,19 @@ async function replay() {
   if (stopButton) stopButton.disabled = false
   await texturesReady()
   if (current !== fx) return
-  last = performance.now()
-  renderer.setAnimationLoop(now => {
-    fx.update(Math.max(0, Math.min(0.1, (now - last) / 1000)))
-    last = now
-    renderer.render(scene, camera)
-  })
+  pauseButton.disabled = false
+  setPaused(paused)
 }
-document.querySelector('#replay').onclick = replay
+pauseButton.onclick = () => setPaused(!paused)
+motion.addEventListener('change', () => {
+  if (motion.matches && fx) setPaused(true)
+})
+replayButton.onclick = replay
 if (stopButton) stopButton.onclick = () => {
   stop?.()
   stop = undefined
   stopButton.disabled = true
 }
-replay()
+if (!motion.matches) replay()
 `);
 console.log(title, dir, files.size, 'texture candidates. Run npm install and npm run dev there.');
