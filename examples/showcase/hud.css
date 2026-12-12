@@ -142,3 +142,5 @@ header em { color:#efc37d; font-style:normal }
 .fallback label { display:block; margin-top:16px }
 .fallback select, .fallback textarea { display:block; width:100%; margin-top:6px; padding:10px; font:inherit; border:1px solid #827695; border-radius:6px; background:#201c35; color:white }
 .fallback textarea { resize:vertical; overflow-wrap:anywhere; user-select:text }
+
+.graphics-status:not(:empty) { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:min(88vw,380px); background:#100e21f5; color:#fff1cf; border:1px solid #ac925b; border-radius:12px; padding:16px; text-align:center; pointer-events:none }

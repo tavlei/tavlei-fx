@@ -177,7 +177,7 @@ async function main(): Promise<void> {
   // Keep the frame clock current while paused, but redraw only after a visible change.
   let dirty = true;
   const invalidate = () => { dirty = true; };
-  canvas.addEventListener('webglcontextrestored', invalidate);
+  let graphicsLost = false;
   const notice = document.createElement('div');
   notice.className = 'copy-notice';
   notice.setAttribute('role', 'status');
@@ -296,9 +296,26 @@ async function main(): Promise<void> {
     freeze.setAttribute('aria-label', label);
     freeze.setAttribute('aria-keyshortcuts', 'P');
     freeze.classList.toggle('paused', value);
-    cues.pause(value);
+    cues.pause(value || graphicsLost);
   };
   if (!capture) {
+    // A temporary renderer outage must not change the user's pause setting.
+    const status = document.createElement('div');
+    status.className = 'graphics-status';
+    status.setAttribute('role', 'status');
+    document.body.append(status);
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      graphicsLost = true;
+      cues.pause(true);
+      status.textContent = '3D preview interrupted. Waiting for graphics to recover…';
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+      graphicsLost = false;
+      status.textContent = '';
+      cues.pause(paused);
+      invalidate();
+    });
     document.querySelector('.tools')!.append(freeze);
     freeze.onclick = () => setPaused(!paused);
     setPaused(paused);
@@ -515,6 +532,7 @@ async function main(): Promise<void> {
   addEventListener('resize', resize);
 
   const frame = (dt: number): void => {
+    if (graphicsLost) return;
     const cycling = auto && !paused;
     if (autoBtn.getAttribute('aria-pressed') !== String(cycling)) {
       autoBtn.setAttribute('aria-pressed', String(cycling));
