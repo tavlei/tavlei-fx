@@ -1,6 +1,6 @@
 # tavlei-fx showcase
 
-A moonlit duel built with Three.js and the public Tavlei FX API. Drag to orbit, scroll to zoom, and double-click to reset. The scene uses procedural geometry and canvas textures.
+A moonlit duel built with Three.js and the public Tavlei FX API. Drag to orbit the current combo, scroll to zoom, and double-click to return to its original framing. Replay keeps your angle. Selecting a different combo starts with its own camera. The scene uses procedural geometry and canvas textures.
 
 ```bash
 # in the repo root

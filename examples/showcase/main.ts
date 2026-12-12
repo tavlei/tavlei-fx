@@ -336,6 +336,24 @@ async function main(): Promise<void> {
     tempest: [.88, 5.65, .81, 6.6],
     bloom: [.06, 5.65, -.22, 6.25],
   };
+  let yaw = 0, elevation = 0, distance = 1;
+  function resetOrbit() {
+    yaw = elevation = 0;
+    distance = 1;
+  }
+  // Apply input relative to each shot's own target and lens, including the off-centre Phoenix.
+  function aimShot(x: number, y: number) {
+    if (yaw || elevation || distance !== 1) {
+      const offset = camera.position;
+      const dx = offset.x - x;
+      const depth = offset.z;
+      const c = Math.cos(yaw), s = Math.sin(yaw);
+      offset.set(x + (dx * c + depth * s) * distance,
+        y + Math.max(.18, (offset.y - y + elevation * .55) * distance),
+        (depth * c - dx * s) * distance);
+    }
+    camera.lookAt(x, y, 0);
+  }
   function focusShot(dt: number) {
     if (!shot || cam) return;
     shotTime += dt;
@@ -348,7 +366,7 @@ async function main(): Promise<void> {
       const distance = view?.[3] ?? (shot === 'meteor' ? 6.35 : overhead ? 4.65 : 5.55);
       const height = overhead ? 5.5 : center + (shot === 'meteor' ? 1.1 : .65);
       camera.position.set((drift - .5) * .32, height, distance - .24 * drift);
-      camera.lookAt(0, center, 0);
+      aimShot(0, center);
       const fit = shot === 'bloom' ? .79 : shot === 'void' ? .89 : 1;
       camera.zoom = fit * camera.aspect / (9 / 16);
       camera.updateProjectionMatrix();
@@ -359,7 +377,7 @@ async function main(): Promise<void> {
     const z = view?.[1] ?? (shot === 'wings' ? 4.1 : shot === 'void' ? 4.65 : 5.1);
     const portrait = Math.max(1, Math.min(1.48, .85 / camera.aspect));
     camera.position.set(x + (drift - .5) * .86, y + (shot === 'frost' || shot === 'bloom' ? 2.85 : 1.04), z * portrait - .4 * drift);
-    camera.lookAt(x, y, 0);
+    aimShot(x, y);
     camera.zoom = Math.min(1, camera.aspect / .8);
     camera.updateProjectionMatrix();
   }
@@ -381,6 +399,7 @@ async function main(): Promise<void> {
     cues.select('');
     preview?.dispose();
     if (active?.id === 'beam/heal') setStance(...homeX);
+    if (shot && !switching) resetOrbit();
     releaseShot();
     preview = undefined;
     ready = false;
@@ -397,6 +416,7 @@ async function main(): Promise<void> {
   function previewEffect(p: Pick, manual = true) {
     if (manual && paused) setPaused(false);
     if (manual) auto = false;
+    if ((p.shot || shot) && p.shot !== shot) resetOrbit();
     reset(true);
     active = p;
     const def = registry.get(p.id, p.style)!;
@@ -486,10 +506,9 @@ async function main(): Promise<void> {
   // A bounded orbit keeps the duel readable and leaves recording views untouched.
   if (!capture && !cam) {
     let drag: { id: number; x: number; y: number } | undefined;
-    let yaw = 0, elevation = 0, distance = 1;
     const pose = () => {
       invalidate();
-      releaseShot();
+      if (shot) { focusShot(0); return; }
       camera.position.set(8.4 * distance * Math.sin(yaw), .85 + distance * (2.45 + elevation), 8.4 * distance * Math.cos(yaw));
       camera.lookAt(0, .85, 0);
     };
@@ -513,7 +532,7 @@ async function main(): Promise<void> {
       distance = THREE.MathUtils.clamp(distance + e.deltaY * .0006, .84, 1.18);
       pose();
     };
-    canvas.ondblclick = () => { yaw = elevation = 0; distance = 1; pose(); };
+    canvas.ondblclick = () => { resetOrbit(); pose(); };
   }
   const resize = (): void => {
     const w = capture ? Number(params.get('w') ?? 640) : innerWidth;
