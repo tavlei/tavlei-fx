@@ -31,7 +31,7 @@ const BLACKBODY: Gradient = [
 const INTRO = 0.05;
 const LOOP_END = INTRO + 2 * CLIP;
 const END = LOOP_END + 0.8;
-const SHEET = { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 63] } as const;
+const SHEET = { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 63] } satisfies Emitter['textureSheet'];
 /** Flame copies: size, spread (circle facing the camera), same for the prewarm and the loop. */
 const FLAME_SIZE: [number, number] = [0.3, 0.4];
 const FLAME_SHAPE = { type: 'circle', radius: 0.18 } as const;
@@ -42,7 +42,7 @@ const EMBER_MOTION = {
   speed: [0.1, 0.3], size: [0.032, 0.048], shape: { type: 'circle', radius: 0.14 }, space: 'world',
   velocity: [0.04, 0.62, 0], gravity: -0.1, noise: { strength: 0.8, frequency: 1.6, scrollSpeed: 0.6, octaves: 2 },
   render: { mode: 'stretched', stretch: 0.06, texture: 'spark', blend: 'alpha', intensity: 1.2 },
-} as const;
+} satisfies Partial<Emitter>;
 /** The bed glow sinks 1 m/s and shows only in the last quarter of its 0.18 s life: it sits ~0.18 m under the source,
  * at the foot of the flames (FXIR has no emitter offset). */
 const BED_DROP = 1.15;
