@@ -279,8 +279,13 @@ async function main(): Promise<void> {
       : p.shot === 'meteor' || p.shot === 'frost' ? [0,.025,0]
       : target ? at(enemy, 0, height) : caster ? at(hero, 0, height) : [0, height, 0];
     const ref = `${p.id}:${p.element}` as const;
-    const loop = def.taxonomy.lifecycle === 'loop' && !travel;
-    const args = travel ? { from: hand(), to: role === 'beam' ? at(enemy, 0, 0.025) : chest() } : { at: pos };
+    // Unit paths need distinct endpoints without triggering the projectile hit response.
+    const pathHeight = p.id === 'dash/air_dash' ? 1 : 0.025;
+    const path = attach === 'unit' && def.taxonomy.attach.includes('from_to')
+      ? { from: at(hero, .45, pathHeight), to: at(enemy, -.45, pathHeight) }
+      : null;
+    const loop = def.taxonomy.lifecycle === 'loop' && !travel && !path;
+    const args = path ?? (travel ? { from: hand(), to: role === 'beam' ? at(enemy, 0, 0.025) : chest() } : { at: pos });
     const instance = createFx({ scene, renderer, camera, registry });
     preview = instance;
     if (!p.shot) instance.shakeCamera = camera;
@@ -327,9 +332,12 @@ async function main(): Promise<void> {
     copy.dataset.label = label;
     copy.hidden = false;
     showSelection(p);
+    const placement = path
+      ? `from: [${path.from.join(', ')}], to: [${path.to.join(', ')}]`
+      : travel ? 'from, to' : 'at: [' + pos.join(', ') + ']';
     codeEl.textContent = loop
       ? `const loop = fx.loop('${ref}', [${pos.join(', ')}], { style: '${p.style}' })`
-      : `fx.play('${ref}', { ${travel ? 'from, to' : 'at: [' + pos.join(', ') + ']'}, style: '${p.style}' })`;
+      : `fx.play('${ref}', { ${placement}, style: '${p.style}' })`;
     if (p.shot === 'meteor') codeEl.textContent += ".onHit(() => fx.play('explosion/large', { at: [0,.45,0], style: 'realistic' }))";
     codeEl.textContent += secondary + handles.map(name => `\n// ${name}.stop()`).join('');
     if (manual && !capture && location.protocol !== 'file:') history.replaceState(history.state, '', spellUrl(p.id));

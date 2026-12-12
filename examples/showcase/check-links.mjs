@@ -144,6 +144,13 @@ try {
     assert.ok(code.includes("fx.loop('" + id + ":") && code.includes(origin), code);
   }
   console.log('PASS cone and ground origins');
+  for (const id of ['dash/leap', 'dash/air_dash', 'splash/wake', 'smoke_cloud/dust_trail']) {
+    await library.locator('[data-id="' + id + '"]').click();
+    const code = await library.locator('#code').textContent();
+    const y = id === 'dash/air_dash' ? 1 : 0.025;
+    assert.ok(code.includes(`from: [-1.95, ${y}, 0], to: [1.95, ${y}, 0]`), code);
+  }
+  console.log('PASS unit paths');
   assert.deepEqual(faults, []);
   console.log('PASS library', registryCount);
   await library.close();
