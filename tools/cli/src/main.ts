@@ -3,7 +3,7 @@ import { findEffects, listEffects, loadCore, showEffect } from './core';
 import { serveStdio } from './mcp';
 
 const USAGE = `usage:
-  tavlei-fx find "<phrase>" [--style toon] [--limit N] [--json]
+  tavlei-fx find "<phrase or role/variant[:element]>" [--style toon] [--limit N] [--json]
   tavlei-fx show <id>        (projectile/orb or projectile/orb:fire)
   tavlei-fx list [--role R]
   tavlei-fx mcp              (stdio MCP server)`;

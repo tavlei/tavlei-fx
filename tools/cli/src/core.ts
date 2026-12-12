@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { exactReference } from '@tavlei-fx/spec/src/search/index';
 import { buildCatalogRows } from '@tavlei-fx/spec/src/search/catalog-json';
 import {
   buildSearchIndex,
@@ -88,7 +89,16 @@ export type FindResult = { query: string; hits: SearchHit[]; didYouMean: string[
 
 export function findEffects(core: Core, phrase: string, opts: { style?: string; limit?: number } = {}): FindResult {
   const hits = searchEffects(core.index, phrase, { style: opts.style, limit: opts.limit ?? 5 });
-  return { query: phrase, hits, didYouMean: hits.length ? [] : didYouMean(core, phrase.split(/\s+/).filter(Boolean)) };
+  if (hits.length) return { query: phrase, hits, didYouMean: [] };
+  const exact = exactReference(phrase);
+  if (exact) {
+    const cells = core.index.cells.filter(c => c.id === exact.id);
+    // An alternative must itself be available with the requested style.
+    const options = cells.filter(c => !opts.style || c.style === opts.style);
+    const alternatives = [...new Set(options.map(c => exact.id + ':' + c.element))].slice(0, 3);
+    return { query: phrase, hits, didYouMean: cells.length ? alternatives : didYouMean(core, [exact.id]) };
+  }
+  return { query: phrase, hits, didYouMean: didYouMean(core, phrase.split(/\s+/).filter(Boolean)) };
 }
 
 export type CellInfo = { key: string; element: string; style: string; intensity: string; status?: string };

@@ -11,6 +11,35 @@ describe('parseId', () => {
 });
 
 describe('findEffects', () => {
+  it('resolves every authored ID and element/style before limiting', () => {
+    for (const id of new Set(core.index.cells.map(c => c.id))) {
+      const hits = findEffects(core, id).hits;
+      expect(hits.length, id).toBeGreaterThan(0);
+      expect(hits.every(h => h.id === id), id).toBe(true);
+    }
+    for (const { id, style, element } of core.index.cells) {
+      const query = id + ':' + element;
+      expect(findEffects(core, id, { style, limit: 1 }).hits[0]).toMatchObject({ id, style });
+      expect(findEffects(core, query, { limit: 1 }).hits[0]).toMatchObject({ id, element });
+      const { hits } = findEffects(core, query, { style, limit: 1 });
+      expect(hits[0], query + ' ' + style).toMatchObject({ id, style, element });
+    }
+  });
+  it('does not substitute a different ID, element or style on exact misses', () => {
+    const typo = findEffects(core, 'projectile/orbb:fire');
+    expect(typo.hits).toEqual([]);
+    expect(typo.didYouMean).toContain('projectile/orb');
+    const missing = findEffects(core, 'slash/claw:water', { style: 'toon' });
+    expect(missing.hits).toEqual([]);
+    expect(missing.didYouMean).toContain('slash/claw:physical');
+    expect(findEffects(core, 'magic_circle/summon:tech', { style: 'toon' }).hits).toEqual([]);
+    expect(findEffects(core, 'slash/claw:neutral').hits).toEqual([]);
+  });
+  it('retains both intensities and leaves mixed text to phrase search', () => {
+    const exact = findEffects(core, '  slash/arc:physical  ', { style: 'toon' });
+    expect(exact.hits.map(h => h.intensity).sort()).toEqual(['basic', 'damage']);
+    expect(findEffects(core, 'projectile/orbb fireball').hits[0]?.id).toBe('projectile/orb');
+  });
   it('finds a fireball', () => {
     const r = findEffects(core, 'fireball', { limit: 3 });
     expect(r.hits.length).toBeGreaterThan(0);

@@ -212,6 +212,12 @@ function matchTerms(index: SearchIndex, phrase: string): Match[] {
   return found;
 }
 
+/** Only a complete snake_case FXIR reference is a lookup. Mixed text still uses phrase search. */
+export function exactReference(phrase: string): { id: string; element?: string } | undefined {
+  const match = /^([a-z][a-z0-9_]*\/[a-z][a-z0-9_]*)(?::([a-z][a-z0-9_]*))?$/.exec(phrase.trim());
+  return match ? { id: match[1]!, element: match[2] } : undefined;
+}
+
 export type SearchOptions = { style?: string; element?: string; role?: string; limit?: number };
 
 export function searchEffects(index: SearchIndex, phrase: string, opts: SearchOptions = {}): SearchHit[] {
@@ -220,7 +226,12 @@ export function searchEffects(index: SearchIndex, phrase: string, opts: SearchOp
 
   // best strength per (axis, value)
   const best = new Map<string, number>();
-  for (const { entries, len } of matchTerms(index, phrase)) {
+  const exact = exactReference(phrase);
+  if (exact) {
+    best.set('variant:' + exact.id, VERIFIED);
+    if (exact.element) best.set('element:' + exact.element, VERIFIED);
+  }
+  for (const { entries, len } of exact ? [] : matchTerms(index, phrase)) {
     const boost = 1 + 0.15 * (Math.max(1, len) - 1);
     for (const e of entries) {
       const k = `${e.axis}:${e.value}`;
@@ -234,6 +245,7 @@ export function searchEffects(index: SearchIndex, phrase: string, opts: SearchOp
 
   const hits: (SearchHit & { demand: number; rank: number })[] = [];
   for (const c of index.cells) {
+    if (exact && (c.id !== exact.id || (exact.element && c.element !== exact.element))) continue;
     if (opts.style && c.style !== opts.style) continue;
     if (opts.element && c.element !== opts.element) continue;
     const role = c.id.split('/')[0]!;
