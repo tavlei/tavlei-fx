@@ -14,14 +14,14 @@ if (name === '--vite') {
   if (!output || !inputs.length) throw Error('Expected --vite new-plugin.mjs combo [combo ...]');
   for (const input of inputs) {
     const selection = textureSelection(input);
-    if (!selection) throw Error('Expected a combo, shared combo link or effect ID/style');
+    if (!selection) throw Error('Expected a combo, copied arena link or effect ID/style');
     for (const file of selection) files.add(file);
   }
   writeFileSync(output, viteTextures(files), { flag: 'wx' });
 } else if (name === '--textures') {
   const selection = textureSelection(output);
   if (!selection || mask !== undefined || extra.length) {
-    console.error('Expected --textures followed by one combo, shared combo link or effect ID/style.');
+    console.error('Expected --textures followed by one combo, copied arena link or effect ID/style.');
     process.exitCode = 1;
   } else {
     const files = selection;

@@ -1,5 +1,5 @@
 import { globSync, readFileSync } from 'node:fs';
-import { parseCombo } from './parse-combo';
+import { arenaQuery, parseCombo } from './parse-combo';
 
 function definition(path: string, files: Set<string>) {
   return JSON.parse(readFileSync(path, 'utf8'), (field, value) => {
@@ -29,9 +29,22 @@ export function textureSelection(input?: string) {
   catalogue ??= new Map(globSync('effects/*/*/*.fx.json').map(path => [
     path.replaceAll('\\', '/').slice('effects/'.length, -'.fx.json'.length), path,
   ]));
-  const path = catalogue.get(input);
+  let key = input;
+  let element: string | null = null;
+  if (input.includes('?') || input.startsWith('fx=')) {
+    const params = arenaQuery(input);
+    if (!params || params.getAll('fx').length !== 1 || params.getAll('style').length !== 1 ||
+        params.getAll('element').length !== 1 || params.has('show') || params.has('layers') || params.has('spell')) return;
+    const id = params.get('fx')!;
+    const style = params.get('style')!;
+    if (style.includes('/')) return;
+    key = id + '/' + style;
+    element = params.get('element');
+  }
+  const path = catalogue.get(key);
   if (!path) return;
   const files = new Set<string>();
-  definition(path, files);
+  const def = definition(path, files);
+  if (element !== null && !Object.hasOwn(def.elements, element)) return;
   return files;
 }

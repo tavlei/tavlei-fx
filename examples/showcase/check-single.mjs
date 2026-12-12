@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
@@ -42,6 +43,12 @@ try {
     await page.getByText('Copy code', { exact: true }).click();
     assert.equal(await page.evaluate(() => window.copied), snippet);
   }
+  await page.goto(pathToFileURL('out/Tavlei-Arena.html').href + '?fx=aoe%2Fblizzard&style=toon&element=ice');
+  await page.waitForFunction(() => window.__ready);
+  await page.getByText('Copy preset', { exact: true }).click();
+  const link = await page.evaluate(() => window.copied);
+  const files = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/arena-combo.ts', '--textures', link]);
+  assert.deepEqual(JSON.parse(files.toString()), ['assets/textures/toon/frost_flake.png', 'assets/textures/toon/frost_shard.png']);
   await page.locator('.stop').click();
   assert.equal(await copy.count(), 0);
   assert.deepEqual(errors, []);

@@ -1,7 +1,8 @@
 // Run from the checkout with npm run test:arena. Also included in npm test.
-import { mkdirSync, rmSync, mkdtempSync, writeFileSync, readFileSync, unlinkSync, rmdirSync } from 'node:fs';
+import { globSync, mkdirSync, rmSync, mkdtempSync, writeFileSync, readFileSync, unlinkSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { textureSelection } from './combo-assets.ts';
 import { parseCombo } from './parse-combo.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -266,7 +267,7 @@ test('Vite plugin merges selected assets without overwriting an existing file', 
   assert.equal(run().status, 1);
   assert.equal(run('Phoenix', '?show=void&layers=000').status, 1);
   const link = 'https://example.invalid/?show=void&layers=010&other=BADINPUT';
-  const ok = run(link, 'Phoenix', link, 'aoe/blizzard/toon');
+  const ok = run(link, 'Phoenix', link, '?fx=aoe%2Fblizzard&style=toon&element=ice');
   assert.equal(ok.status, 0, ok.stderr);
   const source = readFileSync(file, 'utf8');
   assert.match(source, /export default/);
@@ -289,4 +290,30 @@ test('catalogue textures use only exact published ID and style pairs', () => {
     assert.equal(invalid.status, 1);
     assert.equal(invalid.stdout, '');
   }
+});
+
+test('copied catalogue links select exactly the files of their published style', () => {
+  const paths = globSync('effects/**/*.fx.json');
+  assert.ok(paths.length);
+  for (const path of paths) {
+    const raw = readFileSync(path, 'utf8');
+    const { id, style, elements } = JSON.parse(raw);
+    const files = new Set(raw.match(/textures\/[\w/-]+\.png/g) ?? []);
+    for (const element of Object.keys(elements)) {
+      const query = '?' + new URLSearchParams({ fx: id, style, element });
+      assert.deepEqual(textureSelection(query), files, query);
+    }
+  }
+  const link = '?fx=aoe%2Fblizzard&style=toon&element=ice';
+  for (const prefix of ['https://example.invalid/', 'file:///local.html']) {
+    assert.deepEqual(textureSelection(prefix + link + '#view'), textureSelection('aoe/blizzard/toon'));
+  }
+  for (const extra of ['&style=toon', '&fx=aoe%2Fblizzard', '&element=ice', '&show=void', '&layers=101', '&spell=fireball']) {
+    assert.equal(textureSelection(link + extra), undefined);
+  }
+  for (const value of ['constructor', 'unknown', '']) {
+    assert.equal(textureSelection(link.replace('element=ice', 'element=' + value)), undefined);
+  }
+  assert.equal(textureSelection('data:text/plain,' + link), undefined);
+  assert.equal(textureSelection('?fx=aoe%2Fblizzard'), undefined);
 });
