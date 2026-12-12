@@ -72,7 +72,7 @@ export default defineEffect({
       id: 'core', phase: 'loop', anchor: 'source', loop: true, maxParticles: 3,
       lifetime: 1, speed: 0, size: 0.5, rate: 2, bursts: [{ time: 0, count: 2 }],
       shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [{ t: 0, color: V[0], a: 0.5 }, { t: 0.5, color: V[0], a: 0.95 }, { t: 1, color: V[0], a: 0.5 }],
+      colorOverLifetime: [{ t: 0, color: V[0], a: 1 }, { t: 0.5, color: V[0], a: 1 }, { t: 1, color: V[0], a: 1 }],
       render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: 2 },
     },
     {

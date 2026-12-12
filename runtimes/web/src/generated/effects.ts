@@ -2255820,17 +2255820,17 @@ export const effects: Record<string, unknown> = {
         ],
         "colorOverLifetime": [
           {
-            "a": 0.5,
+            "a": 1,
             "color": "#0a0620",
             "t": 0
           },
           {
-            "a": 0.95,
+            "a": 1,
             "color": "#0a0620",
             "t": 0.5
           },
           {
-            "a": 0.5,
+            "a": 1,
             "color": "#0a0620",
             "t": 1
           }
