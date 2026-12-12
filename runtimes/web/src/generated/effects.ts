@@ -1724143,42 +1724143,150 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 1,
-            "color": "#fbfcff",
+            "color": "#5148c8",
             "t": 0
           },
           {
-            "a": 1,
-            "color": "#cfe0ff",
-            "t": 0.6
+            "a": 0.85,
+            "color": "#5148c8",
+            "t": 0.16666666666666666
+          },
+          {
+            "a": 0.22,
+            "color": "#5148c8",
+            "t": 0.3333333333333333
+          },
+          {
+            "a": 0.95,
+            "color": "#5148c8",
+            "t": 0.5
+          },
+          {
+            "a": 0.55,
+            "color": "#5148c8",
+            "t": 0.6666666666666666
+          },
+          {
+            "a": 0.24,
+            "color": "#5148c8",
+            "t": 0.8333333333333334
           },
           {
             "a": 0,
-            "color": "#8fa8ff",
+            "color": "#5148c8",
+            "t": 1
+          }
+        ],
+        "id": "bolt_rim",
+        "lifetime": 0.32,
+        "loop": false,
+        "maxParticles": 1,
+        "phase": "impact",
+        "rate": 0,
+        "render": {
+          "blend": "alpha",
+          "intensity": 1,
+          "mode": "stretched",
+          "order": 0,
+          "stretch": 17,
+          "texture": {
+            "file": "textures/procedural/storm_bolt_rim.png"
+          }
+        },
+        "shape": {
+          "type": "point"
+        },
+        "size": 1.12,
+        "space": "world",
+        "speed": 0,
+        "textureSheet": {
+          "cols": 1,
+          "fps": 0.001,
+          "mode": "fps",
+          "rows": 2
+        },
+        "velocity": [
+          0,
+          -0.18,
+          0
+        ]
+      },
+      {
+        "anchor": "target",
+        "bursts": [
+          {
+            "count": 1,
+            "time": 0
+          }
+        ],
+        "colorOverLifetime": [
+          {
+            "a": 1,
+            "color": "#cfe0ff",
+            "t": 0
+          },
+          {
+            "a": 0.85,
+            "color": "#cfe0ff",
+            "t": 0.16666666666666666
+          },
+          {
+            "a": 0.22,
+            "color": "#cfe0ff",
+            "t": 0.3333333333333333
+          },
+          {
+            "a": 0.95,
+            "color": "#cfe0ff",
+            "t": 0.5
+          },
+          {
+            "a": 0.55,
+            "color": "#cfe0ff",
+            "t": 0.6666666666666666
+          },
+          {
+            "a": 0.24,
+            "color": "#cfe0ff",
+            "t": 0.8333333333333334
+          },
+          {
+            "a": 0,
+            "color": "#cfe0ff",
             "t": 1
           }
         ],
         "id": "bolt",
-        "lifetime": 0.14,
+        "lifetime": 0.32,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
         "rate": 0,
         "render": {
           "blend": "additive",
-          "intensity": 3,
+          "intensity": 2,
           "mode": "stretched",
-          "stretch": 0.12,
-          "texture": "streak"
+          "order": 1,
+          "stretch": 17,
+          "texture": {
+            "file": "textures/procedural/storm_bolt.png"
+          }
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.5,
+        "size": 1.12,
         "space": "world",
         "speed": 0,
+        "textureSheet": {
+          "cols": 1,
+          "fps": 0.001,
+          "mode": "fps",
+          "rows": 2
+        },
         "velocity": [
           0,
-          70,
+          -0.18,
           0
         ]
       },
@@ -1724215,14 +1724323,14 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "additive",
-          "intensity": 2.6,
+          "intensity": 1.4,
           "mode": "billboard",
           "texture": "flash"
         },
         "shape": {
           "type": "point"
         },
-        "size": 3,
+        "size": 1.35,
         "sizeOverLifetime": [
           [
             0,
@@ -1724326,8 +1724434,8 @@ export const effects: Record<string, unknown> = {
         "phase": "impact",
         "rate": 0,
         "render": {
-          "blend": "additive",
-          "intensity": 2,
+          "blend": "alpha",
+          "intensity": 1,
           "mode": "horizontal",
           "order": -1,
           "texture": "ring"
@@ -1724335,7 +1724443,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 3.4,
+        "size": 2.85,
         "sizeOverLifetime": [
           [
             0,
@@ -1724386,8 +1724494,8 @@ export const effects: Record<string, unknown> = {
         "phase": "impact",
         "rate": 0,
         "render": {
-          "blend": "additive",
-          "intensity": 1.2,
+          "blend": "alpha",
+          "intensity": 1.15,
           "material": "clip",
           "mode": "billboard",
           "texture": {
