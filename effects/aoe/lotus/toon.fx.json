@@ -1,0 +1,483 @@
+{
+  "defaultElement": "nature",
+  "duration": 1.8,
+  "elements": {
+    "nature": {
+      "gradients": {
+        "heart": [
+          {
+            "a": 1,
+            "color": "#fffdb7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fffdb7",
+            "t": 0.82
+          },
+          {
+            "a": 0,
+            "color": "#fffdb7",
+            "t": 1
+          }
+        ],
+        "pollen": [
+          {
+            "a": 1,
+            "color": "#ffdd49",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffdd49",
+            "t": 0.82
+          },
+          {
+            "a": 0,
+            "color": "#ffdd49",
+            "t": 1
+          }
+        ],
+        "whorl_0": [
+          {
+            "a": 1,
+            "color": "#fffab7",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fffab7",
+            "t": 0.82
+          },
+          {
+            "a": 0,
+            "color": "#fffab7",
+            "t": 1
+          }
+        ],
+        "whorl_1": [
+          {
+            "a": 1,
+            "color": "#c5ffe1",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#c5ffe1",
+            "t": 0.82
+          },
+          {
+            "a": 0,
+            "color": "#c5ffe1",
+            "t": 1
+          }
+        ],
+        "whorl_2": [
+          {
+            "a": 1,
+            "color": "#88f7da",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#88f7da",
+            "t": 0.82
+          },
+          {
+            "a": 0,
+            "color": "#88f7da",
+            "t": 1
+          }
+        ]
+      }
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffab7",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffab7",
+          "t": 0.82
+        },
+        {
+          "a": 0,
+          "color": "#fffab7",
+          "t": 1
+        }
+      ],
+      "id": "whorl_0",
+      "lifetime": 1.46,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/lotus.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.25,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.08
+        ],
+        [
+          0.24,
+          1.04
+        ],
+        [
+          0.36,
+          1
+        ],
+        [
+          0.8,
+          1
+        ],
+        [
+          1,
+          0.55
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#c5ffe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#c5ffe1",
+          "t": 0.82
+        },
+        {
+          "a": 0,
+          "color": "#c5ffe1",
+          "t": 1
+        }
+      ],
+      "id": "whorl_1",
+      "lifetime": 1.28,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/lotus.png"
+        }
+      },
+      "rotation": 22.5,
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.48,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.08
+        ],
+        [
+          0.24,
+          1.04
+        ],
+        [
+          0.36,
+          1
+        ],
+        [
+          0.8,
+          1
+        ],
+        [
+          1,
+          0.55
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#88f7da",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#88f7da",
+          "t": 0.82
+        },
+        {
+          "a": 0,
+          "color": "#88f7da",
+          "t": 1
+        }
+      ],
+      "id": "whorl_2",
+      "lifetime": 1.1,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/lotus.png"
+        }
+      },
+      "rotation": 45,
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.55,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.08
+        ],
+        [
+          0.24,
+          1.04
+        ],
+        [
+          0.36,
+          1
+        ],
+        [
+          0.8,
+          1
+        ],
+        [
+          1,
+          0.55
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffdd49",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdd49",
+          "t": 0.82
+        },
+        {
+          "a": 0,
+          "color": "#ffdd49",
+          "t": 1
+        }
+      ],
+      "id": "pollen",
+      "lifetime": 0.92,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": 5,
+        "texture": "star"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.85,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.12
+        ],
+        [
+          0.19,
+          1
+        ],
+        [
+          0.72,
+          0.96
+        ],
+        [
+          1,
+          0.05
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffdb7",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffdb7",
+          "t": 0.82
+        },
+        {
+          "a": 0,
+          "color": "#fffdb7",
+          "t": 1
+        }
+      ],
+      "id": "heart",
+      "lifetime": 1.3,
+      "loop": false,
+      "maxParticles": 2,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": 6,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.35,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.12
+        ],
+        [
+          0.19,
+          1
+        ],
+        [
+          0.72,
+          0.96
+        ],
+        [
+          1,
+          0.05
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    }
+  ],
+  "fxir": "1.0",
+  "id": "aoe/lotus",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.32,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 0.68,
+      "name": "impact",
+      "start": 0.32
+    },
+    {
+      "end": 1.8,
+      "name": "hold",
+      "start": 0.68
+    }
+  ],
+  "rigView": "elevated",
+  "seed": 1,
+  "style": "toon",
+  "taxonomy": {
+    "attach": [
+      "point",
+      "area"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "aoe"
+  }
+}
