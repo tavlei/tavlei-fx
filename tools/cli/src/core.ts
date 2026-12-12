@@ -1,5 +1,5 @@
-import { existsSync, readdirSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   buildSearchIndex,
@@ -7,6 +7,7 @@ import {
   loadTaxonomy,
   searchEffects,
   suggest,
+  type Fxir,
   type SearchHit,
   type SearchIndex,
 } from '@tavlei-fx/spec';
@@ -17,7 +18,26 @@ export type Core = { root: string; index: SearchIndex };
 export const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 export function loadCore(root: string = repoRoot): Core {
-  const index = buildSearchIndex(loadTaxonomy(join(root, 'taxonomy')), loadCatalog(join(root, 'catalog.yaml')));
+  // The authoring catalog also lists planned variants. Intersect before scoring and limiting,
+  // reading each style only once and retaining just its element names.
+  const available = new Map<string, Set<string>>();
+  const cells = loadCatalog(join(root, 'catalog.yaml')).filter(({ id, style, element }) => {
+    const path = join(root, 'effects', id, style + '.fx.json');
+    let elements = available.get(path);
+    if (!elements) {
+      elements = new Set<string>();
+      if (existsSync(path)) {
+        const fx = JSON.parse(readFileSync(path, 'utf8')) as Fxir;
+        if (fx.id === id && fx.style === style) elements = new Set(Object.keys(fx.elements));
+      }
+      available.set(path, elements);
+    }
+    return elements.has(element);
+  });
+  const index = buildSearchIndex(loadTaxonomy(join(root, 'taxonomy')), cells);
+  // The taxonomy contributes status ids even when the catalog has no matching cells.
+  const ids = new Set(cells.map(c => c.id));
+  index.vocabulary = index.vocabulary.filter(word => !word.includes('/') || ids.has(word));
   return { root, index };
 }
 
@@ -45,16 +65,6 @@ export type ShowResult =
   | { ok: true; id: string; cells: CellInfo[]; authored: string[] }
   | { ok: false; error: string; didYouMean: string[] };
 
-/** Authored effect files for an id, as repo-relative paths. */
-function authoredFiles(core: Core, id: string): string[] {
-  const dir = join(core.root, 'effects', ...id.split('/'));
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((f) => f.endsWith('.fx.json'))
-    .sort()
-    .map((f) => relative(core.root, join(dir, f)).replace(/\\/g, '/'));
-}
-
 export function showEffect(core: Core, raw: string): ShowResult {
   const { id, element } = parseId(raw);
   const all = core.index.cells.filter((c) => c.id === id);
@@ -67,7 +77,7 @@ export function showEffect(core: Core, raw: string): ShowResult {
     ok: true,
     id,
     cells: cells.map((c) => ({ key: c.key, element: c.element, style: c.style, intensity: c.intensity, status: c.status })),
-    authored: authoredFiles(core, id),
+    authored: [...new Set(cells.map(c => `effects/${id}/${c.style}.fx.json`))].sort(),
   };
 }
 
