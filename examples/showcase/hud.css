@@ -96,8 +96,8 @@ header em { color:#efc37d; font-style:normal }
 .layer-list input { width:17px; height:17px; margin:0; accent-color:#ffcb78 }
 .layer-actions { display:grid; grid-template-columns: 2fr 3fr; gap:5px }
 #layers .layer-actions button { padding:7px 3px; min-height:34px }
-#layers .prompt { color:#1e1321; background:#ffdb92; border-color:#ffe8b3 }
-#layers .prompt:hover { background:#ffebbb }
+.rail .single-prompt, #layers .prompt { color:#1e1321; background:#ffdb92; border-color:#ffe8b3 }
+.rail .single-prompt:hover, #layers .prompt:hover { background:#ffebbb }
 #layers .restore:disabled { opacity:.5 }
 @media(max-width:415px) {
   .rail { gap:3px }

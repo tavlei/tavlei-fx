@@ -382,18 +382,19 @@ async function main(): Promise<void> {
       else instance.play(ref, { ...args, style: p.style }).onHit(() => {
         if (target || (travel && !path)) impact(p.element === 'ice' ? '#62d8ff' : '#ffae65', 8);
       });
-      const placement = path
-        ? `from: [${path.from.join(', ')}], to: [${path.to.join(', ')}]`
-        : travel ? 'from, to' : 'at: [' + pos.join(', ') + ']';
+      const point = (v: Vec3) => v.map(x => Number(x.toFixed(6))).join(', ');
+      const placement = 'from' in args
+        ? `from: [${point(args.from)}], to: [${point(args.to)}]`
+        : 'at: [' + point(args.at) + ']';
       codeEl.textContent = loop
-        ? `const loop = fx.loop('${ref}', [${pos.join(', ')}], { style: '${p.style}' })\n// loop.stop()`
+        ? `const loop = fx.loop('${ref}', [${point(pos)}], { style: '${p.style}' })\n// loop.stop()`
         : `fx.play('${ref}', { ${placement}, style: '${p.style}' })`;
     }
     const label = p.shot ? shotNames[shows.findIndex(item => item.shot === p.shot)]! : title(p.id);
     copy.dataset.spell = p.id;
     copy.dataset.label = label;
     copy.hidden = false;
-    showSelection(p);
+    showSelection(p, codeEl.textContent ?? '');
     if (manual && !capture && location.protocol !== 'file:') history.replaceState(history.state, '', spellUrl(p.id));
     void texturesReady().then(() => {
       if (preview !== instance) return;

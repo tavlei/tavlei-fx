@@ -52,6 +52,10 @@ effects and use close-up cameras. Drag to return to the manual camera. Examples:
 The library includes alternate palettes from the runtime, including neutral previews.
 The generic placement in the arena is a preview, not engine parity approval.
 
+## Hand off a catalogue effect
+
+Choose an individual effect, style and element. AI prompt copies a three.js integration request for that selection. Copy code uses the preview coordinates, including both endpoints for travelling effects. Adapt those positions to your game and use an existing `fx` instance. Run `node examples/showcase/check-single.mjs` after rebuilding the offline arena to check the handoff.
+
 ## Remix a combo
 
 Open a named preset and choose Layers. Use Copy AI prompt to paste a three.js integration request into your coding agent. It includes a local export command and only the active layers. The agent needs access to a Tavlei FX checkout. Toggle individual effects or use Restore all.
