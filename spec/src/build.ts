@@ -87,13 +87,10 @@ export function buildEffects(
   const written: string[] = [];
   const errors: string[] = [];
   const tax = loadTaxonomy(taxonomyDir);
-  for (const file of findEffectFiles(rootDir)) {
+  for (const [file, fx, error] of loadEffects(findEffectFiles(rootDir))) {
     const shown = relative(rootDir, file) || file;
-    let fx: unknown;
-    try {
-      fx = loadDefault(file);
-    } catch (e) {
-      errors.push(`${shown}: ${(e as Error).message}`);
+    if (error) {
+      errors.push(`${shown}: ${error.message}`);
       dropStale(file, outDir, errors, shown);
       continue;
     }
@@ -114,20 +111,57 @@ export function buildEffects(
 
 const specDir = fileURLToPath(new URL('..', import.meta.url));
 // Files outside a "type": "module" package load as CJS, which nests the default export one level deeper.
-const LOADER =
-  'const m = await import(process.argv[1]); let d = m.default; if (d && typeof d === "object" && "default" in d && !("fxir" in d)) d = d.default; process.stdout.write(JSON.stringify(d) ?? "undefined");';
+// Amortize TypeScript startup across small groups of pure effect definitions.
+// Recreate the process between groups and builds. Fall back to isolated imports
+// on failure so a broken file never suppresses its neighbours' diagnostics.
+function* loadEffects(files: string[]): Generator<[string, unknown, Error?]> {
+  const size = 24;
+  for (let i = 0; i < files.length; i += size) {
+    const group = files.slice(i, i + size);
+    if (group.length > 1) {
+      try {
+        const values = runLoader(group);
+        for (const [j, file] of group.entries()) yield [file, values[j]];
+        continue;
+      } catch {
+        // Retry individually below, including when a batch exceeds the OS argument limit.
+      }
+    }
+    for (const file of group) {
+      try {
+        yield [file, runLoader([file])[0]];
+      } catch (e) {
+        yield [file, undefined, e as Error];
+      }
+    }
+  }
+}
 
-/** Runs the `.fx.ts` in a child Node with tsx, so `buildEffects` stays synchronous and engine-independent. */
-function loadDefault(file: string): unknown {
-  const r = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', LOADER, pathToFileURL(file).href], {
+const LOADER = `
+  const result = [];
+  for (const url of process.argv.slice(1)) {
+    const m = await import(url);
+    let d = m.default;
+    if (d && typeof d === "object" && "default" in d && !("fxir" in d)) d = d.default;
+    const value = JSON.stringify(d);
+    if (value === undefined) throw Error("no default export (expected export default defineEffect({...}))");
+    result.push(value);
+  }
+  process.stdout.write("[" + result.join(",") + "]");
+`;
+
+function runLoader(files: string[]): unknown[] {
+  const urls = files.map(file => pathToFileURL(file).href);
+  const r = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', LOADER, ...urls], {
     cwd: specDir,
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
   });
   if (r.error) throw r.error;
-  if (r.status !== 0) throw new Error(`cannot load: ${(r.stderr || '').trim().split(/\r?\n/).slice(-3).join(' | ')}`);
-  if (r.stdout === 'undefined') throw new Error('no default export (expected export default defineEffect({...}))');
-  return JSON.parse(r.stdout);
+  if (r.status !== 0) throw new Error(`cannot load: ${(r.stderr || '').trim().split(/\r?\n/).slice(0, 6).join(' | ')}`);
+  const result = JSON.parse(r.stdout);
+  if (!Array.isArray(result) || result.length !== files.length) throw Error('missing effect definition');
+  return result;
 }
 
 /** Stale or missing generated files under `rootDir`: builds to a temp dir and byte-compares. `[]` when current. */

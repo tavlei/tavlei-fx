@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 
-Add `?show=void` to see Singularity or `?show=wings` for Phoenix. Open `Effects`, search for a spell, play it, then use `Copy code`. Try `Replay` in slow motion to see how the layers fit together.
+Add `?show=void` to see Singularity or `?show=wings` for Phoenix. Open `Effects`, search for a spell, play it, then use `Copy code`. The snippet uses your `fx` instance and scene references such as `from`, `to`, `at` or `enemy`. Set these in your game before running it. Try `Replay` in slow motion to see how the layers fit together.
 
 [More arena controls](examples/showcase/README.md) · [Small Vite example](examples/vite/README.md)
 

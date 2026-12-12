@@ -26,6 +26,13 @@ const bundle = await build({
   plugins: [{
     name: 'offline',
     setup(b) {
+      // Quarks registers shader chunks on the same Three instance as the renderer.
+      b.onResolve({ filter: /^three(\/|$)/ }, args => {
+        if (args.pluginData?.rootThree) return;
+        return b.resolve(args.path, {
+          kind: args.kind, resolveDir: process.cwd(), pluginData: { rootThree: true },
+        });
+      });
       b.onLoad({ filter: /generated[\\/]effects\.ts$/ }, () => ({
         contents: 'export const effects = window.arenaData',
       }));

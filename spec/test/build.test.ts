@@ -71,6 +71,18 @@ describe('effect build', { timeout: 300_000 }, () => {
     expect(checkEffects(join(repo, 'effects'))).toEqual([]);
   });
 
+  it('keeps neighbouring exports and names the failed import in a mixed batch', () => {
+    const root = tempDir('fxmixed-');
+    writeFileSync(join(root, 'a.fx.ts'), minimal('projectile'));
+    writeFileSync(join(root, 'b.fx.ts'), 'throw Error("broken fixture");');
+    writeFileSync(join(root, 'c.fx.ts'), minimal('projectile'));
+    const result = buildEffects(root);
+    expect(result.written).toEqual([join(root, 'a.fx.json'), join(root, 'c.fx.json')]);
+    expect(result.errors).toHaveLength(1);
+    expect(result.errors[0]).toContain('b.fx.ts');
+    expect(result.errors[0]).toContain('broken fixture');
+  });
+
   it('reports taxonomy errors with file path', () => {
     const root = tempDir('fxbad-');
     writeFileSync(join(root, 'bad.fx.ts'), minimal('projectle'));

@@ -44,6 +44,15 @@ for (const id of ['portal/ground', 'portal/vertical', 'vortex/black_hole']) {
 it('black hole masks the accretion disc throughout the loop', () => {
   const { emitters } = read('vortex/black_hole');
   const core = emitters.find(e => e.id === 'core')!;
-  expect(core.colorOverLifetime.every(k => k.a === 1)).toBe(true);
+  // The next opaque disc covers the previous disc's fade. Test maximum age
+  // between emissions, including one delayed step at the slowest supported rate.
+  const life = Number(core.lifetime);
+  const latest = (1 / core.rate + 1 / 30) / life;
+  const keys = core.colorOverLifetime;
+  expect(keys[0]).toMatchObject({ t: 0, a: 1 });
+  const covering = keys.findIndex(k => k.t >= latest);
+  expect(covering).toBeGreaterThan(0);
+  expect(keys.slice(0, covering + 1).every(k => k.a === 1)).toBe(true);
+  expect(core.render.blend).toBe('alpha');
   expect(core.render.order).toBeGreaterThan(emitters.find(e => e.id === 'orbit')!.render.order!);
 });
