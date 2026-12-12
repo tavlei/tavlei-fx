@@ -53,10 +53,10 @@ async function main(): Promise<void> {
   const actors = createActors(scene);
   const { hero, enemy } = actors;
   let elapsed = 0;
-  function impact(ice = false): void {
+  function impact(color = '#ff5918', power = 16): void {
     window.__hits++;
     actors.hit();
-    stage.flash(enemy.position.x, ice ? '#4adcff' : '#ff5918', 16);
+    stage.flash(enemy.position.x, color, power);
   }
 
   // 3. One `fx` per scene. `update(dt)` every frame steps all effects.
@@ -82,15 +82,15 @@ async function main(): Promise<void> {
     },
     {
       name: 'frost', label: 'Frost orb', code: "fx.play('projectile/orb:ice', { from, to })",
-      run: () => fx.play('projectile/orb:ice', { from: hand(), to: chest() }).onHit(() => impact(true)),
+      run: () => fx.play('projectile/orb:ice', { from: hand(), to: chest() }).onHit(() => impact('#4adcff')),
     },
     {
       name: 'beam', label: 'Holy beam', code: "fx.play('beam/pillar:holy', { from, to })",
-      run: () => fx.play('beam/pillar:holy', { from: hand(), to: at(enemy, 0, 0.025) }),
+      run: () => fx.play('beam/pillar:holy', { from: hand(), to: at(enemy, 0, 0.025) }).onHit(() => impact('#ffce66', 7)),
     },
     {
       name: 'slash', label: 'Sword slash', code: "fx.play('slash/arc', { from, to })",
-      run: () => fx.play('slash/arc', { from: at(enemy, -2.4, 1), to: at(enemy, 0.1, 1) }),
+      run: () => fx.play('slash/arc', { from: at(enemy, -2.4, 1), to: at(enemy, 0.1, 1) }).onHit(() => impact('#ff89a1', 10)),
     },
     {
       name: 'shield', label: 'Shield on/off', code: "const shield = fx.loop('shield/dome:arcane', at)   // shield.stop()",
@@ -114,7 +114,7 @@ async function main(): Promise<void> {
     },
     {
       name: 'storm', label: 'Thunderbolt', code: "fx.play('sky_strike/lightning_strike:lightning', { at })",
-      run: () => fx.play('sky_strike/lightning_strike:lightning', { at: at(enemy, 0, 0) }).onHit(() => impact(true)),
+      run: () => fx.play('sky_strike/lightning_strike:lightning', { at: at(enemy, 0, 0) }).onHit(() => impact('#4adcff')),
     },
   ];
 

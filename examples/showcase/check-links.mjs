@@ -14,6 +14,20 @@ try {
   browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
   const base = server.resolvedUrls.local[0];
   const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+  // Step around each FXIR impact boundary, then ensure the hold does not hit again.
+  const scene = await context.newPage();
+  for (const [spell, impact] of [['beam', 0.4], ['slash', 0.1]]) {
+    await scene.goto(base + '?capture=' + spell + '&w=320&h=180');
+    await scene.waitForFunction(() => window.__ready);
+    const hits = await scene.evaluate(time => {
+      const advance = dt => { window.__step(dt); return window.__hits; };
+      for (let i = 0; i < Math.round(time * 20) - 1; i++) advance(0.05);
+      return [advance(0.04), advance(0.02), advance(0.05)];
+    }, impact);
+    assert.deepEqual(hits, [0, 1, 1], spell + ' impact');
+    console.log('PASS', spell, 'impact timing');
+  }
+  await scene.close();
   for (const [width, height, spell, element] of [[320, 568, 'frost', 'ice'], [390, 844, 'fireball', 'fire']]) {
     const page = await context.newPage();
     await page.setViewportSize({ width, height });

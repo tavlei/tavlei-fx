@@ -191,7 +191,6 @@ export function createActors(scene: T.Scene) {
     cast(name: string) {
       if (['torch', 'coin'].includes(name)) return;
       action = 0;
-      if (name === 'slash' || name === 'beam') recoil = -0.19;
     },
     hit() { recoil = 0; },
     update(t: number, dt: number) {
