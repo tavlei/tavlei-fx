@@ -26,7 +26,7 @@ const glyphs = [
   'M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18',
 ];
 
-export function initHud(notice: HTMLElement): void {
+export function initHud(notice: HTMLElement, copyCode: HTMLButtonElement): void {
   if (document.body.classList.contains('capture')) return;
   const ui = document.getElementById('ui')!;
   const code = document.getElementById('code')!;
@@ -63,6 +63,16 @@ export function initHud(notice: HTMLElement): void {
     code.hidden = !code.hidden;
     toggle.setAttribute('aria-expanded', String(!code.hidden));
   };
+  const syncCode = () => {
+    const empty = !code.textContent?.trim();
+    copyCode.disabled = toggle.disabled = empty;
+    if (empty) {
+      code.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  };
+  new MutationObserver(syncCode).observe(code, { childList: true, characterData: true, subtree: true });
+  syncCode();
   buttons.push(toggle);
   buttons.slice(spells.length).forEach((b, i) => {
     b.title = b.textContent!.replace(/^AAuto/, 'Auto');

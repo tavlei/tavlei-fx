@@ -13,7 +13,8 @@ header em { color:#efc37d; font-style:normal }
 .tools button { background:#100e21ba; border:1px solid #cfb79060; border-radius:7px; display:flex; align-items:center; justify-content:center; gap:6px; padding:0 11px; height:36px; font-size:12px; font-weight:550; white-space:nowrap; box-shadow:0 2px 6px #0003 }
 .tools button::before { content:""; width:16px; height:16px; mask:var(--glyph) center/contain no-repeat; background:currentColor }
 .tools button.on, .tools button[aria-expanded=true] { border-color:#ffda90; color:#ffd585; background:#402634d9 }
-.tools button:hover { border-color:#fff1cf }
+.tools button:disabled { opacity:.45; cursor:default }
+.tools button:enabled:hover { border-color:#fff1cf }
 .tools kbd { display:none }
 #code { position:absolute; top:calc(clamp(12px,3vh,32px) + 44px); right:3vw; margin:0; width:min(94vw,410px); padding:12px; background:#0a0a17ef; border:1px solid #cfb79080; border-radius:7px; white-space:pre-wrap; overflow-wrap:anywhere; font:12px/1.45 monospace }
 .dock { position:absolute; bottom:max(14px,4.7vh); inset-inline:0; display:grid; justify-items:center; gap:clamp(6px,1.8vh,19px) }

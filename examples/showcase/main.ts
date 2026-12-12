@@ -186,6 +186,7 @@ async function main(): Promise<void> {
   copyCode.onclick = async () => {
     auto = false;
     const code = codeEl.textContent ?? '';
+    if (!code.trim()) return;
     try {
       await navigator.clipboard.writeText(code);
       copied('Code copied');
@@ -208,7 +209,7 @@ async function main(): Promise<void> {
   autoBtn.innerHTML = '<kbd>A</kbd>Autoplay';
   autoBtn.onclick = () => (auto = !auto);
   ui.append(autoBtn);
-  initHud(notice);
+  initHud(notice, copyCode);
   // The wide camera stays untouched for ordinary library previews and custom recordings.
   const home = camera.position.clone();
   const homeRotation = camera.quaternion.clone();

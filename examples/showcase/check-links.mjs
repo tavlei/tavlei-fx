@@ -74,8 +74,21 @@ try {
   await library.reload();
   await library.waitForFunction(() => window.__ready);
   assert.match(await library.locator('#code').textContent(), /meteor:ice/);
+  const viewCode = library.getByText('View code', { exact: true });
+  const copyCode = library.getByText('Copy code', { exact: true });
+  await viewCode.click();
+  assert.ok(await library.locator('#code').isVisible());
   await library.locator('.stop').click();
   assert.equal(library.url(), base);
+  assert.ok(await copyCode.isDisabled());
+  assert.ok(await viewCode.isDisabled());
+  assert.equal(await viewCode.getAttribute('aria-expanded'), 'false');
+  assert.ok(await library.locator('#code').isHidden());
+  await library.keyboard.press('2');
+  assert.ok(await copyCode.isEnabled());
+  assert.ok(await viewCode.isEnabled());
+  assert.match(await library.locator('#code').textContent(), /orb:ice/);
+  console.log('PASS stop and code recovery');
   // Style changes keep the current element unless that style lacks it.
   for (const [id, fromStyle, toStyle, expected] of [
     ['zone/wall', 'realistic', 'toon', 'ice'],
