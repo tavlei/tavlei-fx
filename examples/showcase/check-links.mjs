@@ -138,6 +138,12 @@ try {
     assert.ok((await library.locator('#code').textContent()).includes(id + ':' + expected));
   }
   console.log('PASS style changes');
+  for (const [id, origin] of [['cone/breath', '[-1.95, 1, 0]'], ['zone/wall', '[0, 0.025, 0]']]) {
+    await library.locator('[data-id="' + id + '"]').click();
+    const code = await library.locator('#code').textContent();
+    assert.ok(code.includes("fx.loop('" + id + ":") && code.includes(origin), code);
+  }
+  console.log('PASS cone and ground origins');
   assert.deepEqual(faults, []);
   console.log('PASS library', registryCount);
   await library.close();

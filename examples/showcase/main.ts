@@ -274,7 +274,10 @@ async function main(): Promise<void> {
     const caster = attach === 'caster' || attach === 'unit' || role === 'aura';
     const height = p.id === 'vortex/black_hole' ? 1.4 :
       ['impact', 'aura', 'status', 'pickup', 'world_ui', 'cast'].includes(role) ? 0.9 : 0.025;
-    const pos: Vec3 = p.shot === 'meteor' || p.shot === 'frost' ? [0,.025,0] : target ? at(enemy, 0, height) : caster ? at(hero, 0, height) : [0, height, 0];
+    // Cone loops face local +X, towards the opponent. Start them at the staff.
+    const pos: Vec3 = role === 'cone' ? hand()
+      : p.shot === 'meteor' || p.shot === 'frost' ? [0,.025,0]
+      : target ? at(enemy, 0, height) : caster ? at(hero, 0, height) : [0, height, 0];
     const ref = `${p.id}:${p.element}` as const;
     const loop = def.taxonomy.lifecycle === 'loop' && !travel;
     const args = travel ? { from: hand(), to: role === 'beam' ? at(enemy, 0, 0.025) : chest() } : { at: pos };
