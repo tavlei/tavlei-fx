@@ -266,13 +266,27 @@ test('Vite plugin merges selected assets without overwriting an existing file', 
   assert.equal(run().status, 1);
   assert.equal(run('Phoenix', '?show=void&layers=000').status, 1);
   const link = 'https://example.invalid/?show=void&layers=010&other=BADINPUT';
-  const ok = run(link, 'Phoenix', link);
+  const ok = run(link, 'Phoenix', link, 'aoe/blizzard/toon');
   assert.equal(ok.status, 0, ok.stderr);
   const source = readFileSync(file, 'utf8');
   assert.match(source, /export default/);
   assert.equal(source.match(/portal_swirl/g)?.length, 1);
   assert.doesNotMatch(source, /BADINPUT|void_tendrils/);
   assert.match(source, /fire/);
+  assert.match(source, /frost_flake/);
+  assert.match(source, /frost_shard/);
   assert.equal(run('Meteorfall').status, 1);
   assert.equal(readFileSync(file, 'utf8'), source);
+});
+
+test('catalogue textures use only exact published ID and style pairs', () => {
+  const run = name => spawnSync(process.execPath, ['--import', 'tsx', 'scripts/arena-combo.ts', '--textures', name], { encoding: 'utf8' });
+  const result = run('aoe/blizzard/toon');
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), ['assets/textures/toon/frost_flake.png', 'assets/textures/toon/frost_shard.png']);
+  for (const name of ['aoe/blizzard/realistic', 'aoe/blizzard/TOON', '../aoe/blizzard/toon', 'aoe/blizzard/*']) {
+    const invalid = run(name);
+    assert.equal(invalid.status, 1);
+    assert.equal(invalid.stdout, '');
+  }
 });

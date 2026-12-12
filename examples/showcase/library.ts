@@ -317,7 +317,7 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   return (p: Pick | null, snippet = '') => {
     current = p;
     command = p?.shot ? starterCommand(p.shot, p.layers) : '';
-    request = p?.shot ? agentPrompt(p.shot, p.layers) : snippet ? singlePrompt(snippet) : '';
+    request = p?.shot ? agentPrompt(p.shot, p.layers) : snippet ? singlePrompt(snippet, p ? p.id + '/' + p.style : undefined) : '';
     singleButton.hidden = !request || !!p?.shot;
     syncEditor(p);
     quick.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(p?.shot === shows[i]!.shot)));

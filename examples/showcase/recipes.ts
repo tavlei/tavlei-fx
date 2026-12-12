@@ -75,11 +75,12 @@ export function layerMask(shot: string, bits?: string | null) {
 }
 
 // Only use the snippet emitted by the preview or shortcut, never raw URL or search input.
-export function singlePrompt(code: string) {
+export function singlePrompt(code: string, effectStyle?: string) {
   return [
     'Integrate this Tavlei FX effect in my three.js game using the selected style and element.',
     'Use the local Tavlei FX checkout and skills/tavlei-fx/SKILL.md. Ask for the checkout if missing.',
     'Use the regular web package and its matching textures. Reuse my scene and render loop.',
+    effectStyle ? 'From the checkout run npm run --silent arena:combo -- --textures ' + effectStyle + ' for the package-relative PNG paths.' : '',
     'Adapt the arena coordinates to my game. Keep gameplay logic unchanged.',
     code.includes('fx.status(enemy,') ? 'Use the target THREE.Object3D as enemy for the three-second burn after impact.' : '',
     code.split('\n')[0],

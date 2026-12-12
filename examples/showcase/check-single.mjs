@@ -35,7 +35,9 @@ try {
     const text = await page.evaluate(() => window.copied);
     assert.ok(text.includes(snippet.split('\n')[0]), text);
     assert.equal(text.includes('loop.stop()'), loop);
-    assert.doesNotMatch(text, /BADINPUT|arena:combo/);
+    assert.doesNotMatch(text, /BADINPUT/);
+    const style = snippet.match(/style: '([^']+)'/)[1];
+    assert.ok(text.includes('--textures ' + id + '/' + style + ' '), text);
     assert.ok(await copy.evaluate(el => el.getBoundingClientRect().right <= innerWidth && el.offsetHeight < 45));
     await page.getByText('Copy code', { exact: true }).click();
     assert.equal(await page.evaluate(() => window.copied), snippet);

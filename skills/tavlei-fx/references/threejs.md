@@ -56,7 +56,7 @@ Open the preview origin at `/demo/?effect=blizzard`. In Network, check that both
 For an existing Vite game, generate one plugin from the Tavlei FX checkout. Use a new path in the game and pass every combo or shared selection you need. Overlapping PNGs are emitted once.
 
 ```sh
-npm run --silent arena:combo -- --vite "/absolute/game/fx-textures.mjs" Phoenix "?show=void&layers=010"
+npm run --silent arena:combo -- --vite "/absolute/game/fx-textures.mjs" Phoenix "?show=void&layers=010" aoe/blizzard/toon
 ```
 
 Import `textures` from `./fx-textures.mjs` in the game's Vite config and add it to the existing plugins array. Keep other plugins and the Three dedupe setting. Test both dev and production. The generated module is a build plugin, so keep it out of the browser entry point. Regenerate it at a new path when the selection changes.
