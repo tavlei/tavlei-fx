@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 // Run after npm run arena:offline.
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 try {
-  const page = await browser.newPage({ viewport: { width: 320, height: 568 } });
+  const page = await browser.newPage({ hasTouch: true, viewport: { width: 320, height: 568 } });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.context().setOffline(true);
@@ -15,6 +15,35 @@ try {
       window.copied = text;
     } },
   }));
+  await page.goto(pathToFileURL('out/Tavlei-Arena.html').href + '?show=void&layers=010&junk=BADINPUT');
+  await page.waitForFunction(() => window.__ready);
+  const focused = selector => page.evaluate(s => document.activeElement.matches(s), selector);
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.locator('.mix').press('Enter');
+    assert.ok(await focused('#layers input:enabled'), 'Layers should focus an editable checkbox');
+    await page.keyboard.press('Escape');
+    assert.ok(await focused('.mix'));
+    assert.ok(await page.locator('#layers').isHidden());
+    await page.locator('.browse').press('Enter');
+    assert.ok(await focused('#catalog input'), 'keyboard access to search');
+    await page.keyboard.press('Escape');
+    assert.ok(await focused('.browse'));
+    await page.locator('.mix').press('Space');
+    await page.locator('.mix').focus();
+    await page.keyboard.press('Escape');
+    assert.ok(await page.locator('#layers').isHidden());
+  }
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.locator('.browse').tap();
+  assert.ok(!(await focused('#catalog input')), 'pointer should not summon a mobile keyboard');
+  await page.keyboard.press('Escape');
+  await page.locator('.mix').press('Enter');
+  await page.locator('.restore').press('Enter');
+  assert.ok(await focused('#layers input:enabled'), 'disabled restore should not drop focus');
+  await page.keyboard.press('Escape');
+  await page.locator('.stop').press('Enter');
+  assert.ok(await focused('.browse'));
   await page.goto(pathToFileURL('out/Tavlei-Arena.html').href + '?show=void&layers=010&junk=BADINPUT');
   await page.waitForFunction(() => window.__ready);
   await page.locator('.mix').click();

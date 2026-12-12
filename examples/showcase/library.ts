@@ -114,16 +114,21 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
     mix.setAttribute('aria-expanded', String(open));
     if (open) { pause(); panel.hidden = true; browse.setAttribute('aria-expanded', 'false'); }
   };
-  mix.onclick = () => expand(editor.hidden);
+  const focusLayer = () => optionsBox.querySelector<HTMLInputElement>('input:enabled')?.focus();
+  mix.onclick = e => {
+    expand(editor.hidden);
+    if (!editor.hidden && e.detail === 0) focusLayer();
+  };
   editor.querySelector<HTMLButtonElement>('.dismiss')!.onclick = () => { expand(false); mix.focus(); };
-  editor.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { e.stopPropagation(); expand(false); mix.focus(); }
-  });
   const remix = (mask: string) => {
     if (!current?.shot) return;
     play({ ...current, layers: mask.includes('0') ? mask : undefined });
   };
-  allLayers.onclick = () => { if (editing) remix(layerMask(editing)); };
+  allLayers.onclick = e => {
+    if (!editing) return;
+    remix(layerMask(editing));
+    if (e.detail === 0) focusLayer();
+  };
   const syncEditor = (p: Pick | null) => {
     resetPrompt();
     mix.hidden = !p?.shot;
@@ -157,16 +162,20 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
     mix.textContent = p.layers ? 'Layers ' + count : 'Layers';
     allLayers.disabled = count === mask.length;
   };
-  const setOpen = (open: boolean) => {
+  const setOpen = (open: boolean, keyboard = false) => {
     if (open) expand(false);
     panel.hidden = !open;
     browse.setAttribute('aria-expanded', String(open));
-    if (open) { pause(); if (innerWidth > 850) search.focus(); }
+    if (open) { pause(); if (keyboard || innerWidth > 850) search.focus(); }
     else browse.focus({ preventScroll: true });
   };
-  browse.onclick = () => setOpen(panel.hidden);
+  browse.onclick = e => setOpen(panel.hidden, e.detail === 0);
   root.querySelector<HTMLButtonElement>('.close')!.onclick = () => setOpen(false);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented) return;
+    if (!panel.hidden) setOpen(false);
+    else if (!editor.hidden) { expand(false); mix.focus(); }
+  });
   const options = (values: string[]) => values.map(v => new Option(pretty(v), v));
   role.add(new Option('All categories', ''));
   role.add(new Option('✦ Featured', '*'));
@@ -293,7 +302,10 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   };
   element.onchange = () => { if (current) play(pick(current.id, current.style, element.value)!); };
   replay.onclick = launch.onclick = () => { if (current) select(current); };
-  clear.onclick = stop;
+  clear.onclick = e => {
+    stop();
+    if (e.detail === 0) browse.focus({ preventScroll: true });
+  };
   render();
   return (p: Pick | null, snippet = '') => {
     current = p;
