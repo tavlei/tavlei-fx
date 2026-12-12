@@ -39,6 +39,30 @@ describe('MCP server', () => {
     }
     await c.close();
   });
+  it('exposes every nonempty remix as validated structured content matching the module', async () => {
+    const c = await connect();
+    try {
+      const { tools } = await c.listTools();
+      for (const name of ['list_combos', 'show_combo']) {
+        expect(tools.find(t => t.name === name)?.outputSchema?.type).toBe('object');
+      }
+      const list = await c.callTool({ name: 'list_combos', arguments: {} });
+      expect(list.structuredContent).toEqual(json(list));
+      for (const { key, layers } of json(list).combos) {
+        for (let i = 1; i < 2 ** layers.length; i++) {
+          const bits = i.toString(2).padStart(layers.length, '0');
+          const selection = '?show=' + key + '&layers=' + bits;
+          const res = await c.callTool({ name: 'show_combo', arguments: { selection } });
+          const data = json(res);
+          expect(res.structuredContent).toEqual(data);
+          expect(data.layers).toEqual(layers.filter((_: string, n: number) => bits[n] === '1'));
+          expect(data.preset).toBe(bits.includes('0') ? selection : '?show=' + key);
+          expect(data.source).toContain('at = [' + data.origin.join(', ') + ']');
+          expect(data.loopCount).toBe(data.source.split('fx.loop(').length - 1);
+        }
+      }
+    } finally { await c.close(); }
+  }, 20_000);
   it('find_effect accepts only positive safe integer limits', async () => {
     const c = await connect();
     try {

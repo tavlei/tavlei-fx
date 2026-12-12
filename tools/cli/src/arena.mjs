@@ -17,6 +17,9 @@ export function showCombo(root, selection, language = 'js') {
   const { files } = comboAssets(match, root);
   return {
     key, title, layers: layers.map(layer => layer.title), language,
+    origin: [...layers[0].at],
+    loopCount: layers.filter(layer => layer.handle).length,
+    preset: '?show=' + key + (mask?.includes('0') ? '&layers=' + mask : ''),
     source: generateCombo(key, mask, language === 'ts'),
     textures: [...files].sort().map(file => 'assets/' + file),
   };

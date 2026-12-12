@@ -9,6 +9,10 @@ const text = (v: unknown, isError = false) => ({
   ...(isError ? { isError: true } : {}),
 });
 
+const combo = { key: z.string(), title: z.string(), layers: z.array(z.string()) };
+const language = z.enum(['js', 'ts']);
+const structured = (data: Record<string, unknown>) => ({ ...text(data), structuredContent: data });
+
 export function createServer(core: Core = loadCore()): McpServer {
   const server = new McpServer({ name: 'tavlei-fx', version: '0.0.0' });
 
@@ -60,9 +64,10 @@ export function createServer(core: Core = loadCore()): McpServer {
     {
       description: 'List named three.js arena combos, their keys and ordered layers. Use show_combo to obtain one module or remix.',
       inputSchema: {},
+      outputSchema: { combos: z.array(z.object(combo)) },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
-    async () => text(listCombos()),
+    async () => structured(listCombos()),
   );
 
   server.registerTool(
@@ -71,13 +76,19 @@ export function createServer(core: Core = loadCore()): McpServer {
       description: 'Return a three.js playCombo module and package-relative PNG paths for a named arena combo or shared selection. No network or file writes. Pass your Fx instance and an optional position. Call the returned stop function when loops should end.',
       inputSchema: {
         selection: z.string().describe('Combo name, key or shared link, e.g. Singularity or ?show=void&layers=010'),
-        language: z.enum(['js', 'ts']).optional().describe('Source language, default js'),
+        language: language.optional().describe('Source language, default js'),
+      },
+      outputSchema: {
+        ...combo, language, source: z.string(), textures: z.array(z.string()),
+        preset: z.string().describe('Portable arena query without host or unrelated parameters'),
+        origin: z.array(z.number()).length(3).describe('Default x, y, z anchor of the first enabled layer'),
+        loopCount: z.number().int().nonnegative().describe('Number of active loop handles stopped by the returned function'),
       },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async ({ selection, language }) => {
       const result = showCombo(core.root, selection, language);
-      return result ? text(result) : text({ error: 'Invalid combo or layer selection. Use list_combos for names and layer order.' }, true);
+      return result ? structured(result) : text({ error: 'Invalid combo or layer selection. Use list_combos for names and layer order.' }, true);
     },
   );
 

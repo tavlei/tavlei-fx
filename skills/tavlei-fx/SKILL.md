@@ -13,7 +13,7 @@ description: Use when adding or adapting 3D game VFX in three.js or Unity 6 URP 
 
 ## Match a named arena combo in three.js
 
-With MCP connected, call `list_combos` for names and layer order. Call `show_combo` with `selection` set to the name or shared combo link and `language` set to `js` or `ts`. Use the returned `source` and `textures` in the game. This read-only tool does not install dependencies or create files.
+With MCP connected, call `list_combos` for names and layer order. Call `show_combo` with `selection` set to the name or shared combo link and `language` set to `js` or `ts`. Read `structuredContent` or the equivalent JSON text. Use `source` and `textures` in the game. The `origin` is the first enabled layer’s default position. If `loopCount` is positive, retain the returned stop function. Use `preset` to reproduce the selection in the arena. This read-only tool does not install dependencies or create files.
 
 For a new standalone three.js demo, after `npm ci` run `npm run arena:starter -- Singularity ../singularity` in the checkout. The first export builds the web package. Exports recheck runtime sources, build outputs and selected textures before reuse. In that new directory run `npm install` and `npm run dev`. The starter archive only includes the explicit registry API and selected textures. Regenerate it when changing presets. For an existing game, use the regular web package and module export below instead.
 

@@ -39,6 +39,8 @@ it('serves sequential MCP requests and exits cleanly on stdin EOF', async () => 
     const combo = JSON.parse(response.result.content[0].text);
     expect(combo.source).toContain("import type { Fx } from 'tavlei-fx/game'");
     expect(combo.textures).toHaveLength(1);
+    expect(response.result.structuredContent).toEqual(combo);
+    expect(combo).toMatchObject({ preset: '?show=void&layers=010', origin: [0, 0.025, 0], loopCount: 1 });
     child.stdin.end();
     expect(await closed, diagnostics).toEqual([0, null]);
     expect(diagnostics).toBe('');

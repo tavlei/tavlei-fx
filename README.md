@@ -139,7 +139,7 @@ npx tavlei-fx list --role projectile
 
 For example, `fireball` matches `projectile/orb:fire`. Check `variants` in the `show` result for available style and element pairs.
 
-For MCP, configure a stdio server with command `node` and arguments `["/absolute/path/to/tavlei-fx/tools/cli/bin/tavlei-fx.mjs", "mcp"]`. For individual effects use `find_effect`, `show_effect` and `list_effects`. For layered three.js effects, call `list_combos` to see the layer order, then `show_combo` with `{"selection":"?show=void&layers=010","language":"ts"}` to get only the portal. The result includes module source and package-relative PNG paths. The server reads local recipes without fetching the URL or writing to your game.
+For MCP, configure a stdio server with command `node` and arguments `["/absolute/path/to/tavlei-fx/tools/cli/bin/tavlei-fx.mjs", "mcp"]`. For individual effects use `find_effect`, `show_effect` and `list_effects`. For layered three.js effects, call `list_combos` to see the layer order, then `show_combo` with `{"selection":"?show=void&layers=010","language":"ts"}` to get only the portal. Read `structuredContent` or the equivalent JSON text. The result includes module source, package-relative PNG paths, a portable preset query, the default world position and a loop count. The server reads local recipes without fetching the URL or writing to your game.
 
 ## Inside the library
 
