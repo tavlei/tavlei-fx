@@ -1,6 +1,7 @@
+import { comboAssets } from './combo-assets';
 import { execFileSync } from 'node:child_process';
 import { ensureStarterBuild, packStarter } from './pack-starter';
-import { accessSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { accessSync, copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parseCombo } from './parse-combo';
 import { generateCombo } from './generate-combo';
@@ -13,17 +14,7 @@ if (!match || !folder || extra.length || (launch && archive !== undefined)) {
 }
 const { key, title, mask, layers } = match;
 const variant = mask?.includes('0') ? ' / ' + layers.length + ' of ' + mask.length : '';
-const definitions: Record<string, unknown> = {};
-const files = new Set<string>();
-for (const { ref, style, impact } of layers) {
-  for (const id of [ref.split(':')[0], impact].filter(Boolean)) {
-    const data = readFileSync(`effects/${id}/${style}.fx.json`, 'utf8');
-    definitions[id + '/' + style] = JSON.parse(data, (field, value) => {
-      if (field === 'file' && typeof value === 'string' && /^textures\/[\w/-]+\.png$/.test(value)) files.add(value);
-      return value;
-    });
-  }
-}
+const { definitions, files } = comboAssets(match);
 const hasLoops = layers.some(layer => layer.handle);
 const dir = resolve(folder);
 if (existsSync(dir)) throw Error('Starter destination already exists. Choose a new directory.');

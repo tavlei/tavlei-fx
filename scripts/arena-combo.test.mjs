@@ -102,6 +102,7 @@ test('shared URLs and offline queries preserve every nonempty selection', () => 
       const suffix = bits.includes('0') ? '-' + bits : '';
       assert.equal(command, 'npm run arena:starter -- "' + prompt.match(/"(\?show=[^"]+)"/)[1] + '" ../' + key + suffix + '-demo');
       const selection = parseCombo(prompt.match(/"(\?show=[^"]+)"/)[1]);
+      assert.ok(prompt.includes('--textures "' + prompt.match(/"(\?show=[^"]+)"/)[1] + '"'));
       assert.equal(selection.key, key);
       assert.equal(selection.mask ?? '1'.repeat(n), bits);
       assert.equal(prompt.includes('returned stop function'), selection.layers.some(layer => layer.handle));
@@ -231,4 +232,28 @@ test('demo refuses occupied destinations before install or dev', t => {
   assert.notEqual(extra.status, 0);
   assert.match(extra.stderr, /Expected/);
   assert.throws(() => readFileSync(npm + '.called'), { code: 'ENOENT' });
+});
+
+test('texture CLI lists selected package assets, including impact dependencies', () => {
+  const run = (...args) => spawnSync(process.execPath, ['--import', 'tsx', 'scripts/arena-combo.ts', '--textures', ...args], { encoding: 'utf8' });
+  for (const [name, ids] of [
+    ['https://example.invalid/?show=void&layers=010', ['portal/ground']],
+    ['?show=meteor&layers=10', ['sky_strike/meteor', 'explosion/large']],
+    ['Singularity', ['vortex/black_hole', 'portal/ground', 'nova/shockwave']],
+  ]) {
+    const result = run(name);
+    assert.equal(result.status, 0, result.stderr);
+    const expected = new Set();
+    for (const id of ids) {
+      const json = readFileSync('effects/' + id + '/realistic.fx.json', 'utf8');
+      for (const file of json.match(/textures\/[\w/-]+\.png/g) ?? []) expected.add('assets/' + file);
+    }
+    assert.ok(expected.size);
+    assert.deepEqual(JSON.parse(result.stdout), [...expected].sort());
+  }
+  for (const args of [[], ['void', 'extra'], ['?show=void&layers=000']]) {
+    const invalid = run(...args);
+    assert.equal(invalid.status, 1);
+    assert.equal(invalid.stdout, '');
+  }
 });

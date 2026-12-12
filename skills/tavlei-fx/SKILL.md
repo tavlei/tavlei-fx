@@ -17,6 +17,8 @@ For a new standalone three.js demo, after `npm ci` run `npm run arena:starter --
 
 For an arena name such as Singularity, Phoenix or Ice Nova, run `npm run --silent arena:combo -- --list` in the checkout first. Each name represents multiple effects. Follow the [three.js installation steps](references/threejs.md), then run `npm run --silent arena:combo -- Singularity "/absolute/game/src/singularity.mjs"` with a new file path. For shared combos, pass the whole copied URL or offline query as one literal argument instead of the name in either command. Example: `npm run --silent arena:combo -- "?show=void&layers=010" "/absolute/game/src/portal.mjs"`. Do not append another mask or fetch the link. Existing files are never replaced.
 
+For the exact file list run `npm run --silent arena:combo -- --textures Singularity`, substituting the same name or quoted query used for the module. The JSON array contains package-relative PNG paths, including impact textures. Serve these in development and production.
+
 Import `playCombo` from the generated module. Call `const stopLoops = playCombo(fx, [0, 1.4, 0])` once for Singularity. The position anchors the first enabled layer. Omit it for arena coordinates. Call `stopLoops()` when the ability ends. One-shots finish naturally. Keep updating and rendering through the fade. Verify texture requests and replay. Audio and camera are arena-only.
 
 ## Find a match

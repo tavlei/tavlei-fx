@@ -53,6 +53,16 @@ npm run preview -- --base /demo/
 
 Open the preview origin at `/demo/?effect=blizzard`. In Network, check that both PNGs return `200 image/png`. A successful hit callback or an HTML response with status 200 cannot verify the textures.
 
+For an arena combo, run `npm run --silent arena:combo -- --textures "?show=void&layers=010"` in the checkout with the same selection as the exported module. The result is a JSON array of paths relative to the installed package. In the example plugin, replace the two frost names and their path construction with the returned list as follows. Keep the existing manifest lookup, middleware and build hook.
+
+```js
+const paths = ["assets/textures/flipbooks/k6lite/portal_swirl_violet_s633.png"]
+const textures = paths.map(fileName => ({
+  fileName,
+  source: readFileSync(new URL(fileName, manifest)),
+}))
+```
+
 For your own Vite app, bring over the example's texture plugin and extend its file list as needed. Alternatively, for production only, keep Vite's default JS chunks under `dist/assets/` and run the following from the app root after each build. This copies only the blizzard files. Change `dist` if you use another output directory.
 
 ```sh
