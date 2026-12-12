@@ -157,6 +157,7 @@ async function main(): Promise<void> {
     copy.hidden = name !== 'fireball' && name !== 'frost';
     copy.dataset.spell = name;
     copy.textContent = 'Copy link';
+    copyCode.textContent = 'Copy code';
     codeEl.textContent = a.code;
   };
   window.__cast = cast;
@@ -167,7 +168,26 @@ async function main(): Promise<void> {
     ui.append(b);
   });
 
-  ui.append(copy);
+  const copyCode = document.createElement('button');
+  copyCode.textContent = 'Copy code';
+  copyCode.onclick = async () => {
+    auto = false;
+    const code = codeEl.textContent ?? '';
+    try {
+      await navigator.clipboard.writeText(code);
+      copyCode.textContent = 'Code copied';
+    } catch {
+      window.prompt('Copy this code', code);
+    }
+  };
+  const slow = document.createElement('button');
+  slow.textContent = 'Slow motion ¼×';
+  slow.setAttribute('aria-pressed', 'false');
+  slow.onclick = () => {
+    const active = slow.classList.toggle('on');
+    slow.setAttribute('aria-pressed', String(active));
+  };
+  ui.append(copy, copyCode, slow);
   let autoT = 0;
   let autoI = 0;
   const autoOrder = ['fireball', 'beam', 'frost', 'slash', 'coin', 'fireball', 'shield'];
@@ -192,6 +212,7 @@ async function main(): Promise<void> {
   addEventListener('resize', resize);
 
   const frame = (dt: number): void => {
+    if (!capture && slow.classList.contains('on')) dt *= 0.25;
     if (auto) {
       autoT -= dt;
       if (autoT <= 0) {
