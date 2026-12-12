@@ -100,8 +100,8 @@ const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
     // The falling body.
     m_core: g([[0, '#ffffff', 0], [0.1, '#ffffff', 1], [1, p[4], 1]]),
     m_flame: fire
-      ? g([[0, '#ff9a50', 0], [0.1, '#ff9a50', 0.95], [1, '#ff9a50', 0.95]])
-      : g([[0, '#4aa8d4', 0], [0.1, '#4aa8d4', 0.95], [1, '#4aa8d4', 0.95]]),
+      ? g([[0, '#e85318', 0], [0.1, '#e85318', 0.95], [1, '#e85318', 0.95]])
+      : g([[0, '#1479ba', 0], [0.1, '#1479ba', 0.95], [1, '#1479ba', 0.95]]),
     m_smoke: g([[0, smoke, 0], [0.08, smoke, 0.75], [0.56, smoke, 0.7], [0.8, smoke, 0.35], [1, smoke, 0]]),
     m_shed: fire
       ? g([[0, p[4], 1], [0.3, p[3], 1], [0.7, p[2], 0.8], [1, p[1], 0]])
@@ -111,8 +111,8 @@ const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
       ? g([[0, '#1c1412', 0], [0.02, '#1c1412', 0.85], [0.8, '#1c1412', 0.7], [1, '#1c1412', 0]])
       : g([[0, p[1], 0], [0.02, p[1], 0.7], [0.8, '#5a88a8', 0.6], [1, '#5a88a8', 0]]),
     crater: fire
-      ? g([[0, p[4], 1], [0.1, p[3], 0.9], [0.4, p[2], 0.6], [0.75, p[1], 0.3], [1, p[0], 0]])
-      : g([[0, '#ffffff', 1], [0.1, p[4], 0.8], [0.4, p[3], 0.45], [0.7, p[2], 0.1], [0.85, p[2], 0]]),
+      ? g([[0, p[4], 1], [0.1, p[3], 0.9], [0.4, p[2], 0.6], [0.75, p[2], 0.48], [1, p[0], 0]])
+      : g([[0, '#ffffff', 1], [0.1, p[4], 0.8], [0.4, p[3], 0.45], [0.7, p[2], 0.38], [1, p[2], 0]]),
     kick: only(fire, w([[0, 0.9], [0.35, 0.7], [0.6, 0]])),
     skirt: only(fire, w([[0, 0], [0.15, 0.6], [0.5, 0.45], [0.75, 0]])),
     kick_ice: only(!fire, w([[0, 0.9], [0.35, 0.7], [0.6, 0]])),
@@ -136,7 +136,7 @@ const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
   };
 };
 
-const withJets = (l: Record<string, Gradient>) => ({ ...l, sparks_b: l.sparks!, sparks_c: l.sparks! });
+const withJets = (l: Record<string, Gradient>): Record<string, Gradient> => ({ ...l, sparks_b: l.sparks!, sparks_c: l.sparks! });
 const ELEMENTS = { fire: withJets(look(RAMPS.fire, 'fire')), ice: withJets(look(RAMPS.ice, 'ice')) };
 
 const one = (time = 0) => ({ loop: false, rate: 0, speed: 0, maxParticles: 2, bursts: [{ time, count: 1 }] });
@@ -157,7 +157,7 @@ const jet = (id: string, count: number, v: Vec3, spread: [number, number], life:
 const lobes = (id: string, material: string): Emitter => ({
   id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4,
   bursts: [{ time: 0, count: 2 }, { time: 0.14, count: 1 }],
-  lifetime: [1.5, 1.7], speed: [0.1, 0.35], size: [1.9, 2.4], rotation: [-18, 18], shape: { type: 'sphere', radius: 0.3 },
+  lifetime: [1.5, 1.7], speed: [0.1, 0.35], size: [1.6, 2.1], rotation: [-18, 18], shape: { type: 'sphere', radius: 0.3 },
   space: 'world', velocity: [0, 0.7, 0], gravity: 0, colorOverLifetime: [],
   sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.15]], textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: BURST, blend: 'alpha', intensity: 1, material, order: 2 },
@@ -165,7 +165,7 @@ const lobes = (id: string, material: string): Emitter => ({
 /** The ground kick: the procedural debris burst (ridged dust jets and chips thrown up, sagging into a settling haze). */
 const kick = (id: string, material: string): Emitter => ({
   id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 4, bursts: [{ time: 0.01, count: 2 }, { time: 0.08, count: 1 }],
-  lifetime: [1.3, 1.6], speed: [0.2, 0.5], size: [1.5, 2.0], rotation: [-8, 8], shape: { type: 'sphere', radius: 0.4 },
+  lifetime: [1.3, 1.6], speed: [0.2, 0.5], size: [1.22, 1.58], rotation: [-8, 8], shape: { type: 'sphere', radius: 0.4 },
   space: 'world', velocity: [0, 0.15, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.9], [1, 1.1]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: KICK, blend: 'alpha', intensity: 1, material, order: -1 },
@@ -182,7 +182,7 @@ const skirt = (id: string, material: string): Emitter => ({
 const column = (id: string, material: string): Emitter => ({
   id, phase: 'impact', anchor: 'target', loop: false, rate: 0, maxParticles: 10,
   bursts: [{ time: 0.12, count: 3 }, { time: 0.3, count: 2 }, { time: 0.5, count: 2 }, { time: 0.75, count: 2 }],
-  lifetime: [2.0, 2.4], speed: [0.08, 0.25], size: [1.6, 2.1], rotation: [-8, 8], shape: { type: 'sphere', radius: 0.35 },
+  lifetime: [2.0, 2.4], speed: [0.08, 0.25], size: [1.25, 1.65], rotation: [-8, 8], shape: { type: 'sphere', radius: 0.35 },
   space: 'world', velocity: [0.15, 0.75, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.6], [0.4, 1], [1, 1.35]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: COLUMN, blend: 'alpha', intensity: 1, material, order: -1 },
@@ -203,7 +203,7 @@ const emitters: Emitter[] = [
   },
   {
     // The crater glows where it struck and cools.
-    id: 'crater', phase: 'impact', anchor: 'target', ...one(0), lifetime: 1.8, size: 1.4, rotation: [0, 360],
+    id: 'crater', phase: 'impact', anchor: 'target', ...one(0), lifetime: 2.32, size: 1.94, rotation: [0, 360],
     shape: { type: 'point' }, space: 'world', colorOverLifetime: [], sizeOverLifetime: [[0, 1.3], [0.2, 1], [1, 0.7]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1.0, material: 'glow', order: -1 },
   },
@@ -230,9 +230,9 @@ const emitters: Emitter[] = [
   },
   {
     // Flame and heat behind the head: a short tapered ribbon, dull orange to red.
-    id: 'm_flame', ...falling, size: 0.62, colorOverLifetime: [],
-    trail: { lifetime: 0.42, width: [[0, 0.15], [0.12, 0.8], [0.45, 0.5], [1, 0]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 0.25, color: '#d0d0d0', a: 0.85 }, { t: 0.6, color: '#7a7a7a', a: 0.45 }, { t: 1, color: '#404040', a: 0 }], minVertexDistance: 0 },
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1.3 },
+    id: 'm_flame', ...falling, size: 0.83, colorOverLifetime: [],
+    trail: { lifetime: 0.62, width: [[0, 0.28], [0.12, 1.05], [0.45, 0.72], [1, 0]], colorOverTrail: [{ t: 0, color: '#ffffff', a: 1 }, { t: 0.25, color: '#d0d0d0', a: 0.85 }, { t: 0.6, color: '#7a7a7a', a: 0.45 }, { t: 1, color: '#404040', a: 0 }], minVertexDistance: 0 },
+    render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
   },
   {
     // Hot flecks peeling off the body: released with it but slower, they fall behind it and scatter.
