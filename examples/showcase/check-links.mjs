@@ -31,7 +31,16 @@ try {
   const library = await context.newPage();
   const faults = [];
   library.on('pageerror', e => faults.push(e.message));
-  await library.goto(base + '?show=wings');
+  await library.goto(base + '?show=void&layers=010');
+  await library.waitForFunction(() => window.__ready);
+  assert.match(await library.locator('#code').textContent(), /portal\/ground/);
+  assert.doesNotMatch(await library.locator('#code').textContent(), /black_hole/);
+  await library.locator('.browse').click();
+  assert.ok(await library.locator('.variant').isHidden());
+  await library.keyboard.press('Escape');
+  await library.keyboard.press('a');
+  assert.equal(library.url(), base);
+  await library.goto(base + '?fx=aura%2Fwings&style=realistic&element=fire');
   await library.waitForFunction(() => window.__ready);
   assert.match(await library.locator('#code').textContent(), /aura\/wings/);
   await library.locator('.browse').click();

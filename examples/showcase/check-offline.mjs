@@ -36,6 +36,29 @@ try {
     assert.deepEqual(errors, []);
     console.log('Offline preset and code OK', shot);
   }
+  // A shared remix must keep its exact layers on reload, replay and copy.
+  await page.locator('.specials button').nth(1).click();
+  await page.locator('.mix').click();
+  await page.getByLabel('Portal', { exact: true }).uncheck();
+  await page.getByText('Copy preset', { exact: true }).click();
+  const remix = await page.evaluate(() => window.copied);
+  assert.equal(remix, '?show=void&layers=101');
+  const code = await page.locator('#code').textContent();
+  assert.ok(code.includes('black_hole') && code.includes('shockwave') && !code.includes('portal'));
+  await page.goto(pathToFileURL('out/Tavlei-Arena.html').href + remix);
+  await page.waitForFunction(() => window.__ready);
+  await page.locator('.replay').click();
+  await page.getByText('Copy code', { exact: true }).click();
+  assert.equal(await page.evaluate(() => window.copied), code);
+  await page.locator('.mix').click();
+  await page.getByLabel('Black hole', { exact: true }).uncheck();
+  assert.ok(await page.getByLabel('Shockwave', { exact: true }).isDisabled());
+  await page.locator('.restore').click();
+  assert.ok((await page.locator('#code').textContent()).includes('portal/ground'));
+  await page.locator('.stop').click();
+  assert.ok(await page.locator('#layers').isHidden());
+  assert.deepEqual(errors, []);
+  console.log('Offline remix, replay, restore and stop OK');
 } finally {
   await browser.close();
 }

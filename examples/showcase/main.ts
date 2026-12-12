@@ -1,3 +1,5 @@
+import { createCues } from './cues';
+import { castCombo } from './recipes';
 import { shows, shotNames, highlights, key, mountLibrary, readPick, registry, title, type Pick } from './library';
 import { createSky } from './sky';
 import { buildStage } from './stage';
@@ -229,11 +231,13 @@ async function main(): Promise<void> {
       window.prompt('Copy this code', code);
     }
   };
+  const cues = createCues(() => { if (active) previewEffect(active); });
   const slow = document.createElement('button');
   slow.textContent = 'Slow motion ¼×';
   slow.setAttribute('aria-pressed', 'false');
   slow.onclick = () => {
     const active = slow.classList.toggle('on');
+    cues.slow(active);
     slow.setAttribute('aria-pressed', String(active));
   };
   ui.append(copy, copyCode, slow);
@@ -248,7 +252,16 @@ async function main(): Promise<void> {
   const autoOrder = shortcuts.filter(a => shareable.has(a.name)).map(a => a.name);
   const autoBtn = document.createElement('button');
   autoBtn.innerHTML = '<kbd>A</kbd>Autoplay';
-  autoBtn.onclick = () => (auto = !auto);
+  const toggleAuto = () => {
+    auto = !auto;
+    if (auto && !capture && !offline) {
+      // A rotating reel has no single preset URL. Copy link still uses the active frame.
+      const url = new URL(location.pathname, location.href);
+      if (params.get('renderer') === 'webgpu') url.searchParams.set('renderer', 'webgpu');
+      history.replaceState(history.state, '', url);
+    }
+  };
+  autoBtn.onclick = toggleAuto;
   ui.append(autoBtn);
   initHud(notice, copyCode);
   // The wide camera stays untouched for ordinary library previews and custom recordings.
@@ -260,8 +273,8 @@ async function main(): Promise<void> {
   // Target height and distance in world units. Keep the floor ring above the dock.
   const composition: Record<string, [number, number, number, number]> = {
     gate: [.52, 6.35, .50, 7.85],
-    inferno: [.62, 5.65, .56, 6.35],
-    tempest: [.88, 6.45, .90, 7.0],
+    inferno: [.76, 5.25, .6, 6.35],
+    tempest: [.88, 5.65, .81, 6.6],
     bloom: [.06, 5.65, -.22, 6.25],
   };
   function focusShot(dt: number) {
@@ -304,14 +317,15 @@ async function main(): Promise<void> {
   let active: Pick | null = null;
   let preview: ReturnType<typeof createFx> | undefined;
   let ready = false;
-  const reset = () => {
+  const reset = (switching = false) => {
+    cues.select('');
     preview?.dispose();
     if (active?.id === 'beam/heal') setStance(...homeX);
     releaseShot();
     preview = undefined;
     ready = false;
     active = null;
-    showSelection(null);
+    if (!switching) showSelection(null);
   };
   // Catalogue anchors describe what the effect follows, not its height on the model.
   const floorEffects = new Set<EffectId>([
@@ -322,7 +336,7 @@ async function main(): Promise<void> {
   ]);
   function previewEffect(p: Pick, manual = true) {
     if (manual) auto = false;
-    reset();
+    reset(true);
     active = p;
     const def = registry.get(p.id, p.style)!;
     const role = def.taxonomy.role;
@@ -356,74 +370,35 @@ async function main(): Promise<void> {
     const instance = createFx({ scene, renderer, camera, registry });
     preview = instance;
     if (!p.shot) instance.shakeCamera = camera;
-    let secondary = '';
-    const handles = loop ? ['loop'] : [];
-    const fxAt = (id: EffectRef, at: Vec3, handle?: string, style: 'realistic' | 'stylized_realistic' | 'toon' = 'realistic') => {
-      if (handle) {
-        handles.push(handle);
-        instance.loop(id, at, { style });
-      } else instance.play(id, { at, style });
-      const coords = '[' + at.join(', ') + ']';
-      secondary += handle ? `\nconst ${handle} = fx.loop('${id}', ${coords}, { style: '${style}' })`
-        : `\nfx.play('${id}', { at: ${coords}, style: '${style}' })`;
-    };
     shot = p.shot ?? '';
+    if (!capture && !p.layers) cues.select(shot);
     shotTime = 0;
-    if (shot) focusShot(0);
-    if (shot === 'wings') {
-      hero.rotation.y = .12;
-      instance.loop('aura/wings:fire', at(hero, 0, .66), { style: 'toon' });
-      handles.push('fireWings');
-      secondary += "\nconst fireWings = fx.loop('aura/wings:fire', [" + hero.position.x + ", .66, 0], { style: 'toon' })";
-      fxAt('magic_circle/ritual', at(hero, 0, .025));
-      fxAt('aura/runes', at(hero, 0, .5), 'runes');
-    } else if (shot === 'void') {
-      fxAt('portal/ground', [0,.025,0], 'portal');
-      fxAt('nova/shockwave', [0,1.4,0]);
-    } else if (shot === 'frost') {
-      fxAt('weather/snow', [0,.02,0], 'snow');
-      fxAt('aoe/eruption', [0,.05,0]);
-      fxAt('nova/ring', [0,.1,0]);
-    } else if (shot === 'inferno') {
-      fxAt('aoe/spikes:fire', [0,.025,0]);
-      fxAt('vortex/tornado:fire', [0,.04,0], 'vortex');
-    } else if (shot === 'gate') {
-      fxAt('magic_circle/summon:tech', [0,.025,0], 'seal', 'stylized_realistic');
-      fxAt('nova/shockwave:lightning', [0,.92,0]);
-    } else if (shot === 'bloom') {
-      fxAt('heal/burst:nature', [0,.18,0]);
-      fxAt('aoe/eruption:nature', [0,.05,0], undefined, 'toon');
-    } else if (shot === 'tempest') {
-      fxAt('weather/rain:water', [0,.025,0], 'rain');
-      fxAt('sky_strike/lightning_strike:lightning', [0,.025,0]);
-      fxAt('vortex/tornado:lightning', [0,.025,0], 'cloud');
-    } else if (shot === 'meteor') {
-      fxAt('magic_circle/seal', [0,.025,0]);
+    if (shot) {
+      focusShot(0);
+      if (shot === 'wings') hero.rotation.y = .12;
+      codeEl.textContent = castCombo(instance, shot, p.layers, () => stage.flash(0, '#ff7516', 24));
+    } else {
+      if (loop) instance.loop(ref, pos, { style: p.style });
+      else instance.play(ref, { ...args, style: p.style }).onHit(() => {
+        if (target || (travel && !path)) impact(p.element === 'ice' ? '#62d8ff' : '#ffae65', 8);
+      });
+      const placement = path
+        ? `from: [${path.from.join(', ')}], to: [${path.to.join(', ')}]`
+        : travel ? 'from, to' : 'at: [' + pos.join(', ') + ']';
+      codeEl.textContent = loop
+        ? `const loop = fx.loop('${ref}', [${pos.join(', ')}], { style: '${p.style}' })\n// loop.stop()`
+        : `fx.play('${ref}', { ${placement}, style: '${p.style}' })`;
     }
-    if (loop) instance.loop(ref, pos, { style: p.style });
-    else instance.play(ref, { ...args, style: p.style }).onHit(() => {
-      if (p.shot === 'meteor') {
-        instance.play('explosion/large', { at: [0,.45,0], style: 'realistic' });
-        stage.flash(0, '#ff7516', 24);
-      } else if (target || (travel && !path)) impact(p.element === 'ice' ? '#62d8ff' : '#ffae65', 8);
-    });
     const label = p.shot ? shotNames[shows.findIndex(item => item.shot === p.shot)]! : title(p.id);
     copy.dataset.spell = p.id;
     copy.dataset.label = label;
     copy.hidden = false;
     showSelection(p);
-    const placement = path
-      ? `from: [${path.from.join(', ')}], to: [${path.to.join(', ')}]`
-      : travel ? 'from, to' : 'at: [' + pos.join(', ') + ']';
-    codeEl.textContent = loop
-      ? `const loop = fx.loop('${ref}', [${pos.join(', ')}], { style: '${p.style}' })`
-      : `fx.play('${ref}', { ${placement}, style: '${p.style}' })`;
-    if (p.shot === 'meteor') codeEl.textContent += ".onHit(() => fx.play('explosion/large', { at: [0,.45,0], style: 'realistic' }))";
-    codeEl.textContent += secondary + handles.map(name => `\n// ${name}.stop()`).join('');
     if (manual && !capture && location.protocol !== 'file:') history.replaceState(history.state, '', spellUrl(p.id));
     void texturesReady().then(() => {
       if (preview !== instance) return;
       ready = true;
+      cues.start();
       if (travel || target) actors.cast(p.id);
     });
   }
@@ -442,7 +417,7 @@ async function main(): Promise<void> {
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.ctrlKey || e.metaKey || e.altKey) return;
     const n = Number(e.key);
     if (n >= 1 && n <= shortcuts.length) select(shortcuts[n - 1]!.name);
-    if (e.key.toLowerCase() === 'a') auto = !auto;
+    if (e.key.toLowerCase() === 'a') toggleAuto();
   });
 
   // A bounded orbit keeps the duel readable and leaves recording views untouched.

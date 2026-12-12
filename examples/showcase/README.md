@@ -51,3 +51,16 @@ effects and use close-up cameras. Drag to return to the manual camera. Examples:
 
 The library includes alternate palettes from the runtime, including neutral previews.
 The generic placement in the arena is a preview, not engine parity approval.
+
+## Remix a combo
+
+Open a named preset and choose Layers. Toggle individual effects or use Restore all.
+At least one layer stays enabled. Replay, Copy code and Copy preset (Copy link when hosted)
+all use the current selection. For example, `?show=void&layers=101` keeps the black hole and
+shockwave without the ground portal. Bit order follows the layer list. Invalid masks reset to all layers.
+
+Paste the calls into a scene with an existing `fx` instance. Coordinates are in arena world units.
+Keep calling `fx.update(dt)` through the fade after stopping the loop handles.
+The snippets contain the visual layers only. Firestorm and Tempest offer optional opening
+audio on full presets. Click Sound to enable it and replay. Partial mixes are silent.
+See [audio credits](audio/sources.md).

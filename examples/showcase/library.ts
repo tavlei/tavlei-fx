@@ -1,6 +1,7 @@
+import { recipes, layerMask } from './recipes';
 import { defaultRegistry, type EffectId, type Style, type Element as FxElement } from 'tavlei-fx';
 
-export type Pick = { shot?: string; id: EffectId; style: Style; element: FxElement };
+export type Pick = { shot?: string; layers?: string; id: EffectId; style: Style; element: FxElement };
 export const registry = defaultRegistry();
 const ids = registry.ids();
 const pretty = (s: string) => s.replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
@@ -14,11 +15,17 @@ export function pick(id: string, style = registry.defaultStyle(id), element?: st
 }
 export function readPick(params: URLSearchParams) {
   const special = shows.find(item => item.shot === params.get('show'));
-  if (special) return special;
+  if (special) {
+    const layers = layerMask(special.shot!, params.get('layers'));
+    return layers.includes('0') ? { ...special, layers } : special;
+  }
   return pick(params.get('fx') ?? '', params.get('style') ?? undefined, params.get('element') ?? undefined);
 }
 export function key(p: Pick) {
-  if (p.shot) return 'show=' + p.shot;
+  if (p.shot) {
+    const layers = layerMask(p.shot, p.layers);
+    return 'show=' + p.shot + (layers.includes('0') ? '&layers=' + layers : '');
+  }
   return new URLSearchParams({ fx: p.id, style: p.style, element: p.element }).toString();
 }
 
@@ -35,10 +42,10 @@ const combos = [
   ['void', 'Singularity', 'vortex/black_hole', 'realistic', 'void'],
   ['wings', 'Phoenix', 'aura/wings', 'realistic', 'fire'],
   ['frost', 'Ice Nova', 'nova/pulse', 'realistic', 'ice'],
-  ['inferno', 'Firestorm', 'vortex/fire_whirl', 'toon', 'fire'],
+  ['inferno', 'Firestorm', 'vortex/tornado', 'realistic', 'fire'],
   ['gate', 'Star Gate', 'portal/vertical', 'realistic', 'tech'],
   ['bloom', 'Life Bloom', 'aoe/lotus', 'toon', 'nature'],
-  ['tempest', 'Tempest', 'vortex/tornado', 'toon', 'lightning'],
+  ['tempest', 'Tempest', 'vortex/tornado', 'realistic', 'lightning'],
 ] as const;
 export const shows: Pick[] = combos.map(([shot, , id, style, element]) => {
   const base = pick(id, style, element);
@@ -52,7 +59,13 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   root.className = 'library';
   root.innerHTML = `
     <div class="rail"><button class="browse" aria-controls="catalog" aria-expanded="false">✦ Effects <b></b></button>
-    <button class="replay" hidden>↻ Replay</button><button class="stop" hidden>Stop</button></div>
+    <button class="replay" hidden>↻ Replay</button><button class="stop" hidden>Stop</button>
+    <button class="mix" hidden aria-expanded="false" aria-controls="layers">Layers</button></div>
+    <section id="layers" aria-label="Combo layers" hidden>
+      <div class="library-head">Layers<button class="dismiss" aria-label="Close layers">×</button></div>
+      <div class="layer-list"></div>
+      <button class="restore">Restore all</button>
+    </section>
     <section id="catalog" hidden aria-label="Effect library">
       <div class="library-head"><strong>Effect library</strong><button class="close" aria-label="Close library">×</button></div>
       <input type="search" aria-label="Search effects" placeholder="Search meteor, wings, fire…">
@@ -72,7 +85,60 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   const clear = root.querySelector<HTMLButtonElement>('.stop')!;
   const launch = root.querySelector<HTMLButtonElement>('.launch')!;
   let current: Pick | null = null;
+  const mix = root.querySelector<HTMLButtonElement>('.mix')!;
+  const editor = root.querySelector<HTMLElement>('#layers')!;
+  const optionsBox = editor.querySelector<HTMLElement>('.layer-list')!;
+  const allLayers = editor.querySelector<HTMLButtonElement>('.restore')!;
+  let editing = '';
+  const expand = (open: boolean) => {
+    editor.hidden = !open;
+    mix.setAttribute('aria-expanded', String(open));
+    if (open) { pause(); panel.hidden = true; browse.setAttribute('aria-expanded', 'false'); }
+  };
+  mix.onclick = () => expand(editor.hidden);
+  editor.querySelector<HTMLButtonElement>('.dismiss')!.onclick = () => { expand(false); mix.focus(); };
+  editor.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.stopPropagation(); expand(false); mix.focus(); }
+  });
+  const remix = (mask: string) => {
+    if (!current?.shot) return;
+    play({ ...current, layers: mask.includes('0') ? mask : undefined });
+  };
+  allLayers.onclick = () => { if (editing) remix(layerMask(editing)); };
+  const syncEditor = (p: Pick | null) => {
+    mix.hidden = !p?.shot;
+    if (!p?.shot) { expand(false); editing = ''; return; }
+    const shot = p.shot;
+    if (editing !== shot) {
+      editing = shot;
+      expand(false);
+      optionsBox.replaceChildren();
+      for (const [i, layer] of recipes[shot].entries()) {
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.value = String(i);
+        box.onchange = () => {
+          const mask = Array.from(optionsBox.querySelectorAll('input')).map(b => b.checked ? '1' : '0').join('');
+          if (!mask.includes('1')) { box.checked = true; return; }
+          remix(mask);
+        };
+        label.append(box, layer.title);
+        label.title = layer.ref + ' · ' + layer.style;
+        optionsBox.append(label);
+      }
+    }
+    const mask = layerMask(shot, p.layers);
+    const count = mask.split('1').length - 1;
+    optionsBox.querySelectorAll('input').forEach((box, i) => {
+      box.checked = mask[i] === '1';
+      box.disabled = count === 1 && box.checked;
+    });
+    mix.textContent = p.layers ? 'Layers ' + count : 'Layers';
+    allLayers.disabled = count === mask.length;
+  };
   const setOpen = (open: boolean) => {
+    if (open) expand(false);
     panel.hidden = !open;
     browse.setAttribute('aria-expanded', String(open));
     if (open) { pause(); if (innerWidth > 850) search.focus(); }
@@ -105,7 +171,8 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
       b.classList.toggle('chosen', chosen);
       if (chosen) visible = true;
     });
-    launch.hidden = variant.hidden = !visible;
+    launch.hidden = !visible;
+    variant.hidden = !visible || !!current?.shot;
   };
   const select = (p: Pick) => {
     play(p);
@@ -210,6 +277,7 @@ export function mountLibrary(play: (p: Pick) => void, stop: () => void, pause: (
   render();
   return (p: Pick | null) => {
     current = p;
+    syncEditor(p);
     quick.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(p?.shot === shows[i]!.shot)));
     clear.hidden = replay.hidden = !p;
     if (p) {

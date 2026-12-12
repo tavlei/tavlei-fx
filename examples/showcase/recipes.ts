@@ -1,0 +1,91 @@
+import type { EffectRef, Fx, Style } from 'tavlei-fx';
+
+type Point = [number, number, number];
+type Layer = {
+  title: string; ref: EffectRef; at: Point; style: Style; handle?: string;
+  impact?: EffectRef;
+};
+const floor: Point = [0, .025, 0];
+const layer = (title: string, ref: EffectRef, at: Point, handle?: string, style: Style = 'realistic'): Layer =>
+  ({ title, ref, at, handle, style });
+
+// A meteor and its impact share a trigger. Treat the pair as one editable layer.
+export const recipes: Record<string, Layer[]> = {
+  meteor: [
+    { ...layer('Meteor + impact', 'sky_strike/meteor:fire', floor), impact: 'explosion/large' },
+    layer('Seal', 'magic_circle/seal', floor),
+  ],
+  void: [
+    layer('Black hole', 'vortex/black_hole:void', [0, 1.4, 0], 'loop'),
+    layer('Portal', 'portal/ground', floor, 'portal'),
+    layer('Shockwave', 'nova/shockwave', [0, 1.4, 0]),
+  ],
+  wings: [
+    layer('Feathers', 'aura/wings:fire', [-2.4, .9, 0], 'loop'),
+    layer('Flame outline', 'aura/wings:fire', [-2.4, .66, 0], 'fireWings', 'toon'),
+    layer('Ritual', 'magic_circle/ritual', [-2.4, .025, 0]),
+    layer('Runes', 'aura/runes', [-2.4, .5, 0], 'runes'),
+  ],
+  frost: [
+    layer('Ice pulse', 'nova/pulse:ice', floor),
+    layer('Snow', 'weather/snow', [0, .02, 0], 'snow'),
+    layer('Eruption', 'aoe/eruption', [0, .05, 0]),
+    layer('Ring', 'nova/ring', [0, .1, 0]),
+  ],
+  inferno: [
+    layer('Fire vortex', 'vortex/tornado:fire', floor, 'vortex'),
+    layer('Spiral', 'vortex/fire_whirl:fire', [0, .05, 0], 'helix', 'toon'),
+    layer('Blazing core', 'environment_loop/campfire:fire', [0, .08, 0], 'core'),
+    layer('Ignition', 'explosion/firebomb:fire', [0, .24, 0]),
+  ],
+  gate: [
+    layer('Portal', 'portal/vertical:tech', [0, .92, 0], 'loop'),
+    layer('Summoning circle', 'magic_circle/summon:tech', floor, 'seal', 'stylized_realistic'),
+    layer('Shockwave', 'nova/shockwave:lightning', [0, .92, 0]),
+  ],
+  bloom: [
+    layer('Lotus', 'aoe/lotus:nature', floor, undefined, 'toon'),
+    layer('Healing burst', 'heal/burst:nature', [0, .18, 0]),
+    layer('Sprouts', 'aoe/eruption:nature', [0, .05, 0], undefined, 'toon'),
+  ],
+  tempest: [
+    layer('Funnel', 'vortex/tornado:lightning', floor, 'cloud'),
+    layer('Thundercloud', 'weather/storm:lightning', [0, 1.025, 0], 'storm'),
+    layer('Bolt', 'sky_strike/lightning_strike:lightning', floor),
+    layer('Shock front', 'nova/shockwave:lightning', [0, .6, 0]),
+    layer('Ball lightning', 'cast/charge:lightning', [0, 1.22, 0], 'core'),
+    layer('Discharge', 'aura/ring:lightning', [0, .18, 0], 'ring', 'toon'),
+  ],
+};
+
+export function layerMask(shot: string, bits?: string | null) {
+  const count = recipes[shot].length;
+  return bits?.length === count && /^[01]+$/.test(bits) && bits.includes('1') ? bits : '1'.repeat(count);
+}
+
+// Preview and copy use one list of enabled layers and exactly the same placements.
+export function castCombo(fx: Fx, shot: string, bits: string | undefined, flash: () => void) {
+  const mask = layerMask(shot, bits);
+  const calls: string[] = [], stops: string[] = [];
+  recipes[shot].forEach(({ ref, at, style, handle, impact }, i) => {
+    if (mask[i] !== '1') return;
+    const pos = '[' + at.join(', ') + ']';
+    if (handle) {
+      fx.loop(ref, at, { style });
+      calls.push(`const ${handle} = fx.loop('${ref}', ${pos}, { style: '${style}' })`);
+      stops.push(`// ${handle}.stop()`);
+    } else {
+      const play = fx.play(ref, { at, style });
+      let code = `fx.play('${ref}', { at: ${pos}, style: '${style}' })`;
+      if (impact) {
+        play.onHit(() => {
+          fx.play(impact, { at: [0, .45, 0], style });
+          flash();
+        });
+        code += `.onHit(() => fx.play('${impact}', { at: [0, .45, 0], style: '${style}' }))`;
+      }
+      calls.push(code);
+    }
+  });
+  return [...calls, ...stops].join('\n');
+}

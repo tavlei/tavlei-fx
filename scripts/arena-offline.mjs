@@ -17,6 +17,7 @@ for (const path of globSync('effects/**/*.fx.json').sort()) {
   effects[fx.id + '/' + fx.style] = fx;
 }
 const bundle = await build({
+  loader: { '.mp3': 'dataurl' },
   entryPoints: ['examples/showcase/main.ts'], format: 'esm', bundle: true,
   write: false, minify: true, legalComments: 'inline',
   alias: {
