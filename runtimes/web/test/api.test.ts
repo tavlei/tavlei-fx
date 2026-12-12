@@ -72,6 +72,26 @@ const run = (fx: Fx, seconds: number) => {
 const fxObjects = (scene: THREE.Scene) => scene.children.filter((c) => c.name.startsWith('fx:'));
 
 describe('fx.play', () => {
+  it('hides the shared renderer when idle and reuses it on replay', () => {
+    const { scene, fx } = setup();
+    const cast = () => fx.play('projectile/orb', { from: POS, to: [2, 0, 0] });
+    cast();
+    const batch = scene.children.find(c => !c.name.startsWith('fx:'))!;
+    expect(batch.visible).toBe(true);
+    run(fx, 5);
+    expect(batch.visible).toBe(false);
+    cast();
+    expect(batch.parent).toBe(scene);
+    expect(batch.visible).toBe(true);
+    const loop = fx.loop('status/burn', POS);
+    run(fx, 5);
+    expect(batch.visible).toBe(true);
+    loop.stop();
+    run(fx, 2);
+    expect(batch.visible).toBe(false);
+    fx.dispose();
+  });
+
   it('onHit fires once with the target position, id and element', () => {
     const { fx } = setup();
     const hits: unknown[] = [];

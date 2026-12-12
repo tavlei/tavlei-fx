@@ -195,6 +195,7 @@ class FxImpl implements Fx {
     this.o.scene.add(inst.object);
     const live = new Live(inst, key, id, element);
     this.wire(live, fx, o.seed ?? fx.seed);
+    this.batch.object.visible = true;
     this.lives.push(live);
     return live;
   }
@@ -249,6 +250,8 @@ class FxImpl implements Fx {
     if (live.finished) return;
     live.finished = true;
     this.lives.splice(this.lives.indexOf(live), 1);
+    // Pooled mesh batches can still submit empty draws after their last play.
+    if (!this.lives.length && this.batch) this.batch.object.visible = false;
     live.inst.object.removeFromParent();
     if (silent) live.inst.dispose();
     else {
