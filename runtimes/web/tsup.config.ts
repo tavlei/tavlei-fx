@@ -18,5 +18,6 @@ export default defineConfig({
   esbuildOptions(o) {
     o.alias = { '@tavlei-fx/spec': specShim };
   },
-  dts: { resolve: true },
+  // Resolve only the browser-safe spec. Broad DTS resolution also embeds Zod's CommonJS runtime.
+  dts: { compilerOptions: { paths: { '@tavlei-fx/spec': [specShim] } } },
 });
