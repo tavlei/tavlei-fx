@@ -870444,8 +870444,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.85,
-          1.1
+          0.92,
+          1.16
         ],
         "sizeOverLifetime": [
           [
@@ -870503,7 +870503,7 @@ export const effects: Record<string, unknown> = {
           }
         ],
         "id": "flash",
-        "lifetime": 0.24,
+        "lifetime": 0.28,
         "loop": false,
         "maxParticles": 1,
         "phase": "impact",
@@ -870514,13 +870514,13 @@ export const effects: Record<string, unknown> = {
           "material": "backing",
           "mode": "stretched",
           "order": 1,
-          "stretch": 0.12,
+          "stretch": 0.21,
           "texture": "soft_circle"
         },
         "shape": {
           "type": "point"
         },
-        "size": 0.62,
+        "size": 0.72,
         "sizeOverLifetime": [
           [
             0,
@@ -870599,7 +870599,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.25,
           "mode": "stretched",
           "order": 1,
-          "stretch": 0.075,
+          "stretch": 0.11,
           "texture": "soft_circle"
         },
         "shape": {
@@ -870607,8 +870607,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.045,
-          0.07
+          0.065,
+          0.095
         ],
         "sizeOverLifetime": [
           [
@@ -870687,7 +870687,7 @@ export const effects: Record<string, unknown> = {
           "intensity": 1.25,
           "mode": "stretched",
           "order": 1,
-          "stretch": 0.045,
+          "stretch": 0.08,
           "texture": "soft_circle"
         },
         "shape": {
@@ -870695,8 +870695,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.036,
-          0.05
+          0.05,
+          0.075
         ],
         "sizeOverLifetime": [
           [
@@ -883815,7 +883815,7 @@ export const effects: Record<string, unknown> = {
         "shape": {
           "type": "point"
         },
-        "size": 1.8,
+        "size": 1.15,
         "sizeOverLifetime": [
           [
             0,
@@ -883855,7 +883855,7 @@ export const effects: Record<string, unknown> = {
           {
             "a": 1,
             "color": "#ffffff",
-            "t": 0.85
+            "t": 0.56
           },
           {
             "a": 0,
@@ -883952,8 +883952,8 @@ export const effects: Record<string, unknown> = {
           "type": "sphere"
         },
         "size": [
-          0.05,
-          0.09
+          0.075,
+          0.125
         ],
         "space": "world",
         "speed": [
@@ -884007,8 +884007,38 @@ export const effects: Record<string, unknown> = {
         "nodes": [
           {
             "blend": true,
-            "node": "flipbook",
-            "recolor": true
+            "node": "flipbook"
+          },
+          {
+            "gradient": [
+              {
+                "a": 0,
+                "color": "#0c2438",
+                "t": 0
+              },
+              {
+                "a": 0,
+                "color": "#2a6f9c",
+                "t": 0.38
+              },
+              {
+                "a": 1,
+                "color": "#2a6f9c",
+                "t": 0.64
+              },
+              {
+                "a": 1,
+                "color": "#5ec4e6",
+                "t": 0.94
+              },
+              {
+                "a": 1,
+                "color": "#f2fcff",
+                "t": 1
+              }
+            ],
+            "input": "alpha",
+            "node": "ramp"
           }
         ]
       }
