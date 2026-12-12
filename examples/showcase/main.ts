@@ -129,21 +129,45 @@ async function main(): Promise<void> {
 
   const codeEl = document.getElementById('code')!;
   const ui = document.getElementById('ui')!;
+  const spell = params.get('spell');
+  const shared = spell === 'fireball' || spell === 'frost' ? spell : null;
+  let auto = !capture && !shared;
+  const copy = document.createElement('button');
+  copy.textContent = 'Copy link';
+  copy.hidden = true;
+  copy.onclick = async () => {
+    const url = new URL(location.href);
+    url.searchParams.set('spell', copy.dataset.spell!);
+    auto = false;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      copy.textContent = 'Copied';
+    } catch {
+      window.prompt('Copy this link', url.href);
+    }
+  };
+  const select = (name: string) => {
+    auto = false;
+    cast(name);
+  };
   const cast = (name: string): void => {
     const a = actions.find((x) => x.name === name);
     if (!a) throw new Error(`no action "${name}": ${actions.map((x) => x.name).join(', ')}`);
     a.run();
+    copy.hidden = name !== 'fireball' && name !== 'frost';
+    copy.dataset.spell = name;
+    copy.textContent = 'Copy link';
     codeEl.textContent = a.code;
   };
   window.__cast = cast;
   actions.forEach((a, i) => {
     const b = document.createElement('button');
     b.innerHTML = `<kbd>${i + 1}</kbd>${a.label}`;
-    b.onclick = () => cast(a.name);
+    b.onclick = () => select(a.name);
     ui.append(b);
   });
 
-  let auto = !capture;
+  ui.append(copy);
   let autoT = 0;
   let autoI = 0;
   const autoOrder = ['fireball', 'beam', 'frost', 'slash', 'coin', 'fireball', 'shield'];
@@ -153,7 +177,7 @@ async function main(): Promise<void> {
   ui.append(autoBtn);
   addEventListener('keydown', (e) => {
     const n = Number(e.key);
-    if (n >= 1 && n <= actions.length) cast(actions[n - 1]!.name);
+    if (n >= 1 && n <= actions.length) select(actions[n - 1]!.name);
     if (e.key.toLowerCase() === 'a') auto = !auto;
   });
 
@@ -186,6 +210,7 @@ async function main(): Promise<void> {
     if (capture !== 'none') for (const name of capture.split(',')) cast(name);
   } else {
     cast('torch');
+    if (shared) cast(shared);
     const clock = new THREE.Clock();
     renderer.setAnimationLoop(() => frame(Math.min(clock.getDelta(), 0.1)));
   }
