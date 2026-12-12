@@ -34,7 +34,7 @@ write('package.json', JSON.stringify({
   name: 'arena-' + key, private: true, type: 'module',
   scripts: { dev: 'vite', build: 'vite build', preview: 'vite preview' },
   dependencies: { three: '0.187.0', 'tavlei-fx': 'file:./tavlei-fx.tgz' },
-  devDependencies: { vite: '8.4.1' },
+  devDependencies: { vite: '8.4.1', '@types/three': '0.187.0' },
 }, null, 2));
 const query = '?show=' + key + (mask ? '&layers=' + mask : '');
 const list = layers.map(({ title, ref, style, impact }) =>
@@ -66,6 +66,9 @@ write('README.md', [
   '```sh',
   'npm run arena:starter -- "' + query + '" ../' + key + '-demo',
   '```',
+  '',
+  archive ? 'For TypeScript, use the declarations supplied by your custom archive.' :
+    'For TypeScript, import the Fx type from `tavlei-fx/game`. The compact package exposes only createFxWithRegistry, createRegistry and texturesReady at both entry points.',
   '',
   '## Task for a coding agent',
   '',

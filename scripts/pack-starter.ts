@@ -10,9 +10,9 @@ import { buildSync } from 'esbuild';
 function buildFingerprint() {
   const hash = createHash('sha256');
   const files = globSync([
-    'runtimes/web/src/**/*.ts', 'spec/src/**/*.ts', 'runtimes/web/tsup.config.ts',
+    'runtimes/web/src/**/*.ts', 'spec/src/**/*.ts', 'runtimes/web/tsup.config.ts', 'runtimes/web/tsup.game.config.ts',
     'runtimes/web/tsconfig.json', 'runtimes/web/package.json', 'package-lock.json',
-    'runtimes/web/dist/index.js', 'runtimes/web/dist/index.d.ts',
+    'runtimes/web/dist/index.js', 'runtimes/web/dist/game.d.ts',
   ]);
   for (const file of files.sort()) {
     const data = readFileSync(file);
@@ -23,7 +23,7 @@ function buildFingerprint() {
 
 export function ensureStarterBuild(textures: Set<string>, npm: string) {
   const stamp = 'out/starter-build.sha256';
-  const required = ['dist/index.js', 'dist/index.d.ts'];
+  const required = ['dist/index.js', 'dist/game.d.ts'];
   for (const texture of textures) {
     required.push('assets/' + texture, 'assets/' + texture + '.provenance.json');
   }
@@ -56,7 +56,7 @@ export function packStarter(target: string, textures: Set<string>, npm: string) 
       bundle: true, packages: 'external', format: 'esm', target: 'es2022',
       outfile: join(dist, 'index.js'),
     });
-    copyFileSync(join(web, 'dist/index.d.ts'), join(dist, 'types.d.ts'));
+    copyFileSync(join(web, 'dist/game.d.ts'), join(dist, 'types.d.ts'));
     writeFileSync(join(dist, 'index.d.ts'), exports + " from './types.js';\n" +
       "export type { Fx, FxRegistry, FxOptions, FxLoop, FxPlay, EffectRef } from './types.js';\n");
     for (const texture of textures) {
@@ -72,6 +72,7 @@ export function packStarter(target: string, textures: Set<string>, npm: string) 
       type: 'module', sideEffects: false, main: './dist/index.js', types: './dist/index.d.ts',
       exports: {
         '.': { types: './dist/index.d.ts', default: './dist/index.js' },
+        './game': { types: './dist/index.d.ts', default: './dist/index.js' },
         './package.json': './package.json',
       },
     }, null, 2));

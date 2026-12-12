@@ -1,5 +1,6 @@
 // Check the default starter after npm install. A user-supplied full archive is intentionally different.
 import assert from 'node:assert/strict';
+import ts from 'typescript';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname, relative } from 'node:path';
 import { createRequire } from 'node:module';
@@ -33,6 +34,30 @@ for (const name of actual) {
   assert.ok(readFileSync(resolve(pkg, name)).equals(readFileSync(resolve('runtimes/web', name))), name);
 }
 const entry = resolve(pkg, 'dist/index.js');
+assert.equal(require.resolve('tavlei-fx/game'), entry);
+assert.equal(manifest.exports['./game'].types, manifest.exports['.'].types);
+// Compile against this installation without writing test files into the game.
+const input = resolve(root, 'starter-consumer.ts');
+const options = {
+  strict: true, skipLibCheck: false, noEmit: true, types: [],
+  target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler,
+};
+const host = ts.createCompilerHost(options);
+const read = host.readFile;
+host.readFile = path => resolve(path) === input ? `
+  import { createFxWithRegistry, createRegistry, texturesReady } from 'tavlei-fx';
+  import type { Fx, FxOptions } from 'tavlei-fx/game';
+  declare const options: FxOptions;
+  const fx: Fx = createFxWithRegistry({ ...options, registry: createRegistry({}) });
+  fx.update(0.016);
+  void texturesReady();
+  // @ts-expect-error compact builds have no default registry
+  import { createFx } from 'tavlei-fx/game';
+  // @ts-expect-error invalid effect ID
+  fx.play('unknown/not-a-spell', {});
+` : read(path);
+const program = ts.createProgram([input], options, host);
+assert.deepEqual(ts.getPreEmitDiagnostics(program).map(d => ts.flattenDiagnosticMessageText(d.messageText, ' ')), []);
 assert.ok(!readFileSync(entry, 'utf8').includes('aoe/acid_rain/toon'));
 assert.deepEqual(Object.keys(await import(pathToFileURL(entry).href)).sort(),
   ['createFxWithRegistry', 'createRegistry', 'texturesReady']);

@@ -176,7 +176,7 @@ test('starter builds missing outputs once and verifies the result before packing
     const fs = require('node:fs');
     require('node:assert/strict').deepEqual(process.argv.slice(2), ['run', 'build', '-w', 'tavlei-fx']);
     fs.appendFileSync('calls', '+');
-    for (const file of ['dist/index.js', 'dist/index.d.ts', 'assets/textures/fire.png',
+    for (const file of ['dist/index.js', 'dist/game.d.ts', 'assets/textures/fire.png',
                         'assets/textures/fire.png.provenance.json']) {
       const out = 'runtimes/web/' + file;
       fs.mkdirSync(require('node:path').dirname(out), { recursive: true });
@@ -189,7 +189,7 @@ test('starter builds missing outputs once and verifies the result before packing
     ensureStarterBuild(new Set(['textures/fire.png']), process.argv[2]);
   `, dir, npm], { encoding: 'utf8' });
   const calls = () => readFileSync(join(dir, 'calls'), 'utf8');
-  for (const missing of [null, 'dist/index.d.ts', 'assets/textures/fire.png.provenance.json']) {
+  for (const missing of [null, 'dist/game.d.ts', 'assets/textures/fire.png.provenance.json']) {
     if (missing) unlinkSync(join(dir, 'runtimes/web', missing));
     const result = check();
     assert.equal(result.status, 0, result.stderr);
@@ -198,8 +198,8 @@ test('starter builds missing outputs once and verifies the result before packing
     assert.equal(calls(), before);
   }
   assert.equal(calls(), '+++');
-  for (const [i, file] of ['runtimes/web/src/api.ts', 'spec/src/fxir.ts', 'package-lock.json',
-                           'runtimes/web/dist/index.js', 'runtimes/web/dist/index.d.ts',
+  for (const [i, file] of ['runtimes/web/src/api.ts', 'runtimes/web/tsup.game.config.ts', 'spec/src/fxir.ts', 'package-lock.json',
+                           'runtimes/web/dist/index.js', 'runtimes/web/dist/game.d.ts',
                            'runtimes/web/assets/textures/fire.png'].entries()) {
     const path = join(dir, file);
     mkdirSync(dirname(path), { recursive: true });
