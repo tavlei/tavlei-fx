@@ -1,6 +1,6 @@
 // aura/rage, realistic (fire, defensive; a seamless loop): a unit seething with heat. Flames of the generated fire clip
 // (textures/flipbooks/k6lite/fire_torch_a_s702.png, its brightness mapped to a blackbody ramp: a warm red rim, orange,
-// yellow and a white-yellow core in the dense licks) are rooted at the feet and wrap the legs and hips: a mantle and
+// yellow and a white-yellow core in the dense licks) follow the body and settle around the hips: a mantle and
 // tongues of varied size, turn and clip frame, with extra flare-ups on a double heartbeat (lub-dub) twice per loop.
 // Thin wisps of dark soot (the procedural plume clip textures/procedural/smoke_plume.png on the meteor's soot greys:
 // lit tops, shaded undersides, warm at the base) rise off the fire past the head; a low warm glow swells and the light
@@ -71,8 +71,14 @@ const MANTLE_LIFE = 2;
 const mantleLook = w([[0, 0], [0.5, 0.85], [1, 0]]);
 const tongueLook = w([[0, 0], [0.2, 0.9], [0.7, 0.75], [1, 0]]);
 const tongueRender = { ...flameRender, order: 0 };
+// Spawn flames on the moving source. Only smoke and loose embers drift away.
+function attached(id: string, radius: number, rate: number, count: number, part: Partial<Emitter>, once = false): Emitter[] {
+  return [{ id, phase: 'loop', anchor: 'source', loop: !once, maxParticles: Math.ceil(rate * 2) + count,
+    rate, bursts: [{ time: 0, count }], ...part, space: 'local', shape: { type: 'sphere', radius } } as Emitter];
+}
+
 const tongueBase: Partial<Emitter> = {
-  speed: 0, rotation: [-12, 12], shape: { type: 'point' }, velocity: [0, 0.08, 0], sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 0.9]],
+  speed: 0, rotation: [-12, 12], shape: { type: 'point' }, velocity: [0, -0.23, 0], sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 0.9]],
   textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS, startFrame: [0, 63] }, render: tongueRender,
 };
 
@@ -101,19 +107,19 @@ const emitters: Emitter[] = [
     textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1, startFrame: [20, 34] },
   } as Emitter,
   // The flame mantle over the legs and hips: a copy every second living two (triangle fades, constant sum).
-  ...seeded('mantle', [0, -0.5, 0], 0.06, 1 / (MANTLE_LIFE / 2), 1, {
-    ...tongueBase, render: flameRender, lifetime: MANTLE_LIFE, size: [1.15, 1.35], rotation: 0, velocity: [0, 0, 0], sizeOverLifetime: undefined,
+  ...attached('mantle', 0.06, 1 / (MANTLE_LIFE / 2), 1, {
+    ...tongueBase, render: flameRender, lifetime: MANTLE_LIFE, size: [1.15, 1.35], rotation: 0, velocity: [0, -0.24, 0], sizeOverLifetime: undefined,
     colorOverLifetime: mantleLook,
   }),
   // Prewarm: the copy a second into its life (from its peak down), so frame 1 already holds the full mantle.
-  ...seeded('mantle_pre', [0, -0.5, 0], 0.06, 0, 1, {
-    ...tongueBase, render: flameRender, lifetime: MANTLE_LIFE / 2, size: [1.15, 1.35], rotation: 0, velocity: [0, 0, 0], sizeOverLifetime: undefined,
+  ...attached('mantle_pre', 0.06, 0, 1, {
+    ...tongueBase, render: flameRender, lifetime: MANTLE_LIFE / 2, size: [1.15, 1.35], rotation: 0, velocity: [0, -0.24, 0], sizeOverLifetime: undefined,
     colorOverLifetime: w([[0, 0.85], [1, 0]]),
   }, true),
   // Flame tongues: brighter licks at random spots on the legs, hips and belly, of very different sizes and turns;
   // a few extra flare up on each lub.
-  ...seeded('tongues', [0, -0.55, 0], 0.22, 4, 4, { ...tongueBase, lifetime: [0.6, 1.1], size: [0.7, 1.05], colorOverLifetime: tongueLook }),
-  ...seeded('flare', [0, -0.55, 0], 0.2, 0, 2, { ...tongueBase, lifetime: [0.5, 0.8], size: [0.9, 1.2], colorOverLifetime: tongueLook }),
+  ...attached('tongues', 0.22, 4, 4, { ...tongueBase, lifetime: [0.6, 1.1], size: [0.7, 1.05], colorOverLifetime: tongueLook }),
+  ...attached('flare', 0.2, 0, 2, { ...tongueBase, lifetime: [0.5, 0.8], size: [0.9, 1.2], colorOverLifetime: tongueLook }),
   {
     // Embers riding the heat: short streaks with a darker warm body (reads on light too), a few bursting on each lub.
     id: 'embers', phase: 'loop', anchor: 'source', loop: true, maxParticles: 30, lifetime: [0.8, 1.15], speed: [0.2, 0.5],
@@ -123,9 +129,9 @@ const emitters: Emitter[] = [
     render: { mode: 'stretched', stretch: 0.04, texture: 'soft_circle', blend: 'alpha', intensity: 1.3, order: 3 },
   },
 ];
-// The lub flare: its seeds burst on each heartbeat.
-const flareSeed = emitters.find((e) => e.id === 'flare_seed')!;
-flareSeed.bursts = LUBS.map((t) => ({ time: t, count: 2 }));
+// The lub flare: the attached tongues burst on each heartbeat.
+const flare = emitters.find((e) => e.id === 'flare')!;
+flare.bursts = LUBS.map((t) => ({ time: t, count: 2 }));
 
 /** Light: low steady warmth, pulsing on each lub-dub; same value at both ends (no seam). */
 const pulse: [number, number][] = [[0, 0.4]];
