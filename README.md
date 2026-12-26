@@ -6,7 +6,7 @@ This checkout contains 461 effect IDs across 639 FXIR files. Each file describes
 
 ![Tavlei FX arena preview](docs/media/arena-preview.webp)
 
-[Run the arena](#run-the-arena) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
+[Play online](https://tavlei.github.io/tavlei-fx/) · [Run the arena](#run-the-arena) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
 
 ## Run the arena
 
@@ -158,4 +158,6 @@ For MCP, configure a stdio server with command `node` and arguments `["/absolute
 
 The [effect sources](effects) compile to FXIR, a shared [effect format](spec) read by the [web](runtimes/web) and [Unity](runtimes/unity) runtimes. Check an effect in your target engine and camera before shipping. A web preview alone cannot establish visual parity.
 
-[Authoring rules](AGENTS.md) · [Taxonomy](taxonomy) · [Material compiler](compiler) · [Render tools](tools/render) · [MIT package metadata](package.json)
+[Authoring rules](AGENTS.md) · [Taxonomy](taxonomy) · [Material compiler](compiler) · [Render tools](tools/render) · [MIT license](LICENSE)
+
+The public preview runs on three.js WebGL. Unity 6 URP visual parity is still under review. Build the hosted version with `node scripts/arena-pages.mjs` and serve `out/arena-pages/`.
