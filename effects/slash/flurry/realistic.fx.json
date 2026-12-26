@@ -1542,8 +1542,8 @@
         }
       ],
       "velocity": [
-        -48.225,
-        -54.45,
+        -54.012,
+        -61.344,
         0
       ]
     },
@@ -1573,7 +1573,7 @@
         }
       ],
       "id": "body_a",
-      "lifetime": 0.11,
+      "lifetime": 0.139,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -1582,7 +1582,7 @@
         "cull": "none",
         "intensity": 1,
         "mesh": {
-          "arc": 100,
+          "arc": 118,
           "procedural": "crescent",
           "radius": 1.28,
           "segments": 36,
@@ -1637,7 +1637,7 @@
         }
       ],
       "id": "cut_a",
-      "lifetime": 0.1,
+      "lifetime": 0.126,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -1647,7 +1647,7 @@
         "intensity": 1.5,
         "material": "smear",
         "mesh": {
-          "arc": 100,
+          "arc": 118,
           "procedural": "crescent",
           "radius": 1.25,
           "segments": 36,
@@ -1702,7 +1702,7 @@
         }
       ],
       "id": "edge_a",
-      "lifetime": 0.06,
+      "lifetime": 0.076,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -1711,7 +1711,7 @@
         "cull": "none",
         "intensity": 2,
         "mesh": {
-          "arc": 100,
+          "arc": 118,
           "procedural": "crescent",
           "radius": 1.262,
           "segments": 36,
@@ -1761,7 +1761,7 @@
         }
       ],
       "id": "body_b",
-      "lifetime": 0.11,
+      "lifetime": 0.139,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -1770,7 +1770,7 @@
         "cull": "none",
         "intensity": 1,
         "mesh": {
-          "arc": 100,
+          "arc": 118,
           "procedural": "crescent",
           "radius": 1.23,
           "segments": 36,
@@ -1825,7 +1825,7 @@
         }
       ],
       "id": "cut_b",
-      "lifetime": 0.1,
+      "lifetime": 0.126,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -1835,7 +1835,7 @@
         "intensity": 1.5750000000000002,
         "material": "smear",
         "mesh": {
-          "arc": 100,
+          "arc": 118,
           "procedural": "crescent",
           "radius": 1.2,
           "segments": 36,
@@ -1890,7 +1890,7 @@
         }
       ],
       "id": "edge_b",
-      "lifetime": 0.06,
+      "lifetime": 0.076,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -1899,7 +1899,7 @@
         "cull": "none",
         "intensity": 2.1,
         "mesh": {
-          "arc": 100,
+          "arc": 118,
           "procedural": "crescent",
           "radius": 1.212,
           "segments": 36,
@@ -1949,7 +1949,7 @@
         }
       ],
       "id": "body_c",
-      "lifetime": 0.11,
+      "lifetime": 0.139,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -1958,7 +1958,7 @@
         "cull": "none",
         "intensity": 1,
         "mesh": {
-          "arc": 105,
+          "arc": 125,
           "procedural": "crescent",
           "radius": 1.18,
           "segments": 36,
@@ -2013,7 +2013,7 @@
         }
       ],
       "id": "cut_c",
-      "lifetime": 0.1,
+      "lifetime": 0.126,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -2023,7 +2023,7 @@
         "intensity": 1.6500000000000001,
         "material": "smear",
         "mesh": {
-          "arc": 105,
+          "arc": 125,
           "procedural": "crescent",
           "radius": 1.15,
           "segments": 36,
@@ -2078,7 +2078,7 @@
         }
       ],
       "id": "edge_c",
-      "lifetime": 0.06,
+      "lifetime": 0.076,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -2087,7 +2087,7 @@
         "cull": "none",
         "intensity": 2.2,
         "mesh": {
-          "arc": 105,
+          "arc": 125,
           "procedural": "crescent",
           "radius": 1.162,
           "segments": 36,
@@ -2137,7 +2137,7 @@
         }
       ],
       "id": "body_d",
-      "lifetime": 0.138,
+      "lifetime": 0.209,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -2146,11 +2146,11 @@
         "cull": "none",
         "intensity": 1,
         "mesh": {
-          "arc": 110,
+          "arc": 142,
           "procedural": "crescent",
-          "radius": 1.53,
+          "radius": 1.71,
           "segments": 36,
-          "width": 0.808
+          "width": 0.988
         },
         "mode": "mesh",
         "texture": {
@@ -2201,7 +2201,7 @@
         }
       ],
       "id": "cut_d",
-      "lifetime": 0.125,
+      "lifetime": 0.19,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -2211,11 +2211,11 @@
         "intensity": 1.9500000000000002,
         "material": "smear",
         "mesh": {
-          "arc": 110,
+          "arc": 142,
           "procedural": "crescent",
-          "radius": 1.5,
+          "radius": 1.68,
           "segments": 36,
-          "width": 0.85
+          "width": 1.04
         },
         "mode": "mesh",
         "texture": {
@@ -2266,7 +2266,7 @@
         }
       ],
       "id": "edge_d",
-      "lifetime": 0.075,
+      "lifetime": 0.114,
       "loop": false,
       "maxParticles": 1,
       "rate": 0,
@@ -2275,11 +2275,11 @@
         "cull": "none",
         "intensity": 2.6,
         "mesh": {
-          "arc": 110,
+          "arc": 142,
           "procedural": "crescent",
-          "radius": 1.512,
+          "radius": 1.692,
           "segments": 36,
-          "width": 0.34
+          "width": 0.416
         },
         "mode": "mesh",
         "texture": {

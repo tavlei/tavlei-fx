@@ -61,7 +61,7 @@ const CRUST_SCALE = (MOLTEN_SCALE * CRUST_SIZE) / MOLTEN_SIZE;
 
 type Piece = { x: number; dz: number; size: number; rot: number };
 const piece = (id: string, p: Piece, render: Emitter['render'], color: Gradient): Emitter => ({
-  id, sub: true, anchor: 'source', loop: false, maxParticles: 2, lifetime: P, speed: 0, size: p.size, rotation: p.rot,
+  id, sub: true, anchor: 'source', loop: false, maxParticles: 2, lifetime: P + 1 / 60, speed: 0, size: p.size, rotation: p.rot,
   rate: 0, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
   velocity: [0, 0, 0], colorOverLifetime: color, render: { ...render, mode: 'horizontal' },
 });
@@ -77,7 +77,7 @@ const LEVEE: Piece[] = [-1, 1].flatMap((side, s) =>
 /** Glow breathing on the banks over one period: uneven beats, same value at both ends. */
 const GLOW: Gradient = g([[0, '#7a3a1c', 0.24], [0.13, '#7a3a1c', 0.32], [0.3, '#6a3218', 0.2], [0.48, '#7a3a1c', 0.34], [0.66, '#6a3218', 0.22], [0.83, '#7a3a1c', 0.3], [1, '#7a3a1c', 0.24]]);
 
-/** One carrier per piece: it lays the piece at its spot once per period. */
+/** One carrier per period. Keep each piece through the wrap step until its replacement arrives. */
 const lay = (e: Emitter, p: Piece): Emitter[] => [hop(`lay_${e.id}`, [e.id], at(p.x, p.dz), { times: [0] }), e];
 const surface: Emitter[] = [
   ...BANK.flatMap((p, k) => lay(piece(`bank_${k}`, p, { mode: 'horizontal', texture: COAT, blend: 'alpha', intensity: 1, order: -3 }, flat('#16110f', 1)), p)),

@@ -22,10 +22,10 @@ const hidden: Gradient = g([0, '#000000', 0], [1, '#000000', 0]);
 /** Loop period (s): one full orbit. */
 const P = 4.8;
 /** Chords per orbit and their time. */
-const N = 12;
+const N = 24;
 const T = P / N;
 /** Hidden carrier life. */
-const CARRY = 0.05;
+const CARRY = 2 * STEP;
 /** Orbit: centre height above the source (the waist), radius. */
 const CHEST = 0.26;
 const R = 0.5;
@@ -44,9 +44,9 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 /** Runes: texture, start angle (deg), height offset, bob phase, fixed lean (deg), size, the chord of its surge. */
 type Rune = { name: string; at: number; dy: number; bob: number; lean: number; size: number; surge: number };
 const RUNES: Rune[] = [
-  { name: 'dagaz', at: 10, dy: 0.02, bob: 0.3, lean: -6, size: 0.5, surge: 2 },
-  { name: 'othala', at: 128, dy: 0.09, bob: 2.1, lean: 5, size: 0.54, surge: 7 },
-  { name: 'thurs', at: 236, dy: -0.06, bob: 4.0, lean: 9, size: 0.48, surge: 10 },
+  { name: 'dagaz', at: 10, dy: 0.02, bob: 0.3, lean: -6, size: 0.5, surge: 4 },
+  { name: 'othala', at: 128, dy: 0.09, bob: 2.1, lean: 5, size: 0.54, surge: 14 },
+  { name: 'thurs', at: 236, dy: -0.06, bob: 4.0, lean: 9, size: 0.48, surge: 20 },
 ];
 /** Where rune `r` is at the start of chord `j` (j = N is j = 0 again). */
 const pos = (r: Rune, j: number): Vec3 => {
@@ -90,7 +90,7 @@ RUNES.forEach((r, k) => {
     const e1 = edge[j + 1]!;
     // A slow breath per rune (two per orbit, its own phase) times the flicker; a function of loop time, so the keys
     // meet at the chord ends and across the loop seam.
-    const breathe = (u: number) => 0.62 + 0.38 * Math.sin((4 * Math.PI * (j + u)) / N + r.bob * 1.7);
+    const breathe = (u: number) => Number((0.62 + 0.38 * Math.sin((4 * Math.PI * (j + u)) / N + r.bob * 1.7)).toFixed(12));
     const m1 = surge ? 1 : lerp(0.5, 0.95, rnd());
     const m2 = surge ? 0.98 : lerp(0.5, 0.95, rnd());
     const line = white([0, e0 * breathe(0)], [0.3, Math.min(1, m1 * breathe(0.3) + 0.3 * surge)], [0.62, Math.min(1, m2 * breathe(0.62) + 0.3 * surge)], [1, e1 * breathe(1)]);
@@ -119,9 +119,10 @@ RUNES.forEach((r, k) => {
       onlyIn(el, `${id}_core_${el[0]}`, line);
     }
     // What the rune sheds on this chord: embers / glints every chord, vapour and drips on some.
-    const subs = [`${id}_bleed`, `${id}_body`, `${id}_core_f`, `${id}_core_i`, 'ember', 'glint'];
-    if ((j + k) % 3 === 1) subs.push('vapour');
-    if ((j + 2 * k) % 4 === 1) subs.push('drip', 'flake');
+    const subs = [`${id}_bleed`, `${id}_body`, `${id}_core_f`, `${id}_core_i`];
+    if (j % 2 === 0) subs.push('ember', 'glint');
+    if ((j + k) % 6 === 1) subs.push('vapour');
+    if ((j + 2 * k) % 8 === 1) subs.push('drip', 'flake');
     carriers.push({
       id: `${id}_c`, phase: 'loop', anchor: 'source', loop: true, maxParticles: 2, rate: 0, bursts: [{ time: +(j * T).toFixed(4), count: 1 }],
       lifetime: CARRY, speed: 0, size: 0.01, shape: { type: 'point' }, space: 'world', velocity: carry(a, CARRY),
@@ -195,7 +196,7 @@ onlyIn('ice', 'glint_pre', g([0, '#b5ebf7', 0.95], [0.5, '#5a9cc4', 0.85], [1, '
 const GROUND: Vec3 = [0, -0.97, 0];
 /** The runes' light on the ground: two warped patches breathing out of step; same value at both ends of a copy. */
 const pool = (id: string, size: number, rot: number): Emitter => ({
-  ...subBase, id, maxParticles: 2, lifetime: P + STEP, size, rotation: rot, colorOverLifetime: hidden,
+  ...subBase, id, maxParticles: 2, lifetime: T + STEP, size, rotation: rot, colorOverLifetime: hidden,
   render: { mode: 'horizontal', texture: 'soft_circle', blend: 'additive', intensity: 1, material: 'pool', order: -2 },
 });
 const POOL_A: [number, number][] = [[0, 0.05], [0.2, 0.075], [0.45, 0.045], [0.7, 0.07], [1, 0.05]];
@@ -207,6 +208,7 @@ for (const [p, keys] of [[poolA, POOL_A], [poolB, POOL_B]] as const) {
 }
 const poolSeed: Emitter = {
   ...preSeed('pool_seed', GROUND, 0, 1, 'pool_a'), loop: true,
+  bursts: Array.from({ length: N }, (_, j) => ({ time: +(j * T).toFixed(4), count: 1 })),
   subEmitters: ['pool_a', 'pool_b'].map((emitter) => ({ trigger: 'death' as const, emitter })),
 };
 const haze: Emitter = {

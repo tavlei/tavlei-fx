@@ -95,7 +95,7 @@ const SHARD = { procedural: 'cone' as const, radiusBottom: 0.22, radiusTop: 0.02
 /** A flatter slab chunk. */
 const SLAB = { procedural: 'cone' as const, radiusBottom: 0.5, radiusTop: 0.06, height: 0.24, segments: 5 };
 
-const layers: Layer[] = [
+const authored: Layer[] = [
   // ---- ground, under everything (order -1): crater, crack mark, crack glow ----
   {
     id: 'crater', look: 'crater', phase: 'impact', anchor: 'target', ...once(0), lifetime: 2.85, size: 1.5, rotation: [0, 360],
@@ -322,6 +322,18 @@ const layers: Layer[] = [
     render: { mode: 'horizontal', texture: FLASH_A, blend: 'additive', intensity: 1.4, order: 1 },
   },
 ];
+
+// Burst times are phase-relative. Keep the fading half of each arc alive during hold.
+const layers = authored.flatMap((layer): Layer[] => {
+  if (layer.look !== 'arcs') return [layer];
+  const bursts = layer.bursts!;
+  const span = 0.36;
+  return [
+    { ...layer, bursts: bursts.filter(b => b.time < span) },
+    { ...layer, id: layer.id + '_late', phase: 'hold',
+      bursts: bursts.filter(b => b.time >= span).map(b => ({ ...b, time: r3(b.time - span) })) },
+  ];
+});
 
 const gradientsFor = (el: El): Record<string, Gradient> =>
   Object.fromEntries(layers.map((l) => [l.id, (l.only && l.only !== el) || l.not === el ? HIDDEN : LOOKS[l.look]!(PAL[el])]));

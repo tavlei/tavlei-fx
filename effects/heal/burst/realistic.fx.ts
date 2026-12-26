@@ -20,8 +20,8 @@ const LIFE = 1.6;
 const RISE = 1;
 /** Clip brightness -> colour: deep amber in the dim sparkles, gold in the body, pale cream in the core. */
 const SPARKLE_RAMP: Gradient = [
-  { t: 0, color: '#2a1404', a: 1 },
-  { t: 0.45, color: '#8a4c0e', a: 1 },
+  { t: 0, color: '#2a1404', a: 0.08 },
+  { t: 0.45, color: '#8a4c0e', a: 0.42 },
   { t: 0.75, color: '#e8a430', a: 1 },
   { t: 0.92, color: '#fcdc8a', a: 1 },
   { t: 1, color: '#fffbea', a: 1 },
@@ -62,23 +62,23 @@ export default defineEffect({
       render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: -2 },
     },
     {
-      // The generated sparkle burst, played 1.3x so its first frames (a small dot) pass quickly.
+      // The generated sparkle burst, play most of the atlas once, keeping the layers in sync.
       id: 'burst', phase: 'impact', anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 1,
-      lifetime: LIFE, size: 2.4, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
+      lifetime: LIFE, size: 2.05, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
       velocity: [0, (2 * RISE) / LIFE, 0], gravity: (2 * RISE) / LIFE / LIFE,
-      colorOverLifetime: white([[0, 0.6], [0.06, 1], [0.6, 0.9], [1, 0]]),
+      colorOverLifetime: white([[0, 0.3], [0.14, 0.72], [0.6, 0.45], [1, 0]]),
       sizeOverLifetime: [[0, 0.7], [0.15, 1], [1, 1.1]],
-      textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS * 1.3 },
+      textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS * 1.65 },
       render: { mode: 'billboard', texture: SPARKLE, blend: 'additive', intensity: 0.9, material: 'clip' },
     },
     {
       // The same clip again, alpha blended under the light: gives the sparkles body on light backgrounds.
       id: 'burst_body', phase: 'impact', anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 1,
-      lifetime: LIFE, size: 2.4, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
+      lifetime: LIFE, size: 2.05, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'world',
       velocity: [0, (2 * RISE) / LIFE, 0], gravity: (2 * RISE) / LIFE / LIFE,
-      colorOverLifetime: white([[0, 0.3], [0.06, 0.55], [0.6, 0.45], [1, 0]]),
+      colorOverLifetime: white([[0, 0.35], [0.14, 0.95], [0.6, 0.85], [1, 0]]),
       sizeOverLifetime: [[0, 0.7], [0.15, 1], [1, 1.1]],
-      textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS * 1.3 },
+      textureSheet: { cols: 8, rows: 8, mode: 'fps', fps: FPS * 1.65 },
       render: { mode: 'billboard', texture: SPARKLE, blend: 'alpha', intensity: 1, material: 'clip', order: -1 },
     },
     {
@@ -92,17 +92,17 @@ export default defineEffect({
       // A soft ring running out over the ground at the unit's feet.
       id: 'ground_ring', phase: 'impact', anchor: 'source', loop: false, rate: 0, speed: 0, maxParticles: 1,
       lifetime: 0.8, size: 2.6, bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, space: 'local',
-      colorOverLifetime: [{ t: 0, color: N[4], a: 0.8 }, { t: 0.4, color: N[3], a: 0.5 }, { t: 1, color: N[2], a: 0 }],
+      colorOverLifetime: [{ t: 0, color: N[4], a: 0.8 }, { t: 0.4, color: N[2], a: 0.75 }, { t: 1, color: N[2], a: 0 }],
       sizeOverLifetime: [[0, 0.15], [1, 1]],
-      render: { mode: 'horizontal', texture: 'ring', blend: 'additive', intensity: 1.3 },
+      render: { mode: 'horizontal', texture: 'ring', blend: 'alpha', intensity: 1 },
     },
     {
       // Motes drifting up off the body.
       id: 'motes', phase: 'linger', anchor: 'source', loop: false, rate: 0, maxParticles: 24,
-      lifetime: [0.8, 1.3], speed: [0.1, 0.3], size: [0.03, 0.05], bursts: [{ time: 0, count: 20 }],
-      shape: { type: 'sphere', radius: 0.5 }, space: 'world', velocity: [0, 0.7, 0],
-      colorOverLifetime: [{ t: 0, color: N[4], a: 0 }, { t: 0.2, color: N[4], a: 1 }, { t: 1, color: N[3], a: 0 }],
-      render: { mode: 'billboard', texture: 'spark', blend: 'additive', intensity: 1.8 },
+      lifetime: [0.8, 1.3], speed: [0.1, 0.3], size: [0.085, 0.16], bursts: [{ time: 0, count: 20 }],
+      shape: { type: 'sphere', radius: 0.96 }, space: 'world', velocity: [0, 1.1, 0],
+      colorOverLifetime: [{ t: 0, color: N[4], a: 0 }, { t: 0.2, color: N[4], a: 1 }, { t: 0.68, color: N[2], a: 1 }, { t: 1, color: N[1], a: 0 }],
+      render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1, order: 2 },
     },
   ],
   lights: [

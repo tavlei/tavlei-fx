@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import type { Fxir } from '@tavlei-fx/spec';
-import { createFx, createRegistry, type Fx } from '../src/index';
+import { createFx, createFxWithRegistry, createRegistry, type Fx } from '../src/index';
 import { effectIds, type Style } from '../src/generated/ids';
 import type { Pool } from '../src/pool';
 import type { FxInstance } from '../src/effect';
@@ -51,6 +51,20 @@ const loopFx = (): Fxir =>
     emitters: base.emitters.map((e) => ({ ...e, phase: 'loop' as const })),
   });
 
+it('plays only the supplied registry through the catalogue-free entry point', () => {
+  const scene = new THREE.Scene();
+  const registry = createRegistry({ 'projectile/orb/toon': variant({ id: 'projectile/orb' }) });
+  const fx = createFxWithRegistry({ scene, renderer: webgl, registry });
+  try {
+    expect(() => fx.play('nova/shockwave', { at: POS })).toThrow(/unknown effect/i);
+    fx.play('projectile/orb', { from: POS, to: [1, 0, 0] });
+    fx.update(DT);
+    expect(scene.children.length).toBeGreaterThan(0);
+  } finally {
+    fx.dispose();
+  }
+});
+
 function setup(fxs: Record<string, Fxir> = {}, o: { style?: Style } = {}) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera();
@@ -72,6 +86,26 @@ const run = (fx: Fx, seconds: number) => {
 const fxObjects = (scene: THREE.Scene) => scene.children.filter((c) => c.name.startsWith('fx:'));
 
 describe('fx.play', () => {
+  it('hides the shared renderer when idle and reuses it on replay', () => {
+    const { scene, fx } = setup();
+    const cast = () => fx.play('projectile/orb', { from: POS, to: [2, 0, 0] });
+    cast();
+    const batch = scene.children.find(c => !c.name.startsWith('fx:'))!;
+    expect(batch.visible).toBe(true);
+    run(fx, 5);
+    expect(batch.visible).toBe(false);
+    cast();
+    expect(batch.parent).toBe(scene);
+    expect(batch.visible).toBe(true);
+    const loop = fx.loop('status/burn', POS);
+    run(fx, 5);
+    expect(batch.visible).toBe(true);
+    loop.stop();
+    run(fx, 2);
+    expect(batch.visible).toBe(false);
+    fx.dispose();
+  });
+
   it('onHit fires once with the target position, id and element', () => {
     const { fx } = setup();
     const hits: unknown[] = [];

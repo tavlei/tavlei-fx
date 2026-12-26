@@ -37,7 +37,6 @@ function em(o: Pick<Emitter, 'id' | 'phase' | 'lifetime' | 'size' | 'render'> & 
   };
 }
 
-const rad = (deg: number) => (deg * Math.PI) / 180;
 const stretched = (stretch: number, order: number): Emitter['render'] => ({
   mode: 'stretched', stretch, texture: 'streak', blend: 'alpha', intensity: 1, order,
 });
@@ -53,16 +52,22 @@ const entry = (id: string, size: number, grad: Gradient, order: number): Emitter
     render: { mode: 'stretched', stretch: (ENTRY_LEN - 0.3) / PUSH, texture: 'disc', blend: 'alpha', intensity: 1, order },
   });
 
-/** Exit cone rays: [angle from +X in degrees, speed m/s, width]. Fixed, so each outline sits under its body. */
-const CONE: [number, number, number][] = [
-  [-26, 5.6, 0.17], [-17, 7.2, 0.22], [-9, 6.2, 0.24], [-3, 8.2, 0.27],
-  [3, 7.4, 0.26], [10, 8.4, 0.24], [18, 6.4, 0.21], [27, 7.6, 0.17],
+/** Exit cone rays: [unit XY direction, speed m/s, width]. Fixed, so each outline sits under its body. */
+const CONE: [[number, number], number, number][] = [
+  [[0.898794046299167, -0.4383711467890774], 5.6, 0.17], // -26 degrees
+  [[0.9563047559630354, -0.29237170472273677], 7.2, 0.22], // -17 degrees
+  [[0.9876883405951378, -0.15643446504023087], 6.2, 0.24], // -9 degrees
+  [[0.9986295347545738, -0.05233595624294383], 8.2, 0.27], // -3 degrees
+  [[0.9986295347545738, 0.05233595624294383], 7.4, 0.26], // 3 degrees
+  [[0.984807753012208, 0.17364817766693033], 8.4, 0.24], // 10 degrees
+  [[0.9510565162951535, 0.3090169943749474], 6.4, 0.21], // 18 degrees
+  [[0.8910065241883679, 0.4539904997395468], 7.6, 0.17], // 27 degrees
 ];
 const cone = (p: Palette, back: boolean): Emitter[] =>
-  CONE.map(([deg, v, w], i) =>
+  CONE.map(([[x, y], v, w], i) =>
     em({
       id: `cone${back ? '_back' : ''}_${i}`, phase: 'impact', lifetime: 0.15, size: back ? w * 1.5 : w,
-      bursts: [{ time: 0.012, count: 1 }], velocity: [Math.cos(rad(deg)) * v, Math.sin(rad(deg)) * v, 0], gravity: 5,
+      bursts: [{ time: 0.012, count: 1 }], velocity: [x * v, y * v, 0], gravity: 5,
       // Hidden for the first steps, while a stretched tail still reaches back across the target.
       colorOverLifetime: back
         ? bandsAt([[0, p[0], 0], [0.22, p[0], 0.9], [0.6, p[1], 0.8]])

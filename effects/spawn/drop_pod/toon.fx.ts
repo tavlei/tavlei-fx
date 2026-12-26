@@ -7,6 +7,7 @@
 // Dissipation: dust and steam thin out in steps, a ground mark (scorch for fire, a hard cyan ring for tech) fades last.
 // Basic tier: small, low saturation. Numbers are art, tuned by eye on the factory renders; none is a target.
 import { carry } from '../../../spec/src/bands';
+import { fan } from '../../../spec/src/fan';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -61,13 +62,6 @@ const POD_W = 0.5;
 const POD_H = 0.95;
 const SEAM_Y = 0.48;
 
-/** Flat fan: `n` copies thrown along their own horizontal direction (shapes spread in the camera plane). */
-const fan = (e: Emitter, n: number, v: number, turn = 0): Emitter[] =>
-  Array.from({ length: n }, (_, i) => {
-    const a = ((i + turn) / n) * Math.PI * 2;
-    const [vx, vy, vz] = e.velocity ?? [0, 0, 0];
-    return { ...e, id: `${e.id}_${i}`, velocity: [vx + Math.cos(a) * v, vy, vz + Math.sin(a) * v] as [number, number, number] };
-  });
 
 const DUST_N = 8;
 const OPEN_SUBS = ['vent_l', 'vent_r', 'vent_up'].map((emitter) => ({ trigger: 'death' as const, emitter }));

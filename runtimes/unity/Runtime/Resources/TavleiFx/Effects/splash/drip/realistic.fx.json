@@ -79,6 +79,30 @@
             "t": 1
           }
         ],
+        "carrier_drop_late": [
+          {
+            "a": 0,
+            "color": "#62803a",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#62803a",
+            "t": 1
+          }
+        ],
+        "carrier_late": [
+          {
+            "a": 0,
+            "color": "#62803a",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#62803a",
+            "t": 1
+          }
+        ],
         "crown": [
           {
             "a": 0.6,
@@ -361,6 +385,30 @@
           }
         ],
         "carrier_drop": [
+          {
+            "a": 0,
+            "color": "#4f8cc0",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#4f8cc0",
+            "t": 1
+          }
+        ],
+        "carrier_drop_late": [
+          {
+            "a": 0,
+            "color": "#4f8cc0",
+            "t": 0
+          },
+          {
+            "a": 0,
+            "color": "#4f8cc0",
+            "t": 1
+          }
+        ],
+        "carrier_late": [
           {
             "a": 0,
             "color": "#4f8cc0",
@@ -845,10 +893,6 @@
         {
           "count": 1,
           "time": 0.62
-        },
-        {
-          "count": 1,
-          "time": 1.2
         }
       ],
       "colorOverLifetime": [
@@ -906,15 +950,69 @@
       "bursts": [
         {
           "count": 1,
+          "time": 0.227
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#4f8cc0",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#4f8cc0",
+          "t": 1
+        }
+      ],
+      "id": "carrier_late",
+      "lifetime": 0.02,
+      "loop": false,
+      "maxParticles": 3,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bead_rim",
+          "trigger": "death"
+        },
+        {
+          "emitter": "bead",
+          "trigger": "death"
+        },
+        {
+          "emitter": "bead_glint",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        75,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
           "time": 0.4
         },
         {
           "count": 1,
           "time": 0.9
-        },
-        {
-          "count": 1,
-          "time": 1.5
         }
       ],
       "colorOverLifetime": [
@@ -934,6 +1032,64 @@
       "loop": false,
       "maxParticles": 3,
       "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.01,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "drop_rim",
+          "trigger": "death"
+        },
+        {
+          "emitter": "drop",
+          "trigger": "death"
+        },
+        {
+          "emitter": "drop_glint",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        75,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.527
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#4f8cc0",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#4f8cc0",
+          "t": 1
+        }
+      ],
+      "id": "carrier_drop_late",
+      "lifetime": 0.02,
+      "loop": false,
+      "maxParticles": 3,
+      "phase": "impact",
       "rate": 0,
       "render": {
         "blend": "alpha",

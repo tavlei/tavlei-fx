@@ -1,5 +1,6 @@
+export { defaultRegistry } from './registry';
 export {
-  createFx, createRegistry,
+  createFx, createFxWithRegistry, createRegistry,
   type Fx, type FxPlay, type FxLoop, type FxStatus, type FxHitEvent, type FxOptions, type FxRegistry,
   type EffectRef, type EffectId, type Element, type Style,
 } from './api';

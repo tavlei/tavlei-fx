@@ -7,6 +7,7 @@
 // column scorched dark brown with ember sparks and a hotter base flash; earth is all earth ramp (no orange).
 // Light-background read: alpha-blended flat bands, outer bands the darkest; the only additive layer is a low glow on
 // the flash. Numbers are art, tuned by eye on the factory renders; none is a target.
+import { fan } from '../../../spec/src/fan';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter, Gradient } from '../../../spec/src/fxir';
 
@@ -56,14 +57,6 @@ const BASE = ELEMENTS.fire!;
 const once = { loop: false, rate: 0, speed: 0 } as const;
 const T = 0.12; // impact time
 
-/** Flat fan: `n` copies of an emitter, each thrown along its own horizontal direction (FXIR shapes spread in the
- * camera plane; a skirt flat on the ground needs a velocity per direction). Copies keep the base id's gradient. */
-const fan = (e: Emitter, n: number, v: number, turn = 0): Emitter[] =>
-  Array.from({ length: n }, (_, i) => {
-    const a = ((i + turn) / n) * Math.PI * 2;
-    const [vx, vy, vz] = e.velocity ?? [0, 0, 0];
-    return { ...e, id: `${e.id}_${i}`, velocity: [vx + Math.cos(a) * v, vy, vz + Math.sin(a) * v] as [number, number, number] };
-  });
 const baseId = (id: string) => id.replace(/_\d+$/, '');
 
 /** Column: lobes thrown straight up at stepped speeds stand stacked from the ground to `JET`^2 / 2G and stall there. */

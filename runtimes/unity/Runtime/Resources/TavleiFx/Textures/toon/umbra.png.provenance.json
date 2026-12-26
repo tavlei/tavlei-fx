@@ -1,0 +1,11 @@
+{
+  "asset": "umbra.png",
+  "made_by": "tavlei-fx",
+  "licence": "CC0-1.0",
+  "tool": "Pillow 13.0.0",
+  "generator": "procedural geometry",
+  "script": "tools/textures/cel_motifs.py",
+  "ai_generated": false,
+  "cols": 4,
+  "rows": 3
+}

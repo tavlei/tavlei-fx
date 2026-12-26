@@ -19,8 +19,10 @@ function bands(stops: [color: string, a: number][]): Gradient {
 
 const gradients = (p: Palette): Record<string, Gradient> => ({
   charge_glow: bands([[p[3], 0.5], [p[2], 0.4], [p[1], 0.25]]),
+  mantle: bands([[p[2], 1], [p[1], 1], [p[1], 0.75]]),
   core: bands([[p[4], 1], [p[3], 1], [p[2], 1]]),
-  trail: bands([[p[3], 0.9], [p[2], 0.7], [p[1], 0.4]]),
+  streak: bands([[p[4], 0.94], [p[3], 0.6], [p[2], 0.1]]),
+  trail: bands([[p[2], 0.98], [p[1], 0.82], [p[1], 0.18]]),
   impact_flash: bands([['#ffffff', 1], [p[4], 0.8]]),
   impact_sparks: bands([[p[4], 1], [p[3], 1], [p[2], 0.8]]),
   linger_smoke: bands([[p[1], 0.55], [p[0], 0.4], [p[0], 0.2]]),
@@ -36,20 +38,35 @@ const emitters: Emitter[] = [
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.6 },
   },
   {
+    // A solid rim preserves the hue when the luminous core crosses a bright sky.
+    id: 'mantle', phase: 'travel', anchor: 'projectile', loop: true, maxParticles: 8,
+    lifetime: 0.12, speed: 0, size: 0.41, rate: 24, bursts: [{ time: 0, count: 1 }],
+    shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [0.65, 0.91], [1, 0.35]],
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -1 },
+  },
+  {
     id: 'core', phase: 'travel', anchor: 'projectile', loop: true, maxParticles: 24,
-    lifetime: [0.12, 0.16], speed: 0, size: [0.36, 0.42], rate: 30, bursts: [],
+    lifetime: [0.12, 0.16], speed: 0, size: [0.27, 0.32], rate: 30, bursts: [],
     shape: { type: 'sphere', radius: 0.02 }, space: 'local',
     colorOverLifetime: [],
     sizeOverLifetime: [[0, 1.25], [0.25, 1], [1, 0.7]],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 1 },
   },
   {
+    id: 'streak', phase: 'travel', anchor: 'projectile', loop: true, maxParticles: 24,
+    lifetime: [0.12, 0.22], speed: 0, size: [0.1, 0.15], rate: 90, bursts: [],
+    shape: { type: 'sphere', radius: 0.018 }, space: 'world', colorOverLifetime: [],
+    sizeOverLifetime: [[0, 1], [1, 0]],
+    render: { mode: 'billboard', texture: 'disc', blend: 'additive', intensity: 0.85, order: 0 },
+  },
+  {
     id: 'trail', phase: 'travel', anchor: 'projectile', loop: true, maxParticles: 90,
-    lifetime: [0.25, 0.4], speed: [0, 0.15], size: [0.2, 0.28], rate: 120, bursts: [],
-    shape: { type: 'sphere', radius: 0.04 }, space: 'world',
+    lifetime: [0.25, 0.4], speed: [0, 0.15], size: [0.15, 0.29], rate: 95, bursts: [],
+    shape: { type: 'sphere', radius: 0.045 }, space: 'world',
     colorOverLifetime: [],
     sizeOverLifetime: [[0, 1], [1, 0]],
-    render: { mode: 'billboard', texture: 'soft_circle', blend: 'additive', intensity: 0.9 },
+    render: { mode: 'billboard', texture: 'disc', blend: 'alpha', intensity: 1, order: -2 },
   },
   {
     id: 'impact_flash', phase: 'impact', anchor: 'target', loop: false, maxParticles: 2,

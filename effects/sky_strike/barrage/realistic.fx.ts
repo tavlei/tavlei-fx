@@ -42,13 +42,18 @@ const G = 15;
 const FLIGHT = (2 * V0) / G;
 const SHOW = 0.52;
 /** Launch times (s after T_TRAVEL): uneven, so the hits come as a ragged barrage. */
-const LAUNCH = [0, 0.07, 0.16, 0.22, 0.3, 0.41, 0.46, 0.55, 0.63, 0.7, 0.74, 0.83, 0.92, 1.0, 1.06, 1.15, 1.24, 1.35];
+// Short rests let the preceding flashes clear before the next group.
+const LAUNCH = [
+  0, 0.1, 0.18, 0.25, 0.32,
+  0.55, 0.62, 0.69, 0.76, 0.83, 0.9, 0.97,
+  1.21, 1.29, 1.36, 1.43, 1.5, 1.57, 1.64, 1.71,
+];
 /** Radius of the struck area (m). */
 const AREA = 1.15;
 
 const T_TRAVEL = 0.3;
 const T_IMPACT = T_TRAVEL + FLIGHT;
-const T_LINGER = T_TRAVEL + 1.35 + FLIGHT + 0.25;
+const T_LINGER = T_TRAVEL + LAUNCH[LAUNCH.length - 1]! + FLIGHT + 0.25;
 const T_DISS = 4.0;
 const END = 5.0;
 
@@ -56,6 +61,7 @@ const look = (p: Palette, el: 'fire' | 'ice'): Record<string, Gradient> => {
   const fire = el === 'fire';
   const fall = (c: Gradient): Gradient => [{ t: 0, color: c[0]!.color, a: 0 }, { t: SHOW - 0.01, color: c[0]!.color, a: 0 }, ...c.map((k) => ({ ...k, t: SHOW + k.t * (1 - SHOW) }))];
   return {
+    spotter_late: g([[0, '#000000', 0], [1, '#000000', 0]]),
     spotter: g([[0, '#000000', 0], [1, '#000000', 0]]),
     // Telegraph: a signal flare on the marked spot.
     flare: fire
@@ -101,7 +107,7 @@ const hit = { sub: true, anchor: 'target' as const, loop: false, rate: 0, space:
  * size varied per hit. */
 const burst = (id: string, material: string, additive = false): Emitter => ({
   id, ...hit, maxParticles: 34, bursts: [{ time: 0, count: 1 }], speed: [0.1, 0.3],
-  lifetime: [0.8, 1.0], size: [0.75, 1.15], rotation: [-20, 20], shape: { type: 'sphere', radius: 0.05 },
+  lifetime: [0.8, 1.0], size: [0.67, 0.94], rotation: [-20, 20], shape: { type: 'sphere', radius: 0.05 },
   velocity: [0, 0.5, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.75], [0.3, 1], [1, 1.1]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: additive
@@ -111,7 +117,7 @@ const burst = (id: string, material: string, additive = false): Emitter => ({
 /** Each hit's ground kick: the procedural debris burst (ridged dust jets and chips thrown up, settling). */
 const kick = (id: string, material: string): Emitter => ({
   id, ...hit, maxParticles: 34, bursts: [{ time: 0.01, count: 1 }], speed: 0,
-  lifetime: [0.9, 1.2], size: [0.7, 1.0], rotation: [-8, 8], shape: { type: 'point' },
+  lifetime: [0.9, 1.2], size: [0.52, 0.72], rotation: [-8, 8], shape: { type: 'point' },
   velocity: [0, 0.08, 0], colorOverLifetime: [], sizeOverLifetime: [[0, 0.9], [1, 1.1]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: KICK, blend: 'alpha', intensity: 1, material, order: -1 },
@@ -119,7 +125,7 @@ const kick = (id: string, material: string): Emitter => ({
 /** Each hit's residue: a smoke (fire) or frost-mist (ice) plume that climbs, drifts and thins out. */
 const plume = (id: string, material: string): Emitter => ({
   id, ...hit, maxParticles: 34, bursts: [{ time: 0.1, count: 1 }], speed: [0.05, 0.15],
-  lifetime: [2.2, 2.5], size: [1.0, 1.35], rotation: [-15, 15], shape: { type: 'sphere', radius: 0.08 },
+  lifetime: [1.65, 1.88], size: [0.62, 0.84], rotation: [-15, 15], shape: { type: 'sphere', radius: 0.08 },
   velocity: [0.18, 0.4, -0.15], colorOverLifetime: [], sizeOverLifetime: [[0, 0.7], [0.4, 1], [1, 1.25]],
   textureSheet: { cols: 8, rows: 8, frames: 64, mode: 'lifetime', cycles: 1 },
   render: { mode: 'billboard', texture: PLUME, blend: 'alpha', intensity: 1, material, order: -1 },
@@ -129,7 +135,7 @@ const emitters: Emitter[] = [
   // ---- ground and residue, under everything ----
   {
     id: 'hit_mark', ...hit, maxParticles: 34, bursts: [{ time: 0, count: 1 }], speed: 0,
-    lifetime: [2.6, 3.0], size: [0.7, 1.0], rotation: [0, 360], shape: { type: 'point' }, colorOverLifetime: [],
+    lifetime: [1.7, 1.9], size: [0.6, 0.82], rotation: [0, 360], shape: { type: 'point' }, colorOverLifetime: [],
     sizeOverLifetime: [[0, 0.4], [0.05, 1], [1, 1.05]],
     render: { mode: 'horizontal', texture: 'soft_circle', blend: 'alpha', intensity: 1, material: 'cloud', order: -2 },
   },
@@ -142,10 +148,12 @@ const emitters: Emitter[] = [
   plume('hit_smoke', 'plume'),
   plume('hit_smoke_ice', 'cold_plume'),
   // ---- the rounds ----
-  {
+  // Burst times are relative to the owning phase. The last group starts after telegraph ends.
+  ...(['telegraph', 'impact'] as const).map((phase): Emitter => ({
     // Hidden spotter: one per round, at a random point of the area; releases the round on birth and the hit on death.
-    id: 'spotter', phase: 'telegraph', anchor: 'target', ...once, maxParticles: 32,
-    bursts: LAUNCH.map((time, i) => ({ time: T_TRAVEL + time, count: (time >= 0.4 && time <= 0.95) || i % 5 === 2 ? 2 : 1 })),
+    id: phase === 'telegraph' ? 'spotter' : 'spotter_late', phase, anchor: 'target', ...once, maxParticles: 32,
+    bursts: LAUNCH.filter(time => (time < FLIGHT) === (phase === 'telegraph'))
+      .map(time => ({ time: phase === 'telegraph' ? T_TRAVEL + time : time - FLIGHT, count: 1 })),
     lifetime: FLIGHT, size: 0.01, shape: { type: 'circle', radius: AREA }, space: 'world', colorOverLifetime: [],
     subEmitters: [
       { trigger: 'birth', emitter: 'round_trail' },
@@ -165,7 +173,7 @@ const emitters: Emitter[] = [
       { trigger: 'death', emitter: 'hit_flash' },
     ],
     render: { mode: 'billboard', texture: 'soft_circle', blend: 'alpha', intensity: 1 },
-  },
+  })),
   {
     // A short ribbon behind each round: flame (fire) or frost vapour (ice), cooling toward its tail.
     id: 'round_trail', ...hit, maxParticles: 34, bursts: [{ time: 0, count: 1 }], speed: 0,
@@ -271,7 +279,7 @@ export default defineEffect({
   emitters: emitters.map((e) => ({ ...e, colorOverLifetime: ELEMENTS.fire[e.id]! })),
   lights: [
     { id: 'flare', anchor: 'target', phase: 'telegraph', color: 'element', intensity: [[0, 1], [1, 1.5]], range: 3 },
-    { id: 'hits', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 4], [0.15, 7], [0.3, 3], [0.45, 8], [0.6, 4], [0.75, 6], [1, 1.5]], range: 7 },
+    { id: 'hits', anchor: 'target', phase: 'impact', color: 'element', intensity: [[0, 4], [0.14, 7], [0.24, 2], [0.4, 8], [0.58, 2], [0.8, 8], [1, 1.5]], range: 7 },
   ],
   rigView: 'elevated',
   feel: { shake: [{ phase: 'impact', amplitude: 0.12, frequency: 24, seconds: 1.4 }] },

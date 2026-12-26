@@ -89,9 +89,9 @@ class FxImpl implements Fx {
   /** One set of particle batches for every play (made at the first play, so an unused `createFx` draws no uuid). */
   private batch: FxBatch | null = null;
 
-  constructor(private o: FxOptions) {
+  constructor(private o: FxOptions, registry: FxRegistry) {
     this.kind = rendererKind(o.renderer);
-    this.registry = o.registry ?? defaultRegistry();
+    this.registry = registry;
     this.style = o.style;
   }
 
@@ -195,6 +195,7 @@ class FxImpl implements Fx {
     this.o.scene.add(inst.object);
     const live = new Live(inst, key, id, element);
     this.wire(live, fx, o.seed ?? fx.seed);
+    this.batch.object.visible = true;
     this.lives.push(live);
     return live;
   }
@@ -249,6 +250,8 @@ class FxImpl implements Fx {
     if (live.finished) return;
     live.finished = true;
     this.lives.splice(this.lives.indexOf(live), 1);
+    // Pooled mesh batches can still submit empty draws after their last play.
+    if (!this.lives.length && this.batch) this.batch.object.visible = false;
     live.inst.object.removeFromParent();
     if (silent) live.inst.dispose();
     else {
@@ -290,5 +293,10 @@ class FxImpl implements Fx {
 
 /** `renderer` may be a classic `WebGLRenderer` (GLSL materials) or a `WebGPURenderer` (TSL materials). */
 export function createFx(o: FxOptions): Fx {
-  return new FxImpl(o);
+  return new FxImpl(o, o.registry ?? defaultRegistry());
+}
+
+/** Requires a supplied registry so bundlers can drop the built-in effect catalogue. */
+export function createFxWithRegistry(o: FxOptions & { registry: FxRegistry }): Fx {
+  return new FxImpl(o, o.registry);
 }

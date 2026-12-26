@@ -1,18 +1,26 @@
-# tavlei-fx in Unity
+# Tavlei FX in Unity
 
-Unity 6, URP. Package `com.tavlei.fx`, namespace `Tavlei.Fx`. No scene setup: the first call creates a hidden driver
-that steps every effect in `Update`.
+Use a Unity 6 project with an active Universal Render Pipeline. Verify both the installed URP package and the pipeline assigned in Graphics or Quality settings.
 
-## Install
+## Install from a checkout
 
-Available at launch, one of:
-- `openupm add com.tavlei.fx`
-- `Packages/manifest.json` → `"dependencies"`:
-  `"com.tavlei.fx": "https://github.com/tavlei/tavlei-fx.git?path=runtimes/unity"`
+1. Open Package Manager in the game and use **Install package from disk**. Select the checkout's `runtimes/unity/package.json`. Keep that folder available to Unity.
+2. Alternatively, add `"com.tavlei.fx": "file:/absolute/path/to/tavlei-fx/runtimes/unity"` inside the game's `Packages/manifest.json` dependencies. On Windows use a path such as `file:C:/src/tavlei-fx/runtimes/unity`.
+3. Wait for package resolution and compilation. Verify that Package Manager lists Tavlei FX. Check the Console before testing.
 
-Before launch (private repo, a local checkout): `"com.tavlei.fx": "file:<absolute path to the checkout>/runtimes/unity"`.
+## First play
 
-Unity resolves packages on its next focus or import. Without URP the API throws an error that names the package to add.
+Save as `FrostNova.cs`, attach to a GameObject in camera view just above the ground and enter Play mode. The first call creates the driver that steps effects.
+
+```csharp
+using Tavlei.Fx;
+using UnityEngine;
+
+public class FrostNova : MonoBehaviour
+{
+    void Start() => Fx.Play("nova/ring", transform.position, element: "ice");
+}
+```
 
 ## Calls
 
@@ -37,7 +45,7 @@ public class PlayerCaster : MonoBehaviour
 
     public void CastFireball()
     {
-        // A → B; OnHit fires once on arrival (by distance, no physics), also if the target died mid-flight
+        // A → B; OnHit fires once on arrival (by timing, no physics), also if the target died mid-flight
         Fx.Play("projectile/orb", element: "fire", from: transform, to: enemy)
           .OnHit(e => Debug.Log($"hit at {e.Position}"));
     }
@@ -73,11 +81,6 @@ Overloads:
 
 The short id form works too: `Fx.Play("nova/ring:ice", transform.position)`.
 
-Good to know:
-- Colour: any element works on any effect; one the effect has no look for is tinted onto the element's palette. A typo
-  (`"fyre"`) throws `unknown element "fyre". Did you mean "fire"?`; a wrong id throws the same kind of line plus
-  a `Search:` line.
-- `Stop()` on a loop or status plays the outro; calling it twice, or on a one-shot, does nothing.
-- A destroyed target mid-flight: the effect flies on to its last position and `OnHit` still fires once. A destroyed
-  status unit or loop parent ends the effect silently.
-- Hitstop and shake are opt-in; the library never touches `Time.timeScale`.
+## Cleanup
+
+Use `FxLoop.Stop()` for loops and `FxStatus.Remove()` for a status. Both allow the outro to play. For a projectile, a destroyed target can still produce an impact at its last position. Check that the target still exists before applying a status in the callback. Keep gameplay collision checks separate.

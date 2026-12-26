@@ -34,3 +34,6 @@ runtimes/web/assets/
 !effects/**/
 !factory/reviews/**/
 !runtimes/unity/Runtime/Resources/TavleiFx/Effects/**/
+
+# Local project memory index and session state
+memory/.state/

@@ -1,231 +1,163 @@
-# tavlei-fx
+# Tavlei FX
 
-**Ready 3D game effects for three.js and Unity, written once and placed in your game by your coding agent from one phrase.**
+Cast a fireball, freeze the ground or open a black hole in three.js or Unity 6 URP. Find a spell by describing it, try it in the arena, then take the call into your game.
 
-<p align="center">
-  <img src="docs/media/arena.gif" width="800" alt="A small arena: torches, a shield dome, a fireball that sets the enemy on fire, a holy beam, a frost orb, a sword slash and a coin pickup, all from tavlei-fx">
-</p>
+This checkout contains 461 effect IDs across 639 FXIR files. Each file describes one style of one effect.
 
-```ts
-fx.play('projectile/orb:fire', { from: hand, to: enemy })
-  .onHit(() => fx.status(enemy, 'status/burn', { seconds: 3 }));
+![Tavlei FX arena preview](docs/media/arena-preview.webp)
+
+[Play online](https://tavlei.github.io/tavlei-fx/) · [Run the arena](#run-the-arena) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
+
+## Run the arena
+
+Start in a local checkout with Node.js 22.23 and npm. Run these commands to build a standalone page.
+
+```sh
+npm ci
+npm run arena:offline
 ```
 
-```csharp
-Fx.Play("projectile/orb", element: "fire", from: hand, to: enemy).OnHit(e => enemy.Damage(10));
+Open `out/Start.html` to choose a scene or give your agent a task. Keep `Start.html`, `arena-preview.webp` and `Tavlei-Arena.html` together when moving the demo. You can also open `out/Tavlei-Arena.html` on its own. Offline, `Copy preset` copies only the query (for example `?show=void`). Append it to another copy of the arena in the address bar. Hosted builds offer `Copy link` instead. For a live development server instead, run these from the checkout root after `npm ci` and open the URL Vite prints.
+
+```sh
+npm run build -w tavlei-fx
+cd examples/showcase
+npm install
+npm run dev
 ```
 
-> **Status: private pre-release, stage 1 of 6.** 7 effects work today; the goal at launch is hundreds. The engine
-> plumbing (one source file → three.js and Unity, phrase search, agent skill) already works end to end. See
-> [Where it stands](#where-it-stands) for the honest numbers and [Why it can matter](#why-it-can-matter) for the bet.
+Add `?show=void` to see Singularity or `?show=wings` for Phoenix. Open `Effects`, search for a spell, play it, then use `Copy code`. The snippet uses your `fx` instance and scene references such as `from`, `to`, `at` or `enemy`. Set these in your game before running it. Try `Replay` in slow motion to see how the layers fit together.
 
----
+[More arena controls](examples/showcase/README.md) · [Small Vite example](examples/vite/README.md)
 
-## What it is
+## Start a standalone three.js demo
 
-- **A library of game VFX**: projectiles, beams, slashes, shields, statuses, pickups, ambient loops, and later
-  explosions, novas, portals, weather. MIT code, MIT/CC0 assets.
-- **One source, many engines.** Each effect is one declarative file (`effects/<role>/<variant>/<style>.fx.json`,
-  authored as `.fx.ts`). The three.js runtime and the Unity runtime both build the effect from that same file, and a
-  parity check renders both and compares the frames. Godot follows in the second release.
-- **Made for AI coding agents.** Effects have short ids (`projectile/orb:fire`), a typed API with one meaning per name,
-  phrase search in any language (`npx tavlei-fx find "ледяная волна вокруг игрока"` → `nova/ring:ice`), an MCP tool and
-  a Claude Code skill that installs the package and embeds the call.
-- **Gameplay hooks, not just visuals.** Every effect has timed phases (anticipation → travel → impact → linger), a `hit`
-  event, statuses that refresh on re-apply, loops that stop with an outro, camera shake and hitstop.
+For a local preview, run `npm ci` once in the checkout, then `npm run arena:demo -- Singularity ../singularity-demo`. This creates a new project, installs its dependencies and starts Vite. Open the printed address. For subsequent runs, use `npm run dev` in the generated folder.
 
-## The effects today
+To export without launching Vite, use `arena:starter` below.
 
-Recorded from [`examples/showcase`](examples/showcase) in headless Chromium (three.js `WebGLRenderer`). Every element
-variant comes from the same file: the id after `:` is a palette and a set of overrides, not a copy.
+Run `npm ci` once in the checkout. The first starter builds the web runtime. Later exports reuse it while the runtime sources, build outputs and selected textures match. Use an unused directory whose parent exists.
 
-| | | |
-|:-:|:-:|:-:|
-| <img src="docs/media/fireball.gif" width="260"><br>`projectile/orb:fire` → `status/burn` | <img src="docs/media/frost.gif" width="260"><br>`projectile/orb:ice` | <img src="docs/media/beam.gif" width="260"><br>`beam/pillar:holy` |
-| <img src="docs/media/shield.gif" width="260"><br>`shield/dome:arcane` (loop) | <img src="docs/media/torch.gif" width="260"><br>`environment_loop/torch:fire` (loop) | <img src="docs/media/coin.gif" width="260"><br>`pickup/coin` |
-| <img src="docs/media/slash.gif" width="260"><br>`slash/arc` (realistic style) | | |
-
-**Same file, two engines.** Left: Unity 6 URP (batchmode render). Right: three.js. Both built from
-`effects/projectile/orb/toon.fx.json`:
-
-<p align="center">
-  <img src="docs/reports/2026-12-stage0/unity-fire.gif" width="300" alt="Fire orb rendered in Unity">
-  <img src="docs/reports/2026-12-stage0/web-fire.gif" width="300" alt="The same fire orb rendered in three.js">
-</p>
-
-## Use it
-
-The repo is private until launch, so packages are not on npm or OpenUPM yet. Install from a checkout.
-
-### three.js (WebGLRenderer or WebGPURenderer)
-
-```bash
-npm ci && npm run build -w tavlei-fx          # in this repo: builds runtimes/web (code + assets)
-npm i three /path/to/tavlei-fx/runtimes/web   # in your game (after launch: npm i tavlei-fx)
+```sh
+npm run arena:starter -- Singularity ../singularity
+cd ../singularity
+npm install
+npm run dev
 ```
 
-```ts
-import * as THREE from 'three';
-import { createFx } from 'tavlei-fx';
+The generated README lists the selected layers, the exact recipe query and a task for your coding agent. With reduced motion enabled, press Play to start. The starter packs the current web build into the new project. It needs no checkout at runtime. The generated Vite config serves the effect textures in development and emits them in production. Run `npm run build -- --base /demo/` in the starter and serve the resulting dist directory at /demo/. To verify this Singularity build with Playwright Chromium, run `node scripts/check-singularity.mjs ../singularity` from the checkout. This checks the first cast, stopping and replay at phone width. For any combo built with the same base path, run `node scripts/check-starter-preview.mjs ../singularity` with one or more project folders to verify visible playback, replay and all selected PNGs. Use `npm run --silent arena:combo -- --list` for alternative names. The starter shows the visual effect alone, without arena characters or sound.
 
-const fx = createFx({ scene, renderer, camera });   // renderer: WebGLRenderer or WebGPURenderer
-fx.shakeCamera = camera;                             // optional: effects with camera shake move it
+In the preview, choose Code to copy JavaScript, TypeScript or an AI prompt for the selected layers. Give the coding agent access to the generated folder alongside the prompt. If clipboard access is blocked, copy the selected text manually. These options also work without WebGL.
 
-// travels from A to B, fires onHit on arrival
-fx.play('projectile/orb:fire', { from: [-3, 1, 0], to: enemy }).onHit(() => {
-  fx.status(enemy, 'status/burn', { seconds: 3 });   // overlay on a body; re-applying refreshes it
-});
-fx.play('pickup/coin', { at: [0, 1, 0] });            // one-shot at a point
-const shield = fx.loop('shield/dome:arcane', [0, 0, 0]);  // runs until shield.stop()
+Each starter includes the selected layers in two forms. The preview runs `combo.mjs`. For a TypeScript game, copy `combo.ts` instead. It imports the `Fx` type from `tavlei-fx/game`. Both files are generated once, so edits to one do not update the other.
 
-renderer.setAnimationLoop(() => {
-  fx.update(clock.getDelta());                       // required: steps every effect
-  renderer.render(scene, camera);
-});
+The production starter imports only the definitions in its generated `effects.json`. To use the same pattern in an existing Vite game, copy the file and use `createFxWithRegistry({ scene, renderer, camera, registry: createRegistry(definitions) })` with that JSON import. Keep the corresponding texture plugin from the starter. Include every effect, style and impact your game will play. A missing definition fails at playback. The standard `createFx` remains available for games using the entire catalogue.
+
+The generated starter includes its own private `tavlei-fx.tgz` with three runtime exports (`createFxWithRegistry`, `createRegistry`, `texturesReady`), the selected PNGs and their provenance records. Run `node scripts/check-starter-package.mjs ../singularity` from the checkout after installation to compare that package against the source files. Regenerate the starter to switch presets. For a game that needs the full catalogue, install the regular web package instead. Passing a compatible local archive as the final starter argument copies it unchanged.
+
+Both commands also accept a copied arena combo URL or offline preset instead of a name. Quote it as one argument. Only the query is read, and no page is fetched. These examples keep just the ground portal from Singularity.
+
+```sh
+npm run arena:starter -- "?show=void&layers=010" ../portal
+npm run --silent arena:combo -- "?show=void&layers=010" ../portal.mjs
 ```
 
-Targets are `[x, y, z]` or any `Object3D` (followed while the effect plays). Ids, elements and styles are TypeScript
-types, so the editor and the agent see the valid values. A wrong id throws with "did you mean".
+## Ask a coding agent
 
-### Unity 6 (URP)
+Give the agent the path to this checkout and the [Tavlei FX skill](skills/tavlei-fx/SKILL.md). Try this request.
 
-```json
-// Packages/manifest.json (after launch: openupm add com.tavlei.fx)
-"com.tavlei.fx": "https://github.com/tavlei/tavlei-fx.git?path=runtimes/unity"
+> Use Tavlei FX to cast a fireball from my player to the nearest enemy. On impact, show flames on the enemy for three seconds. Keep damage in the game logic. Run the scene and verify the flames disappear.
+
+The skill explains how to search, check styles and connect playback to your game's update loop.
+
+For the same Singularity as the arena, use the three.js setup below and run this in the checkout:
+
+```sh
+npm run --silent arena:combo -- --list
+npm run --silent arena:combo -- --textures Singularity
+npm run --silent arena:combo -- Singularity "/absolute/game/src/singularity.mjs"
 ```
+
+For TypeScript, choose a new `.ts` or `.mts` output file instead of `.mjs`. The module imports the `Fx` type and accepts an optional three-number position. Standard output stays JavaScript. For strict TypeScript projects, import `createFx`, `Fx` and other gameplay helpers from `tavlei-fx/game`. This entry shares the runtime with `tavlei-fx` and excludes the advanced batching and particle types. Importing the root entry still exposes the `three.quarks` QuarksLoader TS2416 error with TypeScript 5.9.3.
+
+To build a selective registry directly for an existing game, use a new file path and list every selection the game needs. This example includes only the portal layer of Singularity, both Meteorfall layers including the impact, and a standalone blizzard.
+
+```sh
+npm run --silent arena:combo -- --registry ../game/effects.json "?show=void&layers=010" Meteorfall aoe/blizzard/toon
+npm run --silent arena:combo -- --vite ../game/fx-textures.mjs "?show=void&layers=010" Meteorfall aoe/blizzard/toon
+```
+
+Import the JSON into `createRegistry` as shown above. The export deduplicates definitions by effect ID and style. The PNG files still come from the installed package. The MCP tool `show_combo` returns the required keys for each combo in `registryKeys` without sending the full definitions.
+
+In an existing Vite game, run `npm run --silent arena:combo -- --vite "/absolute/game/fx-textures.mjs" Singularity Phoenix aoe/blizzard/toon` from this checkout. Add the generated default export to the Vite plugins array. Choose a new file path and list every combo or quoted selection you use.
+
+For a catalogue effect, pass the effect ID and style together, for example `npm run --silent arena:combo -- --textures aoe/blizzard/toon`. Both `--textures` and `--vite` also accept the quoted catalogue link from Copy link or Copy preset, for example `"?fx=aoe%2Fblizzard&style=toon&element=ice"`. Keep all three fields. The `--textures` command prints the PNG paths relative to the installed package. Use the same combo name or quoted arena query for the texture list and the module. [Serve the files in Vite](skills/tavlei-fx/references/threejs.md#file-textures-in-vite) in both development and production.
+
+Import `playCombo` from the generated file. Call `const stopLoops = playCombo(fx, [0, 1.4, 0])` once and `stopLoops()` when the ability ends. Keep calling `fx.update(dt)` through the fade. An optional binary mask after the file path selects the same layers as an arena link. Existing files are protected.
+
+## three.js
+
+From the checkout root, run `npm ci` and `npm run build -w tavlei-fx` if you skipped the development server setup. Then run `npm install three@0.187.0 "/absolute/path/to/tavlei-fx/runtimes/web"` in your app. Use its existing scene, renderer and camera.
+
+```js
+import { createFx } from 'tavlei-fx'
+
+const fx = createFx({ scene, renderer, camera })
+
+function cast(player, enemy) {
+  fx.play('projectile/orb:fire', { from: player, to: enemy })
+    .onHit(() => fx.status(enemy, 'status/burn', { seconds: 3 }))
+}
+```
+
+Call `cast(player, enemy)` with two objects in your scene. Run `fx.update(dt)` once per frame before rendering, with `dt` in seconds. Call `fx.dispose()` on teardown.
+
+[Complete scene, Vite texture setup and React Three Fiber](skills/tavlei-fx/references/threejs.md)
+
+## Unity
+
+In a Unity 6 URP project, use Package Manager's `Install package from disk` and select `runtimes/unity/package.json`. Save this as `Fireball.cs`, attach it to the player, assign a visible enemy in the Inspector and enter Play mode.
 
 ```csharp
 using Tavlei.Fx;
+using UnityEngine;
 
-Fx.Play("projectile/orb", element: "fire", from: hand, to: enemy).OnHit(e => enemy.Damage(10));
-Fx.Status(enemy, "status/burn", seconds: 3);
-var torch = Fx.Loop("environment_loop/torch", torchSocket);   // torch.Stop()
-Fx.Play("pickup/coin", coin.position);
+public class Fireball : MonoBehaviour
+{
+    public Transform enemy;
+
+    void Start()
+    {
+        var target = enemy;
+        if (target == null) return;
+        Fx.Play("projectile/orb", element: "fire", from: transform, to: target)
+          .OnHit(_ => {
+              if (target != null) Fx.Status(target, "status/burn", seconds: 3f);
+          });
+    }
+}
 ```
 
-The runtime builds a regular `ParticleSystem` (Shuriken) from the effect file, so it works on every URP target,
-including mobile and WebGL. No VFX Graph assets.
+[Unity setup, callbacks and loops](skills/tavlei-fx/references/unity.md)
 
-### From a coding agent
+## CLI and MCP
 
-```bash
-npx tavlei-fx find "fireball" --json        # → projectile/orb:fire, with the call to embed
-npx tavlei-fx find "冰霜新星"                  # any language: en, ru, zh, ja synonyms
-npx tavlei-fx show projectile/orb --json    # styles and elements that exist
+Run from the checkout root after `npm ci`. Search works without building the web package.
+
+```sh
+npx tavlei-fx find "fireball" --limit 1 --json
+npx tavlei-fx show projectile/orb --json
+npx tavlei-fx list --role projectile
 ```
 
-The skill in [`skills/tavlei-fx`](skills/tavlei-fx/SKILL.md) tells Claude Code (and other agents) to detect the
-engine, install the package, search by the user's own words and embed the one-line call, instead of hand-writing a
-particle system. The same search is exposed as an MCP tool (`npx tavlei-fx mcp`, tool `find_effect`).
+For example, `fireball` matches `projectile/orb:fire`. Check `variants` in the `show` result for available style and element pairs.
 
-## Run the examples
+For MCP, configure a stdio server with command `node` and arguments `["/absolute/path/to/tavlei-fx/tools/cli/bin/tavlei-fx.mjs", "mcp"]`. For individual effects use `find_effect`, `show_effect` and `list_effects`. For layered three.js effects, call `list_combos` to see the layer order, then `show_combo` with `{"selection":"?show=void&layers=010","language":"ts"}` to get only the portal. Read `structuredContent` or the equivalent JSON text. The result includes module source, package-relative PNG paths, a portable preset query, the default world position and a loop count. The server reads local recipes without fetching the URL or writing to your game.
 
-```bash
-npm ci
-npm run build -w tavlei-fx
-```
+## Inside the library
 
-| Example | What you see | Run |
-|---|---|---|
-| [`examples/showcase`](examples/showcase) | The arena above: every effect on keys 1–7, autoplay, the call on screen | `cd examples/showcase && npm i && npm run dev` |
-| [`examples/vite`](examples/vite) | The minimum: a fresh Vite project, one fireball, ~40 lines | `cd examples/vite && npm i && npm run dev` |
-| Gallery (`tools/gallery`) | Every effect file on a grid, element switcher, live reload while you edit `.fx.ts` | `npm run gallery` → http://localhost:4800 |
-| Render rig | Deterministic frames, contact sheet and GIF per effect, budgets | `npm run render:all -- --engine web --out out/` |
+The [effect sources](effects) compile to FXIR, a shared [effect format](spec) read by the [web](runtimes/web) and [Unity](runtimes/unity) runtimes. Check an effect in your target engine and camera before shipping. A web preview alone cannot establish visual parity.
 
-Add `?renderer=webgpu` to the showcase or the Vite example to draw with `WebGPURenderer`.
+[Authoring rules](AGENTS.md) · [Taxonomy](taxonomy) · [Material compiler](compiler) · [Render tools](tools/render) · [MIT license](LICENSE)
 
-## How it works
-
-```
-effects/projectile/orb/toon.fx.ts        authored in a TypeScript DSL (spec/src/dsl.ts)
-        │  npm run fx:build
-        ▼
-effects/projectile/orb/toon.fx.json      FXIR: emitters (Shuriken-like modules), material nodes, phases, events, feel
-        │
-        ├──► runtimes/web     three.quarks particles + GLSL (WebGL) / TSL (WebGPU) materials generated by compiler/
-        ├──► runtimes/unity   C# builds ParticleSystem + URP shaders generated by compiler/
-        └──► (stage 6) Godot  GPUParticles3D + .gdshader
-                 │
-                 ▼
-tools/render (headless Chromium) + Unity batchmode → same frames → tools/parity compares silhouette, colour, timing
-```
-
-- **FXIR** ([`spec/`](spec)) is a JSON Schema plus a DSL. Particle modules mirror Unity Shuriken (emission, shape,
-  velocity, colour/size over lifetime, noise, trails, sub-emitters, texture sheet), because every Unity developer knows
-  them and three.quarks maps to them.
-- **Materials** are a small node set (noise, ramp, fresnel, dissolve, flipbook, distortion, soft particles,
-  additive/alpha, emissive). The compiler emits GLSL, TSL and HLSL from one graph, with golden tests per node.
-- **Taxonomy** ([`taxonomy/`](taxonomy)) is the map of the library: 9 axes (41 roles, 20 elements, 10 styles, attach,
-  lifecycle, intensity, camera, perf, genre), 27 statuses, 15 element reactions, synonyms in en/ru/zh/ja and demand
-  weights. [`catalog.yaml`](catalog.yaml) ranks 835 cells to build, most wanted first.
-- **The factory** (stage 2) turns a catalog cell into an effect: an author agent writes `.fx.ts` from a brief and a style
-  guide, the rig renders it, automatic checks (budget, loop seam, determinism, silhouette) and a critic score it, the
-  author fixes the worst, Unity parity runs, and a human picks what ships.
-
-## Where it stands
-
-Measured on `main`, 05.12.2026.
-
-| | Today | At launch (plan) |
-|---|---|---|
-| Effects (style variants) | **7 effects, 10 element variants**, 2 styles (toon, realistic) | top of the 835-cell catalog; count set by factory speed |
-| three.js | works: `WebGLRenderer` and `WebGPURenderer`, shared batching (100 plays: 4–16 ms/frame on an RTX 4090) | same |
-| Unity 6 URP | runtime, `Fx.Play/Status/Loop`, batchmode renders | effect browser window, bake to prefab |
-| Parity three.js ↔ Unity | stage 0 orb matches by eye; first automatic batch: **2 of 8 variants pass** (thresholds still guesses) | every shipped effect passes for every engine it ships for |
-| Phrase search | CLI + MCP over taxonomy synonyms, en/ru/zh/ja | same, plus per-effect pages |
-| Agent skill | written ([`skills/tavlei-fx`](skills/tavlei-fx)) | `/plugin marketplace add`, `npx skills add` |
-| Realistic textures | Blender flipbook probe done (fire, smoke, explosion) | flipbooks in the factory |
-| Godot | — | second release |
-
-Roadmap ([full plan](docs/superpowers/plans/2026-12-04-tavlei-fx-roadmap.md)): **0 skeleton** (done) → **1 compiler and
-runtimes, 10 reference effects** (in progress) → 2 factory, first 100 picked → 3 skills and gallery → 4 scale →
-5 launch → 6 Godot.
-
-Honest gaps: the visual bar is "good prototype", not yet "I would ship this in my game" for every effect (the beam,
-burn and shield are the strongest; the slash and coin are plain). Parity fails on most variants of the first batch.
-The library is 7 effects, so most phrases find a planned cell, not a playable effect.
-
-## Why it can matter
-
-**The gap is real.** For 3D game VFX today you pick between paid Unity packs, VFX Graph assets that agents cannot
-generate reliably, and scattered three.js demos. Nobody ships a large free library where one effect plays the same in
-Unity and in the browser, and nobody is built for the way games are now written: by asking an agent.
-
-**The demand is proven next door.** pixelfx did this for 2D sprites with an agent skill and reached about 11k GitHub stars
-in its first five weeks. 3D is harder to make, which is the moat: the compiler, the parity rig and the factory are the
-part that is hard to copy, and they already work.
-
-**The agent angle compounds.** Coding agents write particle code by hand today, and it looks bad. An agent that knows
-`npx tavlei-fx find` replaces fifty lines of tuning with one call that looks better. Every agent session that discovers
-the library is a distribution channel that costs nothing.
-
-**What has to go right:**
-1. **Look.** Effects must be good enough that artists do not call them slop. That is the human pick and the critic loop.
-2. **Count.** A launch with 7 effects will not trend; the factory has to produce hundreds of picked effects.
-3. **Parity.** "Same effect in Unity and the browser" is the headline, so the parity pass rate must go from 2/8 to ~all.
-4. **Discovery.** Agents must find and prefer it (skills catalogs, MCP registry, llms.txt, per-effect pages).
-
-If the factory reaches a few effects per day at the visual bar, this is a credible top-of-category open-source project
-for 3D game VFX. If it does not, it is still a solid three.js/Unity effect runtime with a small curated set.
-
-## Repository map
-
-| Path | What |
-|---|---|
-| [`effects/`](effects) | effect sources: `.fx.ts` (edit) → `.fx.json` (generated) |
-| [`spec/`](spec) | FXIR schema, DSL, render rig, shared semantics and test vectors |
-| [`compiler/`](compiler) | material graph → GLSL / TSL / HLSL |
-| [`runtimes/web`](runtimes/web) | npm package `tavlei-fx` (three.js) |
-| [`runtimes/unity`](runtimes/unity) | UPM package `com.tavlei.fx` |
-| [`taxonomy/`](taxonomy), [`catalog.yaml`](catalog.yaml) | axes, synonyms, demand; ranked cells to build |
-| [`skills/`](skills) | agent skill (product code) |
-| [`tools/`](tools) | render rig, parity, budget, gallery, CLI + MCP, textures, progress page |
-| [`examples/`](examples) | runnable projects |
-| [`docs/`](docs) | design, roadmap, reports, style guides, launch plan |
-
-Contributing rules for agents and humans: [AGENTS.md](AGENTS.md). Run `scripts/check` before every merge.
-
-## License
-
-MIT for code. Effects and textures are MIT or CC0, from licence-checked sources only; every AI-made texture carries a
-`.provenance.json`.
+The public preview runs on three.js WebGL. Unity 6 URP visual parity is still under review. Build the hosted version with `node scripts/arena-pages.mjs` and serve `out/arena-pages/`.

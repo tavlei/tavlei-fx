@@ -23,8 +23,9 @@ export default defineEffect({
   duration: 1.8,
   seed: 1,
   phases: [
-    { name: 'impact', start: 0, end: 0.2 },
-    { name: 'hold', start: 0.2, end: 0.8 },
+    // Keep impact active through the second ripple at 0.30 s.
+    { name: 'impact', start: 0, end: 0.35 },
+    { name: 'hold', start: 0.35, end: 0.8 },
     { name: 'linger', start: 0.8, end: 1.4 },
     { name: 'dissipation', start: 1.4, end: 1.8 },
   ],

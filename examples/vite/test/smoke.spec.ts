@@ -1,25 +1,19 @@
-// Fresh-project smoke test: copies this example into a temp folder, installs it from the npm registry (three, vite) and
-// from the local package (`file:`; the repo is private), builds it with Vite, serves the build and plays the orb in
-// headless Chromium: once with WebGLRenderer (default) and once with WebGPURenderer (WebGL2 backend under SwiftShader).
-import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+// Install the example outside this checkout. Test both a linked working copy and a packed runtime.
+import { spawn, spawnSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium, type Browser } from 'playwright';
+import { chromium, type Browser, type Response } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-const here = fileURLToPath(new URL('.', import.meta.url));
-const example = resolve(here, '..');
+const example = fileURLToPath(new URL('../', import.meta.url));
 const repo = resolve(example, '../..');
 const webPkg = resolve(repo, 'runtimes/web');
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-
-let dir = '';
-let preview: ChildProcess | undefined;
+const pngs = ['assets/textures/toon/frost_flake.png', 'assets/textures/toon/frost_shard.png'];
 let browser: Browser | undefined;
-let port = 0;
 
 function run(cmd: string, args: string[], cwd: string): void {
   // npm.cmd needs a shell on Windows
@@ -52,49 +46,67 @@ async function waitFor(url: string): Promise<void> {
 
 beforeAll(async () => {
   run(npm, ['run', 'build', '-w', 'tavlei-fx'], repo);
-  dir = mkdtempSync(join(tmpdir(), 'tavlei-fx-vite-'));
-  for (const f of ['package.json', 'index.html', 'main.ts', 'vite.config.ts', 'tsconfig.json']) cpSync(join(example, f), join(dir, f));
-  const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
-  pkg.dependencies['tavlei-fx'] = `file:${webPkg.split(sep).join('/')}`; // the temp folder is not next to the checkout
-  writeFileSync(join(dir, 'package.json'), JSON.stringify(pkg, null, 2));
-  run(npm, ['install', '--no-audit', '--no-fund', '--loglevel=error'], dir);
-  run(process.execPath, [join(dir, 'node_modules/vite/bin/vite.js'), 'build'], dir);
-  port = await freePort();
-  preview = spawn(process.execPath, [join(dir, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], {
-    cwd: dir,
-    stdio: 'ignore',
-  });
-  await waitFor(`http://127.0.0.1:${port}/`);
   browser = await chromium.launch({
     headless: true,
     channel: process.env.TAVLEI_FX_BROWSER_CHANNEL || undefined,
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'],
   });
 }, 600_000);
+afterAll(async () => { await browser?.close(); });
 
-afterAll(async () => {
-  await browser?.close();
-  if (preview) {
-    const exited = new Promise((r) => preview!.once('exit', r));
-    preview.kill();
+async function serve(dir: string, base: string, preview: boolean, test: (url: string) => Promise<void>) {
+  const port = await freePort();
+  const url = `http://127.0.0.1:${port}${base}`;
+  const server = spawn(process.execPath, [
+    join(dir, 'node_modules/vite/bin/vite.js'), ...(preview ? ['preview'] : []),
+    '--base', base, '--port', String(port), '--strictPort', '--host', '127.0.0.1',
+  ], { cwd: dir, stdio: 'ignore' });
+  const exited = new Promise((resolve) => server.once('exit', resolve));
+  try {
+    await waitFor(url);
+    await test(url);
+  } finally {
+    server.kill();
     await exited;
   }
-  if (dir) rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
-});
+}
 
-async function play(query: string): Promise<{ hits: number; errors: string[] }> {
+async function play(url: string, mode: 'dev' | 'preview' | 'missing' = 'preview') {
   const page = await browser!.newPage();
   const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(String(e)));
-  page.on('console', (m) => {
-    if (m.type() === 'error') errors.push(m.text());
-  });
-  await page.goto(`http://127.0.0.1:${port}/${query}`);
-  await page.waitForFunction(() => window.__ready === true, undefined, { timeout: 60_000 });
-  await page.waitForTimeout(2000);
-  const hits = await page.evaluate(() => window.__hits);
-  await page.close();
-  return { hits, errors };
+  const images: Response[] = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('response', r => { if (r.request().resourceType() === 'image') images.push(r); });
+  try {
+    await page.goto(url);
+    await page.waitForFunction(() => window.__ready, undefined, { timeout: 60_000 });
+    await page.waitForTimeout(2000);
+    expect(await page.evaluate(() => window.__hits)).toBe(1);
+    if (mode === 'missing') {
+      expect(images.find(r => r.url().endsWith('/frost_flake.png'))?.status()).toBe(404);
+      expect(errors.some(e => e.includes('frost_flake.png') && e.includes('failed to load'))).toBe(true);
+      return;
+    }
+    expect(errors).toEqual([]);
+    if (!url.includes('blizzard')) return;
+    expect(images).toHaveLength(pngs.length);
+    for (const path of pngs) {
+      const response = images.find(r => new URL(r.url()).pathname.endsWith('/' + path))!;
+      expect(response?.status(), path).toBe(200);
+      if (mode === 'preview') expect(response.url()).toBe(new URL(path, url).href);
+      expect(response.headers()['content-type']).toMatch(/^image\/png/);
+      expect(await response.body()).toEqual(readFileSync(join(webPkg, path)));
+      expect(await page.evaluate(async src => {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        return [image.naturalWidth, image.naturalHeight];
+      }, response.url())).toEqual([128, 128]);
+    }
+  } finally {
+    await page.close();
+  }
 }
 
 declare global {
@@ -104,12 +116,42 @@ declare global {
   }
 }
 
-describe('fresh Vite project', () => {
-  it('plays projectile/orb:fire with WebGLRenderer: one hit after 2 s, no console errors', async () => {
-    expect(await play('')).toEqual({ hits: 1, errors: [] });
-  }, 120_000);
+describe.each(['linked', 'packed'])('%s Vite project', (mode) => {
+  let dir = '';
+  beforeAll(() => {
+    dir = mkdtempSync(join(tmpdir(), 'tavlei-fx-vite-'));
+    for (const f of ['package.json', 'index.html', 'main.ts', 'vite.config.ts', 'tsconfig.json']) cpSync(join(example, f), join(dir, f));
+    const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+    if (mode === 'packed') {
+      // The runtime was built once above.
+      run(npm, ['pack', '--ignore-scripts', '--silent', '-w', 'tavlei-fx', '--pack-destination', dir], repo);
+      pkg.dependencies['tavlei-fx'] = 'file:./' + readdirSync(dir).find(f => f.endsWith('.tgz'));
+    } else {
+      pkg.dependencies['tavlei-fx'] = `file:${webPkg.split(sep).join('/')}`;
+    }
+    writeFileSync(join(dir, 'package.json'), JSON.stringify(pkg, null, 2));
+    run(npm, ['install', '--no-audit', '--no-fund', '--loglevel=error'], dir);
+  }, 300_000);
+  afterAll(() => {
+    if (dir) rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  });
 
-  it('plays projectile/orb:fire with WebGPURenderer: one hit after 2 s, no console errors', async () => {
-    expect(await play('?renderer=webgpu')).toEqual({ hits: 1, errors: [] });
-  }, 120_000);
+  it.each(['/', '/demo/'])('loads PNGs in dev and production at %s', async base => {
+    await serve(dir, base, false, url => play(url + '?effect=blizzard', 'dev'));
+    run(process.execPath, [join(dir, 'node_modules/vite/bin/vite.js'), 'build', '--base', base], dir);
+    const dist = join(dir, 'dist');
+    const files = readdirSync(dist, { recursive: true, encoding: 'utf8' });
+    expect(files.filter(f => f.endsWith('.png')).map(f => f.split(sep).join('/')).sort()).toEqual(pngs);
+    await serve(dir, base, true, async url => {
+      await play(url + '?effect=blizzard');
+      if (mode === 'linked' && base === '/') {
+        await play(url);
+        await play(url + '?renderer=webgpu');
+      }
+      if (mode === 'packed' && base === '/demo/') {
+        rmSync(join(dist, pngs[0]!));
+        await play(url + '?effect=blizzard', 'missing');
+      }
+    });
+  }, 300_000);
 });

@@ -1,24 +1,79 @@
-import { existsSync, readdirSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { exactReference } from '@tavlei-fx/spec/src/search/index';
+import { buildCatalogRows } from '@tavlei-fx/spec/src/search/catalog-json';
 import {
   buildSearchIndex,
+  checkTaxonomyRefs,
+  validateFxir,
+  type CatalogCell,
   loadCatalog,
   loadTaxonomy,
   searchEffects,
   suggest,
+  type Fxir,
   type SearchHit,
   type SearchIndex,
 } from '@tavlei-fx/spec';
 
 /** Shared by the CLI and the MCP server: both print exactly what these functions return. */
-export type Core = { root: string; index: SearchIndex };
+export type Core = { root: string; index: SearchIndex; files: Map<string, Map<string, string[]>> };
 
 export const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
+function loadAvailable(root: string) {
+  const catalog = loadCatalog(join(root, 'catalog.yaml'));
+  const tax = loadTaxonomy(join(root, 'taxonomy'));
+  const files: Core["files"] = new Map();
+  const available = new Set<string>();
+  const extra: CatalogCell[] = [];
+  const planned = new Set(catalog.map(c => [c.id, c.element, c.style].join(':')));
+  // Discover additional styles only for existing catalog IDs. A new ID still needs authoring metadata.
+  for (const id of new Set(catalog.map(c => c.id))) {
+    const dir = join(root, 'effects', id);
+    if (!existsSync(dir)) continue;
+    for (const file of readdirSync(dir).sort()) {
+      if (!file.endsWith('.fx.json')) continue;
+      const fx = JSON.parse(readFileSync(join(dir, file), 'utf8')) as Fxir;
+      if (fx.id !== id || file !== fx.style + '.fx.json') continue;
+      if (!files.has(id)) files.set(id, new Map());
+      files.get(id)!.set(fx.style, Object.keys(fx.elements));
+      const additions: string[] = [];
+      for (const element of Object.keys(fx.elements)) {
+        const triple = [id, element, fx.style].join(':');
+        if (planned.has(triple)) available.add(triple);
+        // As in the factory critic, an unrequested neutral palette is informational.
+        else if (element !== 'neutral') additions.push(element);
+      }
+      if (!additions.length) continue;
+      const parsed = validateFxir(fx);
+      if (!parsed.ok || checkTaxonomyRefs(parsed.fx, tax).length) continue;
+      const { intensity } = fx.taxonomy;
+      for (const element of additions) {
+        const key = [id, element, fx.style, intensity].join(':');
+        extra.push({ key, id, element, style: fx.style, intensity });
+      }
+    }
+  }
+  // Keep all catalog intensities and their ranking metadata. Extra palettes have no backlog rank.
+  const cells = catalog.filter(c => available.has([c.id, c.element, c.style].join(':')));
+  return { tax, cells, extra, files };
+}
+
+export function loadSiteCatalog(root: string) {
+  const { tax, cells, extra } = loadAvailable(root);
+  return { keys: new Set(cells.map(c => c.key)), extra: buildCatalogRows(tax, extra) };
+}
+
 export function loadCore(root: string = repoRoot): Core {
-  const index = buildSearchIndex(loadTaxonomy(join(root, 'taxonomy')), loadCatalog(join(root, 'catalog.yaml')));
-  return { root, index };
+  const { tax, cells, extra, files } = loadAvailable(root);
+  cells.push(...extra);
+  const index = buildSearchIndex(tax, cells);
+  // The taxonomy contributes status ids even when the catalog has no matching cells.
+  const ids = new Set(cells.map(c => c.id));
+  index.vocabulary = index.vocabulary.filter(word => !word.includes('/') || ids.has(word));
+  return { root, index, files };
 }
 
 /** `projectile/orb` or the short form `projectile/orb:fire`. */
@@ -37,37 +92,48 @@ export type FindResult = { query: string; hits: SearchHit[]; didYouMean: string[
 
 export function findEffects(core: Core, phrase: string, opts: { style?: string; limit?: number } = {}): FindResult {
   const hits = searchEffects(core.index, phrase, { style: opts.style, limit: opts.limit ?? 5 });
-  return { query: phrase, hits, didYouMean: hits.length ? [] : didYouMean(core, phrase.split(/\s+/).filter(Boolean)) };
+  if (hits.length) return { query: phrase, hits, didYouMean: [] };
+  const exact = exactReference(phrase);
+  if (exact) {
+    const cells = core.index.cells.filter(c => c.id === exact.id);
+    // An alternative must itself be available with the requested style.
+    const options = cells.filter(c => !opts.style || c.style === opts.style);
+    const alternatives = [...new Set(options.map(c => exact.id + ':' + c.element))].slice(0, 3);
+    return { query: phrase, hits, didYouMean: cells.length ? alternatives : didYouMean(core, [exact.id]) };
+  }
+  return { query: phrase, hits, didYouMean: didYouMean(core, phrase.split(/\s+/).filter(Boolean)) };
 }
 
 export type CellInfo = { key: string; element: string; style: string; intensity: string; status?: string };
 export type ShowResult =
-  | { ok: true; id: string; cells: CellInfo[]; authored: string[] }
+  | { ok: true; id: string; cells: CellInfo[]; authored: string[]; variants: { style: string; element: string }[] }
   | { ok: false; error: string; didYouMean: string[] };
-
-/** Authored effect files for an id, as repo-relative paths. */
-function authoredFiles(core: Core, id: string): string[] {
-  const dir = join(core.root, 'effects', ...id.split('/'));
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir)
-    .filter((f) => f.endsWith('.fx.json'))
-    .sort()
-    .map((f) => relative(core.root, join(dir, f)).replace(/\\/g, '/'));
-}
 
 export function showEffect(core: Core, raw: string): ShowResult {
   const { id, element } = parseId(raw);
   const all = core.index.cells.filter((c) => c.id === id);
   const cells = element ? all.filter((c) => c.element === element) : all;
-  if (!cells.length) {
-    const why = all.length ? `no ${id} cell with element "${element}"` : `unknown effect id "${id}"`;
-    return { ok: false, error: why, didYouMean: all.length ? [...new Set(all.map((c) => `${id}:${c.element}`))].slice(0, 3) : didYouMean(core, [id]) };
+  // FXIR can define additional elements without ranked catalog cells.
+  const styles = core.files.get(id);
+  if (!styles) return { ok: false, error: `unknown effect id "${id}"`, didYouMean: didYouMean(core, [id]) };
+  const variants = [...styles.keys()].sort().flatMap(style =>
+    [...styles.get(style)!].sort()
+      .filter(name => !element || name === element)
+      .map(name => ({ style, element: name })));
+  if (!variants.length) {
+    const names = new Set([...styles.values()].flatMap(values => [...values]));
+    return {
+      ok: false, error: `no ${id} cell with element "${element}"`,
+      didYouMean: [...names].sort().slice(0, 3).map(name => `${id}:${name}`),
+    };
   }
+  const authored = [...new Set(variants.map(v => `effects/${id}/${v.style}.fx.json`))];
   return {
     ok: true,
+    variants,
     id,
     cells: cells.map((c) => ({ key: c.key, element: c.element, style: c.style, intensity: c.intensity, status: c.status })),
-    authored: authoredFiles(core, id),
+    authored,
   };
 }
 
