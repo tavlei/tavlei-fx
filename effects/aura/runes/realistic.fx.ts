@@ -90,7 +90,7 @@ RUNES.forEach((r, k) => {
     const e1 = edge[j + 1]!;
     // A slow breath per rune (two per orbit, its own phase) times the flicker; a function of loop time, so the keys
     // meet at the chord ends and across the loop seam.
-    const breathe = (u: number) => 0.62 + 0.38 * Math.sin((4 * Math.PI * (j + u)) / N + r.bob * 1.7);
+    const breathe = (u: number) => Number((0.62 + 0.38 * Math.sin((4 * Math.PI * (j + u)) / N + r.bob * 1.7)).toFixed(12));
     const m1 = surge ? 1 : lerp(0.5, 0.95, rnd());
     const m2 = surge ? 0.98 : lerp(0.5, 0.95, rnd());
     const line = white([0, e0 * breathe(0)], [0.3, Math.min(1, m1 * breathe(0.3) + 0.3 * surge)], [0.62, Math.min(1, m2 * breathe(0.62) + 0.3 * surge)], [1, e1 * breathe(1)]);
