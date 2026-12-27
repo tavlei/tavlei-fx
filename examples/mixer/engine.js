@@ -11,6 +11,34 @@ import rig from '../../spec/render-rig.json';
 import { createHarbor } from '../previews/harbor.js';
 import { endTime, frameFor, clamp } from './mix.mjs';
 
+// Reuse exactly the same clock in the editor and in transparent sprite exports.
+export function createTrack(l) {
+  const points = placementFor(l.fx, rig);
+  const offset = (p) => [p[0] + l.x, p[1] + l.y, p[2]];
+  const from = offset(points.from),
+    to = offset(points.to);
+  const player = playFx(l.fx, { from, to, seed: l.fx.seed, element: l.element });
+
+  return { l, player, from, to, tick: 0 };
+}
+export function advanceTracks(tracks, cursor) {
+  for (const state of tracks) {
+    const { l, player, from, to } = state;
+    const frame = frameFor(cursor, l);
+    player.object.visible = frame >= 0;
+    if (state.tick > 0 && frame < state.tick) {
+      player.reset(from, to);
+      state.tick = 0;
+    }
+    if (frame < 0) continue;
+    while (state.tick < frame && !player.done) {
+      state.tick++;
+      if (l.lifecycle === 'compound' && state.tick === Math.round(0.5 * l.duration * 60)) player.proc();
+      player.step(1 / 60);
+    }
+  }
+}
+
 export function createPlayer(canvas, notify, fail) {
   const scene = new THREE.Scene(),
     camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
@@ -70,21 +98,7 @@ export function createPlayer(canvas, notify, fail) {
   }
   function stepTo(secs) {
     cursor = clamp(secs, 0, span);
-    for (const state of tracks) {
-      const { l, player, from, to } = state;
-      const frame = frameFor(cursor, l);
-      player.object.visible = frame >= 0;
-      if (state.tick > 0 && frame < state.tick) {
-        player.reset(from, to);
-        state.tick = 0;
-      }
-      if (frame < 0) continue;
-      while (state.tick < frame && !player.done) {
-        state.tick++;
-        if (l.lifecycle === 'compound' && state.tick === Math.round(0.5 * l.duration * 60)) player.proc();
-        player.step(1 / 60);
-      }
-    }
+    advanceTracks(tracks, cursor);
     dirty = true;
     notify(cursor, span, running);
   }
@@ -119,14 +133,7 @@ export function createPlayer(canvas, notify, fail) {
         }
       await Promise.all(items.map((l) => preloadMeshes(l.fx)));
       if (closed || token !== requested) return false;
-      for (const l of items) {
-        const points = placementFor(l.fx, rig);
-        const offset = (p) => [p[0] + l.x, p[1] + l.y, p[2]];
-        const from = offset(points.from),
-          to = offset(points.to);
-        const player = playFx(l.fx, { from, to, seed: l.fx.seed, element: l.element });
-        fresh.push({ l, player, from, to, tick: 0 });
-      }
+      for (const l of items) fresh.push(createTrack(l));
       await texturesReady();
       if (closed || token !== requested) {
         disposeTracks(fresh);
@@ -179,6 +186,7 @@ export function createPlayer(canvas, notify, fail) {
     load,
     home,
     setStage,
+    camera: () => camera.clone(),
     pause,
     toggle() {
       if (!running && cursor === span) stepTo(0);

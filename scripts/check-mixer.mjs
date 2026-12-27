@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { existsSync, readFileSync, writeFileSync, mkdirSync, rmSync, mkdtempSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { unzipSync, strFromU8 } from 'three/addons/libs/fflate.module.js';
+import { PNG } from 'pngjs';
 import { assetsFor } from './fx-assets.mjs';
 const dist = resolve(process.argv[2] ?? 'out');
 const dir = process.argv[3] ? resolve(process.argv[3]) : mkdtempSync(join(tmpdir(), 'fx-mix-'));
@@ -46,7 +47,7 @@ async function ready(p) {
     () =>
       document.querySelector('.track') &&
       !document.querySelector('.status') &&
-      !document.querySelector('.solid').disabled,
+      !document.querySelector('.toolbar > .solid').disabled,
   );
 }
 try {
@@ -78,9 +79,13 @@ try {
     assert.equal(await tracks.count(), 3);
     const slider = p.locator('.scrub');
     await slider.fill('1');
-    await p.waitForFunction(() => document.querySelector('output').textContent.trim().startsWith('1.00'));
+    await p.waitForFunction(() =>
+      document.querySelector('.transport output').textContent.trim().startsWith('1.00'),
+    );
     await slider.fill('0.25');
-    await p.waitForFunction(() => document.querySelector('output').textContent.trim().startsWith('0.25'));
+    await p.waitForFunction(() =>
+      document.querySelector('.transport output').textContent.trim().startsWith('0.25'),
+    );
     await button('Play').click();
     await button('Pause').click();
   }
@@ -150,6 +155,64 @@ try {
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
   console.log('Drag, edit, palette, undo, mute, layer cap, share, reload and five widths passed');
+  const shot = p.getByRole('button', { name: 'Sprite sheet' });
+  const dialog = p.getByRole('dialog');
+  const saveSprites = dialog.getByRole('button', { name: 'Save sprites' });
+  await shot.click();
+  await p.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  await p.setViewportSize({ width: 320, height: 720 });
+  await shot.click();
+  await p.waitForFunction(() => document.querySelector('dialog[open] .solid:not(:disabled)'));
+  assert.equal(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth), true);
+  assert.equal(await dialog.getByLabel('Frame count').inputValue(), '6');
+  await dialog.getByLabel('Frame count').selectOption('4');
+  await p.waitForFunction(() => document.querySelector('dialog[open] .solid:not(:disabled)'));
+  await dialog.getByLabel('Frame size').selectOption('128');
+  await p.waitForFunction(() => document.querySelector('dialog[open] .solid:not(:disabled)'));
+  await dialog.getByLabel('Preview background').selectOption('ink');
+  await dialog.getByLabel('Sprite frame').fill('5');
+  const spriteDownload = p.waitForEvent('download');
+  await saveSprites.click();
+  const spriteZip = unzipSync(readFileSync(await (await spriteDownload).path()));
+  const sheet = PNG.sync.read(Buffer.from(spriteZip['effect.png']));
+  const manifest = JSON.parse(strFromU8(spriteZip['effect.json']));
+  assert.equal(sheet.width, 512);
+  assert.equal(sheet.height, 512);
+  assert.equal(Object.keys(manifest.frames).length, 16);
+  assert.equal(manifest.meta.image, 'effect.png');
+  assert.deepEqual(manifest.animations.effect, Object.keys(manifest.frames));
+  const alpha = sheet.data.filter((c, i) => i % 4 === 3);
+  assert.ok(alpha.includes(0) && alpha.some((v) => v > 165) && alpha.some((v) => v > 4 && v < 160));
+  assert.ok(
+    alpha.filter((v) => v === 0).length > alpha.length * 0.15,
+    'The full stage leaked into the sheet',
+  );
+  mkdirSync(join(dir, 'sprite'), { recursive: true });
+  for (const file of [
+    'effect.png',
+    'effect.json',
+    'pixi.mjs',
+    'Preview.html',
+    'README.md',
+    'LICENSE.txt',
+    'DEPENDENCIES.txt',
+  ]) {
+    assert.ok(spriteZip[file]?.length);
+    writeFileSync(join(dir, 'sprite', file), spriteZip[file]);
+  }
+  const flat = await browser.newPage({ offline: true, reducedMotion: 'reduce' });
+  watch(flat);
+  await flat.goto(pathToFileURL(join(dir, 'sprite', 'Preview.html')).href);
+  await flat.getByRole('button', { name: 'Play', exact: true }).click();
+  await flat.getByRole('button', { name: 'Pause', exact: true }).click();
+  await flat.getByRole('button', { name: 'Next frame' }).click();
+  assert.equal(await flat.locator('canvas').evaluate((el) => el.width), 128);
+  await flat.close();
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  console.log(
+    'Transparent sprite ZIP, alpha, frame map, cancellation, phone layout and offline flipbook passed',
+  );
   const pending = p.waitForEvent('download');
   await button('Download ZIP').click();
   const zip = await pending;
@@ -194,7 +257,7 @@ try {
   await fallback.goto(root + 'mix/?fx=../../bad,fire,0,0,0,0');
   await fallback.getByText(/Live preview needs WebGL/).waitFor();
   assert.equal(await fallback.locator('.track').count(), 3);
-  await fallback.waitForFunction(() => !document.querySelector('.solid').disabled);
+  await fallback.waitForFunction(() => !document.querySelector('.toolbar > .solid').disabled);
   assert.deepEqual(issues, []);
   console.log('Invalid selection and WebGL fallback passed');
 } finally {
