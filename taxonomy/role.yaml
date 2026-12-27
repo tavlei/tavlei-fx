@@ -489,8 +489,59 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, core, glow, sparks, flash, light]
-    variants: [laser, ray, tether, pillar, sweep, drain, spiral, cutting, heal, pulse, prism, tractor]
+    variants: [laser, ray, tether, pillar, sweep, drain, spiral, cutting, heal, pulse, prism, tractor, charged_rail, solar_loop, sky_cable, spirit_fork, snake_arc, ion_interlock, dragon_rib, ether_drop, star_bridge, tidal_string, ice_spindle, ember_spring, briar_lace, pearl_chain, red_heartline, vine_cradle, silver_chimes, warp_loom, smoke_fuse, air_ribbon, optic_train, violet_current, frost_tines, impact_echo, morning_star]
+    variant_specs:
+      morning_star: [realistic, holy, damage]
+      impact_echo: [realistic, lightning, damage]
+      frost_tines: [realistic, ice, damage]
+      violet_current: [realistic, arcane, damage]
+      optic_train: [realistic, tech, damage]
+      air_ribbon: [realistic, wind, damage]
+      smoke_fuse: [realistic, earth, damage]
+      warp_loom: [realistic, void, damage]
+      silver_chimes: [realistic, sound, damage]
+      vine_cradle: [realistic, nature, damage]
+      red_heartline: [realistic, blood, damage]
+      pearl_chain: [realistic, water, damage]
+      briar_lace: [realistic, nature, damage]
+      ember_spring: [realistic, fire, damage]
+      ice_spindle: [realistic, ice, damage]
+      tidal_string: [realistic, water, damage]
+      star_bridge: [realistic, holy, damage]
+      ether_drop: [realistic, arcane, damage]
+      dragon_rib: [realistic, lava, damage]
+      ion_interlock: [realistic, tech, damage]
+      snake_arc: [realistic, poison, damage]
+      spirit_fork: [realistic, holy, damage]
+      sky_cable: [realistic, tech, damage]
+      solar_loop: [realistic, fire, damage]
+      charged_rail: [realistic, lightning, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      morning_star: "Two loops spiral towards a hanging sun and drop to the target."
+      impact_echo: "A shadow trace answers the angular golden shock a moment later."
+      frost_tines: "A narrow frozen trunk grows a pair of sawtooth edges in opposite directions."
+      violet_current: "Two rising violet swells make an asymmetric infinity sign."
+      optic_train: "Alternating lengths of lit conduit are offset by the return wire."
+      air_ribbon: "Two broad air ribbons take a half turn and splay into narrow tips."
+      smoke_fuse: "A burnt orange fuse climbs over three uneven pressure ridges."
+      warp_loom: "A broad violet knot doubles back through a narrower aperture."
+      silver_chimes: "Descending silver chimes send a diminishing ripple back down a wire."
+      vine_cradle: "A green cradle tapers to a point under the arched cover of a leaf."
+      red_heartline: "A sharp crimson pulse races back from the target."
+      pearl_chain: "Pairs of white pearls outline a chain of flattened blue ovals."
+      briar_lace: "Five hooked sprouts bridge a thin thorn branch."
+      ember_spring: "A slack coil tightens around a fine flame thread."
+      ice_spindle: "Six mirrored facets grow from a frozen spine and meet at the far end."
+      tidal_string: "A ripple travels along a lower current and meets a wave from above."
+      star_bridge: "A gold arch with a flatter lower rail spans the flight path."
+      ether_drop: "A small reverse pulse loops around one end of a descending teardrop."
+      dragon_rib: "A line of three ember cages carries a pulse between hot joints."
+      ion_interlock: "Two jagged traces interlock in an alternating pattern of blue sparks."
+      snake_arc: "Poison burns a twisting green track with a finned outer ridge."
+      spirit_fork: "A forked channel reassembles first at the midpoint then at the target."
+      sky_cable: "Two silver suspended lines sag under the charge and snap bright at the endpoints."
+      solar_loop: "A broad flare arches around the target line and pinches back together."
+      charged_rail: "A row of paired capacitors lines a tight rail of electricity."
       sweep: "beam that sweeps across the ground and leaves a burning line behind it"
       drain: "stream of particles flowing from the target back to the caster, pulsing as it drains"
       spiral: "two strands twisting around a core into a helix as the beam reaches out"

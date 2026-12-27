@@ -4486,3 +4486,153 @@ aliases:
     variant: shield/ion_fortress
     element: ice
     unverified: true
+  - terms:
+      en: ["charged rail"]
+      ru: ["заряженная рельса"]
+    variant: beam/charged_rail
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["solar loop"]
+      ru: ["солнечная петля"]
+    variant: beam/solar_loop
+    element: fire
+    unverified: true
+  - terms:
+      en: ["sky cable"]
+      ru: ["небесный трос"]
+    variant: beam/sky_cable
+    element: tech
+    unverified: true
+  - terms:
+      en: ["spirit fork"]
+      ru: ["духовная вилка"]
+    variant: beam/spirit_fork
+    element: holy
+    unverified: true
+  - terms:
+      en: ["snake arc"]
+      ru: ["змеиный луч"]
+    variant: beam/snake_arc
+    element: poison
+    unverified: true
+  - terms:
+      en: ["ion interlock"]
+      ru: ["ионный перехват"]
+    variant: beam/ion_interlock
+    element: tech
+    unverified: true
+  - terms:
+      en: ["dragon rib"]
+      ru: ["рёбра дракона"]
+    variant: beam/dragon_rib
+    element: lava
+    unverified: true
+  - terms:
+      en: ["ether drop"]
+      ru: ["капля эфира"]
+    variant: beam/ether_drop
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["star bridge"]
+      ru: ["звёздный мост"]
+    variant: beam/star_bridge
+    element: holy
+    unverified: true
+  - terms:
+      en: ["tidal string"]
+      ru: ["струна прилива"]
+    variant: beam/tidal_string
+    element: water
+    unverified: true
+  - terms:
+      en: ["ice spindle"]
+      ru: ["ледяное веретено"]
+    variant: beam/ice_spindle
+    element: ice
+    unverified: true
+  - terms:
+      en: ["ember spring"]
+      ru: ["пружина углей"]
+    variant: beam/ember_spring
+    element: fire
+    unverified: true
+  - terms:
+      en: ["briar lace"]
+      ru: ["кружево шипов"]
+    variant: beam/briar_lace
+    element: nature
+    unverified: true
+  - terms:
+      en: ["pearl chain"]
+      ru: ["жемчужная цепь"]
+    variant: beam/pearl_chain
+    element: water
+    unverified: true
+  - terms:
+      en: ["red heartline"]
+      ru: ["пульс жизни"]
+    variant: beam/red_heartline
+    element: blood
+    unverified: true
+  - terms:
+      en: ["vine cradle"]
+      ru: ["колыбель лозы"]
+    variant: beam/vine_cradle
+    element: nature
+    unverified: true
+  - terms:
+      en: ["silver chimes"]
+      ru: ["серебряный звон"]
+    variant: beam/silver_chimes
+    element: sound
+    unverified: true
+  - terms:
+      en: ["warp loom"]
+      ru: ["ткацкий разлом"]
+    variant: beam/warp_loom
+    element: void
+    unverified: true
+  - terms:
+      en: ["smoke fuse"]
+      ru: ["дымовой фитиль"]
+    variant: beam/smoke_fuse
+    element: earth
+    unverified: true
+  - terms:
+      en: ["air ribbon"]
+      ru: ["воздушная лента"]
+    variant: beam/air_ribbon
+    element: wind
+    unverified: true
+  - terms:
+      en: ["optic train"]
+      ru: ["поток фотонов"]
+    variant: beam/optic_train
+    element: tech
+    unverified: true
+  - terms:
+      en: ["violet current"]
+      ru: ["фиолетовое течение"]
+    variant: beam/violet_current
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["frost tines"]
+      ru: ["ледяные зубцы"]
+    variant: beam/frost_tines
+    element: ice
+    unverified: true
+  - terms:
+      en: ["impact echo"]
+      ru: ["громовое эхо"]
+    variant: beam/impact_echo
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["morning star"]
+      ru: ["утренняя звезда"]
+    variant: beam/morning_star
+    element: holy
+    unverified: true
