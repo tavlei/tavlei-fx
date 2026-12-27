@@ -3160,3 +3160,147 @@ aliases:
     variant: environment_loop/hydrogen_stack
     element: arcane
     unverified: true
+  - terms:
+      en: ["dragon furnace"]
+      ru: ["драконье пламя"]
+    variant: cone/dragon_furnace
+    element: fire
+    unverified: true
+  - terms:
+      en: ["arctic needle"]
+      ru: ["полярные иглы"]
+    variant: cone/arctic_needle
+    element: ice
+    unverified: true
+  - terms:
+      en: ["brass blizzard"]
+      ru: ["латунная метель"]
+    variant: cone/brass_blizzard
+    element: tech
+    unverified: true
+  - terms:
+      en: ["bubble bellows"]
+      ru: ["мыльные мехи"]
+    variant: cone/bubble_bellows
+    element: water
+    unverified: true
+  - terms:
+      en: ["acid hose"]
+      ru: ["кислотная струя"]
+    variant: cone/acid_hose
+    element: acid
+    unverified: true
+  - terms:
+      en: ["hellhound breath"]
+      ru: ["дыхание цербера"]
+    variant: cone/hellhound_breath
+    element: lava
+    unverified: true
+  - terms:
+      en: ["spring gale"]
+      ru: ["весенний порыв"]
+    variant: cone/spring_gale
+    element: nature
+    unverified: true
+  - terms:
+      en: ["maple breath"]
+      ru: ["дыхание клёна"]
+    variant: cone/maple_breath
+    element: fire
+    unverified: true
+  - terms:
+      en: ["star dust"]
+      ru: ["звёздная пыль"]
+    variant: cone/star_dust
+    element: holy
+    unverified: true
+  - terms:
+      en: ["spore pump"]
+      ru: ["споровый насос"]
+    variant: cone/spore_pump
+    element: poison
+    unverified: true
+  - terms:
+      en: ["brine spout"]
+      ru: ["фонтан рассола"]
+    variant: cone/brine_spout
+    element: water
+    unverified: true
+  - terms:
+      en: ["sonar train"]
+      ru: ["серия импульсов сонара"]
+    variant: cone/sonar_train
+    element: sound
+    unverified: true
+  - terms:
+      en: ["raven stream"]
+      ru: ["поток воронов"]
+    variant: cone/raven_stream
+    element: dark
+    unverified: true
+  - terms:
+      en: ["pollen jet"]
+      ru: ["цветочная струя"]
+    variant: cone/pollen_jet
+    element: nature
+    unverified: true
+  - terms:
+      en: ["needle barrage"]
+      ru: ["игольчатый залп"]
+    variant: cone/needle_barrage
+    element: tech
+    unverified: true
+  - terms:
+      en: ["storm coil"]
+      ru: ["грозовая катушка"]
+    variant: cone/storm_coil
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["mirror shards"]
+      ru: ["осколки зеркала"]
+    variant: cone/mirror_shards
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["moon dust"]
+      ru: ["лунная пыль"]
+    variant: cone/moon_dust
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["spin cutter"]
+      ru: ["вращающийся резак"]
+    variant: cone/spin_cutter
+    element: physical
+    unverified: true
+  - terms:
+      en: ["paint spray"]
+      ru: ["краскопульт"]
+    variant: cone/paint_spray
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["silk stream"]
+      ru: ["шёлковая лента"]
+    variant: cone/silk_stream
+    element: wind
+    unverified: true
+  - terms:
+      en: ["ember moths"]
+      ru: ["огненные мотыльки"]
+    variant: cone/ember_moths
+    element: fire
+    unverified: true
+  - terms:
+      en: ["dust blaster"]
+      ru: ["пескоструй"]
+    variant: cone/dust_blaster
+    element: earth
+    unverified: true
+  - terms:
+      en: ["garnet whip"]
+      ru: ["гранатовый хлыст"]
+    variant: cone/garnet_whip
+    element: blood
+    unverified: true

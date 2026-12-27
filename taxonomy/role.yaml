@@ -421,8 +421,57 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [core, smoke, sparks, distortion]
-    variants: [breath, flamethrower, spray, spore, steam_jet, sonic, gust, sparks]
+    variants: [breath, flamethrower, spray, spore, steam_jet, sonic, gust, sparks, dragon_furnace, arctic_needle, brass_blizzard, bubble_bellows, acid_hose, hellhound_breath, spring_gale, maple_breath, star_dust, spore_pump, brine_spout, sonar_train, raven_stream, pollen_jet, needle_barrage, storm_coil, mirror_shards, moon_dust, spin_cutter, paint_spray, silk_stream, ember_moths, dust_blaster, garnet_whip]
+    variant_specs:
+      garnet_whip: [realistic, blood, damage]
+      dust_blaster: [realistic, earth, damage]
+      ember_moths: [realistic, fire, damage]
+      silk_stream: [realistic, wind, damage]
+      paint_spray: [realistic, arcane, damage]
+      spin_cutter: [realistic, physical, damage]
+      moon_dust: [realistic, arcane, damage]
+      mirror_shards: [realistic, crystal, damage]
+      storm_coil: [realistic, lightning, damage]
+      needle_barrage: [realistic, tech, damage]
+      pollen_jet: [realistic, nature, damage]
+      raven_stream: [realistic, dark, damage]
+      sonar_train: [realistic, sound, damage]
+      brine_spout: [realistic, water, damage]
+      spore_pump: [realistic, poison, damage]
+      star_dust: [realistic, holy, damage]
+      maple_breath: [realistic, fire, damage]
+      spring_gale: [realistic, nature, damage]
+      hellhound_breath: [realistic, lava, damage]
+      acid_hose: [realistic, acid, damage]
+      bubble_bellows: [realistic, water, damage]
+      brass_blizzard: [realistic, tech, damage]
+      arctic_needle: [realistic, ice, damage]
+      dragon_furnace: [realistic, fire, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      garnet_whip: "Red blades slice through a segmented crimson whip tipped in gold."
+      dust_blaster: "Heavier chunks skip along the floor below a cone of rolling ochre dust."
+      ember_moths: "Orange moths wheel out of a bed of hot red cinders."
+      silk_stream: "A pair of twisting silk ribbons tow a dozen fluttering paper kites."
+      paint_spray: "Dense drops of magenta paint follow a sweeping stream into a wide splatter."
+      spin_cutter: "A spray of steel teeth follows three spinning cutting wheels."
+      moon_dust: "A dark blue silk ribbon carries a slow, rising trail of small crescents."
+      mirror_shards: "A widening field of splinters blossoms in alternating layers of teal and violet."
+      storm_coil: "A rotating current of electrical forks stirs the air around a spinning conductor."
+      needle_barrage: "Twin rails fire staggered green darts in two tightly packed bursts."
+      pollen_jet: "Yellow pollen drifts from the tips of widening radial petals."
+      raven_stream: "A flock of dark birds bursts through a narrow band of violet vapour."
+      sonar_train: "Resonant hoops grow around a fine echo that bounces twice between two registers."
+      brine_spout: "A water jet collapses into foam and small tossed shells."
+      spore_pump: "Undulating curtains of purple gas shed a spray of poisonous bubbles."
+      star_dust: "A bright golden thread divides into three lanes of radiant stars."
+      maple_breath: "A russet plume carries a fan of falling leaves through the air."
+      spring_gale: "Green tendrils braid around tumbling fresh leaves and pink buds."
+      hellhound_breath: "Three black smoke plumes chase a line of glowing pieces of slag."
+      acid_hose: "A high yellow arch spills soft drops of green acid as it comes down."
+      bubble_bellows: "An expanding train of rainbow bubbles climbs over a turquoise bed of foam."
+      brass_blizzard: "A spread of spinning brass disks scatters a fringe of amber sparks."
+      arctic_needle: "Sharp blue needles flick through a low, dense stream of frost crystals."
+      dragon_furnace: "A turbulent red core opens into hot tongues that curl up around a fire fan."
       spore: "puffs of spore clouds blown forward in a wedge, drifting and hanging in the air"
       steam_jet: "pressurised white steam blast in a widening wedge, curling at the end"
       # launch batch 3 (07.12.2026)
