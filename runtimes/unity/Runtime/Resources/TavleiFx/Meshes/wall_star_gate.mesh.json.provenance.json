@@ -1,0 +1,12 @@
+{
+  "asset": "wall_star_gate.mesh.json",
+  "kind": "A seven-sided door with three nested loops seals the central keyhole.",
+  "triangles": 1380,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

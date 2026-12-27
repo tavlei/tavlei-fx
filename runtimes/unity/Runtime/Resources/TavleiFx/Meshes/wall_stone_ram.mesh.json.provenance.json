@@ -1,0 +1,12 @@
+{
+  "asset": "wall_stone_ram.mesh.json",
+  "kind": "A squared iron hide with curled horns stubbornly turns aside a hit.",
+  "triangles": 1208,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

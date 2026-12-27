@@ -1,0 +1,12 @@
+{
+  "asset": "wall_vigil_flame.mesh.json",
+  "kind": "A tilted tongue of flame glows within a segmented stone barricade.",
+  "triangles": 1032,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

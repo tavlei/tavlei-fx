@@ -4342,3 +4342,147 @@ aliases:
     variant: loot_beam/star_chalice
     element: arcane
     unverified: true
+  - terms:
+      en: ["sunwall"]
+      ru: ["солнечная стена"]
+    variant: shield/sunwall
+    element: fire
+    unverified: true
+  - terms:
+      en: ["snow warden"]
+      ru: ["снежный заслон"]
+    variant: shield/snow_warden
+    element: ice
+    unverified: true
+  - terms:
+      en: ["mantis plate"]
+      ru: ["латы богомола"]
+    variant: shield/mantis_plate
+    element: nature
+    unverified: true
+  - terms:
+      en: ["clock dome"]
+      ru: ["щит часового"]
+    variant: shield/clock_dome
+    element: earth
+    unverified: true
+  - terms:
+      en: ["wing bulwark"]
+      ru: ["крылатый щит"]
+    variant: shield/wing_bulwark
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["snake guard"]
+      ru: ["змеиная чешуя"]
+    variant: shield/snake_guard
+    element: nature
+    unverified: true
+  - terms:
+      en: ["bloom fort"]
+      ru: ["цветочный бастион"]
+    variant: shield/bloom_fort
+    element: fire
+    unverified: true
+  - terms:
+      en: ["lighthouse glass"]
+      ru: ["стекло маяка"]
+    variant: shield/lighthouse_glass
+    element: ice
+    unverified: true
+  - terms:
+      en: ["stone ram"]
+      ru: ["каменный баран"]
+    variant: shield/stone_ram
+    element: earth
+    unverified: true
+  - terms:
+      en: ["jewel iris"]
+      ru: ["око самоцвета"]
+    variant: shield/jewel_iris
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["eagle kite"]
+      ru: ["орлиная эгида"]
+    variant: shield/eagle_kite
+    element: fire
+    unverified: true
+  - terms:
+      en: ["sea lily"]
+      ru: ["морская лилия"]
+    variant: shield/sea_lily
+    element: nature
+    unverified: true
+  - terms:
+      en: ["night crescent"]
+      ru: ["ночной полумесяц"]
+    variant: shield/night_crescent
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["forge buckler"]
+      ru: ["щит кузнеца"]
+    variant: shield/forge_buckler
+    element: earth
+    unverified: true
+  - terms:
+      en: ["rift lock"]
+      ru: ["замок разлома"]
+    variant: shield/rift_lock
+    element: ice
+    unverified: true
+  - terms:
+      en: ["mist fort"]
+      ru: ["чаша тумана"]
+    variant: shield/mist_fort
+    element: nature
+    unverified: true
+  - terms:
+      en: ["lotus guard"]
+      ru: ["заслон лотоса"]
+    variant: shield/lotus_guard
+    element: fire
+    unverified: true
+  - terms:
+      en: ["stone turtle"]
+      ru: ["панцирь черепахи"]
+    variant: shield/stone_turtle
+    element: earth
+    unverified: true
+  - terms:
+      en: ["silver snowbird"]
+      ru: ["серебряная птица"]
+    variant: shield/silver_snowbird
+    element: ice
+    unverified: true
+  - terms:
+      en: ["vigil flame"]
+      ru: ["страж огня"]
+    variant: shield/vigil_flame
+    element: fire
+    unverified: true
+  - terms:
+      en: ["star gate"]
+      ru: ["звёздный бастион"]
+    variant: shield/star_gate
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["lucky beetle"]
+      ru: ["щит скарабея"]
+    variant: shield/lucky_beetle
+    element: nature
+    unverified: true
+  - terms:
+      en: ["royal anchor"]
+      ru: ["королевский якорь"]
+    variant: shield/royal_anchor
+    element: earth
+    unverified: true
+  - terms:
+      en: ["ion fortress"]
+      ru: ["ионный бастион"]
+    variant: shield/ion_fortress
+    element: ice
+    unverified: true

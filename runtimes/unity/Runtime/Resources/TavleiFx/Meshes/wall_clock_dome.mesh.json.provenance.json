@@ -1,0 +1,12 @@
+{
+  "asset": "wall_clock_dome.mesh.json",
+  "kind": "A stepped clock face with two rigid hands absorbs a hit like a brass bell.",
+  "triangles": 1832,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

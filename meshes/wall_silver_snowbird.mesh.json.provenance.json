@@ -1,0 +1,12 @@
+{
+  "asset": "wall_silver_snowbird.mesh.json",
+  "kind": "A gliding bird floats over a narrow diamond-shaped ice crest.",
+  "triangles": 736,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

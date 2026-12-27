@@ -1,0 +1,12 @@
+{
+  "asset": "wall_forge_buckler.mesh.json",
+  "kind": "A black iron anvil and a raised hammer occupy a chamfered foundry plate.",
+  "triangles": 704,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

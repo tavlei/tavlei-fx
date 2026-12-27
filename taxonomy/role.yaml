@@ -1392,8 +1392,57 @@ values:
     lifecycle: compound
     phases: [intro, loop, proc, outro]
     anatomy: [mesh_shape, fresnel_rim, glow, dissolve, ring]
-    variants: [dome, bubble, hex, wall, hit_ripple, break, deflect, absorb, recharge, orbit, handheld]
+    variants: [dome, bubble, hex, wall, hit_ripple, break, deflect, absorb, recharge, orbit, handheld, sunwall, snow_warden, mantis_plate, clock_dome, wing_bulwark, snake_guard, bloom_fort, lighthouse_glass, stone_ram, jewel_iris, eagle_kite, sea_lily, night_crescent, forge_buckler, rift_lock, mist_fort, lotus_guard, stone_turtle, silver_snowbird, vigil_flame, star_gate, lucky_beetle, royal_anchor, ion_fortress]
+    variant_specs:
+      ion_fortress: [realistic, ice, defensive]
+      royal_anchor: [realistic, earth, defensive]
+      lucky_beetle: [realistic, nature, defensive]
+      star_gate: [realistic, arcane, defensive]
+      vigil_flame: [realistic, fire, defensive]
+      silver_snowbird: [realistic, ice, defensive]
+      stone_turtle: [realistic, earth, defensive]
+      lotus_guard: [realistic, fire, defensive]
+      mist_fort: [realistic, nature, defensive]
+      rift_lock: [realistic, ice, defensive]
+      forge_buckler: [realistic, earth, defensive]
+      night_crescent: [realistic, arcane, defensive]
+      sea_lily: [realistic, nature, defensive]
+      eagle_kite: [realistic, fire, defensive]
+      jewel_iris: [realistic, arcane, defensive]
+      stone_ram: [realistic, earth, defensive]
+      lighthouse_glass: [realistic, ice, defensive]
+      bloom_fort: [realistic, fire, defensive]
+      snake_guard: [realistic, nature, defensive]
+      wing_bulwark: [realistic, arcane, defensive]
+      clock_dome: [realistic, earth, defensive]
+      mantis_plate: [realistic, nature, defensive]
+      snow_warden: [realistic, ice, defensive]
+      sunwall: [realistic, fire, defensive]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      ion_fortress: "An angular reactor core hangs behind two pairs of charged rails."
+      royal_anchor: "Long flukes and a narrow shank frame a pair of studded crossbars."
+      lucky_beetle: "A little winged scarab holds up a bright red disc."
+      star_gate: "A seven-sided door with three nested loops seals the central keyhole."
+      vigil_flame: "A tilted tongue of flame glows within a segmented stone barricade."
+      silver_snowbird: "A gliding bird floats over a narrow diamond-shaped ice crest."
+      stone_turtle: "A mosaic of seven fitted plates locks together in a tortoise shell."
+      lotus_guard: "Four blades of a lotus flower overhang the corners of a small round shield."
+      mist_fort: "Three green scrolls rise from a rounded bronze cauldron."
+      rift_lock: "An electric breach cuts a solid dark slab from corner to corner."
+      forge_buckler: "A black iron anvil and a raised hammer occupy a chamfered foundry plate."
+      night_crescent: "A silver crescent cradles two bright stars on an oval plate."
+      sea_lily: "A six-lobed shell reflects the light under a string of seed pearls."
+      eagle_kite: "A sweeping golden eagle drops from the high shoulders of a kite shield."
+      jewel_iris: "An all-seeing eye is set in a faceted floating diamond."
+      stone_ram: "A squared iron hide with curled horns stubbornly turns aside a hit."
+      lighthouse_glass: "A striped watchtower projects its beam across a blue shield."
+      bloom_fort: "A rose of five overlapping petals brightens at the first strike."
+      snake_guard: "A serpentine ridge follows the spine of a flexible pointed shield."
+      wing_bulwark: "A low pointed buckler carries a spread of four feathers on either side."
+      clock_dome: "A stepped clock face with two rigid hands absorbs a hit like a brass bell."
+      mantis_plate: "Long green scythes close around the silver crest of a kite shield."
+      snow_warden: "A broad hexagonal shield picks up a branched ice crystal on all six arms."
+      sunwall: "A fluted sun disk catches the hit in a central enamel lens."
       deflect: "projectile bounces off: a bright angled flash and a streak along the new path"
       absorb: "incoming hits are sucked into the barrier as streaks that swirl and fade"
       recharge: "a shimmer fills the barrier from the bottom up and ends with a soft pulse"

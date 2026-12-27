@@ -1,0 +1,12 @@
+{
+  "asset": "wall_night_crescent.mesh.json",
+  "kind": "A silver crescent cradles two bright stars on an oval plate.",
+  "triangles": 1136,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

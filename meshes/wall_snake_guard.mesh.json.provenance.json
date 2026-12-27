@@ -1,0 +1,12 @@
+{
+  "asset": "wall_snake_guard.mesh.json",
+  "kind": "A serpentine ridge follows the spine of a flexible pointed shield.",
+  "triangles": 1320,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

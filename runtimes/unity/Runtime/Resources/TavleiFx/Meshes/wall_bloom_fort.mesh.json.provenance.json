@@ -1,0 +1,12 @@
+{
+  "asset": "wall_bloom_fort.mesh.json",
+  "kind": "A rose of five overlapping petals brightens at the first strike.",
+  "triangles": 1668,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

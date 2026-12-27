@@ -1,0 +1,12 @@
+{
+  "asset": "wall_sea_lily.mesh.json",
+  "kind": "A six-lobed shell reflects the light under a string of seed pearls.",
+  "triangles": 1928,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

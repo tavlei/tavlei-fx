@@ -1,0 +1,12 @@
+{
+  "asset": "wall_mist_fort.mesh.json",
+  "kind": "Three green scrolls rise from a rounded bronze cauldron.",
+  "triangles": 1072,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
