@@ -155,7 +155,7 @@ function select(row, element) {
   instance = null;
   fx = null;
   active = row;
-  el('download').disabled = false;
+  for (const id of ['download', 'share', 'embed']) el(id).disabled = false;
   el('export-status').textContent = '';
   showPalette(row, element);
   el('name').textContent = title(row);

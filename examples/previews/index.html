@@ -32,14 +32,14 @@
         <div class="viewport">
           <canvas id="scene" aria-label="3D particle effect. Drag to orbit."></canvas>
           <img alt="Animated WebGL reference" id="recording" hidden />
-          <div class="top" id="view-controls">
+          <div class="top" id="view-controls" hidden>
             <button id="camera" type="button">Reset view</button>
             <button id="day" type="button" aria-pressed="false">Light background</button>
           </div>
           <div class="overlay" id="loading" role="status">Loading effects…</div>
           <p id="help" class="hint" hidden>Drag to orbit</p>
         </div>
-        <div id="playback" class="controls">
+        <div id="playback" class="controls" hidden>
           <button id="play" type="button">Pause</button>
           <button id="restart" type="button" aria-label="Replay" title="Replay">↻</button>
           <input id="timeline" type="range" min="0" value="0" max="1" step=".001" aria-label="Effect timeline" />
@@ -68,8 +68,8 @@
             <button type="button" class="primary" id="download" disabled>Download ZIP</button>
             <a id="source" target="_blank" rel="noopener">View source</a>
             <a id="review" target="_blank" rel="noopener">Leave feedback</a>
-            <button id="share" type="button">Copy link</button>
-            <button id="embed" type="button" title="Copy an HTML iframe for this effect">Copy embed</button>
+            <button id="share" disabled type="button">Copy link</button>
+            <button id="embed" disabled type="button" title="Copy an HTML iframe for this effect">Copy embed</button>
           </div>
           <small id="get-all"><a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-201-Studies.zip">Get 201 effects for offline use ↓</a></small>
           <small id="export-status" aria-live="polite"></small>
