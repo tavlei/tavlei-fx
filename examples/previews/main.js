@@ -4,6 +4,7 @@ import { prepareDownload, saveDownload } from './download.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { playFx } from '../../runtimes/web/src/effect';
+import { preloadMeshes } from '../../runtimes/web/src/modules/mesh';
 import { texturesReady } from '../../runtimes/web/src/textures';
 import { placementFor, cameraFor, viewFor } from '../../tools/render/src/view';
 import rig from '../../spec/render-rig.json';
@@ -165,6 +166,8 @@ async function loadRow(row, ticket, signal) {
     const response = await fetch('data/' + row.slug + '.json', { signal });
     if (!response.ok) throw Error('Cannot load ' + row.slug);
     const data = await response.json();
+    if (selection !== ticket) return;
+    await preloadMeshes(data);
     if (selection !== ticket) return;
     fx = data;
     place();

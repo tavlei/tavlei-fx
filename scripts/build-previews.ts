@@ -1,5 +1,6 @@
 // Pack only the explicit inputs requested on the command line. A passing render
 // makes a study eligible for this viewer, never for a release on its own.
+import { assetsFor } from './fx-assets.mjs';
 import { buildSync } from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
@@ -16,7 +17,7 @@ if (!args.length || args.length % 3)
   throw Error('Supply triples of collection name, PR number and path to the batch YAML.');
 const entries = [];
 const seen = new Set<string>();
-const textures = new Map<string, string>();
+const assets = new Map<string, string>();
 const revisions = new Map<string, string>();
 const read = (file: string) => readFileSync(file, 'utf8');
 function copy(source: string, relative: string) {
@@ -27,7 +28,9 @@ function copy(source: string, relative: string) {
 function revision(repo: string) {
   if (!revisions.has(repo)) {
     const git = (...params: string[]) => execFileSync('git', ['-C', repo, ...params], { encoding: 'utf8' }).trim();
-    if (git('status', '--porcelain', '--', 'effects', 'textures', 'taxonomy/role.yaml', 'factory/batches'))
+    if (
+      git('status', '--porcelain', '--', 'effects', 'textures', 'meshes', 'taxonomy/role.yaml', 'factory/batches')
+    )
       throw Error('Commit the review inputs before building previews in ' + repo);
     revisions.set(repo, git('rev-parse', 'HEAD'));
   }
@@ -74,16 +77,14 @@ for (let i = 0; i < args.length; i += 3) {
     copy(join(dir, frame), 'thumbs/' + slug + '.png');
     copy(join(dir, 'anim.gif'), 'motion/' + slug + '.gif');
     copy(src, 'data/' + slug + '.json');
-    for (const e of fx.emitters) {
-      if (typeof e.render.texture === 'string') continue;
-      const file = e.render.texture.file;
-      if (!/^textures\/[a-zA-Z0-9_/-]+\.png$/.test(file)) throw Error('Unexpected texture ' + file);
+    const files = assetsFor(fx);
+    for (const file of files) {
       const original = join(repo, file);
-      if (textures.has(file)) {
-        if (textures.get(file) !== fxHash(original)) throw Error('Texture collision: ' + file);
+      if (assets.has(file)) {
+        if (assets.get(file) !== fxHash(original)) throw Error('Asset collision: ' + file);
         continue;
       }
-      textures.set(file, fxHash(original));
+      assets.set(file, fxHash(original));
       copy(original, 'assets/' + file);
       if (!existsSync(original + '.provenance.json')) throw Error('Missing provenance ' + file);
       copy(original + '.provenance.json', 'assets/' + file + '.provenance.json');
@@ -95,6 +96,7 @@ for (let i = 0; i < args.length; i += 3) {
     const description = authored ?? (brief ? brief[0].toUpperCase() + brief.slice(1).replace(/[.]?$/, '.') : '');
     entries.push({
       slug,
+      ...(files.some((f) => f.endsWith('.mesh.json')) ? { hasMesh: true } : {}),
       collection,
       pr: Number(pr),
       element: el,
@@ -153,4 +155,4 @@ buildSync({
   define: { 'import.meta.url': 'document.baseURI' },
 });
 
-console.log('Built ' + entries.length + ' studies with ' + textures.size + ' textures in ' + root);
+console.log('Built ' + entries.length + ' studies with ' + assets.size + ' assets in ' + root);

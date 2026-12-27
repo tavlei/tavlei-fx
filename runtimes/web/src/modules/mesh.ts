@@ -21,14 +21,44 @@ export function meshFromData(m: MeshData): THREE.BufferGeometry {
   return g;
 }
 
+/** Load complete geometry before constructing the first frame of a deterministic play.
+ * Only cache parsed data here. Geometry UUIDs consume randomness and must be
+ * allocated in emitter order, independent of the order in which HTTP completes.
+ */
+export async function preloadMeshes(fx: { emitters: { render: { mesh?: MeshRef } }[] }): Promise<void> {
+  const refs = new Set<string>();
+  for (const { render: { mesh } } of fx.emitters) if (mesh && 'file' in mesh) refs.add(mesh.file);
+  await Promise.all([...refs].map(loadMeshFile));
+}
+
+const ready = new Map<string, MeshData>();
+
+function checkedMesh(file: string, data: MeshData): MeshData {
+  const valid = (a: number[]) => Array.isArray(a) && a.every(Number.isFinite);
+  if (!data || !valid(data.positions) || !valid(data.uvs) || !valid(data.normals) || !valid(data.indices))
+    throw Error('Invalid mesh arrays in ' + file);
+  const n = data.positions.length / 3;
+  if (n < 3 || !Number.isInteger(n) || data.uvs.length !== n * 2 || data.normals.length !== n * 3 ||
+      !data.indices.length || data.indices.length % 3 !== 0 ||
+      data.indices.some(i => !Number.isInteger(i) || i < 0 || i >= n))
+    throw Error('Invalid mesh dimensions or triangle indices in ' + file);
+  return data;
+}
+
 /** `.mesh.json` data of a `{ file }` mesh, fetched once per path. */
 export function loadMeshFile(file: string): Promise<MeshData> {
   let p = files.get(file);
   if (!p) {
-    const url = assetUrl(file);
+    const url = THREE.DefaultLoadingManager.resolveURL(assetUrl(file));
     p = fetch(url).then((r) => {
       if (!r.ok) throw new Error(`mesh "${file}" not found at ${url}\nRun: npm run fx:assets (copies meshes and textures to runtimes/web/assets)`);
       return r.json() as Promise<MeshData>;
+    }).then(data => {
+      ready.set(file, checkedMesh(file, data));
+      return data;
+    }).catch(error => {
+      files.delete(file); // allow a retry after a failed transfer
+      throw error;
     });
     files.set(file, p);
   }
@@ -53,11 +83,13 @@ function canonical(key: string, g: THREE.BufferGeometry): THREE.BufferGeometry {
   return g;
 }
 
-/** Geometry for a mesh ref: procedural now; a file → a quad now, `onFile(geometry)` once fetched. With `emitter`, the
+/** Geometry for a mesh ref: procedural and preloaded files are immediate. An uncached file gives a quad and calls `onFile(geometry)` once fetched. With `emitter`, the
  * same emitter and ref give the same geometry object (shared batches across plays). */
 export function meshGeometry(ref: MeshRef, onFile?: (g: THREE.BufferGeometry) => void, emitter?: string): THREE.BufferGeometry {
   const one = (key: string, g: THREE.BufferGeometry) => (emitter === undefined ? g : canonical(JSON.stringify([emitter, key]), g));
   if ('procedural' in ref) return one(JSON.stringify(ref), meshFromData(proceduralMesh(ref)));
+  const mesh = ready.get(ref.file);
+  if (mesh) return one(`file:${ref.file}`, meshFromData(mesh));
   if (onFile && typeof fetch === 'function')
     loadMeshFile(ref.file).then((d) => onFile(one(`file:${ref.file}`, meshFromData(d))), (e) => console.error(String(e)));
   return one('quad', meshFromData(proceduralMesh({ procedural: 'quad' })));

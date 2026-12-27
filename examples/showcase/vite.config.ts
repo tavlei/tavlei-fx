@@ -4,13 +4,14 @@ import { readdirSync, readFile, readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 
 const requireFromDemo = createRequire(import.meta.url);
-const root = resolve(dirname(requireFromDemo.resolve('tavlei-fx/package.json')), 'assets/textures');
+const root = resolve(dirname(requireFromDemo.resolve('tavlei-fx/package.json')), 'assets');
 // The arena can select any effect. Keep nested flipbook paths and exclude provenance and FXIR.
 const textures = new Map(
   readdirSync(root, { recursive: true, encoding: 'utf8' })
-    .filter(file => file.endsWith('.png'))
+    .map(file => file.split(sep).join('/'))
+    .filter(file => /^(?:textures\/[\w/-]+\.png|meshes\/[\w/-]+\.mesh\.json)$/.test(file))
     .sort()
-    .map(file => ['assets/textures/' + file.split(sep).join('/'), resolve(root, file)] as const),
+    .map(file => ['assets/' + file, resolve(root, file)] as const),
 );
 
 export default defineConfig({
@@ -23,7 +24,7 @@ export default defineConfig({
       // Dev URLs are relative to the runtime module (linked or prebundled). Resolve only known files.
       server.middlewares.use((req, res, next) => {
         const path = req.url?.split('?')[0] ?? '';
-        const start = path.lastIndexOf('/assets/textures/');
+        const start = Math.max(path.lastIndexOf('/assets/textures/'), path.lastIndexOf('/assets/meshes/'));
         if (start < 0) return next();
         const file = textures.get(path.slice(start + 1));
         if (!file) {
@@ -32,7 +33,7 @@ export default defineConfig({
         }
         readFile(file, (error, data) => {
           if (error) return next(error);
-          res.setHeader('Content-Type', 'image/png');
+          res.setHeader('Content-Type', file.endsWith('.mesh.json') ? 'application/json' : 'image/png');
           res.end(data);
         });
       });

@@ -2,6 +2,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import './arena-offline.mjs';
+import { assetMime } from './fx-assets.mjs';
 
 const embed = process.argv.includes('--embed');
 const output = embed ? 'out/arena-embed' : 'out/arena-pages';
@@ -13,7 +14,7 @@ const end = html.indexOf(';\n', start);
 if (start < prefix.length || end < start) throw Error('Missing arena texture map');
 const textures = JSON.parse(html.slice(start, end));
 for (const [path, data] of Object.entries(textures)) {
-  if (!/^textures\/[\w/-]+\.png$/.test(path) || !data.startsWith('data:image/png;base64,')) {
+  if (!data.startsWith('data:' + assetMime(path) + ';base64,')) {
     throw Error('Unexpected arena asset: ' + path);
   }
   mkdirSync(dirname(output + '/' + path), { recursive: true });

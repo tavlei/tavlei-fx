@@ -1,3 +1,4 @@
+import { assetMime, assetsFor } from '../../scripts/fx-assets.mjs';
 import { zipSync, strToU8, strFromU8 } from 'three/addons/libs/fflate.module.js';
 
 const baseFiles = ['index.html', 'main.js', 'scene.js', 'runtime.js', 'player.js'];
@@ -17,7 +18,6 @@ const binary = (bytes) => {
 };
 const allowed = /^[a-z0-9_]+\/[a-z0-9_]+\/[a-z0-9_]+$/;
 const projectName = (slug) => 'tavlei-' + slug.replaceAll('/', '-').replaceAll('_', '-');
-const assetPath = /^textures\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.png$/;
 
 async function file(url, signal) {
   const response = await fetch(url, { signal });
@@ -53,9 +53,10 @@ function readme(row, fx) {
     'Keep runtime.js, effect.json and public/assets together. Copy the contents of public/assets to your existing public/assets directory, preserving folders. The runtime is a small ESM build for this study. It uses three and three.quarks from package.json.',
     '',
     '```js',
-    "import { playFx, texturesReady, placementFor, rig } from './runtime.js';",
+    "import { playFx, preloadMeshes, texturesReady, placementFor, rig } from './runtime.js';",
     "import effect from './effect.json';",
     '',
+    'await preloadMeshes(effect);',
     'const { from, to } = placementFor(effect, rig);',
     'const instance = playFx(effect, { from, to, element: effect.defaultElement });',
     'scene.add(instance.object);',
@@ -78,7 +79,7 @@ function readme(row, fx) {
       row.pr +
       ') · [Tavlei FX](https://github.com/tavlei/tavlei-fx)',
     '',
-    'Tavlei FX is MIT licensed. See LICENSE.txt, the library notices and the provenance records next to each PNG.',
+    'Tavlei FX is MIT licensed. See LICENSE.txt, the library notices and the provenance records next to each PNG or mesh.',
     '',
   ].join('\n');
 }
@@ -89,8 +90,7 @@ export async function prepareDownload(row, signal) {
   const fx = JSON.parse(strFromU8(data));
   if (fx.id + '/' + fx.style !== slug) throw Error('Changed study');
   const name = projectName(slug);
-  const paths = [...new Set(fx.emitters.map((e) => e.render.texture.file).filter(Boolean))];
-  if (paths.some((path) => !assetPath.test(path))) throw Error('Invalid texture name');
+  const paths = assetsFor(fx);
   const files = Object.create(null);
   files['effect.json'] = data;
   await Promise.all([
@@ -108,7 +108,7 @@ export async function prepareDownload(row, signal) {
   ]);
   signal.throwIfAborted();
   const embedded = Object.fromEntries(
-    paths.map((path) => [path, 'data:image/png;base64,' + binary(files['public/assets/' + path])]),
+    paths.map((path) => [path, 'data:' + assetMime(path) + ';base64,' + binary(files['public/assets/' + path])]),
   );
   const bootstrap = '<script type="module" src="./main.js"></script>';
   const html = strFromU8(files['index.html']);

@@ -6,6 +6,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { playFx } from '../../../runtimes/web/src/effect';
 import { FxBatch } from '../../../runtimes/web/src/batch';
+import { preloadMeshes } from '../../../runtimes/web/src/modules/mesh';
 import { texturesReady } from '../../../runtimes/web/src/textures';
 import { createRenderer } from '../../../runtimes/web/src/renderer';
 import { startClock, type FxEvent, type Fxir } from '@tavlei-fx/spec';
@@ -138,6 +139,7 @@ async function setup(fx: Fxir, rig: Rig, element: string, seed: number, kind: Ha
   const place = placementFor(fx, rig);
   // the play draws in a shared batch, as through createFx (made right before the play: the same uuid draw order as a
   // batch the play owns)
+  await preloadMeshes(fx);
   const batch = new FxBatch(kind === 'webgpu' ? 'tsl' : 'glsl');
   scene.add(batch.object);
   const inst = playFx(fx, {
