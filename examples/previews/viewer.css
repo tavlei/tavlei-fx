@@ -262,13 +262,23 @@ h1 {
   padding: 0.68em 1.04em;
   border-radius: 6px;
 }
-.actions button {
+.actions button:not(.primary) {
   border: none;
   background: none;
   padding: 0;
   color: var(--accent);
 }
-.actions button:hover {
+.actions .primary {
+  border: 0;
+}
+.actions .primary:hover {
+  filter: brightness(1.1);
+}
+#export-status:not(:empty) {
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+.actions button:not(.primary):hover {
   text-decoration: underline;
 }
 small {

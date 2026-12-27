@@ -2,13 +2,40 @@
 import { globSync, mkdirSync, rmSync, mkdtempSync, writeFileSync, readFileSync, unlinkSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { textureSelection } from './combo-assets.ts';
+import { assetMime, assetsFor } from './fx-assets.mjs';
+import { textureSelection, comboAssets } from './combo-assets.ts';
 import { parseCombo } from './parse-combo.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { starterCommand, agentPrompt, combos, recipes, castCombo } from '../examples/showcase/recipes.ts';
 import { generateCombo } from './generate-combo.ts';
+
+test('a selected effect exports both a file mesh and its texture', t => {
+  const root = mkdtempSync(join(tmpdir(), 'mesh-combo-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const folder = join(root, 'effects', 'sky_strike', 'test');
+  mkdirSync(folder, { recursive: true });
+  const mesh = { file: 'meshes/iron.mesh.json' };
+  const texture = { file: 'textures/steel.png' };
+  writeFileSync(join(folder, 'realistic.fx.json'), JSON.stringify({ emitters: [{ render: { mesh, texture } }] }));
+  const { files } = comboAssets({ layers: [{ ref: 'sky_strike/test:physical', style: 'realistic' }] }, root);
+  assert.deepEqual(files, new Set([mesh.file, texture.file]));
+});
+
+test('allowlists referenced assets by file kind and deduplicates mesh and texture paths', () => {
+  const texture = { file: 'textures/metal/iron_1.png' };
+  const mesh = { file: 'meshes/earth/anvil.mesh.json' };
+  const entry = { render: { texture, mesh } };
+  assert.deepEqual(assetsFor({ emitters: [entry, entry, { render: { texture: 'disc', mesh: { procedural: 'quad' } } }] }), [texture.file, mesh.file]);
+  assert.equal(assetMime(mesh.file), 'application/json');
+  assert.equal(assetMime(texture.file), 'image/png');
+  for (const path of ['../mesh.mesh.json', 'meshes/../bad.mesh.json', 'textures/path.jpg', 'meshes/test.json', 'textures//foo.png']) {
+    assert.throws(() => assetMime(path));
+  }
+  assert.throws(() => assetsFor({ emitters: [{ render: { mesh: texture } }] }));
+  assert.throws(() => assetsFor({ emitters: [{ render: { texture: mesh } }] }));
+});
 
 function recorder() {
   const calls = [], stops = [];

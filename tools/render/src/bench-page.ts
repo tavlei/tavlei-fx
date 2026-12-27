@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { playFx } from '../../../runtimes/web/src/effect';
 import { FxBatch } from '../../../runtimes/web/src/batch';
+import { preloadMeshes } from '../../../runtimes/web/src/modules/mesh';
 import { texturesReady } from '../../../runtimes/web/src/textures';
 import { createRenderer } from '../../../runtimes/web/src/renderer';
 import type { Fxir } from '@tavlei-fx/spec';
@@ -55,6 +56,7 @@ async function bench(fx: Fxir, rig: Rig, element: string, view: RigView, plays: 
   // a finished play restarts (pooling), so 100 plays are alive for the whole measurement.
   const batch = batching === 'shared' ? new FxBatch('tsl') : undefined;
   if (batch) scene.add(batch.object);
+  await preloadMeshes(fx);
   const insts = Array.from({ length: plays }, () => playFx(fx, { element, from, to, seed: 1, kind: 'tsl', batch }));
   insts.forEach((i) => scene.add(i.object));
   await texturesReady();

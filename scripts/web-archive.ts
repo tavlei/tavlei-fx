@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { assetsFor } from './fx-assets.mjs';
 import { viteTextures } from './vite-textures';
 
 const [version, ...extra] = process.argv.slice(2);
@@ -30,18 +31,11 @@ try {
   };
   const files = new Set<string>();
   for (const path of globSync('effects/*/*/*.fx.json')) {
-    JSON.parse(read(path), (key, value) => {
-      if (key === 'file') {
-        if (typeof value !== 'string' || !/^textures\/[\w/-]+\.png$/.test(value))
-          throw Error('Unsupported asset in ' + path);
-        files.add(value);
-      }
-      return value;
-    });
+    for (const file of assetsFor(JSON.parse(read(path)))) files.add(file);
   }
-  for (const texture of files) {
+  for (const file of files) {
     for (const suffix of ['', '.provenance.json']) {
-      const source = texture + suffix;
+      const source = file + suffix;
       const packaged = join(web, 'assets', source);
       if (!readFileSync(packaged).equals(readFileSync(source))) throw Error('Outdated web asset: ' + source);
       const dest = join(stage, 'assets', source);
@@ -107,7 +101,7 @@ try {
   const [result] = JSON.parse(pack);
   if (result.filename !== 'tavlei-fx-' + version + '.tgz') throw Error('Unexpected package filename');
   console.log(
-    'Created out/' + result.filename + ' with ' + files.size + ' textures, ' + result.size + ' bytes.',
+    'Created out/' + result.filename + ' with ' + files.size + ' assets, ' + result.size + ' bytes.',
   );
 } finally {
   rmSync(stage, { recursive: true, force: true });

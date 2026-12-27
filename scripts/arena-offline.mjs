@@ -1,4 +1,5 @@
 // Bundle the showcase from the same FXIR used by the package. Run from the repo root.
+import { assetsFor, assetMime } from './fx-assets.mjs';
 import { globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -8,12 +9,10 @@ const read = file => readFileSync(file, 'utf8');
 const effects = {};
 const textures = {};
 for (const path of globSync('effects/**/*.fx.json').sort()) {
-  const fx = JSON.parse(read(path), (key, value) => {
-    if (key === 'file') {
-      textures[value] ??= 'data:image/png;base64,' + readFileSync(value).toString('base64');
-    }
-    return value;
-  });
+  const fx = JSON.parse(read(path));
+  for (const file of assetsFor(fx)) {
+    textures[file] ??= 'data:' + assetMime(file) + ';base64,' + readFileSync(file).toString('base64');
+  }
   effects[fx.id + '/' + fx.style] = fx;
 }
 const bundle = await build({

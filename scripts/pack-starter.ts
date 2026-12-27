@@ -1,3 +1,4 @@
+import { assetMime } from './fx-assets.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { globSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -62,7 +63,7 @@ export function packStarter(target: string, textures: Set<string>, npm: string) 
     writeFileSync(join(dist, 'index.d.ts'), exports + " from './types.js';\n" +
       "export type { Fx, FxRegistry, FxOptions, FxLoop, FxPlay, EffectRef } from './types.js';\n");
     for (const texture of textures) {
-      if (!/^textures\/[\w/-]+\.png$/.test(texture)) throw Error('Invalid texture path');
+      assetMime(texture); // Reject paths outside the package asset folders.
       const dest = join(stage, 'assets', texture);
       mkdirSync(dirname(dest), { recursive: true });
       const src = join(web, 'assets', texture);
@@ -70,7 +71,7 @@ export function packStarter(target: string, textures: Set<string>, npm: string) 
     }
     writeFileSync(join(stage, 'package.json'), JSON.stringify({
       name, version: version + '-starter', private: true, license, dependencies, peerDependencies,
-      description: 'Private arena demo runtime. Only the selected textures and explicit registry API are included.',
+      description: 'Private arena demo runtime. Only the selected assets and explicit registry API are included.',
       type: 'module', sideEffects: false, main: './dist/index.js', types: './dist/index.d.ts',
       exports: {
         '.': { types: './dist/index.d.ts', default: './dist/index.js' },
