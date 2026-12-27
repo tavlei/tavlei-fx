@@ -1,0 +1,12 @@
+{
+  "asset": "wonder_midnight_stage.mesh.json",
+  "kind": "A star-spangled night theatre reveals a tiny sailboat on a rocking wave.",
+  "triangles": 1368,
+  "generator": {
+    "script": "tools/meshes/wonders.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

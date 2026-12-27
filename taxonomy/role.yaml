@@ -1680,8 +1680,32 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane, bank_vault, pottery, apothecary, bee_farm, puppet_stage, sorting_office, stable, weather_vane, weavers_loom, apple_press, fish_market, hot_spring, moon_library, watch_lantern, flower_stall, brewery, tollgate, tailor, roadside_inn, sun_temple, stamping_press, star_market, plant_nursery, snow_station]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane, bank_vault, pottery, apothecary, bee_farm, puppet_stage, sorting_office, stable, weather_vane, weavers_loom, apple_press, fish_market, hot_spring, moon_library, watch_lantern, flower_stall, brewery, tollgate, tailor, roadside_inn, sun_temple, stamping_press, star_market, plant_nursery, snow_station, tiered_pagoda, sun_ziggurat, rose_chapel, suspended_viaduct, garden_minaret, cloud_keep, pearl_rotunda, fire_watch, basalt_oracle, stone_aqueduct, star_museum, meadow_shrine, hill_fort, saffron_arch, midnight_stage, wind_harp, crystal_reservoir, ice_citadel, lotus_court, amber_colossus, ribbon_lift, lunar_bridge, hourglass_hall, dragon_gate]
     variant_specs:
+      dragon_gate: [realistic, nature, idle]
+      hourglass_hall: [realistic, earth, idle]
+      lunar_bridge: [realistic, arcane, idle]
+      ribbon_lift: [realistic, fire, idle]
+      amber_colossus: [realistic, earth, idle]
+      lotus_court: [realistic, nature, idle]
+      ice_citadel: [realistic, arcane, idle]
+      crystal_reservoir: [realistic, tech, idle]
+      wind_harp: [realistic, nature, idle]
+      midnight_stage: [realistic, arcane, idle]
+      saffron_arch: [realistic, earth, idle]
+      hill_fort: [realistic, fire, idle]
+      meadow_shrine: [realistic, nature, idle]
+      star_museum: [realistic, tech, idle]
+      stone_aqueduct: [realistic, earth, idle]
+      basalt_oracle: [realistic, tech, idle]
+      fire_watch: [realistic, fire, idle]
+      pearl_rotunda: [realistic, arcane, idle]
+      cloud_keep: [realistic, fire, idle]
+      garden_minaret: [realistic, earth, idle]
+      suspended_viaduct: [realistic, tech, idle]
+      rose_chapel: [realistic, arcane, idle]
+      sun_ziggurat: [realistic, earth, idle]
+      tiered_pagoda: [realistic, nature, idle]
       snow_station: [realistic, ice, idle]
       plant_nursery: [realistic, water, idle]
       star_market: [realistic, arcane, idle]
@@ -1743,6 +1767,30 @@ values:
       watermill: [realistic, water, idle]
       windmill: [realistic, wind, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      dragon_gate: "An open mountain gateway carries a dancing dragon banner between two watch roofs."
+      hourglass_hall: "A huge gilded hourglass flips between two carved sandstone supports."
+      lunar_bridge: "A pale moon bridge spans a canal while a lantern barge passes underneath."
+      ribbon_lift: "A glass elevator rises inside a cutaway tower along a cliff face lined with red roofs."
+      amber_colossus: "A seated sandstone guardian with a striped crown, two bracers and a turning sun key."
+      lotus_court: "An eight-sided water court with six stone lights around a revolving lotus blossom."
+      ice_citadel: "Aurora spires on a frozen plinth surround an ice compass that turns with the wind."
+      crystal_reservoir: "A giant cut crystal revolves between the shoulders of a copper pumping station."
+      wind_harp: "Nine strings span the two pillars of a sea harp. A broad plectrum sweeps across them."
+      midnight_stage: "A star-spangled night theatre reveals a tiny sailboat on a rocking wave."
+      saffron_arch: "Two square pylons carry a carved lintel and a suspended winged scarab with turquoise inlays."
+      hill_fort: "A redoubt on a ridge with crenellations and a heavy counterweighted throwing arm."
+      meadow_shrine: "A vermilion entrance and curved roof shelter a ceremonial drum and its swinging striker."
+      star_museum: "A black glass hall supports a gently spinning star sculpture with an inclined orbit."
+      stone_aqueduct: "Water rolls out from a triple-span aqueduct onto a narrow paddle wheel."
+      basalt_oracle: "A luminous standing eye blinks slowly over a volcanic rift between tilted stone fangs."
+      fire_watch: "A fire watch hut above open timber braces, topped by an oscillating warning horn."
+      pearl_rotunda: "A pearl rises inside an open, columned rotunda under a banded dome."
+      cloud_keep: "A pennant catches the wind above an island castle with pointed turrets and hanging crags."
+      garden_minaret: "Balconies step up a striped minaret. A bright crescent turns at its tip."
+      suspended_viaduct: "A copper tram with glass windows travels between two high trestles over a ravine."
+      rose_chapel: "Twin spires frame a turning rose window, with light between its stone tracery."
+      sun_ziggurat: "A broad stepped sun temple. A turquoise sun disk turns above a central stair."
+      tiered_pagoda: "A four-storey pagoda with upturned eaves and a swinging red prayer bell."
       snow_station: "An avalanche lookout on a rocky ledge with a cross-braced radio mast. The wind cups whirl as snow blows down across the sill."
       plant_nursery: "A tree nursery with terraced beds and an iron sprinkler. A pair of bent nozzles spin above three terraces and scatter arcs of water."
       star_market: "A night market astronomer dome opened to reveal a rotating miniature constellation. Five bright satellites wheel around a cobalt planet."

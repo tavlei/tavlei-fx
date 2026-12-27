@@ -2440,3 +2440,147 @@ aliases:
     variant: chain/road_switch
     element: lightning
     unverified: true
+  - terms:
+      en: ["tiered pagoda"]
+      ru: ["ярусная пагода"]
+    variant: environment_loop/tiered_pagoda
+    element: nature
+    unverified: true
+  - terms:
+      en: ["sun ziggurat"]
+      ru: ["зиккурат солнца"]
+    variant: environment_loop/sun_ziggurat
+    element: earth
+    unverified: true
+  - terms:
+      en: ["rose chapel"]
+      ru: ["часовня с розой"]
+    variant: environment_loop/rose_chapel
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["suspended viaduct"]
+      ru: ["висячий виадук"]
+    variant: environment_loop/suspended_viaduct
+    element: tech
+    unverified: true
+  - terms:
+      en: ["garden minaret"]
+      ru: ["садовый минарет"]
+    variant: environment_loop/garden_minaret
+    element: earth
+    unverified: true
+  - terms:
+      en: ["cloud keep"]
+      ru: ["облачная крепость"]
+    variant: environment_loop/cloud_keep
+    element: fire
+    unverified: true
+  - terms:
+      en: ["pearl rotunda"]
+      ru: ["жемчужная ротонда"]
+    variant: environment_loop/pearl_rotunda
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["fire watch"]
+      ru: ["пожарная каланча"]
+    variant: environment_loop/fire_watch
+    element: fire
+    unverified: true
+  - terms:
+      en: ["basalt oracle"]
+      ru: ["базальтовый оракул"]
+    variant: environment_loop/basalt_oracle
+    element: tech
+    unverified: true
+  - terms:
+      en: ["stone aqueduct"]
+      ru: ["каменный акведук"]
+    variant: environment_loop/stone_aqueduct
+    element: earth
+    unverified: true
+  - terms:
+      en: ["star museum"]
+      ru: ["музей звёзд"]
+    variant: environment_loop/star_museum
+    element: tech
+    unverified: true
+  - terms:
+      en: ["meadow shrine"]
+      ru: ["храм на лугу"]
+    variant: environment_loop/meadow_shrine
+    element: nature
+    unverified: true
+  - terms:
+      en: ["hill fort"]
+      ru: ["горный форт"]
+    variant: environment_loop/hill_fort
+    element: fire
+    unverified: true
+  - terms:
+      en: ["saffron arch"]
+      ru: ["шафрановая арка"]
+    variant: environment_loop/saffron_arch
+    element: earth
+    unverified: true
+  - terms:
+      en: ["midnight stage"]
+      ru: ["полуночная сцена"]
+    variant: environment_loop/midnight_stage
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["wind harp"]
+      ru: ["эолова арфа"]
+    variant: environment_loop/wind_harp
+    element: nature
+    unverified: true
+  - terms:
+      en: ["crystal reservoir"]
+      ru: ["кристальный резервуар"]
+    variant: environment_loop/crystal_reservoir
+    element: tech
+    unverified: true
+  - terms:
+      en: ["ice citadel"]
+      ru: ["ледяная цитадель"]
+    variant: environment_loop/ice_citadel
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["lotus court"]
+      ru: ["двор лотоса"]
+    variant: environment_loop/lotus_court
+    element: nature
+    unverified: true
+  - terms:
+      en: ["amber colossus"]
+      ru: ["янтарный колосс"]
+    variant: environment_loop/amber_colossus
+    element: earth
+    unverified: true
+  - terms:
+      en: ["ribbon lift"]
+      ru: ["горный подъёмник"]
+    variant: environment_loop/ribbon_lift
+    element: fire
+    unverified: true
+  - terms:
+      en: ["lunar bridge"]
+      ru: ["лунный мост"]
+    variant: environment_loop/lunar_bridge
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["hourglass hall"]
+      ru: ["дворец песочных часов"]
+    variant: environment_loop/hourglass_hall
+    element: earth
+    unverified: true
+  - terms:
+      en: ["dragon gate"]
+      ru: ["драконьи врата"]
+    variant: environment_loop/dragon_gate
+    element: nature
+    unverified: true

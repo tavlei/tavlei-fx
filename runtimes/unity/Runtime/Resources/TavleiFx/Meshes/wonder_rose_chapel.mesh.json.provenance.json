@@ -1,0 +1,12 @@
+{
+  "asset": "wonder_rose_chapel.mesh.json",
+  "kind": "Twin spires frame a turning rose window, with light between its stone tracery.",
+  "triangles": 1040,
+  "generator": {
+    "script": "tools/meshes/wonders.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

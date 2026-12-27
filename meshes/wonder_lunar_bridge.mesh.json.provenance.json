@@ -1,0 +1,12 @@
+{
+  "asset": "wonder_lunar_bridge.mesh.json",
+  "kind": "A pale moon bridge spans a canal while a lantern barge passes underneath.",
+  "triangles": 2096,
+  "generator": {
+    "script": "tools/meshes/wonders.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
