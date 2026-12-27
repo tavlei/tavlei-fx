@@ -102,18 +102,34 @@ export function publish(
     'runtimes/web/src/generated/palettes.ts',
     `// ${HEADER}\nimport type { ElementRamp } from '@tavlei-fx/spec';\nexport const palettes: Record<string, ElementRamp> = ${JSON.stringify(palettes, null, 2)};\n`,
   );
-  // Keep each definition on one line. TypeScript only needs a string literal per effect,
-  // and a selective bundle can discard the pure calls along with the default registry.
-  // The original pretty FXIR text still goes to the web and Unity asset folders below.
+  // Split the default web registry by role. A new variant then changes just
+  // that role's module. Keep each parse and the registry assembly pure so
+  // bundlers can drop the default definitions from selective builds.
   if (only === 'all') {
+    const groups = new Map<string, string[]>();
+    for (const [id, style, text] of effects) {
+      const role = id.split('/')[0]!;
+      if (!/^[a-z][a-z0-9_]*$/.test(role)) throw new Error(`invalid effect role "${role}"`);
+      const entries = groups.get(role) ?? [];
+      const value = JSON.stringify(JSON.parse(text));
+      entries.push(`  '${id}/${style}': /* @__PURE__ */ JSON.parse(${JSON.stringify(value)}),`);
+      groups.set(role, entries);
+    }
+    const imports: string[] = [], names: string[] = [];
+    for (const [role, entries] of groups) {
+      const name = `fx_${role}`;
+      names.push(name);
+      imports.push(`import { ${name} } from './by-role/${role}';`);
+      put(
+        `runtimes/web/src/generated/by-role/${role}.ts`,
+        `// ${HEADER}\nexport const ${name}: Record<string, unknown> = {\n${entries.join('\n')}\n};\n`,
+      );
+    }
+    const registry = names.length ? `/* @__PURE__ */ Object.assign({}, ${names.join(', ')})` : '{}';
     put(
       'runtimes/web/src/generated/effects.ts',
-      `// ${HEADER}\n// Keys are \`role/variant/style\`.\nexport const effects: Record<string, unknown> = {\n` +
-        effects.map(([id, style, t]) => {
-          const data = JSON.stringify(JSON.parse(t));
-          return `  '${id}/${style}': /* @__PURE__ */ JSON.parse(${JSON.stringify(data)}),`;
-        }).join('\n') +
-        `\n};\n`,
+      `// ${HEADER}\n${imports.join('\n')}\n// Keys are \`role/variant/style\`.\n` +
+        `export const effects: Record<string, unknown> = ${registry};\n`,
     );
   }
 

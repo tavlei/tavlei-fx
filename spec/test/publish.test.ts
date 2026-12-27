@@ -45,12 +45,37 @@ describe('publish', () => {
     expect(got.filter((p) => p.endsWith('orb.fx.json'))).toEqual([]);
     const ids = readFileSync(join(out, 'runtimes/web/src/generated/ids.ts'), 'utf8');
     expect(ids).toContain("'projectile/orb': ['realistic', 'toon'],");
-    const effectsTs = readFileSync(join(out, 'runtimes/web/src/generated/effects.ts'), 'utf8');
+    const index = readFileSync(join(out, 'runtimes/web/src/generated/effects.ts'), 'utf8');
+    expect(index).toContain("import { fx_projectile } from './by-role/projectile';");
+    const effectsTs = readFileSync(join(out, 'runtimes/web/src/generated/by-role/projectile.ts'), 'utf8');
     expect(effectsTs).toContain("'projectile/orb/realistic':");
     expect(effectsTs).toContain("'projectile/orb/toon':");
     expect(readFileSync(join(out, 'runtimes/unity/Runtime/Core/Generated/FxIds.g.cs'), 'utf8')).toContain(
       'Keys = { "projectile/orb/realistic", "projectile/orb/toon" }',
     );
+  });
+  it('keeps unrelated web modules stable and detects a changed role file', () => {
+    const src = temp('pub-roles-src');
+    const out = temp('pub-roles-out');
+    const dir = join(out, 'runtimes/web/src/generated');
+    const def = (id: string, value: number) => {
+      const row = { id, style: 'toon', value };
+      writeFileSync(join(src, id.replace('/', '-') + '.fx.json'), JSON.stringify(row));
+    };
+    def('weather/snow', 1);
+    def('impact/chip', 2);
+    publish(src, out);
+    const entry = readFileSync(join(dir, 'effects.ts'), 'utf8');
+    expect(entry).toContain('/* @__PURE__ */ Object.assign({}, fx_impact, fx_weather)');
+    const weather = join(dir, 'by-role/weather.ts');
+    const before = readFileSync(weather, 'utf8');
+    def('impact/other', 3);
+    publish(src, out);
+    expect(readFileSync(join(dir, 'effects.ts'), 'utf8')).toEqual(entry);
+    expect(readFileSync(weather, 'utf8')).toEqual(before);
+    expect(readFileSync(join(dir, 'by-role/impact.ts'), 'utf8')).toContain("'impact/other/toon':");
+    appendFileSync(weather, '// edited\n');
+    expect(checkPublished(src, out).join('\n')).toContain('by-role/weather.ts: stale');
   });
   it('refuses two files with the same id and style', () => {
     const src = temp('pub-dup');
