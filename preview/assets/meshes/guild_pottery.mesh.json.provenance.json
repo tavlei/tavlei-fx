@@ -1,0 +1,12 @@
+{
+  "asset": "guild_pottery.mesh.json",
+  "kind": "An open-front studio with shelves of clay pots, a foot wheel and a kiln",
+  "triangles": 1312,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

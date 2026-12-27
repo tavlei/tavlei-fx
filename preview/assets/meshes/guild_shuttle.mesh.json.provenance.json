@@ -1,0 +1,12 @@
+{
+  "asset": "guild_shuttle.mesh.json",
+  "kind": "A boat-shaped loom shuttle with a brass eye and a wound spool",
+  "triangles": 80,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
