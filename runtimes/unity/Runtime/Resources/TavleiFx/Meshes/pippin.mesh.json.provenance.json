@@ -1,0 +1,12 @@
+{
+  "asset": "pippin.mesh.json",
+  "kind": "Apple with a grooved skin, bent stem and a single folded leaf",
+  "triangles": 350,
+  "generator": {
+    "script": "tools/meshes/prizes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "cuirass.mesh.json",
+  "kind": "Tapered steel breastplate with raised collar, shoulder guards, belt and three faulds",
+  "triangles": 588,
+  "generator": {
+    "script": "tools/meshes/prizes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
