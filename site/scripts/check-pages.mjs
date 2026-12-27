@@ -1,0 +1,206 @@
+// Validate the generated catalog, including each game call and a downloaded
+// project in a fresh browser context. The test server is a Playwright route.
+import { chromium } from 'playwright';
+import { globSync, existsSync, readFileSync, mkdirSync, rmSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { unzipSync, strFromU8 } from 'three/addons/libs/fflate.module.js';
+import assert from 'node:assert/strict';
+import { callFor } from '../public/labels.mjs';
+
+const root = 'out/catalog',
+  prefix = '/tavlei-fx/catalog/',
+  base = 'https://catalog.invalid' + prefix;
+const text = (path) => readFileSync(join(root, path), 'utf8');
+const styles = globSync('data/*/*/*.json', { cwd: root });
+const ids = new Set(styles.map((k) => k.split('/').slice(1, 3).join('/')));
+assert.ok(ids.size > 0);
+const ts = ["import type {Fx} from '../runtimes/web/src/api';", 'declare const fx: Fx;'];
+const htmls = globSync('**/index.html', { cwd: root });
+const sitemap = text('sitemap.xml');
+let calls = 0;
+for (const page of htmls) {
+  const doc = text(page);
+  const canon = doc.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  assert.equal(canon, 'https://tavlei.github.io' + prefix + page.replace('index.html', ''));
+  const indexed = !doc.includes('content="noindex"');
+  assert.equal(sitemap.includes('<loc>' + canon + '</loc>'), indexed);
+  assert.ok(!doc.includes('data-placeholder='));
+  assert.ok(existsSync(join(root, page.replace('.html', '.md'))));
+  if (!page.startsWith('en/effects/')) continue;
+  const data = doc.match(/<script id="study" type="application\/json">([^<]*)<\/script>/)?.[1];
+  if (!data) continue;
+  const { rows } = JSON.parse(data);
+  for (const row of rows) {
+    const fx = JSON.parse(text('data/' + row.slug + '.json'));
+    assert.equal(fx.id, row.id);
+    assert.equal(fx.style, row.style);
+    assert.deepEqual(row.elements, Object.keys(fx.elements));
+    assert.ok(existsSync(join(root, 'thumbs/' + row.slug + '.png')));
+    assert.match(
+      row.source,
+      /^https:\/\/github\.com\/tavlei\/tavlei-fx\/blob\/[0-9a-f]{40}\/effects\/.+\.fx\.ts$/,
+    );
+    for (const element of row.elements) {
+      ts.push('{', callFor(row, element), ...(row.lifecycle === 'one_shot' ? [] : ['handle.stop()']), '}');
+      calls++;
+    }
+  }
+}
+assert.equal(
+  calls,
+  styles.reduce((n, name) => n + Object.keys(JSON.parse(text(name)).elements).length, 0),
+);
+const tmp = mkdtempSync(resolve('out-check-catalog-'));
+const src = join(tmp, 'snippets.ts');
+const browser = await chromium.launch({ args: ['--mute-audio', '--enable-unsafe-swiftshader'] });
+try {
+  writeFileSync(src, ts.join('\n'));
+  execFileSync(
+    'node_modules/.bin/tsc',
+    [
+      '--noEmit',
+      '--strict',
+      '--target',
+      'ES2022',
+      '--module',
+      'esnext',
+      '--moduleResolution',
+      'bundler',
+      '--skipLibCheck',
+      src,
+    ],
+    { stdio: 'inherit' },
+  );
+  console.log(
+    'Validated',
+    htmls.length,
+    'pages,',
+    ids.size,
+    'effect IDs,',
+    styles.length,
+    'styles and',
+    calls,
+    'typed calls',
+  );
+  const ctx = await browser.newContext({
+    viewport: { width: 1160, height: 822 },
+    acceptDownloads: true,
+    reducedMotion: 'reduce',
+  });
+  const p = await ctx.newPage();
+  p.setDefaultTimeout(17000);
+  const errors = [];
+  p.on('pageerror', (e) => errors.push(String(e)));
+  p.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text().slice(0, 128));
+  });
+  await p.route('**/*', (r) => {
+    const u = new URL(r.request().url()),
+      path = u.pathname.slice(prefix.length);
+    const file = join(root, path + (!path || path.endsWith('/') ? 'index.html' : ''));
+    if (!u.href.startsWith(base) || !existsSync(file) || path.includes('..')) {
+      errors.push(u.href);
+      return r.abort();
+    }
+    return r.fulfill({ path: file });
+  });
+  const go = async (path) => {
+    await p.goto(base + path, { waitUntil: 'load' });
+  };
+  const fit = async () => {
+    for (const width of [320, 375, 765, 920, 1280]) {
+      await p.setViewportSize({ width, height: 832 });
+      assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+    }
+  };
+  await go('');
+  await fit();
+  assert.equal(await p.locator('.card').count(), ids.size);
+  await p.fill('#search', 'does not exist 999');
+  await p.locator('#empty').waitFor();
+  await p.click('#reset');
+  await p.selectOption('#role', 'projectile');
+  await p.fill('#search', 'orb');
+  await p.selectOption('#style', 'realistic');
+  await p.selectOption('#element', 'lightning');
+  await p.locator('.card:visible').first().click();
+  await p.locator('#play').waitFor();
+  assert.equal(await p.inputValue('#style'), 'realistic');
+  assert.equal(await p.inputValue('#element'), 'lightning');
+  assert.match(await p.textContent('#snippet'), /projectile\/orb:lightning/);
+  await p.selectOption('#style', 'toon');
+  await p.locator('#play').waitFor();
+  await p.selectOption('#element', 'ice');
+  await p.locator('#play').waitFor();
+  assert.match(await p.textContent('#snippet'), /orb:ice/);
+  await p.click('#day');
+  assert.equal(await p.getAttribute('#day', 'aria-pressed'), 'true');
+  await p.click('#restart');
+  await p.click('#play');
+  await p.locator('#clock').evaluate((e) => {
+    e.value = 0.13;
+    e.dispatchEvent(new Event('input'));
+  });
+  assert.equal(await p.textContent('#time'), '0.13 s');
+  await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }));
+  await p.click('#copy');
+  assert.equal(await p.inputValue('#manual'), await p.textContent('#snippet'));
+  await p.click('#share');
+  assert.equal(await p.inputValue('#manual'), p.url());
+  const [download] = await Promise.all([p.waitForEvent('download'), p.click('#zip')]);
+  const pkg = unzipSync(readFileSync(await download.path()));
+  const folder = download.suggestedFilename().replace(/\.zip$/, '') + '/';
+  const unpack = (file) => strFromU8(pkg[folder + file]);
+  assert.ok(!unpack('README.md').includes('/pull/'));
+  assert.equal(
+    JSON.parse(unpack('effect.json')).defaultElement,
+    JSON.parse(text('data/projectile/orb/toon.json')).defaultElement,
+  );
+  const snap = join(tmp, 'Play.html');
+  writeFileSync(snap, unpack('Play.html'));
+  const ctx2 = await browser.newContext({ offline: true, reducedMotion: 'reduce' });
+  const local = await ctx2.newPage();
+  local.on('pageerror', (err) => errors.push(err.message));
+  await local.goto(pathToFileURL(snap).href);
+  await local.locator('#scene').waitFor();
+  assert.equal(await local.locator('#element').inputValue(), 'ice');
+  await ctx2.close();
+  await fit();
+  for (const lang of ['ru', 'zh', 'ja', 'en']) {
+    await p.selectOption('#language', prefix + lang + '/effects/projectile/orb/');
+    await p.waitForURL(base + lang + '/effects/projectile/orb/');
+    await p.locator('#play').waitFor();
+    await fit();
+  }
+  await go('en/elements/ice/');
+  assert.equal(await p.inputValue('#element'), 'ice');
+  await p.locator('.card:visible').first().click();
+  await p.locator('#play').waitFor();
+  assert.equal(await p.inputValue('#element'), 'ice');
+  await go('en/effects/vortex/black_hole/');
+  await p.locator('#play').waitFor();
+  assert.equal(await p.textContent('#play'), 'Play');
+  assert.match(await p.textContent('#snippet'), /fx.loop/);
+  const compound = styles.map((s) => JSON.parse(text(s))).find((fx) => fx.taxonomy.lifecycle === 'compound');
+  await go('en/effects/' + compound.id + '/?style=' + compound.style);
+  await p.locator('#hit').click();
+  assert.equal(await p.textContent('#play'), 'Pause');
+  await p.addInitScript(() => {
+    const orig = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type === 'webgl2' ? null : orig.call(this, type, ...args);
+    };
+  });
+  await go('en/effects/projectile/orb/');
+  await p.locator('#poster').waitFor();
+  assert.match(await p.textContent('#status'), /WebGL 2/);
+  assert.deepEqual(errors, []);
+  console.log(
+    'Search, available palettes, four languages, five widths, playback, fallback, clipboard and offline project passed.',
+  );
+} finally {
+  await browser.close();
+  rmSync(tmp, { recursive: true, force: true });
+}

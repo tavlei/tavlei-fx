@@ -2,7 +2,7 @@
 
 Cast a fireball, freeze the ground or open a black hole in three.js or Unity 6 URP. Find a spell by describing it, try it in the arena, then take the call into your game.
 
-This checkout contains 461 effect IDs across 639 FXIR files. Each file describes one style of one effect.
+[Browse the catalog](https://tavlei.github.io/tavlei-fx/catalog/) and download one effect at a time. Each ZIP includes a player that opens offline and a Vite project you can edit. This checkout contains 461 effect IDs across 639 FXIR files.
 
 [Try the effects in review](https://tavlei.github.io/tavlei-fx/preview/). Orbit a cast or scrub its timeline. Choose **Download ZIP** on any card and open `Play.html` offline. Each ZIP includes the editable three.js project, FXIR and texture files for that effect. These studies are separate from the counts above.
 

@@ -1,7 +1,6 @@
 import { HREFLANG, LANGS } from './config';
 
-const BASE = 'https://tavlei.com/fx/';
-const PREFIX = '/fx/';
+const defaultBase = 'https://tavlei.com/fx/';
 
 export function htmlFiles(files: Map<string, string>) { return [...files].filter(([k]) => k.endsWith('index.html')); }
 
@@ -12,7 +11,7 @@ export function alternatesOf(html: string): { hreflang: string; href: string }[]
 }
 
 /** Every page lists all languages plus x-default, the targets exist, and every target lists the same set. */
-export function checkHreflang(files: Map<string, string>): string[] {
+export function checkHreflang(files: Map<string, string>, BASE = defaultBase): string[] {
   const errs: string[] = [];
   const want = [...LANGS.map((l) => HREFLANG[l]), 'x-default'];
   const sets = new Map<string, string>();
@@ -37,10 +36,11 @@ export function checkHreflang(files: Map<string, string>): string[] {
 }
 
 /** Internal links (`/fx/...`) in html and md resolve to a built file. */
-export function checkLinks(files: Map<string, string>): string[] {
+export function checkLinks(files: Map<string, string>, BASE = defaultBase, destinations: string[] = []): string[] {
+  const PREFIX = new URL(BASE).pathname;
   const errs: string[] = [];
   const resolveLink = (href: string) => {
-    let rel = href.slice(PREFIX.length).split('#')[0]!;
+    let rel = href.slice(PREFIX.length).split(/[?#]/)[0]!;
     if (rel === '' || rel.endsWith('/')) rel += 'index.html';
     return rel;
   };
@@ -49,7 +49,7 @@ export function checkLinks(files: Map<string, string>): string[] {
     if (key.endsWith('.html')) for (const m of text.matchAll(/<a [^>]*href="([^"]+)"/g)) hrefs.push(m[1]!);
     if (key.endsWith('.md') && key !== 'llms.txt') for (const m of text.matchAll(/\]\(([^)]+)\)/g)) hrefs.push(m[1]!);
     for (const h of hrefs) {
-      if (/^https?:/.test(h)) { if (!h.startsWith(BASE)) errs.push(`${key}: external link ${h}`); continue; }
+      if (/^https?:/.test(h)) { if (!h.startsWith(BASE) && !destinations.some(d => h.split(/[?#]/)[0] === d || h.startsWith(d + '/'))) errs.push(`${key}: external link ${h}`); continue; }
       if (!h.startsWith(PREFIX)) { errs.push(`${key}: bad internal link ${h}`); continue; }
       let rel = resolveLink(h);
       if (rel.endsWith('index.html') && h.endsWith('.md')) rel = h.slice(PREFIX.length);
@@ -59,7 +59,7 @@ export function checkLinks(files: Map<string, string>): string[] {
   return errs;
 }
 
-export function checkSitemap(files: Map<string, string>): string[] {
+export function checkSitemap(files: Map<string, string>, BASE = defaultBase): string[] {
   const xml = files.get('sitemap.xml') ?? '';
   const urls = [...xml.matchAll(/(?:<loc>|href=")([^<"]+)/g)].map((m) => m[1]!);
   const errs = urls.filter((u) => !u.startsWith(BASE)).map((u) => `sitemap: URL outside ${BASE}: ${u}`);
@@ -69,6 +69,6 @@ export function checkSitemap(files: Map<string, string>): string[] {
   return errs;
 }
 
-export function validate(files: Map<string, string>): string[] {
-  return [...checkHreflang(files), ...checkLinks(files), ...checkSitemap(files)];
+export function validate(files: Map<string, string>, base = defaultBase, destinations: string[] = []): string[] {
+  return [...checkHreflang(files, base), ...checkLinks(files, base, destinations), ...checkSitemap(files, base)];
 }

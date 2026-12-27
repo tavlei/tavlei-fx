@@ -1,5 +1,6 @@
 // Pack only the explicit inputs requested on the command line. A passing render
 // makes a study eligible for this viewer, never for a release on its own.
+import { writeProjectKit } from './study-kit';
 import { assetsFor } from './fx-assets.mjs';
 import { buildSync } from 'esbuild';
 import { execFileSync } from 'node:child_process';
@@ -113,9 +114,7 @@ for (let i = 0; i < args.length; i += 3) {
 if (!entries.length) throw Error('No preview entries');
 writeFileSync(join(root, 'index.json'), JSON.stringify(entries));
 for (const name of ['index.html', 'viewer.css']) copy('examples/previews/' + name, name);
-copy('LICENSE', 'LICENSE.txt');
-for (const dep of ['three', 'three.quarks', 'quarks.core'])
-  copy('node_modules/' + dep + '/LICENSE', dep + '-license.txt');
+writeProjectKit(root, copy);
 buildSync({
   entryPoints: ['examples/previews/main.js'],
   outfile: join(root, 'assets/viewer.js'),
@@ -126,33 +125,4 @@ buildSync({
   legalComments: 'inline',
   alias: { '@tavlei-fx/spec': resolve('runtimes/web/src/spec-shim.ts') },
 });
-// Separate build outputs let every ZIP share the same runtime on the site.
-// Downloaders fetch the compact ESM build, an offline player, and one study.
-const kit = 'examples/previews/kit/';
-for (const name of ['index.html', 'scene.js', 'main.js']) copy(kit + name, 'kit/' + name);
-copy('node_modules/zod/LICENSE', 'zod-license.txt');
-copy('node_modules/fflate/LICENSE', 'fflate-license.txt');
-const common = {
-  target: 'es2022',
-  bundle: true,
-  minify: true,
-  legalComments: 'inline',
-  alias: { '@tavlei-fx/spec': resolve('runtimes/web/src/spec-shim.ts') },
-} as const;
-buildSync({
-  ...common,
-  entryPoints: [kit + 'runtime.js'],
-  outfile: join(root, 'kit/runtime.js'),
-  format: 'esm',
-  external: ['three', 'three.quarks', 'quarks.core'],
-});
-buildSync({
-  ...common,
-  entryPoints: [kit + 'scene.js'],
-  outfile: join(root, 'kit/player.js'),
-  format: 'iife',
-  globalName: 'TavleiStudy',
-  define: { 'import.meta.url': 'document.baseURI' },
-});
-
 console.log('Built ' + entries.length + ' studies with ' + assets.size + ' assets in ' + root);
