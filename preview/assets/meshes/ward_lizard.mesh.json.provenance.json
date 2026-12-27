@@ -1,0 +1,12 @@
+{
+  "asset": "ward_lizard.mesh.json",
+  "kind": "A frilled lizard with six orange spots and a blue-tipped coiling tail",
+  "triangles": 1628,
+  "generator": {
+    "script": "tools/meshes/guardians.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

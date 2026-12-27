@@ -1,0 +1,7291 @@
+{
+  "defaultElement": "water",
+  "duration": 2.868,
+  "elements": {
+    "water": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#332635",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#332635",
+          "t": 0.8
+        },
+        {
+          "a": 0,
+          "color": "#332635",
+          "t": 1
+        }
+      ],
+      "id": "shade",
+      "lifetime": 2.337,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.411286,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 0.983,
+          "color": "#bdffff",
+          "t": 0.18
+        },
+        {
+          "a": 0.83555,
+          "color": "#3569c7",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "id": "support",
+      "lifetime": 2.337,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.368,
+        "mode": "horizontal",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/scribe_circle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.874,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.167
+        ],
+        [
+          0.164,
+          1
+        ],
+        [
+          0.795,
+          0.937
+        ],
+        [
+          1,
+          0.841
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.036
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shade_cloud_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shade_cloud",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        25.83,
+        -7.2
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#383149",
+          "t": 0
+        },
+        {
+          "a": 0.691,
+          "color": "#383149",
+          "t": 0.137
+        },
+        {
+          "a": 0.6702699999999999,
+          "color": "#383149",
+          "t": 0.732
+        },
+        {
+          "a": 0,
+          "color": "#383149",
+          "t": 1
+        }
+      ],
+      "id": "shade_cloud",
+      "lifetime": 2.1029999999999998,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/scribe_halo.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.5923480000000003,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.62
+        ],
+        [
+          0.23,
+          0.97
+        ],
+        [
+          0.72,
+          1
+        ],
+        [
+          1,
+          1.14
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.41519999999999996
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "opening_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "opening",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        6.54,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 36,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 0.983,
+          "color": "#bdffff",
+          "t": 0.18
+        },
+        {
+          "a": 0.83555,
+          "color": "#3569c7",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 1.2,
+      "id": "opening",
+      "lifetime": [
+        0.244,
+        0.528
+      ],
+      "loop": false,
+      "maxParticles": 38,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.279
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.661,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.21,
+        "type": "sphere"
+      },
+      "size": [
+        0.061,
+        0.126
+      ],
+      "space": "world",
+      "speed": [
+        0.049,
+        0.627
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        0.93,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "soul_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "soul",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        14.49,
+        -4.92
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 0.775,
+          "color": "#bdffff",
+          "t": 0.18
+        },
+        {
+          "a": 0.65875,
+          "color": "#3569c7",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "id": "soul",
+      "lifetime": 0.931,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.439,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.94,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -0.825036,
+        17.650284000000003,
+        4.917752999999999
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.331,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.331,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_0",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        14,
+        38.8530502,
+        4
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.152677,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.6500707,
+        1.5484947,
+        -0.0555077
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.678167,
+        20.032137,
+        4.889055
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.691,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.691,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_1",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        13.465559,
+        42.5317081,
+        3.9318924
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.4455029,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.5938795,
+        1.4302691,
+        -0.1646328
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        4.12422,
+        22.291254,
+        4.693866
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_2",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        11.9030399,
+        46.600905,
+        3.7298889
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.7383288,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.4834107,
+        1.2028443,
+        -0.2681516
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.4298280000000005,
+        24.25515,
+        4.338831
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_3",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        9.431739,
+        50.9220692,
+        3.4008685
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.0311546,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.3224261,
+        0.8835839,
+        -0.3625388
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.516475,
+        25.773885,
+        3.8360430000000005
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_4",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        6.240337,
+        55.3480487,
+        2.9560357
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.1164078,
+        0.496863,
+        -0.4445802
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        10.313106000000001,
+        26.731509,
+        3.202623
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_5",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        2.5724932,
+        59.7281219,
+        2.4105385
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.8723717,
+        0.0722073,
+        -0.5114819
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        11.758536,
+        27.054903,
+        2.460144
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_6",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -1.291757,
+        63.9131309,
+        1.7829534
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.5986279,
+        -0.3579614,
+        -0.5609657
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_7_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        12.803541000000001,
+        26.71938,
+        1.633884
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_7",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -5.0573833,
+        67.76056,
+        1.094652
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.3044986,
+        -0.7608002,
+        -0.5913465
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_8_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        13.412538,
+        25.750556999999997,
+        0.751986
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_8",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -8.4368849,
+        71.1393898,
+        0.3690734
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -1.1055529,
+        -0.6015897
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_9_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        13.564788,
+        24.222402,
+        -0.15552000000000002
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_9",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -11.1722412,
+        73.9345582,
+        -0.3690734
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.3044986,
+        -1.365898,
+        -0.5913465
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_10_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        13.255104,
+        22.251585,
+        -1.057728
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_10",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -13.0546112,
+        76.0508792,
+        -1.094652
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.5986279,
+        -1.5219586,
+        -0.5609657
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_11_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        12.494034000000001,
+        19.988577,
+        -1.923921
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_11",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -13.9402785,
+        77.4162839,
+        -1.7829534
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.8723717,
+        -1.5618196,
+        -0.5114819
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_12_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        11.307495,
+        17.606157,
+        -2.724594
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_12",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -13.7616234,
+        77.9842751,
+        -2.4105385
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.1164078,
+        -1.4824376,
+        -0.4445802
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_13_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        9.735894,
+        15.286218,
+        -3.4324830000000004
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_13",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -12.5322861,
+        77.7355106,
+        -2.9560357
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.3224261,
+        -1.2898735,
+        -0.3625388
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_14_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        7.832748,
+        13.205886,
+        -4.023486
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_14",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -10.3461248,
+        76.6784618,
+        -3.4008685
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.4834107,
+        -0.9988292,
+        -0.2681516
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_15_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        5.662866,
+        11.52399,
+        -4.477473
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_15",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -7.3700503,
+        74.8491252,
+        -3.7298889
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.5938795,
+        -0.6315256,
+        -0.1646328
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_16_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        3.300141,
+        10.368941999999999,
+        -4.7789850000000005
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_16",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -3.8312819,
+        72.3097966,
+        -3.9318924
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.6500707,
+        -0.2160058,
+        -0.0555077
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_17_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.825036,
+        9.828927,
+        -4.917752999999999
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_17",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        69.1469498,
+        -4
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.6500707,
+        0.2160058,
+        0.0555077
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_18_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_18",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -1.678167,
+        9.945177000000001,
+        -4.889055
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_18",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        3.8312819,
+        65.4682919,
+        -3.9318924
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.5938795,
+        0.6315256,
+        0.1646328
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_19_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_19",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -4.12422,
+        10.708812,
+        -4.693866
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_19",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        7.3700503,
+        61.399095,
+        -3.7298889
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.4834107,
+        0.9988292,
+        0.2681516
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_20_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_20",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -6.4298280000000005,
+        12.061533,
+        -4.338831
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_20",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        10.3461248,
+        57.0779308,
+        -3.4008685
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.3224261,
+        1.2898735,
+        0.3625388
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_21_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_21",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -8.516475,
+        13.900062,
+        -3.8360430000000005
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_21",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        12.5322861,
+        52.6519513,
+        -2.9560357
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.1164078,
+        1.4824376,
+        0.4445802
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_22_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_22",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -10.313106000000001,
+        16.084028999999997,
+        -3.202623
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_22",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        13.7616234,
+        48.2718781,
+        -2.4105385
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.8723717,
+        1.5618196,
+        0.5114819
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_23_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_23",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -11.758536,
+        18.446688,
+        -2.460144
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_23",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        13.9402785,
+        44.0868691,
+        -1.7829534
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.5986279,
+        1.5219586,
+        0.5609657
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_24_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_24",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -12.803541000000001,
+        20.807655,
+        -1.633884
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_24",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        13.0546112,
+        40.23944,
+        -1.094652
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.3044986,
+        1.365898,
+        0.5913465
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_25_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_25",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -13.412538,
+        22.986675,
+        -0.751986
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_25",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        11.1722412,
+        36.8606102,
+        -0.3690734
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        1.1055529,
+        0.6015897
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_26_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_26",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -13.564788,
+        24.81738,
+        0.15552000000000002
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_26",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        8.4368849,
+        34.0654418,
+        0.3690734
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.3044986,
+        0.7608002,
+        0.5913465
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_27_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_27",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -13.255104,
+        26.16,
+        1.057728
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_27",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        5.0573833,
+        31.9491208,
+        1.094652
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.5986279,
+        0.3579614,
+        0.5609657
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_28_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_28",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -12.494034000000001,
+        26.912028,
+        1.923921
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_28",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        1.291757,
+        30.5837161,
+        1.7829534
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.8723717,
+        -0.0722073,
+        0.5114819
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_29_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_29",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -11.307495,
+        27.016044,
+        2.724594
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_29",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -2.5724932,
+        30.0157249,
+        2.4105385
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.1164078,
+        -0.496863,
+        0.4445802
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_30_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_30",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -9.735894,
+        26.464109999999998,
+        3.4324830000000004
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.8,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.8,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_30",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -6.240337,
+        30.2644894,
+        2.9560357
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.3224261,
+        -0.8835839,
+        0.3625388
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_31_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_31",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -7.832748,
+        25.298364,
+        4.023486
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.6,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.6,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_31",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -9.431739,
+        31.3215382,
+        3.4008685
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.4834107,
+        -1.2028443,
+        0.2681516
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_32_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_32",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.662866,
+        23.60781,
+        4.477473
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.4,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.4,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_32",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -11.9030399,
+        33.1508748,
+        3.7298889
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.5938795,
+        -1.4302691,
+        0.1646328
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_33_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_33",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -3.300141,
+        21.521520000000002,
+        4.7789850000000005
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.2,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.2,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_33",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.149,
+        "mesh": {
+          "file": "meshes/ward_orca.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        -13.465559,
+        35.6902034,
+        3.9318924
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.283,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.6500707,
+        -1.5484947,
+        0.0555077
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_ring_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_ring",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "id": "first_ring",
+      "lifetime": 0.811,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.493,
+        "mode": "horizontal",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/sign_range.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.992,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.07
+        ],
+        [
+          0.56,
+          0.863
+        ],
+        [
+          1,
+          1.187
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 6.8282384,
+      "id": "first_0",
+      "lifetime": 0.422,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.0472,
+        1.3546517,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 7.9594913,
+      "id": "first_1",
+      "lifetime": 0.486,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.4846674,
+        1.8822866,
+        0.9541378
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 8.4099174,
+      "id": "first_2",
+      "lifetime": 0.55,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.6644044,
+        2.2152273,
+        1.4548427
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 3.2254984,
+      "id": "first_3",
+      "lifetime": 0.614,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.2023243,
+        0.907862,
+        1.4071961
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 10.5568159,
+      "id": "first_4",
+      "lifetime": 0.422,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.3406309,
+        2.1625101,
+        1.5471705
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 10.7707158,
+      "id": "first_5",
+      "lifetime": 0.486,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.6933397,
+        2.5850927,
+        0.4972094
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 4.0198347,
+      "id": "first_6",
+      "lifetime": 0.55,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.5345891,
+        1.0079545,
+        -0.450596
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_7_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 4.9867903,
+      "id": "first_7",
+      "lifetime": 0.614,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.9309937,
+        1.450927,
+        -1.074424
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_8_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 14.2853934,
+      "id": "first_8",
+      "lifetime": 0.422,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.2913469,
+        2.9703686,
+        -2.0263625
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_9_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 5.1482667,
+      "id": "first_9",
+      "lifetime": 0.486,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.7331359,
+        1.1794805,
+        -1.6053436
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.063
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "first_10_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "first_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.97,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 6.214876,
+      "id": "first_10",
+      "lifetime": 0.55,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.3454799,
+        1.6115909,
+        -0.8646874
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_ring_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_ring",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "id": "foam_ring",
+      "lifetime": 0.811,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.493,
+        "mode": "horizontal",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/sign_range.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.992,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.07
+        ],
+        [
+          0.56,
+          0.863
+        ],
+        [
+          1,
+          1.187
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 6.8282384,
+      "id": "foam_0",
+      "lifetime": 0.422,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.0472,
+        1.4938517,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 7.9594913,
+      "id": "foam_1",
+      "lifetime": 0.486,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.4846674,
+        2.0022866,
+        0.9541378
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 8.4099174,
+      "id": "foam_2",
+      "lifetime": 0.55,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.6644044,
+        2.3239773,
+        1.4548427
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 3.2254984,
+      "id": "foam_3",
+      "lifetime": 0.614,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.2023243,
+        1.0045287,
+        1.4071961
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 10.5568159,
+      "id": "foam_4",
+      "lifetime": 0.422,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.3406309,
+        2.3017101,
+        1.5471705
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 10.7707158,
+      "id": "foam_5",
+      "lifetime": 0.486,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.6933397,
+        2.7050927,
+        0.4972094
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 4.0198347,
+      "id": "foam_6",
+      "lifetime": 0.55,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.5345891,
+        1.1167045,
+        -0.450596
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_7_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 4.9867903,
+      "id": "foam_7",
+      "lifetime": 0.614,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.9309937,
+        1.5475937,
+        -1.074424
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_8_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 14.2853934,
+      "id": "foam_8",
+      "lifetime": 0.422,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.2913469,
+        3.1095686,
+        -2.0263625
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_9_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 5.1482667,
+      "id": "foam_9",
+      "lifetime": 0.486,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.7331359,
+        1.2994805,
+        -1.6053436
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.911
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foam_10_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foam_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.91,
+        1.23,
+        4.890000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#3569c7",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "gravity": 6.214876,
+      "id": "foam_10",
+      "lifetime": 0.55,
+      "loop": false,
+      "maxParticles": 5,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.086,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.057,
+        "type": "sphere"
+      },
+      "size": 0.05,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.3454799,
+        1.7203409,
+        -0.8646874
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.067
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "dust_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "dust_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        9.81,
+        -3.4800000000000004
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 13,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#3569c7",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "id": "dust_0",
+      "lifetime": [
+        0.447,
+        0.956
+      ],
+      "loop": false,
+      "maxParticles": 15,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.187
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.273,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/season_pearl.png"
+        }
+      },
+      "rotation": [
+        -87,
+        71
+      ],
+      "shape": {
+        "radius": 0.443,
+        "type": "sphere"
+      },
+      "size": [
+        0.062,
+        0.241
+      ],
+      "space": "world",
+      "speed": [
+        0.241,
+        0.631
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0.027,
+        0.684,
+        0.036
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.738
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "dust_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "dust_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        18.000000000000004,
+        -3.4800000000000004
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 13,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#3569c7",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "id": "dust_1",
+      "lifetime": [
+        0.447,
+        0.956
+      ],
+      "loop": false,
+      "maxParticles": 15,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.187
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.273,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/season_pearl.png"
+        }
+      },
+      "rotation": [
+        -87,
+        71
+      ],
+      "shape": {
+        "radius": 0.443,
+        "type": "sphere"
+      },
+      "size": [
+        0.062,
+        0.241
+      ],
+      "space": "world",
+      "speed": [
+        0.241,
+        0.631
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0.027,
+        0.684,
+        0.036
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.144
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "dust_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "dust_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        26.19,
+        -3.4800000000000004
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 13,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#bdffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdffff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#3569c7",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#3569c7",
+          "t": 1
+        }
+      ],
+      "id": "dust_2",
+      "lifetime": [
+        0.447,
+        0.956
+      ],
+      "loop": false,
+      "maxParticles": 15,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.187
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.273,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/season_pearl.png"
+        }
+      },
+      "rotation": [
+        -87,
+        71
+      ],
+      "shape": {
+        "radius": 0.443,
+        "type": "sphere"
+      },
+      "size": [
+        0.062,
+        0.241
+      ],
+      "space": "world",
+      "speed": [
+        0.241,
+        0.631
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0.027,
+        0.684,
+        0.036
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "summon/orca_calf",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.6,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 2.317,
+      "name": "release",
+      "start": 0.6
+    },
+    {
+      "end": 2.868,
+      "name": "dissipation",
+      "start": 2.317
+    }
+  ],
+  "seed": 107,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "summon"
+  }
+}
