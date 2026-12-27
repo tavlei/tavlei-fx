@@ -3910,3 +3910,147 @@ aliases:
     variant: impact/comet_tail
     element: fire
     unverified: true
+  - terms:
+      en: ["celestial knot"]
+      ru: ["небесный узел"]
+    variant: cast/celestial_knot
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["votive flame"]
+      ru: ["обетное пламя"]
+    variant: cast/votive_flame
+    element: fire
+    unverified: true
+  - terms:
+      en: ["prayer beads"]
+      ru: ["чётки"]
+    variant: cast/prayer_beads
+    element: holy
+    unverified: true
+  - terms:
+      en: ["armillary"]
+      ru: ["небесная сфера"]
+    variant: cast/armillary
+    element: tech
+    unverified: true
+  - terms:
+      en: ["drift shell"]
+      ru: ["раковина прибоя"]
+    variant: cast/drift_shell
+    element: water
+    unverified: true
+  - terms:
+      en: ["crystal harp"]
+      ru: ["хрустальная арфа"]
+    variant: cast/crystal_harp
+    element: ice
+    unverified: true
+  - terms:
+      en: ["wolf howl"]
+      ru: ["волчий вой"]
+    variant: cast/wolf_howl
+    element: sound
+    unverified: true
+  - terms:
+      en: ["ember wreath"]
+      ru: ["венок из искр"]
+    variant: cast/ember_wreath
+    element: lava
+    unverified: true
+  - terms:
+      en: ["dusk butterfly"]
+      ru: ["сумеречная бабочка"]
+    variant: cast/dusk_butterfly
+    element: dark
+    unverified: true
+  - terms:
+      en: ["ivy braid"]
+      ru: ["коса плюща"]
+    variant: cast/ivy_braid
+    element: nature
+    unverified: true
+  - terms:
+      en: ["rose window"]
+      ru: ["витражная роза"]
+    variant: cast/rose_window
+    element: holy
+    unverified: true
+  - terms:
+      en: ["spire gate"]
+      ru: ["звёздный портал"]
+    variant: cast/spire_gate
+    element: void
+    unverified: true
+  - terms:
+      en: ["swept comet"]
+      ru: ["небесная праща"]
+    variant: cast/swept_comet
+    element: fire
+    unverified: true
+  - terms:
+      en: ["spiral vane"]
+      ru: ["винтовая лопасть"]
+    variant: cast/spiral_vane
+    element: wind
+    unverified: true
+  - terms:
+      en: ["kings clasp"]
+      ru: ["королевская застёжка"]
+    variant: cast/kings_clasp
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["ion cage"]
+      ru: ["ионная клетка"]
+    variant: cast/ion_cage
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["lotus lantern"]
+      ru: ["светильник лотоса"]
+    variant: cast/lotus_lantern
+    element: nature
+    unverified: true
+  - terms:
+      en: ["lunar cup"]
+      ru: ["лунная чаша"]
+    variant: cast/lunar_cup
+    element: water
+    unverified: true
+  - terms:
+      en: ["twin heart"]
+      ru: ["двойное сердце"]
+    variant: cast/twin_heart
+    element: blood
+    unverified: true
+  - terms:
+      en: ["reef fan"]
+      ru: ["веер коралла"]
+    variant: cast/reef_fan
+    element: poison
+    unverified: true
+  - terms:
+      en: ["atlas rings"]
+      ru: ["кольца атласа"]
+    variant: cast/atlas_rings
+    element: earth
+    unverified: true
+  - terms:
+      en: ["wind chime"]
+      ru: ["перезвон ветра"]
+    variant: cast/wind_chime
+    element: sound
+    unverified: true
+  - terms:
+      en: ["solar script"]
+      ru: ["солнечная вязь"]
+    variant: cast/solar_script
+    element: holy
+    unverified: true
+  - terms:
+      en: ["tesseract"]
+      ru: ["проекция куба"]
+    variant: cast/tesseract
+    element: tech
+    unverified: true

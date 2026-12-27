@@ -302,8 +302,57 @@ values:
     lifecycle: one_shot
     phases: [anticipation]
     anatomy: [anticipation, glow, sparks, ring, light]
-    variants: [charge, channel, precast, hand_flash, ground_gather, overhead_orb, whirl, weapon_charge, tome, staff_tip, invoke, rune_draw, instant]
+    variants: [charge, channel, precast, hand_flash, ground_gather, overhead_orb, whirl, weapon_charge, tome, staff_tip, invoke, rune_draw, instant, celestial_knot, votive_flame, prayer_beads, armillary, drift_shell, crystal_harp, wolf_howl, ember_wreath, dusk_butterfly, ivy_braid, rose_window, spire_gate, swept_comet, spiral_vane, kings_clasp, ion_cage, lotus_lantern, lunar_cup, twin_heart, reef_fan, atlas_rings, wind_chime, solar_script, tesseract]
+    variant_specs:
+      tesseract: [realistic, tech, basic]
+      solar_script: [realistic, holy, basic]
+      wind_chime: [realistic, sound, basic]
+      atlas_rings: [realistic, earth, basic]
+      reef_fan: [realistic, poison, basic]
+      twin_heart: [realistic, blood, basic]
+      lunar_cup: [realistic, water, basic]
+      lotus_lantern: [realistic, nature, basic]
+      ion_cage: [realistic, lightning, basic]
+      kings_clasp: [realistic, crystal, basic]
+      spiral_vane: [realistic, wind, basic]
+      swept_comet: [realistic, fire, basic]
+      spire_gate: [realistic, void, basic]
+      rose_window: [realistic, holy, basic]
+      ivy_braid: [realistic, nature, basic]
+      dusk_butterfly: [realistic, dark, basic]
+      ember_wreath: [realistic, lava, basic]
+      wolf_howl: [realistic, sound, basic]
+      crystal_harp: [realistic, ice, basic]
+      drift_shell: [realistic, water, basic]
+      armillary: [realistic, tech, basic]
+      prayer_beads: [realistic, holy, basic]
+      votive_flame: [realistic, fire, basic]
+      celestial_knot: [realistic, arcane, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      tesseract: "Eight angular corners fold across the image of a smaller cube."
+      solar_script: "A chain of bright interlocked loops forms a line of gold script."
+      wind_chime: "Six bowed chimes grow longer towards the middle of the arch."
+      atlas_rings: "A pair of lifted loops pass through a luminous equator."
+      reef_fan: "Nine fine coral tines extend from the same quiet fan of green light."
+      twin_heart: "An ember follows the cleft of a heart, leaving light along its two lobes."
+      lunar_cup: "A low blue crescent cups a rising wave of moonlight."
+      lotus_lantern: "A luminous lotus bowl gathers a constellation of tiny floating seeds."
+      ion_cage: "Three banks of crossed rays charge the centre of an ion cage."
+      kings_clasp: "A sharp eight-point crystal clasp cinches around a pearl of light."
+      spiral_vane: "A curving four-blade vane winds around its hub as the air thickens."
+      swept_comet: "A long loop climbs through a tight turn before coiling into a small slingshot."
+      spire_gate: "A near circle rolls across two distant spires in a twisted gateway."
+      rose_window: "Five overlapping petals converge on a small chapel light."
+      ivy_braid: "Opposed coils of ivy cross as they climb, drawing sap towards the caster."
+      dusk_butterfly: "A pair of unequal shadow wings flare around a descending thread."
+      ember_wreath: "A six-pointed hot wreath forms in a tilted plane with a twisted wire inside."
+      wolf_howl: "A throat pulse grows into a wave and folds back into a single note."
+      crystal_harp: "A curving frame threads six angled harp strings in alternating directions."
+      drift_shell: "A shell opens in a broad logarithmic spiral with a high inner ridge."
+      armillary: "An orbital scriber crosses the meridian three times as it maps a holographic globe."
+      prayer_beads: "Twelve loops make a shining crown of prayer beads."
+      votive_flame: "A swept flame closes at a pointed tip and drops embers into the palm."
+      celestial_knot: "A woven trefoil closes around a seed of magic before it flares."
       ground_gather: "dust and small stones lift off the ground around the caster and hover before a heavy skill"
       overhead_orb: "energy ball forms above the raised hands, growing and pulsing until release"
       whirl: "spiral streams wind inward around the caster and tighten into the hands"
