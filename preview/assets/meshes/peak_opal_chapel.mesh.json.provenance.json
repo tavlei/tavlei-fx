@@ -1,0 +1,12 @@
+{
+  "asset": "peak_opal_chapel.mesh.json",
+  "kind": "A crystal nave opens its front iris in a slow pendulum swing.",
+  "triangles": 1656,
+  "generator": {
+    "script": "tools/meshes/highlands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

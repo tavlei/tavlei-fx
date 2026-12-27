@@ -1,0 +1,12 @@
+{
+  "asset": "peak_silver_nest.mesh.json",
+  "kind": "A hatching egg peeks above a crown of sloping silver beams.",
+  "triangles": 1036,
+  "generator": {
+    "script": "tools/meshes/highlands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

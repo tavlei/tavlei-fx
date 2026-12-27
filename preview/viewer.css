@@ -339,7 +339,7 @@ aside {
   max-height: calc(100svh - 64px);
   position: sticky;
   top: 0;
-  scroll-padding-top: 133px;
+  scroll-padding-top: 155px;
   scrollbar-color: #56576a transparent;
 }
 .tools {
@@ -357,7 +357,16 @@ h2 {
   font-size: 21px;
   letter-spacing: -0.032em;
 }
+#language {
+  padding: 2px 9px;
+  min-height: 33px;
+  letter-spacing: .04em;
+  font-size: 13px;
+  color: var(--accent);
+}
+.index { flex-wrap: wrap; }
 #count {
+  margin-left: auto;
   font-size: 14px;
   color: var(--muted);
 }
