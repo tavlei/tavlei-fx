@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_fan_peacock.mesh.json",
+  "kind": "An enamel peacock presents a sweeping fan with seven jewel-tipped feathers.",
+  "triangles": 1286,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

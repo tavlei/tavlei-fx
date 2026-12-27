@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_sky_tadpole.mesh.json",
+  "kind": "A tadpole flies under a seed pod rotor with three spinning leaves.",
+  "triangles": 1014,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

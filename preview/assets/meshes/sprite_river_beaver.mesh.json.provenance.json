@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_river_beaver.mesh.json",
+  "kind": "A river builder balancing a log swings its broad flat tail.",
+  "triangles": 1792,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
