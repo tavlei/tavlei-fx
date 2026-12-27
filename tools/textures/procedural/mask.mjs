@@ -3,6 +3,7 @@
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { relative, sep } from 'node:path';
 const { PNG } = createRequire(new URL('../../render/package.json', import.meta.url))('pngjs');
 export const clamp = (x) => Math.min(1, Math.max(0, x));
 export function smooth(a, b, x) {
@@ -48,7 +49,9 @@ export function segment(x, y, a, b, c, d) {
 }
 /** Coordinate range per cell is -1..1; a row-major index selects the frame. */
 export function generator(moduleUrl) {
-  const script = fileURLToPath(moduleUrl).split('/tools/textures/').at(-1);
+  const root = fileURLToPath(new URL('../../../', import.meta.url));
+  const script = relative(root, fileURLToPath(moduleUrl)).split(sep).join('/');
+  if (!/^tools\/[a-zA-Z0-9_/-]+\.mjs$/.test(script)) throw Error('Expected a generator under tools/');
   const directory = new URL('../../../textures/procedural/', import.meta.url);
   const check = process.argv.includes('--check');
   if (!check) mkdirSync(directory, { recursive: true });
@@ -98,7 +101,7 @@ export function generator(moduleUrl) {
           asset,
           kind: description,
           generator: {
-            script: 'tools/textures/' + script,
+            script,
             tool: 'Original procedural shading in Node.js with pngjs. No source images.',
           },
           output_licence: 'CC0-1.0',

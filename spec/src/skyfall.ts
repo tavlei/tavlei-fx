@@ -4,9 +4,20 @@ import type { Emitter, Gradient, Vec3 } from './fxir';
 import { reachSteps } from './bands';
 import { part, at, stable, sprite, gradient, flat, fade, streak, sphere } from './layers';
 
-type Model = 'smith_anvil' | 'watch_blade' | 'fletched_arrow' | 'basalt' | 'sleet' | 'shell' | 'spur';
+type Model =
+  | 'smith_anvil'
+  | 'watch_blade'
+  | 'fletched_arrow'
+  | 'basalt'
+  | 'sleet'
+  | 'shell'
+  | 'spur'
+  | 'codex'
+  | 'folio'
+  | 'crozier';
 
 export function prop(model: Model, order = 1, intensity = 1.14): Emitter['render'] {
+  const paper = model === 'codex' || model === 'folio';
   const stone = model === 'basalt' || model === 'sleet';
   return {
     mode: 'mesh',
@@ -15,7 +26,7 @@ export function prop(model: Model, order = 1, intensity = 1.14): Emitter['render
     order,
     blend: 'alpha',
     intensity,
-    texture: sprite(stone ? 'forge_stone' : 'forge_grain'),
+    texture: sprite(paper ? 'scribe_folio' : stone ? 'forge_stone' : 'forge_grain'),
   };
 }
 

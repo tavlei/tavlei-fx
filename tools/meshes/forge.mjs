@@ -1,4 +1,4 @@
-// Procedural props for the impact studies. Rebuild with
+// Procedural props for the impact and casting studies. Rebuild with
 // node tools/meshes/forge.mjs [--check]. Units are metres, Y up.
 // A face's U coordinate is baked illumination. V selects a material band and carries its surface grain. Normals and winding stay consistent across engines.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -148,6 +148,186 @@ mask(
   { side: 128 },
 );
 const alongX = ([x, y, z]) => [y, -x, z];
+
+// The binder is the origin for the turning leaf as well. Fore edges are
+// thicker than the gutter. Each leaf can turn around its own Z axis.
+mask(
+  'scribe_folio',
+  'Linen paper, oxblood binding, gold leaf and sepia ink',
+  (x, y) => {
+    const fiber = turbulence(12 * x, 59 * y);
+    return [1, clamp(0.18 + 0.74 * (x + 1) * 0.5 + 0.19 * (fiber - 0.5) + 0.1 * (noise(73 * x, 27 * y) - 0.5))];
+  },
+  {
+    side: 128,
+    palette: (l, u, v) => {
+      const glint = 0.22 * bell((u - 0.77) * 19);
+      return [
+        [l * 1.17 + 0.096, l * 1.09 + 0.074, l * 0.79 + 0.064],
+        [l * 0.57 + 0.071, l * 0.114 + 0.026, l * 0.089 + 0.042],
+        [l * 1.24 + glint, l * 0.78 + glint, l * 0.27 + glint],
+        [l * 0.18, l * 0.101, l * 0.08],
+      ][Math.floor(v * 4)];
+    },
+  },
+);
+
+function folio({ material, bevel, lathe }, leaf) {
+  const thickness = leaf ? 0.008 : 0.073;
+  for (const side of leaf ? [1] : [-1, 1]) {
+    const page = ([x, y, z]) => [
+      x,
+      y + (leaf ? 0.013 : 0.125) * Math.abs(x) + 0.024 * Math.sin(Math.abs(x) * 4.56),
+      z,
+    ];
+    if (!leaf) {
+      material(1);
+      bevel(
+        [
+          [-0.173, 0.388, 0.492, 0.023, side * 0.385],
+          [-0.147, 0.397, 0.5, 0.018, side * 0.385],
+          [-0.119, 0.39, 0.493, 0.015, side * 0.385],
+        ],
+        0.96,
+        page,
+      );
+      material(2);
+      for (const edge of [-1, 1])
+        bevel(
+          [
+            [-0.167, 0.077, 0.073, 0.012, side * 0.704],
+            [-0.11, 0.075, 0.072, 0.011, side * 0.704],
+          ],
+          1.4,
+          (p) => page(add(p, [0, 0, edge * 0.423])),
+        );
+      material(0);
+      for (const y of [-0.12, -0.09])
+        bevel(
+          [
+            [y, 0.365, 0.471, 0.014, side * 0.375],
+            [y + 0.025, 0.362, 0.469, 0.012, side * 0.375],
+          ],
+          0.82,
+          page,
+        );
+    }
+    material(0);
+    bevel(
+      [
+        [-thickness, 0.359, 0.464, 0.018, side * 0.37],
+        [0, 0.362, 0.468, 0.015, side * 0.37],
+      ],
+      1.06,
+      page,
+    );
+    // Two rules and a broken column of horizontal strokes on each page.
+    const rule = (x, z, w, d) =>
+      bevel(
+        [
+          [0.003, w, d, 0.001, side * x],
+          [0.006, w, d, 0.001, side * x],
+        ],
+        0.94,
+        (p) => page(add(p, [0, 0, z])),
+      );
+    material(2);
+    rule(0.641, 0, 0.008, 0.397);
+    rule(0.372, -0.385, 0.263, 0.008);
+    material(3);
+    for (let i = 0; i < 8; i++) rule(0.347 + (i % 2) * 0.024, -0.282 + 0.085 * i, 0.238 - (i % 3) * 0.045, 0.011);
+  }
+  if (!leaf) {
+    material(1);
+    lathe(
+      [
+        [-0.512, 0.046],
+        [-0.49, 0.073],
+        [0.49, 0.073],
+        [0.512, 0.046],
+      ],
+      8,
+      1,
+      (p) => [p[0], -p[2] - 0.112, p[1]],
+    );
+    material(2);
+    bevel(
+      [
+        [-0.013, 0.026, 0.19, 0.003, 0.232],
+        [0.008, 0.026, 0.19, 0.003, 0.235],
+      ],
+      1.1,
+      (p) => add(p, [0, 0.05, 0.397]),
+    );
+  }
+}
+model('codex', 'Bound open volume with gutter, gilt corners, rules, script and ribbon', (kit) =>
+  folio(kit, false),
+);
+model('folio', 'Loose page with a hinge at the binding', (kit) => folio(kit, true));
+
+model(
+  'crozier',
+  'Dark shaft, brass bindings, moon fork and a suspended cut crystal',
+  ({ material, lathe, bevel }) => {
+    material(2);
+    lathe(
+      [
+        [0, 0.027],
+        [0.051, 0.056],
+        [0.69, 0.035],
+        [1.24, 0.051],
+        [1.37, 0.063],
+      ],
+      9,
+      0.69,
+    );
+    material(1);
+    for (const y of [0.05, 0.54, 0.59, 1.12, 1.18])
+      lathe(
+        [
+          [y, 0.059],
+          [y + 0.021, 0.065],
+          [y + 0.035, 0.055],
+        ],
+        9,
+        1.09,
+      );
+    lathe(
+      [
+        [1.25, 0.052],
+        [1.32, 0.123],
+        [1.38, 0.13],
+        [1.42, 0.057],
+      ],
+      9,
+      1.3,
+    );
+    for (const side of [-1, 1]) {
+      bevel(
+        [
+          [1.29, 0.022, 0.041, 0.009, side * 0.052],
+          [1.377, 0.072, 0.054, 0.02, side * 0.151],
+          [1.598, 0.041, 0.051, 0.013, side * 0.256],
+          [1.791, 0.016, 0.029, 0.006, side * 0.218],
+          [1.876, 0.005, 0.01, 0.003, side * 0.167],
+        ],
+        1.21,
+      );
+    }
+    material(0);
+    lathe(
+      [
+        [1.453, 0.004],
+        [1.67, 0.129],
+        [1.738, 0.119],
+        [1.976, 0.003],
+      ],
+      6,
+      1.4,
+    );
+  },
+);
 
 model(
   'smith_anvil',

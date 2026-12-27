@@ -2,7 +2,7 @@
   "asset": "forge_stone.png",
   "kind": "Rough shaded slate with a vein of quartz for faceted rocks",
   "generator": {
-    "script": "tools/textures//Users/aboriskin/Projects/tavlei-fx/.claude/worktrees/fx-realism/tools/meshes/forge.mjs",
+    "script": "tools/meshes/forge.mjs",
     "tool": "Original procedural shading in Node.js with pngjs. No source images."
   },
   "output_licence": "CC0-1.0",
