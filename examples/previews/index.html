@@ -33,6 +33,12 @@
           <canvas id="scene" aria-label="3D particle effect. Drag to orbit."></canvas>
           <img alt="Animated WebGL reference" id="recording" hidden />
           <div class="top" id="view-controls" hidden>
+            <select id="setting" aria-label="Preview scene" title="Preview scene">
+              <option value="">Studio</option>
+              <option value="harbor">Harbor</option>
+              <option value="mage">Mage</option>
+              <option value="duel">Duel</option>
+            </select>
             <button id="camera" type="button">Reset view</button>
             <button id="day" type="button" aria-pressed="false">Light background</button>
           </div>

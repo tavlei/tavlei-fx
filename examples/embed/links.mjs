@@ -1,6 +1,7 @@
 // One URL format for the hosted catalog, downloads and the studies under review.
 // Never derive a request path from a raw query value.
 const slugPattern = /^[a-z0-9_]+\/[a-z0-9_]+\/[a-z0-9_]+$/;
+export const sceneName = (name) => (['harbor', 'mage', 'duel'].includes(name) ? name : '');
 export function parseSelection(params) {
   const slug = params.get('fx');
   const palette = params.get('element');
@@ -15,9 +16,23 @@ export function parseSelection(params) {
   const locale = ['en', 'ru', 'zh', 'ja'].includes(params.get('lang')) ? params.get('lang') : 'en';
   const target = new URLSearchParams(review ? { fx: slug } : { style });
   if (palette) target.set('element', palette);
+  const stage = sceneName(params.get('stage'));
+  if (stage) target.set('stage', stage);
   const ref = review ? '../preview/' : '../catalog/' + locale + '/effects/' + role + '/' + variant + '/';
   const directory = review ? '../preview/' : '../catalog/';
-  return { slug, palette, review, light, still, clear, locale, name, directory, target: ref + '?' + target };
+  return {
+    slug,
+    palette,
+    review,
+    stage,
+    light,
+    still,
+    clear,
+    locale,
+    name,
+    directory,
+    target: ref + '?' + target,
+  };
 }
 
 export function embedTag(slug, element, options = {}) {
@@ -25,6 +40,7 @@ export function embedTag(slug, element, options = {}) {
   if (options.review) params.set('review', '1');
   if (options.lang && options.lang !== 'en') params.set('lang', options.lang);
   if (options.light) params.set('light', '1');
+  if (sceneName(options.stage)) params.set('stage', options.stage);
   const selection = parseSelection(params);
   if (!selection) throw Error('Unknown effect selection');
   const url = 'https://tavlei.github.io/tavlei-fx/embed/?' + params.toString().replaceAll('&', '&amp;');

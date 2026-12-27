@@ -37,7 +37,7 @@ function silhouette(rings: Ring[], count = 9) {
   return new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(points, 3));
 }
 
-export function createActors(scene: T.Scene) {
+export function createActors(scene: T.Object3D) {
   const shaded = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, side: T.DoubleSide });
   const lit = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: T.DoubleSide });
   const batches = new Map<T.Group, { xyz: number[]; rgb: number[] }[]>();
@@ -193,9 +193,9 @@ export function createActors(scene: T.Scene) {
       action = 0;
     },
     hit() { recoil = 0; },
-    update(t: number, dt: number) {
-      action += dt;
-      recoil += dt;
+    update(t: number, dt: number, pose?: { action: number; recoil: number }) {
+      action = pose?.action ?? action + dt;
+      recoil = pose?.recoil ?? recoil + dt;
       const breath = Math.sin(t * 2.73);
       const thrust = action < 0.57 ? Math.sin(Math.PI * Math.sqrt(action / 0.57)) : 0;
       const kick = recoil >= 0 && recoil < 0.52 ? Math.sin(recoil * 15) * Math.exp(-recoil * 6) : 0;

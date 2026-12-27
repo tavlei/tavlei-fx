@@ -12,6 +12,8 @@ Cast a fireball, freeze the ground or open a black hole in three.js or Unity 6 U
 
 ## Embed one effect
 
+Switch **Studio** to [Duel](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/?style=toon&element=ice&stage=duel) to check where the projectile meets its target. Try [Harbor in the rain](https://tavlei.github.io/tavlei-fx/preview/?fx=screen%2Frain_lens%2Frealistic&stage=harbor) for a view of the scene through the lens. Links and embeds remember your scene. An effect ZIP contains the effect on its own.
+
 Choose an effect and element in the [catalog](https://tavlei.github.io/tavlei-fx/catalog/), then use **Copy embed**. Paste the iframe into an HTML page to give visitors a [live preview](https://tavlei.github.io/tavlei-fx/embed/?fx=projectile%2Forb%2Ftoon&element=ice). They can rotate it, replay the shot or trigger a hit on a status effect. [Embed options](examples/embed) include a transparent background and starting paused.
 
 ## React Three Fiber

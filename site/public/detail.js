@@ -5,6 +5,7 @@ import { texturesReady } from '../../runtimes/web/src/textures';
 import { preloadMeshes } from '../../runtimes/web/src/modules/mesh';
 import { prepareDownload, saveDownload } from '../../examples/previews/download';
 import { byId as el, address } from './navigation';
+import { bindHarbor } from '../../examples/previews/harbor.js';
 import { embedTag } from '../../examples/embed/links.mjs';
 import { callFor, pretty } from './labels.mjs';
 
@@ -15,7 +16,7 @@ const canvas = el('scene'),
 const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
 const initial = new URL(location.href).searchParams;
 const loading = new Map();
-let renderer, controls, row, element, fx, instance, controller;
+let pose, renderer, controls, row, element, fx, instance, controller;
 let ready = false,
   play = false,
   last = 0,
@@ -86,6 +87,7 @@ function tick(now) {
       } else if (dt) advance(next);
     }
     if (dirty) {
+      pose?.(time, fx);
       renderer.render(scene, camera);
       dirty = false;
     }
@@ -237,6 +239,7 @@ for (const [id, get] of [
     () =>
       embedTag(row.slug, element, {
         lang: document.documentElement.lang.split('-')[0],
+        stage: el('setting').value,
         light: el('stage').classList.contains('day'),
       }),
   ],
@@ -271,6 +274,10 @@ try {
     controls = new OrbitControls(camera, canvas);
     controls.minDistance = 1;
     controls.maxDistance = 22;
+    pose = bindHarbor(scene, controls, el, (stage) => {
+      dirty = true;
+      address({ stage });
+    });
     controls.addEventListener('change', () => {
       dirty = true;
     });

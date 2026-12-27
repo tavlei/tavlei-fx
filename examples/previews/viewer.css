@@ -175,11 +175,26 @@ canvas:active {
   right: clamp(18px, 3vw, 55px);
   gap: 8px;
 }
+.top #setting,
 .top button {
   font-size: 13px;
   background: #1a1b27d9;
   color: #eeeef7;
   min-height: 36px;
+}
+.top #setting {
+  width: auto;
+  padding: 6px 8px;
+}
+@media (max-width: 420px) {
+  .top#view-controls {
+    right: 8px;
+    gap: 5px;
+  }
+  .top#view-controls :is(button, #setting) {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
 }
 .hint,
 .overlay {
@@ -449,6 +464,7 @@ h2 {
     top: 10px;
     right: 12px;
   }
+  .top #setting,
   .top button {
     font-size: 12px;
     min-height: 35px;

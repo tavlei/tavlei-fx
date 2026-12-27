@@ -2,6 +2,8 @@
 
 [Browse the current studies](https://tavlei.github.io/tavlei-fx/preview/). Each card plays an FXIR definition directly with the three.js WebGL runtime. Drag to orbit, choose the light background to inspect edges, or scrub to pause. Press Hit for a shield response or pickup burst. Arrow keys switch effects and Space toggles playback when focus is outside the controls.
 
+**Studio** shows the effect in isolation. Switch to **Harbor** to see it against a sky, a town and a stone pier. **Mage** adds a character at the centre. **Duel** puts the caster and target at opposite ends of the shot. Try [an aurora above the mage](https://tavlei.github.io/tavlei-fx/preview/?fx=weather%2Faurora%2Frealistic&stage=mage). The environment stays in the gallery and the copied iframe. Single-effect downloads contain only the chosen effect and its assets.
+
 ## Take the collection offline
 
 [Download the 201-study snapshot](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-201-Studies.zip). Extract all files and open `Open.html`. Keep the folders next to it. This snapshot contains 257 element choices. A study with several palettes has a selector next to its description. The player, search and individual project downloads work offline. **Copy link** gives you the hosted version of the selected effect and element.
