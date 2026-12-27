@@ -102,12 +102,20 @@ export function publish(
     'runtimes/web/src/generated/palettes.ts',
     `// ${HEADER}\nimport type { ElementRamp } from '@tavlei-fx/spec';\nexport const palettes: Record<string, ElementRamp> = ${JSON.stringify(palettes, null, 2)};\n`,
   );
-  put(
-    'runtimes/web/src/generated/effects.ts',
-    `// ${HEADER}\n// Keys are \`role/variant/style\`.\nexport const effects: Record<string, unknown> = {\n` +
-      effects.map(([id, style, t]) => `  '${id}/${style}': ${t.trim().replace(/\n/g, '\n  ')},`).join('\n') +
-      `\n};\n`,
-  );
+  // Keep each definition on one line. TypeScript only needs a string literal per effect,
+  // and a selective bundle can discard the pure calls along with the default registry.
+  // The original pretty FXIR text still goes to the web and Unity asset folders below.
+  if (only === 'all') {
+    put(
+      'runtimes/web/src/generated/effects.ts',
+      `// ${HEADER}\n// Keys are \`role/variant/style\`.\nexport const effects: Record<string, unknown> = {\n` +
+        effects.map(([id, style, t]) => {
+          const data = JSON.stringify(JSON.parse(t));
+          return `  '${id}/${style}': /* @__PURE__ */ JSON.parse(${JSON.stringify(data)}),`;
+        }).join('\n') +
+        `\n};\n`,
+    );
+  }
 
   // C#: FxIds.Projectile.Orb = "projectile/orb"
   const roles = new Map<string, [string, string][]>();

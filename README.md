@@ -4,9 +4,15 @@ Cast a fireball, freeze the ground or open a black hole in three.js or Unity 6 U
 
 This checkout contains 461 effect IDs across 645 FXIR files. Each file describes one style of one effect.
 
+[Try the effects in review](https://tavlei.github.io/tavlei-fx/preview/). Orbit a draft in 3D, scrub through a cast and open its source or feedback thread. These studies are separate from the counts above.
+
 ![Tavlei FX arena preview](docs/media/arena-preview.webp)
 
-[Play online](https://tavlei.github.io/tavlei-fx/) · [Run the arena](#run-the-arena) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
+[Play online](https://tavlei.github.io/tavlei-fx/) · [Offline arena](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-Arena.zip) · [Eight Vite starters](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-8-Starters.zip) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
+
+## React Three Fiber
+
+[Play Rune Break](https://tavlei.github.io/tavlei-fx/fiber/) or [download its source](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-React.zip). Cast a fireball, an ice blade or a lightning bolt to break nine runes. The [React example](examples/fiber) shows how to play an impact from `onHit`, step the effects in `useFrame` and dispose the runtime on unmount. It bundles eight definitions and one texture. In the extracted folder run `npm install` and `npm run dev`.
 
 ## Run the arena
 
@@ -97,10 +103,25 @@ Import `playCombo` from the generated file. Call `const stopLoops = playCombo(fx
 
 ## three.js
 
-From the checkout root, run `npm ci` and `npm run build -w tavlei-fx` if you skipped the development server setup. Then run `npm install three@0.187.0 "/absolute/path/to/tavlei-fx/runtimes/web"` in your app. Use its existing scene, renderer and camera.
+Install the full web preview in your project from the public GitHub release. You can use this command without cloning the repository.
+
+```sh
+npm install three@0.187.0 https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/tavlei-fx-0.1.0-preview.1.tgz
+```
+
+For Vite, add the archive’s texture plugin to your existing configuration. It serves the PNGs in development and copies them into the production build. The browser requests textures as effects use them. For a bundle with only the effects you select, use a [standalone starter](#start-a-standalone-threejs-demo).
 
 ```js
-import { createFx } from 'tavlei-fx'
+// vite.config.js
+import textures from 'tavlei-fx/vite'
+
+export default { plugins: [textures] }
+```
+
+In your game, reuse the scene, renderer and camera.
+
+```js
+import { createFx } from 'tavlei-fx/game'
 
 const fx = createFx({ scene, renderer, camera })
 
@@ -112,7 +133,9 @@ function cast(player, enemy) {
 
 Call `cast(player, enemy)` with two objects in your scene. Run `fx.update(dt)` once per frame before rendering, with `dt` in seconds. Call `fx.dispose()` on teardown.
 
-[Complete scene, Vite texture setup and React Three Fiber](skills/tavlei-fx/references/threejs.md)
+[Complete scene, local checkout setup and React Three Fiber](skills/tavlei-fx/references/threejs.md)
+
+To reproduce the web archive from a checkout, run `npm ci`, `npm run web:archive -- 0.1.0-preview.1` and `npm run test:web-archive -- out/tavlei-fx-0.1.0-preview.1.tgz`. The test installs the archive in a temporary Vite app and plays a fire orb that triggers a blizzard.
 
 ## Unity
 
