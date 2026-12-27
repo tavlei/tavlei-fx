@@ -1,0 +1,1213 @@
+{
+  "defaultElement": "dark",
+  "duration": 1.038,
+  "elements": {
+    "dark": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "brand_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "brand",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        23.249258742184647,
+        26.833952356757706,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ed4789",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ed4789",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#ed4789",
+          "t": 1
+        }
+      ],
+      "id": "brand",
+      "lifetime": 0.214,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 1,
+        "stretch": 107.77686005121878,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.223,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.013054750336309219,
+        0.009250594232622807,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "mask_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "mask",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "mask",
+      "lifetime": 0.556,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/dusk_mask.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.278,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.09
+        ],
+        [
+          0.11,
+          1.12
+        ],
+        [
+          0.24,
+          1
+        ],
+        [
+          0.71,
+          0.96
+        ],
+        [
+          1,
+          0.02
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "linger",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        9.33,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "fog",
+      "lifetime": 0.724,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/dusk_mist.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.477,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shard_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "dissipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shard_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        10.469999999999999,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.22,
+      "id": "shard_0",
+      "lifetime": 0.489,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_scythe.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.423,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.55,
+          0.89
+        ],
+        [
+          0.84,
+          0.59
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.184,
+        0.51,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shard_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "dissipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shard_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        10.469999999999999,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.22,
+      "id": "shard_1",
+      "lifetime": 0.489,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_scythe.png"
+        }
+      },
+      "rotation": 51,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.423,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.55,
+          0.89
+        ],
+        [
+          0.84,
+          0.59
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.3617017,
+        1.8907144,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shard_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "dissipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shard_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        10.469999999999999,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.22,
+      "id": "shard_2",
+      "lifetime": 0.489,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_scythe.png"
+        }
+      },
+      "rotation": 102,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.423,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.55,
+          0.89
+        ],
+        [
+          0.84,
+          0.59
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4859857,
+        2.2317227,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shard_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "dissipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shard_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        10.469999999999999,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.22,
+      "id": "shard_3",
+      "lifetime": 0.489,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_scythe.png"
+        }
+      },
+      "rotation": 153,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.423,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.55,
+          0.89
+        ],
+        [
+          0.84,
+          0.59
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.967716,
+        1.2762387,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shard_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "dissipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shard_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        10.469999999999999,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.22,
+      "id": "shard_4",
+      "lifetime": 0.489,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_scythe.png"
+        }
+      },
+      "rotation": 204,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.423,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.55,
+          0.89
+        ],
+        [
+          0.84,
+          0.59
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.967716,
+        -0.2562387,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shard_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "dissipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shard_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        10.469999999999999,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.22,
+      "id": "shard_5",
+      "lifetime": 0.489,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_scythe.png"
+        }
+      },
+      "rotation": 255,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.423,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.55,
+          0.89
+        ],
+        [
+          0.84,
+          0.59
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4859857,
+        -1.2117227,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shard_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "dissipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shard_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        10.469999999999999,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.22,
+      "id": "shard_6",
+      "lifetime": 0.489,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_scythe.png"
+        }
+      },
+      "rotation": 306,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.423,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.55,
+          0.89
+        ],
+        [
+          0.84,
+          0.59
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.3617017,
+        -0.8707144,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "impact/grim_mark",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.193,
+      "name": "impact",
+      "start": 0
+    },
+    {
+      "end": 0.441,
+      "name": "linger",
+      "start": 0.193
+    },
+    {
+      "end": 1.038,
+      "name": "dissipation",
+      "start": 0.441
+    }
+  ],
+  "seed": 74,
+  "style": "toon",
+  "taxonomy": {
+    "attach": [
+      "unit",
+      "point"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "impact"
+  }
+}
