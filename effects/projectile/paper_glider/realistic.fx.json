@@ -1,0 +1,2309 @@
+{
+  "defaultElement": "wind",
+  "duration": 2.753,
+  "elements": {
+    "wind": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7fffc",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7fffc",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#a6c2f9",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#a6c2f9",
+          "t": 1
+        }
+      ],
+      "id": "release",
+      "lifetime": 0.305,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.734,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.143,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.423
+        ],
+        [
+          0.746,
+          1
+        ],
+        [
+          1,
+          0.189
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 19,
+          "time": 0.109493
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#f7fffc",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7fffc",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#a6c2f9",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#a6c2f9",
+          "t": 1
+        }
+      ],
+      "id": "whisk",
+      "lifetime": [
+        0.109,
+        0.301
+      ],
+      "loop": false,
+      "maxParticles": 21,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.35,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.098,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.064,
+        "type": "sphere"
+      },
+      "size": [
+        0.025,
+        0.047
+      ],
+      "space": "world",
+      "speed": [
+        0.482,
+        1.68
+      ],
+      "velocity": [
+        -0.693,
+        0.253,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.396,
+          "color": "#281a39",
+          "t": 0
+        },
+        {
+          "a": 0.794,
+          "color": "#352737",
+          "t": 0.243
+        },
+        {
+          "a": 0.633,
+          "color": "#343152",
+          "t": 0.576
+        },
+        {
+          "a": 0,
+          "color": "#362139",
+          "t": 1
+        }
+      ],
+      "id": "cushion",
+      "lifetime": 0.686,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.186,
+        "mode": "billboard",
+        "order": -4,
+        "texture": {
+          "file": "textures/procedural/pit_chipped.png"
+        }
+      },
+      "rotation": 33,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.553,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.262
+        ],
+        [
+          0.442,
+          0.955
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        -0.051,
+        0.211,
+        0.012
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.776,
+          "color": "#f7fffc",
+          "t": 0
+        },
+        {
+          "a": 0.776,
+          "color": "#f7fffc",
+          "t": 0.16
+        },
+        {
+          "a": 0.6208,
+          "color": "#a6c2f9",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#a6c2f9",
+          "t": 1
+        }
+      ],
+      "id": "flare",
+      "lifetime": 0.418,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.311,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/contact_burst.png"
+        }
+      },
+      "rotation": 147,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.065,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.14
+        ],
+        [
+          0.396,
+          1
+        ],
+        [
+          1,
+          1.154
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#f7fffc",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7fffc",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#a6c2f9",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#a6c2f9",
+          "t": 1
+        }
+      ],
+      "id": "after",
+      "lifetime": 0.182,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.98,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.427,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.001
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_0",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        46.6373296,
+        -9,
+        12.8974911
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.051
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_1",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        55.6206084,
+        -9,
+        12.0870943
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.101
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_2",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        63.7480543,
+        -9,
+        10.5172209
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.151
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_3",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        70.50899,
+        -9,
+        8.2865119
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.201
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_4",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        75.4786009,
+        -9,
+        5.5351308
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.251
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_5",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        78.3446283,
+        -9,
+        2.4359571
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.301
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_6",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        78.926989,
+        -9,
+        -0.8162768
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.351
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_7",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        77.1890911,
+        -9,
+        -4.0172209
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.401
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_8",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        73.2401332,
+        -9,
+        -6.9657483
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.451
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_9",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        67.3282429,
+        -9,
+        -9.4765922
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.501
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_10",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        59.8248859,
+        -9,
+        -11.3919868
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.551
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_11",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        51.2015258,
+        -9,
+        -12.5915811
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.601
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_12",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        42,
+        -9,
+        -13
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.651
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_13",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        32.7984742,
+        -9,
+        -12.5915811
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.701
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_14",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        24.1751141,
+        -9,
+        -11.3919868
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.751
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_15",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        16.6717571,
+        -9,
+        -9.4765922
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.801
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_16",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        10.7598668,
+        -9,
+        -6.9657483
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.851
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_17",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        6.8109089,
+        -9,
+        -4.0172209
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.901
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_18",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        5.073011,
+        -9,
+        -0.8162768
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.951
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_19",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        5.6553717,
+        -9,
+        2.4359571
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.001
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_20",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        8.5213991,
+        -9,
+        5.5351308
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.051
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_21",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        13.49101,
+        -9,
+        8.2865119
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.101
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_22",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        20.2519457,
+        -9,
+        10.5172209
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.151
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_23",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        28.3793916,
+        -9,
+        12.0870943
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.201
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_24",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_pigeon.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/snow_fur.png"
+        }
+      },
+      "rotation3d": [
+        37.3626704,
+        -9,
+        12.8974911
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.737,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.794,
+          "color": "#f7fffc",
+          "t": 0
+        },
+        {
+          "a": 0.961,
+          "color": "#a6c2f9",
+          "t": 0.2
+        },
+        {
+          "a": 0.879,
+          "color": "#a6c2f9",
+          "t": 0.7183908045977011
+        },
+        {
+          "a": 0,
+          "color": "#a6c2f9",
+          "t": 1
+        }
+      ],
+      "id": "vapor",
+      "lifetime": 1.74,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.12,
+        "mode": "billboard",
+        "order": -1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.084,
+      "space": "local",
+      "speed": 0,
+      "trail": {
+        "colorOverTrail": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.86,
+            "color": "#ffffff",
+            "t": 0.53
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "lifetime": 0.28160919540229884,
+        "minVertexDistance": 0,
+        "width": [
+          [
+            0,
+            1
+          ],
+          [
+            0.172,
+            1.743
+          ],
+          [
+            0.631,
+            1.21
+          ],
+          [
+            1,
+            0.018
+          ]
+        ]
+      }
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.938,
+          "color": "#f7fffc",
+          "t": 0
+        },
+        {
+          "a": 0.938,
+          "color": "#f7fffc",
+          "t": 1
+        }
+      ],
+      "id": "core",
+      "lifetime": 1.60476,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.387,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.028056000000000005,
+      "space": "local",
+      "speed": 0,
+      "trail": {
+        "colorOverTrail": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.86,
+            "color": "#ffffff",
+            "t": 0.53
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "lifetime": 0.22106732470899074,
+        "minVertexDistance": 0,
+        "width": [
+          [
+            0,
+            1
+          ],
+          [
+            0.172,
+            1.743
+          ],
+          [
+            0.631,
+            1.21
+          ],
+          [
+            1,
+            0.018
+          ]
+        ]
+      }
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#482235",
+          "t": 0
+        },
+        {
+          "a": 0.746,
+          "color": "#482235",
+          "t": 0.18
+        },
+        {
+          "a": 0.6341,
+          "color": "#20293d",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#20293d",
+          "t": 1
+        }
+      ],
+      "id": "quill",
+      "lifetime": 0.407,
+      "loop": true,
+      "maxParticles": 19,
+      "phase": "travel",
+      "rate": 38,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.025,
+        "type": "sphere"
+      },
+      "size": 0.41800000000000004,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.416
+        ],
+        [
+          0.42,
+          0.966
+        ],
+        [
+          1,
+          0.16
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        -0.613,
+        0.026,
+        0
+      ]
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7fffc",
+          "t": 0
+        },
+        {
+          "a": 0.631,
+          "color": "#f7fffc",
+          "t": 0.18
+        },
+        {
+          "a": 0.53635,
+          "color": "#a6c2f9",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#a6c2f9",
+          "t": 1
+        }
+      ],
+      "id": "tail_body",
+      "lifetime": 0.409,
+      "loop": true,
+      "maxParticles": 23,
+      "phase": "travel",
+      "rate": 47,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.496,
+        "mode": "billboard",
+        "order": -1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.018,
+        "type": "sphere"
+      },
+      "size": [
+        0.253,
+        0.388
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.32
+        ],
+        [
+          0.51,
+          1
+        ],
+        [
+          1,
+          0.213
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        -0.621,
+        0.048,
+        0
+      ]
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.397,
+          "color": "#30283e",
+          "t": 0
+        },
+        {
+          "a": 0.831,
+          "color": "#30283e",
+          "t": 0.15
+        },
+        {
+          "a": 0.721,
+          "color": "#30283e",
+          "t": 0.802
+        },
+        {
+          "a": 0,
+          "color": "#30283e",
+          "t": 1
+        }
+      ],
+      "id": "penumbra",
+      "lifetime": 1.25,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -3,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.307,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7fffc",
+          "t": 0
+        },
+        {
+          "a": 0.693,
+          "color": "#f7fffc",
+          "t": 0.18
+        },
+        {
+          "a": 0.58905,
+          "color": "#a6c2f9",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#a6c2f9",
+          "t": 1
+        }
+      ],
+      "id": "tail_light",
+      "lifetime": 1.25,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.177,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.793,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#f7fffc",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7fffc",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#a6c2f9",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#a6c2f9",
+          "t": 1
+        }
+      ],
+      "id": "stray",
+      "lifetime": [
+        0.229,
+        0.479
+      ],
+      "loop": true,
+      "maxParticles": 29,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.244
+      },
+      "phase": "travel",
+      "rate": 54,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.636,
+        "mode": "billboard",
+        "order": 1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.071,
+        "type": "sphere"
+      },
+      "size": [
+        0.034,
+        0.107
+      ],
+      "space": "world",
+      "speed": [
+        0.122,
+        0.666
+      ],
+      "velocity": [
+        -0.446,
+        0.073,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 26,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#f7fffc",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7fffc",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#a6c2f9",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#a6c2f9",
+          "t": 1
+        }
+      ],
+      "gravity": 2.413,
+      "id": "pages",
+      "lifetime": [
+        0.611,
+        1.186
+      ],
+      "loop": false,
+      "maxParticles": 28,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.447
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.41,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "rotation": [
+        -132,
+        167
+      ],
+      "shape": {
+        "radius": 0.229,
+        "type": "sphere"
+      },
+      "size": [
+        0.133,
+        0.305
+      ],
+      "space": "world",
+      "speed": [
+        0.33,
+        0.899
+      ],
+      "velocity": [
+        -0.118,
+        0.921,
+        0.057
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.027
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7fffc",
+          "t": 0
+        },
+        {
+          "a": 0.723,
+          "color": "#f7fffc",
+          "t": 0.18
+        },
+        {
+          "a": 0.6145499999999999,
+          "color": "#a6c2f9",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#a6c2f9",
+          "t": 1
+        }
+      ],
+      "id": "ash",
+      "lifetime": 0.708,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.15,
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -13,
+        13
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.934,
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.083,
+        0.12,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "projectile/paper_glider",
+  "motion": {
+    "height": 0.331,
+    "kind": "homing"
+  },
+  "phases": [
+    {
+      "end": 0.223,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 1.473,
+      "name": "travel",
+      "start": 0.223
+    },
+    {
+      "end": 1.789,
+      "name": "impact",
+      "start": 1.473
+    },
+    {
+      "end": 2.753,
+      "name": "dissipation",
+      "start": 1.789
+    }
+  ],
+  "seed": 96,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "from_to"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "projectile"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "shot_bell.mesh.json",
+  "kind": "A ringing brass bell with a blue glass clapper and a hanging loop",
+  "triangles": 400,
+  "generator": {
+    "script": "tools/meshes/artillery.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

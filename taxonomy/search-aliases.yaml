@@ -670,3 +670,99 @@ aliases:
     variant: portal/prism_corridor
     element: void
     unverified: true
+  - terms:
+      en: ["seraph arrow"]
+      ru: ["стрела серафима"]
+    variant: projectile/seraph_arrow
+    element: holy
+    unverified: true
+  - terms:
+      en: ["tidal harpoon"]
+      ru: ["приливный гарпун"]
+    variant: projectile/tidal_harpoon
+    element: water
+    unverified: true
+  - terms:
+      en: ["hornet round"]
+      ru: ["осиный снаряд"]
+    variant: projectile/hornet_round
+    element: poison
+    unverified: true
+  - terms:
+      en: ["rime spindle"]
+      ru: ["ледяное веретено"]
+    variant: projectile/rime_spindle
+    element: ice
+    unverified: true
+  - terms:
+      en: ["bearded axe"]
+      ru: ["секира с двумя лезвиями"]
+    variant: projectile/bearded_axe
+    element: physical
+    unverified: true
+  - terms:
+      en: ["thunder maul"]
+      ru: ["громовой молот"]
+    variant: projectile/thunder_maul
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["crescent wheel"]
+      ru: ["колесо полумесяцев"]
+    variant: projectile/crescent_wheel
+    element: blood
+    unverified: true
+  - terms:
+      en: ["glacier bolas"]
+      ru: ["болас с ледяными гирями"]
+    variant: projectile/glacier_bolas
+    element: ice
+    unverified: true
+  - terms:
+      en: ["brass auger"]
+      ru: ["бронзовый бур"]
+    variant: projectile/brass_auger
+    element: tech
+    unverified: true
+  - terms:
+      en: ["paper glider"]
+      ru: ["бумажный планер"]
+    variant: projectile/paper_glider
+    element: wind
+    unverified: true
+  - terms:
+      en: ["coral shell"]
+      ru: ["коралловая раковина"]
+    variant: projectile/coral_shell
+    element: water
+    unverified: true
+  - terms:
+      en: ["burdock"]
+      ru: ["репейник"]
+    variant: projectile/burdock
+    element: nature
+    unverified: true
+  - terms:
+      en: ["copper flip"]
+      ru: ["бросок медного жетона"]
+    variant: projectile/copper_flip
+    element: physical
+    unverified: true
+  - terms:
+      en: ["crystal baton"]
+      ru: ["жезл с двумя кристаллами"]
+    variant: projectile/crystal_baton
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["volatile flask"]
+      ru: ["склянка с огненной смесью"]
+    variant: projectile/volatile_flask
+    element: fire
+    unverified: true
+  - terms:
+      en: ["flying bell"]
+      ru: ["летучий колокол"]
+    variant: projectile/flying_bell
+    element: sound
+    unverified: true

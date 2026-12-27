@@ -274,8 +274,41 @@ values:
     lifecycle: loop
     phases: [travel]
     anatomy: [core, glow, trail, sparks]
-    variants: [orb, bolt, arrow, missile, tracer, lob, lance, disc, orbiting, bouncing, grenade, homing_swarm, boulder, needle, sniper_trail, flare, cannonball, shuriken, boomerang, spear, spit, bubble, spread, comet, fuse_bomb]
+    variants: [orb, bolt, arrow, missile, tracer, lob, lance, disc, orbiting, bouncing, grenade, homing_swarm, boulder, needle, sniper_trail, flare, cannonball, shuriken, boomerang, spear, spit, bubble, spread, comet, fuse_bomb, seraph_arrow, tidal_harpoon, hornet_round, rime_spindle, bearded_axe, thunder_maul, crescent_wheel, glacier_bolas, brass_auger, paper_glider, coral_shell, burdock, copper_flip, crystal_baton, volatile_flask, flying_bell]
+    variant_specs:
+      flying_bell: [realistic, sound, damage]
+      volatile_flask: [realistic, fire, damage]
+      crystal_baton: [realistic, arcane, damage]
+      copper_flip: [realistic, physical, damage]
+      burdock: [realistic, nature, damage]
+      coral_shell: [realistic, water, damage]
+      paper_glider: [realistic, wind, damage]
+      brass_auger: [realistic, tech, damage]
+      glacier_bolas: [realistic, ice, damage]
+      crescent_wheel: [realistic, blood, damage]
+      thunder_maul: [realistic, lightning, damage]
+      bearded_axe: [realistic, physical, damage]
+      rime_spindle: [realistic, ice, damage]
+      hornet_round: [realistic, poison, damage]
+      tidal_harpoon: [realistic, water, damage]
+      seraph_arrow: [realistic, holy, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      flying_bell: "A swaying brass bell rings three times, each sound wave wider and softer than the previous one."
+      volatile_flask: "A ruby bottle arcs over the target, scatters glass and lights two small tongues of fire."
+      crystal_baton: "A double crystal baton traces a violet curve. Two green stars race away from the point of contact."
+      copper_flip: "A copper token flashes on each turn and showers the target in smaller bouncing coins."
+      burdock: "A gilded burr unfurls a fan of green leaves and a warm seed star on contact."
+      coral_shell: "A pink horned conch flips over its lip and breaks into a tide of multicolored bubbles."
+      paper_glider: "An ivory paper glider banks from wing to wing before its folds scatter like feathers."
+      brass_auger: "A brass auger spirals into a plate and spits heated metal along the entry line."
+      glacier_bolas: "Three ice weights tied by a chain swing through an arc and split into a triangular spray."
+      crescent_wheel: "Eight hooked red blades saw through the air. The return stroke tears open a thin red cut."
+      thunder_maul: "A turning maul with brass studs calls down a jagged discharge and a spray of sparks."
+      bearded_axe: "A broad bearded axe turns end over end and sticks at an angle in a cloud of splinters."
+      rime_spindle: "A spinning spindle of frost shatters into flat ice shards. A snow crystal hangs for a moment."
+      hornet_round: "Striped capsule spinning along its axis with a widening fog of pollen and black stingers."
+      tidal_harpoon: "A barbed harpoon draws a thin tidal line before whipping a narrow crest backwards."
+      seraph_arrow: "Twin winglets flash on a sun arrow. Three crossed shafts of light climb out of its impact."
       grenade: "tumbling grenade body with fuse sparks and a thin smoke trail on its arc"
       homing_swarm: "several small darts that curve and weave toward the target, each with a short trail"
       boulder: "hurled rock that tumbles, sheds pebbles and drags a dust trail"

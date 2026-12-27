@@ -1,0 +1,2191 @@
+{
+  "defaultElement": "arcane",
+  "duration": 2.566,
+  "elements": {
+    "arcane": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#efd9ff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#efd9ff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#9461fb",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#9461fb",
+          "t": 1
+        }
+      ],
+      "id": "release",
+      "lifetime": 0.368,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.734,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.143,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.423
+        ],
+        [
+          0.746,
+          1
+        ],
+        [
+          1,
+          0.189
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 19,
+          "time": 0.140426
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#efd9ff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#efd9ff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#9461fb",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#9461fb",
+          "t": 1
+        }
+      ],
+      "id": "whisk",
+      "lifetime": [
+        0.109,
+        0.301
+      ],
+      "loop": false,
+      "maxParticles": 21,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.35,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.098,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.064,
+        "type": "sphere"
+      },
+      "size": [
+        0.025,
+        0.047
+      ],
+      "space": "world",
+      "speed": [
+        0.482,
+        1.68
+      ],
+      "velocity": [
+        -0.693,
+        0.253,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.396,
+          "color": "#281a39",
+          "t": 0
+        },
+        {
+          "a": 0.794,
+          "color": "#352737",
+          "t": 0.243
+        },
+        {
+          "a": 0.633,
+          "color": "#343152",
+          "t": 0.576
+        },
+        {
+          "a": 0,
+          "color": "#362139",
+          "t": 1
+        }
+      ],
+      "id": "cushion",
+      "lifetime": 0.686,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.186,
+        "mode": "billboard",
+        "order": -4,
+        "texture": {
+          "file": "textures/procedural/pit_chipped.png"
+        }
+      },
+      "rotation": 33,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.553,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.262
+        ],
+        [
+          0.442,
+          0.955
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        -0.051,
+        0.211,
+        0.012
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.776,
+          "color": "#efd9ff",
+          "t": 0
+        },
+        {
+          "a": 0.776,
+          "color": "#efd9ff",
+          "t": 0.16
+        },
+        {
+          "a": 0.6208,
+          "color": "#9461fb",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#9461fb",
+          "t": 1
+        }
+      ],
+      "id": "flare",
+      "lifetime": 0.418,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.311,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/contact_burst.png"
+        }
+      },
+      "rotation": 147,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.065,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.14
+        ],
+        [
+          0.396,
+          1
+        ],
+        [
+          1,
+          1.154
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#efd9ff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#efd9ff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#9461fb",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#9461fb",
+          "t": 1
+        }
+      ],
+      "id": "after",
+      "lifetime": 0.182,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.98,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.427,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.001
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_0",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        4.380165,
+        15.225
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.051
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_1",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        12.711734,
+        45.675
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.101
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_2",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        19.7989899,
+        76.125
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.151
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_3",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        24.9481827,
+        106.575
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.201
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_4",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        27.6552735,
+        137.025
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.251
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_5",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        27.6552735,
+        167.475
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.301
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_6",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        24.9481827,
+        197.925
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.351
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_7",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        19.7989899,
+        228.375
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.401
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_8",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        12.711734,
+        258.825
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.451
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_9",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        4.380165,
+        289.275
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.501
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_10",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        -4.380165,
+        319.725
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.551
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_11",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        -12.711734,
+        350.175
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.601
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_12",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        -19.7989899,
+        380.625
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.651
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_13",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        -24.9481827,
+        411.075
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.701
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_14",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        -27.6552735,
+        441.525
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.751
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_15",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        -27.6552735,
+        471.975
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.801
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_16",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        -24.9481827,
+        502.425
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.851
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_17",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        -19.7989899,
+        532.875
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.901
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_18",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        -12.711734,
+        563.325
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.951
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "shot_19",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.253,
+        "mesh": {
+          "file": "meshes/shot_baton.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/violet_coat.png"
+        }
+      },
+      "rotation3d": [
+        -21,
+        -4.380165,
+        593.775
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.688,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.794,
+          "color": "#efd9ff",
+          "t": 0
+        },
+        {
+          "a": 0.961,
+          "color": "#9461fb",
+          "t": 0.2
+        },
+        {
+          "a": 0.879,
+          "color": "#9461fb",
+          "t": 0.6711409395973155
+        },
+        {
+          "a": 0,
+          "color": "#9461fb",
+          "t": 1
+        }
+      ],
+      "id": "vapor",
+      "lifetime": 1.49,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.12,
+        "mode": "billboard",
+        "order": -1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.185,
+      "space": "local",
+      "speed": 0,
+      "trail": {
+        "colorOverTrail": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.86,
+            "color": "#ffffff",
+            "t": 0.53
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "lifetime": 0.32885906040268453,
+        "minVertexDistance": 0,
+        "width": [
+          [
+            0,
+            1
+          ],
+          [
+            0.172,
+            1.743
+          ],
+          [
+            0.631,
+            1.21
+          ],
+          [
+            1,
+            0.018
+          ]
+        ]
+      }
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.938,
+          "color": "#efd9ff",
+          "t": 0
+        },
+        {
+          "a": 0.938,
+          "color": "#efd9ff",
+          "t": 1
+        }
+      ],
+      "id": "core",
+      "lifetime": 1.35476,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.387,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.061790000000000005,
+      "space": "local",
+      "speed": 0,
+      "trail": {
+        "colorOverTrail": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.86,
+            "color": "#ffffff",
+            "t": 0.53
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "lifetime": 0.2618618795949098,
+        "minVertexDistance": 0,
+        "width": [
+          [
+            0,
+            1
+          ],
+          [
+            0.172,
+            1.743
+          ],
+          [
+            0.631,
+            1.21
+          ],
+          [
+            1,
+            0.018
+          ]
+        ]
+      }
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#482235",
+          "t": 0
+        },
+        {
+          "a": 0.746,
+          "color": "#482235",
+          "t": 0.18
+        },
+        {
+          "a": 0.6341,
+          "color": "#20293d",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#20293d",
+          "t": 1
+        }
+      ],
+      "id": "quill",
+      "lifetime": 0.407,
+      "loop": true,
+      "maxParticles": 19,
+      "phase": "travel",
+      "rate": 38,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.025,
+        "type": "sphere"
+      },
+      "size": 0.519,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.416
+        ],
+        [
+          0.42,
+          0.966
+        ],
+        [
+          1,
+          0.16
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        -0.613,
+        0.026,
+        0
+      ]
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#efd9ff",
+          "t": 0
+        },
+        {
+          "a": 0.631,
+          "color": "#efd9ff",
+          "t": 0.18
+        },
+        {
+          "a": 0.53635,
+          "color": "#9461fb",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#9461fb",
+          "t": 1
+        }
+      ],
+      "id": "tail_body",
+      "lifetime": 0.409,
+      "loop": true,
+      "maxParticles": 23,
+      "phase": "travel",
+      "rate": 47,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.496,
+        "mode": "billboard",
+        "order": -1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.018,
+        "type": "sphere"
+      },
+      "size": [
+        0.354,
+        0.489
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.32
+        ],
+        [
+          0.51,
+          1
+        ],
+        [
+          1,
+          0.213
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        -0.621,
+        0.048,
+        0
+      ]
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.397,
+          "color": "#30283e",
+          "t": 0
+        },
+        {
+          "a": 0.831,
+          "color": "#30283e",
+          "t": 0.15
+        },
+        {
+          "a": 0.721,
+          "color": "#30283e",
+          "t": 0.802
+        },
+        {
+          "a": 0,
+          "color": "#30283e",
+          "t": 1
+        }
+      ],
+      "id": "penumbra",
+      "lifetime": 1,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -3,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.307,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#efd9ff",
+          "t": 0
+        },
+        {
+          "a": 0.693,
+          "color": "#efd9ff",
+          "t": 0.18
+        },
+        {
+          "a": 0.58905,
+          "color": "#9461fb",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#9461fb",
+          "t": 1
+        }
+      ],
+      "id": "tail_light",
+      "lifetime": 1,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.177,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.793,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#efd9ff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#efd9ff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#9461fb",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#9461fb",
+          "t": 1
+        }
+      ],
+      "id": "stray",
+      "lifetime": [
+        0.229,
+        0.479
+      ],
+      "loop": true,
+      "maxParticles": 29,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.244
+      },
+      "phase": "travel",
+      "rate": 54,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.636,
+        "mode": "billboard",
+        "order": 1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.071,
+        "type": "sphere"
+      },
+      "size": [
+        0.034,
+        0.107
+      ],
+      "space": "world",
+      "speed": [
+        0.122,
+        0.666
+      ],
+      "velocity": [
+        -0.446,
+        0.073,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.838,
+          "color": "#e7ffe8",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#e7ffe8",
+          "t": 0.225
+        },
+        {
+          "a": 0.631,
+          "color": "#1ed4bd",
+          "t": 0.684
+        },
+        {
+          "a": 0,
+          "color": "#1ed4bd",
+          "t": 1
+        }
+      ],
+      "id": "split_0",
+      "lifetime": 0.691,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.391,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": -27,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.18,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.037
+        ],
+        [
+          0.26,
+          0.662
+        ],
+        [
+          0.631,
+          0.93
+        ],
+        [
+          1,
+          1.12
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        -0.676,
+        0.725,
+        0.068
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.838,
+          "color": "#e7ffe8",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#e7ffe8",
+          "t": 0.225
+        },
+        {
+          "a": 0.631,
+          "color": "#1ed4bd",
+          "t": 0.684
+        },
+        {
+          "a": 0,
+          "color": "#1ed4bd",
+          "t": 1
+        }
+      ],
+      "id": "split_1",
+      "lifetime": 0.691,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.391,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": 27,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.18,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.037
+        ],
+        [
+          0.26,
+          0.662
+        ],
+        [
+          0.631,
+          0.93
+        ],
+        [
+          1,
+          1.12
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        0.676,
+        0.725,
+        0.068
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 35,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#efd9ff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#efd9ff",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#9461fb",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#9461fb",
+          "t": 1
+        }
+      ],
+      "gravity": 2.144,
+      "id": "embers",
+      "lifetime": [
+        0.391,
+        0.799
+      ],
+      "loop": false,
+      "maxParticles": 37,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.514,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.154
+      ],
+      "space": "world",
+      "speed": [
+        0.632,
+        1.28
+      ],
+      "velocity": [
+        -0.111,
+        0.165,
+        0.034
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.097
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#efd9ff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#efd9ff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#9461fb",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#9461fb",
+          "t": 1
+        }
+      ],
+      "id": "veil",
+      "lifetime": 1.09,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.15,
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -13,
+        13
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.712,
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.083,
+        0.12,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "projectile/crystal_baton",
+  "motion": {
+    "height": 0.613,
+    "kind": "homing"
+  },
+  "phases": [
+    {
+      "end": 0.286,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 1.286,
+      "name": "travel",
+      "start": 0.286
+    },
+    {
+      "end": 1.602,
+      "name": "impact",
+      "start": 1.286
+    },
+    {
+      "end": 2.566,
+      "name": "dissipation",
+      "start": 1.602
+    }
+  ],
+  "seed": 96,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "from_to"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "projectile"
+  }
+}

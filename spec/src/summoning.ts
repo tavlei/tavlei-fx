@@ -141,7 +141,26 @@ export const gateways = {
   frame_storm: 'harbor_slate',
   frame_fold: 'royal_felt',
 } as const;
+export const artillery = {
+  shot_seraph: 'cliff_coat',
+  shot_harpoon: 'rain_glass',
+  shot_hive: 'seal_fur',
+  shot_needle: 'rain_glass',
+  shot_hatchet: 'cliff_coat',
+  shot_gavel: 'harbor_copper',
+  shot_wheel: 'ruby_glass',
+  shot_bolas: 'rain_glass',
+  shot_drill: 'harbor_copper',
+  shot_pigeon: 'snow_fur',
+  shot_conch: 'dawn_scale',
+  shot_seed: 'moss_coat',
+  shot_coin: 'harbor_copper',
+  shot_baton: 'violet_coat',
+  shot_bottle: 'ruby_glass',
+  shot_bell: 'rain_glass',
+} as const;
 export const coats = {
+  ...artillery,
   ...gateways,
   ...dungeon,
   ...bestiary,
