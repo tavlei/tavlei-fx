@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   stage,
+  upheaval,
   keepsakes,
   docklands,
   artillery,
@@ -24,6 +25,7 @@ import { fade } from '../src/layers';
 import { carried } from '../src/bands';
 
 const sources = [
+  [upheaval, 'upheaval'],
   [keepsakes, 'keepsakes'],
   [docklands, 'docklands'],
   [artillery, 'artillery'],

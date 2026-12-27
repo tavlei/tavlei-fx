@@ -1,0 +1,12 @@
+{
+  "asset": "rise_fault.mesh.json",
+  "kind": "A displaced ring of tall basalt blocks with narrow live seams",
+  "triangles": 604,
+  "generator": {
+    "script": "tools/meshes/upheaval.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

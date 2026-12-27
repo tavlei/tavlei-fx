@@ -1144,3 +1144,147 @@ aliases:
     variant: slash/wolf_jaw
     element: blood
     unverified: true
+  - terms:
+      en: ["glacial shelf"]
+      ru: ["взлом льдины"]
+    variant: aoe/glacial_shelf
+    element: ice
+    unverified: true
+  - terms:
+      en: ["stone uppercut"]
+      ru: ["каменный апперкот"]
+    variant: aoe/stone_uppercut
+    element: earth
+    unverified: true
+  - terms:
+      en: ["snap trap"]
+      ru: ["хищный бутон"]
+    variant: aoe/snap_trap
+    element: nature
+    unverified: true
+  - terms:
+      en: ["fault line"]
+      ru: ["магматический разлом"]
+    variant: aoe/fault_line
+    element: lava
+    unverified: true
+  - terms:
+      en: ["sun ziggurat"]
+      ru: ["солнечный зиккурат"]
+    variant: aoe/sun_ziggurat
+    element: holy
+    unverified: true
+  - terms:
+      en: ["seed of dawn"]
+      ru: ["семя рассвета"]
+    variant: aoe/seed_of_dawn
+    element: nature
+    unverified: true
+  - terms:
+      en: ["thunder bell"]
+      ru: ["громовой колокол"]
+    variant: aoe/thunder_bell
+    element: sound
+    unverified: true
+  - terms:
+      en: ["amber comb"]
+      ru: ["край янтарных сот"]
+    variant: aoe/amber_comb
+    element: earth
+    unverified: true
+  - terms:
+      en: ["sea urchin"]
+      ru: ["укол морского ежа"]
+    variant: aoe/sea_urchin
+    element: water
+    unverified: true
+  - terms:
+      en: ["tombstone"]
+      ru: ["расколотая надгробная плита"]
+    variant: aoe/tombstone
+    element: dark
+    unverified: true
+  - terms:
+      en: ["twin relics"]
+      ru: ["скрещённые реликвии"]
+    variant: aoe/twin_relics
+    element: physical
+    unverified: true
+  - terms:
+      en: ["dolmen"]
+      ru: ["круг дольменов"]
+    variant: aoe/dolmen
+    element: earth
+    unverified: true
+  - terms:
+      en: ["kraken pool"]
+      ru: ["омут кракена"]
+    variant: aoe/kraken_pool
+    element: void
+    unverified: true
+  - terms:
+      en: ["cobra strike"]
+      ru: ["выпад кобры"]
+    variant: aoe/cobra_strike
+    element: poison
+    unverified: true
+  - terms:
+      en: ["crab clutch"]
+      ru: ["тиски краба"]
+    variant: aoe/crab_clutch
+    element: physical
+    unverified: true
+  - terms:
+      en: ["coral fan"]
+      ru: ["веер кораллов"]
+    variant: aoe/coral_fan
+    element: water
+    unverified: true
+  - terms:
+      en: ["sundial"]
+      ru: ["стрела солнечных часов"]
+    variant: aoe/sundial
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["antler grove"]
+      ru: ["рогатая роща"]
+    variant: aoe/antler_grove
+    element: nature
+    unverified: true
+  - terms:
+      en: ["witch brew"]
+      ru: ["кипящий котёл"]
+    variant: aoe/witch_brew
+    element: acid
+    unverified: true
+  - terms:
+      en: ["spore burst"]
+      ru: ["грибной выброс"]
+    variant: aoe/spore_burst
+    element: poison
+    unverified: true
+  - terms:
+      en: ["rib prison"]
+      ru: ["клетка из рёбер"]
+    variant: aoe/rib_prison
+    element: dark
+    unverified: true
+  - terms:
+      en: ["siege keep"]
+      ru: ["осадная крепость"]
+    variant: aoe/siege_keep
+    element: earth
+    unverified: true
+  - terms:
+      en: ["lion spout"]
+      ru: ["львиный водомёт"]
+    variant: aoe/lion_spout
+    element: water
+    unverified: true
+  - terms:
+      en: ["drill break"]
+      ru: ["выход бура"]
+    variant: aoe/drill_break
+    element: tech
+    unverified: true

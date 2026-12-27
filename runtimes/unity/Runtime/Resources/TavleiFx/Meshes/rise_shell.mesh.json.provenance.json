@@ -1,0 +1,12 @@
+{
+  "asset": "rise_shell.mesh.json",
+  "kind": "Rough ridges of a blue shell, smashed apart along a serrated centreline",
+  "triangles": 1088,
+  "generator": {
+    "script": "tools/meshes/upheaval.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

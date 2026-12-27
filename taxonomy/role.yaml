@@ -505,8 +505,57 @@ values:
     lifecycle: one_shot
     phases: [telegraph, impact, linger, dissipation]
     anatomy: [flash, ring, core, debris, smoke, decal, light]
-    variants: [circle, eruption, spikes, acid_rain, blizzard, firestorm, quicksand, bramble, cross, cage, lotus]
+    variants: [circle, eruption, spikes, acid_rain, blizzard, firestorm, quicksand, bramble, cross, cage, lotus, glacial_shelf, stone_uppercut, snap_trap, fault_line, sun_ziggurat, seed_of_dawn, thunder_bell, amber_comb, sea_urchin, tombstone, twin_relics, dolmen, kraken_pool, cobra_strike, crab_clutch, coral_fan, sundial, antler_grove, witch_brew, spore_burst, rib_prison, siege_keep, lion_spout, drill_break]
+    variant_specs:
+      drill_break: [realistic, tech, damage]
+      lion_spout: [realistic, water, damage]
+      siege_keep: [realistic, earth, damage]
+      rib_prison: [realistic, dark, damage]
+      spore_burst: [realistic, poison, damage]
+      witch_brew: [realistic, acid, damage]
+      antler_grove: [realistic, nature, damage]
+      sundial: [realistic, arcane, damage]
+      coral_fan: [realistic, water, damage]
+      crab_clutch: [realistic, physical, damage]
+      cobra_strike: [realistic, poison, damage]
+      kraken_pool: [realistic, void, damage]
+      dolmen: [realistic, earth, damage]
+      twin_relics: [realistic, physical, damage]
+      tombstone: [realistic, dark, damage]
+      sea_urchin: [realistic, water, damage]
+      amber_comb: [realistic, earth, damage]
+      thunder_bell: [realistic, sound, damage]
+      seed_of_dawn: [realistic, nature, damage]
+      sun_ziggurat: [realistic, holy, damage]
+      fault_line: [realistic, lava, damage]
+      snap_trap: [realistic, nature, damage]
+      stone_uppercut: [realistic, earth, damage]
+      glacial_shelf: [realistic, ice, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      drill_break: "A spinning stepped drill with a swept helical cutting edge and three exhaust ports."
+      lion_spout: "An iron lion fountain face on a stepped fountain base."
+      siege_keep: "A small fortress with a portcullis, broken parapet and four towers."
+      rib_prison: "Whalebone ribs closing inwards in parallel arcs over a spinal ridge."
+      spore_burst: "A spotted mushroom with four siblings bent away from the central stem."
+      witch_brew: "A round three-footed kettle with handles, a ladle and a swell of bubbles."
+      antler_grove: "A white antler tree with a gemstone caught in its fork."
+      sundial: "A dial with hour pins, a tall gnomon and two offset hands."
+      coral_fan: "A branching fan coral with anemones and yellow-polyped tips."
+      crab_clutch: "Large red claws with ivory cutting edges close to the centre."
+      cobra_strike: "A rearing cobra unfolding a ribbed hood above two heavy coils."
+      kraken_pool: "Four detached suckered tentacles curled over a tidal hole."
+      dolmen: "A ring of dolmens climbing from low rubble to a tall trilithon."
+      twin_relics: "Blades crossed above a plinth with gilded quillons and a red cabochon."
+      tombstone: "A broken tomb slab, three leaning headstones and a glowing inset glyph."
+      sea_urchin: "Rough ridges of a blue shell, smashed apart along a serrated centreline."
+      amber_comb: "A spiral staircase of amber hexagonal columns, each with a polished cap."
+      thunder_bell: "Copper bell erupting from three separate sound rings."
+      seed_of_dawn: "A blue seed rising from two concentric sets of bent ivory petals."
+      sun_ziggurat: "A stepped pyramid with floating square windows and a marble cap."
+      fault_line: "A displaced ring of tall basalt blocks with narrow live seams."
+      snap_trap: "A pair of folded carnivorous leaves around a copper seed."
+      stone_uppercut: "A closed granite fist with four stone knuckles breaking through its iron cuff."
+      glacial_shelf: "A jagged blue shelf with two split ridges and a tilted keystone."
       lotus: "overlapping whorls of pointed petals unfold from the ground in successive tiers"
       acid_rain: "local cloud that rains green droplets; each drop sizzles where it lands"
       blizzard: "swirling snow and ice shards inside a circle, frost spreading on the ground"

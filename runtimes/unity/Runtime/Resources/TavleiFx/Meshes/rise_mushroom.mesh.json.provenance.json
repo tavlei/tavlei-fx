@@ -1,0 +1,12 @@
+{
+  "asset": "rise_mushroom.mesh.json",
+  "kind": "A spotted mushroom with four siblings bent away from the central stem",
+  "triangles": 3600,
+  "generator": {
+    "script": "tools/meshes/upheaval.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
