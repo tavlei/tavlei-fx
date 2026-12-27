@@ -1,0 +1,372 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --base: #0d1017;
+  --ink: #f9f7ea;
+  --line: #2a3346;
+  --mint: #a2eccf;
+  --stage: #151c2a;
+  --hint: #a8b7c8;
+}
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--ink);
+  font:
+    16px/1.45 ui-rounded,
+    'Avenir Next',
+    system-ui,
+    sans-serif;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+}
+button {
+  background: #171f2b;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 16px;
+}
+a:hover,
+a:focus-visible {
+  color: var(--mint);
+  text-decoration: underline;
+}
+button:hover,
+button:focus-visible {
+  border-color: var(--mint);
+}
+:focus-visible {
+  outline: 3px solid #ffc267;
+  outline-offset: 4px;
+}
+header,
+main {
+  width: min(1210px, 92%);
+  margin: auto;
+}
+header,
+nav,
+.brand,
+.lead,
+.tools,
+.files {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+header,
+.lead {
+  justify-content: space-between;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 21px 0;
+}
+nav {
+  font-weight: 600;
+  font-size: 14px;
+  gap: 23px;
+}
+.brand {
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.8px;
+  gap: 9px;
+}
+.star,
+.files a {
+  color: var(--mint);
+}
+.lead {
+  margin: 41px 0 26px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(38px, 5.45vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -0.066em;
+  margin: 6px 0 12px;
+}
+h2 {
+  font-size: 29px;
+  letter-spacing: -0.042em;
+  margin: 4px 0;
+}
+p,
+footer,
+label {
+  color: var(--hint);
+}
+.kicker {
+  font:
+    700 12px/1.5 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mint);
+}
+.pack {
+  white-space: nowrap;
+  color: #101c19;
+  background: var(--mint);
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-weight: 720;
+}
+.pack:hover,
+.pack:focus-visible {
+  color: #122b24;
+  background: #ceffe0;
+}
+.tools {
+  margin: 22px 0 18px;
+  font-size: 14px;
+  font-weight: 560;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tools button[aria-pressed='true'] {
+  color: var(--mint);
+  border-color: currentColor;
+}
+.tools a {
+  padding: 8px;
+}
+#play {
+  min-width: 78px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 348px;
+  align-items: start;
+  gap: 24px;
+}
+#markers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+}
+#markers button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 600;
+  padding: 15px 4px 12px;
+  min-height: 140px;
+  background: var(--stage);
+  overflow-wrap: anywhere;
+  color: var(--label, var(--ink));
+}
+#markers button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--sel, var(--mint));
+  border-color: var(--sel, var(--mint));
+}
+body.light {
+  --stage: #ede4d0;
+  --label: #182338;
+  --sel: #268972;
+}
+#markers span {
+  width: min(87%, 87px);
+}
+body[data-motion] .tavlei-marker {
+  animation-play-state: var(--playing);
+}
+body[data-motion='paused'] {
+  --playing: paused;
+}
+body[data-motion='running'] {
+  --playing: running;
+}
+#detail {
+  position: sticky;
+  top: 14px;
+  background: #121722;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  background: var(--stage);
+  padding: 20px;
+}
+#zoom {
+  width: 192px;
+  max-width: 100%;
+}
+.copy {
+  padding: 20px 22px;
+}
+.copy > p:not(.kicker) {
+  font-size: 15px;
+}
+.files {
+  margin: 15px 0 21px;
+  font-size: 14px;
+  gap: 16px;
+  font-weight: 670;
+  flex-wrap: wrap;
+}
+label {
+  font-size: 13px;
+  display: block;
+}
+label a {
+  text-decoration: underline;
+}
+textarea {
+  background: #0b0f17;
+  margin: 7px 0;
+  resize: vertical;
+  color: #e5efec;
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+  width: 100%;
+  padding: 9px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  display: block;
+}
+#copy {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+}
+footer {
+  padding: 31px 0;
+  font-size: 14px;
+}
+@media (max-width: 1150px) {
+  #markers {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .layout {
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 303px;
+  }
+}
+@media (max-width: 980px) {
+  #markers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 850px) {
+  .layout {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  #markers {
+    width: 100%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #detail {
+    position: static;
+    display: grid;
+    grid-template-columns: 31% minmax(0, 1fr);
+    width: 100%;
+  }
+  .copy {
+    padding: 15px;
+  }
+  .lead {
+    align-items: start;
+    flex-direction: column;
+    margin-top: 27px;
+  }
+  .files {
+    margin: 12px 0;
+  }
+  #markers button {
+    min-height: 119px;
+  }
+  .stage {
+    padding: 10px;
+  }
+}
+@media (max-width: 640px) {
+  #markers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #markers button {
+    font-size: 12px;
+    min-height: 107px;
+  }
+  #markers span {
+    width: min(90%, 84px);
+  }
+  nav {
+    gap: 13px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .lead {
+    margin-bottom: 18px;
+  }
+  .tools {
+    font-size: 13px;
+    gap: 5px;
+    margin-top: 12px;
+  }
+  .tools button {
+    padding: 10px;
+  }
+  #play {
+    min-width: 66px;
+  }
+  #detail {
+    display: block;
+  }
+  .stage {
+    height: 152px;
+  }
+  #zoom {
+    width: 132px;
+  }
+  .copy {
+    padding: 15px;
+  }
+  h2 {
+    font-size: 25px;
+  }
+  .files {
+    gap: 14px;
+  }
+  .lead p:not(.kicker) {
+    font-size: 15px;
+  }
+}
+@media (max-width: 410px) {
+  #markers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  nav {
+    font-size: 12px;
+  }
+  .tools a {
+    padding: 6px;
+  }
+  .brand img {
+    width: 25px;
+  }
+}

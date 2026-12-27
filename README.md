@@ -1,18 +1,28 @@
 # Tavlei FX
 
-Cast a fireball, freeze the ground or open a black hole in three.js or Unity 6 URP. Find a spell by describing it, try it in the arena, then take the call into your game.
+**461 game effects for three.js, with Unity 6 URP in preview.** Cast a spell in your browser, swap its element and take the working scene into your game. MIT licensed.
 
-[Browse the catalog](https://tavlei.github.io/tavlei-fx/catalog/) and download one effect at a time. Each ZIP includes a player that opens offline and a Vite project you can edit. This checkout contains 461 effect IDs across 639 FXIR files.
+[Play the arena](https://tavlei.github.io/tavlei-fx/) · [Browse 461 effects](https://tavlei.github.io/tavlei-fx/catalog/) · [Mix a spell](https://tavlei.github.io/tavlei-fx/mix/) · [Get sprites](https://tavlei.github.io/tavlei-fx/sprites/) · [Ask a coding agent](#ask-a-coding-agent)
 
-[Mix your own spell](https://tavlei.github.io/tavlei-fx/mix/). Layer up to six effects in a browser, drag their start times and share a link. Save a looping GIF or export transparent PNG sprite sheets for 2D games with a [PixiJS example](examples/mixer#export-a-transparent-sprite-sheet). Download a self-contained HTML player and an [editable Svelte 5 project](examples/mixer) with the scene and its assets.
+<a href="https://tavlei.github.io/tavlei-fx/sprites/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/sprite-cast.png">
+    <img width="1104" src="docs/media/sprite-cast.webp" alt="Twelve examples from the sprite pack, including a fox familiar, an ice strike, a portal, a windmill and a steam train">
+  </picture>
+</a>
 
-[Play 48 sprite sheets](https://tavlei.github.io/tavlei-fx/sprites/) or [download the pack for 2D games](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-48-Sprites.zip). Each sheet includes 36 transparent frames, a JSON atlas and exact frame durations. [Cast a trio in PixiJS 8](https://tavlei.github.io/tavlei-fx/sprites/pixi/) and see [how it works](examples/pixi).
+## Take one into a game
 
-[Try the effects in review](https://tavlei.github.io/tavlei-fx/preview/) or [take 400 studies offline](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-400-Studies.zip). Extract the collection and open `Open.html`. Choose an element, orbit a cast or scrub its timeline. **Download ZIP** saves the selected effect as an editable three.js project, even offline. These studies are separate from the counts above.
+- **3D** — Open the [catalog](https://tavlei.github.io/tavlei-fx/catalog/) and choose **Download ZIP**. Each effect comes with an offline player and a Vite project you can edit. This checkout contains 461 effect IDs across 639 FXIR files.
+- **2D** — [Play 96 sprite sheets](https://tavlei.github.io/tavlei-fx/sprites/) or [download the pack](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-96-Sprites.zip). Each sheet has 36 transparent frames and a JSON timing map. [Play three at once in PixiJS 8](https://tavlei.github.io/tavlei-fx/sprites/pixi/) or [read the example](examples/pixi).
+- **Map markers** — [Try 24 animated signs](https://tavlei.github.io/tavlei-fx/sprites/markers/) or [download their PNGs, JSON and CSS](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-24-Markers.zip). Each 4 × 4 sheet loops on its own.
+- **Custom spells** — [Layer up to six effects](https://tavlei.github.io/tavlei-fx/mix/), drag their start times and share a link. Save the result as a GIF, a [transparent sprite sheet](examples/mixer#export-a-transparent-sprite-sheet) or a ZIP with an offline player and an [editable Svelte 5 project](examples/mixer).
 
-[![Launch the spell arena](docs/media/arena-preview.webp)](https://tavlei.github.io/tavlei-fx/)
+[Try the effects in review](https://tavlei.github.io/tavlei-fx/preview/) or [take 400 studies offline](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-400-Studies.zip). Extract the collection and open `Open.html` to inspect individual casts and download editable three.js projects. This gallery includes work awaiting art review and Unity parity. Its studies are separate from the 461 catalog IDs and may include new styles of existing effects.
 
-[Choose one of eight scenes](https://tavlei.github.io/tavlei-fx/) · [Offline arena](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-Arena.zip) · [Eight Vite starters](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-8-Starters.zip) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
+If you want to come back for new effects, **star this repository** to keep it in your GitHub stars.
+
+[Offline arena](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-Arena.zip) · [Eight Vite starters](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-8-Starters.zip) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
 
 ## Embed one effect
 
@@ -25,6 +35,8 @@ Choose an effect and element in the [catalog](https://tavlei.github.io/tavlei-fx
 [Play Rune Break](https://tavlei.github.io/tavlei-fx/fiber/) or [download its source](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-React.zip). Cast a fireball, an ice blade or a lightning bolt to break nine runes. The [React example](examples/fiber) shows how to play an impact from `onHit`, step the effects in `useFrame` and dispose the runtime on unmount. It bundles eight definitions and one texture. In the extracted folder run `npm install` and `npm run dev`.
 
 ## Run the arena
+
+[![Launch the spell arena](docs/media/arena-preview.webp)](https://tavlei.github.io/tavlei-fx/)
 
 Start in a local checkout with Node.js 22.23 and npm. Run these commands to build a standalone page.
 

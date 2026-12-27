@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>24 animated RPG map markers · Tavlei FX</title>
+    <meta
+      name="description"
+      content="24 looping game icons with transparent PNG sprite sheets, timing data and ready-to-use CSS. Preview markers from a forge to a boss lair."
+    />
+    <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/sprites/markers/" />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./markers.css" />
+    <link rel="stylesheet" href="./board.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="https://tavlei.github.io/tavlei-fx/"
+        ><img src="mark.svg" alt="" width="29" height="31" /> Tavlei FX</a
+      >
+      <nav>
+        <a href="https://tavlei.github.io/tavlei-fx/sprites/">2D sprites</a
+        ><a class="star" href="https://github.com/tavlei/tavlei-fx">☆ GitHub</a>
+      </nav>
+    </header>
+    <main>
+      <section class="lead">
+        <div>
+          <p class="kicker">RPG map kit &nbsp; / &nbsp; 24 icons</p>
+          <h1>Animated markers</h1>
+          <p>Choose a marker to get its PNG, frame timings and CSS.</p>
+        </div>
+        <a
+          class="pack"
+          href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-24-Markers.zip"
+          >Download all 24 ↓</a
+        >
+      </section>
+      <div class="tools">
+        <button id="play">Pause</button><button id="tone" aria-pressed="false">Light background</button
+        ><a href="./README.md">Guide ↗</a>
+      </div>
+      <div class="layout">
+        <div id="markers" role="group" aria-label="Map markers"></div>
+        <section id="detail" aria-label="Selected icon">
+          <div class="stage"><span id="zoom" aria-hidden="true"></span></div>
+          <div class="copy">
+            <p id="info" class="kicker"></p>
+            <h2 id="name" aria-live="polite"></h2>
+            <p id="text"></p>
+            <div class="files">
+              <a id="png" download>PNG ↓</a><a id="json" download>JSON ↓</a><a id="demo">View in 3D ↗</a>
+            </div>
+            <label for="snippet"
+              >HTML with <a href="./markers.css" download>markers.css</a> and the PNG folder</label
+            >
+            <textarea readonly rows="3" id="snippet" spellcheck="false"></textarea>
+            <button id="copy">Copy HTML</button>
+          </div>
+        </section>
+      </div>
+      <footer>
+        4 × 4 grid &nbsp; · &nbsp; 192 px per frame &nbsp; · &nbsp; <a href="./LICENSE.txt">MIT license</a>
+      </footer>
+    </main>
+    <script src="items.js"></script>
+    <script src="board.js"></script>
+  </body>
+</html>

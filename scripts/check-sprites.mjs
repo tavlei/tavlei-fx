@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 const dir = process.argv[3] ? resolve(process.argv[3]) : mkdtempSync(join(tmpdir(), 'tavlei-sprite-'));
 const root = join(dir, 'Tavlei-FX-Sprites');
-const files = unzipSync(readFileSync(process.argv[2] ?? 'out/Tavlei-FX-48-Sprites.zip'));
+const files = unzipSync(readFileSync(process.argv[2] ?? 'out/Tavlei-FX-96-Sprites.zip'));
 for (const [file, bytes] of Object.entries(files)) {
   const target = resolve(dir, file);
   assert.ok(target.startsWith(root + sep));
@@ -36,7 +36,7 @@ try {
   const ready = () => p.locator('#loading').waitFor({ state: 'hidden' });
   await p.goto(href);
   await ready();
-  assert.equal(await p.locator('#grid button').count(), 48);
+  assert.equal(await p.locator('#grid button').count(), 96);
   assert.equal(await p.locator('#play').innerText(), 'Play');
   for (const width of [320, 375, 514, 840, 910, 1200, 1440]) {
     await p.setViewportSize({ width, height: width < 600 ? 810 : 940 });
@@ -67,7 +67,7 @@ try {
   // Compare the browser's actual raster output for every sheet instead.
   const images = new Set();
   await p.locator('#scene').selectOption('alpha');
-  for (const row of live ? entries.filter((_, i) => i % 8 === 0) : entries) {
+  for (const row of live ? entries.filter((_, i) => i % 6 === 0) : entries) {
     await p.getByRole('button', { name: row.title, exact: true }).click();
     await ready();
     assert.equal(await p.locator('#title').innerText(), row.title);
@@ -93,7 +93,7 @@ try {
   await ready();
   assert.deepEqual(errors, []);
   console.log(
-    live ? 'Live sprite gallery passed' : '48 offline sprites passed',
+    live ? 'Live sprite gallery passed' : '96 offline sprites passed',
     'with search, category filters, controls, click-to-place, frame maps and 7 widths',
   );
 } finally {

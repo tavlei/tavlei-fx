@@ -5,12 +5,16 @@ import assert from 'node:assert/strict';
 import { PNG } from 'pngjs';
 import { zipSync } from 'three/addons/libs/fflate.module.js';
 const out = process.argv[2] ?? 'out/sprites',
-  pack = process.argv[3] ?? 'out/Tavlei-FX-48-Sprites.zip';
+  pack = process.argv[3] ?? 'out/Tavlei-FX-96-Sprites.zip';
 const bytes = (path) => readFileSync(join(out, path));
 const json = (path) => JSON.parse(bytes(path));
 const list = json('index.json');
-assert.equal(list.length, 48);
+assert.equal(list.length, 96);
 assert.equal(new Set(list.map((r) => r.name)).size, list.length);
+assert.equal(new Set(list.map((r) => r.title)).size, list.length);
+const groups = new Set(list.map((r) => r.group));
+assert.equal(groups.size, 16);
+for (const group of groups) assert.equal(list.filter((r) => r.group === group).length, 6);
 const archive = {};
 const include = (path) => {
   const data = bytes(path);

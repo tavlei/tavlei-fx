@@ -11,6 +11,7 @@ test('lift additive pixels into straight alpha and flip WebGL rows exactly once'
 });
 test('tile rectangles cover a single image with no overlap and conserve duration', () => {
   for (const [grid, tile] of [
+    [4, 192],
     [4, 512],
     [6, 256],
     [8, 128],

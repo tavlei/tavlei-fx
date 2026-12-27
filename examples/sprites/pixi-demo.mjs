@@ -1,4 +1,4 @@
-// Small PixiJS consumer in the 48-sheet archive. Requires npm install,
+// Small PixiJS consumer in the 96-sheet archive. Requires npm install,
 // then npm run dev. Each glint owns its own playhead and shares its sheet.
 import { Application } from 'pixi.js';
 import { createEffect } from './pixi.mjs';
