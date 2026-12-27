@@ -1,0 +1,12 @@
+{
+  "asset": "march_fan.mesh.json",
+  "kind": "An ivory war fan with alternating copper leaves and a central rivet",
+  "triangles": 430,
+  "generator": {
+    "script": "tools/meshes/procession.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

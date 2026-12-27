@@ -1,0 +1,12 @@
+{
+  "asset": "march_mast.mesh.json",
+  "kind": "A row of tall split sails caught on two leaning spars",
+  "triangles": 198,
+  "generator": {
+    "script": "tools/meshes/procession.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "march_totem.mesh.json",
+  "kind": "A painted sun eye on a square salt pillar flanked by two horn tips",
+  "triangles": 332,
+  "generator": {
+    "script": "tools/meshes/procession.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
