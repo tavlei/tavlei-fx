@@ -4636,3 +4636,165 @@ aliases:
     variant: beam/morning_star
     element: holy
     unverified: true
+  - terms:
+      en: ["cloud inn"]
+      ru: ["трактир над облаками"]
+    variant: environment_loop/cloud_inn
+    element: fire
+    unverified: true
+  - terms:
+      en: ["milk coop"]
+      ru: ["горная сыроварня"]
+    variant: environment_loop/milk_coop
+    element: nature
+    unverified: true
+  - terms:
+      en: ["granite pit"]
+      ru: ["карьер гранита"]
+    variant: environment_loop/granite_pit
+    element: earth
+    unverified: true
+  - terms:
+      en: ["butterfly lodge"]
+      ru: ["приют бабочек"]
+    variant: environment_loop/butterfly_lodge
+    element: nature
+    unverified: true
+  - terms:
+      en: ["red pass"]
+      ru: ["красный перевал"]
+    variant: environment_loop/red_pass
+    element: fire
+    unverified: true
+  - terms:
+      en: ["coal slope"]
+      ru: ["угольный склон"]
+    variant: environment_loop/coal_slope
+    element: tech
+    unverified: true
+  - terms:
+      en: ["winter mill"]
+      ru: ["мельница на снегу"]
+    variant: environment_loop/winter_mill
+    element: tech
+    unverified: true
+  - terms:
+      en: ["tea terrace"]
+      ru: ["чайная терраса"]
+    variant: environment_loop/tea_terrace
+    element: nature
+    unverified: true
+  - terms:
+      en: ["maple temple"]
+      ru: ["кленовый храм"]
+    variant: environment_loop/maple_temple
+    element: fire
+    unverified: true
+  - terms:
+      en: ["feather archive"]
+      ru: ["архив перьев"]
+    variant: environment_loop/feather_archive
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["pumpkin loft"]
+      ru: ["тыквенная башня"]
+    variant: environment_loop/pumpkin_loft
+    element: fire
+    unverified: true
+  - terms:
+      en: ["cloud seer"]
+      ru: ["дом предсказателя"]
+    variant: environment_loop/cloud_seer
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["sundial house"]
+      ru: ["дом солнечных часов"]
+    variant: environment_loop/sundial_house
+    element: earth
+    unverified: true
+  - terms:
+      en: ["copper forge"]
+      ru: ["медеплавильня"]
+    variant: environment_loop/copper_forge
+    element: earth
+    unverified: true
+  - terms:
+      en: ["falcon roost"]
+      ru: ["соколиная башня"]
+    variant: environment_loop/falcon_roost
+    element: nature
+    unverified: true
+  - terms:
+      en: ["opal chapel"]
+      ru: ["опаловая часовня"]
+    variant: environment_loop/opal_chapel
+    element: tech
+    unverified: true
+  - terms:
+      en: ["mist bridge"]
+      ru: ["мост в тумане"]
+    variant: environment_loop/mist_bridge
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["lunar aquarium"]
+      ru: ["лунный аквариум"]
+    variant: environment_loop/lunar_aquarium
+    element: tech
+    unverified: true
+  - terms:
+      en: ["berry cottage"]
+      ru: ["ягодный домик"]
+    variant: environment_loop/berry_cottage
+    element: fire
+    unverified: true
+  - terms:
+      en: ["echo hall"]
+      ru: ["зал эха"]
+    variant: environment_loop/echo_hall
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["pine yard"]
+      ru: ["хвойный двор"]
+    variant: environment_loop/pine_yard
+    element: nature
+    unverified: true
+  - terms:
+      en: ["sapphire silo"]
+      ru: ["сапфировое зернохранилище"]
+    variant: environment_loop/sapphire_silo
+    element: tech
+    unverified: true
+  - terms:
+      en: ["mushroom mill"]
+      ru: ["грибная мельница"]
+    variant: environment_loop/mushroom_mill
+    element: fire
+    unverified: true
+  - terms:
+      en: ["stone zipline"]
+      ru: ["канатная переправа"]
+    variant: environment_loop/stone_zipline
+    element: earth
+    unverified: true
+  - terms:
+      en: ["silver nest"]
+      ru: ["серебряное гнездо"]
+    variant: environment_loop/silver_nest
+    element: tech
+    unverified: true
+  - terms:
+      en: ["wind turbine"]
+      ru: ["ветрогенератор"]
+    variant: environment_loop/wind_turbine
+    element: earth
+    unverified: true
+  - terms:
+      en: ["cliff monastery"]
+      ru: ["монастырь на скале"]
+    variant: environment_loop/cliff_monastery
+    element: arcane
+    unverified: true

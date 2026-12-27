@@ -2281,8 +2281,35 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane, bank_vault, pottery, apothecary, bee_farm, puppet_stage, sorting_office, stable, weather_vane, weavers_loom, apple_press, fish_market, hot_spring, moon_library, watch_lantern, flower_stall, brewery, tollgate, tailor, roadside_inn, sun_temple, stamping_press, star_market, plant_nursery, snow_station, tiered_pagoda, sun_ziggurat, rose_chapel, suspended_viaduct, garden_minaret, cloud_keep, pearl_rotunda, fire_watch, basalt_oracle, stone_aqueduct, star_museum, meadow_shrine, hill_fort, saffron_arch, midnight_stage, wind_harp, crystal_reservoir, ice_citadel, lotus_court, amber_colossus, ribbon_lift, lunar_bridge, hourglass_hall, dragon_gate, orbital_radar, launch_bay, power_pylon, ice_drill, solar_tracker, pressure_gate, fusion_lab, scout_pad, freight_bot, thermal_vent, docking_clamp, cargo_sling, relay_dish, ore_separator, rescue_beacon, listening_array, radio_silo, plasma_hammer, colony_centrifuge, airlock_stairs, transfer_pipe, bio_foundry, scanner_arch, hydrogen_stack, hill_tram, forest_express, harbor_bus, snow_rescue, orchard_cart, race_pit, canal_metro, dune_buggy, pearl_junk, reef_sub, river_paddle, harbor_tug, port_lock, islet_skiff, canal_gondola, kayak_race, medevac_pad, twin_lift, storm_kite, ridge_glider, signal_blimp, cargo_drop, runway_beacon, orbital_shuttle]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane, bank_vault, pottery, apothecary, bee_farm, puppet_stage, sorting_office, stable, weather_vane, weavers_loom, apple_press, fish_market, hot_spring, moon_library, watch_lantern, flower_stall, brewery, tollgate, tailor, roadside_inn, sun_temple, stamping_press, star_market, plant_nursery, snow_station, tiered_pagoda, sun_ziggurat, rose_chapel, suspended_viaduct, garden_minaret, cloud_keep, pearl_rotunda, fire_watch, basalt_oracle, stone_aqueduct, star_museum, meadow_shrine, hill_fort, saffron_arch, midnight_stage, wind_harp, crystal_reservoir, ice_citadel, lotus_court, amber_colossus, ribbon_lift, lunar_bridge, hourglass_hall, dragon_gate, orbital_radar, launch_bay, power_pylon, ice_drill, solar_tracker, pressure_gate, fusion_lab, scout_pad, freight_bot, thermal_vent, docking_clamp, cargo_sling, relay_dish, ore_separator, rescue_beacon, listening_array, radio_silo, plasma_hammer, colony_centrifuge, airlock_stairs, transfer_pipe, bio_foundry, scanner_arch, hydrogen_stack, hill_tram, forest_express, harbor_bus, snow_rescue, orchard_cart, race_pit, canal_metro, dune_buggy, pearl_junk, reef_sub, river_paddle, harbor_tug, port_lock, islet_skiff, canal_gondola, kayak_race, medevac_pad, twin_lift, storm_kite, ridge_glider, signal_blimp, cargo_drop, runway_beacon, orbital_shuttle, cloud_inn, milk_coop, granite_pit, butterfly_lodge, red_pass, coal_slope, winter_mill, tea_terrace, maple_temple, feather_archive, pumpkin_loft, cloud_seer, sundial_house, copper_forge, falcon_roost, opal_chapel, mist_bridge, lunar_aquarium, berry_cottage, echo_hall, pine_yard, sapphire_silo, mushroom_mill, stone_zipline, silver_nest, wind_turbine, cliff_monastery]
     variant_specs:
+      cliff_monastery: [realistic, arcane, idle]
+      wind_turbine: [realistic, earth, idle]
+      silver_nest: [realistic, tech, idle]
+      stone_zipline: [realistic, earth, idle]
+      mushroom_mill: [realistic, fire, idle]
+      sapphire_silo: [realistic, tech, idle]
+      pine_yard: [realistic, nature, idle]
+      echo_hall: [realistic, arcane, idle]
+      berry_cottage: [realistic, fire, idle]
+      lunar_aquarium: [realistic, tech, idle]
+      mist_bridge: [realistic, arcane, idle]
+      opal_chapel: [realistic, tech, idle]
+      falcon_roost: [realistic, nature, idle]
+      copper_forge: [realistic, earth, idle]
+      sundial_house: [realistic, earth, idle]
+      cloud_seer: [realistic, arcane, idle]
+      pumpkin_loft: [realistic, fire, idle]
+      feather_archive: [realistic, arcane, idle]
+      maple_temple: [realistic, fire, idle]
+      tea_terrace: [realistic, nature, idle]
+      winter_mill: [realistic, tech, idle]
+      coal_slope: [realistic, tech, idle]
+      red_pass: [realistic, fire, idle]
+      butterfly_lodge: [realistic, nature, idle]
+      granite_pit: [realistic, earth, idle]
+      milk_coop: [realistic, nature, idle]
+      cloud_inn: [realistic, fire, idle]
       orbital_shuttle: [realistic, arcane, idle]
       runway_beacon: [realistic, tech, idle]
       cargo_drop: [realistic, fire, idle]
@@ -2416,6 +2443,33 @@ values:
       watermill: [realistic, water, idle]
       windmill: [realistic, wind, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      cliff_monastery: "A small banner flies over a walled sanctuary and its hillside stairs."
+      wind_turbine: "Three broad sails spin on the top of a tapering mast above a power shed."
+      silver_nest: "A hatching egg peeks above a crown of sloping silver beams."
+      stone_zipline: "A freely hanging basket rides between two limestone shelves."
+      mushroom_mill: "A polka-dot roof shelters a little flour mill and its six vanes."
+      sapphire_silo: "An enclosed bucket conveyor carries grain to a sapphire silo."
+      pine_yard: "A pair of crossed axes turn on the sign of a forest yard."
+      echo_hall: "A swinging concert bell fills the circular opening of a tall echo hall."
+      berry_cottage: "A round berry cottage with a door that swings outward on its hinges."
+      lunar_aquarium: "A small fish swims through the lit tank of an alpine aquarium."
+      mist_bridge: "A keeper sends a glowing carriage through two archways on a high stone crossing."
+      opal_chapel: "A crystal nave opens its front iris in a slow pendulum swing."
+      falcon_roost: "A falcon banks in front of a pair of watch perches."
+      copper_forge: "A ladle tips hot ore into a mould under an angled flue."
+      sundial_house: "A long gnomon crosses a ring of turquoise hour markers."
+      cloud_seer: "A blue crystal ball rises free of the brass cup of a fortune teller."
+      pumpkin_loft: "A crow rocks on the bent stalk of a pumpkin-shaped home."
+      feather_archive: "A giant quill leans back and forth over an illuminated manuscript."
+      maple_temple: "A lacquered prayer drum spins inside a two-storey maple shrine."
+      tea_terrace: "A teapot suspended from a bamboo hoist tips over a waiting cup."
+      winter_mill: "A vertical ice saw spins at the foot of a narrow winter mill."
+      coal_slope: "A mine cart climbs a slanted pair of rails to a hillside bunker."
+      red_pass: "A signal arm waves travellers through a saddle between two red towers."
+      butterfly_lodge: "A butterfly circles the copper roof of a glass-fronted lodge."
+      granite_pit: "A timber derrick hoists a block out of a stepped granite quarry."
+      milk_coop: "A cheese wheel rolls between the uprights of a timber press."
+      cloud_inn: "A little traveller inn rocks its welcoming mug sign above the steps."
       orbital_shuttle: "A winged research shuttle clears a three storey gantry and its exhaust pit."
       runway_beacon: "A runway control mast sweeps two beams above a lined tarmac and airport terminal."
       cargo_drop: "A striped parachute steers a supply crate onto a marked landing zone."
