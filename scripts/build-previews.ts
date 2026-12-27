@@ -26,8 +26,7 @@ function copy(source: string, relative: string) {
 }
 function revision(repo: string) {
   if (!revisions.has(repo)) {
-    const git = (...params: string[]) =>
-      execFileSync('git', ['-C', repo, ...params], { encoding: 'utf8' }).trim();
+    const git = (...params: string[]) => execFileSync('git', ['-C', repo, ...params], { encoding: 'utf8' }).trim();
     if (git('status', '--porcelain', '--', 'effects', 'textures', 'taxonomy/role.yaml', 'factory/batches'))
       throw Error('Commit the review inputs before building previews in ' + repo);
     revisions.set(repo, git('rev-parse', 'HEAD'));
@@ -42,8 +41,7 @@ for (let i = 0; i < args.length; i += 3) {
   const repo = resolve(dirname(manifest), '../..');
   const commit = revision(repo);
   const { batch, jobs } = readRecord(manifest, BatchManifest);
-  if (!/^[a-z0-9_-]+$/.test(batch) || basename(manifest) !== batch + '.yaml')
-    throw Error('Unexpected batch name');
+  if (!/^[a-z0-9_-]+$/.test(batch) || basename(manifest) !== batch + '.yaml') throw Error('Unexpected batch name');
   const roles = yaml.parse(read(join(repo, 'taxonomy/role.yaml'))).values;
   for (const job of jobs) {
     const { key } = job;
@@ -72,8 +70,7 @@ for (let i = 0; i < args.length; i += 3) {
       throw Error('Missing or stale render for ' + slug);
 
     const frame =
-      report.results.find((r) => r.name === 'silhouette')?.detail.match(/frame_\d\d\.png/)?.[0] ??
-      'frame_04.png';
+      report.results.find((r) => r.name === 'silhouette')?.detail.match(/frame_\d\d\.png/)?.[0] ?? 'frame_04.png';
     copy(join(dir, frame), 'thumbs/' + slug + '.png');
     copy(join(dir, 'anim.gif'), 'motion/' + slug + '.gif');
     copy(src, 'data/' + slug + '.json');
@@ -95,8 +92,7 @@ for (let i = 0; i < args.length; i += 3) {
     const author = path.replace(/\.json$/, '.ts');
     const brief = roles.find((r: { id: string }) => r.id === role)?.variant_briefs?.[variant];
     const authored = read(join(repo, author)).match(/^\/\/ ([^\r\n]{10,240}\.)\r?\n/)?.[1];
-    const description =
-      authored ?? (brief ? brief[0].toUpperCase() + brief.slice(1).replace(/[.]?$/, '.') : '');
+    const description = authored ?? (brief ? brief[0].toUpperCase() + brief.slice(1).replace(/[.]?$/, '.') : '');
     entries.push({
       slug,
       collection,
@@ -128,4 +124,33 @@ buildSync({
   legalComments: 'inline',
   alias: { '@tavlei-fx/spec': resolve('runtimes/web/src/spec-shim.ts') },
 });
+// Separate build outputs let every ZIP share the same runtime on the site.
+// Downloaders fetch the compact ESM build, an offline player, and one study.
+const kit = 'examples/previews/kit/';
+for (const name of ['index.html', 'scene.js', 'main.js']) copy(kit + name, 'kit/' + name);
+copy('node_modules/zod/LICENSE', 'zod-license.txt');
+copy('node_modules/fflate/LICENSE', 'fflate-license.txt');
+const common = {
+  target: 'es2022',
+  bundle: true,
+  minify: true,
+  legalComments: 'inline',
+  alias: { '@tavlei-fx/spec': resolve('runtimes/web/src/spec-shim.ts') },
+} as const;
+buildSync({
+  ...common,
+  entryPoints: [kit + 'runtime.js'],
+  outfile: join(root, 'kit/runtime.js'),
+  format: 'esm',
+  external: ['three', 'three.quarks', 'quarks.core'],
+});
+buildSync({
+  ...common,
+  entryPoints: [kit + 'scene.js'],
+  outfile: join(root, 'kit/player.js'),
+  format: 'iife',
+  globalName: 'TavleiStudy',
+  define: { 'import.meta.url': 'document.baseURI' },
+});
+
 console.log('Built ' + entries.length + ' studies with ' + textures.size + ' textures in ' + root);
