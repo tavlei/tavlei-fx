@@ -136,3 +136,69 @@ aliases:
     variant: aoe/firestorm
     element: fire
     unverified: true
+  - terms:
+      en: ["constellation"]
+      ru: ["вспышка созвездия"]
+    variant: nova/constellation
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["moonfall"]
+      ru: ["падение луны"]
+    variant: sky_strike/moonfall
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["orbit lock"]
+      ru: ["орбитальная ловушка"]
+    variant: aoe/orbit_lock
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["star compass"]
+      ru: ["звёздный компас"]
+    variant: portal/star_compass
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["sundial"]
+      ru: ["солнечные часы"]
+    variant: cast/sundial
+    element: holy
+    unverified: true
+  - terms:
+      en: ["hourglass"]
+      ru: ["песочные часы над зоной"]
+    variant: telegraph/hourglass
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["astrolabe"]
+      ru: ["щит астролябия"]
+    variant: shield/astrolabe
+    element: holy
+    unverified: true
+  - terms:
+      en: ["crescent wings"]
+      ru: ["крылья из лунных перьев"]
+    variant: aura/crescent_wings
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["comet shard"]
+      ru: ["осколок кометы"]
+    variant: projectile/comet_shard
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["north star"]
+      ru: ["полярная звезда"]
+    variant: world_ui/north_star
+    element: holy
+    unverified: true
+  - terms:
+      en: ["zenith"]
+      ru: ["достижение зенита"]
+    variant: level_up/zenith
+    element: holy
+    unverified: true

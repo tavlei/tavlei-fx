@@ -199,3 +199,18 @@ def test_spell_lab_toon_contract(cells, tax):
     for name in spells:
         role, variant = name.split("/")
         assert tax["roles"][role]["variant_briefs"][variant]
+
+
+def test_explicit_variant_specs_match_catalog_and_assets(cells, tax):
+    import json
+    for role, data in tax["roles"].items():
+        for variant, (style, element, intensity) in data.get("variant_specs", {}).items():
+            name = f"{role}/{variant}"
+            assert data["variant_briefs"][variant]
+            assert [c["key"] for c in cells if c["id"] == name] == [
+                f"{name}:{element}:{style}:{intensity}"
+            ]
+            path = bc.ROOT / "effects" / name / f"{style}.fx.json"
+            effect = json.loads(path.read_text(encoding="utf-8"))
+            assert (effect["id"], effect["style"], effect["defaultElement"]) == (name, style, element)
+            assert effect["taxonomy"]["intensity"] == intensity
