@@ -7,6 +7,8 @@
 - Short shots play once. Loops run to the end of the longest track. Compound effects also receive one hit halfway through their first cycle. The playback speed menu changes the preview rate.
 - **Copy link** saves the setting and current tracks in the URL, including hidden layers. No account is needed. **Download ZIP** creates a project in the browser. Draft links depend on the studies still being available during review.
 
+[![An orb changes from ice to fire and moves along the timeline. Two more presets show a windmill and a winged mage.](https://tavlei.github.io/tavlei-fx/mixer.gif)](https://tavlei.github.io/tavlei-fx/mix/?preset=frost%20duel)
+
 ## Use the project
 
 Unzip your download and open `Play.html` in a WebGL 2 browser for offline playback. The snapshot includes the player, the scene, all selected effects and the required textures and models.
