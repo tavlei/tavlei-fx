@@ -27,7 +27,16 @@ export const beacons = {
   waystone: 'violet_coat',
   sextant: 'cliff_coat',
 } as const;
+export const currents = {
+  paper_skiff: 'mint_glass',
+  surf: 'rain_glass',
+  frost_clump: 'rain_glass',
+  thorn_tip: 'thorn_bark',
+  sonic_hoop: 'rain_glass',
+  sludge_drop: 'mint_glass',
+} as const;
 export const coats = {
+  ...currents,
   ...beacons,
   ...battlewear,
   ...apothecary,

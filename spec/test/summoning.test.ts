@@ -1,10 +1,21 @@
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { stage, beacons, battlewear, apothecary, coats, solidify, figure, vortexTrail } from '../src/summoning';
+import {
+  stage,
+  currents,
+  beacons,
+  battlewear,
+  apothecary,
+  coats,
+  solidify,
+  figure,
+  vortexTrail,
+} from '../src/summoning';
 import { fade } from '../src/layers';
 import { carried } from '../src/bands';
 
 const sources = [
+  [currents, 'currents'],
   [beacons, 'beacons'],
   [battlewear, 'battlewear'],
   [apothecary, 'apothecary'],

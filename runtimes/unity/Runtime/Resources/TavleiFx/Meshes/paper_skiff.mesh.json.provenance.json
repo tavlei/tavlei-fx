@@ -1,0 +1,12 @@
+{
+  "asset": "paper_skiff.mesh.json",
+  "kind": "Marbled hull and two overlapping ivory lateen sails",
+  "triangles": 300,
+  "generator": {
+    "script": "tools/meshes/currents.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
