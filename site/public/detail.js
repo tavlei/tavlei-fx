@@ -5,6 +5,7 @@ import { texturesReady } from '../../runtimes/web/src/textures';
 import { preloadMeshes } from '../../runtimes/web/src/modules/mesh';
 import { prepareDownload, saveDownload } from '../../examples/previews/download';
 import { byId as el, address } from './navigation';
+import { embedTag } from '../../examples/embed/links.mjs';
 import { callFor, pretty } from './labels.mjs';
 
 const { rows, t } = JSON.parse(el('study').textContent);
@@ -231,6 +232,14 @@ el('zip').onclick = async () => {
 for (const [id, get] of [
   ['copy', () => el('snippet').textContent],
   ['share', () => location.href],
+  [
+    'embed',
+    () =>
+      embedTag(row.slug, element, {
+        lang: document.documentElement.lang.split('-')[0],
+        light: el('stage').classList.contains('day'),
+      }),
+  ],
 ]) {
   const button = el(id),
     label = button.textContent;

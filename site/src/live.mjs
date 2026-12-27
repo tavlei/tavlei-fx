@@ -168,7 +168,8 @@ function effectView(ctx) {
  ${label(t.element, `<select id="element"${row.elements.length === 1 ? ' disabled' : ''}>${palettes}</select>`)}
  </div>
  <div class="cta"><button type="button" class="primary" id="zip">↓ &nbsp;${t.download}</button>
- <button type="button" class="text" id="share">${t.copyLink}</button></div>
+ <button type="button" class="text" id="share">${t.copyLink}</button>
+ <button type="button" class="text" id="embed">${t.embed}</button></div>
  <p class="small" id="help" role="status">${t.starter}</p>
  <div class="snippet"><div><h2>${t.code}</h2><button id="copy" class="text" type="button">${t.copy}</button></div>
  <pre><code id="snippet">${esc(text)}</code></pre></div>
