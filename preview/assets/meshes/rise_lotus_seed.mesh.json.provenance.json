@@ -1,0 +1,12 @@
+{
+  "asset": "rise_lotus_seed.mesh.json",
+  "kind": "A blue seed rising from two concentric sets of bent ivory petals",
+  "triangles": 1120,
+  "generator": {
+    "script": "tools/meshes/upheaval.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
