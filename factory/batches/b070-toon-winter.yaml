@@ -1,0 +1,410 @@
+v: 1
+batch: b070-toon-winter
+branch: fx/spellbook
+created: 2026-12-27T00:38:55.710Z
+jobs:
+  - cells:
+      - projectile/snowball:ice:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_08.png: coverage 3.29% on light vs 4.70% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: projectile/snowball
+      style: toon
+    renderedHash: 5980701272c3bf5e415c99f33f964c64261187b2a4a8d67773537a2c97ace836
+    rounds: 0
+    state: critic
+  - cells:
+      - shield/glacier:ice:toon:defensive
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (compound)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.001
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_01.png: coverage 16.31% on light vs 19.97% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: shield/glacier
+      style: toon
+    renderedHash: 7dd2c35b71942871387a9b00d6b259731fb3715ca03c4bf529348aa00e9ffc8e
+    rounds: 0
+    state: critic
+  - cells:
+      - environment_loop/frost_plume:ice:toon:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.821, coverageRatio 0.940, histDistance 0.155
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_04.png: coverage 5.34% on light vs 7.22% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: environment_loop/frost_plume
+      style: toon
+    renderedHash: 66fc2e91471a31a4af88c8d362ea045e62f312c65beedf67cc01eb8f5fac9a33
+    rounds: 0
+    state: critic
+  - cells:
+      - beam/icicle:ice:toon:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (no travel or impact phase)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 4.46% on light vs 5.26% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: beam/icicle
+      style: toon
+    renderedHash: 900cc558f65013afdd6913ca85b338467ef9635c031c5fe12590dff56ffa983a
+    rounds: 0
+    state: critic
+  - cells:
+      - aoe/ice_totem:ice:toon:game_changer
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_04.png: coverage 16.10% on light vs 18.45% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: aoe/ice_totem
+      style: toon
+    renderedHash: 8dbf8f24e84e9fb88453e52eeebef42c08f72c06270ae27f302556a70f79a2d7
+    rounds: 0
+    state: critic
+  - cells:
+      - nova/snowflake:ice:toon:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 7.86% on light vs 12.44% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: nova/snowflake
+      style: toon
+    renderedHash: 8065be32835872023d5754be6a2fea66e30335dd8bc5efb84db6e42c3bff472a
+    rounds: 0
+    state: critic
+  - cells:
+      - ground_slam/frozen_spires:ice:toon:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 20.10% on light vs 24.10% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: ground_slam/frozen_spires
+      style: toon
+    renderedHash: 08064e531bb9f844585cf7b629b16a3b5f24d3f5f3b5821d52f6d8fc12f6cd23
+    rounds: 0
+    state: critic
+  - cells:
+      - portal/snow_globe:ice:toon:game_changer
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.991, coverageRatio 0.999, histDistance 0.007
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_08.png: coverage 24.29% on light vs 26.34% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: portal/snow_globe
+      style: toon
+    renderedHash: b9cb59638e85f61ee3a082a78c46fb71254c33fa02c2533e2d92b565f1d9c22f
+    rounds: 0
+    state: critic
+  - cells:
+      - cast/frost_crown:ice:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (no travel or impact phase)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_08.png: coverage 4.85% on light vs 5.54% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: cast/frost_crown
+      style: toon
+    renderedHash: 96af78d8c3dd4eeef82402d4c4e110e4c2c4e526d6a01e3b79cf237161e332bc
+    rounds: 0
+    state: critic
+  - cells:
+      - vortex/snow_flurry:ice:toon:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.859, coverageRatio 0.995, histDistance 0.021
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_09.png: coverage 8.53% on light vs 10.42% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: vortex/snow_flurry
+      style: toon
+    renderedHash: e59a660086019afe5900b2eb76a61caba6de284d28c2939cf2d64a25c5e2c096
+    rounds: 0
+    state: critic
+  - cells:
+      - movement/skate:ice:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 2.90% on light vs 3.62% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: movement/skate
+      style: toon
+    renderedHash: 0890f9b801e79750f94f6444ec71ab524c781ea50bedd1c9fb1044cb87363a88
+    rounds: 0
+    state: critic
+  - cells:
+      - line_wave/ice_bridge:ice:toon:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 8.20% on light vs 8.92% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: line_wave/ice_bridge
+      style: toon
+    renderedHash: db222d44ab287120b36a6c26ebd86dafaaf3808de8189821daf1cc4c32f4a7b5
+    rounds: 0
+    state: critic
+  - cells:
+      - telegraph/avalanche:ice:toon:defensive
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.001
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_08.png: coverage 5.45% on light vs 6.63% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: telegraph/avalanche
+      style: toon
+    renderedHash: c106faa15d2a0c0334f4cac3f2ffaa54c3d360627d52a53fa74c55d20c401116
+    rounds: 0
+    state: critic
+localFilter: off
+style: toon

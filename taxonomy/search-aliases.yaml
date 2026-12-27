@@ -262,3 +262,81 @@ aliases:
     variant: projectile/seed_pod
     element: nature
     unverified: true
+  - terms:
+      en: ["ice totem"]
+      ru: ["ледяной тотем"]
+    variant: aoe/ice_totem
+    element: ice
+    unverified: true
+  - terms:
+      en: ["ice bridge"]
+      ru: ["ледяной мост"]
+    variant: line_wave/ice_bridge
+    element: ice
+    unverified: true
+  - terms:
+      en: ["glacier"]
+      ru: ["ледяной бастион"]
+    variant: shield/glacier
+    element: ice
+    unverified: true
+  - terms:
+      en: ["snowflake"]
+      ru: ["взрыв снежинки"]
+    variant: nova/snowflake
+    element: ice
+    unverified: true
+  - terms:
+      en: ["avalanche"]
+      ru: ["предупреждение о лавине"]
+    variant: telegraph/avalanche
+    element: ice
+    unverified: true
+  - terms:
+      en: ["frozen spires"]
+      ru: ["ледяные пики"]
+    variant: ground_slam/frozen_spires
+    element: ice
+    unverified: true
+  - terms:
+      en: ["icicle"]
+      ru: ["луч из сосулек"]
+    variant: beam/icicle
+    element: ice
+    unverified: true
+  - terms:
+      en: ["frost plume"]
+      ru: ["ледяной пар"]
+    variant: environment_loop/frost_plume
+    element: ice
+    unverified: true
+  - terms:
+      en: ["frost crown"]
+      ru: ["корона стужи"]
+    variant: cast/frost_crown
+    element: ice
+    unverified: true
+  - terms:
+      en: ["snow globe"]
+      ru: ["портал в снежный шар"]
+    variant: portal/snow_globe
+    element: ice
+    unverified: true
+  - terms:
+      en: ["skate"]
+      ru: ["ледяное скольжение"]
+    variant: movement/skate
+    element: ice
+    unverified: true
+  - terms:
+      en: ["snow flurry"]
+      ru: ["снежная круговерть"]
+    variant: vortex/snow_flurry
+    element: ice
+    unverified: true
+  - terms:
+      en: ["snowball"]
+      ru: ["снежок"]
+    variant: projectile/snowball
+    element: ice
+    unverified: true
