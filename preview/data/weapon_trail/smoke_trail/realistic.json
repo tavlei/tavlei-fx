@@ -1,0 +1,1310 @@
+{
+  "defaultElement": "fire",
+  "duration": 2.148,
+  "elements": {
+    "fire": {
+      "gradients": {}
+    },
+    "neutral": {
+      "gradients": {
+        "flame": [
+          {
+            "a": 0.42,
+            "color": "#ffd8a2",
+            "t": 0
+          },
+          {
+            "a": 0.42,
+            "color": "#ffd8a2",
+            "t": 0.16
+          },
+          {
+            "a": 0.336,
+            "color": "#cc7a61",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#cc7a61",
+            "t": 1
+          }
+        ],
+        "soot": [
+          {
+            "a": 0.79,
+            "color": "#aba399",
+            "t": 0
+          },
+          {
+            "a": 0.79,
+            "color": "#aba399",
+            "t": 0.16
+          },
+          {
+            "a": 0.6320000000000001,
+            "color": "#756d6b",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#756d6b",
+            "t": 1
+          }
+        ],
+        "tip": [
+          {
+            "a": 0.89,
+            "color": "#85899b",
+            "t": 0
+          },
+          {
+            "a": 0.89,
+            "color": "#85899b",
+            "t": 0.16
+          },
+          {
+            "a": 0.7120000000000001,
+            "color": "#485164",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#485164",
+            "t": 1
+          }
+        ],
+        "trail": [
+          {
+            "a": 1,
+            "color": "#ffdf9e",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffdf9e",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#bb9f72",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#bb9f72",
+            "t": 1
+          }
+        ],
+        "whip": [
+          {
+            "a": 1,
+            "color": "#edeeee",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#edeeee",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#ad8471",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#ad8471",
+            "t": 1
+          }
+        ]
+      }
+    }
+  },
+  "emitters": [
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.8608841907552082,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.8608841907552082,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_0",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        7.3333333,
+        2,
+        237.2916667
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0599167
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9012293491784144,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.9012293491784144,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_1",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        6,
+        2,
+        226.875
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1198333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9374018286413953,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.9374018286413953,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_2",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        4.6666667,
+        2,
+        216.4583333
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.17975
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9669365344465977,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.9669365344465977,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_3",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        3.3333333,
+        2,
+        206.0416667
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2396667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9878207252018059,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.9878207252018059,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_4",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        2,
+        2,
+        195.625
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2995833
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9986311778198096,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.9986311778198096,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_5",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        0.6666667,
+        2,
+        185.2083333
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3595
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9986311778198096,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.9986311778198096,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_6",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        -0.6666667,
+        2,
+        174.7916667
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4194167
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9878207252018059,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.9878207252018059,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_7",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        -2,
+        2,
+        164.375
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4793333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9669365344465977,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.9669365344465977,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_8",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        -3.3333333,
+        2,
+        153.9583333
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.53925
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9374018286413953,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.9374018286413953,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_9",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        -4.6666667,
+        2,
+        143.5416667
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5991667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.9012293491784144,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.9012293491784144,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_10",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        -6,
+        2,
+        133.125
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6590833
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.8608841907552082,
+          "color": "#eaf2ff",
+          "t": 0
+        },
+        {
+          "a": 0.8608841907552082,
+          "color": "#eaf2ff",
+          "t": 1
+        }
+      ],
+      "id": "blade_11",
+      "lifetime": 0.0679167,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.082,
+        "mesh": {
+          "file": "meshes/watch_blade.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/forge_grain.png"
+        }
+      },
+      "rotation3d": [
+        -7.3333333,
+        2,
+        122.7083333
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.694,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "grip_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "grip",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.3,
+        -3.27,
+        -2.46
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#43303a",
+          "t": 0
+        },
+        {
+          "a": 0.68,
+          "color": "#43303a",
+          "t": 0.137
+        },
+        {
+          "a": 0.6596000000000001,
+          "color": "#43303a",
+          "t": 0.732
+        },
+        {
+          "a": 0,
+          "color": "#43303a",
+          "t": 1
+        }
+      ],
+      "id": "grip",
+      "lifetime": 0.627,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/scribe_halo.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.836,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.62
+        ],
+        [
+          0.23,
+          0.97
+        ],
+        [
+          0.72,
+          1
+        ],
+        [
+          1,
+          1.14
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.78,
+          "color": "#85482a",
+          "t": 0
+        },
+        {
+          "a": 0.916,
+          "color": "#9e6247",
+          "t": 0.079
+        },
+        {
+          "a": 0.849,
+          "color": "#775b54",
+          "t": 0.293
+        },
+        {
+          "a": 0,
+          "color": "#61545a",
+          "t": 1
+        }
+      ],
+      "id": "soot",
+      "lifetime": [
+        0.697,
+        1.129
+      ],
+      "loop": false,
+      "maxParticles": 53,
+      "noise": {
+        "frequency": 1.8,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.347
+      },
+      "phase": "travel",
+      "rate": 41,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.24,
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -29,
+        35
+      ],
+      "shape": {
+        "radius": 0.068,
+        "type": "sphere"
+      },
+      "size": [
+        0.462,
+        0.843
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.116,
+        0.35,
+        -0.03
+      ]
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffcf69",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffcf69",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#e75f1b",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#e75f1b",
+          "t": 1
+        }
+      ],
+      "gravity": 2.864,
+      "id": "trail",
+      "lifetime": [
+        0.271,
+        0.63
+      ],
+      "loop": false,
+      "maxParticles": 51,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.16
+      },
+      "phase": "travel",
+      "rate": 72,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.592,
+        "mode": "stretched",
+        "order": 3,
+        "stretch": 0.046,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.089,
+        "type": "sphere"
+      },
+      "size": [
+        0.029,
+        0.071
+      ],
+      "space": "world",
+      "speed": [
+        0.07,
+        0.376
+      ],
+      "velocity": [
+        -0.147,
+        0.107,
+        0
+      ]
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.74,
+          "color": "#f3921c",
+          "t": 0
+        },
+        {
+          "a": 0.74,
+          "color": "#f3921c",
+          "t": 0.16
+        },
+        {
+          "a": 0.592,
+          "color": "#cd300b",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#cd300b",
+          "t": 1
+        }
+      ],
+      "id": "flame",
+      "lifetime": 0.227,
+      "loop": false,
+      "maxParticles": 11,
+      "phase": "travel",
+      "rate": 33,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.11,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.056,
+        "type": "sphere"
+      },
+      "size": 0.381,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.007
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffcf69",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffcf69",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#e75f1b",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#e75f1b",
+          "t": 1
+        }
+      ],
+      "id": "whip",
+      "lifetime": 0.24,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.3,
+        "mode": "billboard",
+        "order": 4,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.817,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.6
+        ],
+        [
+          0.18,
+          1
+        ],
+        [
+          1,
+          0.15
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "tip_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "tip",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        1.0799999999999998,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.883,
+          "color": "#a98067",
+          "t": 0
+        },
+        {
+          "a": 0.883,
+          "color": "#a98067",
+          "t": 0.16
+        },
+        {
+          "a": 0.7064,
+          "color": "#585461",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#585461",
+          "t": 1
+        }
+      ],
+      "id": "tip",
+      "lifetime": 1.19,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.062
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.136,
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/smoke_plume.png"
+        }
+      },
+      "rotation": [
+        -21,
+        16
+      ],
+      "shape": {
+        "radius": 0.052,
+        "type": "sphere"
+      },
+      "size": [
+        0.8903399999999999,
+        1.065
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.207,
+        0.202,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "weapon_trail/smoke_trail",
+  "motion": {
+    "height": 0.89,
+    "kind": "arc"
+  },
+  "phases": [
+    {
+      "end": 0.087,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 0.806,
+      "name": "travel",
+      "start": 0.087
+    },
+    {
+      "end": 0.927,
+      "name": "impact",
+      "start": 0.806
+    },
+    {
+      "end": 2.148,
+      "name": "dissipation",
+      "start": 0.927
+    }
+  ],
+  "seed": 81,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "weapon"
+    ],
+    "intensity": "basic",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "weapon_trail"
+  }
+}

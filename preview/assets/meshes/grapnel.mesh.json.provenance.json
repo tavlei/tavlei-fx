@@ -1,0 +1,12 @@
+{
+  "asset": "grapnel.mesh.json",
+  "kind": "Barbed steel hook with a wrapped shank, flukes and a faceted point",
+  "triangles": 476,
+  "generator": {
+    "script": "tools/meshes/aviation.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

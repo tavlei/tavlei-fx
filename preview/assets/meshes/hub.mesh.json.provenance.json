@@ -1,0 +1,12 @@
+{
+  "asset": "hub.mesh.json",
+  "kind": "Rolling wheel with a brass hub, dark tyre and chamfered spokes",
+  "triangles": 508,
+  "generator": {
+    "script": "tools/meshes/aviation.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
