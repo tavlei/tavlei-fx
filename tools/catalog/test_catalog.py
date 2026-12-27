@@ -116,7 +116,15 @@ def batch3_ids():
 def test_batch2_negative_control_toon_only_fails(cells, tax):
     toon_only = [c for c in cells if c["style"] != "realistic"]
     assert two_style_gaps(toon_only, batch2_ids(tax)) == batch2_ids(tax)
-    old = [c for c in cells if f"{c['id']}" not in set(batch2_ids(tax)) | set(batch3_ids())]
+    # This negative control models the catalogue before the second and third
+    # batches. Later, individually authored variant specs are outside that set.
+    studies = {
+        f"{role}/{variant}"
+        for role, data in tax["roles"].items()
+        for variant in data.get("variant_specs", {})
+    }
+    newer = set(batch2_ids(tax)) | set(batch3_ids()) | studies
+    old = [c for c in cells if c["id"] not in newer]
     assert len(launch_jobs(old)) < 450
 
 

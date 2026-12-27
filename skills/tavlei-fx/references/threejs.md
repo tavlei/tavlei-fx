@@ -1,5 +1,15 @@
 # Tavlei FX in three.js
 
+## Install the public preview
+
+When no checkout is available, install the full web preview directly from GitHub. Check the game's existing Three version before changing it.
+
+```sh
+npm install three@0.187.0 https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/tavlei-fx-0.1.0-preview.1.tgz
+```
+
+In Vite, import the default export from `tavlei-fx/vite` and append it to the existing plugin list. That plugin belongs to the release archive. It emits all 170 PNGs during the production build. For a project with an existing selective texture plugin, keep that plugin alone. Use the `tavlei-fx/game` entry for strict TypeScript.
+
 ## Install from a checkout
 
 In the Tavlei FX root, run `npm ci` once and `npm run build -w tavlei-fx` after switching revisions. If Node runs out of heap, retry with `NODE_OPTIONS=--max-old-space-size=8192` in the build environment.
