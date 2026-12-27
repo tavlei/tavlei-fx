@@ -1,0 +1,12 @@
+{
+  "asset": "pit_cage.mesh.json",
+  "kind": "An open lift car with roof hooks and three raw ore crystals",
+  "triangles": 218,
+  "generator": {
+    "script": "tools/meshes/docklands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

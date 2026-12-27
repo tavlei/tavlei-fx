@@ -1,0 +1,12 @@
+{
+  "asset": "rail_arm.mesh.json",
+  "kind": "A jointed semaphore arm with reflective alternating bands",
+  "triangles": 112,
+  "generator": {
+    "script": "tools/meshes/docklands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
