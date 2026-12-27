@@ -1,6 +1,6 @@
-# Tavlei FX · 48 sprite sheets
+# Tavlei FX · 96 sprite sheets
 
-[Open the gallery](https://tavlei.github.io/tavlei-fx/sprites/) or [download the full ZIP](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-48-Sprites.zip).
+[Open the gallery](https://tavlei.github.io/tavlei-fx/sprites/) or [download the full ZIP](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-96-Sprites.zip).
 
 ## Play and import
 
@@ -8,7 +8,7 @@ Extract the archive and open **Open.html** in a browser. The gallery runs from d
 
 In each `sheets/<name>/` folder, keep `effect.png` and `effect.json` together. Each 1536 × 1536 PNG has 36 transparent 256 × 256 tiles, read left to right from the top. The JSON hash maps each frame to its pixel rectangle and duration in milliseconds. No padding or trimming is used. The local `Preview.html` plays the sheet on its own.
 
-The art comes from original Tavlei FX three.js renders. The selected views cover combat, magic, healing, pickups, summoned companions, fireworks, villages and moving devices. Some 3D studies are in review. Select **Edit in 3D** to open the current source effect in the online mixer. The included PNGs and frame maps stay usable if the original later changes.
+The art comes from original Tavlei FX three.js renders. The selected views cover combat, magic, healing, pickups, summoned companions, fireworks, gateways, eruptions, vortices, villages and moving devices. Some 3D studies are in review. Select **Edit in 3D** to open the current source effect in the online mixer. The included PNGs and frame maps stay usable if the original later changes.
 
 ## PixiJS 8 example
 

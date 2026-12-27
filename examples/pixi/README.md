@@ -1,6 +1,6 @@
 # PixiJS 8 spell stage
 
-[Play the stage](https://tavlei.github.io/tavlei-fx/sprites/pixi/) · [Download all 48 sheets and a small starter](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-48-Sprites.zip)
+[Play the stage](https://tavlei.github.io/tavlei-fx/sprites/pixi/) · [Download all 96 sheets and a small starter](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-96-Sprites.zip)
 
 Pick a set, then use keys 1–6 or select a card. Tap the landscape to start another copy. **Play trio** runs three different sheets together. **Loop trio** repeats them when the last cast ends. **Clear** or Escape stops them all. The player respects reduced motion on first load. The fps label is the average frame rate of the selected animation, independent of the display refresh rate.
 
@@ -23,7 +23,7 @@ The JSON and PNG need to stay together. The helper orders frames with `data.anim
 
 ## Inspect the interactive example
 
-[stage.mjs](stage.mjs) adds the landscape, eight sets of six cards, a shared loader and independent playheads. Its timer schedules the next trio after the last visible cast finishes. The loader limits new instances to 16, including requests in flight. Clearing the stage changes a counter. When an older request resolves, the player discards the new sprite before it can appear. Once a group is idle, only eight recently used sheets remain cached.
+[stage.mjs](stage.mjs) adds the landscape, sixteen sets of six cards, a shared loader and independent playheads. Its timer schedules the next trio after the last visible cast finishes. The loader limits new instances to 16, including requests in flight. Clearing the stage changes a counter. When an older request resolves, the player discards the new sprite before it can appear. Once a group is idle, only eight recently used sheets remain cached.
 
 The scene uses the original [procedural backdrop](../sprites/valley.js). Its opaque Canvas layer sits under a transparent PixiJS WebGL canvas. To run just the [Canvas version](https://tavlei.github.io/tavlei-fx/sprites/), extract the starter ZIP and open `Open.html` without a server.
 
@@ -32,7 +32,7 @@ The scene uses the original [procedural backdrop](../sprites/valley.js). Its opa
 Use Node.js 22.23+ and npm. From the repository root, run `npm ci`. Prepare `out/sprites` with [the sprite build](../sprites#build-this-collection-from-source) or use the pre-rendered ZIP downloaded above.
 
 ```sh
-node scripts/check-sprites.mjs out/Tavlei-FX-48-Sprites.zip out/offpack
+node scripts/check-sprites.mjs out/Tavlei-FX-96-Sprites.zip out/offpack
 npm install --prefix out/offpack/Tavlei-FX-Sprites
 node scripts/build-sprites.mjs out/offpack/Tavlei-FX-Sprites out/preview-pack.zip
 node scripts/build-pixi.mjs out/offpack/Tavlei-FX-Sprites

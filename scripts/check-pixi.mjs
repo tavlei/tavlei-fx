@@ -40,7 +40,7 @@ try {
   await p.goto(host + 'pixi/');
   await p.locator('body[data-ready=true]').waitFor();
   assert.equal(await p.locator('#live').innerText(), '0');
-  assert.equal(await p.locator('#set option').count(), 8);
+  assert.equal(await p.locator('#set option').count(), 16);
   assert.equal(await p.locator('#cards button').count(), 6);
   assert.equal(await p.locator('#name').innerText(), 'Familiar');
   await p.locator('#trio').click();
@@ -80,7 +80,7 @@ try {
       await clear();
     }
   }
-  if (!live) assert.equal(seen.size, 48);
+  if (!live) assert.equal(seen.size, 96);
   await p.locator('#set').selectOption('Wildlife');
   await p.locator('#trio').click();
   await frame(3);
@@ -101,7 +101,7 @@ try {
   console.log(
     live ? 'Hosted' : 'Local',
     seen.size,
-    'different PNGs, all 8 sets, timed playback, concurrent copies, cleanup, shortcuts, reduced motion and 6 widths passed',
+    'different PNGs, all 16 sets, timed playback, concurrent copies, cleanup, shortcuts, reduced motion and 6 widths passed',
   );
 } finally {
   await browser.close();

@@ -1,4 +1,4 @@
-// The demo uses the exact helper included with the 48-sheet download.
+// The demo uses the exact helper included with the 96-sheet download.
 // Every clip owns a playhead. Its sheet is shared until all copies expire.
 import { Application, Assets } from 'pixi.js';
 import { createEffect } from '../pixi.mjs';

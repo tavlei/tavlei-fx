@@ -80,7 +80,7 @@ try {
         g.fillText('TAVLEI FX', 600, 73);
         g.fillStyle = '#fff8ed';
         g.font = 'bold 66px Georgia';
-        g.fillText('48 free sprite sheets', 600, 575);
+        g.fillText('96 free sprite sheets', 600, 575);
       }
     };
   });

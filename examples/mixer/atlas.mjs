@@ -25,7 +25,12 @@ export const grids = [4, 6, 8],
   sizes = [128, 256, 512];
 export function gridInfo(grid, tile, seconds) {
   const side = grid * tile;
-  if (!grids.includes(grid) || !sizes.includes(tile) || side > 2048 || !(seconds > 0 && seconds <= 126))
+  if (
+    !grids.includes(grid) ||
+    !(sizes.includes(tile) || (grid === 4 && tile === 192)) ||
+    side > 2048 ||
+    !(seconds > 0 && seconds <= 126)
+  )
     throw Error('Invalid sheet dimensions or duration');
   const count = grid ** 2;
   const frames = {};
