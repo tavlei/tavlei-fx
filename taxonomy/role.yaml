@@ -1066,8 +1066,27 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well]
+    variant_specs:
+      wishing_well: [realistic, holy, idle]
+      smithy: [realistic, fire, idle]
+      bell_pavilion: [realistic, sound, idle]
+      portcullis: [realistic, physical, idle]
+      clocktower: [realistic, tech, idle]
+      observatory: [realistic, arcane, idle]
+      lighthouse: [realistic, water, idle]
+      watermill: [realistic, water, idle]
+      windmill: [realistic, wind, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      wishing_well: "A wooden bucket lifts a glowing draught from a stone well. Droplets return to the pool and a little burst of starlight marks the wish."
+      smithy: "A trip hammer falls twice on a bar of hot metal. Hammer blows throw sparks past the anvil while smoke rises from the stone chimney."
+      bell_pavilion: "A hanging bell swings beneath lacquered eaves. Each side of the swing sends another soft wave across the steps."
+      portcullis: "A castle gate lifts between watch towers. The iron tips hang for a moment then drop together with sparks and a puff of road dust."
+      clocktower: "A long hand runs up the face of a tiled clocktower. The dial glints on each quarter and a cyan pulse spreads on the hour."
+      observatory: "A brass reflecting telescope on a verdigris dome tracks a bright transit. Blue sparks trail across the arc of its eyepiece."
+      lighthouse: "A striped lighthouse sweeps a beam across the sea. A flash flares through the glass each time the reflector faces the viewer."
+      watermill: "A flume empties onto an overshot paddle wheel. Water breaks over each bucket and falls into the millrace beside the smoking roof."
+      windmill: "A white corn mill catches the evening wind. Its sails turn past the timber rail as a stream of chaff drifts through the blades."
       fountain: "looping water jet falling into a basin with spray and ripples"
       chimney_smoke: "slow thin smoke column rising and bending with the wind"
       broken_wire: "dangling cable spitting sparks in irregular bursts with a flicker of light"

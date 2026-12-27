@@ -1,0 +1,12 @@
+{
+  "asset": "gatehouse.mesh.json",
+  "kind": "Twin tiled watch towers with open lantern windows and vertical portcullis tracks",
+  "triangles": 976,
+  "generator": {
+    "script": "tools/meshes/hamlets.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

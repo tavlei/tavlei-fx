@@ -47,7 +47,27 @@ export const springs = {
   toadstool: 'bracket_coat',
   sanctum: 'petal_coat',
 } as const;
+export const hamlets = {
+  windmill: 'harbor_brick',
+  linen_sails: 'harbor_brick',
+  river_house: 'harbor_brick',
+  beacon_spire: 'harbor_brick',
+  belfry: 'harbor_brick',
+  forge_shop: 'harbor_brick',
+  paddle_drum: 'harbor_copper',
+  copper_dome: 'harbor_copper',
+  star_tube: 'harbor_copper',
+  peal: 'harbor_copper',
+  tilt_hammer: 'harbor_copper',
+  old_well: 'harbor_copper',
+  well_pail: 'harbor_copper',
+  gatehouse: 'harbor_slate',
+  portcullis: 'harbor_slate',
+  hour_tower: 'harbor_slate',
+  clock_hand: 'harbor_slate',
+} as const;
 export const coats = {
+  ...hamlets,
   ...springs,
   ...currents,
   ...beacons,

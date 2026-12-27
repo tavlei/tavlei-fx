@@ -136,3 +136,57 @@ aliases:
     variant: aoe/firestorm
     element: fire
     unverified: true
+  - terms:
+      en: ["windmill"]
+      ru: ["ветряная мельница"]
+    variant: environment_loop/windmill
+    element: wind
+    unverified: true
+  - terms:
+      en: ["watermill"]
+      ru: ["водяная мельница"]
+    variant: environment_loop/watermill
+    element: water
+    unverified: true
+  - terms:
+      en: ["lighthouse"]
+      ru: ["вращающийся маяк"]
+    variant: environment_loop/lighthouse
+    element: water
+    unverified: true
+  - terms:
+      en: ["observatory"]
+      ru: ["звёздная обсерватория"]
+    variant: environment_loop/observatory
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["clocktower"]
+      ru: ["башня с часами"]
+    variant: environment_loop/clocktower
+    element: tech
+    unverified: true
+  - terms:
+      en: ["portcullis"]
+      ru: ["подъёмная решётка"]
+    variant: environment_loop/portcullis
+    element: physical
+    unverified: true
+  - terms:
+      en: ["bell pavilion"]
+      ru: ["колокольная беседка"]
+    variant: environment_loop/bell_pavilion
+    element: sound
+    unverified: true
+  - terms:
+      en: ["smithy"]
+      ru: ["кузница с молотом"]
+    variant: environment_loop/smithy
+    element: fire
+    unverified: true
+  - terms:
+      en: ["wishing well"]
+      ru: ["колодец желаний"]
+    variant: environment_loop/wishing_well
+    element: holy
+    unverified: true
