@@ -1,4 +1,5 @@
 // Tests the ZIP a visitor actually receives. Requires a completed previews build.
+import { assetsFor } from './fx-assets.mjs';
 import { chromium } from 'playwright';
 import { unzipSync, strFromU8 } from 'three/addons/libs/fflate.module.js';
 import { join, resolve } from 'node:path';
@@ -39,6 +40,7 @@ try {
   });
   const picks = new Set([
     rows[0],
+    rows.find((r) => r.hasMesh),
     ...['one_shot', 'loop', 'compound'].map((lc) => rows.find((r) => r.lifecycle === lc)),
     rows.find((r) => r.style === 'realistic'),
     rows.find((r) => r.variant === 'prism'),
@@ -58,13 +60,16 @@ try {
     assert.equal(JSON.parse(read('package.json')).name, expected);
     assert.ok(!read('runtime.js').includes('/Users/'));
     assert.ok(read('Play.html').includes('zod-license.txt'));
-    const needed = new Set(fx.emitters.map((e) => e.render.texture.file).filter(Boolean));
+    const needed = new Set(assetsFor(fx));
     for (const path of needed) {
-      const png = expected + '/public/assets/' + path;
-      assert.ok(parts[png]?.length > 10);
-      assert.ok(parts[png + '.provenance.json']?.length > 10);
+      const asset = expected + '/public/assets/' + path;
+      assert.ok(parts[asset]?.length > 10);
+      assert.ok(parts[asset + '.provenance.json']?.length > 10);
     }
-    assert.equal(Object.keys(parts).filter((k) => k.endsWith('.png')).length, needed.size);
+    assert.equal(
+      Object.keys(parts).filter((k) => k.endsWith('.png') || k.endsWith('.mesh.json')).length,
+      needed.size,
+    );
     for (const [path, bytes] of Object.entries(parts)) {
       assert.ok(path.startsWith(expected + '/') && !path.includes('..') && !path.includes('\\'));
       const dest = join(target, path);

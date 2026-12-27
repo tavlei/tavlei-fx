@@ -154,7 +154,9 @@ void run();`,
   await dev.listen();
   await verify(dev);
   await vite.build(options);
-  assert.equal(globSync('dist/assets/textures/**/*.png', { cwd: dir }).length, textures.size);
+  for (const file of textures) {
+    assert.ok(readFileSync(join(dir,'dist/assets',file)).equals(readFileSync(file)),file);
+  }
   await verify(await vite.preview({ ...options, preview: { host: '127.0.0.1', port: 0 } }));
   console.log(
     'Verified ' +
@@ -163,7 +165,7 @@ void run();`,
       selected.length +
       ' FXIR definitions and ' +
       textures.size +
-      ' textures in an isolated Vite app (dev and production).',
+      ' assets in an isolated Vite app (dev and production).',
   );
 } finally {
   if (browser) await browser.close();

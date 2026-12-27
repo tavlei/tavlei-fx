@@ -1,12 +1,12 @@
 import { join } from 'node:path';
+import { assetsFor } from './fx-assets.mjs';
 import { globSync, readFileSync } from 'node:fs';
 import { arenaQuery, parseCombo } from './parse-combo';
 
 function definition(path: string, files: Set<string>) {
-  return JSON.parse(readFileSync(path, 'utf8'), (field, value) => {
-    if (field === 'file' && typeof value === 'string' && /^textures\/[\w/-]+\.png$/.test(value)) files.add(value);
-    return value;
-  });
+  const fx = JSON.parse(readFileSync(path, 'utf8'));
+  for (const file of assetsFor(fx)) files.add(file);
+  return fx;
 }
 
 // Resolve only authored layer IDs, including the secondary effect played on impact.

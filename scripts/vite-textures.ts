@@ -12,7 +12,7 @@ const textures = {
     server.middlewares.use((req, res, next) => {
       const file = files.find(f => req.url?.split('?')[0].endsWith('/' + f.fileName))
       if (!file) return next()
-      res.setHeader('Content-Type', 'image/png')
+      res.setHeader('Content-Type', file.fileName.endsWith('.mesh.json') ? 'application/json' : 'image/png')
       res.end(file.source)
     })
   },
