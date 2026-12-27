@@ -786,8 +786,57 @@ values:
     lifecycle: loop
     phases: [telegraph]
     anatomy: [decal, ring, glow]
-    variants: [circle, cone, line, track_marker, donut, charge_path, square, cross, arrow, scatter]
+    variants: [circle, cone, line, track_marker, donut, charge_path, square, cross, arrow, scatter, checkerboard, twin_fans, anchor_cross, ember_spiral, rail_pair, hex_ring, safe_lane, bullseyes, hour_hand, lunar_crescent, nested_diamonds, pollen_wheel, sawtooth, tidal_split, double_helix, blast_grid, pincer, fault_rings, start_gate, scarab, zigzag_wall, meteor_marks, serpent_lane, radiant_star]
+    variant_specs:
+      radiant_star: [realistic, holy, idle]
+      serpent_lane: [realistic, lightning, idle]
+      meteor_marks: [realistic, fire, idle]
+      zigzag_wall: [realistic, ice, idle]
+      scarab: [realistic, earth, idle]
+      start_gate: [realistic, tech, idle]
+      fault_rings: [realistic, lava, idle]
+      pincer: [realistic, dark, idle]
+      blast_grid: [realistic, fire, idle]
+      double_helix: [realistic, poison, idle]
+      tidal_split: [realistic, water, idle]
+      sawtooth: [realistic, earth, idle]
+      pollen_wheel: [realistic, nature, idle]
+      nested_diamonds: [realistic, crystal, idle]
+      lunar_crescent: [realistic, ice, idle]
+      hour_hand: [realistic, tech, idle]
+      bullseyes: [realistic, physical, idle]
+      safe_lane: [realistic, holy, idle]
+      hex_ring: [realistic, arcane, idle]
+      rail_pair: [realistic, lightning, idle]
+      ember_spiral: [realistic, fire, idle]
+      anchor_cross: [realistic, water, idle]
+      twin_fans: [realistic, wind, idle]
+      checkerboard: [realistic, tech, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      radiant_star: "A pointed star floods outwards from its centre."
+      serpent_lane: "A continuous blue lane fills from its rounded tail toward its head."
+      meteor_marks: "One large warning disc ignites before four smaller impact sites."
+      zigzag_wall: "Five staggered rectangular columns advance in order."
+      scarab: "The warning runs from an oval to six projecting legs."
+      start_gate: "Two long uprights connect to a crossbar opposite a small trigger plate."
+      fault_rings: "A pair of intersecting fault rings leaves two safe islands."
+      pincer: "Diagonal lanes close around two flanking hazards."
+      blast_grid: "Four bars intersect, leaving a safe square in the centre."
+      double_helix: "Two intertwined paths cross three times through a long field."
+      tidal_split: "A pair of rolling water walls advance in parallel."
+      sawtooth: "A jagged corridor snakes through four angular turns."
+      pollen_wheel: "Seven round mines orbit a small central fuse in a static ring."
+      nested_diamonds: "Two nested diamond outlines grow darker toward the points."
+      lunar_crescent: "A thin lunar cut-out leaves an off-centre crescent."
+      hour_hand: "An angled three-way sweep starts at the dial and runs along each hand."
+      bullseyes: "Three concentric danger bands close toward the bullseye."
+      safe_lane: "Closing fields leave a safe diagonal route."
+      hex_ring: "Six detached walls form a hexagon with breaks at the corners."
+      rail_pair: "Two long parallel tracks fill in one direction."
+      ember_spiral: "A burning spiral curls in from the perimeter."
+      anchor_cross: "The warning crosses a stock and two flukes on its way to the tip."
+      twin_fans: "Two opposed sectors grow out from a small central refuge."
+      checkerboard: "A diagonal wave advances across the dark squares of a five by five board."
       donut: "ring-shaped danger area with a safe centre; the ring fills as the timer runs out"
       charge_path: "band of moving chevrons showing the path of a coming charge"
       # launch batch 3 (07.12.2026)

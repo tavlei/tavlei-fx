@@ -1720,3 +1720,147 @@ aliases:
     variant: environment_loop/snow_station
     element: ice
     unverified: true
+  - terms:
+      en: ["checkerboard"]
+      ru: ["плитки шахматной доски"]
+    variant: telegraph/checkerboard
+    element: tech
+    unverified: true
+  - terms:
+      en: ["twin fans"]
+      ru: ["встречные веера"]
+    variant: telegraph/twin_fans
+    element: wind
+    unverified: true
+  - terms:
+      en: ["anchor cross"]
+      ru: ["лапа якоря"]
+    variant: telegraph/anchor_cross
+    element: water
+    unverified: true
+  - terms:
+      en: ["ember spiral"]
+      ru: ["огненная спираль"]
+    variant: telegraph/ember_spiral
+    element: fire
+    unverified: true
+  - terms:
+      en: ["rail pair"]
+      ru: ["параллельные рельсы"]
+    variant: telegraph/rail_pair
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["hex ring"]
+      ru: ["разорванный шестиугольник"]
+    variant: telegraph/hex_ring
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["safe lane"]
+      ru: ["проход по диагонали"]
+    variant: telegraph/safe_lane
+    element: holy
+    unverified: true
+  - terms:
+      en: ["bullseyes"]
+      ru: ["стрелковая мишень"]
+    variant: telegraph/bullseyes
+    element: physical
+    unverified: true
+  - terms:
+      en: ["hour hand"]
+      ru: ["часовые стрелки"]
+    variant: telegraph/hour_hand
+    element: tech
+    unverified: true
+  - terms:
+      en: ["lunar crescent"]
+      ru: ["лунный серп"]
+    variant: telegraph/lunar_crescent
+    element: ice
+    unverified: true
+  - terms:
+      en: ["nested diamonds"]
+      ru: ["ромб в ромбе"]
+    variant: telegraph/nested_diamonds
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["pollen wheel"]
+      ru: ["цветочная мина"]
+    variant: telegraph/pollen_wheel
+    element: nature
+    unverified: true
+  - terms:
+      en: ["sawtooth"]
+      ru: ["зубья пилы"]
+    variant: telegraph/sawtooth
+    element: earth
+    unverified: true
+  - terms:
+      en: ["tidal split"]
+      ru: ["встречные валы"]
+    variant: telegraph/tidal_split
+    element: water
+    unverified: true
+  - terms:
+      en: ["double helix"]
+      ru: ["переплетение"]
+    variant: telegraph/double_helix
+    element: poison
+    unverified: true
+  - terms:
+      en: ["blast grid"]
+      ru: ["решётка огня"]
+    variant: telegraph/blast_grid
+    element: fire
+    unverified: true
+  - terms:
+      en: ["pincer"]
+      ru: ["захват с флангов"]
+    variant: telegraph/pincer
+    element: dark
+    unverified: true
+  - terms:
+      en: ["fault rings"]
+      ru: ["двойной разлом"]
+    variant: telegraph/fault_rings
+    element: lava
+    unverified: true
+  - terms:
+      en: ["start gate"]
+      ru: ["стартовые ворота"]
+    variant: telegraph/start_gate
+    element: tech
+    unverified: true
+  - terms:
+      en: ["scarab"]
+      ru: ["знак скарабея"]
+    variant: telegraph/scarab
+    element: earth
+    unverified: true
+  - terms:
+      en: ["zigzag wall"]
+      ru: ["зубчатая стена"]
+    variant: telegraph/zigzag_wall
+    element: ice
+    unverified: true
+  - terms:
+      en: ["meteor marks"]
+      ru: ["звёздный дождь на земле"]
+    variant: telegraph/meteor_marks
+    element: fire
+    unverified: true
+  - terms:
+      en: ["serpent lane"]
+      ru: ["змеиная тропа"]
+    variant: telegraph/serpent_lane
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["radiant star"]
+      ru: ["пятиконечное поле"]
+    variant: telegraph/radiant_star
+    element: holy
+    unverified: true
