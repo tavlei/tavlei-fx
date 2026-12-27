@@ -22,6 +22,8 @@
     "catalog:pages": "node --import tsx site/scripts/posters.mjs && node --import tsx site/scripts/publish.mjs",
     "web:archive": "tsx scripts/web-archive.ts",
     "test:web-archive": "node scripts/check-web-archive.mjs",
+    "mix:build": "node scripts/build-mixer.mjs",
+    "test:mix": "node scripts/check-mixer.mjs",
     "previews": "tsx scripts/build-previews.ts",
     "previews:archive": "node scripts/export-collection.mjs",
     "fiber:starter": "tsx scripts/fiber-starter.ts",
@@ -31,7 +33,7 @@
     "arena:offline": "node scripts/arena-offline.mjs",
     "test": "npm run test:arena && npm run test --workspaces --if-present && npm run test:examples",
     "test:arena:offline": "npm run arena:offline && node scripts/check-arena-offline.mjs",
-    "test:arena": "node --import tsx --test scripts/arena-combo.test.mjs examples/fiber/spells.test.mjs",
+    "test:arena": "node --import tsx --test scripts/arena-combo.test.mjs examples/fiber/spells.test.mjs examples/mixer/mix.test.mjs",
     "test:examples": "vitest run --dir examples/vite",
     "typecheck": "tsc -b spec compiler runtimes/web tools/render tools/parity tools/budget tools/meshes tools/cli tools/gallery tools/factory skills site",
     "parity": "npm run parity -w @tavlei-fx/parity --",
@@ -60,6 +62,7 @@
   "devDependencies": {
     "@types/node": "22.20.7",
     "esbuild": "0.28.2",
+    "svelte": "5.63.0",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
