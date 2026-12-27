@@ -1,0 +1,11 @@
+{
+  "asset": "bracket_coat.png",
+  "kind": "Coral caps, ivory gills, shaded umber and rose speckles",
+  "generator": {
+    "script": "tools/meshes/springs.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
