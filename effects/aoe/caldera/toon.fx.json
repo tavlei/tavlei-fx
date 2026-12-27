@@ -1,0 +1,1326 @@
+{
+  "defaultElement": "lava",
+  "duration": 2.439,
+  "elements": {
+    "lava": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "bowl",
+      "lifetime": 2.289,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "telegraph",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -2,
+        "texture": {
+          "file": "textures/toon/forge_caldera.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.072,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 2,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "slope",
+      "lifetime": 1.21,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.719,
+          "procedural": "cone",
+          "radiusBottom": 1.292,
+          "radiusTop": 0.621,
+          "segments": 28
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/toon/forge_lavawall.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.014
+        ],
+        [
+          0.187,
+          1.067
+        ],
+        [
+          0.306,
+          0.91
+        ],
+        [
+          0.669,
+          0.716
+        ],
+        [
+          1,
+          0.063
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "core_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "core",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        32.04,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "core",
+      "lifetime": 1.156,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/forge_jet.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.514,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 2,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 57,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0.32,
+        "dampen": 0.52,
+        "lifetimeLoss": 0.28,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff59d",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff59d",
+          "t": 0.171
+        },
+        {
+          "a": 1,
+          "color": "#fb9821",
+          "t": 0.171
+        },
+        {
+          "a": 1,
+          "color": "#fb9821",
+          "t": 0.41
+        },
+        {
+          "a": 1,
+          "color": "#e2431d",
+          "t": 0.41
+        },
+        {
+          "a": 1,
+          "color": "#e2431d",
+          "t": 0.607
+        },
+        {
+          "a": 1,
+          "color": "#55354e",
+          "t": 0.607
+        },
+        {
+          "a": 1,
+          "color": "#55354e",
+          "t": 1
+        }
+      ],
+      "gravity": 11.586828372694507,
+      "id": "lava",
+      "lifetime": 1.44,
+      "loop": false,
+      "maxParticles": 59,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 3,
+        "stretch": 0.051,
+        "texture": "streak"
+      },
+      "rotation": [
+        -61,
+        61
+      ],
+      "shape": {
+        "radius": 0.333,
+        "type": "circle"
+      },
+      "size": [
+        0.09061,
+        0.259233
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.55,
+          0.89
+        ],
+        [
+          0.84,
+          0.59
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0.44251999999999997,
+        1.196
+      ],
+      "velocity": [
+        0,
+        6.540532879818595,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumarole_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        27.87,
+        7.0200000000000005,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0
+        },
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0.16
+        },
+        {
+          "a": 0.752,
+          "color": "#8277a4",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8277a4",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_0",
+      "lifetime": 1.068,
+      "loop": false,
+      "maxParticles": 5,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.137
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/forge_cloud.png"
+        }
+      },
+      "rotation": [
+        -180,
+        180
+      ],
+      "shape": {
+        "radius": 0.139,
+        "type": "sphere"
+      },
+      "size": [
+        0.779247,
+        1.197
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0.241,
+      "sub": true,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.894,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.046
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumarole_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        13.935,
+        7.0200000000000005,
+        24.136128
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0
+        },
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0.16
+        },
+        {
+          "a": 0.752,
+          "color": "#8277a4",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8277a4",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_1",
+      "lifetime": 1.068,
+      "loop": false,
+      "maxParticles": 5,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.137
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/forge_cloud.png"
+        }
+      },
+      "rotation": [
+        -180,
+        180
+      ],
+      "shape": {
+        "radius": 0.139,
+        "type": "sphere"
+      },
+      "size": [
+        0.779247,
+        1.197
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0.241,
+      "sub": true,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.894,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.092
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumarole_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -13.935,
+        7.0200000000000005,
+        24.136128
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0
+        },
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0.16
+        },
+        {
+          "a": 0.752,
+          "color": "#8277a4",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8277a4",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_2",
+      "lifetime": 1.068,
+      "loop": false,
+      "maxParticles": 5,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.137
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/forge_cloud.png"
+        }
+      },
+      "rotation": [
+        -180,
+        180
+      ],
+      "shape": {
+        "radius": 0.139,
+        "type": "sphere"
+      },
+      "size": [
+        0.779247,
+        1.197
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0.241,
+      "sub": true,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.894,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.138
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumarole_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -27.87,
+        7.0200000000000005,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0
+        },
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0.16
+        },
+        {
+          "a": 0.752,
+          "color": "#8277a4",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8277a4",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_3",
+      "lifetime": 1.068,
+      "loop": false,
+      "maxParticles": 5,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.137
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/forge_cloud.png"
+        }
+      },
+      "rotation": [
+        -180,
+        180
+      ],
+      "shape": {
+        "radius": 0.139,
+        "type": "sphere"
+      },
+      "size": [
+        0.779247,
+        1.197
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0.241,
+      "sub": true,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.894,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.184
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumarole_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -13.935,
+        7.0200000000000005,
+        -24.136128
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0
+        },
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0.16
+        },
+        {
+          "a": 0.752,
+          "color": "#8277a4",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8277a4",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_4",
+      "lifetime": 1.068,
+      "loop": false,
+      "maxParticles": 5,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.137
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/forge_cloud.png"
+        }
+      },
+      "rotation": [
+        -180,
+        180
+      ],
+      "shape": {
+        "radius": 0.139,
+        "type": "sphere"
+      },
+      "size": [
+        0.779247,
+        1.197
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0.241,
+      "sub": true,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.894,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.22999999999999998
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "hold",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumarole_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        13.935,
+        7.0200000000000005,
+        -24.136128
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0
+        },
+        {
+          "a": 0.94,
+          "color": "#ffedd6",
+          "t": 0.16
+        },
+        {
+          "a": 0.752,
+          "color": "#8277a4",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8277a4",
+          "t": 1
+        }
+      ],
+      "id": "fumarole_5",
+      "lifetime": 1.068,
+      "loop": false,
+      "maxParticles": 5,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.137
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/forge_cloud.png"
+        }
+      },
+      "rotation": [
+        -180,
+        180
+      ],
+      "shape": {
+        "radius": 0.139,
+        "type": "sphere"
+      },
+      "size": [
+        0.779247,
+        1.197
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0.241,
+      "sub": true,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.894,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "aoe/caldera",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.72,
+      "name": "telegraph",
+      "start": 0
+    },
+    {
+      "end": 1.116,
+      "name": "impact",
+      "start": 0.72
+    },
+    {
+      "end": 1.671,
+      "name": "hold",
+      "start": 1.116
+    },
+    {
+      "end": 2.439,
+      "name": "dissipation",
+      "start": 1.671
+    }
+  ],
+  "rigView": "elevated",
+  "seed": 73,
+  "style": "toon",
+  "taxonomy": {
+    "attach": [
+      "area",
+      "point"
+    ],
+    "intensity": "game_changer",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "aoe"
+  }
+}

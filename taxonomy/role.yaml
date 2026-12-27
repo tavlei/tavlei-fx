@@ -68,10 +68,12 @@ values:
     lifecycle: one_shot
     phases: [impact, linger, dissipation]
     anatomy: [flash, sparks, debris, smoke, decal]
-    variants: [bullet, melee, footstep, metal, wood, stone, concrete, dirt, sand, liquid, glass, flesh, snow, foliage, mud, frozen, electronics, cloth, bone, crystal, lava, short_circuit]
+    variants: [bullet, melee, footstep, metal, wood, stone, concrete, dirt, sand, liquid, glass, flesh, snow, foliage, mud, frozen, electronics, cloth, bone, crystal, lava, short_circuit, obsidian_crack]
     variant_specs:
+      obsidian_crack: [toon, lava, basic]
       short_circuit: [toon, lightning, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      obsidian_crack: "A splintered fissure spreads under the hit. Hot glass spins across the crack, cools and bounces off the stone"
       short_circuit: "Three successive shorts crawl over a circuit board. Copper fragments fly off the contacts and the embedded traces go dark"
       metal: "bright orange spark spray with bouncing sparks, a hot dot that cools and a dented decal"
       wood: "splinters and wood chips flung out, light sawdust puff and a ragged hole decal"
@@ -111,8 +113,11 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, hold, linger, dissipation]
     anatomy: [anticipation, flash, core, ring, sparks, debris, smoke, decal, light, distortion]
-    variants: [small, large, nuke, implosion, barrel, magic, plasma, mine, underwater, emp, gas, airburst, vehicle, cluster, shrapnel, concussion, demolition, firebomb, delayed]
+    variants: [small, large, nuke, implosion, barrel, magic, plasma, mine, underwater, emp, gas, airburst, vehicle, cluster, shrapnel, concussion, demolition, firebomb, delayed, magma_bomb]
+    variant_specs:
+      magma_bomb: [toon, lava, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      magma_bomb: "Hairline cracks heat a spinning boulder from inside. The casing splits, ejecting large chunks before a ragged ring of flame"
       mine: "ground blast: a tall column of dirt and stones, little fire"
       underwater: "bubble dome bursting up through the water with a white spray column"
       emp: "blue-white flash and a crackling arc sphere, no fire or smoke"
@@ -144,8 +149,11 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [mesh_shape, trail, sparks, flash, smoke]
-    variants: [arc, cross, spin, thrust, uppercut, claw, ground, combo, overhead, whip, wave, iaido, flurry, scythe, dual, chop, quick, plunge, cleave]
+    variants: [arc, cross, spin, thrust, uppercut, claw, ground, combo, overhead, whip, wave, iaido, flurry, scythe, dual, chop, quick, plunge, cleave, ember_sickle]
+    variant_specs:
+      ember_sickle: [toon, fire, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      ember_sickle: "An obsidian sickle draws a descending crescent. The outer edge leaves a row of fires while dark blade fragments scatter"
       overhead: "vertical top-down chop arc that ends in a short ground chip and dust"
       whip: "long thin sinuous lash trail with a crack flash at the tip"
       wave: "crescent of cutting energy that leaves the blade and flies forward a short range"
@@ -210,13 +218,15 @@ values:
     lifecycle: one_shot
     phases: [anticipation]
     anatomy: [anticipation, glow, sparks, ring, light]
-    variants: [charge, channel, precast, hand_flash, ground_gather, overhead_orb, whirl, weapon_charge, tome, staff_tip, invoke, rune_draw, instant, sundial, sprout, frost_crown, sea_conch]
+    variants: [charge, channel, precast, hand_flash, ground_gather, overhead_orb, whirl, weapon_charge, tome, staff_tip, invoke, rune_draw, instant, sundial, sprout, frost_crown, sea_conch, kiln]
     variant_specs:
+      kiln: [toon, fire, basic]
       sea_conch: [toon, water, basic]
       frost_crown: [toon, ice, basic]
       sprout: [toon, nature, basic]
       sundial: [toon, holy, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      kiln: "Flecks of black coal rush into a hot point at palm height and ignite in a sharp upright tongue of yellow flame"
       sea_conch: "A scallop unfurls at the caster’s hand. The pearl rises out of its shell and rings three notes of visible sound"
       frost_crown: "Three frozen points draw together above the caster and unfold into a crown, scattering a fine spray of crystals"
       sprout: "Two fronds unfurl from the palm, cross their tips and flick a curl of leaves up through the casting point"
@@ -292,14 +302,16 @@ values:
     lifecycle: loop
     phases: [travel]
     anatomy: [core, glow, trail, sparks]
-    variants: [orb, bolt, arrow, missile, tracer, lob, lance, disc, orbiting, bouncing, grenade, homing_swarm, boulder, needle, sniper_trail, flare, cannonball, shuriken, boomerang, spear, spit, bubble, spread, comet, fuse_bomb, comet_shard, seed_pod, snowball, gyroscope, pufferfish]
+    variants: [orb, bolt, arrow, missile, tracer, lob, lance, disc, orbiting, bouncing, grenade, homing_swarm, boulder, needle, sniper_trail, flare, cannonball, shuriken, boomerang, spear, spit, bubble, spread, comet, fuse_bomb, comet_shard, seed_pod, snowball, gyroscope, pufferfish, cinder_wheel]
     variant_specs:
+      cinder_wheel: [toon, fire, damage]
       pufferfish: [toon, water, damage]
       gyroscope: [toon, arcane, damage]
       snowball: [toon, ice, basic]
       seed_pod: [toon, nature, damage]
       comet_shard: [toon, crystal, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      cinder_wheel: "Three flame blades spin around a hot axle. Each leaves a streak of cinders, then sparks ricochet back from the target"
       pufferfish: "A tiny pufferfish inflates as it sails toward a target. Its spines fling out through a corona of bubbles"
       gyroscope: "Three gimbals spin around the core of a homing orb, then split apart on contact and ricochet into the air"
       snowball: "A packed snowball arcs across the scene trailing loose powder. The shell splats on the target and throws off slush"
@@ -338,11 +350,13 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, core, glow, sparks, flash, light]
-    variants: [laser, ray, tether, pillar, sweep, drain, spiral, cutting, heal, pulse, prism, tractor, icicle, railgun]
+    variants: [laser, ray, tether, pillar, sweep, drain, spiral, cutting, heal, pulse, prism, tractor, icicle, railgun, solar_rake]
     variant_specs:
+      solar_rake: [toon, fire, damage]
       railgun: [toon, lightning, damage]
       icicle: [toon, ice, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      solar_rake: "A spinning aperture launches a hot line. Jagged fins erupt along its path and vanish toward the point of impact"
       railgun: "Magnetic coils close at the barrel. The slug cuts twin lines across the gap, then punches a bright hole rimmed with electric arcs"
       icicle: "A pencil of cold light draws a chain of icicles across the gap. After the beam shuts off the icicles fall in order"
       sweep: "beam that sweeps across the ground and leaves a burning line behind it"
@@ -425,10 +439,12 @@ values:
     lifecycle: one_shot
     phases: [telegraph, travel, impact, linger, dissipation]
     anatomy: [core, trail, flash, ring, debris, smoke, decal, light]
-    variants: [meteor, lightning_strike, orbital_beam, barrage, airstrike, artillery, hail, arrow_rain, sword_rain, smite, anvil, rockfall, eclipse, moonfall]
+    variants: [meteor, lightning_strike, orbital_beam, barrage, airstrike, artillery, hail, arrow_rain, sword_rain, smite, anvil, rockfall, eclipse, moonfall, forge_hammer]
     variant_specs:
+      forge_hammer: [toon, fire, game_changer]
       moonfall: [toon, arcane, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      forge_hammer: "A heavy forge hammer drops headfirst into a spinning sigil. Hot cracks race toward the edges as the impact sprays sparks"
       moonfall: "A cratered moon slams into its crescent shadow and flings violet rock fragments above a flare"
       eclipse: "a disk occludes a bright rim overhead and a column of shadow strikes below"
       airstrike: "a line of bomb blasts walking along the ground after a jet streak passes overhead"
@@ -466,13 +482,15 @@ values:
     lifecycle: one_shot
     phases: [telegraph, impact, linger, dissipation]
     anatomy: [flash, ring, core, debris, smoke, decal, light]
-    variants: [circle, eruption, spikes, acid_rain, blizzard, firestorm, quicksand, bramble, cross, cage, lotus, orbit_lock, mushroom_circle, ice_totem, anchor_drop]
+    variants: [circle, eruption, spikes, acid_rain, blizzard, firestorm, quicksand, bramble, cross, cage, lotus, orbit_lock, mushroom_circle, ice_totem, anchor_drop, caldera]
     variant_specs:
+      caldera: [toon, lava, game_changer]
       anchor_drop: [toon, water, damage]
       ice_totem: [toon, ice, game_changer]
       mushroom_circle: [toon, nature, damage]
       orbit_lock: [toon, arcane, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      caldera: "A molten basin boils open. The lip heaves upward before pressure launches a central fire jet and a hail of cooling slag"
       anchor_drop: "A heavy anchor drops through a spinning warning circle, drags its chain under and slams a curtain of seawater toward the edge"
       ice_totem: "Six ice seals snap into alignment, raise a faceted pillar and send an outward shock of frozen petals"
       mushroom_circle: "Tiny caps pop around a fairy ring in sequence before a giant mushroom vents a cloud of luminous spores"
@@ -542,10 +560,12 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, linger, dissipation]
     anatomy: [flash, ring, debris, dust, decal, environment_interaction]
-    variants: [slam, crack, spikes, quake, stomp, crater, frozen_spires]
+    variants: [slam, crack, spikes, quake, stomp, crater, frozen_spires, anvil]
     variant_specs:
+      anvil: [toon, fire, damage]
       frozen_spires: [toon, ice, damage]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
+      anvil: "Horned banks of rock thrust up on opposing sides of a crack, slam shut and squeeze a sheet of sparks through the middle"
       frozen_spires: "A hammer blow heaves two jagged rows of deep blue crystal out of the ground and knocks loose the outer tips"
       stomp: "small foot stomp: a tight dust ring and a few pebbles"
       crater: "fall from high: a deep crater, a tall dust crown and flying rocks"
@@ -598,10 +618,12 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, smoke, debris, sparks, distortion]
-    variants: [tornado, whirlwind, black_hole, whirlpool, blades, fire_whirl, snow_flurry]
+    variants: [tornado, whirlwind, black_hole, whirlpool, blades, fire_whirl, snow_flurry, ash_column]
     variant_specs:
+      ash_column: [toon, fire, damage]
       snow_flurry: [toon, ice, damage]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
+      ash_column: "Wind draws charcoal and sparks into a tall funnel. Two hot currents chase each other toward the lip and shed ash beyond it"
       snow_flurry: "A stack of hooked wind ribbons widens into a funnel. Snowflakes climb its outside and blow free at the lip"
       fire_whirl: "two braided ribbons of flame climb a hollow funnel and break into embers"
       blades: "spinning ring of blades whirling around a center"
@@ -628,11 +650,13 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [decal, core, smoke, sparks, linger]
-    variants: [puddle, surface, trap, mine, wall, caltrops, web, oil, sanctuary, slow_field, bramble_patch, coral_maze]
+    variants: [puddle, surface, trap, mine, wall, caltrops, web, oil, sanctuary, slow_field, bramble_patch, coral_maze, basalt_fault]
     variant_specs:
+      basalt_fault: [toon, lava, damage]
       coral_maze: [toon, nature, damage]
       bramble_patch: [toon, poison, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      basalt_fault: "A serrated fault line glows between rows of dark basalt columns. Small jets travel the length of the crack in sequence"
       coral_maze: "Shell-pink coral encloses a shallow pool. Two little fish navigate the passages between its swaying branches"
       bramble_patch: "A living hedge of barbed vines sways above a ring of moss. Berries ripen in a rolling wave and shed toxic pollen"
       caltrops: "small spikes scattered on the ground, glinting so the area reads"
@@ -656,11 +680,13 @@ values:
     lifecycle: loop
     phases: [telegraph]
     anatomy: [decal, ring, glow]
-    variants: [circle, cone, line, track_marker, donut, charge_path, square, cross, arrow, scatter, hourglass, avalanche]
+    variants: [circle, cone, line, track_marker, donut, charge_path, square, cross, arrow, scatter, hourglass, avalanche, vent_line]
     variant_specs:
+      vent_line: [toon, lava, defensive]
       avalanche: [toon, ice, defensive]
       hourglass: [toon, arcane, defensive]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      vent_line: "Three molten vents flare in a fixed order between striped danger rails. The last spark signals which end will erupt first"
       avalanche: "A warning triangle hovers at the head of a danger lane. Three rows of icy chevrons mark the direction of the avalanche"
       hourglass: "A suspended hourglass pours sand into an amber warning disc. Four ticks step inward as it drains"
       donut: "ring-shaped danger area with a safe centre; the ring fills as the timer runs out"
@@ -722,8 +748,11 @@ values:
     lifecycle: one_shot
     phases: [anticipation, travel, dissipation]
     anatomy: [trail, smoke, sparks, distortion]
-    variants: [dash, leap, afterimage, speed_lines, roll, air_dash, charge, grapple, zigzag]
+    variants: [dash, leap, afterimage, speed_lines, roll, air_dash, charge, grapple, zigzag, firewalk]
+    variant_specs:
+      firewalk: [toon, fire, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      firewalk: "Each footfall leaves a short-lived molten print. A staggered pair of fire trails folds inward as the runner vanishes"
       roll: "dodge roll: dust kicks at the start and the end with a low blur along the path"
       air_dash: "mid-air burst with a ring of air left behind and stretched streaks"
       charge: "shoulder rush with a forward bow wave of air and dust at the feet"
@@ -774,13 +803,15 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, core, glow, sparks, distortion, light]
-    variants: [vertical, ground, rift, wormhole, mirror, star_compass, snow_globe, shutter, porthole]
+    variants: [vertical, ground, rift, wormhole, mirror, star_compass, snow_globe, shutter, porthole, infernal_gate]
     variant_specs:
+      infernal_gate: [toon, lava, game_changer]
       porthole: [toon, water, defensive]
       shutter: [toon, tech, game_changer]
       snow_globe: [toon, ice, game_changer]
       star_compass: [toon, arcane, defensive]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
+      infernal_gate: "Two scorched pillars flank a churning molten passage. Four red blades hover around the opening as hot vapour escapes"
       porthole: "A porthole of moving water frames an underwater scene with waving coral, small fish and bubbles caught along the rim"
       shutter: "A mechanical iris opens onto a turbine. Fasteners trace a second rim as the shutter changes direction"
       snow_globe: "A circular window looks into a snowy mountain pass. Cold gusts spill through the rim and turn into snow around the gate"
@@ -837,13 +868,15 @@ values:
     lifecycle: compound
     phases: [intro, loop, proc, outro]
     anatomy: [mesh_shape, fresnel_rim, glow, dissolve, ring]
-    variants: [dome, bubble, hex, wall, hit_ripple, break, deflect, absorb, recharge, orbit, handheld, astrolabe, glacier, honeycomb, tide_shell]
+    variants: [dome, bubble, hex, wall, hit_ripple, break, deflect, absorb, recharge, orbit, handheld, astrolabe, glacier, honeycomb, tide_shell, obsidian]
     variant_specs:
+      obsidian: [toon, lava, defensive]
       tide_shell: [toon, water, defensive]
       honeycomb: [toon, tech, defensive]
       glacier: [toon, ice, defensive]
       astrolabe: [toon, holy, defensive]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      obsidian: "Black glass blades float in a ring above a molten seam. A blocked blow pushes the blades outward and ignites each edge"
       tide_shell: "Five shells guard a cresting water dome. A strike folds the dome inward, then releases an arc of salt spray"
       honeycomb: "Seven outlined cells form a curved barrier. The central panel catches a hit and ripples a pulse through its neighbours"
       glacier: "A ring of tilted glacier teeth closes around the bearer. A hit shakes off a spray of tiny splinters"
@@ -1265,8 +1298,11 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [core, smoke, debris]
-    variants: [rain, snow, fog, haze, leaves, ash, sandstorm, storm, petals, heat_haze, aurora, wind_streaks, shooting_stars, spores]
+    variants: [rain, snow, fog, haze, leaves, ash, sandstorm, storm, petals, heat_haze, aurora, wind_streaks, shooting_stars, spores, ember_rain]
+    variant_specs:
+      ember_rain: [toon, fire, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      ember_rain: "Slow soot flakes hang against an angled shower of hot cinders. Each large ember flares once at ground level"
       petals: "petals drifting and tumbling slowly across the view"
       heat_haze: "wavy heat distortion near the ground over the whole view"
       aurora: "slow waving curtains of coloured light high in the sky"
@@ -1291,8 +1327,11 @@ values:
     lifecycle: one_shot
     phases: [impact, linger, dissipation]
     anatomy: [smoke, dust]
-    variants: [puff, bomb, dust, steam, column, signal, exhaust, dust_trail, ring, fumes]
+    variants: [puff, bomb, dust, steam, column, signal, exhaust, dust_trail, ring, fumes, pyroclastic]
+    variant_specs:
+      pyroclastic: [toon, lava, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      pyroclastic: "A low collapse of ash races over the ground in lobes. A red core lights the inside of the cloud and cools into grey smoke"
       signal: "thick coloured signal smoke pouring from a canister on the ground"
       exhaust: "short engine exhaust puffs that thin out fast"
       dust_trail: "dust plume kicked up behind a vehicle or rider, hanging in the air"

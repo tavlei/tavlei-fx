@@ -526,3 +526,105 @@ aliases:
     variant: cone/brine_jet
     element: water
     unverified: true
+  - terms:
+      en: ["caldera"]
+      ru: ["огненная кальдера"]
+    variant: aoe/caldera
+    element: lava
+    unverified: true
+  - terms:
+      en: ["basalt fault"]
+      ru: ["базальтовый разлом"]
+    variant: zone/basalt_fault
+    element: lava
+    unverified: true
+  - terms:
+      en: ["magma bomb"]
+      ru: ["магматическая бомба"]
+    variant: explosion/magma_bomb
+    element: lava
+    unverified: true
+  - terms:
+      en: ["forge hammer"]
+      ru: ["небесный молот кузнеца"]
+    variant: sky_strike/forge_hammer
+    element: fire
+    unverified: true
+  - terms:
+      en: ["ash column"]
+      ru: ["столб раскалённого пепла"]
+    variant: vortex/ash_column
+    element: fire
+    unverified: true
+  - terms:
+      en: ["obsidian"]
+      ru: ["обсидиановая броня"]
+    variant: shield/obsidian
+    element: lava
+    unverified: true
+  - terms:
+      en: ["anvil"]
+      ru: ["удар по наковальне"]
+    variant: ground_slam/anvil
+    element: fire
+    unverified: true
+  - terms:
+      en: ["cinder wheel"]
+      ru: ["огненное колесо"]
+    variant: projectile/cinder_wheel
+    element: fire
+    unverified: true
+  - terms:
+      en: ["ember sickle"]
+      ru: ["серп из огня"]
+    variant: slash/ember_sickle
+    element: fire
+    unverified: true
+  - terms:
+      en: ["kiln"]
+      ru: ["кузнечное пламя в ладони"]
+    variant: cast/kiln
+    element: fire
+    unverified: true
+  - terms:
+      en: ["ember rain"]
+      ru: ["огненный дождь"]
+    variant: weather/ember_rain
+    element: fire
+    unverified: true
+  - terms:
+      en: ["infernal gate"]
+      ru: ["врата преисподней"]
+    variant: portal/infernal_gate
+    element: lava
+    unverified: true
+  - terms:
+      en: ["solar rake"]
+      ru: ["солнечный резак"]
+    variant: beam/solar_rake
+    element: fire
+    unverified: true
+  - terms:
+      en: ["firewalk"]
+      ru: ["огненные шаги"]
+    variant: dash/firewalk
+    element: fire
+    unverified: true
+  - terms:
+      en: ["pyroclastic"]
+      ru: ["пирокластическое облако"]
+    variant: smoke_cloud/pyroclastic
+    element: lava
+    unverified: true
+  - terms:
+      en: ["obsidian crack"]
+      ru: ["трещина в обсидиане"]
+    variant: impact_surface/obsidian_crack
+    element: lava
+    unverified: true
+  - terms:
+      en: ["vent line"]
+      ru: ["предупреждение о прорыве лавы"]
+    variant: telegraph/vent_line
+    element: lava
+    unverified: true

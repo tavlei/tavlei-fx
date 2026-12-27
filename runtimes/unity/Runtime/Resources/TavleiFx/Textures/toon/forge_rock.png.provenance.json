@@ -1,0 +1,13 @@
+{
+  "asset": "forge_rock.png",
+  "made_by": "tavlei-fx",
+  "licence": "CC0-1.0",
+  "tool": "pngjs",
+  "generator": "procedural geometry",
+  "script": "tools/textures/spellbook/caldera.mjs",
+  "ai_generated": false,
+  "code_assisted": true,
+  "cols": 6,
+  "rows": 4,
+  "loop": true
+}
