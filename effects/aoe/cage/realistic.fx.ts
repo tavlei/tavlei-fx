@@ -93,7 +93,7 @@ export default defineEffect({
   taxonomy: { role: 'aoe', attach: ['area', 'point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
   seed: 77,
   duration: 3.14,
-  phases: phases(['telegraph', 0.46], ['impact', 1.39], ['hold', 2.21], ['dissipation', 3.14]),
+  phases: phases(['telegraph', 0.46], ['impact', 1.47], ['hold', 2.21], ['dissipation', 3.14]),
   motion: { kind: 'none' },
   defaultElement: 'fire',
   elements: colors('fire', {

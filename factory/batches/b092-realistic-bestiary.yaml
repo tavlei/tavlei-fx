@@ -31,7 +31,7 @@ jobs:
     key:
       id: summon/meteor_ram
       style: realistic
-    renderedHash: 4a43d3fb1865323f1fbca8d950701da527282e7c7be7c1516c7e68683348797f
+    renderedHash: 648f0aa25e80c7396a8ec41ee3ce0a212d3d413e99e7dc3eed13e828101de6f8
     rounds: 0
     state: critic
   - cells:
@@ -62,7 +62,7 @@ jobs:
     key:
       id: summon/sun_lion
       style: realistic
-    renderedHash: 04c894e55a72a60d474ef8702d1bebbd945026bb1093a0298c78e48a4b40198e
+    renderedHash: f64e2a96bd4fb5de3cdd31df707892175d796b7cd01a00d991124f705b7bbd93
     rounds: 0
     state: critic
   - cells:
@@ -93,7 +93,7 @@ jobs:
     key:
       id: summon/frost_hound
       style: realistic
-    renderedHash: a57b3c9c13f7745876f6a696440b8440c7435e7d88c3406473e89ded12a7b52b
+    renderedHash: dbdb27efc4cb729fb6d9578bf8b0bcd3635c9a0681f2723b8d42ea8f94748c59
     rounds: 0
     state: critic
   - cells:
@@ -124,7 +124,7 @@ jobs:
     key:
       id: summon/snow_hare
       style: realistic
-    renderedHash: a13eebc6a3192bbf8a286e14c221abb70a62cba2793c45136c76b29b39e57df7
+    renderedHash: 30b7198669cd204fd1c259a6e1076614db7a0a1d8cc9824ba64b6b53375671e5
     rounds: 0
     state: critic
   - cells:
@@ -155,7 +155,7 @@ jobs:
     key:
       id: summon/snowy_owl
       style: realistic
-    renderedHash: 904029474e0d984011a8ce4a1580bc422ffa320f8ad998f5861f4618942262df
+    renderedHash: 34dce0293a58ba48e39430f20c3866948e554a9f451c0976dcda875556d0d621
     rounds: 0
     state: critic
   - cells:
@@ -186,7 +186,7 @@ jobs:
     key:
       id: summon/moon_bat
       style: realistic
-    renderedHash: 29d385fc99a894321f08a978f50c2989cd628e0308fef226bd71fc7964d901ff
+    renderedHash: 508fc40314e073d781ad06ac5124b18477ca10d9c77c4039ba96a0ef51688029
     rounds: 0
     state: critic
   - cells:
@@ -217,7 +217,7 @@ jobs:
     key:
       id: summon/forest_hedgehog
       style: realistic
-    renderedHash: 46fc94f2e1fc80a4122bc931a53a4460625e07fdf7106bb87b90b776bc56fb80
+    renderedHash: 20edc64766586ba64405cdb142ed70149dbe090a51923ebf5b8800f82fcaee61
     rounds: 0
     state: critic
   - cells:
@@ -248,7 +248,7 @@ jobs:
     key:
       id: summon/dawn_stag
       style: realistic
-    renderedHash: ee30c9f3e17160dcc08ad7590f9cd83d25cfd3f635db51ebb97fa4f07baccab1
+    renderedHash: 0061f4d9ed50e99d8ca860d20a61e107dfa649c350664a96dcef56a0a93ca988
     rounds: 0
     state: critic
   - cells:
@@ -279,7 +279,7 @@ jobs:
     key:
       id: summon/bumblebee
       style: realistic
-    renderedHash: ebb9f8661f7e100379e79babf62eeb671e28bc1b59717f4b2437354011089e82
+    renderedHash: 62531ee031f71f219e4e45f68dc0e9a46087c02bed829722ca438189f1241c44
     rounds: 0
     state: critic
   - cells:
@@ -310,7 +310,7 @@ jobs:
     key:
       id: summon/masked_scout
       style: realistic
-    renderedHash: 057a8c3558e2455f1441612d15da08dc5c8e726124fffb6dc70d993a97acd0b1
+    renderedHash: 288156e129e2364026563a7cad641a895d0e18aa8b6289086c2919ba7095e3ab
     rounds: 0
     state: critic
   - cells:
@@ -341,7 +341,7 @@ jobs:
     key:
       id: summon/jade_turtle
       style: realistic
-    renderedHash: 280531a19311b1f1f8bbb941e80ead7a50b41537c5cfff6386384deb74786dce
+    renderedHash: d69f2023567dc96b39e1af704dfbb5b23906113266fc84d026d6a6794c60fecd
     rounds: 0
     state: critic
   - cells:
@@ -372,7 +372,7 @@ jobs:
     key:
       id: summon/pearl_koi
       style: realistic
-    renderedHash: feb81c4662c95b3ff5f05d51846c26e3c13739bd4e571667c4b7c79de3d2d97e
+    renderedHash: eab20602cfb0252fd66d5b03f4d6e1ec77cf81f4aeac9cd295d52f85fec53e02
     rounds: 0
     state: critic
   - cells:
@@ -403,7 +403,7 @@ jobs:
     key:
       id: summon/reef_horse
       style: realistic
-    renderedHash: 918af0f28599d6adf11535008ff2d5f02d8d60717f8c8284e93818afa3b42280
+    renderedHash: 2a36ea29811cfa3612cbd06eb1bf9c36c65862f46dd93002393cdf57d72623ca
     rounds: 0
     state: critic
 localFilter: off

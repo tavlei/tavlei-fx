@@ -48,7 +48,7 @@ export default defineEffect({
   taxonomy: { role: 'telegraph', attach: ['area'], lifecycle: 'one_shot', intensity: 'idle', perf: 'pc' },
   seed: 85,
   duration: 2.393,
-  phases: phases(['telegraph', 1.581], ['impact', 1.869], ['dissipation', 2.393]),
+  phases: phases(['telegraph', 1.581], ['impact', 1.942], ['dissipation', 2.393]),
   motion: { kind: 'none' },
   defaultElement: 'neutral',
   elements: colors('neutral'),

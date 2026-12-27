@@ -30397,14 +30397,14 @@
       "start": 0
     },
     {
-      "end": 1.513,
+      "end": 1.723,
       "name": "impact",
       "start": 0.42
     },
     {
       "end": 2.391,
       "name": "dissipation",
-      "start": 1.513
+      "start": 1.723
     }
   ],
   "seed": 90,

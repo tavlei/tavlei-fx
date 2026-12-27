@@ -33,7 +33,7 @@ jobs:
     key:
       id: aoe/cage
       style: realistic
-    renderedHash: 4b7ad5512b4bf8df7290a307832be6b37b4b10171852b1a3a1eaba59bf0cfb80
+    renderedHash: 91df66c1ff57adb8b4a982db6a8ca508aefe986cb5a1cd5ed7529eba2324f380
     rounds: 0
     state: critic
   - cells:

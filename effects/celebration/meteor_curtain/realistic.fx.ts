@@ -47,7 +47,7 @@ export default defineEffect({
   taxonomy: { role: 'celebration', attach: ['point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
   seed: 90,
   duration: 2.981,
-  phases: phases(['anticipation', 0.39], ['impact', 1.957], ['dissipation', 2.981]),
+  phases: phases(['anticipation', 0.39], ['impact', 2.354], ['dissipation', 2.981]),
   motion: { kind: 'none' },
   defaultElement: 'ice',
   elements: colors('ice'),

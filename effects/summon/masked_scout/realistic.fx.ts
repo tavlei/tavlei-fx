@@ -39,7 +39,7 @@ export default defineEffect({
   taxonomy: { role: 'summon', attach: ['point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
   seed: 92,
   duration: 2.438,
-  phases: phases(['anticipation', 0.512], ['release', 1.895], ['dissipation', 2.438]),
+  phases: phases(['anticipation', 0.512], ['release', 2.216], ['dissipation', 2.438]),
   motion: { kind: 'none' },
   defaultElement: 'tech',
   elements: colors('tech'),

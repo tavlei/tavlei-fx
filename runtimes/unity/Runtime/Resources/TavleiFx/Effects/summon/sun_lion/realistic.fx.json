@@ -13332,14 +13332,14 @@
       "start": 0
     },
     {
-      "end": 1.964,
+      "end": 2.285,
       "name": "release",
       "start": 0.581
     },
     {
       "end": 2.507,
       "name": "dissipation",
-      "start": 1.964
+      "start": 2.285
     }
   ],
   "seed": 92,

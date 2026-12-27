@@ -489,14 +489,14 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_08.png: coverage 2.83% on light vs 3.62% on dark (need >=
+      - detail: "peak frame_09.png: coverage 6.57% on light vs 5.37% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: projectile/flying_bell
       style: realistic
-    renderedHash: f28ff279f5c3e9ea660281d39227e7dd8e39dda8859045d3403a51df35a308ab
+    renderedHash: 859517997ba70fa7109a8792cf77ef5b82f0bfd1f9f1ee1b76ea882ae8712454
     rounds: 0
     state: critic
 localFilter: off
