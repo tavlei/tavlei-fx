@@ -76,10 +76,11 @@ try {
     await select.selectOption({ label: n });
     await ready(p);
     assert.equal(await tracks.count(), 3);
-    await p.locator('.scrub').evaluate((e) => {
-      e.value = 1;
-      e.dispatchEvent(new Event('input'));
-    });
+    const slider = p.locator('.scrub');
+    await slider.fill('1');
+    await p.waitForFunction(() => document.querySelector('output').textContent.trim().startsWith('1.00'));
+    await slider.fill('0.25');
+    await p.waitForFunction(() => document.querySelector('output').textContent.trim().startsWith('0.25'));
     await button('Play').click();
     await button('Pause').click();
   }
