@@ -3,13 +3,13 @@
 import { expect, it } from 'vitest';
 import { Scene } from 'three';
 import { playFx } from '../src/effect';
-import windmill from '../../../effects/environment_loop/windmill/realistic.fx';
-import smithy from '../../../effects/environment_loop/smithy/realistic.fx';
-import dome from '../../../effects/environment_loop/observatory/realistic.fx';
+import { readFileSync } from 'node:fs';
+import type { Fxir } from '@tavlei-fx/spec';
 
-for (const original of [windmill, smithy, dome])
-  it('holds every pose in ' + original.id, () => {
-    const fx = structuredClone(original);
+for (const name of ['windmill', 'smithy', 'observatory', 'carousel', 'swing_boat', 'steam_train'])
+  it('holds every pose in ' + name, () => {
+    const file = new URL('../../../effects/environment_loop/' + name + '/realistic.fx.json', import.meta.url);
+    const fx = JSON.parse(readFileSync(file, 'utf8')) as Fxir;
     // Check timing without fetching material strips or triangle data in Node.
     for (const e of fx.emitters) {
       if (e.render.mesh) e.render.mesh = { procedural: 'quad' };
