@@ -1006,13 +1006,17 @@
     "hot": {
       "nodes": [
         {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
           "node": "distortion",
           "scale": 0.876,
           "scroll": [
             0,
             0.473
           ],
-          "strength": 0.126
+          "strength": 0.025
         },
         {
           "distance": 0.348,

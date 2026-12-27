@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   stage,
+  springs,
   currents,
   beacons,
   battlewear,
@@ -15,6 +16,7 @@ import { fade } from '../src/layers';
 import { carried } from '../src/bands';
 
 const sources = [
+  [springs, 'springs'],
   [currents, 'currents'],
   [beacons, 'beacons'],
   [battlewear, 'battlewear'],

@@ -18,20 +18,20 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.982, coverageRatio 0.995, histDistance 0.060
+      - detail: gridIou 0.986, coverageRatio 0.986, histDistance 0.046
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 11.14% on light vs 16.69% on dark (need >=
+      - detail: "peak frame_02.png: coverage 10.97% on light vs 16.57% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: status/berserk
       style: realistic
-    renderedHash: e14f349379b88667df19ebb6e8ffb306326251810ba0169cd352616b9483bcb0
+    renderedHash: b9e0cbfc10616b56fede7bd95e951c2911c54ffe919912ca329a423ebdf77315
     rounds: 0
     state: critic
   - cells:

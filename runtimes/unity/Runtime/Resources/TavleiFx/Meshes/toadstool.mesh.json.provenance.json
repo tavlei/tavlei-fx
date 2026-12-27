@@ -1,0 +1,12 @@
+{
+  "asset": "toadstool.mesh.json",
+  "kind": "A cluster of shelf mushrooms with ivory gills and pale spots",
+  "triangles": 1500,
+  "generator": {
+    "script": "tools/meshes/springs.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

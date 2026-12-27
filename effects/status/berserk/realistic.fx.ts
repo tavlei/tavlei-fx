@@ -81,7 +81,8 @@ export default defineEffect({
   materials: {
     hot: {
       nodes: [
-        { node: 'distortion', strength: 0.126, scale: 0.876, scroll: [0, 0.473] },
+        { node: 'flipbook', blend: true },
+        { node: 'distortion', strength: 0.025, scale: 0.876, scroll: [0, 0.473] },
         { node: 'soft', distance: 0.348 },
       ],
     },

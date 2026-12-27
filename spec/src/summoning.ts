@@ -35,7 +35,20 @@ export const currents = {
   sonic_hoop: 'rain_glass',
   sludge_drop: 'mint_glass',
 } as const;
+export const springs = {
+  copper_pot: 'kettle_coat',
+  marble_spring: 'rain_glass',
+  tufa: 'cliff_coat',
+  chimney: 'kiln_coat',
+  bladderweed: 'moss_coat',
+  dripstone: 'rain_glass',
+  fuzz_head: 'moss_coat',
+  hour_vessel: 'rain_glass',
+  toadstool: 'bracket_coat',
+  sanctum: 'petal_coat',
+} as const;
 export const coats = {
+  ...springs,
   ...currents,
   ...beacons,
   ...battlewear,

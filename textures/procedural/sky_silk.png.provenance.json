@@ -1,0 +1,11 @@
+{
+  "asset": "sky_silk.png",
+  "kind": "A radial web with sagging concentric strands and one open notch",
+  "generator": {
+    "script": "tools/textures/procedural/highlands.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
