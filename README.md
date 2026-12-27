@@ -6,9 +6,9 @@ Cast a fireball, freeze the ground or open a black hole in three.js or Unity 6 U
 
 [Try the effects in review](https://tavlei.github.io/tavlei-fx/preview/) or [take 201 studies offline](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-201-Studies.zip). Extract the collection and open `Open.html`. Choose an element, orbit a cast or scrub its timeline. **Download ZIP** saves the selected effect as an editable three.js project, even offline. These studies are separate from the counts above.
 
-![Tavlei FX arena preview](docs/media/arena-preview.webp)
+[![Launch the spell arena](docs/media/arena-preview.webp)](https://tavlei.github.io/tavlei-fx/)
 
-[Play online](https://tavlei.github.io/tavlei-fx/) · [Offline arena](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-Arena.zip) · [Eight Vite starters](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-8-Starters.zip) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
+[Choose one of eight scenes](https://tavlei.github.io/tavlei-fx/) · [Offline arena](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-Arena.zip) · [Eight Vite starters](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-8-Starters.zip) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
 
 ## React Three Fiber
 

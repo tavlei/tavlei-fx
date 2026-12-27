@@ -2,6 +2,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import './arena-offline.mjs';
+import { writeHome } from './home.mjs';
 import { assetMime } from './fx-assets.mjs';
 
 const embed = process.argv.includes('--embed');
@@ -32,13 +33,7 @@ if (embed) {
   }
 } else {
   writeFileSync(output + '/Tavlei-Arena.html', arena);
-  writeFileSync(output + '/index.html', readFileSync('out/Start.html', 'utf8')
-    .replace('<header>Tavlei FX', '<header><a href="https://github.com/tavlei/tavlei-fx">Tavlei FX ↗</a>')
-    .replace('Everything runs locally.', '<a href="https://github.com/tavlei/tavlei-fx"><u>Get the source on GitHub</u></a>.')
-    .replace('</nav>', '</nav><p><a href="https://tavlei.github.io/tavlei-fx/catalog/"><u>Browse and download individual effects</u></a> · ' +
-      '<a href="https://tavlei.github.io/tavlei-fx/preview/"><u>Try effects in review</u></a> · ' +
-      '<a href="https://tavlei.github.io/tavlei-fx/fiber/"><u>Play Rune Break in React Three Fiber</u></a> · ' +
-      '<a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-8-Starters.zip"><u>Download eight Vite starters</u></a></p>'));
+  await writeHome(output);
   copyFileSync('docs/media/arena-preview.webp', output + '/arena-preview.webp');
   writeFileSync(output + '/.nojekyll', '');
 }
