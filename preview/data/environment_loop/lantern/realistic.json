@@ -1,0 +1,385 @@
+{
+  "defaultElement": "fire",
+  "duration": 4,
+  "elements": {
+    "fire": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.2,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0.11
+        },
+        {
+          "a": 0.78,
+          "color": "#ffffff",
+          "t": 0.54
+        },
+        {
+          "a": 0,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wick",
+      "lifetime": 1.3,
+      "loop": true,
+      "maxParticles": 12,
+      "phase": "loop",
+      "rate": 1.8,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.25,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/flipbooks/k6lite/candle_flame_a_s701.png"
+        }
+      },
+      "rotation": [
+        -6,
+        6
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.56,
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0,
+        0.065,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.2,
+          "color": "#ffa33c",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffa33c",
+          "t": 0.11
+        },
+        {
+          "a": 0.78,
+          "color": "#9b3510",
+          "t": 0.54
+        },
+        {
+          "a": 0,
+          "color": "#9b3510",
+          "t": 1
+        }
+      ],
+      "id": "aureole",
+      "lifetime": 0.66,
+      "loop": true,
+      "maxParticles": 12,
+      "phase": "loop",
+      "rate": 5,
+      "render": {
+        "blend": "additive",
+        "intensity": 0.35,
+        "mode": "billboard",
+        "order": 2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.38,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.65
+        ],
+        [
+          0.42,
+          1
+        ],
+        [
+          0.7,
+          0.83
+        ],
+        [
+          1,
+          0.94
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.2,
+          "color": "#fffad8",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffad8",
+          "t": 0.11
+        },
+        {
+          "a": 0.78,
+          "color": "#ffc04a",
+          "t": 0.54
+        },
+        {
+          "a": 0,
+          "color": "#ffc04a",
+          "t": 1
+        }
+      ],
+      "id": "heart",
+      "lifetime": 0.3,
+      "loop": true,
+      "maxParticles": 12,
+      "phase": "loop",
+      "rate": 11,
+      "render": {
+        "blend": "additive",
+        "intensity": 2,
+        "mode": "billboard",
+        "order": 2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.16,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.2,
+          "color": "#fff9d7",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff9d7",
+          "t": 0.11
+        },
+        {
+          "a": 0.78,
+          "color": "#d99756",
+          "t": 0.54
+        },
+        {
+          "a": 0,
+          "color": "#d99756",
+          "t": 1
+        }
+      ],
+      "id": "moths",
+      "lifetime": [
+        1.2,
+        2
+      ],
+      "loop": true,
+      "maxParticles": 30,
+      "noise": {
+        "frequency": 2.3,
+        "octaves": 2,
+        "scrollSpeed": 1.4,
+        "strength": 0.7
+      },
+      "phase": "loop",
+      "rate": 5,
+      "render": {
+        "blend": "additive",
+        "intensity": 2,
+        "mode": "billboard",
+        "order": 2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.52,
+        "type": "sphere"
+      },
+      "size": [
+        0.026,
+        0.055
+      ],
+      "space": "world",
+      "speed": [
+        0.02,
+        0.19
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.2,
+          "color": "#ffbb4e",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffbb4e",
+          "t": 0.11
+        },
+        {
+          "a": 0.78,
+          "color": "#9d330d",
+          "t": 0.54
+        },
+        {
+          "a": 0,
+          "color": "#9d330d",
+          "t": 1
+        }
+      ],
+      "id": "ash",
+      "lifetime": 1.35,
+      "loop": true,
+      "maxParticles": 14,
+      "phase": "loop",
+      "rate": 3,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.7,
+        "mode": "billboard",
+        "order": 2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.08,
+        "type": "sphere"
+      },
+      "size": [
+        0.012,
+        0.034
+      ],
+      "space": "world",
+      "speed": [
+        0.02,
+        0.12
+      ],
+      "velocity": [
+        0.09,
+        0.64,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "environment_loop/lantern",
+  "lights": [
+    {
+      "anchor": "source",
+      "color": "element",
+      "id": "source_light",
+      "intensity": [
+        [
+          0,
+          0.7
+        ],
+        [
+          0.12,
+          0.92
+        ],
+        [
+          0.21,
+          0.64
+        ],
+        [
+          0.42,
+          1
+        ],
+        [
+          0.55,
+          0.73
+        ],
+        [
+          0.74,
+          0.86
+        ],
+        [
+          1,
+          0.7
+        ]
+      ],
+      "phase": "loop",
+      "range": 2.2
+    }
+  ],
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 4,
+      "name": "loop",
+      "start": 0
+    }
+  ],
+  "seed": 66,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "idle",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "environment_loop"
+  }
+}

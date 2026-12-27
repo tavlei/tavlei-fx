@@ -1,0 +1,1571 @@
+{
+  "defaultElement": "nature",
+  "duration": 2.21,
+  "elements": {
+    "nature": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.72,
+          "color": "#166653",
+          "t": 0
+        },
+        {
+          "a": 0.72,
+          "color": "#166653",
+          "t": 0.36
+        },
+        {
+          "a": 0.56,
+          "color": "#2a8463",
+          "t": 0.36
+        },
+        {
+          "a": 0.56,
+          "color": "#2a8463",
+          "t": 0.82
+        },
+        {
+          "a": 0.31,
+          "color": "#19554a",
+          "t": 0.82
+        },
+        {
+          "a": 0.31,
+          "color": "#19554a",
+          "t": 1
+        }
+      ],
+      "id": "moss",
+      "lifetime": 2.08,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -3,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.08,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "toadstool_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        32.400000000000006,
+        5.25,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_0",
+      "lifetime": 1.65,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_cap.png"
+        }
+      },
+      "rotation": -14,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.49,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.09
+        ],
+        [
+          0.11,
+          1.12
+        ],
+        [
+          0.24,
+          1
+        ],
+        [
+          0.71,
+          0.96
+        ],
+        [
+          1,
+          0.02
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.051
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "toadstool_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        24.81984,
+        5.25,
+        20.826318
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_1",
+      "lifetime": 1.626,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_cap.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.58,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.09
+        ],
+        [
+          0.11,
+          1.12
+        ],
+        [
+          0.24,
+          1
+        ],
+        [
+          0.71,
+          0.96
+        ],
+        [
+          1,
+          0.02
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.102
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "toadstool_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        5.626200000000001,
+        5.25,
+        31.907772000000005
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_2",
+      "lifetime": 1.6019999999999999,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_cap.png"
+        }
+      },
+      "rotation": 14,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.6699999999999999,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.09
+        ],
+        [
+          0.11,
+          1.12
+        ],
+        [
+          0.24,
+          1
+        ],
+        [
+          0.71,
+          0.96
+        ],
+        [
+          1,
+          0.02
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.153
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "toadstool_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.200000000000003,
+        5.25,
+        28.059222000000002
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_3",
+      "lifetime": 1.5779999999999998,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_cap.png"
+        }
+      },
+      "rotation": -14,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.49,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.09
+        ],
+        [
+          0.11,
+          1.12
+        ],
+        [
+          0.24,
+          1
+        ],
+        [
+          0.71,
+          0.96
+        ],
+        [
+          1,
+          0.02
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.204
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "toadstool_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -30.446040000000004,
+        5.25,
+        11.081453999999999
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_4",
+      "lifetime": 1.5539999999999998,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_cap.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.58,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.09
+        ],
+        [
+          0.11,
+          1.12
+        ],
+        [
+          0.24,
+          1
+        ],
+        [
+          0.71,
+          0.96
+        ],
+        [
+          1,
+          0.02
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.255
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "toadstool_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -30.446040000000004,
+        5.25,
+        -11.081453999999999
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_5",
+      "lifetime": 1.5299999999999998,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_cap.png"
+        }
+      },
+      "rotation": 14,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.6699999999999999,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.09
+        ],
+        [
+          0.11,
+          1.12
+        ],
+        [
+          0.24,
+          1
+        ],
+        [
+          0.71,
+          0.96
+        ],
+        [
+          1,
+          0.02
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.306
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "toadstool_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.200000000000003,
+        5.25,
+        -28.059222000000002
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_6",
+      "lifetime": 1.5059999999999998,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_cap.png"
+        }
+      },
+      "rotation": -14,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.49,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.09
+        ],
+        [
+          0.11,
+          1.12
+        ],
+        [
+          0.24,
+          1
+        ],
+        [
+          0.71,
+          0.96
+        ],
+        [
+          1,
+          0.02
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.357
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_7_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "toadstool_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        5.626200000000001,
+        5.25,
+        -31.907772000000005
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_7",
+      "lifetime": 1.482,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_cap.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.58,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.09
+        ],
+        [
+          0.11,
+          1.12
+        ],
+        [
+          0.24,
+          1
+        ],
+        [
+          0.71,
+          0.96
+        ],
+        [
+          1,
+          0.02
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.408
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_8_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "toadstool_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        24.81984,
+        5.25,
+        -20.826318
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "toadstool_8",
+      "lifetime": 1.458,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_cap.png"
+        }
+      },
+      "rotation": 14,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.6699999999999999,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.09
+        ],
+        [
+          0.11,
+          1.12
+        ],
+        [
+          0.24,
+          1
+        ],
+        [
+          0.71,
+          0.96
+        ],
+        [
+          1,
+          0.02
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "king_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "king",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        13.200000000000001,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "king",
+      "lifetime": 1.44,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/grove_cap.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.37,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.09
+        ],
+        [
+          0.11,
+          1.12
+        ],
+        [
+          0.24,
+          1
+        ],
+        [
+          0.71,
+          0.96
+        ],
+        [
+          1,
+          0.02
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.15
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fadd6b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fadd6b",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#fadd6b",
+          "t": 1
+        }
+      ],
+      "id": "puff",
+      "lifetime": 0.66,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": 0,
+        "texture": "ring_hard"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.18,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.28
+        ],
+        [
+          0.28,
+          0.89
+        ],
+        [
+          0.71,
+          1.05
+        ],
+        [
+          1,
+          1.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        0,
+        1.21,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.23
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "spores_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "spores",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        25.8,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 42,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4ae",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4ae",
+          "t": 0.4
+        },
+        {
+          "a": 1,
+          "color": "#ffbc42",
+          "t": 0.4
+        },
+        {
+          "a": 1,
+          "color": "#ffbc42",
+          "t": 0.8
+        },
+        {
+          "a": 1,
+          "color": "#ff6d66",
+          "t": 0.8
+        },
+        {
+          "a": 1,
+          "color": "#ff6d66",
+          "t": 1
+        }
+      ],
+      "gravity": 0.37,
+      "id": "spores",
+      "lifetime": [
+        0.88,
+        1.39
+      ],
+      "loop": false,
+      "maxParticles": 44,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.24
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "disc"
+      },
+      "shape": {
+        "radius": 0.25,
+        "type": "sphere"
+      },
+      "size": [
+        0.08,
+        0.18
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0.38,
+        1.01
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        0.7,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "aoe/mushroom_circle",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.55,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 1.01,
+      "name": "impact",
+      "start": 0.55
+    },
+    {
+      "end": 1.63,
+      "name": "linger",
+      "start": 1.01
+    },
+    {
+      "end": 2.21,
+      "name": "dissipation",
+      "start": 1.63
+    }
+  ],
+  "rigView": "elevated",
+  "seed": 69,
+  "style": "toon",
+  "taxonomy": {
+    "attach": [
+      "area",
+      "point"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "aoe"
+  }
+}

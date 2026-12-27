@@ -1,0 +1,11 @@
+{
+  "asset": "rock_facets.png",
+  "kind": "procedural sprite (code-drawn faceted rock value strip for cone meshes)",
+  "generator": {
+    "script": "tools/textures/procedural/rock_facets.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-06"
+}

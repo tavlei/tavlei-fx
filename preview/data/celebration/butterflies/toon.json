@@ -1,0 +1,1293 @@
+{
+  "defaultElement": "nature",
+  "duration": 2.16,
+  "elements": {
+    "nature": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "jewel",
+      "lifetime": 0.418,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/toon/grove_pod.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.72,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff2aa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff2aa",
+          "t": 1
+        }
+      ],
+      "id": "split",
+      "lifetime": 0.29,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "flash"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.33,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_0",
+      "lifetime": 1.33,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": 24,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 4,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        -1.15,
+        1.11,
+        -0.23
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.074
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_1",
+      "lifetime": 1.4400000000000002,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": 20,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.469,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 5,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        -0.9583333333333333,
+        1.4400000000000002,
+        -0.009000000000000008
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.148
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_2",
+      "lifetime": 1.55,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": 16,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.578,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 6,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        -0.7666666666666666,
+        1.77,
+        0.212
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.22199999999999998
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_3",
+      "lifetime": 1.33,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": 12,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.687,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 4,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        -0.575,
+        1.32,
+        0.43300000000000005
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.296
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_4",
+      "lifetime": 1.4400000000000002,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": 8,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 5,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        -0.3833333333333333,
+        1.6500000000000001,
+        -0.23
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_5",
+      "lifetime": 1.55,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": 4,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.469,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 6,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        -0.19166666666666665,
+        1.98,
+        -0.009000000000000008
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.074
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_6",
+      "lifetime": 1.33,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.578,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 4,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        1.53,
+        0.212
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.148
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_7",
+      "lifetime": 1.4400000000000002,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": -4,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.687,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 5,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0.19166666666666665,
+        1.72,
+        0.43300000000000005
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.22199999999999998
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_8",
+      "lifetime": 1.55,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": -8,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 6,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0.3833333333333333,
+        1.9100000000000001,
+        -0.23
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.296
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_9",
+      "lifetime": 1.33,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": -12,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.469,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 4,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0.575,
+        1.32,
+        -0.009000000000000008
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_10",
+      "lifetime": 1.4400000000000002,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": -16,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.578,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 5,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0.7666666666666666,
+        1.51,
+        0.212
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.074
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_11",
+      "lifetime": 1.55,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": -20,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.687,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 6,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0.9583333333333333,
+        1.7000000000000002,
+        0.43300000000000005
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.148
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 1.14,
+      "id": "butterfly_12",
+      "lifetime": 1.33,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.12,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.25
+      },
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/grove_moth.png"
+        }
+      },
+      "rotation": -24,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.36,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.03
+        ],
+        [
+          0.16,
+          1.05
+        ],
+        [
+          0.71,
+          0.91
+        ],
+        [
+          1,
+          0.035
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 4,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        1.15,
+        1.11,
+        -0.23
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 64,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffeb9",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffeb9",
+          "t": 0.39
+        },
+        {
+          "a": 1,
+          "color": "#ffcc4d",
+          "t": 0.39
+        },
+        {
+          "a": 1,
+          "color": "#ffcc4d",
+          "t": 0.74
+        },
+        {
+          "a": 1,
+          "color": "#ff7f51",
+          "t": 0.74
+        },
+        {
+          "a": 1,
+          "color": "#ff7f51",
+          "t": 1
+        }
+      ],
+      "gravity": 2.27,
+      "id": "gold",
+      "lifetime": [
+        0.73,
+        1.25
+      ],
+      "loop": false,
+      "maxParticles": 66,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "star"
+      },
+      "shape": {
+        "radius": 0.17,
+        "type": "sphere"
+      },
+      "size": [
+        0.054,
+        0.194
+      ],
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": [
+        0.42,
+        1.09
+      ],
+      "velocity": [
+        0,
+        1.55,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "celebration/butterflies",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.33,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 0.87,
+      "name": "impact",
+      "start": 0.33
+    },
+    {
+      "end": 2.16,
+      "name": "dissipation",
+      "start": 0.87
+    }
+  ],
+  "seed": 69,
+  "style": "toon",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "game_changer",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "celebration"
+  }
+}

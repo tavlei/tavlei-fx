@@ -1,0 +1,3128 @@
+{
+  "defaultElement": "earth",
+  "duration": 1.95,
+  "elements": {
+    "earth": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#c5ad88",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#c5ad88",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#574734",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#574734",
+          "t": 1
+        }
+      ],
+      "id": "heave",
+      "lifetime": 0.55,
+      "loop": false,
+      "maxParticles": 5,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/dust_kick.png"
+        }
+      },
+      "shape": {
+        "radius": 0.13,
+        "type": "circle"
+      },
+      "size": 0.9,
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.06,
+        0.24,
+        0
+      ]
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_0_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -30
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_0_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        35
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_0_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        100
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_0_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        165
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.065
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_1_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -44
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.065
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_1_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        21
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.065
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_1_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        86
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.065
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_1_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        151
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.13
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_2_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -58
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.13
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_2_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        7
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.13
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_2_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        72
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.13
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_2_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        137
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.195
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_3_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -72
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.195
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_3_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        -7
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.195
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_3_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        58
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.195
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_3_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        123
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.26
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_4_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -86
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.26
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_4_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        -21
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.26
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_4_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        44
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.26
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_4_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        109
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.325
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_5_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -100
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.325
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_5_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        -35
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.325
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_5_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        30
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.325
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_5_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        95
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.39
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_6_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -114
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.39
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_6_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        -49
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.39
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_6_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        16
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.39
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_6_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        81
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.455
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_7_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -128
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.455
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_7_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        -63
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.455
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_7_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        2
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.455
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_7_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        67
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.52
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_8_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -142
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.52
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_8_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        -77
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.52
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_8_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        -12
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.52
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_8_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        53
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.585
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_9_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -156
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.585
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_9_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        -91
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.585
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_9_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        -26
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.585
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_9_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        39
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.65
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_10_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -170
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.65
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_10_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        -105
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.65
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_10_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        -40
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.65
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_10_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        25
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.715
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#94755a",
+          "t": 1
+        }
+      ],
+      "id": "basalt_11_0",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        16,
+        0,
+        -184
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.715
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#be9d74",
+          "t": 1
+        }
+      ],
+      "id": "basalt_11_1",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        77,
+        97,
+        -119
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.47,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.715
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#845c47",
+          "t": 1
+        }
+      ],
+      "id": "basalt_11_2",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        145,
+        194,
+        -54
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.38,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.715
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#514036",
+          "t": 1
+        }
+      ],
+      "id": "basalt_11_3",
+      "lifetime": 0.073,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1,
+        "mesh": {
+          "height": 0.78,
+          "procedural": "cone",
+          "radiusBottom": 0.51,
+          "radiusTop": 0.29,
+          "segments": 6
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_facets.png"
+        }
+      },
+      "rotation3d": [
+        21,
+        291,
+        11
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.44,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#c1af93",
+          "t": 0
+        },
+        {
+          "a": 0.84,
+          "color": "#c1af93",
+          "t": 0.18
+        },
+        {
+          "a": 0.714,
+          "color": "#625443",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#625443",
+          "t": 1
+        }
+      ],
+      "gravity": 1.3,
+      "id": "powder",
+      "lifetime": [
+        0.24,
+        0.5
+      ],
+      "loop": false,
+      "maxParticles": 19,
+      "phase": "travel",
+      "rate": 32,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 0.1,
+        "type": "sphere"
+      },
+      "size": [
+        0.22,
+        0.53
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      }
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bfa783",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bfa783",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#524132",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#524132",
+          "t": 1
+        }
+      ],
+      "gravity": 5.8,
+      "id": "tailings",
+      "lifetime": [
+        0.23,
+        0.53
+      ],
+      "loop": false,
+      "maxParticles": 18,
+      "phase": "travel",
+      "rate": 28,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 0.16,
+        "type": "sphere"
+      },
+      "size": [
+        0.024,
+        0.116
+      ],
+      "space": "world",
+      "speed": [
+        0.07,
+        0.26
+      ],
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": [
+          0,
+          15.99
+        ]
+      }
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 24,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0.32,
+        "dampen": 0.52,
+        "lifetimeLoss": 0.28,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#dcbb8d",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#dcbb8d",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#504038",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#504038",
+          "t": 1
+        }
+      ],
+      "gravity": 5,
+      "id": "fracture",
+      "lifetime": [
+        0.46,
+        0.84
+      ],
+      "loop": false,
+      "maxParticles": 26,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/rock_chips.png"
+        }
+      },
+      "rotation": [
+        0,
+        360
+      ],
+      "shape": {
+        "radius": 0.096,
+        "type": "sphere"
+      },
+      "size": [
+        0.066,
+        0.21
+      ],
+      "space": "world",
+      "speed": [
+        0.46,
+        1.22
+      ],
+      "textureSheet": {
+        "cols": 4,
+        "fps": 0.001,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": [
+          0,
+          15.99
+        ]
+      },
+      "velocity": [
+        -0.16,
+        0.68,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 5,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#c4a683",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#c4a683",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#816549",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#816549",
+          "t": 1
+        }
+      ],
+      "id": "dust",
+      "lifetime": [
+        0.56,
+        0.92
+      ],
+      "loop": false,
+      "maxParticles": 7,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/debris_burst.png"
+        }
+      },
+      "shape": {
+        "radius": 0.21,
+        "type": "circle"
+      },
+      "size": [
+        0.84,
+        1.48
+      ],
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0,
+        0.25,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 23,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffe4ae",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffe4ae",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#936d41",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#936d41",
+          "t": 1
+        }
+      ],
+      "gravity": 3.5,
+      "id": "fine",
+      "lifetime": [
+        0.16,
+        0.36
+      ],
+      "loop": false,
+      "maxParticles": 25,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "stretched",
+        "order": 1,
+        "stretch": 0.041,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.1,
+        "type": "sphere"
+      },
+      "size": [
+        0.018,
+        0.045
+      ],
+      "space": "world",
+      "speed": [
+        0.8,
+        2.2
+      ]
+    }
+  ],
+  "feel": {
+    "shake": [
+      {
+        "amplitude": 0.036,
+        "frequency": 17,
+        "phase": "impact",
+        "seconds": 0.12
+      }
+    ]
+  },
+  "fxir": "1.0",
+  "id": "projectile/boulder",
+  "motion": {
+    "height": 0.66,
+    "kind": "arc"
+  },
+  "phases": [
+    {
+      "end": 0.18,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 0.96,
+      "name": "travel",
+      "start": 0.18
+    },
+    {
+      "end": 1.18,
+      "name": "impact",
+      "start": 0.96
+    },
+    {
+      "end": 1.95,
+      "name": "linger",
+      "start": 1.18
+    }
+  ],
+  "seed": 67,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "from_to"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "projectile"
+  }
+}
