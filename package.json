@@ -18,6 +18,7 @@
     "site"
   ],
   "scripts": {
+    "previews": "tsx scripts/build-previews.ts",
     "fiber:starter": "tsx scripts/fiber-starter.ts",
     "arena:demo": "tsx scripts/arena-starter.ts --dev",
     "arena:starter": "tsx scripts/arena-starter.ts",

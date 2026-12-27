@@ -4,6 +4,8 @@ Cast a fireball, freeze the ground or open a black hole in three.js or Unity 6 U
 
 This checkout contains 461 effect IDs across 639 FXIR files. Each file describes one style of one effect.
 
+[Try the effects in review](https://tavlei.github.io/tavlei-fx/preview/). Orbit a draft in 3D, scrub through a cast and open its source or feedback thread. These studies are separate from the counts above.
+
 ![Tavlei FX arena preview](docs/media/arena-preview.webp)
 
 [Play online](https://tavlei.github.io/tavlei-fx/) · [Offline arena](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-Arena.zip) · [Eight Vite starters](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-8-Starters.zip) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
