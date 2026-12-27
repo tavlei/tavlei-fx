@@ -1,0 +1,11 @@
+{
+  "asset": "wonder_ruby.png",
+  "kind": "Pale chalk, mulberry roof tiles, iron brackets and yellow glass",
+  "generator": {
+    "script": "tools/meshes/wonders.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

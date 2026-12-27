@@ -1,0 +1,12 @@
+{
+  "asset": "wonder_stone_aqueduct_joint.mesh.json",
+  "kind": "Moving detail for the stone aqueduct",
+  "triangles": 568,
+  "generator": {
+    "script": "tools/meshes/wonders.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "wonder_tiered_pagoda.mesh.json",
+  "kind": "A four-storey pagoda with upturned eaves and a swinging red prayer bell.",
+  "triangles": 1440,
+  "generator": {
+    "script": "tools/meshes/wonders.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "wonder_hill_fort.mesh.json",
+  "kind": "A redoubt on a ridge with crenellations and a heavy counterweighted throwing arm.",
+  "triangles": 904,
+  "generator": {
+    "script": "tools/meshes/wonders.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
