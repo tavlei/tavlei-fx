@@ -447,8 +447,57 @@ values:
     lifecycle: one_shot
     phases: [travel, impact]
     anatomy: [core, glow, sparks, flash, light]
-    variants: [lightning, bounce, heal, link]
+    variants: [lightning, bounce, heal, link, prism_gate, snapping_wire, thorn_ladder, billiard, ricochet_stairs, broken_crown, folded_rune, tuning_fork, ice_overhang, abyss_lock, seismic_pin, heartline, bowstring, quicksilver, anvil_spark, night_bat, crossed_shears, pitcher_vine, sun_mirror, slag_fall, radio_chirp, gallows_knot, forked_tongue, road_switch]
+    variant_specs:
+      road_switch: [realistic, lightning, damage]
+      forked_tongue: [realistic, acid, damage]
+      gallows_knot: [realistic, arcane, damage]
+      radio_chirp: [realistic, sound, damage]
+      slag_fall: [realistic, lava, damage]
+      sun_mirror: [realistic, holy, damage]
+      pitcher_vine: [realistic, nature, damage]
+      crossed_shears: [realistic, tech, damage]
+      night_bat: [realistic, dark, damage]
+      anvil_spark: [realistic, fire, damage]
+      quicksilver: [realistic, water, damage]
+      bowstring: [realistic, wind, damage]
+      heartline: [realistic, blood, damage]
+      seismic_pin: [realistic, earth, damage]
+      abyss_lock: [realistic, void, damage]
+      ice_overhang: [realistic, ice, damage]
+      tuning_fork: [realistic, sound, damage]
+      folded_rune: [realistic, arcane, damage]
+      broken_crown: [realistic, holy, damage]
+      ricochet_stairs: [realistic, tech, damage]
+      billiard: [realistic, physical, damage]
+      thorn_ladder: [realistic, poison, damage]
+      snapping_wire: [realistic, lightning, damage]
+      prism_gate: [realistic, crystal, damage]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
+      road_switch: "Parallel charges detour through a central switch and fan out on opposite sides."
+      forked_tongue: "A split acid tongue follows two unequal paths into the same target."
+      gallows_knot: "A violet relay ties a doubled loop that runs behind the central pin."
+      radio_chirp: "Low frequencies bunch into a sharp chirp after they cross the centre."
+      slag_fall: "A hot charge scrambles over a ledge and drops in three broken steps."
+      sun_mirror: "A gold reflector above the target focuses a thin second ray through a wide trapezoid."
+      pitcher_vine: "A rising sprout curls back on itself in a closed pitcher before jumping to the next plant."
+      crossed_shears: "Counterphase blades trade places on either side of a single pivot."
+      night_bat: "The charge dives between two pairs of high, pointed wings."
+      anvil_spark: "Hot pins trace the horn and foot of an anvil before the final strike."
+      quicksilver: "A metallic blue pulse crosses above and below a displaced surface."
+      bowstring: "A pale bow bends with the first contact and snaps tight along its chord."
+      heartline: "Two branches follow opposite lobes of a heart and fire through the tip."
+      seismic_pin: "One deep contact follows a pair of hard shocks and sends amber filings upward."
+      abyss_lock: "A descending chain wraps the central void in two interlocking diamonds."
+      ice_overhang: "The current rises along a frozen lip, forming smaller hanging teeth in succession."
+      tuning_fork: "Two frequencies share the stem, separate, and meet again on the far pin."
+      folded_rune: "The return line cuts through a large triangular knot before breaking free."
+      broken_crown: "White sparks set a crown with a tall centre stone and two outward spires."
+      ricochet_stairs: "A square pulse walks a right-angled staircase to a high ground pin."
+      billiard: "A ricochet kicks off three banks, crosses behind the shooter and fires across the field."
+      thorn_ladder: "A climbing venom vine jumps between four thorns and drops to its victim."
+      snapping_wire: "Slack wire cracks around three alternating poles in an expanding zigzag."
+      prism_gate: "A packet splits at the first mirror, skirts a hexagonal cavity and recombines."
       heal: "soft ribbon hopping from ally to ally with a small bloom at each"
       link: "thin tethers connecting several targets that pulse together"
     synonyms:

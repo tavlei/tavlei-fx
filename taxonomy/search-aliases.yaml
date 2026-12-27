@@ -2296,3 +2296,147 @@ aliases:
     variant: summon/acorn_scout
     element: nature
     unverified: true
+  - terms:
+      en: ["prism gate"]
+      ru: ["Призменный затвор"]
+    variant: chain/prism_gate
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["snapping wire"]
+      ru: ["Хлыст провода"]
+    variant: chain/snapping_wire
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["thorn ladder"]
+      ru: ["Колючая лестница"]
+    variant: chain/thorn_ladder
+    element: poison
+    unverified: true
+  - terms:
+      en: ["billiard"]
+      ru: ["Рикошет шара"]
+    variant: chain/billiard
+    element: physical
+    unverified: true
+  - terms:
+      en: ["ricochet stairs"]
+      ru: ["Ступенчатый разряд"]
+    variant: chain/ricochet_stairs
+    element: tech
+    unverified: true
+  - terms:
+      en: ["broken crown"]
+      ru: ["Расколотая корона"]
+    variant: chain/broken_crown
+    element: holy
+    unverified: true
+  - terms:
+      en: ["folded rune"]
+      ru: ["Складная руна"]
+    variant: chain/folded_rune
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["tuning fork"]
+      ru: ["Вилка камертона"]
+    variant: chain/tuning_fork
+    element: sound
+    unverified: true
+  - terms:
+      en: ["ice overhang"]
+      ru: ["Ледяной карниз"]
+    variant: chain/ice_overhang
+    element: ice
+    unverified: true
+  - terms:
+      en: ["abyss lock"]
+      ru: ["Замок бездны"]
+    variant: chain/abyss_lock
+    element: void
+    unverified: true
+  - terms:
+      en: ["seismic pin"]
+      ru: ["Сейсмический контакт"]
+    variant: chain/seismic_pin
+    element: earth
+    unverified: true
+  - terms:
+      en: ["heartline"]
+      ru: ["Сердечный импульс"]
+    variant: chain/heartline
+    element: blood
+    unverified: true
+  - terms:
+      en: ["bowstring"]
+      ru: ["Прыжок тетивы"]
+    variant: chain/bowstring
+    element: wind
+    unverified: true
+  - terms:
+      en: ["quicksilver"]
+      ru: ["Ртутный контакт"]
+    variant: chain/quicksilver
+    element: water
+    unverified: true
+  - terms:
+      en: ["anvil spark"]
+      ru: ["Искра наковальни"]
+    variant: chain/anvil_spark
+    element: fire
+    unverified: true
+  - terms:
+      en: ["night bat"]
+      ru: ["Перелёт ночницы"]
+    variant: chain/night_bat
+    element: dark
+    unverified: true
+  - terms:
+      en: ["crossed shears"]
+      ru: ["Скрещённые ножницы"]
+    variant: chain/crossed_shears
+    element: tech
+    unverified: true
+  - terms:
+      en: ["pitcher vine"]
+      ru: ["Побег кувшиночника"]
+    variant: chain/pitcher_vine
+    element: nature
+    unverified: true
+  - terms:
+      en: ["sun mirror"]
+      ru: ["Солнечное зеркало"]
+    variant: chain/sun_mirror
+    element: holy
+    unverified: true
+  - terms:
+      en: ["slag fall"]
+      ru: ["Падение шлака"]
+    variant: chain/slag_fall
+    element: lava
+    unverified: true
+  - terms:
+      en: ["radio chirp"]
+      ru: ["Радиоимпульс"]
+    variant: chain/radio_chirp
+    element: sound
+    unverified: true
+  - terms:
+      en: ["gallows knot"]
+      ru: ["Узел эха"]
+    variant: chain/gallows_knot
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["forked tongue"]
+      ru: ["Раздвоенный язык"]
+    variant: chain/forked_tongue
+    element: acid
+    unverified: true
+  - terms:
+      en: ["road switch"]
+      ru: ["Путевая стрелка"]
+    variant: chain/road_switch
+    element: lightning
+    unverified: true
