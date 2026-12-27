@@ -1,0 +1,70 @@
+{
+  "manifest_version": "0.3",
+  "name": "tavlei-fx",
+  "display_name": "Tavlei FX",
+  "version": "{{version}}",
+  "description": "Find 3D game effects by description and get three.js calls, preview links and editable spell recipes.",
+  "long_description": "Search a local copy of the Tavlei FX catalog in English, Russian, Chinese or Japanese. Choose a palette, inspect the game API and get a JavaScript or TypeScript example for a spell. Includes five read-only MCP tools. Previews and starter downloads are public links that open in your browser.",
+  "author": {
+    "name": "Tavlei",
+    "url": "https://github.com/tavlei"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tavlei/tavlei-fx.git"
+  },
+  "homepage": "https://tavlei.github.io/tavlei-fx/",
+  "documentation": "https://github.com/tavlei/tavlei-fx/tree/main/tools/cli",
+  "support": "https://github.com/tavlei/tavlei-fx/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "tools/cli/bin/tavlei-fx.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/tools/cli/bin/tavlei-fx.mjs"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "find_effect",
+      "description": "Look up an effect by name, ID or description."
+    },
+    {
+      "name": "show_effect",
+      "description": "See styles, palettes, game calls and playable preview links."
+    },
+    {
+      "name": "list_effects",
+      "description": "Browse available effects by role."
+    },
+    {
+      "name": "list_combos",
+      "description": "List the spell recipes and their layers."
+    },
+    {
+      "name": "show_combo",
+      "description": "Return a recipe as JavaScript or TypeScript with the required registry keys."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.23.0"
+    }
+  },
+  "keywords": [
+    "three.js",
+    "gamedev",
+    "vfx",
+    "particles",
+    "graphics"
+  ],
+  "license": "MIT"
+}
