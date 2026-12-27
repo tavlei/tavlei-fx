@@ -1,5 +1,6 @@
 // A read-only FXIR viewer. The generated index pins every source link to the
 // revision of the emitting worktree. The URL selects a row, never a file path.
+import { prepareDownload, saveDownload } from './download.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { playFx } from '../../runtimes/web/src/effect';
@@ -123,6 +124,8 @@ function select(row, writeUrl = true) {
   instance = null;
   fx = null;
   active = row;
+  el('download').disabled = false;
+  el('export-status').textContent = '';
   const url = new URL(location.href);
   url.hash = '';
   url.searchParams.set('fx', row.slug);
@@ -239,6 +242,26 @@ function buildCards() {
   filter();
 }
 
+el('download').onclick = async () => {
+  if (!active || el('download').disabled) return;
+  const row = active;
+  const signal = request.signal;
+  const status = el('export-status');
+  const button = el('download');
+  button.disabled = true;
+  status.textContent = 'Preparing the local player and three.js project…';
+  try {
+    const archive = await prepareDownload(row, signal);
+    if (signal.aborted) return;
+    saveDownload(archive);
+    status.textContent = 'Extract the ZIP and open Play.html. Editable Vite source is included.';
+  } catch (error) {
+    if (!signal.aborted) status.textContent = 'Download failed. Check your connection and try again.';
+  } finally {
+    if (!signal.aborted) button.disabled = false;
+  }
+};
+
 el('search').oninput = el('collection').onchange = filter;
 el('clear').onclick = () => {
   el('search').value = el('collection').value = '';
@@ -348,8 +371,7 @@ async function start() {
     }
   }
   const key = new URL(location.href).searchParams.get('fx');
-  const row =
-    list.find((r) => r.slug === key) ?? list.find((r) => r.slug === 'portal/snow_globe/toon') ?? list[0];
+  const row = list.find((r) => r.slug === key) ?? list.find((r) => r.slug === 'portal/snow_globe/toon') ?? list[0];
   select(row);
   if (!mobile.matches && key) {
     const card = names.get(row.slug);
