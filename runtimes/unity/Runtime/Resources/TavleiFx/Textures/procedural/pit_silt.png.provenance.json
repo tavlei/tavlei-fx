@@ -1,0 +1,11 @@
+{
+  "asset": "pit_silt.png",
+  "kind": "Shallow indentation in loose aggregate with a displaced leading edge",
+  "generator": {
+    "script": "tools/textures/procedural/impacts.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
