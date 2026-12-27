@@ -291,6 +291,10 @@ h1 {
   padding: 0;
   color: var(--accent);
 }
+.actions button:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
 .actions .primary {
   border: 0;
 }

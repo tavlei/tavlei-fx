@@ -16,18 +16,31 @@ try {
   page.on('console', (msg) => {
     if (msg.type() === 'error') issues.push(msg.text().slice(0, 180));
   });
-  await page.route('**/*', (route) => {
+  const index = Promise.withResolvers();
+  await page.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     const path = url.pathname.slice(new URL(base).pathname.length) || 'index.html';
     if (!url.href.startsWith(base) || !/^[a-zA-Z0-9._/-]+$/.test(path) || path.includes('..')) {
       issues.push(url.href);
       return route.abort();
     }
+    if (path === 'index.json') await index.promise;
     return route.fulfill({ path: join(root, path) });
   });
-  await page.goto(base + '?fx=unknown');
+  await page.goto(base + '?fx=unknown', { waitUntil: 'domcontentloaded' });
+  try {
+    assert.equal(await page.locator('#play').isVisible(), false);
+    for (const id of ['share', 'embed', 'download']) {
+      assert.equal(await page.locator('#' + id).isDisabled(), true, id + ' before first selection');
+    }
+  } finally {
+    index.resolve();
+  }
   const cards = page.locator('#cards button');
   await page.locator('#play').waitFor();
+  for (const id of ['share', 'embed', 'download']) {
+    assert.equal(await page.locator('#' + id).isEnabled(), true, id + ' after first selection');
+  }
   assert.equal(await cards.count(), rows.length);
   assert.equal(await page.locator('#play').textContent(), 'Play');
   for (const row of rows) {
