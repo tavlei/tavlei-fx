@@ -628,3 +628,111 @@ aliases:
     variant: telegraph/vent_line
     element: lava
     unverified: true
+  - terms:
+      en: ["maw"]
+      ru: ["портал-пасть"]
+    variant: portal/maw
+    element: dark
+    unverified: true
+  - terms:
+      en: ["ravens"]
+      ru: ["рассыпаться стаей воронов"]
+    variant: death/ravens
+    element: dark
+    unverified: true
+  - terms:
+      en: ["bat swarm"]
+      ru: ["переход через стаю летучих мышей"]
+    variant: teleport/bat_swarm
+    element: dark
+    unverified: true
+  - terms:
+      en: ["eclipsed eye"]
+      ru: ["глаз затмения"]
+    variant: cast/eclipsed_eye
+    element: void
+    unverified: true
+  - terms:
+      en: ["specter"]
+      ru: ["снаряд-призрак"]
+    variant: projectile/specter
+    element: dark
+    unverified: true
+  - terms:
+      en: ["grasping hands"]
+      ru: ["поле хватающих рук"]
+    variant: zone/grasping_hands
+    element: dark
+    unverified: true
+  - terms:
+      en: ["dark star"]
+      ru: ["тёмная звезда"]
+    variant: nova/dark_star
+    element: void
+    unverified: true
+  - terms:
+      en: ["talon rake"]
+      ru: ["след призрачных когтей"]
+    variant: slash/talon_rake
+    element: dark
+    unverified: true
+  - terms:
+      en: ["night watch"]
+      ru: ["ночной дозор"]
+    variant: aura/night_watch
+    element: dark
+    unverified: true
+  - terms:
+      en: ["gravekeeper"]
+      ru: ["страж склепа"]
+    variant: summon/gravekeeper
+    element: dark
+    unverified: true
+  - terms:
+      en: ["night spears"]
+      ru: ["копья из тьмы"]
+    variant: sky_strike/night_spears
+    element: dark
+    unverified: true
+  - terms:
+      en: ["grim mark"]
+      ru: ["метка рока"]
+    variant: impact/grim_mark
+    element: dark
+    unverified: true
+  - terms:
+      en: ["soul thread"]
+      ru: ["нить отнятой души"]
+    variant: beam/soul_thread
+    element: void
+    unverified: true
+  - terms:
+      en: ["gargoyle"]
+      ru: ["каменная маска горгульи"]
+    variant: shield/gargoyle
+    element: dark
+    unverified: true
+  - terms:
+      en: ["cursed"]
+      ru: ["проклятый лут"]
+    variant: loot_beam/cursed
+    element: dark
+    unverified: true
+  - terms:
+      en: ["void bloom"]
+      ru: ["вспышка пустоцвета"]
+    variant: explosion/void_bloom
+    element: void
+    unverified: true
+  - terms:
+      en: ["chain cage"]
+      ru: ["клетка из цепей"]
+    variant: ground_slam/chain_cage
+    element: dark
+    unverified: true
+  - terms:
+      en: ["dusk roost"]
+      ru: ["летучие мыши в сумерках"]
+    variant: environment_loop/dusk_roost
+    element: dark
+    unverified: true
