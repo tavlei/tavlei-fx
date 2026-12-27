@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { playFx, texturesReady, rig, cameraFor, placementFor, viewFor } from './runtime.js';
+import { playFx, preloadMeshes, texturesReady, rig, cameraFor, placementFor, viewFor } from './runtime.js';
 
 const ui = (id) => document.getElementById(id);
 const human = (s) => s.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
@@ -31,7 +31,7 @@ export async function mount(fx, embedded) {
   const missing = new Set();
   THREE.DefaultLoadingManager.setURLModifier((url) => {
     const path = new URL(url, document.baseURI).pathname.split('/assets/').at(-1);
-    if (!path?.startsWith('textures/')) return url;
+    if (!path?.startsWith('textures/') && !path?.startsWith('meshes/')) return url;
     return embedded?.[path] ?? new URL('assets/' + path, document.baseURI).href;
   });
   THREE.DefaultLoadingManager.onError = (url) => missing.add(url.slice(0, 90));
@@ -46,6 +46,7 @@ export async function mount(fx, embedded) {
     scene.add(instance.object);
     return instance;
   };
+  await preloadMeshes(fx);
   let instance = create();
   await texturesReady();
   if (missing.size) throw Error('Missing texture. Extract the full ZIP and try again.');
