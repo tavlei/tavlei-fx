@@ -28,7 +28,7 @@ const clip = (name: string): Render => ({
   mode: 'billboard',
   texture: { file: 'textures/flipbooks/k6lite/' + name + '.png' },
   blend: 'alpha',
-  intensity: 1.25,
+  intensity: 0.78,
   order: 1,
 });
 function fade(hot: string, cold: string): Gradient {
@@ -76,24 +76,24 @@ const emitters: Emitter[] = [
       [1, 1.35],
     ],
   }),
-  layer('jet', [1.62, 2.15], 1.56, 2, '#f6ffff', '#73c5de', clip('water_splash_r6_s802'), {
+  layer('jet', [1.62, 2.15], 1.56, 2, '#ffffff', '#ffffff', clip('water_splash_r6_s802'), {
     textureSheet: sheet,
     rotation: [-12, 12],
     velocity: [0, 0.92, 0],
   }),
-  layer('dome', [0.06, 0.22], [0.75, 1.35], 128, '#ffffff', '#91dffa', sprite('zone_bubble'), {
+  layer('dome', [0.06, 0.22], [0.75, 1.35], 128, '#7cbfd6', '#4478a5', sprite('zone_bubble'), {
     shape: { type: 'sphere', radius: 0.16 },
     speed: [0.72, 1.02],
     velocity: [0, 1.02, 0],
     gravity: 0.8,
   }),
-  layer('wake', [0.035, 0.16], [1.55, 2.24], 86, '#ffffff', '#83d9ff', sprite('zone_bubble'), {
+  layer('wake', [0.035, 0.16], [1.55, 2.24], 86, '#96d1ea', '#4d99c0', sprite('zone_bubble'), {
     shape: { type: 'circle', radius: 0.64 },
     speed: [0.12, 0.42],
     velocity: [0.08, 0.69, 0],
     noise: { strength: 0.18, frequency: 1.2, scrollSpeed: 0.75, octaves: 2 },
   }),
-  layer('spray', [0.022, 0.068], [0.48, 0.76], 72, '#ffffff', '#85eaff', streak(0.035), {
+  layer('spray', [0.022, 0.068], [0.48, 0.76], 72, '#ffffff', '#458db7', streak(0.035), {
     shape: { type: 'cone', angle: 38, radius: 0.22 },
     speed: [1.25, 2.35], velocity: [0, 3.35, 0],
     gravity: 5.2,

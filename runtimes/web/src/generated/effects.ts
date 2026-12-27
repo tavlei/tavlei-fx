@@ -643101,22 +643101,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.2,
-            "color": "#fff5cb",
+            "color": "#ffffff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#fff5cb",
+            "color": "#ffffff",
             "t": 0.11
           },
           {
             "a": 0.78,
-            "color": "#ff7829",
+            "color": "#ffffff",
             "t": 0.54
           },
           {
             "a": 0,
-            "color": "#ff7829",
+            "color": "#ffffff",
             "t": 1
           }
         ],
@@ -663168,22 +663168,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.2,
-            "color": "#e5ffff",
+            "color": "#ffffff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#e5ffff",
+            "color": "#ffffff",
             "t": 0.11
           },
           {
             "a": 0.78,
-            "color": "#5073ff",
+            "color": "#ffffff",
             "t": 0.54
           },
           {
             "a": 0,
-            "color": "#5073ff",
+            "color": "#ffffff",
             "t": 1
           }
         ],
@@ -781105,22 +781105,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.2,
-            "color": "#f6ffff",
+            "color": "#ffffff",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#f6ffff",
+            "color": "#ffffff",
             "t": 0.11
           },
           {
             "a": 0.78,
-            "color": "#73c5de",
+            "color": "#ffffff",
             "t": 0.54
           },
           {
             "a": 0,
-            "color": "#73c5de",
+            "color": "#ffffff",
             "t": 1
           }
         ],
@@ -781132,7 +781132,7 @@ export const effects: Record<string, unknown> = {
         "rate": 0,
         "render": {
           "blend": "alpha",
-          "intensity": 1.25,
+          "intensity": 0.78,
           "mode": "billboard",
           "order": 1,
           "texture": {
@@ -781174,22 +781174,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.2,
-            "color": "#ffffff",
+            "color": "#7cbfd6",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#ffffff",
+            "color": "#7cbfd6",
             "t": 0.11
           },
           {
             "a": 0.78,
-            "color": "#91dffa",
+            "color": "#4478a5",
             "t": 0.54
           },
           {
             "a": 0,
-            "color": "#91dffa",
+            "color": "#4478a5",
             "t": 1
           }
         ],
@@ -781242,22 +781242,22 @@ export const effects: Record<string, unknown> = {
         "colorOverLifetime": [
           {
             "a": 0.2,
-            "color": "#ffffff",
+            "color": "#96d1ea",
             "t": 0
           },
           {
             "a": 1,
-            "color": "#ffffff",
+            "color": "#96d1ea",
             "t": 0.11
           },
           {
             "a": 0.78,
-            "color": "#83d9ff",
+            "color": "#4d99c0",
             "t": 0.54
           },
           {
             "a": 0,
-            "color": "#83d9ff",
+            "color": "#4d99c0",
             "t": 1
           }
         ],
@@ -781325,12 +781325,12 @@ export const effects: Record<string, unknown> = {
           },
           {
             "a": 0.78,
-            "color": "#85eaff",
+            "color": "#458db7",
             "t": 0.54
           },
           {
             "a": 0,
-            "color": "#85eaff",
+            "color": "#458db7",
             "t": 1
           }
         ],

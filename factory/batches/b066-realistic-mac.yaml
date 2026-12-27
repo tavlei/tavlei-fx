@@ -30,7 +30,7 @@ jobs:
     key:
       id: environment_loop/lantern
       style: realistic
-    renderedHash: 44fd3f8523c389c8e943ae859f86a26f2135606aaca1ba91a1eab1bdb70be7cb
+    renderedHash: afd33ea51a63d3f17693eaa451df4b16c8c9c9a3e363fefedf08ca5b227d1895
     rounds: 0
     state: critic
   - cells:
@@ -49,7 +49,7 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.929, coverageRatio 0.929, histDistance 0.129
+      - detail: gridIou 0.929, coverageRatio 0.929, histDistance 0.122
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
@@ -61,7 +61,7 @@ jobs:
     key:
       id: environment_loop/power_core
       style: realistic
-    renderedHash: 2f5549725c3e06a4a2287aee24ebf9b1e1f41e81a51a04120c900be1c00538e5
+    renderedHash: 8743baf9dbd582ade29716963916aea44825a4c2168d7579cf2cee94be383420
     rounds: 0
     state: critic
   - cells:
@@ -180,14 +180,14 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_02.png: coverage 8.54% on light vs 9.51% on dark (need >=
+      - detail: "peak frame_02.png: coverage 8.06% on light vs 8.91% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: explosion/underwater
       style: realistic
-    renderedHash: e88ed8f6695b65e24286e8171e319f4c8669b5324a0a58c5dbe3d1353ee0e7c3
+    renderedHash: a61f2effc827de389efd146d5ed84b08009efa0aea057cc6d89b67ea662dc247
     rounds: 0
     state: critic
 localFilter: on

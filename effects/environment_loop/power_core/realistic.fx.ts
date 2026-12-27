@@ -79,7 +79,7 @@ const emitters: Emitter[] = [
     ],
   }),
   layer('corona', 1.65, 1.4, 1, '#75baff', '#3237ed', glow(0.48), { rate: 1.9 }),
-  layer('forks', [1.25, 1.8], [0.18, 0.4], 2, '#e5ffff', '#5073ff', clip('electric_arc_a_s702'), {
+  layer('forks', [1.25, 1.8], [0.18, 0.4], 2, '#ffffff', '#ffffff', clip('electric_arc_a_s702'), {
     rate: 7,
     rotation: [0, 360],
     textureSheet: sheet,

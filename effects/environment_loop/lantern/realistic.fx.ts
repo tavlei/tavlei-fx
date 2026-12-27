@@ -54,7 +54,7 @@ function layer(
 }
 const emitters: Emitter[] = [
   // A hot wick under a breathing amber envelope with wandering moths.
-  layer('wick', 0.56, 1.3, 1, '#fff5cb', '#ff7829', clip('candle_flame_a_s701'), {
+  layer('wick', 0.56, 1.3, 1, '#ffffff', '#ffffff', clip('candle_flame_a_s701'), {
     rate: 1.8,
     rotation: [-6, 6],
     velocity: [0, 0.065, 0],
