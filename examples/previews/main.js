@@ -28,8 +28,9 @@ function shareUrl() {
   url.hash = '';
   url.searchParams.set('fx', active.slug);
   const set = el('collection').value;
-  if (new URL(location.href).searchParams.get('lang') === 'ru') url.searchParams.set('lang', 'ru');
-  if (set && set === active.collection) url.searchParams.set('set', set);
+  if (russian) url.searchParams.set('lang', 'ru');
+  else url.searchParams.delete('lang');
+  if (set && belongs(active, set)) url.searchParams.set('set', set);
   else url.searchParams.delete('set');
   if (el('setting').value) url.searchParams.set('stage', el('setting').value);
   else url.searchParams.delete('stage');
@@ -71,7 +72,9 @@ let ready = false,
   sample = 0,
   draw = true;
 const label = (s) => s.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
-const russian = new URL(location.href).searchParams.get('lang') === 'ru';
+const modelSet = 'Models';
+const belongs = (row, set) => (set === modelSet ? hasDiorama(row) : row.collection === set);
+let russian = new URL(location.href).searchParams.get('lang') === 'ru';
 const russianName = (row) => row.aliases?.find((name) => /[а-яё]/i.test(name));
 const title = (row) => {
   const alias = russian && russianName(row);
@@ -250,7 +253,7 @@ function filter() {
   const set = el('collection').value;
   visible = list.filter(
     (row) =>
-      (!set || set === row.collection) &&
+      (!set || belongs(row, set)) &&
       normalize(
         [
           row.slug,
@@ -277,7 +280,37 @@ function cycle(offset) {
   select(visible[index]);
   if (!mobile.matches) names.get(active.slug).scrollIntoView({ block: 'nearest' });
 }
+function nameCard(card, row) {
+  card.querySelector('span').textContent = title(row);
+  const alternate = russian ? label(row.variant) : russianName(row);
+  card.title = alternate || '';
+  card.setAttribute('aria-label', title(row) + ' · ' + label(row.role) + ' · ' + row.collection);
+}
+
+function nameSwitch() {
+  const hint = russian ? 'Show English effect names' : 'Show Russian effect names';
+  el('language').textContent = russian ? 'EN' : 'RU';
+  el('language').title = hint;
+  el('language').setAttribute('aria-label', hint);
+}
+
+el('language').onclick = () => {
+  russian = !russian;
+  nameSwitch();
+  for (const row of list) nameCard(names.get(row.slug), row);
+  if (active) {
+    el('name').textContent = title(active);
+    document.title = title(active) + ' · Tavlei FX';
+    if (!local) history.replaceState(null, '', shareUrl());
+    el('link').hidden = true;
+    el('share').textContent = 'Copy link';
+    el('embed').textContent = 'Copy embed';
+  }
+};
+
 function buildCards() {
+  nameSwitch();
+  el('language').hidden = !list.some(russianName);
   const groups = new Set();
   for (const row of list) {
     groups.add(row.collection);
@@ -287,11 +320,8 @@ function buildCards() {
     img.loading = 'lazy';
     img.alt = '';
     img.src = 'thumbs/' + row.slug + '.png';
-    caption.textContent = title(row);
-    const alternate = russian ? label(row.variant) : russianName(row);
-    if (alternate) card.title = alternate;
-    card.setAttribute('aria-label', title(row) + ' · ' + label(row.role) + ' · ' + row.collection);
     card.append(img, caption);
+    nameCard(card, row);
     card.onclick = () => {
       select(row);
       if (mobile.matches) {
@@ -304,6 +334,11 @@ function buildCards() {
     el('cards').append(card);
   }
   const requested = new URL(location.href).searchParams.get('set')?.toLowerCase();
+  const models = list.filter(hasDiorama).length;
+  if (models) {
+    el('collection').add(new Option('GLB models (' + models + ')', modelSet));
+    if (requested === modelSet.toLowerCase()) el('collection').value = modelSet;
+  }
   for (const set of [...groups].sort()) {
     const option = new Option(set, set);
     el('collection').add(option);
@@ -460,6 +495,11 @@ async function start() {
     'solar_scar',
     'copper_drake',
     'hill_tram',
+    'sunwall',
+    'dawn_sword',
+    'crystal_harp',
+    'cloud_inn',
+    'solar_loop',
     'celestial_knot',
     'frost_dial',
     'knight_order',

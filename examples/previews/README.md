@@ -8,13 +8,17 @@
 
 Open a set such as [Wonders](https://tavlei.github.io/tavlei-fx/preview/?set=Wonders), [Guardians](https://tavlei.github.io/tavlei-fx/preview/?set=Guardians) or [Crossfire](https://tavlei.github.io/tavlei-fx/preview/?set=Crossfire). Use the arrows to stay within the set. **Copy link** includes the active set, study, element and scene. The text you type in the search box stays local. You can search for translated names where available, including `пагода` and `медный дракончик`. Select **All sets** to search the whole gallery.
 
+Use **RU** or **EN** to switch names without interrupting playback or changing the filter. The link preserves your choice.
+
 [Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
 
 ## Animated models
 
-[Walk the town](https://tavlei.github.io/tavlei-fx/town/) or download [96 animated GLBs](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-96-Dioramas.zip). **Download GLB** is available for the Guilds, Wonders, Outpost and Crossings sets. Each file contains a base, a moving mesh and one looping animation. Smoke, lights and other particle layers are part of **Download ZIP**. [Model details](../town).
+[Walk the town](https://tavlei.github.io/tavlei-fx/town/) or download [96 animated GLBs](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-96-Dioramas.zip). Choose [GLB models](https://tavlei.github.io/tavlei-fx/preview/?set=Models) from the set menu for all downloadable 3D models. **Download GLB** is available for the Guilds, Wonders, Outpost, Crossings and Highlands sets. The town map and 96-model ZIP include the original four districts. Each file contains a base, a moving mesh and one looping animation. Smoke, lights and other particle layers are part of **Download ZIP**. [Model details](../town).
 
 ## Take the collection offline
+
+The [100-study supplement](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-100-Extras.zip) includes Treasury, Bastions, Filaments and Highlands. It works independently of the original archive. Extract the two archives to different directories so that their local players each keep their own index.
 
 [Download the 1,000-study snapshot](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-1000-Studies.zip). Extract all files and open `Open.html`. Keep the folders next to it. This snapshot contains 1,112 element choices. A study with several palettes has a selector next to its description. The player, search and individual project downloads work offline. **Copy link** gives you the hosted version of the selected effect and element.
 

@@ -1,8 +1,8 @@
 # Tavlei FX
 
-**461 game effects for three.js and [1,000 playable previews](https://tavlei.github.io/tavlei-fx/preview/).** Cast a spell, swap its element and download the scene as an editable project. MIT licensed. Unity 6 URP is in preview.
+**461 game effects for three.js and [1,000+ playable previews](https://tavlei.github.io/tavlei-fx/preview/).** Cast a spell, swap its element and download the scene as an editable project. MIT licensed. Unity 6 URP is in preview.
 
-[Play the arena](https://tavlei.github.io/tavlei-fx/) · [Browse 461 effects](https://tavlei.github.io/tavlei-fx/catalog/) · [1,000 previews](https://tavlei.github.io/tavlei-fx/preview/) · [3D town](https://tavlei.github.io/tavlei-fx/town/) · [Mix a spell](https://tavlei.github.io/tavlei-fx/mix/) · [Get sprites](https://tavlei.github.io/tavlei-fx/sprites/) · [Ask a coding agent](#ask-a-coding-agent)
+[Play the arena](https://tavlei.github.io/tavlei-fx/) · [Browse 461 effects](https://tavlei.github.io/tavlei-fx/catalog/) · [1,000+ previews](https://tavlei.github.io/tavlei-fx/preview/) · [3D town](https://tavlei.github.io/tavlei-fx/town/) · [Mix a spell](https://tavlei.github.io/tavlei-fx/mix/) · [Get sprites](https://tavlei.github.io/tavlei-fx/sprites/) · [Ask a coding agent](#ask-a-coding-agent)
 
 <a href="https://tavlei.github.io/tavlei-fx/sprites/">
   <picture>
@@ -20,15 +20,17 @@
 - **Map markers** — [Try 24 animated signs](https://tavlei.github.io/tavlei-fx/sprites/markers/) or [download their PNGs, JSON and CSS](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-24-Markers.zip). Each 4 × 4 sheet loops on its own.
 - **Custom spells** — [Layer up to six effects](https://tavlei.github.io/tavlei-fx/mix/), drag their start times and share a link. Save the result as a GIF, a [transparent sprite sheet](examples/mixer#export-a-transparent-sprite-sheet) or a ZIP with an offline player and an [editable Svelte 5 project](examples/mixer).
 
-## Explore 1,000 playable previews
+## Explore 1,000+ playable previews
 
 [![Open the gallery of Tavlei FX studies](docs/media/home/studies.jpg)](https://tavlei.github.io/tavlei-fx/preview/)
 
-[Summon a companion](https://tavlei.github.io/tavlei-fx/preview/?set=Familiars) · [Ride a tram](https://tavlei.github.io/tavlei-fx/preview/?set=Crossings&fx=environment_loop%2Fhill_tram%2Frealistic) · [Cast a spell](https://tavlei.github.io/tavlei-fx/preview/?set=Invocations) · [Browse in Russian](https://tavlei.github.io/tavlei-fx/preview/?lang=ru)
+[Browse GLB models](https://tavlei.github.io/tavlei-fx/preview/?set=Models) · [Collect a relic](https://tavlei.github.io/tavlei-fx/preview/?set=Treasury) · [Try a shield](https://tavlei.github.io/tavlei-fx/preview/?set=Bastions) · [Summon a companion](https://tavlei.github.io/tavlei-fx/preview/?set=Familiars) · [Ride a tram](https://tavlei.github.io/tavlei-fx/preview/?set=Crossings&fx=environment_loop%2Fhill_tram%2Frealistic) · [Cast a spell](https://tavlei.github.io/tavlei-fx/preview/?set=Invocations) · [Browse in Russian](https://tavlei.github.io/tavlei-fx/preview/?lang=ru)
+
+[Download 100 additional studies](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-100-Extras.zip) to explore 24 relics, 24 reactive shields, 25 beams and [27 moving mountain landmarks](https://tavlei.github.io/tavlei-fx/preview/?set=Highlands). Choose **Download GLB** on any landmark to save just the model and animation.
 
 [Download the 1,000-study collection](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-1000-Studies.zip). Extract the ZIP, open `Open.html` and select any effect to download its own editable three.js project. The offline player loads assets on demand.
 
-The collection contains 827 effect IDs outside the main catalog. The remaining previews explore new styles and revisions of existing effects. Art review and Unity parity checks are ongoing.
+The 1,000-study snapshot contains 827 effect IDs outside the main catalog. The remaining previews explore new styles and revisions of existing effects. Art review and Unity parity checks are ongoing.
 
 If you want to come back for new effects, **star this repository** to keep it in your GitHub stars.
 
