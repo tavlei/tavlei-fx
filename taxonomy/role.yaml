@@ -631,8 +631,57 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [flash, ring, sparks, smoke, distortion]
-    variants: [ring, pulse, shockwave, shard, flashbang, sonic, knockback, star, solar_flare, time_fracture]
+    variants: [ring, pulse, shockwave, shard, flashbang, sonic, knockback, star, solar_flare, time_fracture, feather_crown, tidal_eye, sunflower_field, gravity_wells, kiln_splash, frost_dial, clock_skip, broken_tiles, iron_maw, bell_echo, cinder_wheel, meteor_glass, moon_sickle, plague_cells, blood_sun, lotus_eclipse, resin_fissure, fan_blades, bolt_surge, turbine_lock, wild_rose, kaleidoscope, brine_foam, toxic_spokes]
+    variant_specs:
+      toxic_spokes: [realistic, acid, damage]
+      brine_foam: [realistic, water, damage]
+      kaleidoscope: [realistic, arcane, damage]
+      wild_rose: [realistic, nature, damage]
+      turbine_lock: [realistic, tech, damage]
+      bolt_surge: [realistic, lightning, damage]
+      fan_blades: [realistic, wind, damage]
+      resin_fissure: [realistic, earth, damage]
+      lotus_eclipse: [realistic, holy, damage]
+      blood_sun: [realistic, blood, damage]
+      plague_cells: [realistic, poison, damage]
+      moon_sickle: [realistic, dark, damage]
+      meteor_glass: [realistic, crystal, damage]
+      cinder_wheel: [realistic, fire, damage]
+      bell_echo: [realistic, sound, damage]
+      iron_maw: [realistic, physical, damage]
+      broken_tiles: [realistic, physical, damage]
+      clock_skip: [realistic, tech, damage]
+      frost_dial: [realistic, ice, damage]
+      kiln_splash: [realistic, lava, damage]
+      gravity_wells: [realistic, void, damage]
+      sunflower_field: [realistic, nature, damage]
+      tidal_eye: [realistic, water, damage]
+      feather_crown: [realistic, fire, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      toxic_spokes: "Seven pointed acid splashes leave a perforated waist behind a broken rim."
+      brine_foam: "A foam border breaks into chains of air pockets behind a retreating front."
+      kaleidoscope: "An alternating lattice of magenta and violet arcs rolls into a bright outer seam."
+      wild_rose: "Five rose petals open over an inner star of new leaves."
+      turbine_lock: "Rotary gate vanes lock a square hub into an interrupted belt."
+      bolt_surge: "Forked blue shocks divide a cut electric ring."
+      fan_blades: "Five curling sail tips shed two smaller waves each."
+      resin_fissure: "Broken plates of amber heave as six seams move across the ground."
+      lotus_eclipse: "An eight-petal solar flower opens around a narrow intact halo."
+      blood_sun: "A jagged crimson disk sheds twenty drops along long radial cracks."
+      plague_cells: "Fat spore cells bud outward in a double row of vesicles."
+      moon_sickle: "Three closing crescents cast outward-facing violet hooks."
+      meteor_glass: "Paired triangles collide in a six-sided crown of violet glass."
+      cinder_wheel: "Six spiralling blades throw embers from the spokes of a burning wheel."
+      bell_echo: "Three rippled echoes overtake one another in a twelve-beat pulse."
+      iron_maw: "A circular saw throws eight metal teeth outward from an iron hoop."
+      broken_tiles: "Four overlapping broken squares kick brown dust out of the joints."
+      clock_skip: "Quarter turns advance across a segmented ring as time stutters."
+      frost_dial: "A cold faceted rim fires six barbed crystal arms and a secondary dial."
+      kiln_splash: "Thick droplets jump from an irregular molten crust."
+      gravity_wells: "Four orbiting wells drag the outer membrane into intersecting arcs."
+      sunflower_field: "A tight honeycomb of seeds opens into sixteen light-tipped petals."
+      tidal_eye: "A pair of spinning wave crests close on a widening eye."
+      feather_crown: "Nine feather tips stretch outward as a bright, scalloped crest."
       time_fracture: "clock ticks race around the caster, freeze, then rewind into the centre"
       solar_flare: "arched loops of plasma whip out from a small sun and snap at their tips"
       shard: "sharp shards burst outward radially from the caster and skid to a stop"

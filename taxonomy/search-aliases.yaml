@@ -2584,3 +2584,147 @@ aliases:
     variant: environment_loop/dragon_gate
     element: nature
     unverified: true
+  - terms:
+      en: ["feather crown"]
+      ru: ["перья феникса"]
+    variant: nova/feather_crown
+    element: fire
+    unverified: true
+  - terms:
+      en: ["tidal eye"]
+      ru: ["приливный глаз"]
+    variant: nova/tidal_eye
+    element: water
+    unverified: true
+  - terms:
+      en: ["sunflower field"]
+      ru: ["цветущий подсолнух"]
+    variant: nova/sunflower_field
+    element: nature
+    unverified: true
+  - terms:
+      en: ["gravity wells"]
+      ru: ["гравитационные колодцы"]
+    variant: nova/gravity_wells
+    element: void
+    unverified: true
+  - terms:
+      en: ["kiln splash"]
+      ru: ["магматический всплеск"]
+    variant: nova/kiln_splash
+    element: lava
+    unverified: true
+  - terms:
+      en: ["frost dial"]
+      ru: ["морозный циферблат"]
+    variant: nova/frost_dial
+    element: ice
+    unverified: true
+  - terms:
+      en: ["clock skip"]
+      ru: ["сбой часов"]
+    variant: nova/clock_skip
+    element: tech
+    unverified: true
+  - terms:
+      en: ["broken tiles"]
+      ru: ["бой плитки"]
+    variant: nova/broken_tiles
+    element: physical
+    unverified: true
+  - terms:
+      en: ["iron maw"]
+      ru: ["железная пасть"]
+    variant: nova/iron_maw
+    element: physical
+    unverified: true
+  - terms:
+      en: ["bell echo"]
+      ru: ["звон колокола"]
+    variant: nova/bell_echo
+    element: sound
+    unverified: true
+  - terms:
+      en: ["cinder wheel"]
+      ru: ["горящее колесо"]
+    variant: nova/cinder_wheel
+    element: fire
+    unverified: true
+  - terms:
+      en: ["meteor glass"]
+      ru: ["метеоритное стекло"]
+    variant: nova/meteor_glass
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["moon sickle"]
+      ru: ["лунные серпы"]
+    variant: nova/moon_sickle
+    element: dark
+    unverified: true
+  - terms:
+      en: ["plague cells"]
+      ru: ["споровые клетки"]
+    variant: nova/plague_cells
+    element: poison
+    unverified: true
+  - terms:
+      en: ["blood sun"]
+      ru: ["багровое солнце"]
+    variant: nova/blood_sun
+    element: blood
+    unverified: true
+  - terms:
+      en: ["lotus eclipse"]
+      ru: ["затмение лотоса"]
+    variant: nova/lotus_eclipse
+    element: holy
+    unverified: true
+  - terms:
+      en: ["resin fissure"]
+      ru: ["смоляной разлом"]
+    variant: nova/resin_fissure
+    element: earth
+    unverified: true
+  - terms:
+      en: ["fan blades"]
+      ru: ["лезвия веера"]
+    variant: nova/fan_blades
+    element: wind
+    unverified: true
+  - terms:
+      en: ["bolt surge"]
+      ru: ["грозовой скачок"]
+    variant: nova/bolt_surge
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["turbine lock"]
+      ru: ["замок турбины"]
+    variant: nova/turbine_lock
+    element: tech
+    unverified: true
+  - terms:
+      en: ["wild rose"]
+      ru: ["лепестки шиповника"]
+    variant: nova/wild_rose
+    element: nature
+    unverified: true
+  - terms:
+      en: ["kaleidoscope"]
+      ru: ["калейдоскоп"]
+    variant: nova/kaleidoscope
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["brine foam"]
+      ru: ["морская пена"]
+    variant: nova/brine_foam
+    element: water
+    unverified: true
+  - terms:
+      en: ["toxic spokes"]
+      ru: ["кислотные спицы"]
+    variant: nova/toxic_spokes
+    element: acid
+    unverified: true
