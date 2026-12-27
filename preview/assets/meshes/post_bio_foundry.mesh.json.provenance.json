@@ -1,0 +1,12 @@
+{
+  "asset": "post_bio_foundry.mesh.json",
+  "kind": "A living sample spins in an open incubation pod between two ribbed filters.",
+  "triangles": 1232,
+  "generator": {
+    "script": "tools/meshes/outpost.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
