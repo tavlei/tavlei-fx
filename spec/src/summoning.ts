@@ -127,7 +127,22 @@ export const dungeon = {
   laser_cross: 'harbor_brick',
   chomper: 'harbor_brick',
 } as const;
+export const gateways = {
+  frame_torii: 'harbor_brick',
+  frame_fir: 'harbor_slate',
+  frame_forge: 'kiln_coat',
+  frame_dune: 'harbor_copper',
+  frame_lighthouse: 'harbor_copper',
+  frame_abyss: 'dawn_scale',
+  frame_orchard: 'dawn_scale',
+  frame_citadel: 'harbor_slate',
+  frame_swarm: 'kiln_coat',
+  frame_orbits: 'royal_felt',
+  frame_storm: 'harbor_slate',
+  frame_fold: 'royal_felt',
+} as const;
 export const coats = {
+  ...gateways,
   ...dungeon,
   ...bestiary,
   ...midway,

@@ -744,8 +744,33 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, core, glow, sparks, distortion, light]
-    variants: [vertical, ground, rift, wormhole, mirror]
+    variants: [vertical, ground, rift, wormhole, mirror, sunset_strait, boreal_pass, lava_foundry, eclipse_door, salt_beacon, coral_window, petal_road, city_in_clouds, hive_relay, planetarium, thunder_head, prism_corridor]
+    variant_specs:
+      prism_corridor: [realistic, void, idle]
+      thunder_head: [realistic, lightning, idle]
+      planetarium: [realistic, arcane, idle]
+      hive_relay: [realistic, tech, idle]
+      city_in_clouds: [realistic, wind, idle]
+      petal_road: [realistic, nature, idle]
+      coral_window: [realistic, water, idle]
+      salt_beacon: [realistic, water, idle]
+      eclipse_door: [realistic, earth, idle]
+      lava_foundry: [realistic, lava, idle]
+      boreal_pass: [realistic, ice, idle]
+      sunset_strait: [realistic, fire, idle]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
+      prism_corridor: "The walls of a glass corridor fold into the distance. Two pink glints escape along perpendicular seams."
+      thunder_head: "A wind-tossed sea and jagged lightning flash between two high ceramic insulators."
+      planetarium: "An eclipsing moon crosses the rings of a purple giant. Two comets follow inclined orbital rails."
+      hive_relay: "A hexagonal relay synchronizes six lamps with a rushing honeycomb of optical signals."
+      city_in_clouds: "Long pennants of mist glide between twin turrets in front of a castle in the clouds."
+      petal_road: "A blossom arch looks over a road of red cypresses. Two gusts pull petals down across the threshold."
+      coral_window: "A shoal scatters under underwater sunshafts. Bubbles escape between coral and a fan of shells."
+      salt_beacon: "A lighthouse casts over a dark crossing behind a compass. Warm tracer lights sweep the bezel."
+      eclipse_door: "Two suns in a brass diamond. A loose arc of sand catches the light and drops behind the stone hands."
+      lava_foundry: "Torrents of molten metal spill through a furnace with two smoking stacks and flying cinders."
+      boreal_pass: "An ice arch splits the treeline. Green curtains flicker beyond falling snow and ice."
+      sunset_strait: "Copper lamps sway in the heat above the salt sea. A segmented sun melts into the crossing."
       wormhole: "tunnel-like swirl with depth rings pulling inward"
       mirror: "upright shimmering surface with slow ripples across it"
     synonyms:

@@ -598,3 +598,75 @@ aliases:
     variant: magic_circle/brass_gears
     element: tech
     unverified: true
+  - terms:
+      en: ["sunset strait"]
+      ru: ["врата закатного пролива"]
+    variant: portal/sunset_strait
+    element: fire
+    unverified: true
+  - terms:
+      en: ["boreal pass"]
+      ru: ["северный перевал"]
+    variant: portal/boreal_pass
+    element: ice
+    unverified: true
+  - terms:
+      en: ["lava foundry"]
+      ru: ["ворота литейной"]
+    variant: portal/lava_foundry
+    element: lava
+    unverified: true
+  - terms:
+      en: ["eclipse door"]
+      ru: ["дверь затмения"]
+    variant: portal/eclipse_door
+    element: earth
+    unverified: true
+  - terms:
+      en: ["salt beacon"]
+      ru: ["маяк на краю моря"]
+    variant: portal/salt_beacon
+    element: water
+    unverified: true
+  - terms:
+      en: ["coral window"]
+      ru: ["коралловое окно"]
+    variant: portal/coral_window
+    element: water
+    unverified: true
+  - terms:
+      en: ["petal road"]
+      ru: ["дорога лепестков"]
+    variant: portal/petal_road
+    element: nature
+    unverified: true
+  - terms:
+      en: ["city in clouds"]
+      ru: ["заоблачная крепость"]
+    variant: portal/city_in_clouds
+    element: wind
+    unverified: true
+  - terms:
+      en: ["hive relay"]
+      ru: ["ретранслятор улья"]
+    variant: portal/hive_relay
+    element: tech
+    unverified: true
+  - terms:
+      en: ["planetarium"]
+      ru: ["планетарий"]
+    variant: portal/planetarium
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["thunder head"]
+      ru: ["грозовое окно"]
+    variant: portal/thunder_head
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["prism corridor"]
+      ru: ["складной коридор"]
+    variant: portal/prism_corridor
+    element: void
+    unverified: true
