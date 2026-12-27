@@ -1,6 +1,7 @@
 <script>
   import { onDestroy } from 'svelte';
   import { grids, sizes } from './atlas.mjs';
+  import { gifClip } from './gif.js';
   import { renderAtlas, bundleAtlas } from './sprites.js';
   import { saveDownload } from '../previews/download.js';
   import { resolveLayers } from './data.js';
@@ -25,6 +26,7 @@
   const motion = matchMedia('(prefers-reduced-motion:reduce)');
   function dismiss() {
     control?.abort();
+    save = false;
     running = false;
     result = null;
     if (resume) engine?.pause(false);
@@ -73,15 +75,39 @@
     dialog.showModal();
     generate();
   }
-  async function download() {
-    if (!result) return;
-    save = true;
+  async function saveGif() {
+    if (!result || save) return;
+    const token = new AbortController();
+    control?.abort();
+    control = token;
+    save = 'gif';
+    running = false;
+    progress = 0;
+    error = '';
     try {
-      saveDownload(await bundleAtlas(result, layers, link()));
+      const file = await gifClip(result, backdrop, token.signal, (done, total) => {
+        progress = Math.round((100 * done) / total);
+      });
+      if (!token.signal.aborted) saveDownload(file);
     } catch {
-      error = 'Check your connection and try downloading again.';
+      if (!token.signal.aborted) error = 'GIF export failed. Try a smaller frame size.';
     } finally {
-      save = false;
+      if (control === token) save = false;
+    }
+  }
+  async function download() {
+    if (!result || save) return;
+    const token = new AbortController();
+    control?.abort();
+    control = token;
+    save = 'sprites';
+    try {
+      const file = await bundleAtlas(result, layers, link());
+      if (!token.signal.aborted) saveDownload(file);
+    } catch {
+      if (!token.signal.aborted) error = 'Check your connection and try downloading again.';
+    } finally {
+      if (control === token) save = false;
     }
   }
   $effect(() => {
@@ -117,22 +143,24 @@
   class="sprite-button"
   {disabled}
   onclick={open}
-  title="Export a transparent sprite sheet"
+  title="Export a transparent sprite sheet or animated GIF"
   aria-label="Sprite sheet"
 >
   <svg viewBox="0 0 24 24" aria-hidden="true"
     ><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM3 12h18M12 3v18" /></svg
   >
-  <span>Sprites</span>
+  <span>Sprites + GIF</span>
 </button>
 <dialog bind:this={dialog} aria-labelledby="sheet-title" onclose={dismiss}>
   <div class="bar">
-    <h2 id="sheet-title">Sprite sheet</h2>
+    <h2 id="sheet-title">Sprite sheet & GIF</h2>
     <button class="dismiss" aria-label="Close" onclick={() => dialog.close()}>×</button>
   </div>
   <p>
-    Transparent PNG and frame data for 2D games. The square crop uses your camera and leaves out the stage and
-    actors.
+    The square crop uses your camera without the stage or actors. Sprites keep transparency. GIFs use the {backdrop ===
+    'paper'
+      ? 'light'
+      : 'dark'} background.
   </p>
   <div class="fields">
     <label
@@ -140,7 +168,7 @@
       <select
         aria-label="Frame count"
         value={grid}
-        disabled={working || save}
+        disabled={working || !!save}
         onchange={(e) => {
           grid = Number(e.currentTarget.value);
           if (tile * grid > 2048) tile = 256;
@@ -155,7 +183,7 @@
       <select
         aria-label="Frame size"
         value={tile}
-        disabled={working || save}
+        disabled={working || !!save}
         onchange={(e) => {
           tile = Number(e.currentTarget.value);
           generate();
@@ -166,7 +194,7 @@
     </label>
     <label
       >Preview
-      <select aria-label="Preview background" bind:value={backdrop}
+      <select aria-label="Preview background" disabled={!!save} bind:value={backdrop}
         ><option value="checker">Grid</option><option value="ink">Dark</option><option value="paper"
           >Light</option
         ></select
@@ -199,8 +227,11 @@
   {:else}<p>Use a dark background for additive lights. Refraction depends on the original scene.</p>{/if}
   <div class="bar final">
     <span>{tile * grid} × {tile * grid} px · {(count / seconds).toFixed(1)} fps</span>
-    <button class="solid" disabled={!result || save} onclick={download}
-      >{save ? 'Preparing…' : 'Save sprites'}</button
+    <button disabled={!result || !!save} onclick={saveGif}
+      >{save === 'gif' ? progress + '%' : 'Save GIF'}</button
+    >
+    <button class="solid" disabled={!result || !!save} onclick={download}
+      >{save === 'sprites' ? 'Preparing…' : 'Save sprites'}</button
     >
   </div>
 </dialog>
@@ -309,8 +340,26 @@
     color: #f9c281;
   }
   .final {
+    flex-wrap: wrap;
+    gap: 7px;
     padding-top: 8px;
     border-top: 1px solid #373741;
+  }
+  .final span {
+    margin-right: auto;
+  }
+  .final button {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  @media (max-width: 500px) {
+    .final span {
+      flex-basis: 100%;
+      margin: 0 0 5px;
+    }
+    .final button {
+      flex: 1;
+    }
   }
   @media (max-width: 1150px) {
     .sprite-button span {

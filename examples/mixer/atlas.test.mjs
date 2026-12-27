@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { straightPixels, gridInfo } from './atlas.mjs';
+import { gifPlan, straightPixels, gridInfo } from './atlas.mjs';
 
 test('lift additive pixels into straight alpha and flip WebGL rows exactly once', () => {
   const src = Uint8Array.of(64, 0, 32, 0, 0, 0, 0, 0, 128, 64, 0, 128, 255, 156, 0, 255);
@@ -36,4 +36,24 @@ test('tile rectangles cover a single image with no overlap and conserve duration
     [4, 128, Infinity],
   ])
     assert.throws(() => gridInfo(...args));
+});
+
+test('GIF boundaries keep short hits and long spells on time without slow 10 ms frames', () => {
+  for (const seconds of [0.01, 0.22, 0.6, 0.75, 1.221, 2.691, 62.982, 126]) {
+    for (const count of [16, 36, 64]) {
+      const ticks = gifPlan(count, seconds);
+      assert.ok(ticks.length > 0 && ticks.length <= count);
+      assert.deepEqual(
+        ticks.map((t) => t.index),
+        [...new Set(ticks.map((t) => t.index))].sort((a, b) => a - b),
+      );
+      assert.ok(ticks.every((t) => t.index >= 0 && t.index < count && t.delay >= 20 && t.delay % 10 === 0));
+      assert.equal(
+        ticks.reduce((s, t) => s + t.delay, 0),
+        10 * Math.max(2, Math.round(seconds * 100)),
+      );
+    }
+  }
+  assert.throws(() => gifPlan(0, 0.1));
+  assert.throws(() => gifPlan(16, NaN));
 });

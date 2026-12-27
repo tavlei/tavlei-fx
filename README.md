@@ -4,7 +4,7 @@ Cast a fireball, freeze the ground or open a black hole in three.js or Unity 6 U
 
 [Browse the catalog](https://tavlei.github.io/tavlei-fx/catalog/) and download one effect at a time. Each ZIP includes a player that opens offline and a Vite project you can edit. This checkout contains 461 effect IDs across 639 FXIR files.
 
-[Mix your own spell](https://tavlei.github.io/tavlei-fx/mix/). Layer up to six effects in a browser, drag their start times and share a link. Export transparent PNG sprite sheets for 2D games with a [PixiJS example](examples/mixer#export-a-transparent-sprite-sheet). Download a self-contained HTML player and an [editable Svelte 5 project](examples/mixer) with the scene and its assets.
+[Mix your own spell](https://tavlei.github.io/tavlei-fx/mix/). Layer up to six effects in a browser, drag their start times and share a link. Save a looping GIF or export transparent PNG sprite sheets for 2D games with a [PixiJS example](examples/mixer#export-a-transparent-sprite-sheet). Download a self-contained HTML player and an [editable Svelte 5 project](examples/mixer) with the scene and its assets.
 
 [Play 48 sprite sheets](https://tavlei.github.io/tavlei-fx/sprites/) or [download the pack for 2D games](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-48-Sprites.zip). Each sheet includes 36 transparent frames, a JSON atlas and exact frame durations. [Cast a trio in PixiJS 8](https://tavlei.github.io/tavlei-fx/sprites/pixi/) and see [how it works](examples/pixi).
 

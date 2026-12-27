@@ -13,6 +13,8 @@
 
 Turn the camera to the angle you want. Choose **Sprites** in the toolbar or the four-square icon on a phone. Only visible layers enter the PNG. The stage and actors stay out of the image. Check the crop against a light or dark background. If an edge is clipped, close the dialog, zoom out and try again.
 
+**Save GIF** makes a looping animation at the selected frame size, including the current angle and timing. Choose **Light** for a light background. **Grid** and **Dark** export on dark gray. The encoder fits the timing to whole hundredths of a second. Very short clips combine samples to keep frame delays at 20 ms or longer. All encoding happens in your browser.
+
 Choose 16, 36 or 64 frames. Each square cell is 128, 256 or 512 pixels, up to 2048 pixels per side for the sheet. **Save sprites** gives you `effect.png`, `effect.json`, a helper for [PixiJS 8 animated sprites](https://pixijs.download/release/docs/scene.AnimatedSprite.html) named `pixi.mjs`, a local `Preview.html` and license notes. To play the sheet in PixiJS, copy both asset files to your public sprites directory and the helper to your game.
 
 ```js
