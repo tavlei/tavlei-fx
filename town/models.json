@@ -1,0 +1,1258 @@
+[
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/pottery/realistic",
+    "variant": "pottery",
+    "file": "Models/Guilds/pottery.glb",
+    "duration": 2.8,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/pottery/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_pottery.mesh.json",
+      "meshes/guild_pot.mesh.json",
+      "textures/procedural/harbor_brick.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/roadside_inn/realistic",
+    "variant": "roadside_inn",
+    "file": "Models/Guilds/roadside-inn.glb",
+    "duration": 2.8,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/roadside_inn/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_inn.mesh.json",
+      "meshes/guild_tankard.mesh.json",
+      "textures/procedural/harbor_brick.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/watch_lantern/realistic",
+    "variant": "watch_lantern",
+    "file": "Models/Guilds/watch-lantern.glb",
+    "duration": 3.2,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/watch_lantern/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_lantern_tower.mesh.json",
+      "meshes/guild_lantern.mesh.json",
+      "textures/procedural/harbor_brick.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/puppet_stage/realistic",
+    "variant": "puppet_stage",
+    "file": "Models/Guilds/puppet-stage.glb",
+    "duration": 2.4,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/puppet_stage/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_theatre.mesh.json",
+      "meshes/guild_puppet.mesh.json",
+      "textures/procedural/harbor_brick.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/tailor/realistic",
+    "variant": "tailor",
+    "file": "Models/Guilds/tailor.glb",
+    "duration": 3.2,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/tailor/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_tailor.mesh.json",
+      "meshes/guild_scissors.mesh.json",
+      "textures/procedural/harbor_copper.png",
+      "textures/procedural/harbor_slate.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/tollgate/realistic",
+    "variant": "tollgate",
+    "file": "Models/Guilds/tollgate.glb",
+    "duration": 3.6,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/tollgate/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_gate.mesh.json",
+      "meshes/guild_barrier.mesh.json",
+      "textures/procedural/harbor_brick.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/weavers_loom/realistic",
+    "variant": "weavers_loom",
+    "file": "Models/Guilds/weavers-loom.glb",
+    "duration": 2.4,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/weavers_loom/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_weave.mesh.json",
+      "meshes/guild_shuttle.mesh.json",
+      "textures/procedural/harbor_brick.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/moon_library/realistic",
+    "variant": "moon_library",
+    "file": "Models/Guilds/moon-library.glb",
+    "duration": 3.6,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/moon_library/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_library.mesh.json",
+      "meshes/guild_folio.mesh.json",
+      "textures/procedural/harbor_slate.png",
+      "textures/procedural/violet_coat.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/star_market/realistic",
+    "variant": "star_market",
+    "file": "Models/Guilds/star-market.glb",
+    "duration": 3.2,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/star_market/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_planet_shop.mesh.json",
+      "meshes/guild_constellation.mesh.json",
+      "textures/procedural/harbor_slate.png",
+      "textures/procedural/dawn_scale.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/snow_station/realistic",
+    "variant": "snow_station",
+    "file": "Models/Guilds/snow-station.glb",
+    "duration": 2.4,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/snow_station/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_lookout.mesh.json",
+      "meshes/guild_cups.mesh.json",
+      "textures/procedural/harbor_slate.png",
+      "textures/procedural/harbor_brick.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/sun_temple/realistic",
+    "variant": "sun_temple",
+    "file": "Models/Guilds/sun-temple.glb",
+    "duration": 3.2,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/sun_temple/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_fane.mesh.json",
+      "meshes/guild_sun.mesh.json",
+      "textures/procedural/harbor_copper.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/apothecary/realistic",
+    "variant": "apothecary",
+    "file": "Models/Guilds/apothecary.glb",
+    "duration": 3.2,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/apothecary/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_herb_house.mesh.json",
+      "meshes/guild_mortar_sign.mesh.json",
+      "textures/procedural/harbor_copper.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/apple_press/realistic",
+    "variant": "apple_press",
+    "file": "Models/Guilds/apple-press.glb",
+    "duration": 3.2,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/apple_press/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_cider.mesh.json",
+      "meshes/guild_press.mesh.json",
+      "textures/procedural/harbor_brick.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/bee_farm/realistic",
+    "variant": "bee_farm",
+    "file": "Models/Guilds/bee-farm.glb",
+    "duration": 3.6,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/bee_farm/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_apiary.mesh.json",
+      "meshes/guild_bee.mesh.json",
+      "textures/procedural/moss_coat.png",
+      "textures/procedural/harbor_brick.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/flower_stall/realistic",
+    "variant": "flower_stall",
+    "file": "Models/Guilds/flower-stall.glb",
+    "duration": 3.2,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/flower_stall/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_flower_cart.mesh.json",
+      "meshes/guild_butterfly.mesh.json",
+      "textures/procedural/moss_coat.png",
+      "textures/procedural/petal_coat.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/stable/realistic",
+    "variant": "stable",
+    "file": "Models/Guilds/stable.glb",
+    "duration": 3.6,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/stable/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_stable.mesh.json",
+      "meshes/guild_pony.mesh.json",
+      "textures/procedural/harbor_brick.png",
+      "textures/procedural/seal_fur.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/bank_vault/realistic",
+    "variant": "bank_vault",
+    "file": "Models/Guilds/bank-vault.glb",
+    "duration": 3.2,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/bank_vault/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_vault.mesh.json",
+      "meshes/guild_safe_wheel.mesh.json",
+      "textures/procedural/harbor_copper.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/stamping_press/realistic",
+    "variant": "stamping_press",
+    "file": "Models/Guilds/stamping-press.glb",
+    "duration": 2.4,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/stamping_press/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_foundry.mesh.json",
+      "meshes/guild_ram.mesh.json",
+      "textures/procedural/kiln_coat.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/brewery/realistic",
+    "variant": "brewery",
+    "file": "Models/Guilds/brewery.glb",
+    "duration": 2.8,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/brewery/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_brewery.mesh.json",
+      "meshes/guild_tap.mesh.json",
+      "textures/procedural/harbor_copper.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/fish_market/realistic",
+    "variant": "fish_market",
+    "file": "Models/Guilds/fish-market.glb",
+    "duration": 3.6,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/fish_market/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_fishery.mesh.json",
+      "meshes/guild_catch.mesh.json",
+      "textures/procedural/harbor_brick.png",
+      "textures/procedural/harbor_copper.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/hot_spring/realistic",
+    "variant": "hot_spring",
+    "file": "Models/Guilds/hot-spring.glb",
+    "duration": 3.2,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/hot_spring/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_bathhouse.mesh.json",
+      "meshes/guild_chute.mesh.json",
+      "textures/procedural/harbor_copper.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/plant_nursery/realistic",
+    "variant": "plant_nursery",
+    "file": "Models/Guilds/plant-nursery.glb",
+    "duration": 2.4,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/plant_nursery/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_garden.mesh.json",
+      "meshes/guild_sprinkler.mesh.json",
+      "textures/procedural/mint_glass.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/sorting_office/realistic",
+    "variant": "sorting_office",
+    "file": "Models/Guilds/sorting-office.glb",
+    "duration": 2.8,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/sorting_office/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_post.mesh.json",
+      "meshes/guild_letter.mesh.json",
+      "textures/procedural/harbor_brick.png"
+    ]
+  },
+  {
+    "collection": "Guilds",
+    "slug": "environment_loop/weather_vane/realistic",
+    "variant": "weather_vane",
+    "file": "Models/Guilds/weather-vane.glb",
+    "duration": 3.6,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/weather_vane/realistic.fx.ts",
+    "inputs": [
+      "meshes/guild_wind_dial.mesh.json",
+      "meshes/guild_rooster.mesh.json",
+      "textures/procedural/harbor_copper.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/cloud_keep/realistic",
+    "variant": "cloud_keep",
+    "file": "Models/Wonders/cloud-keep.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/cloud_keep/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_cloud_keep.mesh.json",
+      "meshes/wonder_cloud_keep_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/fire_watch/realistic",
+    "variant": "fire_watch",
+    "file": "Models/Wonders/fire-watch.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/fire_watch/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_fire_watch.mesh.json",
+      "meshes/wonder_fire_watch_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/hill_fort/realistic",
+    "variant": "hill_fort",
+    "file": "Models/Wonders/hill-fort.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/hill_fort/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_hill_fort.mesh.json",
+      "meshes/wonder_hill_fort_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/ribbon_lift/realistic",
+    "variant": "ribbon_lift",
+    "file": "Models/Wonders/ribbon-lift.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/ribbon_lift/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_ribbon_lift.mesh.json",
+      "meshes/wonder_ribbon_lift_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/ice_citadel/realistic",
+    "variant": "ice_citadel",
+    "file": "Models/Wonders/ice-citadel.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/ice_citadel/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_ice_citadel.mesh.json",
+      "meshes/wonder_ice_citadel_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/lunar_bridge/realistic",
+    "variant": "lunar_bridge",
+    "file": "Models/Wonders/lunar-bridge.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/lunar_bridge/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_lunar_bridge.mesh.json",
+      "meshes/wonder_lunar_bridge_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/midnight_stage/realistic",
+    "variant": "midnight_stage",
+    "file": "Models/Wonders/midnight-stage.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/midnight_stage/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_midnight_stage.mesh.json",
+      "meshes/wonder_midnight_stage_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/pearl_rotunda/realistic",
+    "variant": "pearl_rotunda",
+    "file": "Models/Wonders/pearl-rotunda.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/pearl_rotunda/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_pearl_rotunda.mesh.json",
+      "meshes/wonder_pearl_rotunda_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/rose_chapel/realistic",
+    "variant": "rose_chapel",
+    "file": "Models/Wonders/rose-chapel.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/rose_chapel/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_rose_chapel.mesh.json",
+      "meshes/wonder_rose_chapel_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/amber_colossus/realistic",
+    "variant": "amber_colossus",
+    "file": "Models/Wonders/amber-colossus.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/amber_colossus/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_amber_colossus.mesh.json",
+      "meshes/wonder_amber_colossus_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/garden_minaret/realistic",
+    "variant": "garden_minaret",
+    "file": "Models/Wonders/garden-minaret.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/garden_minaret/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_garden_minaret.mesh.json",
+      "meshes/wonder_garden_minaret_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/hourglass_hall/realistic",
+    "variant": "hourglass_hall",
+    "file": "Models/Wonders/hourglass-hall.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/hourglass_hall/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_hourglass_hall.mesh.json",
+      "meshes/wonder_hourglass_hall_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/saffron_arch/realistic",
+    "variant": "saffron_arch",
+    "file": "Models/Wonders/saffron-arch.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/saffron_arch/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_saffron_arch.mesh.json",
+      "meshes/wonder_saffron_arch_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/stone_aqueduct/realistic",
+    "variant": "stone_aqueduct",
+    "file": "Models/Wonders/stone-aqueduct.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/stone_aqueduct/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_stone_aqueduct.mesh.json",
+      "meshes/wonder_stone_aqueduct_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/sun_ziggurat/realistic",
+    "variant": "sun_ziggurat",
+    "file": "Models/Wonders/sun-ziggurat.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/sun_ziggurat/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_sun_ziggurat.mesh.json",
+      "meshes/wonder_sun_ziggurat_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/dragon_gate/realistic",
+    "variant": "dragon_gate",
+    "file": "Models/Wonders/dragon-gate.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/dragon_gate/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_dragon_gate.mesh.json",
+      "meshes/wonder_dragon_gate_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/lotus_court/realistic",
+    "variant": "lotus_court",
+    "file": "Models/Wonders/lotus-court.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/lotus_court/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_lotus_court.mesh.json",
+      "meshes/wonder_lotus_court_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/meadow_shrine/realistic",
+    "variant": "meadow_shrine",
+    "file": "Models/Wonders/meadow-shrine.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/meadow_shrine/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_meadow_shrine.mesh.json",
+      "meshes/wonder_meadow_shrine_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/tiered_pagoda/realistic",
+    "variant": "tiered_pagoda",
+    "file": "Models/Wonders/tiered-pagoda.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/tiered_pagoda/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_tiered_pagoda.mesh.json",
+      "meshes/wonder_tiered_pagoda_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/wind_harp/realistic",
+    "variant": "wind_harp",
+    "file": "Models/Wonders/wind-harp.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/wind_harp/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_wind_harp.mesh.json",
+      "meshes/wonder_wind_harp_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/basalt_oracle/realistic",
+    "variant": "basalt_oracle",
+    "file": "Models/Wonders/basalt-oracle.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/basalt_oracle/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_basalt_oracle.mesh.json",
+      "meshes/wonder_basalt_oracle_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/crystal_reservoir/realistic",
+    "variant": "crystal_reservoir",
+    "file": "Models/Wonders/crystal-reservoir.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/crystal_reservoir/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_crystal_reservoir.mesh.json",
+      "meshes/wonder_crystal_reservoir_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/star_museum/realistic",
+    "variant": "star_museum",
+    "file": "Models/Wonders/star-museum.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/star_museum/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_star_museum.mesh.json",
+      "meshes/wonder_star_museum_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Wonders",
+    "slug": "environment_loop/suspended_viaduct/realistic",
+    "variant": "suspended_viaduct",
+    "file": "Models/Wonders/suspended-viaduct.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/suspended_viaduct/realistic.fx.ts",
+    "inputs": [
+      "meshes/wonder_suspended_viaduct.mesh.json",
+      "meshes/wonder_suspended_viaduct_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/launch_bay/realistic",
+    "variant": "launch_bay",
+    "file": "Models/Outpost/launch-bay.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/launch_bay/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_launch_bay.mesh.json",
+      "meshes/post_launch_bay_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/rescue_beacon/realistic",
+    "variant": "rescue_beacon",
+    "file": "Models/Outpost/rescue-beacon.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/rescue_beacon/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_rescue_beacon.mesh.json",
+      "meshes/post_rescue_beacon_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/scout_pad/realistic",
+    "variant": "scout_pad",
+    "file": "Models/Outpost/scout-pad.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/scout_pad/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_scout_pad.mesh.json",
+      "meshes/post_scout_pad_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/thermal_vent/realistic",
+    "variant": "thermal_vent",
+    "file": "Models/Outpost/thermal-vent.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/thermal_vent/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_thermal_vent.mesh.json",
+      "meshes/post_thermal_vent_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/cargo_sling/realistic",
+    "variant": "cargo_sling",
+    "file": "Models/Outpost/cargo-sling.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/cargo_sling/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_cargo_sling.mesh.json",
+      "meshes/post_cargo_sling_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/colony_centrifuge/realistic",
+    "variant": "colony_centrifuge",
+    "file": "Models/Outpost/colony-centrifuge.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/colony_centrifuge/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_colony_centrifuge.mesh.json",
+      "meshes/post_colony_centrifuge_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/hydrogen_stack/realistic",
+    "variant": "hydrogen_stack",
+    "file": "Models/Outpost/hydrogen-stack.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/hydrogen_stack/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_hydrogen_stack.mesh.json",
+      "meshes/post_hydrogen_stack_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/solar_tracker/realistic",
+    "variant": "solar_tracker",
+    "file": "Models/Outpost/solar-tracker.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/solar_tracker/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_solar_tracker.mesh.json",
+      "meshes/post_solar_tracker_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/freight_bot/realistic",
+    "variant": "freight_bot",
+    "file": "Models/Outpost/freight-bot.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/freight_bot/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_freight_bot.mesh.json",
+      "meshes/post_freight_bot_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/ore_separator/realistic",
+    "variant": "ore_separator",
+    "file": "Models/Outpost/ore-separator.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/ore_separator/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_ore_separator.mesh.json",
+      "meshes/post_ore_separator_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/power_pylon/realistic",
+    "variant": "power_pylon",
+    "file": "Models/Outpost/power-pylon.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/power_pylon/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_power_pylon.mesh.json",
+      "meshes/post_power_pylon_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/radio_silo/realistic",
+    "variant": "radio_silo",
+    "file": "Models/Outpost/radio-silo.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/radio_silo/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_radio_silo.mesh.json",
+      "meshes/post_radio_silo_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/scanner_arch/realistic",
+    "variant": "scanner_arch",
+    "file": "Models/Outpost/scanner-arch.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/scanner_arch/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_scanner_arch.mesh.json",
+      "meshes/post_scanner_arch_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/bio_foundry/realistic",
+    "variant": "bio_foundry",
+    "file": "Models/Outpost/bio-foundry.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/bio_foundry/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_bio_foundry.mesh.json",
+      "meshes/post_bio_foundry_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/fusion_lab/realistic",
+    "variant": "fusion_lab",
+    "file": "Models/Outpost/fusion-lab.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/fusion_lab/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_fusion_lab.mesh.json",
+      "meshes/post_fusion_lab_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/relay_dish/realistic",
+    "variant": "relay_dish",
+    "file": "Models/Outpost/relay-dish.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/relay_dish/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_relay_dish.mesh.json",
+      "meshes/post_relay_dish_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/transfer_pipe/realistic",
+    "variant": "transfer_pipe",
+    "file": "Models/Outpost/transfer-pipe.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/transfer_pipe/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_transfer_pipe.mesh.json",
+      "meshes/post_transfer_pipe_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/airlock_stairs/realistic",
+    "variant": "airlock_stairs",
+    "file": "Models/Outpost/airlock-stairs.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/airlock_stairs/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_airlock_stairs.mesh.json",
+      "meshes/post_airlock_stairs_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/docking_clamp/realistic",
+    "variant": "docking_clamp",
+    "file": "Models/Outpost/docking-clamp.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/docking_clamp/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_docking_clamp.mesh.json",
+      "meshes/post_docking_clamp_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/ice_drill/realistic",
+    "variant": "ice_drill",
+    "file": "Models/Outpost/ice-drill.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/ice_drill/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_ice_drill.mesh.json",
+      "meshes/post_ice_drill_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/listening_array/realistic",
+    "variant": "listening_array",
+    "file": "Models/Outpost/listening-array.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/listening_array/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_listening_array.mesh.json",
+      "meshes/post_listening_array_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/orbital_radar/realistic",
+    "variant": "orbital_radar",
+    "file": "Models/Outpost/orbital-radar.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/orbital_radar/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_orbital_radar.mesh.json",
+      "meshes/post_orbital_radar_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/plasma_hammer/realistic",
+    "variant": "plasma_hammer",
+    "file": "Models/Outpost/plasma-hammer.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/plasma_hammer/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_plasma_hammer.mesh.json",
+      "meshes/post_plasma_hammer_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Outpost",
+    "slug": "environment_loop/pressure_gate/realistic",
+    "variant": "pressure_gate",
+    "file": "Models/Outpost/pressure-gate.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/pressure_gate/realistic.fx.ts",
+    "inputs": [
+      "meshes/post_pressure_gate.mesh.json",
+      "meshes/post_pressure_gate_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/cargo_drop/realistic",
+    "variant": "cargo_drop",
+    "file": "Models/Crossings/cargo-drop.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/cargo_drop/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_cargo_drop.mesh.json",
+      "meshes/trip_cargo_drop_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/hill_tram/realistic",
+    "variant": "hill_tram",
+    "file": "Models/Crossings/hill-tram.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/hill_tram/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_hill_tram.mesh.json",
+      "meshes/trip_hill_tram_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/medevac_pad/realistic",
+    "variant": "medevac_pad",
+    "file": "Models/Crossings/medevac-pad.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/medevac_pad/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_medevac_pad.mesh.json",
+      "meshes/trip_medevac_pad_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/pearl_junk/realistic",
+    "variant": "pearl_junk",
+    "file": "Models/Crossings/pearl-junk.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/pearl_junk/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_pearl_junk.mesh.json",
+      "meshes/trip_pearl_junk_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/race_pit/realistic",
+    "variant": "race_pit",
+    "file": "Models/Crossings/race-pit.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/race_pit/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_race_pit.mesh.json",
+      "meshes/trip_race_pit_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/river_paddle/realistic",
+    "variant": "river_paddle",
+    "file": "Models/Crossings/river-paddle.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/river_paddle/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_river_paddle.mesh.json",
+      "meshes/trip_river_paddle_joint.mesh.json",
+      "textures/procedural/wonder_ruby.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/canal_gondola/realistic",
+    "variant": "canal_gondola",
+    "file": "Models/Crossings/canal-gondola.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/canal_gondola/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_canal_gondola.mesh.json",
+      "meshes/trip_canal_gondola_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/orbital_shuttle/realistic",
+    "variant": "orbital_shuttle",
+    "file": "Models/Crossings/orbital-shuttle.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/orbital_shuttle/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_orbital_shuttle.mesh.json",
+      "meshes/trip_orbital_shuttle_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/signal_blimp/realistic",
+    "variant": "signal_blimp",
+    "file": "Models/Crossings/signal-blimp.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/signal_blimp/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_signal_blimp.mesh.json",
+      "meshes/trip_signal_blimp_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/snow_rescue/realistic",
+    "variant": "snow_rescue",
+    "file": "Models/Crossings/snow-rescue.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/snow_rescue/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_snow_rescue.mesh.json",
+      "meshes/trip_snow_rescue_joint.mesh.json",
+      "textures/procedural/wonder_indigo.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/dune_buggy/realistic",
+    "variant": "dune_buggy",
+    "file": "Models/Crossings/dune-buggy.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/dune_buggy/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_dune_buggy.mesh.json",
+      "meshes/trip_dune_buggy_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/kayak_race/realistic",
+    "variant": "kayak_race",
+    "file": "Models/Crossings/kayak-race.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/kayak_race/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_kayak_race.mesh.json",
+      "meshes/trip_kayak_race_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/reef_sub/realistic",
+    "variant": "reef_sub",
+    "file": "Models/Crossings/reef-sub.glb",
+    "duration": 3.15,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/reef_sub/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_reef_sub.mesh.json",
+      "meshes/trip_reef_sub_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/ridge_glider/realistic",
+    "variant": "ridge_glider",
+    "file": "Models/Crossings/ridge-glider.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/ridge_glider/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_ridge_glider.mesh.json",
+      "meshes/trip_ridge_glider_joint.mesh.json",
+      "textures/procedural/wonder_dune.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/forest_express/realistic",
+    "variant": "forest_express",
+    "file": "Models/Crossings/forest-express.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/forest_express/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_forest_express.mesh.json",
+      "meshes/trip_forest_express_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/islet_skiff/realistic",
+    "variant": "islet_skiff",
+    "file": "Models/Crossings/islet-skiff.glb",
+    "duration": 2.85,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/islet_skiff/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_islet_skiff.mesh.json",
+      "meshes/trip_islet_skiff_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/orchard_cart/realistic",
+    "variant": "orchard_cart",
+    "file": "Models/Crossings/orchard-cart.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/orchard_cart/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_orchard_cart.mesh.json",
+      "meshes/trip_orchard_cart_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/port_lock/realistic",
+    "variant": "port_lock",
+    "file": "Models/Crossings/port-lock.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/port_lock/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_port_lock.mesh.json",
+      "meshes/trip_port_lock_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/storm_kite/realistic",
+    "variant": "storm_kite",
+    "file": "Models/Crossings/storm-kite.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/storm_kite/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_storm_kite.mesh.json",
+      "meshes/trip_storm_kite_joint.mesh.json",
+      "textures/procedural/wonder_jade.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/canal_metro/realistic",
+    "variant": "canal_metro",
+    "file": "Models/Crossings/canal-metro.glb",
+    "duration": 2.7,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/canal_metro/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_canal_metro.mesh.json",
+      "meshes/trip_canal_metro_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/harbor_bus/realistic",
+    "variant": "harbor_bus",
+    "file": "Models/Crossings/harbor-bus.glb",
+    "duration": 3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/harbor_bus/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_harbor_bus.mesh.json",
+      "meshes/trip_harbor_bus_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/harbor_tug/realistic",
+    "variant": "harbor_tug",
+    "file": "Models/Crossings/harbor-tug.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/harbor_tug/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_harbor_tug.mesh.json",
+      "meshes/trip_harbor_tug_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/runway_beacon/realistic",
+    "variant": "runway_beacon",
+    "file": "Models/Crossings/runway-beacon.glb",
+    "duration": 3.3,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/runway_beacon/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_runway_beacon.mesh.json",
+      "meshes/trip_runway_beacon_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  },
+  {
+    "collection": "Crossings",
+    "slug": "environment_loop/twin_lift/realistic",
+    "variant": "twin_lift",
+    "file": "Models/Crossings/twin-lift.glb",
+    "duration": 3.45,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/twin_lift/realistic.fx.ts",
+    "inputs": [
+      "meshes/trip_twin_lift.mesh.json",
+      "meshes/trip_twin_lift_joint.mesh.json",
+      "textures/procedural/wonder_twilight.png"
+    ]
+  }
+]
