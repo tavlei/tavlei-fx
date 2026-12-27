@@ -1,0 +1,12 @@
+{
+  "asset": "medal_master_smith.mesh.json",
+  "kind": "The turquoise hammer of the smiths is set at a diagonal over two rivets.",
+  "triangles": 360,
+  "generator": {
+    "script": "tools/meshes/honors.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

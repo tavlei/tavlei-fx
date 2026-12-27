@@ -1,0 +1,12 @@
+{
+  "asset": "medal_sky_scout.mesh.json",
+  "kind": "A split silver wing curls beneath a compass point.",
+  "triangles": 350,
+  "generator": {
+    "script": "tools/meshes/honors.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

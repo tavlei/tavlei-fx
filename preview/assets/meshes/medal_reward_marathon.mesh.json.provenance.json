@@ -1,0 +1,12 @@
+{
+  "asset": "medal_reward_marathon.mesh.json",
+  "kind": "A runner’s golden boot leaves a row of silver speed marks.",
+  "triangles": 320,
+  "generator": {
+    "script": "tools/meshes/honors.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
