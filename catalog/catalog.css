@@ -460,6 +460,7 @@ footer nav,
   display: flex;
   gap: 7px;
 }
+.top #setting,
 .top button:not(.text) {
   font-size: 13px;
   color: #eae5e0;
@@ -467,6 +468,20 @@ footer nav,
   background: #181820dc;
   padding: 7px 11px;
   min-height: 37px;
+}
+.top #setting {
+  width: auto;
+  border-radius: 7px;
+}
+@media (max-width: 420px) {
+  .top#camera {
+    right: 8px;
+    gap: 5px;
+  }
+  .top#camera :is(button, #setting) {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
 }
 #status,
 #hint {

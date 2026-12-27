@@ -1,0 +1,12 @@
+{
+  "asset": "linen_sails.mesh.json",
+  "kind": "Four slatted sails with one sided linen vanes on a copper hub",
+  "triangles": 672,
+  "generator": {
+    "script": "tools/meshes/hamlets.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
