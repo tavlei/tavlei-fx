@@ -1,0 +1,12 @@
+{
+  "asset": "ward_wyrmling.mesh.json",
+  "kind": "A night wyvern with a spade tail, paired fangs and an illuminated throat",
+  "triangles": 1340,
+  "generator": {
+    "script": "tools/meshes/guardians.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

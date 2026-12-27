@@ -1213,8 +1213,32 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [decal, ring, core, smoke, sparks, light]
-    variants: [rise, drop, totem, elemental_form, swarm, turret, familiar, clone, weapon, snowy_owl, moon_bat, snow_hare, dawn_stag, meteor_ram, frost_hound, sun_lion, masked_scout, jade_turtle, pearl_koi, reef_horse, bumblebee, forest_hedgehog]
+    variants: [rise, drop, totem, elemental_form, swarm, turret, familiar, clone, weapon, snowy_owl, moon_bat, snow_hare, dawn_stag, meteor_ram, frost_hound, sun_lion, masked_scout, jade_turtle, pearl_koi, reef_horse, bumblebee, forest_hedgehog, copper_drake, cloud_gryphon, silk_moth, night_wyvern, ember_phoenix, orchid_fairy, mountain_lynx, miner_badger, forest_boar, bamboo_bear, stag_beetle, garden_snail, alpine_ibex, river_otter, frill_lizard, tusk_walrus, orca_calf, reef_axolotl, pond_king, lamp_jelly, stone_sentinel, brass_watcher, pumpkin_spirit, acorn_scout]
     variant_specs:
+      acorn_scout: [realistic, nature, damage]
+      pumpkin_spirit: [realistic, fire, damage]
+      brass_watcher: [realistic, tech, damage]
+      stone_sentinel: [realistic, earth, damage]
+      lamp_jelly: [realistic, water, damage]
+      pond_king: [realistic, nature, damage]
+      reef_axolotl: [realistic, water, damage]
+      orca_calf: [realistic, water, damage]
+      tusk_walrus: [realistic, ice, damage]
+      frill_lizard: [realistic, nature, damage]
+      river_otter: [realistic, water, damage]
+      alpine_ibex: [realistic, earth, damage]
+      garden_snail: [realistic, nature, damage]
+      stag_beetle: [realistic, physical, damage]
+      bamboo_bear: [realistic, nature, damage]
+      forest_boar: [realistic, earth, damage]
+      miner_badger: [realistic, earth, damage]
+      mountain_lynx: [realistic, ice, damage]
+      orchid_fairy: [realistic, nature, damage]
+      ember_phoenix: [realistic, fire, damage]
+      night_wyvern: [realistic, dark, damage]
+      silk_moth: [realistic, arcane, damage]
+      cloud_gryphon: [realistic, holy, damage]
+      copper_drake: [realistic, fire, damage]
       forest_hedgehog: [realistic, earth, damage]
       bumblebee: [realistic, nature, damage]
       reef_horse: [realistic, water, damage]
@@ -1229,6 +1253,30 @@ values:
       moon_bat: [realistic, dark, damage]
       snowy_owl: [realistic, ice, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      acorn_scout: "An acorn scout with a leaf-shaped shield and bark helmet."
+      pumpkin_spirit: "A walking jack-o-lantern with a tall leaf cap and branch arms."
+      brass_watcher: "A floating brass automaton with a large iris and four hinged stabilizers."
+      stone_sentinel: "A square stone sentinel with a glowing geode in its chest."
+      lamp_jelly: "A domed sea jelly with trailing beaded tendrils and a hanging lantern."
+      pond_king: "A pond toad perched on a lily pad under a tiny golden crown."
+      reef_axolotl: "A smiling salamander with pink feathery gills and a translucent fin."
+      orca_calf: "A young orca with white eye spots and an upturned fluke."
+      tusk_walrus: "A whiskered walrus with two ivory tusks resting on broad flippers."
+      frill_lizard: "A frilled lizard with six orange spots and a blue-tipped coiling tail."
+      river_otter: "A river otter cradling a pearl between its front paws."
+      alpine_ibex: "A sure-footed ibex with ridged curved horns and a pointed beard."
+      garden_snail: "A travelling garden snail with a brightly coiled house and two stalk eyes."
+      stag_beetle: "An armoured beetle with forked mandibles, six legs and a split carapace."
+      bamboo_bear: "A round mountain bear in a bamboo hat with a tall bamboo shoot."
+      forest_boar: "A bristling forest boar with flared ivory tusks and a warm amber ridge."
+      miner_badger: "A low cream-striped badger carrying a burrowing pick on its back."
+      mountain_lynx: "An alert tuft-eared lynx with a thick collar and three cheek stripes."
+      orchid_fairy: "A flower spirit with a bell-shaped skirt, a bud cap and waving hands."
+      ember_phoenix: "A crested firebird with three long split tail feathers."
+      night_wyvern: "A night wyvern with a spade tail, paired fangs and an illuminated throat."
+      silk_moth: "A star-faced silkmoth with a striped abdomen, velvet collar and paired antennae."
+      cloud_gryphon: "An ivory gryphon with a hooked beak, two low ears and golden greaves."
+      copper_drake: "A copper hatchling with a gold breastplate, short tusks and a curled tail."
       forest_hedgehog: "A hedgehog rolls through a ring of copper leaves, plants its paws and sends loose spines skipping across the soil."
       bumblebee: "A bumblebee hovers in a figure eight, scattering grains of pollen from its feet. A six-sided light mark follows the turns."
       reef_horse: "Bubbles climb in a helix around a coral-crested sea horse. The tail twists as a pair of light currents floats past the fins."

@@ -1,0 +1,12 @@
+{
+  "asset": "ward_acorn.mesh.json",
+  "kind": "An acorn scout with a leaf-shaped shield and bark helmet",
+  "triangles": 972,
+  "generator": {
+    "script": "tools/meshes/guardians.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

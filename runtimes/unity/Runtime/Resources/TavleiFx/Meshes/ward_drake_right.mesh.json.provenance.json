@@ -1,0 +1,12 @@
+{
+  "asset": "ward_drake_right.mesh.json",
+  "kind": "An articulated wing with three membrane sections and a sharp outer hook",
+  "triangles": 544,
+  "generator": {
+    "script": "tools/meshes/guardians.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

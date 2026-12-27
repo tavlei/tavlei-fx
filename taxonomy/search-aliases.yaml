@@ -2152,3 +2152,147 @@ aliases:
     variant: line_wave/sail_line
     element: wind
     unverified: true
+  - terms:
+      en: ["copper drake"]
+      ru: ["медный дракончик"]
+    variant: summon/copper_drake
+    element: fire
+    unverified: true
+  - terms:
+      en: ["cloud gryphon"]
+      ru: ["облачный грифон"]
+    variant: summon/cloud_gryphon
+    element: holy
+    unverified: true
+  - terms:
+      en: ["silk moth"]
+      ru: ["шелковая моль"]
+    variant: summon/silk_moth
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["night wyvern"]
+      ru: ["ночная виверна"]
+    variant: summon/night_wyvern
+    element: dark
+    unverified: true
+  - terms:
+      en: ["ember phoenix"]
+      ru: ["пламенный феникс"]
+    variant: summon/ember_phoenix
+    element: fire
+    unverified: true
+  - terms:
+      en: ["orchid fairy"]
+      ru: ["фея орхидеи"]
+    variant: summon/orchid_fairy
+    element: nature
+    unverified: true
+  - terms:
+      en: ["mountain lynx"]
+      ru: ["горная рысь"]
+    variant: summon/mountain_lynx
+    element: ice
+    unverified: true
+  - terms:
+      en: ["miner badger"]
+      ru: ["барсук рудокоп"]
+    variant: summon/miner_badger
+    element: earth
+    unverified: true
+  - terms:
+      en: ["forest boar"]
+      ru: ["лесной вепрь"]
+    variant: summon/forest_boar
+    element: earth
+    unverified: true
+  - terms:
+      en: ["bamboo bear"]
+      ru: ["бамбуковый медведь"]
+    variant: summon/bamboo_bear
+    element: nature
+    unverified: true
+  - terms:
+      en: ["stag beetle"]
+      ru: ["жук олень"]
+    variant: summon/stag_beetle
+    element: physical
+    unverified: true
+  - terms:
+      en: ["garden snail"]
+      ru: ["садовая улитка"]
+    variant: summon/garden_snail
+    element: nature
+    unverified: true
+  - terms:
+      en: ["alpine ibex"]
+      ru: ["горный козерог"]
+    variant: summon/alpine_ibex
+    element: earth
+    unverified: true
+  - terms:
+      en: ["river otter"]
+      ru: ["речная выдра"]
+    variant: summon/river_otter
+    element: water
+    unverified: true
+  - terms:
+      en: ["frill lizard"]
+      ru: ["плащеносная ящерица"]
+    variant: summon/frill_lizard
+    element: nature
+    unverified: true
+  - terms:
+      en: ["tusk walrus"]
+      ru: ["клыкастый морж"]
+    variant: summon/tusk_walrus
+    element: ice
+    unverified: true
+  - terms:
+      en: ["orca calf"]
+      ru: ["детёныш косатки"]
+    variant: summon/orca_calf
+    element: water
+    unverified: true
+  - terms:
+      en: ["reef axolotl"]
+      ru: ["рифовый аксолотль"]
+    variant: summon/reef_axolotl
+    element: water
+    unverified: true
+  - terms:
+      en: ["pond king"]
+      ru: ["король пруда"]
+    variant: summon/pond_king
+    element: nature
+    unverified: true
+  - terms:
+      en: ["lamp jelly"]
+      ru: ["медуза фонарик"]
+    variant: summon/lamp_jelly
+    element: water
+    unverified: true
+  - terms:
+      en: ["stone sentinel"]
+      ru: ["каменный страж"]
+    variant: summon/stone_sentinel
+    element: earth
+    unverified: true
+  - terms:
+      en: ["brass watcher"]
+      ru: ["латунный наблюдатель"]
+    variant: summon/brass_watcher
+    element: tech
+    unverified: true
+  - terms:
+      en: ["pumpkin spirit"]
+      ru: ["дух тыквы"]
+    variant: summon/pumpkin_spirit
+    element: fire
+    unverified: true
+  - terms:
+      en: ["acorn scout"]
+      ru: ["жёлудевый разведчик"]
+    variant: summon/acorn_scout
+    element: nature
+    unverified: true

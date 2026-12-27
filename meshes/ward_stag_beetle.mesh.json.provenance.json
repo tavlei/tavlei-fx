@@ -1,0 +1,12 @@
+{
+  "asset": "ward_stag_beetle.mesh.json",
+  "kind": "An armoured beetle with forked mandibles, six legs and a split carapace",
+  "triangles": 1172,
+  "generator": {
+    "script": "tools/meshes/guardians.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

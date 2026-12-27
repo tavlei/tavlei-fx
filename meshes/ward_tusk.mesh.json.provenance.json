@@ -1,0 +1,12 @@
+{
+  "asset": "ward_tusk.mesh.json",
+  "kind": "A bristling forest boar with flared ivory tusks and a warm amber ridge",
+  "triangles": 1460,
+  "generator": {
+    "script": "tools/meshes/guardians.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
