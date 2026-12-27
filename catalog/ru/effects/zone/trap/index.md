@@ -1,0 +1,52 @@
+# Trap · Zone / ground hazard | Tavlei FX
+
+Trap · Zone / ground hazard · Toon / Realistic · Dark · Fire · Holy · Ice · Nature · Poison · Water · Просмотр в WebGL на three.js
+
+[Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/zone/trap/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  zone/trap
+
+Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+
+## Toon
+
+dark, fire, holy, ice, nature, poison, water
+
+```js
+const handle = fx.loop('zone/trap:fire', [0,1,0], { style: 'toon' })
+```
+
+`handle.stop()`
+
+[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/zone/trap/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/zone/trap/toon.fx.json)
+
+Длительность  2.3000000000000003 s
+Фазы  intro → loop → outro
+
+## Realistic
+
+ice
+
+```js
+const handle = fx.loop('zone/trap:ice', [0,1,0], { style: 'realistic' })
+```
+
+`handle.stop()`
+
+[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/zone/trap/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/zone/trap/realistic.fx.json)
+
+Длительность  5.5 s
+Фазы  intro → loop → outro
+
+### Происхождение ресурсов
+
+- [textures/flipbooks/k6lite/magic_rune_a_s701.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/magic_rune_a_s701.png.provenance.json)
+
+## Похожие эффекты
+
+- [zone/mine · Zone / ground hazard](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/zone/mine/index.md)
+- [zone/puddle · Zone / ground hazard](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/zone/puddle/index.md)
+- [zone/surface · Zone / ground hazard](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/zone/surface/index.md)
+- [zone/wall · Zone / ground hazard](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/zone/wall/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

@@ -1,0 +1,39 @@
+{
+  "asset": "water_splash_r6_s802.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic volumetric simulation, high-speed footage: a splash of water thrown up from one point, a crown of separate droplets and thin streams, floating in empty space. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. First a small splash jumps up from the centre, then it opens into a crown of droplets that fly outward and arc down, finally the droplets fall and disappear completely into the black. Glossy grey water with bright highlights, separate drops, dark gaps between them, no water surface. Monochrome black-and-white footage, neutral grey tones only, no colour. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 802,
+    "steps": 10,
+    "guidance": 2.5,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04",
+    "negative_prompt": "camera motion, moving camera, zoom, pan, background, ground, floor, horizon, landscape, scenery, room, text, letters, watermark, logo, blur, out of focus, single blob, solid mass, smooth featureless shape, scene cut, worst quality, low quality, deformed, oversaturated, neon colours, vivid colour, saturated colour, strong colour cast, colour tint, glow, halo, bloom, lens flare, light haze, glowing aura, bright disc"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:\\tavlei-gen\\raw\\k6_v6\\water_splash_r6a_s802\\frames --out C:\\tavlei-gen\\atlases\\v6\\k6wide\\water_splash_r6a_s802 --meta C:\\tavlei-gen\\raw\\k6_v6\\water_splash_r6a_s802\\meta.json --name kandinsky6-lite_water_splash_r6a_s802 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --tail-fade 0.5 --start 0 --end 65 --crop 576",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-06",
+  "derived_from": {
+    "file": "water_splash_r6a_s802.png",
+    "sha256": "716c0816b9254e020ec80b41c77a24711186d6fd5f3901dc10b6e7b23da52360"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py water_splash_r6a_s802.png textures/flipbooks/k6lite/water_splash_r6_s802.png --cols 8 --rows 8 --cell 128 --rgb-bits 6 --grey",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 23.631,
+    "loop": false,
+    "alpha": "straight"
+  }
+}

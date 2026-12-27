@@ -1,0 +1,35 @@
+# Heal · Beam / laser | Tavlei FX
+
+Heal · Beam / laser · Toon · Nature · Water · three.js WebGL プレビュー
+
+[プレビューを開く](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/beam/heal/) · [導入ガイド](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  beam/heal
+
+設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+
+## Toon
+
+nature, water
+
+```js
+fx.play('beam/heal:nature', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/heal/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/heal/toon.fx.json)
+
+長さ  3.28 s
+フェーズ  anticipation → release → impact → hold → linger → dissipation
+
+### 素材の出典
+
+- [textures/toon/leaf.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png.provenance.json)
+
+## 関連エフェクト
+
+- [beam/tether · Beam / laser](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/beam/tether/index.md)
+- [beam/cutting · Beam / laser](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/beam/cutting/index.md)
+- [beam/drain · Beam / laser](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/beam/drain/index.md)
+- [beam/laser · Beam / laser](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/beam/laser/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

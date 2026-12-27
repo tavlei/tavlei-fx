@@ -1,0 +1,44 @@
+# Splatter · Liquid splash | Tavlei FX
+
+Splatter · Liquid splash · Toon / Realistic · Blood · Poison · Просмотр в WebGL на three.js
+
+[Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/splash/splatter/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  splash/splatter
+
+Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+
+## Toon
+
+blood, neutral, poison
+
+```js
+fx.play('splash/splatter:blood', { at: [0,0,0], style: 'toon' })
+```
+
+[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splatter/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splatter/toon.fx.json)
+
+Длительность  1.4 s
+Фазы  anticipation → impact → linger → dissipation
+
+## Realistic
+
+poison
+
+```js
+fx.play('splash/splatter:poison', { at: [0,0,0], style: 'realistic' })
+```
+
+[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splatter/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splatter/realistic.fx.json)
+
+Длительность  2.6 s
+Фазы  anticipation → impact → linger → dissipation
+
+## Похожие эффекты
+
+- [splash/splash · Liquid splash](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/splash/splash/index.md)
+- [splash/dive · Liquid splash](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/splash/dive/index.md)
+- [splash/drip · Liquid splash](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/splash/drip/index.md)
+- [splash/foam_crash · Liquid splash](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/splash/foam_crash/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

@@ -1,0 +1,10 @@
+{
+  "asset": "stripes.png",
+  "made_by": "tavlei-fx",
+  "licence": "CC0-1.0",
+  "tool": "Python 3 (zlib, struct, random)",
+  "generator": "procedural script (no AI model)",
+  "script": "tools/textures/stripes.py",
+  "args": ["--width", "256", "--seed", "3", "--min", "0.015", "--max", "0.055"],
+  "created": "2026-12-07T00:00:00+0300"
+}

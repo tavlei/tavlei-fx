@@ -1,0 +1,31 @@
+# Double jump · Movement polish | Tavlei FX
+
+Double jump · Movement polish · Toon · Arcane · Wind · Просмотр в WebGL на three.js
+
+[Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/movement/double_jump/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  movement/double_jump
+
+Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+
+## Toon
+
+arcane, wind
+
+```js
+fx.play('movement/double_jump:arcane', { at: [0,0,0], style: 'toon' })
+```
+
+[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/double_jump/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/double_jump/toon.fx.json)
+
+Длительность  0.6 s
+Фазы  anticipation → release → dissipation
+
+## Похожие эффекты
+
+- [movement/footstep · Movement polish](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/movement/footstep/index.md)
+- [movement/glide · Movement polish](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/movement/glide/index.md)
+- [movement/hover · Movement polish](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/movement/hover/index.md)
+- [movement/jump · Movement polish](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/movement/jump/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

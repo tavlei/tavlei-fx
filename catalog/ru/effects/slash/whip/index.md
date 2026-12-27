@@ -1,0 +1,51 @@
+# Whip · Slash / melee swing | Tavlei FX
+
+Whip · Slash / melee swing · Toon / Realistic · Fire · Physical · Просмотр в WebGL на three.js
+
+[Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/slash/whip/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  slash/whip
+
+Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+
+## Toon
+
+fire, physical
+
+```js
+fx.play('slash/whip:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/whip/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/whip/toon.fx.json)
+
+Длительность  0.9 s
+Фазы  anticipation → impact → dissipation
+
+## Realistic
+
+fire, physical
+
+```js
+fx.play('slash/whip:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })
+```
+
+[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/whip/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/whip/realistic.fx.json)
+
+Длительность  1.3 s
+Фазы  anticipation → impact → dissipation
+
+### Происхождение ресурсов
+
+- [textures/procedural/whip_both.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whip_both.png.provenance.json)
+- [textures/procedural/whip_handle.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whip_handle.png.provenance.json)
+- [textures/procedural/whip_tip.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whip_tip.png.provenance.json)
+- [textures/procedural/contact_burst.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/contact_burst.png.provenance.json)
+
+## Похожие эффекты
+
+- [slash/arc · Slash / melee swing](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/slash/arc/index.md)
+- [slash/claw · Slash / melee swing](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/slash/claw/index.md)
+- [slash/cleave · Slash / melee swing](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/slash/cleave/index.md)
+- [slash/combo · Slash / melee swing](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/slash/combo/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

@@ -1,0 +1,44 @@
+# Arc · Slash / melee swing | Tavlei FX
+
+Arc · Slash / melee swing · Toon / Realistic · Dark · Fire · Holy · Ice · Lightning · Physical · Three.js WebGL preview
+
+[Open interactive preview](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/arc/) · [Setup guide](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  slash/arc
+
+Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+
+## Toon
+
+dark, fire, holy, ice, lightning, neutral, physical
+
+```js
+fx.play('slash/arc:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/arc/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/arc/toon.fx.json)
+
+Duration  0.75 s
+Phases  anticipation → impact → dissipation
+
+## Realistic
+
+physical
+
+```js
+fx.play('slash/arc:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })
+```
+
+[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/arc/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/arc/realistic.fx.json)
+
+Duration  1.2 s
+Phases  anticipation → impact → dissipation
+
+## More in this family
+
+- [slash/chop · Slash / melee swing](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/chop/index.md)
+- [slash/claw · Slash / melee swing](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/claw/index.md)
+- [slash/cleave · Slash / melee swing](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/cleave/index.md)
+- [slash/combo · Slash / melee swing](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/combo/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

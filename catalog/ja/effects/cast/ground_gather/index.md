@@ -1,0 +1,31 @@
+# Ground gather · Cast / charge-up | Tavlei FX
+
+Ground gather · Cast / charge-up · Toon · Earth · Fire · three.js WebGL プレビュー
+
+[プレビューを開く](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/cast/ground_gather/) · [導入ガイド](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  cast/ground_gather
+
+設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+
+## Toon
+
+earth, fire, neutral
+
+```js
+fx.play('cast/ground_gather:earth', { at: [0,0,0], style: 'toon' })
+```
+
+[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/ground_gather/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/ground_gather/toon.fx.json)
+
+長さ  1.8 s
+フェーズ  anticipation → release → dissipation
+
+## 関連エフェクト
+
+- [cast/channel · Cast / charge-up](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/cast/channel/index.md)
+- [cast/charge · Cast / charge-up](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/cast/charge/index.md)
+- [cast/hand_flash · Cast / charge-up](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/cast/hand_flash/index.md)
+- [cast/precast · Cast / charge-up](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/cast/precast/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="/tavlei-fx/catalog/"><title>Ring · Smoke / dust cloud | Tavlei FX</title><meta name="theme-color" content="#111116">
+<meta name="description" content="Ring · Smoke / dust cloud · Toon · Fire · Neutral · Three.js WebGL preview">
+
+<link rel="icon" href="/tavlei-fx/catalog/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/"><link rel="alternate" type="text/markdown" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/index.md">
+<link rel="alternate" hreflang="en" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/">
+<link rel="alternate" hreflang="ru" href="https://tavlei.github.io/tavlei-fx/catalog/ru/effects/smoke_cloud/ring/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tavlei.github.io/tavlei-fx/catalog/zh/effects/smoke_cloud/ring/">
+<link rel="alternate" hreflang="ja" href="https://tavlei.github.io/tavlei-fx/catalog/ja/effects/smoke_cloud/ring/">
+<link rel="alternate" hreflang="x-default" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/">
+<meta property="og:title" content="Ring · Smoke / dust cloud | Tavlei FX"><meta property="og:type" content="website">
+<meta property="og:description" content="Ring · Smoke / dust cloud · Toon · Fire · Neutral · Three.js WebGL preview"><meta property="og:url" content="https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/">
+<meta property="og:image" content="https://tavlei.github.io/tavlei-fx/catalog/thumbs/smoke_cloud/ring/toon.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tavlei.github.io/tavlei-fx/catalog/en/"},{"@type":"ListItem","position":2,"name":"All effects","item":"https://tavlei.github.io/tavlei-fx/catalog/en/effects/"},{"@type":"ListItem","position":3,"name":"Smoke / dust cloud","item":"https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/"},{"@type":"ListItem","position":4,"name":"ring (Smoke / dust cloud)","item":"https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/"}]},{"@type":"SoftwareSourceCode","name":"ring (Smoke / dust cloud)","description":"Ring · Smoke / dust cloud · Toon · Fire · Neutral · Three.js WebGL preview","url":"https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/","license":"https://opensource.org/licenses/MIT","inLanguage":"en","keywords":"blaze, burning, dust, fire, flame, fog, generic, heat, inferno, mist, neutral, plain, poof, pure, pyro, smoke, steam, true damage, untyped","codeRepository":"https://github.com/tavlei/tavlei-fx","programmingLanguage":"TypeScript","image":"https://tavlei.github.io/tavlei-fx/catalog/thumbs/smoke_cloud/ring/toon.png","runtimePlatform":"three.js"}]}</script>
+<link rel="stylesheet" href="/tavlei-fx/catalog/catalog.css">
+<script defer type="module" src="/tavlei-fx/catalog/assets/detail.js"></script>
+</head><body data-lang="en" data-count="effects">
+<header><nav class="wrap nav">
+ <a class="brand" href="/tavlei-fx/catalog/en/"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 1L26 14L20 36L14 14ZM2 10L11 14L16 32L3 19ZM38 10L37 19L24 32L29 14Z"/></svg>Tavlei FX</a>
+ <a href="/tavlei-fx/catalog/en/effects/" class="nav-catalog">Library</a>
+ <a href="https://tavlei.github.io/tavlei-fx/" class="nav-across">Arena</a>
+ <a href="https://tavlei.github.io/tavlei-fx/preview/" class="nav-across">In review</a>
+ <div class="spacer"></div>
+ <select id="language" aria-label="Language"><option value="/tavlei-fx/catalog/en/effects/smoke_cloud/ring/" selected>English</option><option value="/tavlei-fx/catalog/ru/effects/smoke_cloud/ring/">Русский</option><option value="/tavlei-fx/catalog/zh/effects/smoke_cloud/ring/">简体中文</option><option value="/tavlei-fx/catalog/ja/effects/smoke_cloud/ring/">日本語</option></select>
+ <a class="github" aria-label="Star on GitHub" href="https://github.com/tavlei/tavlei-fx"><span aria-hidden="true">☆</span> <span class="star">Star on GitHub</span><span class="mini">GitHub</span></a>
+ </nav></header>
+<main class="wrap"><div class="crumb trail"><a href="/tavlei-fx/catalog/en/effects/">All effects</a> / <a href="/tavlei-fx/catalog/en/effects/smoke_cloud/">Smoke / dust cloud</a><span class="spacer"></span>
+ <a class="round" aria-label="Previous" href="/tavlei-fx/catalog/en/effects/smoke_cloud/puff/">←</a><a class="round" aria-label="Next" href="/tavlei-fx/catalog/en/effects/smoke_cloud/signal/">→</a></div>
+ <article class="study">
+ <div class="work">
+  <div id="stage"><img id="poster" alt="Ring" src="/tavlei-fx/catalog/thumbs/smoke_cloud/ring/toon.png" fetchpriority="high" width="320" height="320"><canvas aria-label="Drag to orbit" id="scene" hidden></canvas>
+   <div class="top" id="camera" hidden><button id="home-view" type="button" aria-label="Camera reset" title="Camera reset">⌖</button>
+    <button id="day" type="button" aria-pressed="false">Light background</button></div>
+   <span id="status" role="status" hidden></span><span id="hint">Drag to orbit</span>
+  </div>
+  <div id="playback" hidden><button id="play" type="button">Play</button><button id="restart" type="button" title="Replay" aria-label="Replay">↻</button>
+   <input type="range" id="clock" aria-label="Timeline" min="0" max="2" step=".001" value="0">
+   <output id="time" for="clock">0.00 s</output><select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+   <button id="hit" type="button" hidden>Hit</button>
+  </div>
+ </div>
+ <div class="copy">
+ <p class="kicker">Smoke / dust cloud <i>·</i> MIT</p><h1>Ring</h1>
+ <div class="byline"><code>smoke_cloud/ring</code><span id="duration">2 s</span></div>
+ <p class="description">a smoke ring rising and widening as it fades</p>
+ <div class="switches">
+ <label><span>Style</span><select id="style" disabled><option value="toon">Toon</option></select></label>
+ <label><span>Element</span><select id="element"><option value="fire" selected>Fire</option><option value="neutral">Neutral</option></select></label>
+ </div>
+ <div class="cta"><button type="button" class="primary" id="zip">↓ &nbsp;Download ZIP</button>
+ <button type="button" class="text" id="share">Copy link</button></div>
+ <p class="small" id="help" role="status">Includes an offline player, editable project and the assets for this style.</p>
+ <div class="snippet"><div><h2>Use in three.js</h2><button id="copy" class="text" type="button">Copy call</button></div>
+ <pre><code id="snippet">fx.play('smoke_cloud/ring:fire', { at: [0,0,0], style: 'toon' })</code></pre></div>
+ <textarea id="manual" readonly hidden aria-label="Copy call"></textarea>
+ <p class="small">Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.</p>
+ <nav class="out"><a href="https://github.com/tavlei/tavlei-fx#threejs">Setup guide</a><a id="source" href="https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/ring/toon.fx.ts">Source</a><a href="/tavlei-fx/catalog/en/effects/smoke_cloud/ring/index.md">Markdown</a></nav>
+ <details class="spec"><summary>Details</summary>
+ <dl><dt>Emitters</dt><dd id="count">79</dd>
+ <dt>Phases</dt><dd id="phases">anticipation → impact → linger → dissipation</dd></dl><a id="fxir" href="https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/ring/toon.fx.json">Original FXIR</a>
+ <p id="origins"></p></details>
+ </div></article>
+ <section class="more"><h2>More in this family</h2><div class="cards"><a class="card" href="/tavlei-fx/catalog/en/effects/smoke_cloud/column/" data-key="smoke_cloud/column Column Smoke / dust cloud blaze burning dust fire flame fog generic heat inferno mist neutral plain poof pure pyro smoke steam true damage untyped fire neutral toon realistic" data-role="smoke_cloud" data-palettes="[[&quot;toon&quot;,[&quot;fire&quot;,&quot;neutral&quot;],[1.453,0.625,-1.719]],[&quot;realistic&quot;,[&quot;neutral&quot;],[1.159,3.75,0]]]">
+  <div class="picture"><img alt="" style="transform:scale(1.453) translate(0.625%,-1.719%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/smoke_cloud/column/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Column</strong><span>Smoke / dust cloud</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/en/effects/smoke_cloud/signal/" data-key="smoke_cloud/signal Signal Smoke / dust cloud blaze burning dust fire flame fog generic heat inferno mist neutral plain poof pure pyro smoke steam true damage untyped fire neutral toon realistic" data-role="smoke_cloud" data-palettes="[[&quot;toon&quot;,[&quot;fire&quot;,&quot;neutral&quot;],[1.453,-7.813,1.406]],[&quot;realistic&quot;,[&quot;fire&quot;,&quot;neutral&quot;],[1.358,-9.062,3.437]]]">
+  <div class="picture"><img alt="" style="transform:scale(1.453) translate(-7.813%,1.406%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/smoke_cloud/signal/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Signal</strong><span>Smoke / dust cloud</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/en/effects/smoke_cloud/bomb/" data-key="smoke_cloud/bomb Bomb Smoke / dust cloud dust fog gas generic miasma mist neutral plain poison poof pure smoke steam toxic true damage untyped venom neutral poison toon realistic" data-role="smoke_cloud" data-palettes="[[&quot;toon&quot;,[&quot;neutral&quot;,&quot;poison&quot;],[1.51,-2.344,-0.625]],[&quot;realistic&quot;,[&quot;neutral&quot;],[1.079,6.094,-14.687]]]">
+  <div class="picture"><img alt="" style="transform:scale(1.51) translate(-2.344%,-0.625%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/smoke_cloud/bomb/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Bomb</strong><span>Smoke / dust cloud</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/en/effects/smoke_cloud/dust/" data-key="smoke_cloud/dust Dust Smoke / dust cloud dust earth fog generic geo ground mist neutral plain poof pure rock sand smoke steam stone true damage untyped earth neutral toon realistic" data-role="smoke_cloud" data-palettes="[[&quot;toon&quot;,[&quot;earth&quot;,&quot;neutral&quot;],[2.35,-0.938,-15]],[&quot;realistic&quot;,[&quot;earth&quot;,&quot;neutral&quot;],[1.728,-2.344,-18.75]]]">
+  <div class="picture"><img alt="" style="transform:scale(2.35) translate(-0.938%,-15%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/smoke_cloud/dust/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Dust</strong><span>Smoke / dust cloud</span></div>
+ </a></div></section>
+ <script id="study" type="application/json">{"rows":[{"id":"smoke_cloud/ring","slug":"smoke_cloud/ring/toon","role":"smoke_cloud","variant":"ring","style":"toon","brief":"a smoke ring rising and widening as it fades","elements":["fire","neutral"],"element":"fire","source":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/ring/toon.fx.ts","definition":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/ring/toon.fx.json","duration":2,"lifecycle":"one_shot","count":79,"phases":["anticipation","impact","linger","dissipation"],"files":[],"crop":[1.969,0.781,-3.75],"frame":1.4166666666666667,"single":true,"from":[0,0,0],"to":[0,0,0],"fov":40,"camera":{"position":[0,4.45,4.93],"lookAt":[0,1,0]}}],"t":{"title":"3D game effects","claim":"Choose a spell, play it in 3D and download a working three.js project.","arena":"Arena","review":"In review","collection":"Library","github":"Star on GitHub","browse":"Browse all effects","guide":"Setup guide","source":"Source","download":"Download ZIP","starter":"Includes an offline player, editable project and the assets for this style.","zipReady":"Extract the ZIP and open Play.html.","working":"Preparing ZIP…","retry":"Check your connection and try again.","search":"Search by name, element or effect ID","choose":"All roles","allElements":"All elements","allStyles":"All styles","clear":"Clear filters","none":"No effects match these filters.","back":"All effects","next":"Next","prev":"Previous","replay":"Replay","pause":"Pause","play":"Play","hit":"Hit","light":"Light background","dark":"Dark background","orbit":"Drag to orbit","offline":"Static preview. WebGL 2 is required for live playback.","code":"Use in three.js","copy":"Copy call","copied":"Copied","copyLink":"Copy link","speed":"Playback speed","style":"Style","element":"Element","timeline":"Timeline","duration":"Duration","details":"Details","emitters":"Emitters","phase":"Phases","related":"More in this family","setup":"Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.","filename":"Original FXIR","license":"MIT code · Asset credits in each download","full":"Full catalog","render":"Open interactive preview","agent":"For agents","playing":"Loading the effect…","tags":"Browse by role or element","provenance":"Asset provenance","total":"effects","language":"Language","show":"View","previews":"Three.js WebGL preview","view":"Camera reset"}}</script></main>
+<footer class="wrap"><div><strong>Tavlei FX</strong><span>MIT code · Asset credits in each download</span></div>
+ <nav><a href="/tavlei-fx/catalog/en/effects/">Full catalog</a><a href="https://tavlei.github.io/tavlei-fx/">Arena</a><a href="https://tavlei.github.io/tavlei-fx/preview/">In review</a>
+ <a href="/tavlei-fx/catalog/llms.txt">For agents</a><a href="https://github.com/tavlei/tavlei-fx">GitHub</a></nav><nav><a href="/tavlei-fx/catalog/en/effects/smoke_cloud/ring/">English</a><a href="/tavlei-fx/catalog/ru/effects/smoke_cloud/ring/">Русский</a><a href="/tavlei-fx/catalog/zh/effects/smoke_cloud/ring/">简体中文</a><a href="/tavlei-fx/catalog/ja/effects/smoke_cloud/ring/">日本語</a></nav></footer>
+</body></html>

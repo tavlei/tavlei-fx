@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /tavlei-fx/catalog/
+Sitemap: https://tavlei.github.io/tavlei-fx/catalog/sitemap.xml

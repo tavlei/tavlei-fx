@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="/tavlei-fx/catalog/"><title>Barrel · Explosion | Tavlei FX</title><meta name="theme-color" content="#111116">
+<meta name="description" content="Barrel · Explosion · Toon / Realistic · Fire · Three.js WebGL preview">
+
+<link rel="icon" href="/tavlei-fx/catalog/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/barrel/"><link rel="alternate" type="text/markdown" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/barrel/index.md">
+<link rel="alternate" hreflang="en" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/barrel/">
+<link rel="alternate" hreflang="ru" href="https://tavlei.github.io/tavlei-fx/catalog/ru/effects/explosion/barrel/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tavlei.github.io/tavlei-fx/catalog/zh/effects/explosion/barrel/">
+<link rel="alternate" hreflang="ja" href="https://tavlei.github.io/tavlei-fx/catalog/ja/effects/explosion/barrel/">
+<link rel="alternate" hreflang="x-default" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/barrel/">
+<meta property="og:title" content="Barrel · Explosion | Tavlei FX"><meta property="og:type" content="website">
+<meta property="og:description" content="Barrel · Explosion · Toon / Realistic · Fire · Three.js WebGL preview"><meta property="og:url" content="https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/barrel/">
+<meta property="og:image" content="https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/barrel/toon.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tavlei.github.io/tavlei-fx/catalog/en/"},{"@type":"ListItem","position":2,"name":"All effects","item":"https://tavlei.github.io/tavlei-fx/catalog/en/effects/"},{"@type":"ListItem","position":3,"name":"Explosion","item":"https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/"},{"@type":"ListItem","position":4,"name":"barrel (Explosion)","item":"https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/barrel/"}]},{"@type":"SoftwareSourceCode","name":"barrel (Explosion)","description":"Barrel · Explosion · Toon / Realistic · Fire · Three.js WebGL preview","url":"https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/barrel/","license":"https://opensource.org/licenses/MIT","inLanguage":"en","keywords":"blast, blaze, bomb, boom, burning, detonation, explosion, fire, flame, heat, inferno, nuke, pyro","codeRepository":"https://github.com/tavlei/tavlei-fx","programmingLanguage":"TypeScript","image":"https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/barrel/toon.png","runtimePlatform":"three.js"}]}</script>
+<link rel="stylesheet" href="/tavlei-fx/catalog/catalog.css">
+<script defer type="module" src="/tavlei-fx/catalog/assets/detail.js"></script>
+</head><body data-lang="en" data-count="effects">
+<header><nav class="wrap nav">
+ <a class="brand" href="/tavlei-fx/catalog/en/"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 1L26 14L20 36L14 14ZM2 10L11 14L16 32L3 19ZM38 10L37 19L24 32L29 14Z"/></svg>Tavlei FX</a>
+ <a href="/tavlei-fx/catalog/en/effects/" class="nav-catalog">Library</a>
+ <a href="https://tavlei.github.io/tavlei-fx/" class="nav-across">Arena</a>
+ <a href="https://tavlei.github.io/tavlei-fx/preview/" class="nav-across">In review</a>
+ <div class="spacer"></div>
+ <select id="language" aria-label="Language"><option value="/tavlei-fx/catalog/en/effects/explosion/barrel/" selected>English</option><option value="/tavlei-fx/catalog/ru/effects/explosion/barrel/">Русский</option><option value="/tavlei-fx/catalog/zh/effects/explosion/barrel/">简体中文</option><option value="/tavlei-fx/catalog/ja/effects/explosion/barrel/">日本語</option></select>
+ <a class="github" aria-label="Star on GitHub" href="https://github.com/tavlei/tavlei-fx"><span aria-hidden="true">☆</span> <span class="star">Star on GitHub</span><span class="mini">GitHub</span></a>
+ </nav></header>
+<main class="wrap"><div class="crumb trail"><a href="/tavlei-fx/catalog/en/effects/">All effects</a> / <a href="/tavlei-fx/catalog/en/effects/explosion/">Explosion</a><span class="spacer"></span>
+ <a class="round" aria-label="Previous" href="/tavlei-fx/catalog/en/effects/explosion/airburst/">←</a><a class="round" aria-label="Next" href="/tavlei-fx/catalog/en/effects/explosion/cluster/">→</a></div>
+ <article class="study">
+ <div class="work">
+  <div id="stage"><img id="poster" alt="Barrel" src="/tavlei-fx/catalog/thumbs/explosion/barrel/toon.png" fetchpriority="high" width="320" height="320"><canvas aria-label="Drag to orbit" id="scene" hidden></canvas>
+   <div class="top" id="camera" hidden><button id="home-view" type="button" aria-label="Camera reset" title="Camera reset">⌖</button>
+    <button id="day" type="button" aria-pressed="false">Light background</button></div>
+   <span id="status" role="status" hidden></span><span id="hint">Drag to orbit</span>
+  </div>
+  <div id="playback" hidden><button id="play" type="button">Play</button><button id="restart" type="button" title="Replay" aria-label="Replay">↻</button>
+   <input type="range" id="clock" aria-label="Timeline" min="0" max="2.1" step=".001" value="0">
+   <output id="time" for="clock">0.00 s</output><select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+   <button id="hit" type="button" hidden>Hit</button>
+  </div>
+ </div>
+ <div class="copy">
+ <p class="kicker">Explosion <i>·</i> MIT</p><h1>Barrel</h1>
+ <div class="byline"><code>explosion/barrel</code><span id="duration">2.1 s</span></div>
+ 
+ <div class="switches">
+ <label><span>Style</span><select id="style"><option value="toon">Toon</option><option value="realistic">Realistic</option></select></label>
+ <label><span>Element</span><select id="element" disabled><option value="fire" selected>Fire</option></select></label>
+ </div>
+ <div class="cta"><button type="button" class="primary" id="zip">↓ &nbsp;Download ZIP</button>
+ <button type="button" class="text" id="share">Copy link</button></div>
+ <p class="small" id="help" role="status">Includes an offline player, editable project and the assets for this style.</p>
+ <div class="snippet"><div><h2>Use in three.js</h2><button id="copy" class="text" type="button">Copy call</button></div>
+ <pre><code id="snippet">fx.play('explosion/barrel:fire', { at: [0,0,0], style: 'toon' })</code></pre></div>
+ <textarea id="manual" readonly hidden aria-label="Copy call"></textarea>
+ <p class="small">Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.</p>
+ <nav class="out"><a href="https://github.com/tavlei/tavlei-fx#threejs">Setup guide</a><a id="source" href="https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/barrel/toon.fx.ts">Source</a><a href="/tavlei-fx/catalog/en/effects/explosion/barrel/index.md">Markdown</a></nav>
+ <details class="spec"><summary>Details</summary>
+ <dl><dt>Emitters</dt><dd id="count">15</dd>
+ <dt>Phases</dt><dd id="phases">anticipation → impact → hold → linger → dissipation</dd></dl><a id="fxir" href="https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/barrel/toon.fx.json">Original FXIR</a>
+ <p id="origins"></p></details>
+ </div></article>
+ <section class="more"><h2>More in this family</h2><div class="cards"><a class="card" href="/tavlei-fx/catalog/en/effects/explosion/large/" data-key="explosion/large Large Explosion blast blaze blunt bomb boom burning detonation explosion fire flame heat inferno kinetic metal nuke physical pierce pyro slash fire physical stylized_realistic realistic toon" data-role="explosion" data-palettes="[[&quot;stylized_realistic&quot;,[&quot;fire&quot;],[1.198,-0.156,-17.344]],[&quot;realistic&quot;,[&quot;fire&quot;],[1.235,0,-19.844]],[&quot;toon&quot;,[&quot;fire&quot;,&quot;neutral&quot;,&quot;physical&quot;],[1.792,0,-22.5]]]">
+  <div class="picture"><img alt="" style="transform:scale(1.198) translate(-0.156%,-17.344%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/explosion/large/stylized_realistic.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Large</strong><span>Explosion</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/en/effects/explosion/airburst/" data-key="explosion/airburst Airburst Explosion blast blaze blunt bomb boom burning detonation explosion fire flame heat inferno kinetic metal nuke physical pierce pyro slash fire physical toon realistic" data-role="explosion" data-palettes="[[&quot;toon&quot;,[&quot;fire&quot;,&quot;physical&quot;],[1.331,0,5.312]],[&quot;realistic&quot;,[&quot;fire&quot;,&quot;physical&quot;],[1.159,0.781,6.25]]]">
+  <div class="picture"><img alt="" style="transform:scale(1.331) translate(0%,5.312%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/explosion/airburst/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Airburst</strong><span>Explosion</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/en/effects/explosion/cluster/" data-key="explosion/cluster Cluster Explosion blast blaze blunt bomb boom burning detonation explosion fire flame heat inferno kinetic metal nuke physical pierce pyro slash fire physical toon realistic" data-role="explosion" data-palettes="[[&quot;toon&quot;,[&quot;fire&quot;,&quot;physical&quot;],[1.083,-1.25,-15.781]],[&quot;realistic&quot;,[&quot;fire&quot;,&quot;physical&quot;],[1.051,0,-17.656]]]">
+  <div class="picture"><img alt="" style="transform:scale(1.083) translate(-1.25%,-15.781%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/explosion/cluster/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Cluster</strong><span>Explosion</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/en/effects/explosion/delayed/" data-key="explosion/delayed Delayed Explosion arc blast blaze bomb boom burning detonation electric electro explosion fire flame heat inferno lightning nuke pyro shock spark storm thunder zap fire lightning toon realistic" data-role="explosion" data-palettes="[[&quot;toon&quot;,[&quot;fire&quot;,&quot;lightning&quot;],[2.15,-2.656,-8.594]],[&quot;realistic&quot;,[&quot;fire&quot;,&quot;lightning&quot;],[1.256,0.938,2.5]]]">
+  <div class="picture"><img alt="" style="transform:scale(2.15) translate(-2.656%,-8.594%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/explosion/delayed/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Delayed</strong><span>Explosion</span></div>
+ </a></div></section>
+ <script id="study" type="application/json">{"rows":[{"id":"explosion/barrel","slug":"explosion/barrel/toon","role":"explosion","variant":"barrel","style":"toon","brief":"","elements":["fire"],"element":"fire","source":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/barrel/toon.fx.ts","definition":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/barrel/toon.fx.json","duration":2.1,"lifecycle":"one_shot","count":15,"phases":["anticipation","impact","hold","linger","dissipation"],"files":[],"crop":[1.422,0,-17.656],"frame":0.4375,"single":true,"from":[0,0,0],"to":[0,0,0],"fov":40,"camera":{"position":[0,4.45,4.93],"lookAt":[0,1,0]}},{"id":"explosion/barrel","slug":"explosion/barrel/realistic","role":"explosion","variant":"barrel","style":"realistic","brief":"","elements":["fire"],"element":"fire","source":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/barrel/realistic.fx.ts","definition":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/barrel/realistic.fx.json","duration":3.6,"lifecycle":"one_shot","count":17,"phases":["anticipation","impact","hold","linger","dissipation"],"files":["textures/flipbooks/k6lite/smoke_puff_s21.png","textures/flipbooks/k6lite/smoke_puff_s22.png","textures/flipbooks/k6lite/fire_explosion_s13.png"],"crop":[1.126,1.563,-14.844],"frame":0.75,"single":true,"from":[0,0,0],"to":[0,0,0],"fov":40,"camera":{"position":[0,1.5,6],"lookAt":[0,1,0]}}],"t":{"title":"3D game effects","claim":"Choose a spell, play it in 3D and download a working three.js project.","arena":"Arena","review":"In review","collection":"Library","github":"Star on GitHub","browse":"Browse all effects","guide":"Setup guide","source":"Source","download":"Download ZIP","starter":"Includes an offline player, editable project and the assets for this style.","zipReady":"Extract the ZIP and open Play.html.","working":"Preparing ZIP…","retry":"Check your connection and try again.","search":"Search by name, element or effect ID","choose":"All roles","allElements":"All elements","allStyles":"All styles","clear":"Clear filters","none":"No effects match these filters.","back":"All effects","next":"Next","prev":"Previous","replay":"Replay","pause":"Pause","play":"Play","hit":"Hit","light":"Light background","dark":"Dark background","orbit":"Drag to orbit","offline":"Static preview. WebGL 2 is required for live playback.","code":"Use in three.js","copy":"Copy call","copied":"Copied","copyLink":"Copy link","speed":"Playback speed","style":"Style","element":"Element","timeline":"Timeline","duration":"Duration","details":"Details","emitters":"Emitters","phase":"Phases","related":"More in this family","setup":"Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.","filename":"Original FXIR","license":"MIT code · Asset credits in each download","full":"Full catalog","render":"Open interactive preview","agent":"For agents","playing":"Loading the effect…","tags":"Browse by role or element","provenance":"Asset provenance","total":"effects","language":"Language","show":"View","previews":"Three.js WebGL preview","view":"Camera reset"}}</script></main>
+<footer class="wrap"><div><strong>Tavlei FX</strong><span>MIT code · Asset credits in each download</span></div>
+ <nav><a href="/tavlei-fx/catalog/en/effects/">Full catalog</a><a href="https://tavlei.github.io/tavlei-fx/">Arena</a><a href="https://tavlei.github.io/tavlei-fx/preview/">In review</a>
+ <a href="/tavlei-fx/catalog/llms.txt">For agents</a><a href="https://github.com/tavlei/tavlei-fx">GitHub</a></nav><nav><a href="/tavlei-fx/catalog/en/effects/explosion/barrel/">English</a><a href="/tavlei-fx/catalog/ru/effects/explosion/barrel/">Русский</a><a href="/tavlei-fx/catalog/zh/effects/explosion/barrel/">简体中文</a><a href="/tavlei-fx/catalog/ja/effects/explosion/barrel/">日本語</a></nav></footer>
+</body></html>

@@ -1,0 +1,39 @@
+# Power core · Environment loop | Tavlei FX
+
+Power core · Environment loop · Toon · Fire · Lightning · Просмотр в WebGL на three.js
+
+[Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/environment_loop/power_core/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  environment_loop/power_core
+
+Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+
+## Toon
+
+fire, lightning
+
+```js
+const handle = fx.loop('environment_loop/power_core:lightning', [0,1,0], { style: 'toon' })
+```
+
+`handle.stop()`
+
+[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/power_core/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/power_core/toon.fx.json)
+
+Длительность  2.4 s
+Фазы  loop
+
+### Происхождение ресурсов
+
+- [textures/toon/bolt_b_out.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_out.png.provenance.json)
+- [textures/toon/bolt_b_body.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_body.png.provenance.json)
+- [textures/toon/bolt_b_core.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_core.png.provenance.json)
+
+## Похожие эффекты
+
+- [environment_loop/broken_wire · Environment loop](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/environment_loop/broken_wire/index.md)
+- [environment_loop/sparks · Environment loop](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/environment_loop/sparks/index.md)
+- [environment_loop/campfire · Environment loop](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/environment_loop/campfire/index.md)
+- [environment_loop/brazier · Environment loop](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/environment_loop/brazier/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

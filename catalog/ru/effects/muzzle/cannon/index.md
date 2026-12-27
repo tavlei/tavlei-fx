@@ -1,0 +1,44 @@
+# Cannon · Muzzle flash | Tavlei FX
+
+Cannon · Muzzle flash · Toon / Realistic · Fire · Physical · Просмотр в WebGL на three.js
+
+[Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/muzzle/cannon/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  muzzle/cannon
+
+Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+
+## Toon
+
+fire, physical
+
+```js
+fx.play('muzzle/cannon:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/cannon/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/cannon/toon.fx.json)
+
+Длительность  0.6 s
+Фазы  impact → dissipation
+
+## Realistic
+
+fire, physical
+
+```js
+fx.play('muzzle/cannon:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })
+```
+
+[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/cannon/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/cannon/realistic.fx.json)
+
+Длительность  2 s
+Фазы  impact → dissipation
+
+## Похожие эффекты
+
+- [muzzle/laser · Muzzle flash](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/muzzle/laser/index.md)
+- [muzzle/magic · Muzzle flash](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/muzzle/magic/index.md)
+- [muzzle/musket · Muzzle flash](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/muzzle/musket/index.md)
+- [muzzle/rocket · Muzzle flash](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/muzzle/rocket/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

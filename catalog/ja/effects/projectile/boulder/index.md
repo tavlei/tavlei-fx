@@ -1,0 +1,35 @@
+# Boulder · Projectile | Tavlei FX
+
+Boulder · Projectile · Toon · Earth · three.js WebGL プレビュー
+
+[プレビューを開く](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/boulder/) · [導入ガイド](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  projectile/boulder
+
+設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+
+## Toon
+
+earth
+
+```js
+fx.play('projectile/boulder:earth', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/boulder/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/boulder/toon.fx.json)
+
+長さ  1.35 s
+フェーズ  anticipation → travel → impact → linger
+
+### 素材の出典
+
+- [textures/procedural/rock_chips.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json)
+
+## 関連エフェクト
+
+- [projectile/orb · Projectile](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/orb/index.md)
+- [projectile/arrow · Projectile](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/arrow/index.md)
+- [projectile/bolt · Projectile](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/bolt/index.md)
+- [projectile/boomerang · Projectile](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/boomerang/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

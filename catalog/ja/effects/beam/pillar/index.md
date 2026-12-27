@@ -1,0 +1,48 @@
+# Pillar · Beam / laser | Tavlei FX
+
+Pillar · Beam / laser · Toon / Realistic · Fire · Holy · three.js WebGL プレビュー
+
+[プレビューを開く](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/beam/pillar/) · [導入ガイド](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  beam/pillar
+
+設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+
+## Toon
+
+holy, neutral
+
+```js
+fx.play('beam/pillar:holy', { at: [0,0,0], style: 'toon' })
+```
+
+[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/pillar/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/pillar/toon.fx.json)
+
+長さ  2 s
+フェーズ  anticipation → impact → hold → dissipation
+
+### 素材の出典
+
+- [textures/toon/pillar_solid.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/pillar_solid.png.provenance.json)
+
+## Realistic
+
+fire
+
+```js
+fx.play('beam/pillar:fire', { at: [0,0,0], style: 'realistic' })
+```
+
+[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/pillar/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/pillar/realistic.fx.json)
+
+長さ  4.4 s
+フェーズ  anticipation → release → hold → dissipation → linger
+
+## 関連エフェクト
+
+- [beam/ray · Beam / laser](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/beam/ray/index.md)
+- [beam/cutting · Beam / laser](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/beam/cutting/index.md)
+- [beam/drain · Beam / laser](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/beam/drain/index.md)
+- [beam/heal · Beam / laser](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/beam/heal/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

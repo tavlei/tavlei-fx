@@ -1,0 +1,33 @@
+# Haze · Weather | Tavlei FX
+
+Haze · Weather · Toon · Neutral · three.js WebGL プレビュー
+
+[プレビューを開く](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/weather/haze/) · [導入ガイド](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  weather/haze
+
+設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+
+## Toon
+
+neutral
+
+```js
+const handle = fx.loop('weather/haze:neutral', [0,1,0], { style: 'toon' })
+```
+
+`handle.stop()`
+
+[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weather/haze/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weather/haze/toon.fx.json)
+
+長さ  24.5 s
+フェーズ  intro → loop → outro
+
+## 関連エフェクト
+
+- [weather/fog · Weather](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/weather/fog/index.md)
+- [weather/shooting_stars · Weather](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/weather/shooting_stars/index.md)
+- [weather/ash · Weather](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/weather/ash/index.md)
+- [weather/aurora · Weather](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/weather/aurora/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

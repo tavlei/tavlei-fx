@@ -1,0 +1,52 @@
+# Summon · Magic circle / rune | Tavlei FX
+
+Summon · Magic circle / rune · Toon / Stylized realistic · Arcane · Tech · three.js WebGL プレビュー
+
+[プレビューを開く](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/magic_circle/summon/) · [導入ガイド](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  magic_circle/summon
+
+設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+
+## Toon
+
+arcane
+
+```js
+const handle = fx.loop('magic_circle/summon:arcane', [0,1,0], { style: 'toon' })
+```
+
+`handle.stop()`
+
+[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/summon/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/summon/toon.fx.json)
+
+長さ  2.35 s
+フェーズ  intro → loop → outro
+
+## Stylized realistic
+
+tech
+
+```js
+const handle = fx.loop('magic_circle/summon:tech', [0,1,0], { style: 'stylized_realistic' })
+```
+
+`handle.stop()`
+
+[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/summon/stylized_realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/summon/stylized_realistic.fx.json)
+
+長さ  5.4 s
+フェーズ  intro → loop → outro
+
+### 素材の出典
+
+- [textures/flipbooks/k6lite/toon_magic_s703.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/toon_magic_s703.png.provenance.json)
+
+## 関連エフェクト
+
+- [magic_circle/ground · Magic circle / rune](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/magic_circle/ground/index.md)
+- [magic_circle/sigil · Magic circle / rune](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/magic_circle/sigil/index.md)
+- [magic_circle/vertical · Magic circle / rune](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/magic_circle/vertical/index.md)
+- [magic_circle/ritual · Magic circle / rune](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/magic_circle/ritual/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

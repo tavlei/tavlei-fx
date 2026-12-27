@@ -1,0 +1,38 @@
+{
+  "asset": "magic_trail_r5_s704.png",
+  "kind": "flipbook atlas from AI video",
+  "generator": {
+    "model": "kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers",
+    "revision": "4c487e8b4aeeb9059e5a77905aa2ddb59ec28f81",
+    "model_licence": "MIT",
+    "pipeline": "diffusers Kandinsky6TI2VAPipeline",
+    "prompt": "Photorealistic glowing magical energy effect: a glowing blue-white magic bolt flying from left to right through the middle of the frame, leaving a trail of separate fading sparks and a thin streak. Seen from far away, the whole effect stays inside the middle third of a large empty frame, with wide black margins on all four sides. The bolt crosses the frame steadily, the trail of sparks stretches behind it and fades, a new bolt follows the same path. The motion repeats steadily at constant size, the last second looks like the first. Bright small head, thin tapering trail, tiny sparks with dark gaps. One continuous locked-off shot, the camera does not move. The background is pure black, a featureless void.",
+    "seed": 704,
+    "steps": 10,
+    "guidance": 1.0,
+    "resolution": [
+      576,
+      320
+    ],
+    "num_frames": 65,
+    "hardware": "RTX 4090 24 GB, WSL2 Ubuntu 24.04"
+  },
+  "post": "tools/textures/video/clip_to_flipbook.py C:/tavlei-gen/clips/kandinsky6-lite/magic_projectile_trail_loop_r5g1_s704.mp4 --out C:/tavlei-gen/atlases/v5/k6lite/magic_projectile_trail_loop_r5g1_s704 --meta C:/tavlei-gen/raw/k6_r5/magic_projectile_trail_loop_r5g1_s704/meta.json --name kandinsky6-lite_magic_projectile_trail_loop_r5g1_s704 --key soft --black 0.09 --knee 0.3 --shade 0.3 --border-fade 0.4 --follow 1.0 --start 2 --end 55 --loop --crossfade 8",
+  "output_licence": "CC0-1.0",
+  "ai_generated": true,
+  "date": "2026-12-05",
+  "derived_from": {
+    "file": "magic_projectile_trail_loop_r5g1_s704.png",
+    "sha256": "ed869d2a8dedd4c983ad468c5d21d13e1341e2df069e4b45d4ffc3a0af8335fd"
+  },
+  "library_post": "tools/textures/video/atlas_to_library.py magic_projectile_trail_loop_r5g1_s704.png textures/flipbooks/k6lite/magic_trail_r5_s704.png --cols 8 --rows 8 --cell 128 --rgb-bits 6",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "fps": 28.981,
+    "loop": true,
+    "alpha": "straight"
+  }
+}

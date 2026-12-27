@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="/tavlei-fx/catalog/"><title>Homing swarm · Projectile | Tavlei FX</title><meta name="theme-color" content="#111116">
+<meta name="description" content="Homing swarm · Projectile · Toon / Realistic · Arcane · Fire · three.js WebGL プレビュー">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/tavlei-fx/catalog/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/homing_swarm/"><link rel="alternate" type="text/markdown" href="https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/homing_swarm/index.md">
+<link rel="alternate" hreflang="en" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/homing_swarm/">
+<link rel="alternate" hreflang="ru" href="https://tavlei.github.io/tavlei-fx/catalog/ru/effects/projectile/homing_swarm/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tavlei.github.io/tavlei-fx/catalog/zh/effects/projectile/homing_swarm/">
+<link rel="alternate" hreflang="ja" href="https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/homing_swarm/">
+<link rel="alternate" hreflang="x-default" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/homing_swarm/">
+<meta property="og:title" content="Homing swarm · Projectile | Tavlei FX"><meta property="og:type" content="website">
+<meta property="og:description" content="Homing swarm · Projectile · Toon / Realistic · Arcane · Fire · three.js WebGL プレビュー"><meta property="og:url" content="https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/homing_swarm/">
+<meta property="og:image" content="https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/homing_swarm/toon.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://tavlei.github.io/tavlei-fx/catalog/ja/"},{"@type":"ListItem","position":2,"name":"すべてのエフェクト","item":"https://tavlei.github.io/tavlei-fx/catalog/ja/effects/"},{"@type":"ListItem","position":3,"name":"Projectile","item":"https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/"},{"@type":"ListItem","position":4,"name":"homing swarm (Projectile)","item":"https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/homing_swarm/"}]},{"@type":"SoftwareSourceCode","name":"homing swarm (Projectile)","description":"Homing swarm · Projectile · Toon / Realistic · Arcane · Fire · three.js WebGL プレビュー","url":"https://tavlei.github.io/tavlei-fx/catalog/ja/effects/projectile/homing_swarm/","license":"https://opensource.org/licenses/MIT","inLanguage":"ja","keywords":"バレット, ファイアボール, 弾, 弾丸, 火, 炎, 飛び道具, 魔法の矢, 魔法エフェクト","codeRepository":"https://github.com/tavlei/tavlei-fx","programmingLanguage":"TypeScript","image":"https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/homing_swarm/toon.png","runtimePlatform":"three.js"}]}</script>
+<link rel="stylesheet" href="/tavlei-fx/catalog/catalog.css">
+<script defer type="module" src="/tavlei-fx/catalog/assets/detail.js"></script>
+</head><body data-lang="ja" data-count="件">
+<header><nav class="wrap nav">
+ <a class="brand" href="/tavlei-fx/catalog/ja/"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 1L26 14L20 36L14 14ZM2 10L11 14L16 32L3 19ZM38 10L37 19L24 32L29 14Z"/></svg>Tavlei FX</a>
+ <a href="/tavlei-fx/catalog/ja/effects/" class="nav-catalog">ライブラリ</a>
+ <a href="https://tavlei.github.io/tavlei-fx/" class="nav-across">アリーナ</a>
+ <a href="https://tavlei.github.io/tavlei-fx/preview/" class="nav-across">審査中</a>
+ <div class="spacer"></div>
+ <select id="language" aria-label="言語"><option value="/tavlei-fx/catalog/en/effects/projectile/homing_swarm/">English</option><option value="/tavlei-fx/catalog/ru/effects/projectile/homing_swarm/">Русский</option><option value="/tavlei-fx/catalog/zh/effects/projectile/homing_swarm/">简体中文</option><option value="/tavlei-fx/catalog/ja/effects/projectile/homing_swarm/" selected>日本語</option></select>
+ <a class="github" aria-label="GitHub でスター" href="https://github.com/tavlei/tavlei-fx"><span aria-hidden="true">☆</span> <span class="star">GitHub でスター</span><span class="mini">GitHub</span></a>
+ </nav></header>
+<main class="wrap"><div class="crumb trail"><a href="/tavlei-fx/catalog/ja/effects/">すべてのエフェクト</a> / <a href="/tavlei-fx/catalog/ja/effects/projectile/">Projectile</a><span class="spacer"></span>
+ <a class="round" aria-label="前へ" href="/tavlei-fx/catalog/ja/effects/projectile/grenade/">←</a><a class="round" aria-label="次へ" href="/tavlei-fx/catalog/ja/effects/projectile/lance/">→</a></div>
+ <article class="study">
+ <div class="work">
+  <div id="stage"><img id="poster" alt="Homing swarm" src="/tavlei-fx/catalog/thumbs/projectile/homing_swarm/toon.png" fetchpriority="high" width="320" height="320"><canvas aria-label="ドラッグで回転" id="scene" hidden></canvas>
+   <div class="top" id="camera" hidden><button id="home-view" type="button" aria-label="視点をリセット" title="視点をリセット">⌖</button>
+    <button id="day" type="button" aria-pressed="false">明るい背景</button></div>
+   <span id="status" role="status" hidden></span><span id="hint">ドラッグで回転</span>
+  </div>
+  <div id="playback" hidden><button id="play" type="button">再生</button><button id="restart" type="button" title="リプレイ" aria-label="リプレイ">↻</button>
+   <input type="range" id="clock" aria-label="タイムライン" min="0" max="1.25" step=".001" value="0">
+   <output id="time" for="clock">0.00 s</output><select id="rate" aria-label="再生速度"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+   <button id="hit" type="button" hidden>ヒット</button>
+  </div>
+ </div>
+ <div class="copy">
+ <p class="kicker">Projectile <i>·</i> MIT</p><h1>Homing swarm</h1>
+ <div class="byline"><code>projectile/homing_swarm</code><span id="duration">1.25 s</span></div>
+ 
+ <div class="switches">
+ <label><span>スタイル</span><select id="style"><option value="toon">Toon</option><option value="realistic">Realistic</option></select></label>
+ <label><span>属性</span><select id="element"><option value="arcane">Arcane</option><option value="fire" selected>Fire</option></select></label>
+ </div>
+ <div class="cta"><button type="button" class="primary" id="zip">↓ &nbsp;ZIP をダウンロード</button>
+ <button type="button" class="text" id="share">リンクをコピー</button></div>
+ <p class="small" id="help" role="status">オフラインプレイヤー、編集可能なプロジェクト、選択したスタイルの素材を含みます。</p>
+ <div class="snippet"><div><h2>three.js で使う</h2><button id="copy" class="text" type="button">コードをコピー</button></div>
+ <pre><code id="snippet">fx.play('projectile/homing_swarm:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })</code></pre></div>
+ <textarea id="manual" readonly hidden aria-label="コードをコピー"></textarea>
+ <p class="small">設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。</p>
+ <nav class="out"><a href="https://github.com/tavlei/tavlei-fx#threejs">導入ガイド</a><a id="source" href="https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/toon.fx.ts">ソース</a><a href="/tavlei-fx/catalog/ja/effects/projectile/homing_swarm/index.md">Markdown</a></nav>
+ <details class="spec"><summary>詳細</summary>
+ <dl><dt>エミッター</dt><dd id="count">45</dd>
+ <dt>フェーズ</dt><dd id="phases">anticipation → travel → impact → linger</dd></dl><a id="fxir" href="https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/toon.fx.json">FXIR ファイル</a>
+ <p id="origins"></p></details>
+ </div></article>
+ <section class="more"><h2>関連エフェクト</h2><div class="cards"><a class="card" href="/tavlei-fx/catalog/ja/effects/projectile/orb/" data-key="projectile/orb Orb Projectile バレット ファイアボール 弾 弾丸 氷 火 炎 落雷 雷 電撃 飛び道具 魔法の矢 fire ice lightning toon realistic" data-role="projectile" data-palettes="[[&quot;toon&quot;,[&quot;fire&quot;,&quot;ice&quot;],[2.35,-13.125,3.75]],[&quot;realistic&quot;,[&quot;lightning&quot;],[1.31,-16.406,-10.469]]]">
+  <div class="picture"><img alt="" style="transform:scale(2.35) translate(-13.125%,3.75%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/projectile/orb/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Orb</strong><span>Projectile</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/ja/effects/projectile/arrow/" data-key="projectile/arrow Arrow Projectile バレット ファイアボール 弾 弾丸 氷 火 炎 飛び道具 魔法の矢 fire ice physical toon realistic" data-role="projectile" data-palettes="[[&quot;toon&quot;,[&quot;fire&quot;,&quot;ice&quot;,&quot;neutral&quot;,&quot;physical&quot;],[2.35,-21.406,1.563]],[&quot;realistic&quot;,[&quot;fire&quot;,&quot;ice&quot;,&quot;physical&quot;],[1.707,-1.406,0.938]]]">
+  <div class="picture"><img alt="" style="transform:scale(2.35) translate(-21.406%,1.563%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/projectile/arrow/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Arrow</strong><span>Projectile</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/ja/effects/projectile/bouncing/" data-key="projectile/bouncing Bouncing Projectile バレット ファイアボール 光 弾 弾丸 毒 水 水しぶき 氷 火 炎 落雷 雷 電撃 飛び道具 魔法の矢 魔法エフェクト arcane dark fire holy ice lightning poison water toon realistic" data-role="projectile" data-palettes="[[&quot;toon&quot;,[&quot;arcane&quot;,&quot;dark&quot;,&quot;fire&quot;,&quot;holy&quot;,&quot;ice&quot;,&quot;lightning&quot;,&quot;poison&quot;,&quot;water&quot;],[2.35,-18.75,0]],[&quot;realistic&quot;,[&quot;fire&quot;,&quot;ice&quot;,&quot;lightning&quot;,&quot;poison&quot;,&quot;water&quot;],[2.35,-17.031,-18.75]]]">
+  <div class="picture"><img alt="" style="transform:scale(2.35) translate(-18.75%,0%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/projectile/bouncing/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Bouncing</strong><span>Projectile</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/ja/effects/projectile/cannonball/" data-key="projectile/cannonball Cannonball Projectile バレット ファイアボール 弾 弾丸 火 炎 飛び道具 魔法の矢 fire physical toon realistic" data-role="projectile" data-palettes="[[&quot;toon&quot;,[&quot;fire&quot;,&quot;physical&quot;],[2.35,-18.594,1.406]],[&quot;realistic&quot;,[&quot;fire&quot;,&quot;physical&quot;],[1.214,0.625,2.5]]]">
+  <div class="picture"><img alt="" style="transform:scale(2.35) translate(-18.594%,1.406%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/projectile/cannonball/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Cannonball</strong><span>Projectile</span></div>
+ </a></div></section>
+ <script id="study" type="application/json">{"rows":[{"id":"projectile/homing_swarm","slug":"projectile/homing_swarm/toon","role":"projectile","variant":"homing_swarm","style":"toon","brief":"several small darts that curve and weave toward the target, each with a short trail","elements":["arcane","fire"],"element":"fire","source":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/toon.fx.ts","definition":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/toon.fx.json","duration":1.25,"lifecycle":"one_shot","count":45,"phases":["anticipation","travel","impact","linger"],"files":[],"crop":[2.35,-22.813,0],"frame":0.78125,"single":false,"from":[-1,1,0],"to":[1,1,0],"fov":40,"camera":{"position":[0,1.5,6],"lookAt":[0,1,0]}},{"id":"projectile/homing_swarm","slug":"projectile/homing_swarm/realistic","role":"projectile","variant":"homing_swarm","style":"realistic","brief":"several small darts that curve and weave toward the target, each with a short trail","elements":["fire"],"element":"fire","source":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/realistic.fx.ts","definition":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/realistic.fx.json","duration":2.4,"lifecycle":"one_shot","count":83,"phases":["anticipation","travel","impact","linger"],"files":["textures/procedural/fireball_burst.png","textures/procedural/rock_chips.png"],"crop":[1.422,-3.438,0.156],"frame":0.8999999999999999,"single":false,"from":[-1,1,0],"to":[1,1,0],"fov":40,"camera":{"position":[0,1.5,6],"lookAt":[0,1,0]}}],"t":{"title":"ゲーム用 3D エフェクト","claim":"3D で動きを確認して、実行できる three.js プロジェクトをダウンロードできます。","arena":"アリーナ","review":"審査中","collection":"ライブラリ","github":"GitHub でスター","browse":"すべてのエフェクト","guide":"導入ガイド","source":"ソース","download":"ZIP をダウンロード","starter":"オフラインプレイヤー、編集可能なプロジェクト、選択したスタイルの素材を含みます。","zipReady":"解凍して Play.html を開いてください。","working":"準備中…","retry":"接続を確認し、もう一度お試しください。","search":"名前・属性・エフェクト ID を検索","choose":"すべての役割","allElements":"すべての属性","allStyles":"すべてのスタイル","clear":"リセット","none":"条件に一致するものはありません。","back":"すべてのエフェクト","next":"次へ","prev":"前へ","replay":"リプレイ","pause":"一時停止","play":"再生","hit":"ヒット","light":"明るい背景","dark":"暗い背景","orbit":"ドラッグで回転","offline":"ライブ表示には WebGL 2 が必要です。静止画を表示中です。","code":"three.js で使う","copy":"コードをコピー","copied":"コピー済み","copyLink":"リンクをコピー","speed":"再生速度","style":"スタイル","element":"属性","timeline":"タイムライン","duration":"長さ","details":"詳細","emitters":"エミッター","phase":"フェーズ","related":"関連エフェクト","setup":"設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。","filename":"FXIR ファイル","license":"MIT ライセンス · 素材の出典は各 ZIP に収録","full":"全カタログ","render":"プレビューを開く","agent":"エージェント向け","playing":"読み込み中…","tags":"役割と属性から探す","provenance":"素材の出典","total":"件","language":"言語","show":"開く","previews":"three.js WebGL プレビュー","view":"視点をリセット"}}</script></main>
+<footer class="wrap"><div><strong>Tavlei FX</strong><span>MIT ライセンス · 素材の出典は各 ZIP に収録</span></div>
+ <nav><a href="/tavlei-fx/catalog/ja/effects/">全カタログ</a><a href="https://tavlei.github.io/tavlei-fx/">アリーナ</a><a href="https://tavlei.github.io/tavlei-fx/preview/">審査中</a>
+ <a href="/tavlei-fx/catalog/llms.txt">エージェント向け</a><a href="https://github.com/tavlei/tavlei-fx">GitHub</a></nav><nav><a href="/tavlei-fx/catalog/en/effects/projectile/homing_swarm/">English</a><a href="/tavlei-fx/catalog/ru/effects/projectile/homing_swarm/">Русский</a><a href="/tavlei-fx/catalog/zh/effects/projectile/homing_swarm/">简体中文</a><a href="/tavlei-fx/catalog/ja/effects/projectile/homing_swarm/">日本語</a></nav></footer>
+</body></html>

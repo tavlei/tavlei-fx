@@ -1,0 +1,20 @@
+{
+  "asset": "leaf_tumble_a.png",
+  "kind": "procedural flipbook (code-drawn tumbling leaf, grey values, tinted by the emitter)",
+  "generator": {
+    "script": "tools/textures/procedural/leaf_tumble.py",
+    "tool": "Python + Pillow, deterministic, no inputs"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-07",
+  "flipbook": {
+    "cols": 8,
+    "rows": 8,
+    "frames": 64,
+    "cell": 128,
+    "loop": true,
+    "alpha": "straight"
+  },
+  "sha256": "ecbaf7bf162d50f5e96cdab6db929c3aeaae7350509acce836e270deb797cd50"
+}

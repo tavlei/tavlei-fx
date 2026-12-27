@@ -1,0 +1,52 @@
+# Deflect · Shield / barrier | Tavlei FX
+
+Deflect · Shield / barrier · Toon / Realistic · Lightning · Physical · Three.js WebGL preview
+
+[Open interactive preview](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/deflect/) · [Setup guide](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  shield/deflect
+
+Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+
+## Toon
+
+lightning, physical
+
+```js
+fx.play('shield/deflect:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/deflect/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/deflect/toon.fx.json)
+
+Duration  0.9 s
+Phases  anticipation → impact → dissipation
+
+## Realistic
+
+lightning, neutral, physical
+
+```js
+fx.play('shield/deflect:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })
+```
+
+[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/deflect/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/deflect/realistic.fx.json)
+
+Duration  1.8 s
+Phases  anticipation → impact → dissipation
+
+### Asset provenance
+
+- [textures/procedural/smoke_plume.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json)
+- [textures/procedural/rock_chips.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json)
+- [textures/toon/solid.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/solid.png.provenance.json)
+- [textures/procedural/contact_burst.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/contact_burst.png.provenance.json)
+- [textures/procedural/storm_bolt.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png.provenance.json)
+
+## More in this family
+
+- [shield/dome · Shield / barrier](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/dome/index.md)
+- [shield/absorb · Shield / barrier](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/absorb/index.md)
+- [shield/break · Shield / barrier](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/break/index.md)
+- [shield/bubble · Shield / barrier](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/bubble/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

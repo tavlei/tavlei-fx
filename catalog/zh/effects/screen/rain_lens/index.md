@@ -1,0 +1,33 @@
+# Rain lens · Screen effect | Tavlei FX
+
+Rain lens · Screen effect · Toon · Water · three.js WebGL 预览
+
+[打开交互预览](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/screen/rain_lens/) · [安装指南](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  screen/rain_lens
+
+请先配置 fx 实例。每帧调用一次 fx.update(dt)，时间单位为秒。
+
+## Toon
+
+water
+
+```js
+const handle = fx.loop('screen/rain_lens:water', [0,1,0], { style: 'toon' })
+```
+
+`handle.stop()`
+
+[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/rain_lens/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/rain_lens/toon.fx.json)
+
+时长  5.1 s
+阶段  loop → outro
+
+## 同类特效
+
+- [screen/ink_splat · Screen effect](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/screen/ink_splat/index.md)
+- [screen/cracks · Screen effect](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/screen/cracks/index.md)
+- [screen/dizzy · Screen effect](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/screen/dizzy/index.md)
+- [screen/flash · Screen effect](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/screen/flash/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

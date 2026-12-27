@@ -1,0 +1,39 @@
+# Evolve · Level up | Tavlei FX
+
+Evolve · Level up · Toon · Lightning · Nature · Three.js WebGL preview
+
+[Open interactive preview](https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/evolve/) · [Setup guide](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  level_up/evolve
+
+Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+
+## Toon
+
+lightning, nature
+
+```js
+fx.play('level_up/evolve:lightning', { at: [0,0,0], style: 'toon' })
+```
+
+[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/level_up/evolve/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/level_up/evolve/toon.fx.json)
+
+Duration  2.4 s
+Phases  anticipation → impact → linger
+
+### Asset provenance
+
+- [textures/toon/leaf.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png.provenance.json)
+- [textures/toon/bolt_a_out.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_out.png.provenance.json)
+- [textures/toon/bolt_a_body.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_body.png.provenance.json)
+- [textures/toon/bolt_a_core.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_core.png.provenance.json)
+- [textures/toon/shard_a_out.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_a_out.png.provenance.json)
+
+## More in this family
+
+- [level_up/pillar · Level up](https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/pillar/index.md)
+- [level_up/ring · Level up](https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/ring/index.md)
+- [level_up/skill_unlock · Level up](https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/skill_unlock/index.md)
+- [level_up/stat_up · Level up](https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/stat_up/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

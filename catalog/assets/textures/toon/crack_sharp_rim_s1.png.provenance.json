@@ -1,0 +1,11 @@
+{
+  "asset": "crack_sharp_rim_s1.png",
+  "made_by": "tavlei-fx",
+  "licence": "CC0-1.0",
+  "tool": "Python 3 (zlib, struct)",
+  "generator": "procedural script (no AI model)",
+  "script": "tools/textures/crack.py",
+  "args": ["--seed", "11", "--size", "512", "--sharp"],
+  "seed": 11,
+  "created": "2026-12-07T00:00:00+0300"
+}

@@ -38,7 +38,8 @@ export async function mount(fx, embedded) {
   const { from, to } = placementFor(fx, rig);
   const element = ui('element');
   for (const name of Object.keys(fx.elements)) element.add(new Option(human(name), name));
-  element.value = fx.defaultElement;
+  const preferred = document.documentElement.dataset.element;
+  element.value = preferred && Object.hasOwn(fx.elements, preferred) ? preferred : fx.defaultElement;
   element.hidden = element.length < 2;
   ui('hit').hidden = fx.taxonomy.lifecycle !== 'compound';
   const create = () => {

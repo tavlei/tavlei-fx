@@ -1,0 +1,65 @@
+# Splash · Liquid splash | Tavlei FX
+
+Splash · Liquid splash · Toon / Realistic / Stylized realistic · Blood · Poison · Water · Three.js WebGL preview
+
+[Open interactive preview](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splash/) · [Setup guide](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  splash/splash
+
+Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+
+## Toon
+
+blood, poison, water
+
+```js
+fx.play('splash/splash:water', { at: [0,0,0], style: 'toon' })
+```
+
+[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splash/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splash/toon.fx.json)
+
+Duration  1.3 s
+Phases  impact → dissipation
+
+## Realistic
+
+water
+
+```js
+fx.play('splash/splash:water', { at: [0,0,0], style: 'realistic' })
+```
+
+[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splash/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splash/realistic.fx.json)
+
+Duration  1.8 s
+Phases  impact → hold → linger → dissipation
+
+### Asset provenance
+
+- [textures/flipbooks/k6lite/water_splash_s404.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/water_splash_s404.png.provenance.json)
+
+## Stylized realistic
+
+water
+
+```js
+fx.play('splash/splash:water', { at: [0,0,0], style: 'stylized_realistic' })
+```
+
+[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splash/stylized_realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splash/stylized_realistic.fx.json)
+
+Duration  1.5 s
+Phases  impact → hold → linger → dissipation
+
+### Asset provenance
+
+- [textures/flipbooks/k6lite/toon_water_splash_s713.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/toon_water_splash_s713.png.provenance.json)
+
+## More in this family
+
+- [splash/dive · Liquid splash](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/dive/index.md)
+- [splash/drip · Liquid splash](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/drip/index.md)
+- [splash/foam_crash · Liquid splash](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/foam_crash/index.md)
+- [splash/paint · Liquid splash](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/paint/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

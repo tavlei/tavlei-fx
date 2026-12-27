@@ -1,0 +1,31 @@
+# Dash · Dash / blink trail | Tavlei FX
+
+Dash · Dash / blink trail · Toon · Fire · Lightning · Neutral · Wind · Three.js WebGL preview
+
+[Open interactive preview](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/dash/) · [Setup guide](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  dash/dash
+
+Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+
+## Toon
+
+fire, lightning, neutral, wind
+
+```js
+fx.play('dash/dash:wind', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/dash/dash/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/dash/dash/toon.fx.json)
+
+Duration  1 s
+Phases  anticipation → travel → impact → dissipation
+
+## More in this family
+
+- [dash/air_dash · Dash / blink trail](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/air_dash/index.md)
+- [dash/leap · Dash / blink trail](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/leap/index.md)
+- [dash/speed_lines · Dash / blink trail](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/speed_lines/index.md)
+- [dash/zigzag · Dash / blink trail](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/zigzag/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

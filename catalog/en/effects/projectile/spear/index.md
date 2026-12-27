@@ -1,0 +1,51 @@
+# Spear · Projectile | Tavlei FX
+
+Spear · Projectile · Toon / Realistic · Lightning · Physical · Three.js WebGL preview
+
+[Open interactive preview](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spear/) · [Setup guide](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  projectile/spear
+
+Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+
+## Toon
+
+lightning, physical
+
+```js
+fx.play('projectile/spear:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/spear/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/spear/toon.fx.json)
+
+Duration  1 s
+Phases  anticipation → travel → impact → linger
+
+## Realistic
+
+lightning, physical
+
+```js
+fx.play('projectile/spear:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })
+```
+
+[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/spear/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/spear/realistic.fx.json)
+
+Duration  2.4 s
+Phases  anticipation → travel → impact → linger
+
+### Asset provenance
+
+- [textures/procedural/smoke_plume.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json)
+- [textures/procedural/storm_bolt_rim.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt_rim.png.provenance.json)
+- [textures/procedural/rock_chips.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json)
+- [textures/procedural/storm_bolt.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png.provenance.json)
+
+## More in this family
+
+- [projectile/arrow · Projectile](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/arrow/index.md)
+- [projectile/boomerang · Projectile](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/boomerang/index.md)
+- [projectile/cannonball · Projectile](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/cannonball/index.md)
+- [projectile/grenade · Projectile](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/grenade/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

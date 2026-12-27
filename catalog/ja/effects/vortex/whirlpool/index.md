@@ -1,0 +1,61 @@
+# Whirlpool · Vortex / tornado | Tavlei FX
+
+Whirlpool · Vortex / tornado · Realistic / Toon · Water · three.js WebGL プレビュー
+
+[プレビューを開く](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/vortex/whirlpool/) · [導入ガイド](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  vortex/whirlpool
+
+設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+
+## Realistic
+
+water
+
+```js
+const handle = fx.loop('vortex/whirlpool:water', [0,1,0], { style: 'realistic' })
+```
+
+`handle.stop()`
+
+[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlpool/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlpool/realistic.fx.json)
+
+長さ  3.7 s
+フェーズ  intro → loop → outro
+
+### 素材の出典
+
+- [textures/procedural/swirl_surface_water.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_surface_water.png.provenance.json)
+- [textures/procedural/swirl_funnel_water.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_funnel_water.png.provenance.json)
+- [textures/procedural/swirl_funnel_foam.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_funnel_foam.png.provenance.json)
+- [textures/procedural/swirl_surface_foam.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_surface_foam.png.provenance.json)
+- [textures/procedural/swirl_rim_spray.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_rim_spray.png.provenance.json)
+
+## Toon
+
+water
+
+```js
+const handle = fx.loop('vortex/whirlpool:water', [0,1,0], { style: 'toon' })
+```
+
+`handle.stop()`
+
+[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlpool/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlpool/toon.fx.json)
+
+長さ  3 s
+フェーズ  intro → loop → outro
+
+### 素材の出典
+
+- [textures/procedural/whirl_wide_up.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png.provenance.json)
+- [textures/procedural/whirl_thin_up.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_thin_up.png.provenance.json)
+
+## 関連エフェクト
+
+- [vortex/black_hole · Vortex / tornado](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/vortex/black_hole/index.md)
+- [vortex/tornado · Vortex / tornado](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/vortex/tornado/index.md)
+- [vortex/fire_whirl · Vortex / tornado](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/vortex/fire_whirl/index.md)
+- [vortex/whirlwind · Vortex / tornado](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/vortex/whirlwind/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

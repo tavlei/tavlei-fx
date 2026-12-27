@@ -1,0 +1,52 @@
+# Charge · Cast / charge-up | Tavlei FX
+
+Charge · Cast / charge-up · Toon / Realistic · Arcane · Dark · Earth · Fire · Holy · Ice · Lightning · Nature · Poison · Water · Wind · three.js WebGL 预览
+
+[打开交互预览](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/cast/charge/) · [安装指南](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  cast/charge
+
+请先配置 fx 实例。每帧调用一次 fx.update(dt)，时间单位为秒。
+
+## Toon
+
+arcane, dark, earth, fire, holy, ice, lightning, nature, poison, water, wind
+
+```js
+const handle = fx.loop('cast/charge:fire', [0,1,0], { style: 'toon' })
+```
+
+`handle.stop()`
+
+[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/charge/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/charge/toon.fx.json)
+
+时长  2.3 s
+阶段  intro → loop → outro
+
+## Realistic
+
+lightning
+
+```js
+const handle = fx.loop('cast/charge:lightning', [0,1,0], { style: 'realistic' })
+```
+
+`handle.stop()`
+
+[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/charge/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/charge/realistic.fx.json)
+
+时长  5.2 s
+阶段  intro → loop → outro
+
+### 素材来源
+
+- [textures/flipbooks/k6lite/plasma_ball_s573.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/plasma_ball_s573.png.provenance.json)
+
+## 同类特效
+
+- [cast/channel · Cast / charge-up](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/cast/channel/index.md)
+- [cast/ground_gather · Cast / charge-up](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/cast/ground_gather/index.md)
+- [cast/hand_flash · Cast / charge-up](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/cast/hand_flash/index.md)
+- [cast/overhead_orb · Cast / charge-up](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/cast/overhead_orb/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)

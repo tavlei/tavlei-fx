@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="/tavlei-fx/catalog/"><title>Artillery · Sky strike / meteor | Tavlei FX</title><meta name="theme-color" content="#111116">
+<meta name="description" content="Artillery · Sky strike / meteor · Toon · Fire · Physical · three.js WebGL 预览">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/tavlei-fx/catalog/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://tavlei.github.io/tavlei-fx/catalog/zh/effects/sky_strike/artillery/"><link rel="alternate" type="text/markdown" href="https://tavlei.github.io/tavlei-fx/catalog/zh/effects/sky_strike/artillery/index.md">
+<link rel="alternate" hreflang="en" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/artillery/">
+<link rel="alternate" hreflang="ru" href="https://tavlei.github.io/tavlei-fx/catalog/ru/effects/sky_strike/artillery/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tavlei.github.io/tavlei-fx/catalog/zh/effects/sky_strike/artillery/">
+<link rel="alternate" hreflang="ja" href="https://tavlei.github.io/tavlei-fx/catalog/ja/effects/sky_strike/artillery/">
+<link rel="alternate" hreflang="x-default" href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/artillery/">
+<meta property="og:title" content="Artillery · Sky strike / meteor | Tavlei FX"><meta property="og:type" content="website">
+<meta property="og:description" content="Artillery · Sky strike / meteor · Toon · Fire · Physical · three.js WebGL 预览"><meta property="og:url" content="https://tavlei.github.io/tavlei-fx/catalog/zh/effects/sky_strike/artillery/">
+<meta property="og:image" content="https://tavlei.github.io/tavlei-fx/catalog/thumbs/sky_strike/artillery/toon.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://tavlei.github.io/tavlei-fx/catalog/zh/"},{"@type":"ListItem","position":2,"name":"全部特效","item":"https://tavlei.github.io/tavlei-fx/catalog/zh/effects/"},{"@type":"ListItem","position":3,"name":"Sky strike / meteor","item":"https://tavlei.github.io/tavlei-fx/catalog/zh/effects/sky_strike/"},{"@type":"ListItem","position":4,"name":"artillery (Sky strike / meteor)","item":"https://tavlei.github.io/tavlei-fx/catalog/zh/effects/sky_strike/artillery/"}]},{"@type":"SoftwareSourceCode","name":"artillery (Sky strike / meteor)","description":"Artillery · Sky strike / meteor · Toon · Fire · Physical · three.js WebGL 预览","url":"https://tavlei.github.io/tavlei-fx/catalog/zh/effects/sky_strike/artillery/","license":"https://opensource.org/licenses/MIT","inLanguage":"zh","keywords":"流星, 火焰, 火球, 火球术, 落雷, 陨石, 雷击","codeRepository":"https://github.com/tavlei/tavlei-fx","programmingLanguage":"TypeScript","image":"https://tavlei.github.io/tavlei-fx/catalog/thumbs/sky_strike/artillery/toon.png","runtimePlatform":"three.js"}]}</script>
+<link rel="stylesheet" href="/tavlei-fx/catalog/catalog.css">
+<script defer type="module" src="/tavlei-fx/catalog/assets/detail.js"></script>
+</head><body data-lang="zh" data-count="个特效">
+<header><nav class="wrap nav">
+ <a class="brand" href="/tavlei-fx/catalog/zh/"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 1L26 14L20 36L14 14ZM2 10L11 14L16 32L3 19ZM38 10L37 19L24 32L29 14Z"/></svg>Tavlei FX</a>
+ <a href="/tavlei-fx/catalog/zh/effects/" class="nav-catalog">特效库</a>
+ <a href="https://tavlei.github.io/tavlei-fx/" class="nav-across">演示</a>
+ <a href="https://tavlei.github.io/tavlei-fx/preview/" class="nav-across">审核中</a>
+ <div class="spacer"></div>
+ <select id="language" aria-label="语言"><option value="/tavlei-fx/catalog/en/effects/sky_strike/artillery/">English</option><option value="/tavlei-fx/catalog/ru/effects/sky_strike/artillery/">Русский</option><option value="/tavlei-fx/catalog/zh/effects/sky_strike/artillery/" selected>简体中文</option><option value="/tavlei-fx/catalog/ja/effects/sky_strike/artillery/">日本語</option></select>
+ <a class="github" aria-label="在 GitHub 上加星" href="https://github.com/tavlei/tavlei-fx"><span aria-hidden="true">☆</span> <span class="star">在 GitHub 上加星</span><span class="mini">GitHub</span></a>
+ </nav></header>
+<main class="wrap"><div class="crumb trail"><a href="/tavlei-fx/catalog/zh/effects/">所有特效</a> / <a href="/tavlei-fx/catalog/zh/effects/sky_strike/">Sky strike / meteor</a><span class="spacer"></span>
+ <a class="round" aria-label="上一个" href="/tavlei-fx/catalog/zh/effects/sky_strike/arrow_rain/">←</a><a class="round" aria-label="下一个" href="/tavlei-fx/catalog/zh/effects/sky_strike/barrage/">→</a></div>
+ <article class="study">
+ <div class="work">
+  <div id="stage"><img id="poster" alt="Artillery" src="/tavlei-fx/catalog/thumbs/sky_strike/artillery/toon.png" fetchpriority="high" width="320" height="320"><canvas aria-label="拖动旋转" id="scene" hidden></canvas>
+   <div class="top" id="camera" hidden><button id="home-view" type="button" aria-label="重置视角" title="重置视角">⌖</button>
+    <button id="day" type="button" aria-pressed="false">浅色背景</button></div>
+   <span id="status" role="status" hidden></span><span id="hint">拖动旋转</span>
+  </div>
+  <div id="playback" hidden><button id="play" type="button">播放</button><button id="restart" type="button" title="重播" aria-label="重播">↻</button>
+   <input type="range" id="clock" aria-label="时间线" min="0" max="3.2" step=".001" value="0">
+   <output id="time" for="clock">0.00 s</output><select id="rate" aria-label="播放速度"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+   <button id="hit" type="button" hidden>命中</button>
+  </div>
+ </div>
+ <div class="copy">
+ <p class="kicker">Sky strike / meteor <i>·</i> MIT</p><h1>Artillery</h1>
+ <div class="byline"><code>sky_strike/artillery</code><span id="duration">3.2 s</span></div>
+ 
+ <div class="switches">
+ <label><span>风格</span><select id="style" disabled><option value="toon">Toon</option></select></label>
+ <label><span>元素</span><select id="element"><option value="fire" selected>Fire</option><option value="neutral">Neutral</option><option value="physical">Physical</option></select></label>
+ </div>
+ <div class="cta"><button type="button" class="primary" id="zip">↓ &nbsp;下载 ZIP</button>
+ <button type="button" class="text" id="share">复制链接</button></div>
+ <p class="small" id="help" role="status">包含离线播放器、可编辑项目和此风格用到的素材。</p>
+ <div class="snippet"><div><h2>在 three.js 中使用</h2><button id="copy" class="text" type="button">复制代码</button></div>
+ <pre><code id="snippet">fx.play('sky_strike/artillery:fire', { at: [0,0,0], style: 'toon' })</code></pre></div>
+ <textarea id="manual" readonly hidden aria-label="复制代码"></textarea>
+ <p class="small">请先配置 fx 实例。每帧调用一次 fx.update(dt)，时间单位为秒。</p>
+ <nav class="out"><a href="https://github.com/tavlei/tavlei-fx#threejs">安装指南</a><a id="source" href="https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/artillery/toon.fx.ts">源代码</a><a href="/tavlei-fx/catalog/zh/effects/sky_strike/artillery/index.md">Markdown</a></nav>
+ <details class="spec"><summary>详情</summary>
+ <dl><dt>发射器</dt><dd id="count">26</dd>
+ <dt>阶段</dt><dd id="phases">telegraph → travel → impact → linger → dissipation</dd></dl><a id="fxir" href="https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/artillery/toon.fx.json">FXIR 文件</a>
+ <p id="origins"></p></details>
+ </div></article>
+ <section class="more"><h2>同类特效</h2><div class="cards"><a class="card" href="/tavlei-fx/catalog/zh/effects/sky_strike/meteor/" data-key="sky_strike/meteor Meteor Sky strike / meteor 冰霜 流星 火焰 火球 火球术 落雷 陨石 雷击 fire ice toon realistic" data-role="sky_strike" data-palettes="[[&quot;toon&quot;,[&quot;fire&quot;,&quot;ice&quot;],[1,0,-4.219]],[&quot;realistic&quot;,[&quot;fire&quot;,&quot;ice&quot;],[1.629,-1.563,-11.719]]]">
+  <div class="picture"><img alt="" style="transform:scale(1) translate(0%,-4.219%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/sky_strike/meteor/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Meteor</strong><span>Sky strike / meteor</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/zh/effects/sky_strike/airstrike/" data-key="sky_strike/airstrike Airstrike Sky strike / meteor 流星 火焰 火球 火球术 落雷 陨石 雷击 fire physical toon" data-role="sky_strike" data-palettes="[[&quot;toon&quot;,[&quot;fire&quot;,&quot;neutral&quot;,&quot;physical&quot;],[1.006,1.875,1.719]]]">
+  <div class="picture"><img alt="" style="transform:scale(1.006) translate(1.875%,1.719%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/sky_strike/airstrike/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Airstrike</strong><span>Sky strike / meteor</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/zh/effects/sky_strike/arrow_rain/" data-key="sky_strike/arrow_rain Arrow rain Sky strike / meteor 流星 火焰 火球 火球术 落雷 陨石 雷击 fire physical toon" data-role="sky_strike" data-palettes="[[&quot;toon&quot;,[&quot;fire&quot;,&quot;neutral&quot;,&quot;physical&quot;],[1.292,0,-19.063]]]">
+  <div class="picture"><img alt="" style="transform:scale(1.292) translate(0%,-19.063%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/sky_strike/arrow_rain/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Arrow rain</strong><span>Sky strike / meteor</span></div>
+ </a><a class="card" href="/tavlei-fx/catalog/zh/effects/sky_strike/barrage/" data-key="sky_strike/barrage Barrage Sky strike / meteor 冰霜 技能特效 流星 火焰 火球 火球术 落雷 陨石 雷击 arcane fire ice toon realistic" data-role="sky_strike" data-palettes="[[&quot;toon&quot;,[&quot;arcane&quot;,&quot;fire&quot;,&quot;ice&quot;],[1.169,0,-11.562]],[&quot;realistic&quot;,[&quot;fire&quot;,&quot;ice&quot;],[1.298,3.594,-8.281]]]">
+  <div class="picture"><img alt="" style="transform:scale(1.169) translate(0%,-11.562%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/sky_strike/barrage/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  <div class="caption"><strong>Barrage</strong><span>Sky strike / meteor</span></div>
+ </a></div></section>
+ <script id="study" type="application/json">{"rows":[{"id":"sky_strike/artillery","slug":"sky_strike/artillery/toon","role":"sky_strike","variant":"artillery","style":"toon","brief":"incoming shell streak, then a heavy blast with dirt thrown high","elements":["fire","neutral","physical"],"element":"fire","source":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/artillery/toon.fx.ts","definition":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/artillery/toon.fx.json","duration":3.2,"lifecycle":"one_shot","count":26,"phases":["telegraph","travel","impact","linger","dissipation"],"files":[],"crop":[1,1.719,-13.125],"frame":1.7333333333333334,"single":true,"from":[0,0,0],"to":[0,0,0],"fov":40,"camera":{"position":[0,4.45,4.93],"lookAt":[0,1,0]}}],"t":{"title":"3D 游戏特效","claim":"选择特效，在浏览器里查看 3D 动画并下载可运行的 three.js 项目。","arena":"演示","review":"审核中","collection":"特效库","github":"在 GitHub 上加星","browse":"所有特效","guide":"安装指南","source":"源代码","download":"下载 ZIP","starter":"包含离线播放器、可编辑项目和此风格用到的素材。","zipReady":"解压后打开 Play.html。","working":"正在打包…","retry":"请检查网络连接后重试。","search":"搜索名称、元素或特效 ID","choose":"所有类型","allElements":"所有元素","allStyles":"所有风格","clear":"清除筛选","none":"没有匹配的特效。","back":"所有特效","next":"下一个","prev":"上一个","replay":"重播","pause":"暂停","play":"播放","hit":"命中","light":"浅色背景","dark":"深色背景","orbit":"拖动旋转","offline":"实时预览需要 WebGL 2。当前显示的是静态图片。","code":"在 three.js 中使用","copy":"复制代码","copied":"已复制","copyLink":"复制链接","speed":"播放速度","style":"风格","element":"元素","timeline":"时间线","duration":"时长","details":"详情","emitters":"发射器","phase":"阶段","related":"同类特效","setup":"请先配置 fx 实例。每帧调用一次 fx.update(dt)，时间单位为秒。","filename":"FXIR 文件","license":"MIT 许可 · 下载包含素材来源","full":"完整目录","render":"打开交互预览","agent":"智能体索引","playing":"正在加载特效…","tags":"按类型或元素浏览","provenance":"素材来源","total":"个特效","language":"语言","show":"查看","previews":"three.js WebGL 预览","view":"重置视角"}}</script></main>
+<footer class="wrap"><div><strong>Tavlei FX</strong><span>MIT 许可 · 下载包含素材来源</span></div>
+ <nav><a href="/tavlei-fx/catalog/zh/effects/">完整目录</a><a href="https://tavlei.github.io/tavlei-fx/">演示</a><a href="https://tavlei.github.io/tavlei-fx/preview/">审核中</a>
+ <a href="/tavlei-fx/catalog/llms.txt">智能体索引</a><a href="https://github.com/tavlei/tavlei-fx">GitHub</a></nav><nav><a href="/tavlei-fx/catalog/en/effects/sky_strike/artillery/">English</a><a href="/tavlei-fx/catalog/ru/effects/sky_strike/artillery/">Русский</a><a href="/tavlei-fx/catalog/zh/effects/sky_strike/artillery/">简体中文</a><a href="/tavlei-fx/catalog/ja/effects/sky_strike/artillery/">日本語</a></nav></footer>
+</body></html>

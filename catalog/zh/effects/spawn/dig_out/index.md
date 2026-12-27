@@ -1,0 +1,37 @@
+# Dig out · Spawn / appear | Tavlei FX
+
+Dig out · Spawn / appear · Toon · Earth · three.js WebGL 预览
+
+[打开交互预览](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/spawn/dig_out/) · [安装指南](https://github.com/tavlei/tavlei-fx#threejs)
+
+ID  spawn/dig_out
+
+请先配置 fx 实例。每帧调用一次 fx.update(dt)，时间单位为秒。
+
+## Toon
+
+earth
+
+```js
+fx.play('spawn/dig_out:earth', { at: [0,0,0], style: 'toon' })
+```
+
+[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/spawn/dig_out/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/spawn/dig_out/toon.fx.json)
+
+时长  1.3 s
+阶段  anticipation → impact → dissipation
+
+### 素材来源
+
+- [textures/toon/crack_lip.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_lip.png.provenance.json)
+- [textures/toon/crack_rim.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_rim.png.provenance.json)
+- [textures/toon/crack_core.png](https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_core.png.provenance.json)
+
+## 同类特效
+
+- [spawn/beam_in · Spawn / appear](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/spawn/beam_in/index.md)
+- [spawn/dissolve_in · Spawn / appear](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/spawn/dissolve_in/index.md)
+- [spawn/drop_pod · Spawn / appear](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/spawn/drop_pod/index.md)
+- [spawn/poof · Spawn / appear](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/spawn/poof/index.md)
+
+[MIT](https://github.com/tavlei/tavlei-fx/blob/main/LICENSE) · [GitHub](https://github.com/tavlei/tavlei-fx)
