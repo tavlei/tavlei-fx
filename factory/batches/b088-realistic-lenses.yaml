@@ -1,0 +1,258 @@
+v: 1
+batch: b088-realistic-lenses
+branch: fx/realism
+created: 2026-12-27T05:07:50.804Z
+jobs:
+  - cells:
+      - screen/heat_distortion:fire:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.998, coverageRatio 0.999, histDistance 0.002
+        name: seam
+        status: pass
+      - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
+        name: bounds
+        status: n/a
+      - detail: "peak frame_08.png: coverage 56.87% on light vs 70.42% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: screen/heat_distortion
+      style: realistic
+    renderedHash: 6f794f540ff43ee808dee77174ba74298eb890362d9459a9f30b63e33b4fcae6
+    rounds: 0
+    state: critic
+  - cells:
+      - screen/low_health:fire:realistic:basic
+      - screen/low_health:neutral:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.992, coverageRatio 0.992, histDistance 0.008
+        name: seam
+        status: pass
+      - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
+        name: bounds
+        status: n/a
+      - detail: "peak frame_01.png: coverage 48.69% on light vs 61.68% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: screen/low_health
+      style: realistic
+    renderedHash: 12a29ce54dcb0b80d111b88d05a7dfbfb109dfc9b99d2bcafde2ccb9944eac58
+    rounds: 0
+    state: critic
+  - cells:
+      - screen/cracks:physical:realistic:basic
+      - screen/cracks:ice:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
+        name: bounds
+        status: n/a
+      - detail: "peak frame_01.png: coverage 5.28% on light vs 8.33% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: screen/cracks
+      style: realistic
+    renderedHash: 1f3c66d4a85929868711e28351aa448993592e7004ef9a36d43e0eabbc1b69e3
+    rounds: 0
+    state: critic
+  - cells:
+      - screen/static:lightning:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.974, coverageRatio 0.978, histDistance 0.006
+        name: seam
+        status: pass
+      - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
+        name: bounds
+        status: n/a
+      - detail: "peak frame_08.png: coverage 43.13% on light vs 55.96% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: screen/static
+      style: realistic
+    renderedHash: 9ae3602fac41100b721d736770c24a0a1b8e3016d964161e690037767328a407
+    rounds: 0
+    state: critic
+  - cells:
+      - screen/poison_haze:poison:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.992, coverageRatio 0.997, histDistance 0.003
+        name: seam
+        status: pass
+      - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
+        name: bounds
+        status: n/a
+      - detail: "peak frame_08.png: coverage 64.09% on light vs 63.58% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: screen/poison_haze
+      style: realistic
+    renderedHash: bf4bd201645619de52423d5e331af8d7e6e26885d6d25f6d6164f1885a6d93be
+    rounds: 0
+    state: critic
+  - cells:
+      - screen/rain_lens:water:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.000
+        name: seam
+        status: pass
+      - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
+        name: bounds
+        status: n/a
+      - detail: "peak frame_08.png: coverage 29.39% on light vs 29.09% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: screen/rain_lens
+      style: realistic
+    renderedHash: c64bbc26bbf172622efce3cdcc9a57b59f4681f79bfad925f95f548ded36ab72
+    rounds: 0
+    state: critic
+  - cells:
+      - screen/ink_splat:poison:realistic:basic
+      - screen/ink_splat:water:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
+        name: bounds
+        status: n/a
+      - detail: "peak frame_01.png: coverage 24.17% on light vs 26.73% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: screen/ink_splat
+      style: realistic
+    renderedHash: 1877899dc573b63a5ed66d9192fefc45c3000a6066a404a22ecad06061b43ed8
+    rounds: 0
+    state: critic
+  - cells:
+      - screen/dizzy:neutral:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.982, coverageRatio 0.987, histDistance 0.020
+        name: seam
+        status: pass
+      - detail: 'edge margin skipped: attach "screen" is screen-filling by design'
+        name: bounds
+        status: n/a
+      - detail: "peak frame_08.png: coverage 38.36% on light vs 30.50% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: screen/dizzy
+      style: realistic
+    renderedHash: 63f1f0cf5142721d45694a5f077edc13ed7290e0d323f9486e6f8f96e35f2986
+    rounds: 0
+    state: critic
+localFilter: off
+style: realistic
