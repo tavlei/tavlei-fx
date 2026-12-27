@@ -1,3 +1,4 @@
+import { makeExample, type EffectExample } from './example.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -106,7 +107,7 @@ export function findEffects(core: Core, phrase: string, opts: { style?: string; 
 
 export type CellInfo = { key: string; element: string; style: string; intensity: string; status?: string };
 export type ShowResult =
-  | { ok: true; id: string; cells: CellInfo[]; authored: string[]; variants: { style: string; element: string }[] }
+  | { ok: true; id: string; cells: CellInfo[]; authored: string[]; examples: EffectExample[]; variants: { style: string; element: string }[] }
   | { ok: false; error: string; didYouMean: string[] };
 
 export function showEffect(core: Core, raw: string): ShowResult {
@@ -128,8 +129,17 @@ export function showEffect(core: Core, raw: string): ShowResult {
     };
   }
   const authored = [...new Set(variants.map(v => `effects/${id}/${v.style}.fx.json`))];
+  // Only read known files. Use one call per available style and keep the
+  // complete palette matrix in variants for clients that need every pair.
+  const examples: EffectExample[] = [];
+  for (const file of authored) {
+    const fx = JSON.parse(readFileSync(join(core.root, file), 'utf8')) as Fxir;
+    const example = makeExample(fx, element ?? fx.defaultElement);
+    if (example) examples.push(example);
+  }
   return {
     ok: true,
+    examples,
     variants,
     id,
     cells: cells.map((c) => ({ key: c.key, element: c.element, style: c.style, intensity: c.intensity, status: c.status })),

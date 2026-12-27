@@ -40,6 +40,7 @@
     "fx:assets": "tsx spec/bin/fx-build.ts --assets effects",
     "fx:check": "tsx spec/bin/fx-build.ts --check effects && tsx compiler/bin/gen-shaders.ts --check && tsx compiler/bin/gen-glsl.ts --check",
     "catalog:json": "tsx spec/bin/catalog-json.ts",
+    "cli:archive": "node scripts/cli-archive.mjs",
     "catalog:check": "tsx spec/bin/catalog-json.ts --check",
     "render": "npm run render -w @tavlei-fx/render --",
     "render:all": "npm run render:all -w @tavlei-fx/render --",

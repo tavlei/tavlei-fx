@@ -4,6 +4,8 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { findEffects, listEffects, loadCore, showEffect, type Core } from './core';
 
+declare const __TAVLEI_CLI_VERSION__: string;
+
 const text = (v: unknown, isError = false) => ({
   content: [{ type: 'text' as const, text: JSON.stringify(v, null, 2) }],
   ...(isError ? { isError: true } : {}),
@@ -14,13 +16,15 @@ const language = z.enum(['js', 'ts']);
 const structured = (data: Record<string, unknown>) => ({ ...text(data), structuredContent: data });
 
 export function createServer(core: Core = loadCore()): McpServer {
-  const server = new McpServer({ name: 'tavlei-fx', version: '0.0.0' });
+  const version = typeof __TAVLEI_CLI_VERSION__ === 'string' ? __TAVLEI_CLI_VERSION__ : '0.0.0';
+  const server = new McpServer({ name: 'tavlei-fx', version });
 
   server.registerTool(
     'find_effect',
     {
       description:
         'Search the tavlei-fx game VFX catalog by a plain phrase (English, Russian, Chinese, Japanese) or an exact role/variant[:element] ID. Call this before writing your own particle system: if a hit fits, use it. Example: "ice nova around the player". Returns ranked hits (id, element, style, intensity); empty hits come with didYouMean.',
+      annotations: { readOnlyHint: true, openWorldHint: false },
       inputSchema: {
         phrase: z.string().describe('what the effect is or does, e.g. "fireball"'),
         style: z.string().optional().describe('art style filter, e.g. "toon"'),
@@ -37,7 +41,8 @@ export function createServer(core: Core = loadCore()): McpServer {
     'show_effect',
     {
       description:
-        'Show playable element/style pairs in variants, ranked intensities in cells, and source files in authored. A playable variant may have no catalog cell. Use after find_effect to check it exists before relying on it. Example id: "projectile/orb" or the short form "projectile/orb:fire". Unknown id returns an error with didYouMean.',
+        'Check an ID such as "projectile/orb:fire". Returns available styles and elements (variants), ranked intensities (cells), source files (authored), and three.js calls, asset paths and playable preview links (examples). Omit :element for each style\'s default. A playable variant may have no ranked cell.',
+      annotations: { readOnlyHint: true, openWorldHint: false },
       inputSchema: { id: z.string().describe('role/variant, optionally :element, e.g. "projectile/orb:fire"') },
     },
     async ({ id }) => {
@@ -51,6 +56,7 @@ export function createServer(core: Core = loadCore()): McpServer {
     {
       description:
         'List every effect id in the catalog with its variant count, optionally for one role. Use it to see what the library covers before deciding to build something custom. Example role: "nova".',
+      annotations: { readOnlyHint: true, openWorldHint: false },
       inputSchema: { role: z.string().optional().describe('role filter, e.g. "nova", "projectile"') },
     },
     async ({ role }) => {

@@ -1,0 +1,11 @@
+import type { Fxir } from '@tavlei-fx/spec';
+export type EffectExample = {
+  style: string;
+  element: string;
+  lifecycle: string;
+  source: string;
+  cleanup?: string;
+  assets: string[];
+  preview: string;
+};
+export function makeExample(fx: Fxir, element: string): EffectExample | undefined;
