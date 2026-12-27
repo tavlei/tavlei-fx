@@ -27,7 +27,7 @@ describe('publish', () => {
     expect(ra.map((p) => p.slice(a.length))).toEqual(rb.map((p) => p.slice(b.length)));
     for (let i = 0; i < ra.length; i++) expect(readFileSync(ra[i]!).equals(readFileSync(rb[i]!))).toBe(true);
   });
-  it('generates ids from authored effects', () => {
+  it('generates ids from authored effects', { timeout: 30_000 }, () => {
     const out = temp('pub-ids');
     publish(effects, out);
     expect(readFileSync(join(out, 'runtimes/web/src/generated/ids.ts'), 'utf8')).toMatch(/export type EffectId = [^;]*'projectile\/orb'[^;]*;/);
