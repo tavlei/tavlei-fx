@@ -1,0 +1,382 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --text: #f9f6f1;
+  --bg: #111017;
+  --honey: #ffda92;
+  --line: #35323f;
+  --sub: #b8b5c3;
+  color: var(--text);
+  background: var(--bg);
+  font:
+    15px/1.42 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+body {
+  margin: auto;
+  max-width: 1312px;
+  padding: 0 clamp(12px, 4vw, 72px);
+}
+button,
+select {
+  font: inherit;
+  cursor: pointer;
+  background: #23212b;
+  color: inherit;
+  border: 1px solid var(--line);
+  padding: 9px 15px;
+  border-radius: 8px;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+button:hover,
+select:hover {
+  border-color: #997d5c;
+}
+:focus-visible {
+  outline: 2px solid var(--honey);
+  outline-offset: 2px;
+}
+h1,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+header,
+.lead,
+.options,
+.stats,
+.stats span,
+footer,
+.caption,
+.caption > div,
+.brand,
+.star {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header {
+  height: 68px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 21px;
+  letter-spacing: -0.67px;
+  gap: 6px;
+  font-weight: 700;
+}
+.brand img {
+  width: 27px;
+  height: 31px;
+}
+.edition {
+  color: var(--sub);
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+.lib {
+  margin-left: auto;
+}
+.star {
+  gap: 4px;
+  color: var(--honey);
+  font-weight: 620;
+  margin-left: 13px;
+}
+.star b {
+  font-size: 23px;
+}
+main {
+  width: min(100%, max(767px, 115svh));
+  margin: 26px auto;
+}
+.lead,
+.caption {
+  justify-content: space-between;
+  gap: 12px;
+}
+.lead {
+  margin-bottom: 18px;
+}
+h1 {
+  font:
+    500 42px/1.13 Georgia,
+    serif;
+  letter-spacing: -0.033em;
+}
+.lead p,
+#numbers {
+  color: var(--sub);
+  font-size: 14px;
+  margin-top: 5px;
+}
+.options {
+  gap: 8px;
+  font-size: 14px;
+}
+#trio {
+  background: var(--honey);
+  border-color: var(--honey);
+  color: #281c16;
+  font-weight: 680;
+}
+#stage {
+  aspect-ratio: 16/9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #151321;
+  position: relative;
+  isolation: isolate;
+}
+#screen,
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#screen {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+#screen:focus-visible {
+  outline-offset: -4px;
+  border-radius: 16px;
+}
+#backdrop {
+  image-rendering: pixelated;
+}
+.stats,
+#status {
+  position: absolute;
+  background: #171420c7;
+  color: #f9f8fcf2;
+  padding: 7px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.repeat {
+  position: absolute;
+  right: 13px;
+  top: 12px;
+  padding: 6px 12px;
+  border-color: #ffffff21;
+  background: #171420c7;
+  color: #f9f8fcf2;
+  font-size: 12px;
+}
+.repeat[aria-pressed='true'] {
+  color: var(--honey);
+  border-color: #ffda9271;
+}
+.repeat[aria-pressed='true']::before {
+  content: '✓ ';
+  font-weight: bold;
+}
+.stats {
+  left: 13px;
+  top: 12px;
+  gap: 11px;
+}
+.stats span {
+  gap: 4px;
+}
+.stats i {
+  background: #8be7bf;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  margin-right: 3px;
+}
+#timing {
+  color: var(--honey);
+  border-left: 1px solid #ffffff45;
+  padding-left: 12px;
+}
+#status {
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  max-width: 80%;
+  width: max-content;
+}
+.toolbar {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.toolbar button {
+  padding: 4px 5px 9px;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #201d2c, #191820);
+  border-radius: 11px;
+  font-size: 13px;
+}
+.toolbar button[aria-pressed='true'] {
+  background: linear-gradient(155deg, #433034, #24212c);
+  color: var(--honey);
+  border-color: var(--honey);
+  box-shadow: 0 0 0 1px var(--honey);
+}
+.toolbar img {
+  display: block;
+  margin: auto;
+  width: min(100%, 94px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.toolbar span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+kbd {
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  color: #cac8d6;
+  background: #14131cc2;
+  font:
+    12px ui-monospace,
+    monospace;
+  width: 19px;
+  padding: 3px 0;
+  border-radius: 4px;
+}
+.caption {
+  margin-top: 16px;
+}
+.caption a {
+  font-size: 14px;
+  color: var(--honey);
+  white-space: nowrap;
+}
+#numbers {
+  margin-top: 0;
+  font-variant-numeric: tabular-nums;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 19px 0;
+  color: var(--sub);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+footer a:last-child {
+  margin-left: auto;
+}
+@media (max-width: 730px) {
+  header {
+    height: 58px;
+    gap: 9px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .edition {
+    padding-left: 9px;
+  }
+  .star {
+    margin-left: auto;
+  }
+  .star span,
+  .lib {
+    display: none;
+  }
+  main {
+    margin: 18px auto;
+  }
+  .lead {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 33px;
+  }
+  .options select {
+    min-width: 0;
+    flex: 1;
+  }
+  .options button,
+  .options select {
+    padding: 9px 12px;
+  }
+  #stage {
+    border-radius: 9px;
+  }
+  .repeat {
+    right: 6px;
+    top: 6px;
+    padding: 4px 9px;
+    font-size: 10px;
+  }
+  .stats {
+    padding: 4px 7px;
+    font-size: 10px;
+    left: 6px;
+    top: 6px;
+    gap: 8px;
+  }
+  .toolbar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 11px;
+  }
+  .toolbar img {
+    width: 71px;
+  }
+  .toolbar button {
+    font-size: 12px;
+    padding: 1px 4px 7px;
+  }
+  .caption {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  #numbers,
+  .caption a {
+    font-size: 13px;
+  }
+  footer {
+    padding: 16px 0;
+    gap: 8px 14px;
+    font-size: 12px;
+  }
+  footer a:last-child {
+    margin-left: 0;
+  }
+}
+@media (max-width: 360px) {
+  .brand img {
+    width: 22px;
+  }
+  .edition {
+    font-size: 12px;
+  }
+  .options {
+    font-size: 13px;
+  }
+}

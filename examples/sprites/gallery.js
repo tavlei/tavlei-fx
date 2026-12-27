@@ -90,6 +90,7 @@
       ' fps' +
       (row.pr ? ' · In review' : '');
     el('mixer').href = row.href;
+    el('pixi').href = 'https://tavlei.github.io/tavlei-fx/sprites/pixi/?sprite=' + row.name;
     for (const ext of ['json', 'png']) {
       el(ext).href = folder(row) + 'effect.' + ext;
       el(ext).download = 'effect.' + ext;
