@@ -1,7 +1,8 @@
 // Export the two-piece clockwork rig from a review effect. Both the web
 // button and the download pack use the same reader and binary writer.
 import { Euler, Quaternion } from 'three';
-const collections = ['Wonders', 'Crossings', 'Guilds', 'Outpost'];
+export const townSets = ['Wonders', 'Crossings', 'Guilds', 'Outpost'];
+const collections = [...townSets, 'Highlands'];
 export function hasDiorama(row) {
   return row.role === 'environment_loop' && row.style === 'realistic' && collections.includes(row.collection);
 }

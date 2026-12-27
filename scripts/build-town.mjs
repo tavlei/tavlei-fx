@@ -5,13 +5,13 @@ import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
-import { hasDiorama, dioramaRig, makeDiorama } from '../examples/previews/diorama.mjs';
+import { hasDiorama, dioramaRig, makeDiorama, townSets } from '../examples/previews/diorama.mjs';
 const source = process.argv[2] ?? 'out/preview',
   output = process.argv[3] ?? 'out/town';
 const archive = process.argv[4];
 const bytes = (f) => readFileSync(join(source, f));
 const json = (f) => JSON.parse(bytes(f));
-const rows = json('index.json').filter(hasDiorama);
+const rows = json('index.json').filter((row) => hasDiorama(row) && townSets.includes(row.collection));
 const files = Object.create(null),
   regions = new Map();
 function add(path, data) {
