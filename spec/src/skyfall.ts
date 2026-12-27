@@ -14,7 +14,12 @@ type Model =
   | 'spur'
   | 'codex'
   | 'folio'
-  | 'crozier';
+  | 'crozier'
+  | 'backpack'
+  | 'grapnel'
+  | 'canopy'
+  | 'skimmer'
+  | 'hub';
 
 export function prop(model: Model, order = 1, intensity = 1.14): Emitter['render'] {
   const paper = model === 'codex' || model === 'folio';

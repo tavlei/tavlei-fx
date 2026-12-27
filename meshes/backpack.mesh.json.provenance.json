@@ -1,0 +1,12 @@
+{
+  "asset": "backpack.mesh.json",
+  "kind": "Strapped propellant tank and twin flared exhaust bells",
+  "triangles": 1200,
+  "generator": {
+    "script": "tools/meshes/aviation.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
