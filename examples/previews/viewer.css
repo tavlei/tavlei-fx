@@ -110,6 +110,15 @@ nav {
   color: var(--accent);
   font-weight: 600;
 }
+#get-all {
+  margin-bottom: 0.42rem;
+}
+#get-all a {
+  color: var(--accent);
+}
+.star b {
+  font-weight: inherit;
+}
 .star span {
   font-size: 25px;
   line-height: 0.8;
@@ -238,10 +247,24 @@ h1 {
     serif;
   letter-spacing: -0.044em;
 }
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 13px;
+  margin: 6px 0 11px;
+}
 #details {
   font-size: 14px;
   color: var(--accent);
-  margin: 5px 0 11px;
+}
+#palette {
+  min-height: 32px;
+  background: #2b2834;
+  border-color: #655949;
+  color: var(--accent);
+  padding: 4px 8px;
+  font-size: 14px;
 }
 #summary {
   font-size: 15.5px;
@@ -406,6 +429,7 @@ h2 {
   .browse {
     display: inline;
   }
+  .star b,
   .arena {
     display: none;
   }

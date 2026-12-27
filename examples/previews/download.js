@@ -1,3 +1,4 @@
+import { resource } from './files.js';
 import { assetMime, assetsFor } from '../../scripts/fx-assets.mjs';
 import { zipSync, strToU8, strFromU8 } from 'three/addons/libs/fflate.module.js';
 
@@ -20,7 +21,7 @@ const allowed = /^[a-z0-9_]+\/[a-z0-9_]+\/[a-z0-9_]+$/;
 const projectName = (slug) => 'tavlei-' + slug.replaceAll('/', '-').replaceAll('_', '-');
 
 async function file(url, signal) {
-  const response = await fetch(url, { signal });
+  const response = await fetch(resource(url), { signal });
   if (!response.ok) throw Error('Missing ' + url);
   return new Uint8Array(await response.arrayBuffer());
 }
@@ -60,7 +61,9 @@ function readme(row, fx) {
     '',
     'await preloadMeshes(effect);',
     'const { from, to } = placementFor(effect, rig);',
-    'const instance = playFx(effect, { from, to, element: effect.defaultElement });',
+    'const instance = playFx(effect, { from, to, element: ' +
+      JSON.stringify(Object.hasOwn(fx.elements, row.preferred) ? row.preferred : fx.defaultElement) +
+      ' });',
     'scene.add(instance.object);',
     'await texturesReady();',
     '',
