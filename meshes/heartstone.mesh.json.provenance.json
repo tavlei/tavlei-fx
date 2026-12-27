@@ -1,0 +1,12 @@
+{
+  "asset": "heartstone.mesh.json",
+  "kind": "A faceted garnet cut in a heart shape with a golden seam",
+  "triangles": 444,
+  "generator": {
+    "script": "tools/meshes/apothecary.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

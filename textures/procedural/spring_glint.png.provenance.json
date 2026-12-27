@@ -1,0 +1,11 @@
+{
+  "asset": "spring_glint.png",
+  "kind": "Narrow heart of light with four unequal caustic rays",
+  "generator": {
+    "script": "tools/meshes/apothecary.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -3,7 +3,16 @@
 import type { Emitter, PhaseName, Gradient, Vec3 } from './fxir';
 import { part, at, sprite, paint, flat, radial, gradient, tau } from './layers';
 import { inscription } from './channel';
+export const apothecary = {
+  elixir: 'mint_glass',
+  cork: 'mint_glass',
+  heartstone: 'ruby_glass',
+  water_lily: 'petal_coat',
+  wind_chime: 'mint_glass',
+  ward_stone: 'rain_glass',
+} as const;
 export const coats = {
+  ...apothecary,
   emberkit: 'amber_coat',
   mole: 'burrow_coat',
   chick: 'moss_coat',
