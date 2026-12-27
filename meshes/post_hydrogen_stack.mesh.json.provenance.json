@@ -1,0 +1,12 @@
+{
+  "asset": "post_hydrogen_stack.mesh.json",
+  "kind": "Two storage tanks flank an illuminated pressure gauge with a fluttering needle.",
+  "triangles": 1248,
+  "generator": {
+    "script": "tools/meshes/outpost.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

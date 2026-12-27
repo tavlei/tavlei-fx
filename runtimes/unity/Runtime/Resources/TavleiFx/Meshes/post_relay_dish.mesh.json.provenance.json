@@ -1,0 +1,12 @@
+{
+  "asset": "post_relay_dish.mesh.json",
+  "kind": "Two horn receivers nod together along the rim of a white transmission tower.",
+  "triangles": 632,
+  "generator": {
+    "script": "tools/meshes/outpost.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

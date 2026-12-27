@@ -1828,8 +1828,32 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane, bank_vault, pottery, apothecary, bee_farm, puppet_stage, sorting_office, stable, weather_vane, weavers_loom, apple_press, fish_market, hot_spring, moon_library, watch_lantern, flower_stall, brewery, tollgate, tailor, roadside_inn, sun_temple, stamping_press, star_market, plant_nursery, snow_station, tiered_pagoda, sun_ziggurat, rose_chapel, suspended_viaduct, garden_minaret, cloud_keep, pearl_rotunda, fire_watch, basalt_oracle, stone_aqueduct, star_museum, meadow_shrine, hill_fort, saffron_arch, midnight_stage, wind_harp, crystal_reservoir, ice_citadel, lotus_court, amber_colossus, ribbon_lift, lunar_bridge, hourglass_hall, dragon_gate]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane, bank_vault, pottery, apothecary, bee_farm, puppet_stage, sorting_office, stable, weather_vane, weavers_loom, apple_press, fish_market, hot_spring, moon_library, watch_lantern, flower_stall, brewery, tollgate, tailor, roadside_inn, sun_temple, stamping_press, star_market, plant_nursery, snow_station, tiered_pagoda, sun_ziggurat, rose_chapel, suspended_viaduct, garden_minaret, cloud_keep, pearl_rotunda, fire_watch, basalt_oracle, stone_aqueduct, star_museum, meadow_shrine, hill_fort, saffron_arch, midnight_stage, wind_harp, crystal_reservoir, ice_citadel, lotus_court, amber_colossus, ribbon_lift, lunar_bridge, hourglass_hall, dragon_gate, orbital_radar, launch_bay, power_pylon, ice_drill, solar_tracker, pressure_gate, fusion_lab, scout_pad, freight_bot, thermal_vent, docking_clamp, cargo_sling, relay_dish, ore_separator, rescue_beacon, listening_array, radio_silo, plasma_hammer, colony_centrifuge, airlock_stairs, transfer_pipe, bio_foundry, scanner_arch, hydrogen_stack]
     variant_specs:
+      hydrogen_stack: [realistic, arcane, idle]
+      scanner_arch: [realistic, earth, idle]
+      bio_foundry: [realistic, nature, idle]
+      transfer_pipe: [realistic, nature, idle]
+      airlock_stairs: [realistic, tech, idle]
+      colony_centrifuge: [realistic, arcane, idle]
+      plasma_hammer: [realistic, tech, idle]
+      radio_silo: [realistic, earth, idle]
+      listening_array: [realistic, tech, idle]
+      rescue_beacon: [realistic, fire, idle]
+      ore_separator: [realistic, earth, idle]
+      relay_dish: [realistic, nature, idle]
+      cargo_sling: [realistic, arcane, idle]
+      docking_clamp: [realistic, tech, idle]
+      thermal_vent: [realistic, fire, idle]
+      freight_bot: [realistic, earth, idle]
+      scout_pad: [realistic, fire, idle]
+      fusion_lab: [realistic, nature, idle]
+      pressure_gate: [realistic, tech, idle]
+      solar_tracker: [realistic, arcane, idle]
+      ice_drill: [realistic, tech, idle]
+      power_pylon: [realistic, earth, idle]
+      launch_bay: [realistic, fire, idle]
+      orbital_radar: [realistic, tech, idle]
       dragon_gate: [realistic, nature, idle]
       hourglass_hall: [realistic, earth, idle]
       lunar_bridge: [realistic, arcane, idle]
@@ -1915,6 +1939,30 @@ values:
       watermill: [realistic, water, idle]
       windmill: [realistic, wind, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      hydrogen_stack: "Two storage tanks flank an illuminated pressure gauge with a fluttering needle."
+      scanner_arch: "A glowing crossbar scans a shipping container from top to bottom."
+      bio_foundry: "A living sample spins in an open incubation pod between two ribbed filters."
+      transfer_pipe: "A red parcel shuttles between two ribbed pressure towers."
+      airlock_stairs: "A boarding ramp folds up to meet the orange edge of an airlock."
+      colony_centrifuge: "Orbital cabins travel along a rim mounted between two concrete uprights."
+      plasma_hammer: "A piston drops a hot compression head onto a bright billet."
+      radio_silo: "Four flat antenna panels turn above a short octagonal silo."
+      listening_array: "A bank of directional microphones scans across a valley on a single tilting boom."
+      rescue_beacon: "A rotating emergency lamp sweeps across a compact first-aid station."
+      ore_separator: "A striped ore tumbler rolls above a conveyor between angled steel supports."
+      relay_dish: "Two horn receivers nod together along the rim of a white transmission tower."
+      cargo_sling: "A suspended cargo capsule passes two overhead pylons in a low gravity cargo line."
+      docking_clamp: "A pair of claw sockets rotate inside an octagonal shipyard docking ring."
+      thermal_vent: "A wide horizontal extractor throws heat from the side of a red furnace."
+      freight_bot: "A freight droid ferries a strapped canister under a low depot gantry."
+      scout_pad: "A four-rotor scout surveys the landing pad with a glowing camera."
+      fusion_lab: "Paired containment pylons suspend an atom of four interlocked rings."
+      pressure_gate: "A circular pressure hatch turns through its locking cycle beneath a short array of signal lights."
+      solar_tracker: "Twin photovoltaic wings tilt above a sealed battery bunker and turn to follow the sun."
+      ice_drill: "A helical drill cuts the ice below an elevated orange engine housing."
+      power_pylon: "A turbine runs between opposing coils at the crown of an open truss tower."
+      launch_bay: "A compact rocket throttles up between two red service arms with a pulsing nozzle."
+      orbital_radar: "A deep receiver dish tracks a distant satellite above a two-storey laboratory."
       dragon_gate: "An open mountain gateway carries a dancing dragon banner between two watch roofs."
       hourglass_hall: "A huge gilded hourglass flips between two carved sandstone supports."
       lunar_bridge: "A pale moon bridge spans a canal while a lantern barge passes underneath."

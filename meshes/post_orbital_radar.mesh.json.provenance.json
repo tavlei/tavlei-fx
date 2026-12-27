@@ -1,0 +1,12 @@
+{
+  "asset": "post_orbital_radar.mesh.json",
+  "kind": "A deep receiver dish tracks a distant satellite above a two-storey laboratory.",
+  "triangles": 784,
+  "generator": {
+    "script": "tools/meshes/outpost.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

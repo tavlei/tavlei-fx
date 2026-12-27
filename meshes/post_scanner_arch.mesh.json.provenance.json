@@ -1,0 +1,12 @@
+{
+  "asset": "post_scanner_arch.mesh.json",
+  "kind": "A glowing crossbar scans a shipping container from top to bottom.",
+  "triangles": 704,
+  "generator": {
+    "script": "tools/meshes/outpost.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

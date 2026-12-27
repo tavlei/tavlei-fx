@@ -3016,3 +3016,147 @@ aliases:
     variant: spawn/deep_diver
     element: water
     unverified: true
+  - terms:
+      en: ["orbital radar"]
+      ru: ["орбитальный радар"]
+    variant: environment_loop/orbital_radar
+    element: tech
+    unverified: true
+  - terms:
+      en: ["launch bay"]
+      ru: ["стартовый комплекс"]
+    variant: environment_loop/launch_bay
+    element: fire
+    unverified: true
+  - terms:
+      en: ["power pylon"]
+      ru: ["опора энергосети"]
+    variant: environment_loop/power_pylon
+    element: earth
+    unverified: true
+  - terms:
+      en: ["ice drill"]
+      ru: ["ледяной бур"]
+    variant: environment_loop/ice_drill
+    element: tech
+    unverified: true
+  - terms:
+      en: ["solar tracker"]
+      ru: ["поворотная солнечная батарея"]
+    variant: environment_loop/solar_tracker
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["pressure gate"]
+      ru: ["шлюзовая камера"]
+    variant: environment_loop/pressure_gate
+    element: tech
+    unverified: true
+  - terms:
+      en: ["fusion lab"]
+      ru: ["лаборатория синтеза"]
+    variant: environment_loop/fusion_lab
+    element: nature
+    unverified: true
+  - terms:
+      en: ["scout pad"]
+      ru: ["площадка разведчика"]
+    variant: environment_loop/scout_pad
+    element: fire
+    unverified: true
+  - terms:
+      en: ["freight bot"]
+      ru: ["грузовой робот"]
+    variant: environment_loop/freight_bot
+    element: earth
+    unverified: true
+  - terms:
+      en: ["thermal vent"]
+      ru: ["термальная турбина"]
+    variant: environment_loop/thermal_vent
+    element: fire
+    unverified: true
+  - terms:
+      en: ["docking clamp"]
+      ru: ["стыковочный узел"]
+    variant: environment_loop/docking_clamp
+    element: tech
+    unverified: true
+  - terms:
+      en: ["cargo sling"]
+      ru: ["грузовая подвеска"]
+    variant: environment_loop/cargo_sling
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["relay dish"]
+      ru: ["станция дальней связи"]
+    variant: environment_loop/relay_dish
+    element: nature
+    unverified: true
+  - terms:
+      en: ["ore separator"]
+      ru: ["сепаратор руды"]
+    variant: environment_loop/ore_separator
+    element: earth
+    unverified: true
+  - terms:
+      en: ["rescue beacon"]
+      ru: ["аварийный маяк"]
+    variant: environment_loop/rescue_beacon
+    element: fire
+    unverified: true
+  - terms:
+      en: ["listening array"]
+      ru: ["акустическая решётка"]
+    variant: environment_loop/listening_array
+    element: tech
+    unverified: true
+  - terms:
+      en: ["radio silo"]
+      ru: ["башня радиосвязи"]
+    variant: environment_loop/radio_silo
+    element: earth
+    unverified: true
+  - terms:
+      en: ["plasma hammer"]
+      ru: ["плазменный молот"]
+    variant: environment_loop/plasma_hammer
+    element: tech
+    unverified: true
+  - terms:
+      en: ["colony centrifuge"]
+      ru: ["центрифуга колонии"]
+    variant: environment_loop/colony_centrifuge
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["airlock stairs"]
+      ru: ["трап шлюза"]
+    variant: environment_loop/airlock_stairs
+    element: tech
+    unverified: true
+  - terms:
+      en: ["transfer pipe"]
+      ru: ["пневмопочта"]
+    variant: environment_loop/transfer_pipe
+    element: nature
+    unverified: true
+  - terms:
+      en: ["bio foundry"]
+      ru: ["биофабрика"]
+    variant: environment_loop/bio_foundry
+    element: nature
+    unverified: true
+  - terms:
+      en: ["scanner arch"]
+      ru: ["рамка сканера"]
+    variant: environment_loop/scanner_arch
+    element: earth
+    unverified: true
+  - terms:
+      en: ["hydrogen stack"]
+      ru: ["водородная станция"]
+    variant: environment_loop/hydrogen_stack
+    element: arcane
+    unverified: true

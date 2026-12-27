@@ -1,0 +1,12 @@
+{
+  "asset": "post_solar_tracker.mesh.json",
+  "kind": "Twin photovoltaic wings tilt above a sealed battery bunker and turn to follow the sun.",
+  "triangles": 664,
+  "generator": {
+    "script": "tools/meshes/outpost.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

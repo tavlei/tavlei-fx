@@ -1,0 +1,12 @@
+{
+  "asset": "post_airlock_stairs.mesh.json",
+  "kind": "A boarding ramp folds up to meet the orange edge of an airlock.",
+  "triangles": 856,
+  "generator": {
+    "script": "tools/meshes/outpost.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
