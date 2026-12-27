@@ -4198,3 +4198,147 @@ aliases:
     variant: summon/ink_octopus
     element: void
     unverified: true
+  - terms:
+      en: ["dawn sword"]
+      ru: ["клинок рассвета"]
+    variant: loot_beam/dawn_sword
+    element: fire
+    unverified: true
+  - terms:
+      en: ["astral key"]
+      ru: ["ключ звёздочёта"]
+    variant: loot_beam/astral_key
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["bee sceptre"]
+      ru: ["скипетр пасечника"]
+    variant: loot_beam/bee_sceptre
+    element: nature
+    unverified: true
+  - terms:
+      en: ["rain flask"]
+      ru: ["фляга дождя"]
+    variant: loot_beam/rain_flask
+    element: ice
+    unverified: true
+  - terms:
+      en: ["embers bell"]
+      ru: ["колокольчик углей"]
+    variant: loot_beam/embers_bell
+    element: fire
+    unverified: true
+  - terms:
+      en: ["tidal trident"]
+      ru: ["трезубец прилива"]
+    variant: loot_beam/tidal_trident
+    element: earth
+    unverified: true
+  - terms:
+      en: ["moon lyre"]
+      ru: ["лунная лира"]
+    variant: loot_beam/moon_lyre
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["gilded fan"]
+      ru: ["золочёный веер"]
+    variant: loot_beam/gilded_fan
+    element: nature
+    unverified: true
+  - terms:
+      en: ["prism cube"]
+      ru: ["призменный куб"]
+    variant: loot_beam/prism_cube
+    element: ice
+    unverified: true
+  - terms:
+      en: ["lotus crown"]
+      ru: ["венец лотоса"]
+    variant: loot_beam/lotus_crown
+    element: nature
+    unverified: true
+  - terms:
+      en: ["bird pin"]
+      ru: ["птичья брошь"]
+    variant: loot_beam/bird_pin
+    element: fire
+    unverified: true
+  - terms:
+      en: ["winding dial"]
+      ru: ["заводной циферблат"]
+    variant: loot_beam/winding_dial
+    element: earth
+    unverified: true
+  - terms:
+      en: ["vine bow"]
+      ru: ["лук ползучей лозы"]
+    variant: loot_beam/vine_bow
+    element: nature
+    unverified: true
+  - terms:
+      en: ["clockwork wing"]
+      ru: ["заводное крыло"]
+    variant: loot_beam/clockwork_wing
+    element: earth
+    unverified: true
+  - terms:
+      en: ["marine locket"]
+      ru: ["морской медальон"]
+    variant: loot_beam/marine_locket
+    element: ice
+    unverified: true
+  - terms:
+      en: ["rose compass"]
+      ru: ["роза путников"]
+    variant: loot_beam/rose_compass
+    element: fire
+    unverified: true
+  - terms:
+      en: ["lunar quiver"]
+      ru: ["лунный колчан"]
+    variant: loot_beam/lunar_quiver
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["guardian lantern"]
+      ru: ["фонарь стража"]
+    variant: loot_beam/guardian_lantern
+    element: earth
+    unverified: true
+  - terms:
+      en: ["arc companion"]
+      ru: ["шаровая молния"]
+    variant: loot_beam/arc_companion
+    element: ice
+    unverified: true
+  - terms:
+      en: ["rune hammer"]
+      ru: ["рунический молот"]
+    variant: loot_beam/rune_hammer
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["sun mirror"]
+      ru: ["зеркало солнца"]
+    variant: loot_beam/sun_mirror
+    element: fire
+    unverified: true
+  - terms:
+      en: ["aquifer crystal"]
+      ru: ["кристалл источника"]
+    variant: loot_beam/aquifer_crystal
+    element: ice
+    unverified: true
+  - terms:
+      en: ["seed pendant"]
+      ru: ["кулон семени"]
+    variant: loot_beam/seed_pendant
+    element: nature
+    unverified: true
+  - terms:
+      en: ["star chalice"]
+      ru: ["чаша звёзд"]
+    variant: loot_beam/star_chalice
+    element: arcane
+    unverified: true

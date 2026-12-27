@@ -1892,7 +1892,57 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, glow, sparks, decal]
-    variants: [common, uncommon, rare, epic, legendary]
+    variants: [common, uncommon, rare, epic, legendary, dawn_sword, astral_key, bee_sceptre, rain_flask, embers_bell, tidal_trident, moon_lyre, gilded_fan, prism_cube, lotus_crown, bird_pin, winding_dial, vine_bow, clockwork_wing, marine_locket, rose_compass, lunar_quiver, guardian_lantern, arc_companion, rune_hammer, sun_mirror, aquifer_crystal, seed_pendant, star_chalice]
+    variant_specs:
+      star_chalice: [realistic, arcane, basic]
+      seed_pendant: [realistic, nature, basic]
+      aquifer_crystal: [realistic, ice, basic]
+      sun_mirror: [realistic, fire, basic]
+      rune_hammer: [realistic, arcane, basic]
+      arc_companion: [realistic, ice, basic]
+      guardian_lantern: [realistic, earth, basic]
+      lunar_quiver: [realistic, arcane, basic]
+      rose_compass: [realistic, fire, basic]
+      marine_locket: [realistic, ice, basic]
+      clockwork_wing: [realistic, earth, basic]
+      vine_bow: [realistic, nature, basic]
+      winding_dial: [realistic, earth, basic]
+      bird_pin: [realistic, fire, basic]
+      lotus_crown: [realistic, nature, basic]
+      prism_cube: [realistic, ice, basic]
+      gilded_fan: [realistic, nature, basic]
+      moon_lyre: [realistic, arcane, basic]
+      tidal_trident: [realistic, earth, basic]
+      embers_bell: [realistic, fire, basic]
+      rain_flask: [realistic, ice, basic]
+      bee_sceptre: [realistic, nature, basic]
+      astral_key: [realistic, arcane, basic]
+      dawn_sword: [realistic, fire, basic]
+    variant_briefs:
+      star_chalice: "A narrow stem and broad two-handled bowl support a golden wishing star."
+      seed_pendant: "A young shoot climbs out of a golden pendant with three bright berries."
+      aquifer_crystal: "A faceted blue mineral shard rests in a three-claw clasp."
+      sun_mirror: "A hand mirror surrounded by flame rays catches a floating star."
+      rune_hammer: "A long rune hammer with crystal pins and a wrapped haft."
+      arc_companion: "A pair of electrodes hold a bent plasma filament in a steel frame."
+      guardian_lantern: "A four-post lantern shows a suspended teal flame in a plated cage."
+      lunar_quiver: "Three fletched arrows rise from a banded velvet quiver."
+      rose_compass: "A double needle sits above four compass points and a black enamel rose."
+      marine_locket: "A turquoise porthole opens on three little crests in a scalloped frame."
+      clockwork_wing: "A clockwork glider with a geared pin and two arrays of steel winglets."
+      vine_bow: "A vine bow holds a nocked luminous shaft and curled bark tips."
+      winding_dial: "A luminous clock face hangs from a small winding handle."
+      bird_pin: "A little firebird brooch fans out three gilded tail feathers."
+      lotus_crown: "A flower crown holds seven raised petals on two enamel hoops."
+      prism_cube: "An open cube traps a cut prism behind riveted edges."
+      gilded_fan: "An open festival fan with gilded ribs and a tassel at its hinge."
+      moon_lyre: "Five silver strings bridge the curved arms of a moon lyre."
+      tidal_trident: "A teal trident with an anchor grip forks into three unequal tines."
+      embers_bell: "A flared temple bell with a tall ring and a glowing clapper."
+      rain_flask: "A pale silver rain flask holds a blue lens and a dark stopper."
+      bee_sceptre: "A honey sceptre with hexagonal amber cells and short glass wings."
+      astral_key: "A double-walled key carries a little sun around its bow."
+      dawn_sword: "A two-edged sword with a ruby fuller and a rising brass guard."
     synonyms:
       en: [loot beam, loot drop, drop highlight, rarity beam]
       zh: [光柱]

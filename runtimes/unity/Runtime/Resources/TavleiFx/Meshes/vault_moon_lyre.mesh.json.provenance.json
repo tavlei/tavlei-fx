@@ -1,0 +1,12 @@
+{
+  "asset": "vault_moon_lyre.mesh.json",
+  "kind": "Five silver strings bridge the curved arms of a moon lyre.",
+  "triangles": 596,
+  "generator": {
+    "script": "tools/meshes/treasury.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

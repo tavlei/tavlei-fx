@@ -1,0 +1,12 @@
+{
+  "asset": "vault_aquifer_crystal.mesh.json",
+  "kind": "A faceted blue mineral shard rests in a three-claw clasp.",
+  "triangles": 228,
+  "generator": {
+    "script": "tools/meshes/treasury.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
