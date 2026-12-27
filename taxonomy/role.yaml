@@ -1120,8 +1120,57 @@ values:
     lifecycle: one_shot
     phases: [anticipation, travel, dissipation]
     anatomy: [trail, smoke, sparks, distortion]
-    variants: [dash, leap, afterimage, speed_lines, roll, air_dash, charge, grapple, zigzag]
+    variants: [dash, leap, afterimage, speed_lines, roll, air_dash, charge, grapple, zigzag, sprint_echo, flare_vault, glacier_slide, corkscrew, rolling_comet, cartwheel, spring_kick, comet_dive, ghost_walk, azure_skate, star_flip, vaulting_ram, phase_cut, tide_surf, kite_step, flash_faint, aerial_split, stair_skip, scarlet_tumble, echo_hurdle, inverted_pike, rolling_thunder, slipstream, last_stand]
+    variant_specs:
+      last_stand: [realistic, holy, basic]
+      slipstream: [realistic, wind, basic]
+      rolling_thunder: [realistic, sound, basic]
+      inverted_pike: [realistic, ice, basic]
+      echo_hurdle: [realistic, lightning, basic]
+      scarlet_tumble: [realistic, blood, basic]
+      stair_skip: [realistic, tech, basic]
+      aerial_split: [realistic, arcane, basic]
+      flash_faint: [realistic, lightning, basic]
+      kite_step: [realistic, wind, basic]
+      tide_surf: [realistic, water, basic]
+      phase_cut: [realistic, tech, basic]
+      vaulting_ram: [realistic, earth, basic]
+      star_flip: [realistic, holy, basic]
+      azure_skate: [realistic, water, basic]
+      ghost_walk: [realistic, dark, basic]
+      comet_dive: [realistic, fire, basic]
+      spring_kick: [realistic, nature, basic]
+      cartwheel: [realistic, holy, basic]
+      rolling_comet: [realistic, lava, basic]
+      corkscrew: [realistic, arcane, basic]
+      glacier_slide: [realistic, ice, basic]
+      flare_vault: [realistic, fire, basic]
+      sprint_echo: [realistic, wind, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      last_stand: "A short gold step ends with a kneeling guard and a delayed flash of resolve."
+      slipstream: "A runner leans into a turquoise slipstream and levels out into a long glide."
+      rolling_thunder: "A high diving turn packs into a double roll with a low thunder clap."
+      inverted_pike: "A half-turn pike straightens into a silver backward somersault."
+      echo_hurdle: "A golden lead foot sweeps a low obstacle in one clean bound."
+      scarlet_tumble: "A red diving roll lengthens into a low fast slide."
+      stair_skip: "A quick leading knee and trailing toe trade places beneath a neon heel trail."
+      aerial_split: "A radiant split at the apex leaves paired fuchsia glints on landing."
+      flash_faint: "A false start breaks into two brief yellow feints and a final lunge."
+      kite_step: "A single powerful step spreads into a high, controlled glide."
+      tide_surf: "A rider carves across a small blue crest before lifting both arms."
+      phase_cut: "A scissoring arm slices a cold white trail in two."
+      vaulting_ram: "A heavy shoulder charge drives through a short hop and skids to a stop."
+      star_flip: "A backwards tuck opens into a rising star, then lands on one knee."
+      azure_skate: "A skating push cuts a curling wake into the floor."
+      ghost_walk: "Three ghostly silhouettes stretch into a low, vanishing stride."
+      comet_dive: "A rising launch gives way to a head-first dive and an orange landing spray."
+      spring_kick: "A planted heel launches a green jumping kick with a sharp midair extension."
+      cartwheel: "A broad gold cartwheel leaves a slow pair of inverted echoes."
+      rolling_comet: "A tight forward roll turns fiery spray into a moving wheel."
+      corkscrew: "An indigo coil traces a full aerial twist between two bright flares."
+      glacier_slide: "A skater drops below the line of fire and slides into a fan of ice splinters."
+      flare_vault: "A short fiery takeoff curls into a high vault and a heavy two-footed landing."
+      sprint_echo: "A trailing line of mint afterimages follows a runner at full extension."
       roll: "dodge roll: dust kicks at the start and the end with a low blur along the path"
       air_dash: "mid-air burst with a ring of air left behind and stretched streaks"
       charge: "shoulder rush with a forward bow wave of air and dust at the feet"

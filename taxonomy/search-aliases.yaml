@@ -3478,3 +3478,147 @@ aliases:
     variant: level_up/master_navigator
     element: arcane
     unverified: true
+  - terms:
+      en: ["sprint echo"]
+      ru: ["эхо спринта"]
+    variant: dash/sprint_echo
+    element: wind
+    unverified: true
+  - terms:
+      en: ["flare vault"]
+      ru: ["огненный прыжок"]
+    variant: dash/flare_vault
+    element: fire
+    unverified: true
+  - terms:
+      en: ["glacier slide"]
+      ru: ["ледяной подкат"]
+    variant: dash/glacier_slide
+    element: ice
+    unverified: true
+  - terms:
+      en: ["corkscrew"]
+      ru: ["винтовой рывок"]
+    variant: dash/corkscrew
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["rolling comet"]
+      ru: ["перекат кометы"]
+    variant: dash/rolling_comet
+    element: lava
+    unverified: true
+  - terms:
+      en: ["cartwheel"]
+      ru: ["колесо"]
+    variant: dash/cartwheel
+    element: holy
+    unverified: true
+  - terms:
+      en: ["spring kick"]
+      ru: ["удар с наскока"]
+    variant: dash/spring_kick
+    element: nature
+    unverified: true
+  - terms:
+      en: ["comet dive"]
+      ru: ["пикирование кометы"]
+    variant: dash/comet_dive
+    element: fire
+    unverified: true
+  - terms:
+      en: ["ghost walk"]
+      ru: ["призрачный шаг"]
+    variant: dash/ghost_walk
+    element: dark
+    unverified: true
+  - terms:
+      en: ["azure skate"]
+      ru: ["лазурное скольжение"]
+    variant: dash/azure_skate
+    element: water
+    unverified: true
+  - terms:
+      en: ["star flip"]
+      ru: ["звёздное сальто"]
+    variant: dash/star_flip
+    element: holy
+    unverified: true
+  - terms:
+      en: ["vaulting ram"]
+      ru: ["таран с прыжка"]
+    variant: dash/vaulting_ram
+    element: earth
+    unverified: true
+  - terms:
+      en: ["phase cut"]
+      ru: ["фазовый разрез"]
+    variant: dash/phase_cut
+    element: tech
+    unverified: true
+  - terms:
+      en: ["tide surf"]
+      ru: ["выход на волну"]
+    variant: dash/tide_surf
+    element: water
+    unverified: true
+  - terms:
+      en: ["kite step"]
+      ru: ["шаг коршуна"]
+    variant: dash/kite_step
+    element: wind
+    unverified: true
+  - terms:
+      en: ["flash faint"]
+      ru: ["ложный выпад"]
+    variant: dash/flash_faint
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["aerial split"]
+      ru: ["шпагат в прыжке"]
+    variant: dash/aerial_split
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["stair skip"]
+      ru: ["скачок по ступеням"]
+    variant: dash/stair_skip
+    element: tech
+    unverified: true
+  - terms:
+      en: ["scarlet tumble"]
+      ru: ["алый кувырок"]
+    variant: dash/scarlet_tumble
+    element: blood
+    unverified: true
+  - terms:
+      en: ["echo hurdle"]
+      ru: ["прыжок через барьер"]
+    variant: dash/echo_hurdle
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["inverted pike"]
+      ru: ["прыжок согнувшись"]
+    variant: dash/inverted_pike
+    element: ice
+    unverified: true
+  - terms:
+      en: ["rolling thunder"]
+      ru: ["раскат грома"]
+    variant: dash/rolling_thunder
+    element: sound
+    unverified: true
+  - terms:
+      en: ["slipstream"]
+      ru: ["воздушный коридор"]
+    variant: dash/slipstream
+    element: wind
+    unverified: true
+  - terms:
+      en: ["last stand"]
+      ru: ["последний рубеж"]
+    variant: dash/last_stand
+    element: holy
+    unverified: true
