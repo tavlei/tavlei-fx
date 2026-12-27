@@ -1,0 +1,12 @@
+{
+  "asset": "tide_pump.mesh.json",
+  "kind": "A crank pump on a stone intake with two rising pipes",
+  "triangles": 1036,
+  "generator": {
+    "script": "tools/meshes/docklands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

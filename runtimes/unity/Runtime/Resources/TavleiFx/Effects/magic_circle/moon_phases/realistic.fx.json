@@ -1,0 +1,6630 @@
+{
+  "defaultElement": "arcane",
+  "duration": 4,
+  "elements": {
+    "arcane": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "well_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "well",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        6.87,
+        -0.78
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.863,
+          "color": "#211f39",
+          "t": 0
+        },
+        {
+          "a": 0.863,
+          "color": "#211f39",
+          "t": 1
+        }
+      ],
+      "id": "well",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -5,
+        "texture": {
+          "file": "textures/procedural/seal_enamel.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.303711,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "etch_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "etch",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        6.87,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.946,
+          "color": "#272035",
+          "t": 0
+        },
+        {
+          "a": 0.946,
+          "color": "#272035",
+          "t": 1
+        }
+      ],
+      "id": "etch",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 0.923,
+        "mode": "billboard",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/seal_moons.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.376905,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 8,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "seal_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "seal",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        6.87,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.839,
+          "color": "#9978ff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf85",
+          "t": 0.168
+        },
+        {
+          "a": 0.839,
+          "color": "#9978ff",
+          "t": 0.413
+        },
+        {
+          "a": 1,
+          "color": "#ffdf85",
+          "t": 0.718
+        },
+        {
+          "a": 0.839,
+          "color": "#9978ff",
+          "t": 1
+        }
+      ],
+      "id": "seal",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.572,
+        "mode": "billboard",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/seal_moons.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.327,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 8,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "tint_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "tint",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        6.87,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.149,
+          "color": "#9978ff",
+          "t": 0
+        },
+        {
+          "a": 0.263,
+          "color": "#ffdf85",
+          "t": 0.168
+        },
+        {
+          "a": 0.149,
+          "color": "#9978ff",
+          "t": 0.413
+        },
+        {
+          "a": 0.263,
+          "color": "#ffdf85",
+          "t": 0.718
+        },
+        {
+          "a": 0.149,
+          "color": "#9978ff",
+          "t": 1
+        }
+      ],
+      "id": "tint",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.113,
+        "mode": "billboard",
+        "order": -1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.1273799999999996,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "planet_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "planet",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        6.930000000000001,
+        0.8400000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.889,
+          "color": "#1e2454",
+          "t": 0
+        },
+        {
+          "a": 0.997,
+          "color": "#392969",
+          "t": 0.168
+        },
+        {
+          "a": 0.889,
+          "color": "#1e2454",
+          "t": 0.413
+        },
+        {
+          "a": 0.997,
+          "color": "#392969",
+          "t": 0.718
+        },
+        {
+          "a": 0.889,
+          "color": "#1e2454",
+          "t": 1
+        }
+      ],
+      "id": "planet",
+      "lifetime": 4,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.141,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/scribe_globe.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.036,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        37.83,
+        6.51,
+        3.5100000000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_0",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1111111
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        37.255278000000004,
+        13.079112,
+        3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_1",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2222222
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        35.548572,
+        19.448622,
+        1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_2",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        32.76174,
+        25.425,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_3",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4444444
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        28.97946,
+        30.826655999999996,
+        -1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_4",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5555556
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        24.316656000000002,
+        35.48946,
+        -3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_5",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6666667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        18.915,
+        39.27174,
+        -3.5100000000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_6",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7777778
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        12.938622,
+        42.058572000000005,
+        -3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_7",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8888889
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.5691120000000005,
+        43.765278,
+        -1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_8",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_9_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        44.34,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_9",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1111111
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_10_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -6.5691120000000005,
+        43.765278,
+        1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_10",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2222222
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_11_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -12.938622,
+        42.058572000000005,
+        3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_11",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_12_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.915,
+        39.27174,
+        3.5100000000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_12",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4444444
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_13_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -24.316656000000002,
+        35.48946,
+        3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_13",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5555556
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_14_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -28.97946,
+        30.826655999999996,
+        1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_14",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6666667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_15_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -32.76174,
+        25.425,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_15",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.7777778
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_16_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -35.548572,
+        19.448622,
+        -1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_16",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.8888889
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_17_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -37.255278000000004,
+        13.079112,
+        -3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_17",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_18_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_18",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -37.83,
+        6.51,
+        -3.5100000000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_18",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.1111111
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_19_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_19",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -37.255278000000004,
+        -0.059112000000000005,
+        -3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_19",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.2222222
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_20_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_20",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -35.548572,
+        -6.428622,
+        -1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_20",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.3333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_21_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_21",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -32.76174,
+        -12.405,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_21",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.4444444
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_22_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_22",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -28.97946,
+        -17.806656,
+        1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_22",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.5555556
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_23_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_23",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -24.316656000000002,
+        -22.46946,
+        3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_23",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.6666667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_24_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_24",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.915,
+        -26.25174,
+        3.5100000000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_24",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.7777778
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_25_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_25",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -12.938622,
+        -29.038572000000002,
+        3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_25",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.8888889
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_26_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_26",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -6.5691120000000005,
+        -30.745278,
+        1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_26",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_27_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_27",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -31.32,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_27",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.1111111
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_28_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_28",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.5691120000000005,
+        -30.745278,
+        -1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_28",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.2222222
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_29_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_29",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        12.938622,
+        -29.038572000000002,
+        -3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_29",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.3333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_30_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_30",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        18.915,
+        -26.25174,
+        -3.5100000000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_30",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.4444444
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_31_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_31",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        24.316656000000002,
+        -22.46946,
+        -3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_31",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.5555556
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_32_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_32",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        28.97946,
+        -17.806656,
+        -1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_32",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.6666667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_33_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_33",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        32.76174,
+        -12.405,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_33",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.7777778
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_34_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_34",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        35.548572,
+        -6.428622,
+        1.7550000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_34",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.8888889
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "comet_35_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "comet_35",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        37.255278000000004,
+        -0.059112000000000005,
+        3.03975
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#96faff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#96faff",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#4469ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#4469ff",
+          "t": 1
+        }
+      ],
+      "id": "comet_35",
+      "lifetime": 0.616,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.368,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.169,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_0",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2352941
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_1",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4705882
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_2",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7058824
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_3",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9411765
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_4",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1764706
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_5",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4117647
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_6",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6470588
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_7",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.8823529
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_8",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.1176471
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_9_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_9",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.3529412
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_10_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_10",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.5882353
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_11_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_11",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.8235294
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_12_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_12",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.0588235
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_13_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_13",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.2941176
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_14_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_14",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.5294118
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_15_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_15",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.7647059
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "stars_16_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "stars_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        8.49,
+        2.43
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff4be",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#7cb5ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#7cb5ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "stars_16",
+      "lifetime": 1.137,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.051
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.404,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.604,
+        "type": "sphere"
+      },
+      "size": [
+        0.067,
+        0.204
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.031,
+        0.207,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "glow_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "glow",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -26.07,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.863,
+          "color": "#564496",
+          "t": 0
+        },
+        {
+          "a": 0.863,
+          "color": "#564496",
+          "t": 1
+        }
+      ],
+      "id": "glow",
+      "lifetime": 4,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.314,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    }
+  ],
+  "fxir": "1.0",
+  "id": "magic_circle/moon_phases",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 4,
+      "name": "loop",
+      "start": 0
+    }
+  ],
+  "seed": 94,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "area",
+      "caster"
+    ],
+    "intensity": "defensive",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "magic_circle"
+  }
+}

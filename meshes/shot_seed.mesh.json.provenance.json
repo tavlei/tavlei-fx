@@ -1,0 +1,12 @@
+{
+  "asset": "shot_seed.mesh.json",
+  "kind": "A winged burr built from two fans of thorns and one ripe seed",
+  "triangles": 430,
+  "generator": {
+    "script": "tools/meshes/artillery.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

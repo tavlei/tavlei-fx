@@ -1,0 +1,12 @@
+{
+  "asset": "clock_hand.mesh.json",
+  "kind": "Counterbalanced diamond tipped minute hand",
+  "triangles": 92,
+  "generator": {
+    "script": "tools/meshes/hamlets.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

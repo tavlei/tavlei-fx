@@ -1,0 +1,12 @@
+{
+  "asset": "ratchet.mesh.json",
+  "kind": "A tiered circular pivot with luminous tick marks",
+  "triangles": 384,
+  "generator": {
+    "script": "tools/meshes/dungeon.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

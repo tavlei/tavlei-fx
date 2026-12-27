@@ -1,0 +1,12 @@
+{
+  "asset": "dipping_rack.mesh.json",
+  "kind": "A pair of coloured coils with a lowering lifting yoke",
+  "triangles": 360,
+  "generator": {
+    "script": "tools/meshes/docklands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

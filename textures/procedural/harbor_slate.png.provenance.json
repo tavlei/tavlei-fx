@@ -1,0 +1,11 @@
+{
+  "asset": "harbor_slate.png",
+  "kind": "Silver masonry, glazed indigo tile, night slate and frosted glass",
+  "generator": {
+    "script": "tools/meshes/hamlets.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

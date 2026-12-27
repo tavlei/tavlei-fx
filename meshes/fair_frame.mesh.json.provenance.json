@@ -1,0 +1,12 @@
+{
+  "asset": "fair_frame.mesh.json",
+  "kind": "A-frame pier on a low timber platform with ticket booth",
+  "triangles": 256,
+  "generator": {
+    "script": "tools/meshes/midway.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

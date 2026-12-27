@@ -1,0 +1,12 @@
+{
+  "asset": "mill_track.mesh.json",
+  "kind": "Parallel iron runners with rivets and end stops",
+  "triangles": 352,
+  "generator": {
+    "script": "tools/meshes/dungeon.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

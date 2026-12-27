@@ -274,8 +274,41 @@ values:
     lifecycle: loop
     phases: [travel]
     anatomy: [core, glow, trail, sparks]
-    variants: [orb, bolt, arrow, missile, tracer, lob, lance, disc, orbiting, bouncing, grenade, homing_swarm, boulder, needle, sniper_trail, flare, cannonball, shuriken, boomerang, spear, spit, bubble, spread, comet, fuse_bomb]
+    variants: [orb, bolt, arrow, missile, tracer, lob, lance, disc, orbiting, bouncing, grenade, homing_swarm, boulder, needle, sniper_trail, flare, cannonball, shuriken, boomerang, spear, spit, bubble, spread, comet, fuse_bomb, seraph_arrow, tidal_harpoon, hornet_round, rime_spindle, bearded_axe, thunder_maul, crescent_wheel, glacier_bolas, brass_auger, paper_glider, coral_shell, burdock, copper_flip, crystal_baton, volatile_flask, flying_bell]
+    variant_specs:
+      flying_bell: [realistic, sound, damage]
+      volatile_flask: [realistic, fire, damage]
+      crystal_baton: [realistic, arcane, damage]
+      copper_flip: [realistic, physical, damage]
+      burdock: [realistic, nature, damage]
+      coral_shell: [realistic, water, damage]
+      paper_glider: [realistic, wind, damage]
+      brass_auger: [realistic, tech, damage]
+      glacier_bolas: [realistic, ice, damage]
+      crescent_wheel: [realistic, blood, damage]
+      thunder_maul: [realistic, lightning, damage]
+      bearded_axe: [realistic, physical, damage]
+      rime_spindle: [realistic, ice, damage]
+      hornet_round: [realistic, poison, damage]
+      tidal_harpoon: [realistic, water, damage]
+      seraph_arrow: [realistic, holy, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      flying_bell: "A swaying brass bell rings three times, each sound wave wider and softer than the previous one."
+      volatile_flask: "A ruby bottle arcs over the target, scatters glass and lights two small tongues of fire."
+      crystal_baton: "A double crystal baton traces a violet curve. Two green stars race away from the point of contact."
+      copper_flip: "A copper token flashes on each turn and showers the target in smaller bouncing coins."
+      burdock: "A gilded burr unfurls a fan of green leaves and a warm seed star on contact."
+      coral_shell: "A pink horned conch flips over its lip and breaks into a tide of multicolored bubbles."
+      paper_glider: "An ivory paper glider banks from wing to wing before its folds scatter like feathers."
+      brass_auger: "A brass auger spirals into a plate and spits heated metal along the entry line."
+      glacier_bolas: "Three ice weights tied by a chain swing through an arc and split into a triangular spray."
+      crescent_wheel: "Eight hooked red blades saw through the air. The return stroke tears open a thin red cut."
+      thunder_maul: "A turning maul with brass studs calls down a jagged discharge and a spray of sparks."
+      bearded_axe: "A broad bearded axe turns end over end and sticks at an angle in a cloud of splinters."
+      rime_spindle: "A spinning spindle of frost shatters into flat ice shards. A snow crystal hangs for a moment."
+      hornet_round: "Striped capsule spinning along its axis with a widening fog of pollen and black stingers."
+      tidal_harpoon: "A barbed harpoon draws a thin tidal line before whipping a narrow crest backwards."
+      seraph_arrow: "Twin winglets flash on a sun arrow. Three crossed shafts of light climb out of its impact."
       grenade: "tumbling grenade body with fuse sparks and a thin smoke trail on its arc"
       homing_swarm: "several small darts that curve and weave toward the target, each with a short trail"
       boulder: "hurled rock that tumbles, sheds pebbles and drags a dust trail"
@@ -554,8 +587,37 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [decal, core, smoke, sparks, linger]
-    variants: [puddle, surface, trap, mine, wall, caltrops, web, oil, sanctuary, slow_field]
+    variants: [puddle, surface, trap, mine, wall, caltrops, web, oil, sanctuary, slow_field, spike_plate, rail_saw, crescent_rotor, spiked_pendulum, stamp_press, spine_roller, serpent_darts, scanner_cross, arc_fence, fume_grate, ice_prison, iron_jaw, flame_scanner, magnetic_well]
+    variant_specs:
+      magnetic_well: [realistic, tech, defensive]
+      flame_scanner: [realistic, fire, defensive]
+      iron_jaw: [realistic, physical, defensive]
+      ice_prison: [realistic, ice, defensive]
+      fume_grate: [realistic, poison, defensive]
+      arc_fence: [realistic, lightning, defensive]
+      scanner_cross: [realistic, tech, defensive]
+      serpent_darts: [realistic, poison, defensive]
+      spine_roller: [realistic, physical, defensive]
+      stamp_press: [realistic, physical, defensive]
+      spiked_pendulum: [realistic, physical, defensive]
+      crescent_rotor: [realistic, physical, defensive]
+      rail_saw: [realistic, physical, defensive]
+      spike_plate: [realistic, physical, defensive]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      magnetic_well: "Iron filings stream toward a horseshoe coil. A heavy stone floats above its poles and drops with an electrical kick when the field releases."
+      flame_scanner: "A furnace head sweeps a moving tongue of fire over a half circle. Embers break away from the plume as it changes direction."
+      iron_jaw: "Twin rows of iron teeth snap together on a bronze trigger. The moving jaw shudders before it opens and releases steam."
+      ice_prison: "Crystal teeth seal a ring in a clockwise wave. The last spire catches the first and a blue pulse flashes across the floor."
+      fume_grate: "A pressure grate leaks yellow gas in uneven plumes. Iridescent droplets burst over the centre as the warning ring brightens."
+      arc_fence: "Induction towers exchange a wandering electrical arc. It forks to the floor on alternate discharges and spits white sparks from the tips."
+      scanner_cross: "Four narrow laser lines scan the floor in a rotating cross. Short sparks appear just where the beams meet the perimeter."
+      serpent_darts: "The two stone serpents blink, then fire opposing volleys of darts. Green streaks mark each crossing before the impacts spark at the mouths."
+      spine_roller: "A metal drum rolls back and forth over the floor. Offset studs strike the stone in rows and kick hot grains out to either side."
+      stamp_press: "The crusher creeps up its rails and holds over the block. Its drop releases two banks of dust and a ring of fire."
+      spiked_pendulum: "A spiked weight swings under a red gantry. A shower of hot flecks grazes the floor as the ball passes the midpoint."
+      crescent_rotor: "Twin crescent blades sweep a low circle around a capstan. Glints move along the cutting edge and leave short copper streaks."
+      rail_saw: "A toothed disk traverses an iron track, scraping sparks from the runners and reversing its spin at the two end stops."
+      spike_plate: "Two signals precede a bed of iron spikes. The points burst through nine recessed sockets, pause at full height, then slide back."
       caltrops: "small spikes scattered on the ground, glinting so the area reads"
       web: "sticky web stretched on the ground with strands catching the light"
       # launch batch 3 (07.12.2026)
@@ -606,8 +668,39 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [decal, mesh_shape, glow, sparks]
-    variants: [ground, vertical, summon, sigil, ritual, seal]
+    variants: [ground, vertical, summon, sigil, ritual, seal, astral_clock, blossom_wheel, thunder_compass, thorn_knot, watching_eye, winter_lace, soul_net, tidal_spiral, sun_dial, crystal_lock, moon_phases, amber_hive, feather_vortex, alchemist_braid, brass_gears]
+    variant_specs:
+      brass_gears: [realistic, tech, defensive]
+      alchemist_braid: [realistic, poison, defensive]
+      feather_vortex: [realistic, wind, defensive]
+      amber_hive: [realistic, nature, defensive]
+      moon_phases: [realistic, arcane, defensive]
+      crystal_lock: [realistic, crystal, defensive]
+      sun_dial: [realistic, holy, defensive]
+      tidal_spiral: [realistic, water, defensive]
+      soul_net: [realistic, void, defensive]
+      winter_lace: [realistic, ice, defensive]
+      watching_eye: [realistic, dark, defensive]
+      thorn_knot: [realistic, nature, defensive]
+      thunder_compass: [realistic, lightning, defensive]
+      blossom_wheel: [realistic, nature, defensive]
+      astral_clock: [realistic, arcane, defensive]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
+      brass_gears: "Two linked escapements run inside a toothed ring. At each half turn a spark jumps across the gap and blue light traces the outer case."
+      alchemist_braid: "Two shifting triangles counterrotate under a floating potion. Green bubbles spill into the three corners and dissolve into vapour."
+      feather_vortex: "Nine bright feathers spiral around an open centre. Two updrafts comb the outer rim into light wisps that lift away in opposite directions."
+      amber_hive: "A ring of amber cells pulses around a central hexagon. Six golden beads jump from one corner to the next as tiny sparks drift upward."
+      moon_phases: "Six gold crescents orbit a deep indigo core. A blue point slips between them and the inner stars go out in sequence."
+      crystal_lock: "A square lock of nested crystal plates opens in opposite directions. A blue key rises through the opening and settles as the diamonds align."
+      sun_dial: "A golden wheel hangs upright. Copper rays flare behind its rim and sparks escape in short looping prominences."
+      tidal_spiral: "Three hooked waves circle a pearl. Foam curls toward the centre and rolls back out in pale concentric rings."
+      soul_net: "A net of violet strands tightens around the centre. Blue motes trace the knots and are drawn up into a small suspended stone."
+      winter_lace: "An ice crystal turns above a bank of blue mist. Points appear in alternating pairs and loose snow drifts between the branches."
+      watching_eye: "An almond eye opens on a ring of rotating teeth. An amber glint follows the moving pupil and thin threads gather under the lower lid."
+      thorn_knot: "A garland of double vines moves across an inner rosette. Golden dew appears on the outside buds and pulled leaves follow the moving braid."
+      thunder_compass: "Six lightning pointers chase one another. A discharge crosses the circle and forks toward its nearest two points."
+      blossom_wheel: "Two layers of lit petals open and close. A moving flower rises out of the inner petals in a gentle stream of pollen."
+      astral_clock: "A thin brass orbit cuts through a face of turquoise hour marks. Two points of light track different hands and catch the dial at each quarter."
       ritual: "large multi-ring circle with candles of light at its points"
       seal: "glyph ring that closes around a target and locks with a flash"
     synonyms:
@@ -684,8 +777,33 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, core, glow, sparks, distortion, light]
-    variants: [vertical, ground, rift, wormhole, mirror]
+    variants: [vertical, ground, rift, wormhole, mirror, sunset_strait, boreal_pass, lava_foundry, eclipse_door, salt_beacon, coral_window, petal_road, city_in_clouds, hive_relay, planetarium, thunder_head, prism_corridor]
+    variant_specs:
+      prism_corridor: [realistic, void, idle]
+      thunder_head: [realistic, lightning, idle]
+      planetarium: [realistic, arcane, idle]
+      hive_relay: [realistic, tech, idle]
+      city_in_clouds: [realistic, wind, idle]
+      petal_road: [realistic, nature, idle]
+      coral_window: [realistic, water, idle]
+      salt_beacon: [realistic, water, idle]
+      eclipse_door: [realistic, earth, idle]
+      lava_foundry: [realistic, lava, idle]
+      boreal_pass: [realistic, ice, idle]
+      sunset_strait: [realistic, fire, idle]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
+      prism_corridor: "The walls of a glass corridor fold into the distance. Two pink glints escape along perpendicular seams."
+      thunder_head: "A wind-tossed sea and jagged lightning flash between two high ceramic insulators."
+      planetarium: "An eclipsing moon crosses the rings of a purple giant. Two comets follow inclined orbital rails."
+      hive_relay: "A hexagonal relay synchronizes six lamps with a rushing honeycomb of optical signals."
+      city_in_clouds: "Long pennants of mist glide between twin turrets in front of a castle in the clouds."
+      petal_road: "A blossom arch looks over a road of red cypresses. Two gusts pull petals down across the threshold."
+      coral_window: "A shoal scatters under underwater sunshafts. Bubbles escape between coral and a fan of shells."
+      salt_beacon: "A lighthouse casts over a dark crossing behind a compass. Warm tracer lights sweep the bezel."
+      eclipse_door: "Two suns in a brass diamond. A loose arc of sand catches the light and drops behind the stone hands."
+      lava_foundry: "Torrents of molten metal spill through a furnace with two smoking stacks and flying cinders."
+      boreal_pass: "An ice arch splits the treeline. Green curtains flicker beyond falling snow and ice."
+      sunset_strait: "Copper lamps sway in the heat above the salt sea. A segmented sun melts into the crossing."
       wormhole: "tunnel-like swirl with depth rings pulling inward"
       mirror: "upright shimmering surface with slow ripples across it"
     synonyms:
@@ -850,8 +968,35 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [decal, ring, core, smoke, sparks, light]
-    variants: [rise, drop, totem, elemental_form, swarm, turret, familiar, clone, weapon]
+    variants: [rise, drop, totem, elemental_form, swarm, turret, familiar, clone, weapon, snowy_owl, moon_bat, snow_hare, dawn_stag, meteor_ram, frost_hound, sun_lion, masked_scout, jade_turtle, pearl_koi, reef_horse, bumblebee, forest_hedgehog]
+    variant_specs:
+      forest_hedgehog: [realistic, earth, damage]
+      bumblebee: [realistic, nature, damage]
+      reef_horse: [realistic, water, damage]
+      pearl_koi: [realistic, water, damage]
+      jade_turtle: [realistic, water, damage]
+      masked_scout: [realistic, tech, damage]
+      sun_lion: [realistic, fire, damage]
+      frost_hound: [realistic, ice, damage]
+      meteor_ram: [realistic, fire, damage]
+      dawn_stag: [realistic, holy, damage]
+      snow_hare: [realistic, ice, damage]
+      moon_bat: [realistic, dark, damage]
+      snowy_owl: [realistic, ice, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      forest_hedgehog: "A hedgehog rolls through a ring of copper leaves, plants its paws and sends loose spines skipping across the soil."
+      bumblebee: "A bumblebee hovers in a figure eight, scattering grains of pollen from its feet. A six-sided light mark follows the turns."
+      reef_horse: "Bubbles climb in a helix around a coral-crested sea horse. The tail twists as a pair of light currents floats past the fins."
+      pearl_koi: "A pearl carp vaults from one pool to the next. The body turns nose down at the crest and bronze droplets follow its tail into the water."
+      jade_turtle: "A turtle surfaces through a pair of breaking ripples, tilts to show its jade scales and vanishes under a curtain of bubbles."
+      masked_scout: "A masked scout peeks out of a blue scan circle. A line of gold markers climbs its striped tail and a small key flickers into view."
+      sun_lion: "A lion cub appears under a disk of copper rays. Its mane flashes, its forepaws land and a circle of sparks rolls outward."
+      frost_hound: "A pale wolf bounds out of a cobalt mark. Cold breath spills from its muzzle and three shards of frost sweep past its paws."
+      meteor_ram: "A ram comes down on a burning ring with a heavy first step. A pair of sparks runs around the horns and two smaller hoof strikes kick out glowing dust."
+      dawn_stag: "A stag rises from a ring of amber leaves. Two bright threads climb into branching antlers and flare at the tine tips."
+      snow_hare: "A white hare makes two uneven hops over a snow seal. Each landing puffs out loose powder before its ears settle."
+      moon_bat: "A pair of spiral shadows opens into a gold-eyed bat. Its hinged wings beat faster as it swoops across the violet seal."
+      snowy_owl: "A snowy owl lifts through blue frost with three beats of its wings. Falling ice crystals trace the tips as it turns to face the caster."
       elemental_form: "matter swirls together into a body shape, then solidifies with a burst"
       swarm: "a cloud of insects gathers from all sides and takes a shape"
       # launch batch 3 (07.12.2026)
@@ -1007,8 +1152,37 @@ values:
     lifecycle: one_shot
     phases: [travel, impact, dissipation]
     anatomy: [sparks, trail, flash, smoke]
-    variants: [fireworks, confetti, streamers, sparkler, balloons, star_burst, coin_shower]
+    variants: [fireworks, confetti, streamers, sparkler, balloons, star_burst, coin_shower, gold_willow, peony_shell, heart_shell, ringed_planet, silver_palm, crossette, roman_candles, peacock_fan, whistling_bees, lucky_cat, lotus_firework, meteor_curtain, sun_wheel, triple_finale]
+    variant_specs:
+      triple_finale: [realistic, arcane, damage]
+      sun_wheel: [realistic, fire, damage]
+      meteor_curtain: [realistic, ice, damage]
+      lotus_firework: [realistic, nature, damage]
+      lucky_cat: [realistic, holy, damage]
+      whistling_bees: [realistic, fire, damage]
+      peacock_fan: [realistic, nature, damage]
+      roman_candles: [realistic, fire, damage]
+      crossette: [realistic, lightning, damage]
+      silver_palm: [realistic, ice, damage]
+      ringed_planet: [realistic, crystal, damage]
+      heart_shell: [realistic, fire, damage]
+      peony_shell: [realistic, arcane, damage]
+      gold_willow: [realistic, fire, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      triple_finale: "A gold shell climbs above two crossing comets. Rose and teal bursts frame a white final peony with falling silver leaves."
+      sun_wheel: "Three moving ignition points chase each other around a golden wheel, throwing showers of copper sparks along the tangents."
+      meteor_curtain: "An icy fuse runs along a suspended line. A curtain of fine blue sparks descends in ripples with bright points at the lower edge."
+      lotus_firework: "Five pairs of coral petals unfold around a spray of amber pollen. A second ring skims across the water below."
+      lucky_cat: "A gold outline follows the pointed ears and whiskers of a cat. The eyes flash turquoise and drift apart into the night."
+      whistling_bees: "A violet mine ejects a swarm of whistling embers. Each one bends into a crooked second flight before a final pinprick."
+      peacock_fan: "A tail of fan-shaped green plumes opens above a blue centre. Two concentric layers finish in gold and turquoise eyes."
+      roman_candles: "A row of five angled tubes fires in sequence. Each rising flare breaks into a different coloured spray with a curling trail."
+      crossette: "Eight violet comets split simultaneously into crisp four-point crosses. Short gold tails descend behind them."
+      silver_palm: "A bright trunk rises in three parallel streaks. Heavy fronds bend outward and a silver curtain falls one leaf at a time."
+      ringed_planet: "A turquoise globe blooms inside two tilted rings. The near and far arcs separate in depth as the blue centre crumbles."
+      heart_shell: "Two rising comets meet and a curved fan of pink points draws a heart. The tips break into red sparks as the outline falls."
+      peony_shell: "Nested shells of rose, indigo and lemon light expand into a peony. A second ring of white stars breaks inside the first."
+      gold_willow: "A gold shell breaks high overhead. Long drooping trails open into a willow and end in tiny orange stars just above the ground."
       streamers: "curled ribbons shot up from two sides, falling and twisting"
       sparkler: "hand sparkler loop: a spitting core and bright short-lived sparks"
       # launch batch 3 (07.12.2026)
@@ -1066,8 +1240,81 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane]
+    variant_specs:
+      mail_plane: [realistic, wind, idle]
+      night_bazaar: [realistic, fire, idle]
+      ferry_crossing: [realistic, water, idle]
+      water_shrine: [realistic, water, idle]
+      pouring_furnace: [realistic, lava, idle]
+      glasshouse: [realistic, nature, idle]
+      relay_station: [realistic, tech, idle]
+      bakery: [realistic, fire, idle]
+      dyer_shop: [realistic, water, idle]
+      tide_pump: [realistic, water, idle]
+      mine_lift: [realistic, crystal, idle]
+      sawmill: [realistic, physical, idle]
+      signal_box: [realistic, physical, idle]
+      drawbridge: [realistic, water, idle]
+      cargo_crane: [realistic, physical, idle]
+      cable_car: [realistic, tech, idle]
+      festival_tent: [realistic, fire, idle]
+      steam_organ: [realistic, sound, idle]
+      swing_boat: [realistic, physical, idle]
+      orrery: [realistic, arcane, idle]
+      floating_cottage: [realistic, arcane, idle]
+      carousel: [realistic, holy, idle]
+      fair_wheel: [realistic, tech, idle]
+      steam_train: [realistic, physical, idle]
+      lantern_fleet: [realistic, fire, idle]
+      airship: [realistic, wind, idle]
+      hot_air_balloon: [realistic, wind, idle]
+      wishing_well: [realistic, holy, idle]
+      smithy: [realistic, fire, idle]
+      bell_pavilion: [realistic, sound, idle]
+      portcullis: [realistic, physical, idle]
+      clocktower: [realistic, tech, idle]
+      observatory: [realistic, arcane, idle]
+      lighthouse: [realistic, water, idle]
+      watermill: [realistic, water, idle]
+      windmill: [realistic, wind, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      mail_plane: "A high-wing mail plane bobs on an updraft. Its airscrew spins while two pale streaks peel away astern."
+      night_bazaar: "A chain of five lanterns ripples from amber to coral over a quay. Moths follow a figure eight above the fruit crates."
+      ferry_crossing: "A covered ferry glides from one quay to the other, leaving short sparkling wakes between the lamp posts."
+      water_shrine: "Two ribbons descend from blue eaves into stone bowls as the windows of a three-storey shrine light up."
+      pouring_furnace: "A foundry ladle tips forward. A thin orange stream hits the cooling basin and throws sparks into the air."
+      glasshouse: "A sprout vane follows the wind above five panes of warm glass. Fresh pollen drifts across the roof."
+      relay_station: "A ceramic dish searches the sky, sending short blue pulses over a hilltop station."
+      bakery: "Steam curls over a striped awning. A knotted pastry sign swings from a beam above the fresh bread."
+      dyer_shop: "A dipping rack lifts two bright spools out of a pair of dye baths, dripping blue and pink."
+      tide_pump: "A green walking beam rocks over the tide pipes, sending alternating splashes into the harbor."
+      mine_lift: "An ore lift rises to its headgear with three blue crystals in the cage. The cable shortens until the ore reaches the chute."
+      sawmill: "A hooked blade spins over split logs while a moving fan of sawdust builds up below the feed table."
+      signal_box: "A striped semaphore lifts over a tiled signal house as steam escapes along a narrow track."
+      drawbridge: "A timber drawbridge pauses upright to let boats pass. Blue ripples run across the lock between the gatehouses."
+      cargo_crane: "A wooden dock crane lowers a lashed crate. The cable pays out at the speed of the sling and an amber lamp marks the hoist."
+      cable_car: "A glass carriage follows the sag of a cable between two towers. The windows shine at dusk as a gust blows snow through the pass."
+      festival_tent: "A striped tent sends a spiral of paper stars around its pennant. Lanterns flicker over the open curtains and warm confetti escapes the door."
+      steam_organ: "A fairground organ exhales a sequence of coloured vapours. Each pipe gives a distinct flash, followed by a shower of motes above its mouth."
+      swing_boat: "A miniature pirate boat arcs through the gantry. The pendulum slows at either end of the swing and catches a flash of light at the bottom."
+      orrery: "Three tilted brass rings carry small enamel planets around a miniature sun. A halo pulses on the spindle and cold stars blink between the orbits."
+      floating_cottage: "A tiny house and its fir trees float on an island of dark rock. Crystal spurs glimmer beneath it while a thin trail escapes from the chimney."
+      carousel: "Four carved horses circle beneath a striped canopy. Brass poles glint as they pass the front of the roundabout."
+      fair_wheel: "A Ferris wheel turns behind a ticket kiosk. A wave of warm bulbs circles the rim and a colder star blinks at the hub."
+      steam_train: "A miniature steam engine pumps its connecting rods while the chimney throws rhythmic puffs of smoke. A bright headlamp cuts through the exhaust."
+      lantern_fleet: "Silk lanterns drift upward in pairs and curve into a scattered procession. Sparks from the lower hoops float in their wake."
+      airship: "A brass skyship rocks on a current of air. An engine glows behind the gondola and narrow wind lines slip past the bow."
+      hot_air_balloon: "A striped balloon drifts above a bank of clouds. The burner flares beneath the envelope as the basket rises and gently lists."
+      wishing_well: "A wooden bucket lifts a glowing draught from a stone well. Droplets return to the pool and a little burst of starlight marks the wish."
+      smithy: "A trip hammer falls twice on a bar of hot metal. Hammer blows throw sparks past the anvil while smoke rises from the stone chimney."
+      bell_pavilion: "A hanging bell swings beneath lacquered eaves. Each side of the swing sends another soft wave across the steps."
+      portcullis: "A castle gate lifts between watch towers. The iron tips hang for a moment then drop together with sparks and a puff of road dust."
+      clocktower: "A long hand runs up the face of a tiled clocktower. The dial glints on each quarter and a cyan pulse spreads on the hour."
+      observatory: "A brass reflecting telescope on a verdigris dome tracks a bright transit. Blue sparks trail across the arc of its eyepiece."
+      lighthouse: "A striped lighthouse sweeps a beam across the sea. A flash flares through the glass each time the reflector faces the viewer."
+      watermill: "A flume empties onto an overshot paddle wheel. Water breaks over each bucket and falls into the millrace beside the smoking roof."
+      windmill: "A white corn mill catches the evening wind. Its sails turn past the timber rail as a stream of chaff drifts through the blades."
       fountain: "looping water jet falling into a basin with spray and ripples"
       chimney_smoke: "slow thin smoke column rising and bending with the wind"
       broken_wire: "dangling cable spitting sparks in irregular bursts with a flicker of light"

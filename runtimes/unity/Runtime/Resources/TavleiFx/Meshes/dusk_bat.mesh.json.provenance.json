@@ -1,0 +1,12 @@
+{
+  "asset": "dusk_bat.mesh.json",
+  "kind": "Twilight bat with a heart shaped brow, glowing eyes and two fangs",
+  "triangles": 944,
+  "generator": {
+    "script": "tools/meshes/bestiary.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

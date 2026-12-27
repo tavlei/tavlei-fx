@@ -1,0 +1,12 @@
+{
+  "asset": "night_train.mesh.json",
+  "kind": "Saddle tank engine with cowcatcher, four brass driving wheels and glowing headlamp",
+  "triangles": 1632,
+  "generator": {
+    "script": "tools/meshes/midway.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "shredder.mesh.json",
+  "kind": "Two rotating crescent blades on a low capstan",
+  "triangles": 472,
+  "generator": {
+    "script": "tools/meshes/dungeon.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

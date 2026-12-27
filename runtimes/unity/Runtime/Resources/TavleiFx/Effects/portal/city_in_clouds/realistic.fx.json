@@ -1,0 +1,3352 @@
+{
+  "defaultElement": "wind",
+  "duration": 3.989,
+  "elements": {
+    "wind": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ground_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ground",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -28.259999999999998,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.863,
+          "color": "#0f0e1a",
+          "t": 0
+        },
+        {
+          "a": 0.863,
+          "color": "#0f0e1a",
+          "t": 1
+        }
+      ],
+      "id": "ground",
+      "lifetime": 3.2,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.6941530000000005,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "caustic_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "caustic",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -27.840000000000003,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.457,
+          "color": "#8cd4ff",
+          "t": 0
+        },
+        {
+          "a": 0.457,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "id": "caustic",
+      "lifetime": 3.2,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -3,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.060927,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "beyond_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "beyond",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        4.319999999999999,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "beyond",
+      "lifetime": 3.2001000000000004,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "none",
+        "intensity": 1.151,
+        "mesh": {
+          "procedural": "quad"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/door_citadel.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.354,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 5,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "frame_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "frame",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        4.319999999999999,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "frame",
+      "lifetime": 3.2001000000000004,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.183,
+        "mesh": {
+          "file": "meshes/frame_citadel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/harbor_slate.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.177,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "aureole_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "aureole",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        4.319999999999999,
+        -3.0300000000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.269,
+          "color": "#8cd4ff",
+          "t": 0
+        },
+        {
+          "a": 0.491,
+          "color": "#fff8df",
+          "t": 0.168
+        },
+        {
+          "a": 0.269,
+          "color": "#8cd4ff",
+          "t": 0.413
+        },
+        {
+          "a": 0.491,
+          "color": "#fff8df",
+          "t": 0.718
+        },
+        {
+          "a": 0.269,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "id": "aureole",
+      "lifetime": 3.2001000000000004,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.066,
+        "mode": "billboard",
+        "order": -2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.621629,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 9,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "id": "haze",
+      "lifetime": [
+        0.557,
+        1.218
+      ],
+      "loop": true,
+      "maxParticles": 35,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.154
+      },
+      "phase": "loop",
+      "rate": 19,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.988,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.916,
+        "type": "sphere"
+      },
+      "size": [
+        0.013,
+        0.054
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        0,
+        0.212,
+        0.137
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shut_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "outro",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shut",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        4.319999999999999,
+        8.49
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 51,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff8df",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#8cd4ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 3.77,
+      "id": "shut",
+      "lifetime": [
+        0.231,
+        0.661
+      ],
+      "loop": false,
+      "maxParticles": 53,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.743,
+        "mode": "billboard",
+        "order": 4,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "radius": 0.354,
+        "type": "sphere"
+      },
+      "size": [
+        0.041,
+        0.109
+      ],
+      "space": "world",
+      "speed": [
+        0.674,
+        1.742
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        0.471,
+        0.182
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_0_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_0_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.89,
+        -20.01,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_0_0",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3555556
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_0_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_0_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.89,
+        -20.01,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_0_1",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7111111
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_0_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_0_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.89,
+        -20.01,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_0_2",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0666667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_0_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_0_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.89,
+        -20.01,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_0_3",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4222222
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_0_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_0_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.89,
+        -20.01,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_0_4",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.7777778
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_0_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_0_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.89,
+        -20.01,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_0_5",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.1333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_0_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_0_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.89,
+        -20.01,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_0_6",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.4888889
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_0_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_0_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.89,
+        -20.01,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_0_7",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.8444444
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_0_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_0_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.89,
+        -20.01,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_0_8",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "tower_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "tower_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -29.37,
+        23.130000000000003,
+        8.4
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.317,
+          "color": "#8cd4ff",
+          "t": 0
+        },
+        {
+          "a": 0.848,
+          "color": "#fff8df",
+          "t": 0.168
+        },
+        {
+          "a": 0.317,
+          "color": "#8cd4ff",
+          "t": 0.413
+        },
+        {
+          "a": 0.848,
+          "color": "#fff8df",
+          "t": 0.718
+        },
+        {
+          "a": 0.317,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "id": "tower_0",
+      "lifetime": 3.2001000000000004,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.634,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.49,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_1_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_1_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.89,
+        -8.100000000000001,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_1_0",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3555556
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_1_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_1_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.89,
+        -8.100000000000001,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_1_1",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7111111
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_1_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_1_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.89,
+        -8.100000000000001,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_1_2",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0666667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_1_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_1_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.89,
+        -8.100000000000001,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_1_3",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4222222
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_1_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_1_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.89,
+        -8.100000000000001,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_1_4",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.7777778
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_1_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_1_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.89,
+        -8.100000000000001,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_1_5",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.1333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_1_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_1_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.89,
+        -8.100000000000001,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_1_6",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.4888889
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_1_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_1_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.89,
+        -8.100000000000001,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_1_7",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.8444444
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fog_1_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fog_1_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.89,
+        -8.100000000000001,
+        5.7
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 0.473,
+          "color": "#fff8df",
+          "t": 0.18
+        },
+        {
+          "a": 0.40204999999999996,
+          "color": "#8cd4ff",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fog_1_8",
+      "lifetime": 1.891,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.129
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.117,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.164,
+        "type": "sphere"
+      },
+      "size": [
+        0.473,
+        0.827
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.632,
+        0.084,
+        0.056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "tower_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "tower_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        29.37,
+        23.130000000000003,
+        8.4
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.317,
+          "color": "#8cd4ff",
+          "t": 0
+        },
+        {
+          "a": 0.848,
+          "color": "#fff8df",
+          "t": 0.168
+        },
+        {
+          "a": 0.317,
+          "color": "#8cd4ff",
+          "t": 0.413
+        },
+        {
+          "a": 0.848,
+          "color": "#fff8df",
+          "t": 0.718
+        },
+        {
+          "a": 0.317,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "id": "tower_1",
+      "lifetime": 3.2001000000000004,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.634,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.49,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "opal_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "opal",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        33.39,
+        8.4
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff8df",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff8df",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#8cd4ff",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8cd4ff",
+          "t": 1
+        }
+      ],
+      "id": "opal",
+      "lifetime": 0.956,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.621,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    }
+  ],
+  "fxir": "1.0",
+  "id": "portal/city_in_clouds",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 3.2,
+      "name": "loop",
+      "start": 0
+    },
+    {
+      "end": 3.989,
+      "name": "outro",
+      "start": 3.2
+    }
+  ],
+  "seed": 95,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "idle",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "portal"
+  }
+}

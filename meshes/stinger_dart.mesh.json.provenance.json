@@ -1,0 +1,12 @@
+{
+  "asset": "stinger_dart.mesh.json",
+  "kind": "A short finned projectile pointing along local positive Z",
+  "triangles": 84,
+  "generator": {
+    "script": "tools/meshes/dungeon.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

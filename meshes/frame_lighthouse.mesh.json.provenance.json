@@ -1,0 +1,12 @@
+{
+  "asset": "frame_lighthouse.mesh.json",
+  "kind": "Roped marine compass with long brass cardinal points",
+  "triangles": 2528,
+  "generator": {
+    "script": "tools/meshes/gateways.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

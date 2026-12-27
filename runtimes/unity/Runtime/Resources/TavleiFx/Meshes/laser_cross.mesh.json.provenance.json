@@ -1,0 +1,12 @@
+{
+  "asset": "laser_cross.mesh.json",
+  "kind": "Four warning lenses mounted on a rotating drone turret",
+  "triangles": 360,
+  "generator": {
+    "script": "tools/meshes/dungeon.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

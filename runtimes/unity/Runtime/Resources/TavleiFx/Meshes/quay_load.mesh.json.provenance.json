@@ -1,0 +1,12 @@
+{
+  "asset": "quay_load.mesh.json",
+  "kind": "A laced packing case, tied with a short sling",
+  "triangles": 144,
+  "generator": {
+    "script": "tools/meshes/docklands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

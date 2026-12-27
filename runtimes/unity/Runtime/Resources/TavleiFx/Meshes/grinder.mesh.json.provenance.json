@@ -1,0 +1,12 @@
+{
+  "asset": "grinder.mesh.json",
+  "kind": "A carbide saw blade with alternating silver and copper teeth",
+  "triangles": 672,
+  "generator": {
+    "script": "tools/meshes/dungeon.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "merry_band.mesh.json",
+  "kind": "Brass roundabout platform with a cream and red striped canopy",
+  "triangles": 748,
+  "generator": {
+    "script": "tools/meshes/midway.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
