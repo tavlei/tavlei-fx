@@ -1,0 +1,153 @@
+{
+  "revision": "76090d4290dfadd7629766c02e971258ea6876b2",
+  "fox": {
+    "path": "sheets/summon-familiar-realistic/effect.png",
+    "sha256": "114401437ef00a08a29ec199faf727b12e9929f52f07da77171debfac453b4aa"
+  },
+  "patterns": [
+    {
+      "key": "anchor_cross",
+      "ms": 1840,
+      "path": "textures/procedural/danger_anchor_cross.png",
+      "sha256": "ca915f1102f82f1e61aeb903545502b49b225ba86e1207bd78812361950c83c9"
+    },
+    {
+      "key": "blast_grid",
+      "ms": 1232,
+      "path": "textures/procedural/danger_blast_grid.png",
+      "sha256": "8f0f5a989f6236ea47c82bceb5c2a1d83c1348120494bc3414964e6ddf7bfb42"
+    },
+    {
+      "key": "bullseyes",
+      "ms": 1720,
+      "path": "textures/procedural/danger_bullseyes.png",
+      "sha256": "6369e8ca6fcb424fe9d8f453b7b3ae0071ead626d6404af111e64e63f0f6f859"
+    },
+    {
+      "key": "checkerboard",
+      "ms": 1960,
+      "path": "textures/procedural/danger_checkerboard.png",
+      "sha256": "2e3ce356cd3aa8cdf73dd4efcb531cfaf3dbb105cd7edf4d4525d19e5bc2b42e"
+    },
+    {
+      "key": "double_helix",
+      "ms": 2132,
+      "path": "textures/procedural/danger_double_helix.png",
+      "sha256": "9ccb024dfd3a8b379c648b0a42f1b778a2c7d3b687ef9799931c54fbd75af6da"
+    },
+    {
+      "key": "ember_spiral",
+      "ms": 2060,
+      "path": "textures/procedural/danger_ember_spiral.png",
+      "sha256": "aee43f883c8b4e2276dce8468f9ec23bcf0fbd10ac34eb52a463e624fa26b50c"
+    },
+    {
+      "key": "fault_rings",
+      "ms": 1611,
+      "path": "textures/procedural/danger_fault_rings.png",
+      "sha256": "fd449f1030b7068efb7dd9bc5d0b92dc3512c46c3b505e2ed58467bea978565a"
+    },
+    {
+      "key": "hex_ring",
+      "ms": 2290,
+      "path": "textures/procedural/danger_hex_ring.png",
+      "sha256": "7dcbdde05ab362dbda8a9570ddb90e5d19a130c507e702570e7487173f4e4553"
+    },
+    {
+      "key": "hour_hand",
+      "ms": 1352,
+      "path": "textures/procedural/danger_hour_hand.png",
+      "sha256": "8065201d09848e32c7bc5fcc7a4cc573f9b3c108ea349502a98a3249b7570261"
+    },
+    {
+      "key": "lunar_crescent",
+      "ms": 2180,
+      "path": "textures/procedural/danger_lunar_crescent.png",
+      "sha256": "db2d5812bbe8faffc4d2621ed06a31e6ee15a1f7da45bf75df2155e3da85ddae"
+    },
+    {
+      "key": "meteor_marks",
+      "ms": 2272,
+      "path": "textures/procedural/danger_meteor_marks.png",
+      "sha256": "6ec2f6bdd1209c8a68ab98cee227b0d68dc8bc7b5d94be574a8818bb0b7950b3"
+    },
+    {
+      "key": "nested_diamonds",
+      "ms": 1618,
+      "path": "textures/procedural/danger_nested_diamonds.png",
+      "sha256": "36b5f8b5bd840d2ccc3b8e947057718e749e31bcec65bf6569233ab7c8c11427"
+    },
+    {
+      "key": "pincer",
+      "ms": 1374,
+      "path": "textures/procedural/danger_pincer.png",
+      "sha256": "d2293b6089cbbdae1fb74afe72a23b338d89ceafa46147eee99270fb03bcf599"
+    },
+    {
+      "key": "pollen_wheel",
+      "ms": 1840,
+      "path": "textures/procedural/danger_pollen_wheel.png",
+      "sha256": "7e170de5924f21b2984574360231263a294b36464599bf8245e13e68480af020"
+    },
+    {
+      "key": "radiant_star",
+      "ms": 1725,
+      "path": "textures/procedural/danger_radiant_star.png",
+      "sha256": "5079913547d48cf826c9df29fef1f058303945ddbcaa89dbc0cc6a1f20b4fc24"
+    },
+    {
+      "key": "rail_pair",
+      "ms": 1250,
+      "path": "textures/procedural/danger_rail_pair.png",
+      "sha256": "41bb6de6db245e160bfbac7f36fba670dee8d9e62729180baafbd16d3961d58c"
+    },
+    {
+      "key": "safe_lane",
+      "ms": 1690,
+      "path": "textures/procedural/danger_safe_lane.png",
+      "sha256": "b557fd1fd7d4082453c222db34429bc4de9de694a8881a8fd675bddbdf720b59"
+    },
+    {
+      "key": "sawtooth",
+      "ms": 1573,
+      "path": "textures/procedural/danger_sawtooth.png",
+      "sha256": "2efa8849bd8abbe49fd1a20e5528e36936b16bd0d46e2c06464493cfbc80fb56"
+    },
+    {
+      "key": "scarab",
+      "ms": 1510,
+      "path": "textures/procedural/danger_scarab.png",
+      "sha256": "98fa63588878984f11ceec572006a7b5384926b76ddac59fe8b240d486573888"
+    },
+    {
+      "key": "serpent_lane",
+      "ms": 1957,
+      "path": "textures/procedural/danger_serpent_lane.png",
+      "sha256": "bc58030ab8d63a862b1eff20a40179622c5d17627a72d480dd373ef033f4cc17"
+    },
+    {
+      "key": "start_gate",
+      "ms": 1506,
+      "path": "textures/procedural/danger_start_gate.png",
+      "sha256": "0b90506a5c6e6bac8780d5548707f50138531c11ed761be62d65d5a9cfd159b5"
+    },
+    {
+      "key": "tidal_split",
+      "ms": 1666,
+      "path": "textures/procedural/danger_tidal_split.png",
+      "sha256": "f401e93b3aeffbbc798d9a725646c93599a1ab93269193f4d1dfe780623eaa2f"
+    },
+    {
+      "key": "twin_fans",
+      "ms": 1290,
+      "path": "textures/procedural/danger_twin_fans.png",
+      "sha256": "e388a45ae0fe787d93d2659030791493a7d3d2c0b114476e83e1b618c2402723"
+    },
+    {
+      "key": "zigzag_wall",
+      "ms": 2144,
+      "path": "textures/procedural/danger_zigzag_wall.png",
+      "sha256": "3bd796e5c315de7924042193b523a1cb865d367b1a2ad489399800a389692691"
+    }
+  ]
+}
