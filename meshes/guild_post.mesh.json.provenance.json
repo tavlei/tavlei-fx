@@ -1,0 +1,12 @@
+{
+  "asset": "guild_post.mesh.json",
+  "kind": "A sorting office with mail slots and roof-mounted pigeon loft",
+  "triangles": 736,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

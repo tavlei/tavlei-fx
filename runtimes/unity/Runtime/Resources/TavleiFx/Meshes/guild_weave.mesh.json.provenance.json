@@ -1,0 +1,12 @@
+{
+  "asset": "guild_weave.mesh.json",
+  "kind": "A timber loom with a stepped canopy, coloured warp and two side rolls",
+  "triangles": 1048,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

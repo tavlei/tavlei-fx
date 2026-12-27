@@ -1,0 +1,12 @@
+{
+  "asset": "guild_fishery.mesh.json",
+  "kind": "A stone fish shed with a sorting pier, drying hooks and a hand winch",
+  "triangles": 792,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1576,3 +1576,1155 @@ aliases:
     variant: world_ui/map_pin
     element: nature
     unverified: true
+  - terms:
+      en: ["bank vault"]
+      ru: ["банковский сейф"]
+    variant: environment_loop/bank_vault
+    element: tech
+    unverified: true
+  - terms:
+      en: ["pottery"]
+      ru: ["гончарная мастерская"]
+    variant: environment_loop/pottery
+    element: fire
+    unverified: true
+  - terms:
+      en: ["apothecary"]
+      ru: ["аптекарская лавка"]
+    variant: environment_loop/apothecary
+    element: nature
+    unverified: true
+  - terms:
+      en: ["bee farm"]
+      ru: ["пасека"]
+    variant: environment_loop/bee_farm
+    element: nature
+    unverified: true
+  - terms:
+      en: ["puppet stage"]
+      ru: ["кукольный театр"]
+    variant: environment_loop/puppet_stage
+    element: physical
+    unverified: true
+  - terms:
+      en: ["sorting office"]
+      ru: ["сортировка писем"]
+    variant: environment_loop/sorting_office
+    element: wind
+    unverified: true
+  - terms:
+      en: ["stable"]
+      ru: ["конюшня"]
+    variant: environment_loop/stable
+    element: nature
+    unverified: true
+  - terms:
+      en: ["weather vane"]
+      ru: ["флюгер на ратуше"]
+    variant: environment_loop/weather_vane
+    element: wind
+    unverified: true
+  - terms:
+      en: ["weavers loom"]
+      ru: ["ткацкая лавка"]
+    variant: environment_loop/weavers_loom
+    element: physical
+    unverified: true
+  - terms:
+      en: ["apple press"]
+      ru: ["яблочный пресс"]
+    variant: environment_loop/apple_press
+    element: nature
+    unverified: true
+  - terms:
+      en: ["fish market"]
+      ru: ["рыбная лавка"]
+    variant: environment_loop/fish_market
+    element: water
+    unverified: true
+  - terms:
+      en: ["hot spring"]
+      ru: ["горячий источник"]
+    variant: environment_loop/hot_spring
+    element: water
+    unverified: true
+  - terms:
+      en: ["moon library"]
+      ru: ["лунная библиотека"]
+    variant: environment_loop/moon_library
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["watch lantern"]
+      ru: ["дозорная башня"]
+    variant: environment_loop/watch_lantern
+    element: fire
+    unverified: true
+  - terms:
+      en: ["flower stall"]
+      ru: ["лавка цветов"]
+    variant: environment_loop/flower_stall
+    element: nature
+    unverified: true
+  - terms:
+      en: ["brewery"]
+      ru: ["пивоварня"]
+    variant: environment_loop/brewery
+    element: water
+    unverified: true
+  - terms:
+      en: ["tollgate"]
+      ru: ["застава со шлагбаумом"]
+    variant: environment_loop/tollgate
+    element: physical
+    unverified: true
+  - terms:
+      en: ["tailor"]
+      ru: ["лавка портного"]
+    variant: environment_loop/tailor
+    element: physical
+    unverified: true
+  - terms:
+      en: ["roadside inn"]
+      ru: ["придорожная таверна"]
+    variant: environment_loop/roadside_inn
+    element: fire
+    unverified: true
+  - terms:
+      en: ["sun temple"]
+      ru: ["храм солнца"]
+    variant: environment_loop/sun_temple
+    element: holy
+    unverified: true
+  - terms:
+      en: ["stamping press"]
+      ru: ["штамповочный пресс"]
+    variant: environment_loop/stamping_press
+    element: tech
+    unverified: true
+  - terms:
+      en: ["star market"]
+      ru: ["звёздная лавка"]
+    variant: environment_loop/star_market
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["plant nursery"]
+      ru: ["питомник растений"]
+    variant: environment_loop/plant_nursery
+    element: water
+    unverified: true
+  - terms:
+      en: ["snow station"]
+      ru: ["снежный метеопост"]
+    variant: environment_loop/snow_station
+    element: ice
+    unverified: true
+  - terms:
+      en: ["checkerboard"]
+      ru: ["плитки шахматной доски"]
+    variant: telegraph/checkerboard
+    element: tech
+    unverified: true
+  - terms:
+      en: ["twin fans"]
+      ru: ["встречные веера"]
+    variant: telegraph/twin_fans
+    element: wind
+    unverified: true
+  - terms:
+      en: ["anchor cross"]
+      ru: ["лапа якоря"]
+    variant: telegraph/anchor_cross
+    element: water
+    unverified: true
+  - terms:
+      en: ["ember spiral"]
+      ru: ["огненная спираль"]
+    variant: telegraph/ember_spiral
+    element: fire
+    unverified: true
+  - terms:
+      en: ["rail pair"]
+      ru: ["параллельные рельсы"]
+    variant: telegraph/rail_pair
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["hex ring"]
+      ru: ["разорванный шестиугольник"]
+    variant: telegraph/hex_ring
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["safe lane"]
+      ru: ["проход по диагонали"]
+    variant: telegraph/safe_lane
+    element: holy
+    unverified: true
+  - terms:
+      en: ["bullseyes"]
+      ru: ["стрелковая мишень"]
+    variant: telegraph/bullseyes
+    element: physical
+    unverified: true
+  - terms:
+      en: ["hour hand"]
+      ru: ["часовые стрелки"]
+    variant: telegraph/hour_hand
+    element: tech
+    unverified: true
+  - terms:
+      en: ["lunar crescent"]
+      ru: ["лунный серп"]
+    variant: telegraph/lunar_crescent
+    element: ice
+    unverified: true
+  - terms:
+      en: ["nested diamonds"]
+      ru: ["ромб в ромбе"]
+    variant: telegraph/nested_diamonds
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["pollen wheel"]
+      ru: ["цветочная мина"]
+    variant: telegraph/pollen_wheel
+    element: nature
+    unverified: true
+  - terms:
+      en: ["sawtooth"]
+      ru: ["зубья пилы"]
+    variant: telegraph/sawtooth
+    element: earth
+    unverified: true
+  - terms:
+      en: ["tidal split"]
+      ru: ["встречные валы"]
+    variant: telegraph/tidal_split
+    element: water
+    unverified: true
+  - terms:
+      en: ["double helix"]
+      ru: ["переплетение"]
+    variant: telegraph/double_helix
+    element: poison
+    unverified: true
+  - terms:
+      en: ["blast grid"]
+      ru: ["решётка огня"]
+    variant: telegraph/blast_grid
+    element: fire
+    unverified: true
+  - terms:
+      en: ["pincer"]
+      ru: ["захват с флангов"]
+    variant: telegraph/pincer
+    element: dark
+    unverified: true
+  - terms:
+      en: ["fault rings"]
+      ru: ["двойной разлом"]
+    variant: telegraph/fault_rings
+    element: lava
+    unverified: true
+  - terms:
+      en: ["start gate"]
+      ru: ["стартовые ворота"]
+    variant: telegraph/start_gate
+    element: tech
+    unverified: true
+  - terms:
+      en: ["scarab"]
+      ru: ["знак скарабея"]
+    variant: telegraph/scarab
+    element: earth
+    unverified: true
+  - terms:
+      en: ["zigzag wall"]
+      ru: ["зубчатая стена"]
+    variant: telegraph/zigzag_wall
+    element: ice
+    unverified: true
+  - terms:
+      en: ["meteor marks"]
+      ru: ["звёздный дождь на земле"]
+    variant: telegraph/meteor_marks
+    element: fire
+    unverified: true
+  - terms:
+      en: ["serpent lane"]
+      ru: ["змеиная тропа"]
+    variant: telegraph/serpent_lane
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["radiant star"]
+      ru: ["пятиконечное поле"]
+    variant: telegraph/radiant_star
+    element: holy
+    unverified: true
+  - terms:
+      en: ["after rain"]
+      ru: ["радуга после дождя"]
+    variant: weather/after_rain
+    element: water
+    unverified: true
+  - terms:
+      en: ["migration"]
+      ru: ["перелёт ласточек"]
+    variant: weather/migration
+    element: wind
+    unverified: true
+  - terms:
+      en: ["maple squall"]
+      ru: ["клёновый вихрь"]
+    variant: weather/maple_squall
+    element: nature
+    unverified: true
+  - terms:
+      en: ["downpour feathers"]
+      ru: ["пух и перья"]
+    variant: weather/downpour_feathers
+    element: wind
+    unverified: true
+  - terms:
+      en: ["seed drift"]
+      ru: ["пух одуванчика"]
+    variant: weather/seed_drift
+    element: nature
+    unverified: true
+  - terms:
+      en: ["moth rush"]
+      ru: ["мотыльки в лунном свете"]
+    variant: weather/moth_rush
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["hail front"]
+      ru: ["фронт града"]
+    variant: weather/hail_front
+    element: ice
+    unverified: true
+  - terms:
+      en: ["starlight rain"]
+      ru: ["звёздная морось"]
+    variant: weather/starlight_rain
+    element: holy
+    unverified: true
+  - terms:
+      en: ["double halo"]
+      ru: ["двойной солнечный ореол"]
+    variant: weather/double_halo
+    element: holy
+    unverified: true
+  - terms:
+      en: ["polar ribbons"]
+      ru: ["полярные шторы"]
+    variant: weather/polar_ribbons
+    element: ice
+    unverified: true
+  - terms:
+      en: ["black sun"]
+      ru: ["чёрное солнце"]
+    variant: weather/black_sun
+    element: dark
+    unverified: true
+  - terms:
+      en: ["forked storm"]
+      ru: ["грозовой разряд"]
+    variant: weather/forked_storm
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["bubble current"]
+      ru: ["поток пузырьков"]
+    variant: weather/bubble_current
+    element: water
+    unverified: true
+  - terms:
+      en: ["soot gale"]
+      ru: ["метель из сажи"]
+    variant: weather/soot_gale
+    element: fire
+    unverified: true
+  - terms:
+      en: ["puddle rain"]
+      ru: ["круги на лужах"]
+    variant: weather/puddle_rain
+    element: water
+    unverified: true
+  - terms:
+      en: ["morning beams"]
+      ru: ["солнечные просветы"]
+    variant: weather/morning_beams
+    element: holy
+    unverified: true
+  - terms:
+      en: ["kite day"]
+      ru: ["день воздушных змеев"]
+    variant: weather/kite_day
+    element: wind
+    unverified: true
+  - terms:
+      en: ["bat cloud"]
+      ru: ["ночной рой"]
+    variant: weather/bat_cloud
+    element: dark
+    unverified: true
+  - terms:
+      en: ["sun dogs"]
+      ru: ["ложные солнца"]
+    variant: weather/sun_dogs
+    element: ice
+    unverified: true
+  - terms:
+      en: ["samara"]
+      ru: ["крылатки клёна"]
+    variant: weather/samara
+    element: nature
+    unverified: true
+  - terms:
+      en: ["manta pass"]
+      ru: ["скаты в глубине"]
+    variant: weather/manta_pass
+    element: water
+    unverified: true
+  - terms:
+      en: ["red moon"]
+      ru: ["красная луна"]
+    variant: weather/red_moon
+    element: blood
+    unverified: true
+  - terms:
+      en: ["milky way"]
+      ru: ["звёздная река"]
+    variant: weather/milky_way
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["coin rain"]
+      ru: ["монетный дождь"]
+    variant: weather/coin_rain
+    element: physical
+    unverified: true
+  - terms:
+      en: ["shark run"]
+      ru: ["акулий след"]
+    variant: line_wave/shark_run
+    element: water
+    unverified: true
+  - terms:
+      en: ["rise rampart"]
+      ru: ["крепостной вал"]
+    variant: line_wave/rise_rampart
+    element: earth
+    unverified: true
+  - terms:
+      en: ["rune arcade"]
+      ru: ["галерея рун"]
+    variant: line_wave/rune_arcade
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["spear bed"]
+      ru: ["лес копий"]
+    variant: line_wave/spear_bed
+    element: physical
+    unverified: true
+  - terms:
+      en: ["pearl bank"]
+      ru: ["жемчужный ряд"]
+    variant: line_wave/pearl_bank
+    element: water
+    unverified: true
+  - terms:
+      en: ["paper wall"]
+      ru: ["стена страниц"]
+    variant: line_wave/paper_wall
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["battle fans"]
+      ru: ["взмах боевых вееров"]
+    variant: line_wave/battle_fans
+    element: wind
+    unverified: true
+  - terms:
+      en: ["crystal tunnel"]
+      ru: ["хрустальный тоннель"]
+    variant: line_wave/crystal_tunnel
+    element: ice
+    unverified: true
+  - terms:
+      en: ["lantern path"]
+      ru: ["фонарный путь"]
+    variant: line_wave/lantern_path
+    element: fire
+    unverified: true
+  - terms:
+      en: ["angel wake"]
+      ru: ["след ангельских крыльев"]
+    variant: line_wave/angel_wake
+    element: holy
+    unverified: true
+  - terms:
+      en: ["thorn stitch"]
+      ru: ["терновый шов"]
+    variant: line_wave/thorn_stitch
+    element: nature
+    unverified: true
+  - terms:
+      en: ["barrage"]
+      ru: ["пушечная батарея"]
+    variant: line_wave/barrage
+    element: fire
+    unverified: true
+  - terms:
+      en: ["iron fault"]
+      ru: ["железный разлом"]
+    variant: line_wave/iron_fault
+    element: tech
+    unverified: true
+  - terms:
+      en: ["chord"]
+      ru: ["волна аккорда"]
+    variant: line_wave/chord
+    element: sound
+    unverified: true
+  - terms:
+      en: ["boost strip"]
+      ru: ["полоса ускорения"]
+    variant: line_wave/boost_strip
+    element: tech
+    unverified: true
+  - terms:
+      en: ["desert eyes"]
+      ru: ["глаза пустыни"]
+    variant: line_wave/desert_eyes
+    element: dark
+    unverified: true
+  - terms:
+      en: ["pawn march"]
+      ru: ["поход пешек"]
+    variant: line_wave/pawn_march
+    element: physical
+    unverified: true
+  - terms:
+      en: ["gold field"]
+      ru: ["волна колосьев"]
+    variant: line_wave/gold_field
+    element: nature
+    unverified: true
+  - terms:
+      en: ["volcanic vents"]
+      ru: ["цепь вулканов"]
+    variant: line_wave/volcanic_vents
+    element: lava
+    unverified: true
+  - terms:
+      en: ["metal maw"]
+      ru: ["металлические челюсти"]
+    variant: line_wave/metal_maw
+    element: physical
+    unverified: true
+  - terms:
+      en: ["green vault"]
+      ru: ["зелёный свод"]
+    variant: line_wave/green_vault
+    element: nature
+    unverified: true
+  - terms:
+      en: ["spiked wheels"]
+      ru: ["ряд шипованных колёс"]
+    variant: line_wave/spiked_wheels
+    element: tech
+    unverified: true
+  - terms:
+      en: ["tentacle rush"]
+      ru: ["подводная хватка"]
+    variant: line_wave/tentacle_rush
+    element: void
+    unverified: true
+  - terms:
+      en: ["sail line"]
+      ru: ["гонка парусов"]
+    variant: line_wave/sail_line
+    element: wind
+    unverified: true
+  - terms:
+      en: ["copper drake"]
+      ru: ["медный дракончик"]
+    variant: summon/copper_drake
+    element: fire
+    unverified: true
+  - terms:
+      en: ["cloud gryphon"]
+      ru: ["облачный грифон"]
+    variant: summon/cloud_gryphon
+    element: holy
+    unverified: true
+  - terms:
+      en: ["silk moth"]
+      ru: ["шелковая моль"]
+    variant: summon/silk_moth
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["night wyvern"]
+      ru: ["ночная виверна"]
+    variant: summon/night_wyvern
+    element: dark
+    unverified: true
+  - terms:
+      en: ["ember phoenix"]
+      ru: ["пламенный феникс"]
+    variant: summon/ember_phoenix
+    element: fire
+    unverified: true
+  - terms:
+      en: ["orchid fairy"]
+      ru: ["фея орхидеи"]
+    variant: summon/orchid_fairy
+    element: nature
+    unverified: true
+  - terms:
+      en: ["mountain lynx"]
+      ru: ["горная рысь"]
+    variant: summon/mountain_lynx
+    element: ice
+    unverified: true
+  - terms:
+      en: ["miner badger"]
+      ru: ["барсук рудокоп"]
+    variant: summon/miner_badger
+    element: earth
+    unverified: true
+  - terms:
+      en: ["forest boar"]
+      ru: ["лесной вепрь"]
+    variant: summon/forest_boar
+    element: earth
+    unverified: true
+  - terms:
+      en: ["bamboo bear"]
+      ru: ["бамбуковый медведь"]
+    variant: summon/bamboo_bear
+    element: nature
+    unverified: true
+  - terms:
+      en: ["stag beetle"]
+      ru: ["жук олень"]
+    variant: summon/stag_beetle
+    element: physical
+    unverified: true
+  - terms:
+      en: ["garden snail"]
+      ru: ["садовая улитка"]
+    variant: summon/garden_snail
+    element: nature
+    unverified: true
+  - terms:
+      en: ["alpine ibex"]
+      ru: ["горный козерог"]
+    variant: summon/alpine_ibex
+    element: earth
+    unverified: true
+  - terms:
+      en: ["river otter"]
+      ru: ["речная выдра"]
+    variant: summon/river_otter
+    element: water
+    unverified: true
+  - terms:
+      en: ["frill lizard"]
+      ru: ["плащеносная ящерица"]
+    variant: summon/frill_lizard
+    element: nature
+    unverified: true
+  - terms:
+      en: ["tusk walrus"]
+      ru: ["клыкастый морж"]
+    variant: summon/tusk_walrus
+    element: ice
+    unverified: true
+  - terms:
+      en: ["orca calf"]
+      ru: ["детёныш косатки"]
+    variant: summon/orca_calf
+    element: water
+    unverified: true
+  - terms:
+      en: ["reef axolotl"]
+      ru: ["рифовый аксолотль"]
+    variant: summon/reef_axolotl
+    element: water
+    unverified: true
+  - terms:
+      en: ["pond king"]
+      ru: ["король пруда"]
+    variant: summon/pond_king
+    element: nature
+    unverified: true
+  - terms:
+      en: ["lamp jelly"]
+      ru: ["медуза фонарик"]
+    variant: summon/lamp_jelly
+    element: water
+    unverified: true
+  - terms:
+      en: ["stone sentinel"]
+      ru: ["каменный страж"]
+    variant: summon/stone_sentinel
+    element: earth
+    unverified: true
+  - terms:
+      en: ["brass watcher"]
+      ru: ["латунный наблюдатель"]
+    variant: summon/brass_watcher
+    element: tech
+    unverified: true
+  - terms:
+      en: ["pumpkin spirit"]
+      ru: ["дух тыквы"]
+    variant: summon/pumpkin_spirit
+    element: fire
+    unverified: true
+  - terms:
+      en: ["acorn scout"]
+      ru: ["жёлудевый разведчик"]
+    variant: summon/acorn_scout
+    element: nature
+    unverified: true
+  - terms:
+      en: ["prism gate"]
+      ru: ["Призменный затвор"]
+    variant: chain/prism_gate
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["snapping wire"]
+      ru: ["Хлыст провода"]
+    variant: chain/snapping_wire
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["thorn ladder"]
+      ru: ["Колючая лестница"]
+    variant: chain/thorn_ladder
+    element: poison
+    unverified: true
+  - terms:
+      en: ["billiard"]
+      ru: ["Рикошет шара"]
+    variant: chain/billiard
+    element: physical
+    unverified: true
+  - terms:
+      en: ["ricochet stairs"]
+      ru: ["Ступенчатый разряд"]
+    variant: chain/ricochet_stairs
+    element: tech
+    unverified: true
+  - terms:
+      en: ["broken crown"]
+      ru: ["Расколотая корона"]
+    variant: chain/broken_crown
+    element: holy
+    unverified: true
+  - terms:
+      en: ["folded rune"]
+      ru: ["Складная руна"]
+    variant: chain/folded_rune
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["tuning fork"]
+      ru: ["Вилка камертона"]
+    variant: chain/tuning_fork
+    element: sound
+    unverified: true
+  - terms:
+      en: ["ice overhang"]
+      ru: ["Ледяной карниз"]
+    variant: chain/ice_overhang
+    element: ice
+    unverified: true
+  - terms:
+      en: ["abyss lock"]
+      ru: ["Замок бездны"]
+    variant: chain/abyss_lock
+    element: void
+    unverified: true
+  - terms:
+      en: ["seismic pin"]
+      ru: ["Сейсмический контакт"]
+    variant: chain/seismic_pin
+    element: earth
+    unverified: true
+  - terms:
+      en: ["heartline"]
+      ru: ["Сердечный импульс"]
+    variant: chain/heartline
+    element: blood
+    unverified: true
+  - terms:
+      en: ["bowstring"]
+      ru: ["Прыжок тетивы"]
+    variant: chain/bowstring
+    element: wind
+    unverified: true
+  - terms:
+      en: ["quicksilver"]
+      ru: ["Ртутный контакт"]
+    variant: chain/quicksilver
+    element: water
+    unverified: true
+  - terms:
+      en: ["anvil spark"]
+      ru: ["Искра наковальни"]
+    variant: chain/anvil_spark
+    element: fire
+    unverified: true
+  - terms:
+      en: ["night bat"]
+      ru: ["Перелёт ночницы"]
+    variant: chain/night_bat
+    element: dark
+    unverified: true
+  - terms:
+      en: ["crossed shears"]
+      ru: ["Скрещённые ножницы"]
+    variant: chain/crossed_shears
+    element: tech
+    unverified: true
+  - terms:
+      en: ["pitcher vine"]
+      ru: ["Побег кувшиночника"]
+    variant: chain/pitcher_vine
+    element: nature
+    unverified: true
+  - terms:
+      en: ["sun mirror"]
+      ru: ["Солнечное зеркало"]
+    variant: chain/sun_mirror
+    element: holy
+    unverified: true
+  - terms:
+      en: ["slag fall"]
+      ru: ["Падение шлака"]
+    variant: chain/slag_fall
+    element: lava
+    unverified: true
+  - terms:
+      en: ["radio chirp"]
+      ru: ["Радиоимпульс"]
+    variant: chain/radio_chirp
+    element: sound
+    unverified: true
+  - terms:
+      en: ["gallows knot"]
+      ru: ["Узел эха"]
+    variant: chain/gallows_knot
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["forked tongue"]
+      ru: ["Раздвоенный язык"]
+    variant: chain/forked_tongue
+    element: acid
+    unverified: true
+  - terms:
+      en: ["road switch"]
+      ru: ["Путевая стрелка"]
+    variant: chain/road_switch
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["tiered pagoda"]
+      ru: ["ярусная пагода"]
+    variant: environment_loop/tiered_pagoda
+    element: nature
+    unverified: true
+  - terms:
+      en: ["sun ziggurat"]
+      ru: ["зиккурат солнца"]
+    variant: environment_loop/sun_ziggurat
+    element: earth
+    unverified: true
+  - terms:
+      en: ["rose chapel"]
+      ru: ["часовня с розой"]
+    variant: environment_loop/rose_chapel
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["suspended viaduct"]
+      ru: ["висячий виадук"]
+    variant: environment_loop/suspended_viaduct
+    element: tech
+    unverified: true
+  - terms:
+      en: ["garden minaret"]
+      ru: ["садовый минарет"]
+    variant: environment_loop/garden_minaret
+    element: earth
+    unverified: true
+  - terms:
+      en: ["cloud keep"]
+      ru: ["облачная крепость"]
+    variant: environment_loop/cloud_keep
+    element: fire
+    unverified: true
+  - terms:
+      en: ["pearl rotunda"]
+      ru: ["жемчужная ротонда"]
+    variant: environment_loop/pearl_rotunda
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["fire watch"]
+      ru: ["пожарная каланча"]
+    variant: environment_loop/fire_watch
+    element: fire
+    unverified: true
+  - terms:
+      en: ["basalt oracle"]
+      ru: ["базальтовый оракул"]
+    variant: environment_loop/basalt_oracle
+    element: tech
+    unverified: true
+  - terms:
+      en: ["stone aqueduct"]
+      ru: ["каменный акведук"]
+    variant: environment_loop/stone_aqueduct
+    element: earth
+    unverified: true
+  - terms:
+      en: ["star museum"]
+      ru: ["музей звёзд"]
+    variant: environment_loop/star_museum
+    element: tech
+    unverified: true
+  - terms:
+      en: ["meadow shrine"]
+      ru: ["храм на лугу"]
+    variant: environment_loop/meadow_shrine
+    element: nature
+    unverified: true
+  - terms:
+      en: ["hill fort"]
+      ru: ["горный форт"]
+    variant: environment_loop/hill_fort
+    element: fire
+    unverified: true
+  - terms:
+      en: ["saffron arch"]
+      ru: ["шафрановая арка"]
+    variant: environment_loop/saffron_arch
+    element: earth
+    unverified: true
+  - terms:
+      en: ["midnight stage"]
+      ru: ["полуночная сцена"]
+    variant: environment_loop/midnight_stage
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["wind harp"]
+      ru: ["эолова арфа"]
+    variant: environment_loop/wind_harp
+    element: nature
+    unverified: true
+  - terms:
+      en: ["crystal reservoir"]
+      ru: ["кристальный резервуар"]
+    variant: environment_loop/crystal_reservoir
+    element: tech
+    unverified: true
+  - terms:
+      en: ["ice citadel"]
+      ru: ["ледяная цитадель"]
+    variant: environment_loop/ice_citadel
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["lotus court"]
+      ru: ["двор лотоса"]
+    variant: environment_loop/lotus_court
+    element: nature
+    unverified: true
+  - terms:
+      en: ["amber colossus"]
+      ru: ["янтарный колосс"]
+    variant: environment_loop/amber_colossus
+    element: earth
+    unverified: true
+  - terms:
+      en: ["ribbon lift"]
+      ru: ["горный подъёмник"]
+    variant: environment_loop/ribbon_lift
+    element: fire
+    unverified: true
+  - terms:
+      en: ["lunar bridge"]
+      ru: ["лунный мост"]
+    variant: environment_loop/lunar_bridge
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["hourglass hall"]
+      ru: ["дворец песочных часов"]
+    variant: environment_loop/hourglass_hall
+    element: earth
+    unverified: true
+  - terms:
+      en: ["dragon gate"]
+      ru: ["драконьи врата"]
+    variant: environment_loop/dragon_gate
+    element: nature
+    unverified: true
+  - terms:
+      en: ["feather crown"]
+      ru: ["перья феникса"]
+    variant: nova/feather_crown
+    element: fire
+    unverified: true
+  - terms:
+      en: ["tidal eye"]
+      ru: ["приливный глаз"]
+    variant: nova/tidal_eye
+    element: water
+    unverified: true
+  - terms:
+      en: ["sunflower field"]
+      ru: ["цветущий подсолнух"]
+    variant: nova/sunflower_field
+    element: nature
+    unverified: true
+  - terms:
+      en: ["gravity wells"]
+      ru: ["гравитационные колодцы"]
+    variant: nova/gravity_wells
+    element: void
+    unverified: true
+  - terms:
+      en: ["kiln splash"]
+      ru: ["магматический всплеск"]
+    variant: nova/kiln_splash
+    element: lava
+    unverified: true
+  - terms:
+      en: ["frost dial"]
+      ru: ["морозный циферблат"]
+    variant: nova/frost_dial
+    element: ice
+    unverified: true
+  - terms:
+      en: ["clock skip"]
+      ru: ["сбой часов"]
+    variant: nova/clock_skip
+    element: tech
+    unverified: true
+  - terms:
+      en: ["broken tiles"]
+      ru: ["бой плитки"]
+    variant: nova/broken_tiles
+    element: physical
+    unverified: true
+  - terms:
+      en: ["iron maw"]
+      ru: ["железная пасть"]
+    variant: nova/iron_maw
+    element: physical
+    unverified: true
+  - terms:
+      en: ["bell echo"]
+      ru: ["звон колокола"]
+    variant: nova/bell_echo
+    element: sound
+    unverified: true
+  - terms:
+      en: ["cinder wheel"]
+      ru: ["горящее колесо"]
+    variant: nova/cinder_wheel
+    element: fire
+    unverified: true
+  - terms:
+      en: ["meteor glass"]
+      ru: ["метеоритное стекло"]
+    variant: nova/meteor_glass
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["moon sickle"]
+      ru: ["лунные серпы"]
+    variant: nova/moon_sickle
+    element: dark
+    unverified: true
+  - terms:
+      en: ["plague cells"]
+      ru: ["споровые клетки"]
+    variant: nova/plague_cells
+    element: poison
+    unverified: true
+  - terms:
+      en: ["blood sun"]
+      ru: ["багровое солнце"]
+    variant: nova/blood_sun
+    element: blood
+    unverified: true
+  - terms:
+      en: ["lotus eclipse"]
+      ru: ["затмение лотоса"]
+    variant: nova/lotus_eclipse
+    element: holy
+    unverified: true
+  - terms:
+      en: ["resin fissure"]
+      ru: ["смоляной разлом"]
+    variant: nova/resin_fissure
+    element: earth
+    unverified: true
+  - terms:
+      en: ["fan blades"]
+      ru: ["лезвия веера"]
+    variant: nova/fan_blades
+    element: wind
+    unverified: true
+  - terms:
+      en: ["bolt surge"]
+      ru: ["грозовой скачок"]
+    variant: nova/bolt_surge
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["turbine lock"]
+      ru: ["замок турбины"]
+    variant: nova/turbine_lock
+    element: tech
+    unverified: true
+  - terms:
+      en: ["wild rose"]
+      ru: ["лепестки шиповника"]
+    variant: nova/wild_rose
+    element: nature
+    unverified: true
+  - terms:
+      en: ["kaleidoscope"]
+      ru: ["калейдоскоп"]
+    variant: nova/kaleidoscope
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["brine foam"]
+      ru: ["морская пена"]
+    variant: nova/brine_foam
+    element: water
+    unverified: true
+  - terms:
+      en: ["toxic spokes"]
+      ru: ["кислотные спицы"]
+    variant: nova/toxic_spokes
+    element: acid
+    unverified: true

@@ -61,7 +61,12 @@ export function generator(moduleUrl) {
       if (!readFileSync(dest).equals(Buffer.from(data))) throw Error('Rebuild ' + name + ' with ' + script);
     } else writeFileSync(dest, data);
   };
-  return function mask(name, description, shade, { side = 256, cols = 1, rows = 1, samples = 2, palette } = {}) {
+  return function mask(
+    name,
+    description,
+    shade,
+    { side = 256, cols = 1, rows = 1, samples = 2, palette, timing } = {},
+  ) {
     const width = cols * side,
       height = rows * side,
       im = new PNG({ width, height });
@@ -100,6 +105,9 @@ export function generator(moduleUrl) {
         {
           asset,
           kind: description,
+          ...(timing
+            ? { flipbook: { cols, rows, frames: cols * rows, cell: side, timing, alpha: 'straight' } }
+            : {}),
           generator: {
             script,
             tool: 'Original procedural shading in Node.js with pngjs. No source images.',

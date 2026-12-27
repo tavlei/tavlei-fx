@@ -1,0 +1,12 @@
+{
+  "asset": "wonder_pearl_rotunda.mesh.json",
+  "kind": "A pearl rises inside an open, columned rotunda under a banded dome.",
+  "triangles": 1728,
+  "generator": {
+    "script": "tools/meshes/wonders.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

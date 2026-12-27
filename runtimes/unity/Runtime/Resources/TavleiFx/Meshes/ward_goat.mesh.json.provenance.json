@@ -1,0 +1,12 @@
+{
+  "asset": "ward_goat.mesh.json",
+  "kind": "A sure-footed ibex with ridged curved horns and a pointed beard",
+  "triangles": 1348,
+  "generator": {
+    "script": "tools/meshes/guardians.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

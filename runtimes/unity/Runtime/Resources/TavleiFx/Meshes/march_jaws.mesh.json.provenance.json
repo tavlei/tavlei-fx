@@ -1,0 +1,12 @@
+{
+  "asset": "march_jaws.mesh.json",
+  "kind": "Twin rows of teeth mounted on a metal jaw with two large outer tusks",
+  "triangles": 464,
+  "generator": {
+    "script": "tools/meshes/procession.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

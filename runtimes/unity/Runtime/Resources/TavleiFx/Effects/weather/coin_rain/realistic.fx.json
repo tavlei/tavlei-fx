@@ -1,0 +1,6898 @@
+{
+  "defaultElement": "physical",
+  "duration": 3.2,
+  "elements": {
+    "physical": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.007
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "over_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "over",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        29.58,
+        -9.6
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.781,
+          "color": "#986538",
+          "t": 0
+        },
+        {
+          "a": 0.781,
+          "color": "#986538",
+          "t": 1
+        }
+      ],
+      "id": "over",
+      "lifetime": 3.2001000000000004,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.243,
+        "mode": "billboard",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/season_cloud.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.949,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0042323
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -13.44501,
+        37.17,
+        2.8578
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_0",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      },
+      "velocity": [
+        -0.2978598,
+        -1.4249228,
+        0.0249818
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1074581
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -31.454148000000004,
+        37.17,
+        -5.579997
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_1",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      },
+      "velocity": [
+        -0.2815984,
+        -1.3471302,
+        0.0236179
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2106839
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        24.006714000000002,
+        37.17,
+        12.262203
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_2",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 10
+      },
+      "velocity": [
+        -0.3316769,
+        -1.5866997,
+        0.0278181
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3139097
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        5.997576,
+        37.17,
+        3.8244059999999998
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_3",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 15
+      },
+      "velocity": [
+        -0.3154155,
+        -1.5089072,
+        0.0264542
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4171355
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -12.011562,
+        37.17,
+        -4.6133939999999996
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_4",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
+      "velocity": [
+        -0.2991541,
+        -1.4311147,
+        0.0250903
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5203613
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -30.0207,
+        37.17,
+        13.228809000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_5",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 9
+      },
+      "velocity": [
+        -0.2828927,
+        -1.3533222,
+        0.0237265
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6235871
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        25.440162,
+        37.17,
+        4.791009
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_6",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 14
+      },
+      "velocity": [
+        -0.3329713,
+        -1.5928917,
+        0.0279266
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7268129
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        7.431024,
+        37.17,
+        -3.6467880000000004
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_7",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
+      "velocity": [
+        -0.3167099,
+        -1.5150992,
+        0.0265628
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8300387
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -10.578114000000001,
+        37.17,
+        14.195412000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_8",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 8
+      },
+      "velocity": [
+        -0.3004485,
+        -1.4373066,
+        0.0251989
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9332645
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_9_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -28.587252,
+        37.17,
+        5.7576149999999995
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_9",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 13
+      },
+      "velocity": [
+        -0.284187,
+        -1.3595141,
+        0.023835
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0364903
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_10_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        26.87361,
+        37.17,
+        -2.6801850000000003
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_10",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 2
+      },
+      "velocity": [
+        -0.3342656,
+        -1.5990836,
+        0.0280352
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1397161
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_11_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.864472,
+        37.17,
+        15.162018
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_11",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 7
+      },
+      "velocity": [
+        -0.3180042,
+        -1.5212911,
+        0.0266713
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2429419
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_12_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -9.144665999999999,
+        37.17,
+        6.724218
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_12",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 12
+      },
+      "velocity": [
+        -0.3017428,
+        -1.4434986,
+        0.0253075
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3461677
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_13_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -27.153800999999998,
+        37.17,
+        -1.713579
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_13",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 1
+      },
+      "velocity": [
+        -0.2854814,
+        -1.3657061,
+        0.0239436
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4493935
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_14_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        28.307061,
+        37.17,
+        16.128621
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_14",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 6
+      },
+      "velocity": [
+        -0.33556,
+        -1.6052756,
+        0.0281437
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5526194
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_15_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        10.297923,
+        37.17,
+        7.690824
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_15",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        -0.3192985,
+        -1.527483,
+        0.0267799
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6558452
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_16_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -7.711215,
+        37.17,
+        -0.746976
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_16",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      },
+      "velocity": [
+        -0.3030371,
+        -1.4496905,
+        0.025416
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.759071
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_17_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -25.720353,
+        37.17,
+        17.095227
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_17",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      },
+      "velocity": [
+        -0.2867757,
+        -1.371898,
+        0.0240522
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.8622968
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_18_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_18",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        29.740509,
+        37.17,
+        8.657427
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_18",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 10
+      },
+      "velocity": [
+        -0.3368543,
+        -1.6114675,
+        0.0282523
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.9655226
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_19_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_19",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        11.731371,
+        37.17,
+        0.21963000000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_19",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 15
+      },
+      "velocity": [
+        -0.3205929,
+        -1.533675,
+        0.0268884
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.0687484
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_20_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_20",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -6.277767,
+        37.17,
+        18.06183
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_20",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
+      "velocity": [
+        -0.3043315,
+        -1.4558825,
+        0.0255246
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.1719742
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_21_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_21",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -24.286905,
+        37.17,
+        9.624033
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_21",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 9
+      },
+      "velocity": [
+        -0.2880701,
+        -1.37809,
+        0.0241607
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.2752
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_22_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_22",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        31.173957000000005,
+        37.17,
+        1.186233
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_22",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 14
+      },
+      "velocity": [
+        -0.3381486,
+        -1.6176594,
+        0.0283609
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.3784258
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_23_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_23",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        13.164819,
+        37.17,
+        -7.251564
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_23",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
+      "velocity": [
+        -0.3218872,
+        -1.5398669,
+        0.026997
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.4816516
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_24_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_24",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -4.844319,
+        37.17,
+        10.590636
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_24",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 8
+      },
+      "velocity": [
+        -0.3056258,
+        -1.4620744,
+        0.0256331
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.5848774
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_25_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_25",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.853457000000002,
+        37.17,
+        2.152839
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_25",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 13
+      },
+      "velocity": [
+        -0.2893644,
+        -1.3842819,
+        0.0242693
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.6881032
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_26_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_26",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        32.607405,
+        37.17,
+        -6.2849580000000005
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_26",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 2
+      },
+      "velocity": [
+        -0.339443,
+        -1.6238514,
+        0.0284694
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.791329
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_27_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_27",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        14.598267,
+        37.17,
+        11.557242
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_27",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 7
+      },
+      "velocity": [
+        -0.3231816,
+        -1.5460589,
+        0.0271056
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.8945548
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_28_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_28",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -3.4108709999999998,
+        37.17,
+        3.1194450000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_28",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 12
+      },
+      "velocity": [
+        -0.3069201,
+        -1.4682664,
+        0.0257417
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.9977806
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_29_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_29",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -21.420009,
+        37.17,
+        -5.318355
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_29",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 1
+      },
+      "velocity": [
+        -0.2906587,
+        -1.3904738,
+        0.0243778
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.1010065
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "coins_30_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "coins_30",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        34.040853000000006,
+        37.17,
+        12.523848
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdb58",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffdb58",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#bc5b14",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#bc5b14",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#bc5b14",
+          "t": 1
+        }
+      ],
+      "gravity": 0.659,
+      "id": "coins_30",
+      "lifetime": 1.302,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_coins.png"
+        }
+      },
+      "rotation": [
+        -56,
+        33
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.174,
+        0.42
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 24.577572964669738,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 6
+      },
+      "velocity": [
+        -0.3407373,
+        -1.6300433,
+        0.028578
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0072889
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -14.9934,
+        -26.01,
+        7.9578
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_0",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      },
+      "velocity": [
+        0.0586111,
+        0.6130146,
+        0.0307468
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1850667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -34.554162,
+        -26.01,
+        -0.479997
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_1",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      },
+      "velocity": [
+        0.0554113,
+        0.5795476,
+        0.0290682
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3628444
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        25.685076,
+        -26.01,
+        17.362203
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_2",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 10
+      },
+      "velocity": [
+        0.0652655,
+        0.6826126,
+        0.0342376
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5406222
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.124314,
+        -26.01,
+        8.924406
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_3",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 15
+      },
+      "velocity": [
+        0.0620656,
+        0.6491455,
+        0.032559
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7184
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -13.436448,
+        -26.01,
+        0.48660600000000004
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_4",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
+      "velocity": [
+        0.0588658,
+        0.6156785,
+        0.0308804
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8961778
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -32.99721,
+        -26.01,
+        18.328809
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_5",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 9
+      },
+      "velocity": [
+        0.055666,
+        0.5822114,
+        0.0292018
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0739556
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        27.242025,
+        -26.01,
+        9.891009
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_6",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 14
+      },
+      "velocity": [
+        0.0655202,
+        0.6852764,
+        0.0343712
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2517333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        7.6812629999999995,
+        -26.01,
+        1.4532120000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_7",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
+      "velocity": [
+        0.0623203,
+        0.6518093,
+        0.0326926
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4295111
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -11.879499,
+        -26.01,
+        19.295412
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_8",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 8
+      },
+      "velocity": [
+        0.0591205,
+        0.6183423,
+        0.031014
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6072889
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_9_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -31.440261,
+        -26.01,
+        10.857615
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_9",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 13
+      },
+      "velocity": [
+        0.0559207,
+        0.5848753,
+        0.0293354
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.7850667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_10_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        28.798977,
+        -26.01,
+        2.419815
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_10",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 2
+      },
+      "velocity": [
+        0.0657748,
+        0.6879402,
+        0.0345048
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.9628444
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_11_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        9.238215,
+        -26.01,
+        20.262018
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_11",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 7
+      },
+      "velocity": [
+        0.062575,
+        0.6544732,
+        0.0328262
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.1406222
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_12_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -10.322547,
+        -26.01,
+        11.824218
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_12",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 12
+      },
+      "velocity": [
+        0.0593752,
+        0.6210061,
+        0.0311476
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.3184
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_13_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -29.883309,
+        -26.01,
+        3.386421
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_13",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 1
+      },
+      "velocity": [
+        0.0561754,
+        0.5875391,
+        0.029469
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.4961778
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_14_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        30.355929000000003,
+        -26.01,
+        21.228621
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_14",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 6
+      },
+      "velocity": [
+        0.0660295,
+        0.690604,
+        0.0346384
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.6739556
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_15_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        10.795167000000001,
+        -26.01,
+        12.790823999999999
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_15",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 11
+      },
+      "velocity": [
+        0.0628297,
+        0.657137,
+        0.0329598
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.8517333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_16_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -8.765595000000001,
+        -26.01,
+        4.3530240000000004
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_16",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      },
+      "velocity": [
+        0.0596299,
+        0.62367,
+        0.0312813
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.0295111
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "chimes_17_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "chimes_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -28.326357,
+        -26.01,
+        22.195227000000003
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffcf63",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffcf63",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#ffe2ad",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#ffe2ad",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#ffe2ad",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "chimes_17",
+      "lifetime": 0.892,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.036
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_star.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.169,
+        0.368
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 35.874439461883405,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      },
+      "velocity": [
+        0.0564301,
+        0.5902029,
+        0.0296027
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "weather/coin_rain",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 3.2,
+      "name": "loop",
+      "start": 0
+    }
+  ],
+  "seed": 105,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "area",
+      "screen"
+    ],
+    "intensity": "idle",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "weather"
+  }
+}

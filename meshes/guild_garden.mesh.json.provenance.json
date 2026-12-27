@@ -1,0 +1,12 @@
+{
+  "asset": "guild_garden.mesh.json",
+  "kind": "A tree nursery with terraced beds and an iron sprinkler",
+  "triangles": 1840,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

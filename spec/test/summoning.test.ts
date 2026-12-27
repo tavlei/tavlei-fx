@@ -2,6 +2,10 @@ import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   stage,
+  wonders,
+  guardians,
+  procession,
+  guilds,
   eddies,
   upheaval,
   keepsakes,
@@ -26,6 +30,10 @@ import { fade } from '../src/layers';
 import { carried } from '../src/bands';
 
 const sources = [
+  [wonders, 'wonders'],
+  [guardians, 'guardians'],
+  [procession, 'procession'],
+  [guilds, 'guilds'],
   [eddies, 'eddies'],
   [upheaval, 'upheaval'],
   [keepsakes, 'keepsakes'],
@@ -42,6 +50,11 @@ const sources = [
   [battlewear, 'battlewear'],
   [apothecary, 'apothecary'],
 ] as const;
+
+it('assigns each procedural mesh to exactly one generator', () => {
+  const names = sources.flatMap(([entries]) => Object.keys(entries));
+  expect(new Set(names).size).toBe(names.length);
+});
 
 it('keeps source and material information next to each shape', () => {
   for (const name of Object.keys(coats) as Array<keyof typeof coats>) {

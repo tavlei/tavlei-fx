@@ -1,0 +1,12 @@
+{
+  "asset": "wonder_fire_watch.mesh.json",
+  "kind": "A fire watch hut above open timber braces, topped by an oscillating warning horn.",
+  "triangles": 584,
+  "generator": {
+    "script": "tools/meshes/wonders.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

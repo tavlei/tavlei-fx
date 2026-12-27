@@ -1,0 +1,12 @@
+{
+  "asset": "guild_foundry.mesh.json",
+  "kind": "A steel stamping machine under a gantry with two exhaust stacks",
+  "triangles": 608,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "guild_tailor.mesh.json",
+  "kind": "A tailor shop with an arched shopfront and a giant spool on the roof",
+  "triangles": 848,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

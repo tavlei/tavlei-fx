@@ -1,0 +1,12 @@
+{
+  "asset": "wonder_stone_aqueduct.mesh.json",
+  "kind": "Water rolls out from a triple-span aqueduct onto a narrow paddle wheel.",
+  "triangles": 976,
+  "generator": {
+    "script": "tools/meshes/wonders.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

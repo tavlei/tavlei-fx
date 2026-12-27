@@ -1,0 +1,12 @@
+{
+  "asset": "ward_axolotl.mesh.json",
+  "kind": "A smiling salamander with pink feathery gills and a translucent fin",
+  "triangles": 1704,
+  "generator": {
+    "script": "tools/meshes/guardians.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

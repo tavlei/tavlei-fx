@@ -1,0 +1,12 @@
+{
+  "asset": "guild_lookout.mesh.json",
+  "kind": "An avalanche lookout on a rocky ledge with a cross-braced radio mast",
+  "triangles": 772,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

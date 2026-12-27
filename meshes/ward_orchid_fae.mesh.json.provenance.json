@@ -1,0 +1,12 @@
+{
+  "asset": "ward_orchid_fae.mesh.json",
+  "kind": "A flower spirit with a bell-shaped skirt, a bud cap and waving hands",
+  "triangles": 1900,
+  "generator": {
+    "script": "tools/meshes/guardians.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
