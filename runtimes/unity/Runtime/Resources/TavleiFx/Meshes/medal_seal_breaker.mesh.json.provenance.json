@@ -1,0 +1,12 @@
+{
+  "asset": "medal_seal_breaker.mesh.json",
+  "kind": "A diagonal golden key with two steps crosses the centre of an open seal.",
+  "triangles": 488,
+  "generator": {
+    "script": "tools/meshes/honors.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

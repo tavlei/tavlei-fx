@@ -1,0 +1,12 @@
+{
+  "asset": "medal_city_builder.mesh.json",
+  "kind": "Three silver towers catch the light in a blue city crest.",
+  "triangles": 408,
+  "generator": {
+    "script": "tools/meshes/honors.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

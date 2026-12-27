@@ -1,0 +1,12 @@
+{
+  "asset": "medal_green_thumb.mesh.json",
+  "kind": "Two fresh leaves and a red bud climb a pale stem.",
+  "triangles": 438,
+  "generator": {
+    "script": "tools/meshes/honors.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

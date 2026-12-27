@@ -1,0 +1,12 @@
+{
+  "asset": "medal_night_warden.mesh.json",
+  "kind": "A half-open violet eye keeps watch under a pair of small stars.",
+  "triangles": 568,
+  "generator": {
+    "script": "tools/meshes/honors.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,4763 @@
+{
+  "defaultElement": "fire",
+  "duration": 2.268,
+  "elements": {
+    "fire": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffd275",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#f36734",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 1
+        }
+      ],
+      "id": "signal",
+      "lifetime": 0.361,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.411,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.163,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -0.729432,
+        9.281094,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_0",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        0.746952,
+        324.4648922,
+        7.1359178
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.2124498,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.908168,
+        3.68059,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -2.091684,
+        14.801979,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_1",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        2.1685031,
+        261.0484241,
+        3.7535521
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.5211632,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.795772,
+        2.998992,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -3.285342,
+        19.300467,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_2",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        3.3800041,
+        207.099733,
+        0.9644084
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.7709618,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.657404,
+        2.381182,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -4.271448,
+        22.872239999999998,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_3",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        4.264104,
+        161.7423448,
+        -1.1348931
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.9618457,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.50047,
+        1.849474,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.022153,
+        25.646451,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_4",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        4.7351653,
+        124.1139604,
+        -2.5127906
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.0938148,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.332816,
+        1.413804,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.521377,
+        27.767157,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_5",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        4.7475591,
+        93.3711712,
+        -3.1936107
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.1668691,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.162394,
+        1.0708,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.764968,
+        29.373357000000002,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_6",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        4.3000848,
+        68.6932727,
+        -3.24618
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.003142,
+        0.80533,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_7_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.760255,
+        30.581352,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_7",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        3.4360866,
+        49.2849981,
+        -2.7711329
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.156742,
+        0.594226,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_8_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.525142000000001,
+        31.472690999999998,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_8",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        2.2392551,
+        34.3780373,
+        -1.8878387
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.29227,
+        0.411454,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_9_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.086737,
+        32.089872,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_9",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        0.82552,
+        23.231273,
+        -0.7218305
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.404752,
+        0.23378,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_10_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -4.479609,
+        32.440542,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_10",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -0.6681783,
+        15.1297196,
+        0.6064705
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.490548,
+        0.045872,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_11_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -3.743787,
+        32.50935,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_11",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -2.0971541,
+        9.3822168,
+        1.9910626
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.547478,
+        -0.156132,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_12_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -2.9225700000000003,
+        32.275152000000006,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_12",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -3.3229909,
+        5.3179884,
+        3.3471927
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.574848,
+        -0.363206,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_13_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -2.060298,
+        31.730342999999998,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_13",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -4.2269492,
+        2.2822284,
+        4.615376
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.573434,
+        0.150768,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_14_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -1.200147,
+        31.956495,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_14",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -4.7214679,
+        -0.3633326,
+        5.7622846
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.545376,
+        -0.021446,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_15_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -0.382083,
+        31.924326000000004,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_15",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -4.7586458,
+        -2.9575953,
+        6.7679269
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.494006,
+        -0.214842,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_16_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.35892599999999997,
+        31.602063,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_16",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -4.3348817,
+        -5.4108958,
+        7.6086725
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.423654,
+        -0.370564,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_17_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.994407,
+        31.046217000000002,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_17",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -3.4912233,
+        -7.6063074,
+        8.2640371
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.33937,
+        -0.461306,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_18_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_18",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.5034619999999999,
+        30.354257999999998,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_18",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -2.3093906,
+        -9.4391943,
+        8.7180531
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.246654,
+        -0.471156,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_19_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_19",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.873443,
+        29.647524,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_19",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -0.9038608,
+        -10.8221993,
+        8.9596587
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.151154,
+        -0.398386,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_20_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_20",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        2.1001740000000004,
+        29.049945,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_20",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        0.5892206,
+        -11.6894069,
+        8.9829673
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.058362,
+        -0.255758,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_21_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_21",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        2.187717,
+        28.666308,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_21",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        2.0252277,
+        -11.9994851,
+        8.7874111
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.026656,
+        -0.068282,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_22_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_22",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        2.147733,
+        28.563885,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_22",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        3.2650629,
+        -11.7376552,
+        8.3777545
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.099518,
+        0.131166,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_23_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_23",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.998456,
+        28.760634,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_23",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        4.1886307,
+        -10.9163962,
+        7.7639787
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.156742,
+        0.307618,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_24_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_24",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.763343,
+        29.222061,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_24",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        4.7064706,
+        -9.5748504,
+        6.961038
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.195894,
+        0.430124,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_25_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_25",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.469502,
+        29.867247000000003,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_25",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        4.7684224,
+        -7.7769571,
+        5.9884955
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.215704,
+        0.477208,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_26_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_26",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.1459460000000001,
+        30.583059000000002,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_26",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        4.3684853,
+        -5.6084059,
+        4.8700467
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.183,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.216092,
+        1.104818,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_27_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_27",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.821808,
+        32.240286000000005,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_27",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        3.5453987,
+        -3.1725521,
+        3.6329421
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.1691293,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.198162,
+        1.52137,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_28_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_28",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.5245650000000001,
+        34.522341,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_28",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        2.3788903,
+        -0.5854911,
+        2.3073228
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.0743653,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.164098,
+        1.350212,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_29_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_29",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.278418,
+        36.547659,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_29",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        0.9819527,
+        2.0294749,
+        0.9254869
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.8898628,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.117032,
+        1.151772,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_30_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_30",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.10287,
+        38.275317,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_30",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -0.5101007,
+        4.5477141,
+        -0.4788979
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.6156216,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.060862,
+        0.960844,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "honor_31_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "honor_31",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.011577,
+        39.716583,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "honor_31",
+      "lifetime": 0.05001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.143,
+        "mesh": {
+          "file": "meshes/medal_knight_order.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/wonder_ruby.png"
+        }
+      },
+      "rotation3d": [
+        -1.9527438,
+        6.8492044,
+        -1.8716147
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.2516419,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.81091,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.303
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ribbons_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        25.394283837832663,
+        -3.93223082914024,
+        -15.701196829336979
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f36734",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_0",
+      "lifetime": 0.872,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.55,
+        "mode": "stretched",
+        "order": 0,
+        "stretch": 83.0820885657231,
+        "texture": {
+          "file": "textures/procedural/scribe_fiber.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.111,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.00933867471791147,
+        -0.012853581541287597,
+        -0.0018906602218568438
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.338
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ribbons_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        31.672711044989665,
+        29.59757813058394,
+        -14.33285116141042
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f36734",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_1",
+      "lifetime": 0.872,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.55,
+        "mode": "stretched",
+        "order": 0,
+        "stretch": 59.89400825053435,
+        "texture": {
+          "file": "textures/procedural/scribe_fiber.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.08103,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.015871903179756196,
+        -0.0007128075286165065,
+        -0.0018906599058510951
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.373
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ribbons_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        28.42514588405427,
+        63.55519924564084,
+        -15.701196825832936
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f36734",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_2",
+      "lifetime": 0.872,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.55,
+        "mode": "stretched",
+        "order": 0,
+        "stretch": 83.08209004540728,
+        "texture": {
+          "file": "textures/procedural/scribe_fiber.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.111,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.010453264951872848,
+        0.011964725483635695,
+        -0.0018906601881843639
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.303
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ribbons_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.661082494009701,
+        62.21512840568819,
+        -14.332851166858708
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f36734",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_3",
+      "lifetime": 0.872,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.55,
+        "mode": "stretched",
+        "order": 0,
+        "stretch": 59.89400597851096,
+        "texture": {
+          "file": "textures/procedural/scribe_fiber.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.08103,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.002836894898313566,
+        0.01563257599326265,
+        -0.0018906599775715192
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.338
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ribbons_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -38.04466318106651,
+        51.492706478119445,
+        -15.701196833915107
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f36734",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_4",
+      "lifetime": 0.872,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.55,
+        "mode": "stretched",
+        "order": 0,
+        "stretch": 83.08208663247532,
+        "texture": {
+          "file": "textures/procedural/scribe_fiber.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.111,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.013990814953191653,
+        0.0075287781681147685,
+        -0.0018906602658508602
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.373
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ribbons_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -29.153290637810592,
+        18.559285565227654,
+        -14.332851178240654
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f36734",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_5",
+      "lifetime": 0.872,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.55,
+        "mode": "stretched",
+        "order": 0,
+        "stretch": 59.89400123205584,
+        "texture": {
+          "file": "textures/procedural/scribe_fiber.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.08103,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.014609366247043858,
+        -0.00624434321145057,
+        -0.0018906601274017618
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.303
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ribbons_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -11.493677902931614,
+        -10.626411276845305,
+        -15.701196829279434
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f36734",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 1
+        }
+      ],
+      "id": "ribbons_6",
+      "lifetime": 0.872,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.55,
+        "mode": "stretched",
+        "order": 0,
+        "stretch": 83.0820885900223,
+        "texture": {
+          "file": "textures/procedural/scribe_fiber.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.111,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.004226766634778286,
+        -0.015315346804519453,
+        -0.0018906602213038786
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.162
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "focus_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "focus",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        31.02,
+        -10.559999999999999
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 0
+        },
+        {
+          "a": 0.56,
+          "color": "#f36734",
+          "t": 0.18
+        },
+        {
+          "a": 0.47600000000000003,
+          "color": "#ffd275",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ffd275",
+          "t": 1
+        }
+      ],
+      "id": "focus",
+      "lifetime": 1.352,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": -3,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.473,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.881
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "glint_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "glint",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        11.610000000000001,
+        43.32,
+        9.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f36734",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 1
+        }
+      ],
+      "id": "glint",
+      "lifetime": 0.393,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/sky_sparkle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.916,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.386
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foil_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foil",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        31.02,
+        -10.559999999999999
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 14,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f36734",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 1
+        }
+      ],
+      "gravity": 1.17,
+      "id": "foil",
+      "lifetime": [
+        0.64148,
+        1.106
+      ],
+      "loop": false,
+      "maxParticles": 16,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.43,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -33,
+        45
+      ],
+      "shape": {
+        "radius": 0.839,
+        "type": "sphere"
+      },
+      "size": [
+        0.051340000000000004,
+        0.151
+      ],
+      "space": "world",
+      "speed": [
+        0.041,
+        0.481
+      ],
+      "sub": true,
+      "velocity": [
+        0.014,
+        0.21,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.121
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffd275",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffd275",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#f36734",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#f36734",
+          "t": 1
+        }
+      ],
+      "id": "floor",
+      "lifetime": 1.331,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.22,
+        "mode": "horizontal",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/pressure_lip.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.931,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.1
+        ],
+        [
+          0.21,
+          0.52
+        ],
+        [
+          0.54,
+          0.85
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    }
+  ],
+  "fxir": "1.0",
+  "id": "level_up/knight_order",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.361,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 2.042,
+      "name": "impact",
+      "start": 0.361
+    },
+    {
+      "end": 2.268,
+      "name": "linger",
+      "start": 2.042
+    }
+  ],
+  "seed": 170,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "unit"
+    ],
+    "intensity": "basic",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "level_up"
+  }
+}

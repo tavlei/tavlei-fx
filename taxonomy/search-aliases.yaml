@@ -3304,3 +3304,177 @@ aliases:
     variant: cone/garnet_whip
     element: blood
     unverified: true
+  - terms:
+      en: ["knight order"]
+      ru: ["орден рыцаря"]
+    variant: level_up/knight_order
+    element: fire
+    unverified: true
+  - terms:
+      en: ["archer guild"]
+      ru: ["гильдия лучников"]
+    variant: level_up/archer_guild
+    element: nature
+    unverified: true
+  - terms:
+      en: ["tide captain"]
+      ru: ["капитан прилива"]
+    variant: level_up/tide_captain
+    element: tech
+    unverified: true
+  - terms:
+      en: ["guild healer"]
+      ru: ["лекарь гильдии"]
+    variant: level_up/guild_healer
+    element: nature
+    unverified: true
+  - terms:
+      en: ["heart mender"]
+      ru: ["хранитель сердец"]
+    variant: level_up/heart_mender
+    element: fire
+    unverified: true
+  - terms:
+      en: ["master smith"]
+      ru: ["мастер кузнец"]
+    variant: level_up/master_smith
+    element: earth
+    unverified: true
+  - terms:
+      en: ["sky scout"]
+      ru: ["небесный разведчик"]
+    variant: level_up/sky_scout
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["first summit"]
+      ru: ["первая вершина"]
+    variant: level_up/first_summit
+    element: tech
+    unverified: true
+  - terms:
+      en: ["moon keeper"]
+      ru: ["страж луны"]
+    variant: level_up/moon_keeper
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["storm rider"]
+      ru: ["всадник бури"]
+    variant: level_up/storm_rider
+    element: tech
+    unverified: true
+  - terms:
+      en: ["tournament cup"]
+      ru: ["кубок турнира"]
+    variant: level_up/tournament_cup
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["bee keeper"]
+      ru: ["пасечник"]
+    variant: level_up/bee_keeper
+    element: earth
+    unverified: true
+  - terms:
+      en: ["reward marathon"]
+      ru: ["марафонец"]
+    variant: level_up/reward_marathon
+    element: fire
+    unverified: true
+  - terms:
+      en: ["book master"]
+      ru: ["книжный мастер"]
+    variant: level_up/book_master
+    element: earth
+    unverified: true
+  - terms:
+      en: ["master baker"]
+      ru: ["мастер пекарь"]
+    variant: level_up/master_baker
+    element: fire
+    unverified: true
+  - terms:
+      en: ["city builder"]
+      ru: ["строитель города"]
+    variant: level_up/city_builder
+    element: tech
+    unverified: true
+  - terms:
+      en: ["cloud alchemist"]
+      ru: ["облачный алхимик"]
+    variant: level_up/cloud_alchemist
+    element: nature
+    unverified: true
+  - terms:
+      en: ["puzzle solver"]
+      ru: ["мастер головоломок"]
+    variant: level_up/puzzle_solver
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["beast tamer"]
+      ru: ["укротитель"]
+    variant: level_up/beast_tamer
+    element: earth
+    unverified: true
+  - terms:
+      en: ["first mate"]
+      ru: ["старший помощник"]
+    variant: level_up/first_mate
+    element: tech
+    unverified: true
+  - terms:
+      en: ["first signal"]
+      ru: ["первый сигнал"]
+    variant: level_up/first_signal
+    element: tech
+    unverified: true
+  - terms:
+      en: ["pearl diver"]
+      ru: ["ловец жемчуга"]
+    variant: level_up/pearl_diver
+    element: fire
+    unverified: true
+  - terms:
+      en: ["night warden"]
+      ru: ["ночной страж"]
+    variant: level_up/night_warden
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["canyon outlaw"]
+      ru: ["разбойник каньона"]
+    variant: level_up/canyon_outlaw
+    element: fire
+    unverified: true
+  - terms:
+      en: ["swordmaster"]
+      ru: ["мастер меча"]
+    variant: level_up/swordmaster
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["dune tracker"]
+      ru: ["следопыт пустыни"]
+    variant: level_up/dune_tracker
+    element: earth
+    unverified: true
+  - terms:
+      en: ["green thumb"]
+      ru: ["садовник"]
+    variant: level_up/green_thumb
+    element: nature
+    unverified: true
+  - terms:
+      en: ["seal breaker"]
+      ru: ["взломщик печатей"]
+    variant: level_up/seal_breaker
+    element: earth
+    unverified: true
+  - terms:
+      en: ["master navigator"]
+      ru: ["главный штурман"]
+    variant: level_up/master_navigator
+    element: arcane
+    unverified: true

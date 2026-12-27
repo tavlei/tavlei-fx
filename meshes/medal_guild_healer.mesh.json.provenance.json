@@ -1,0 +1,12 @@
+{
+  "asset": "medal_guild_healer.mesh.json",
+  "kind": "A vermilion healing cross rises through the centre of a white bandage.",
+  "triangles": 304,
+  "generator": {
+    "script": "tools/meshes/honors.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

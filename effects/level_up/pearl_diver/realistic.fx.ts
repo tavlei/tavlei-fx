@@ -1,0 +1,29 @@
+// A silver pearl rises from a fluted shell with a scalloped edge.
+import { distinction } from '../../../spec/src/honors';
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter } from '../../../spec/src/fxir';
+import { phases, colors } from '../../../spec/src/layers';
+
+const emitters: Emitter[] = [
+  ...distinction('pearl_diver', '#f36734', '#ffd275', {
+    start: 0.982,
+    turn: -360,
+    flip: true,
+    sway: -0.063,
+    spin: -9,
+    sparks: 16,
+    reach: 1.449,
+  }),
+];
+export default defineEffect({
+  id: 'level_up/pearl_diver',
+  style: 'realistic',
+  taxonomy: { role: 'level_up', attach: ['unit'], lifecycle: 'one_shot', intensity: 'basic', perf: 'pc' },
+  seed: 191,
+  duration: 2.268,
+  phases: phases(['anticipation', 0.361], ['impact', 2.042], ['linger', 2.268]),
+  motion: { kind: 'none' },
+  defaultElement: 'fire',
+  elements: colors('fire'),
+  emitters,
+});

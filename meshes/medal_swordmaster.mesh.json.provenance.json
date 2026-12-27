@@ -1,0 +1,12 @@
+{
+  "asset": "medal_swordmaster.mesh.json",
+  "kind": "A single silver sword pierces a three-rung golden chevron.",
+  "triangles": 316,
+  "generator": {
+    "script": "tools/meshes/honors.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1714,8 +1714,67 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, linger]
     anatomy: [ring, mesh_shape, sparks, glow, light]
-    variants: [ring, pillar, skill_unlock, rank_up, stat_up, evolve, achievement]
+    variants: [ring, pillar, skill_unlock, rank_up, stat_up, evolve, achievement, knight_order, archer_guild, tide_captain, guild_healer, heart_mender, master_smith, sky_scout, first_summit, moon_keeper, storm_rider, tournament_cup, bee_keeper, reward_marathon, book_master, master_baker, city_builder, cloud_alchemist, puzzle_solver, beast_tamer, first_mate, first_signal, pearl_diver, night_warden, canyon_outlaw, swordmaster, dune_tracker, green_thumb, seal_breaker, master_navigator]
+    variant_specs:
+      master_navigator: [realistic, arcane, basic]
+      seal_breaker: [realistic, earth, basic]
+      green_thumb: [realistic, nature, basic]
+      dune_tracker: [realistic, earth, basic]
+      swordmaster: [realistic, arcane, basic]
+      canyon_outlaw: [realistic, fire, basic]
+      night_warden: [realistic, arcane, basic]
+      pearl_diver: [realistic, fire, basic]
+      first_signal: [realistic, tech, basic]
+      first_mate: [realistic, tech, basic]
+      beast_tamer: [realistic, earth, basic]
+      puzzle_solver: [realistic, arcane, basic]
+      cloud_alchemist: [realistic, nature, basic]
+      city_builder: [realistic, tech, basic]
+      master_baker: [realistic, fire, basic]
+      book_master: [realistic, earth, basic]
+      reward_marathon: [realistic, fire, basic]
+      bee_keeper: [realistic, earth, basic]
+      tournament_cup: [realistic, arcane, basic]
+      storm_rider: [realistic, tech, basic]
+      moon_keeper: [realistic, arcane, basic]
+      first_summit: [realistic, tech, basic]
+      sky_scout: [realistic, arcane, basic]
+      master_smith: [realistic, earth, basic]
+      heart_mender: [realistic, fire, basic]
+      guild_healer: [realistic, nature, basic]
+      tide_captain: [realistic, tech, basic]
+      archer_guild: [realistic, nature, basic]
+      knight_order: [realistic, fire, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      master_navigator: "A bright compass needle lands on north as the final star glints."
+      seal_breaker: "A diagonal golden key with two steps crosses the centre of an open seal."
+      green_thumb: "Two fresh leaves and a red bud climb a pale stem."
+      dune_tracker: "A pair of stepped dunes unfolds under a turquoise sun."
+      swordmaster: "A single silver sword pierces a three-rung golden chevron."
+      canyon_outlaw: "A brimmed scarlet hat frames two white enamel eyes."
+      night_warden: "A half-open violet eye keeps watch under a pair of small stars."
+      pearl_diver: "A silver pearl rises from a fluted shell with a scalloped edge."
+      first_signal: "Concentric blue pulses appear around a white transmission mast."
+      first_mate: "Two crossed oars and a tiny blue sail form a regatta badge."
+      beast_tamer: "Four turquoise pads and a pale claw mark form the beast master’s paw."
+      puzzle_solver: "A golden puzzle tab fits into a field of indigo tiles."
+      cloud_alchemist: "A round glass flask bears a meniscus and two bright bubbles."
+      city_builder: "Three silver towers catch the light in a blue city crest."
+      master_baker: "A scored loaf rises above a warm wheat stalk."
+      book_master: "Two engraved pages frame an enamel bookmark."
+      reward_marathon: "A runner’s golden boot leaves a row of silver speed marks."
+      bee_keeper: "The apiary badge carries a striped bee between two glass wings."
+      tournament_cup: "A gold cup carries a pair of shining handles and one pearl."
+      storm_rider: "An angular lightning flash joins two copper storm clouds."
+      moon_keeper: "A pale crescent curls around a gold eight-pointed guide star."
+      first_summit: "Two bright mountain peaks meet under a red morning disk."
+      sky_scout: "A split silver wing curls beneath a compass point."
+      master_smith: "The turquoise hammer of the smiths is set at a diagonal over two rivets."
+      heart_mender: "A gilded heartbeat runs through a ruby heart."
+      guild_healer: "A vermilion healing cross rises through the centre of a white bandage."
+      tide_captain: "An admiral’s anchor holds a luminous crosspiece between two silver flukes."
+      archer_guild: "A red arrow crosses the enamel centre of a target."
+      knight_order: "Twin silver swords cross beneath a golden guard."
       skill_unlock: "a ring of glyphs closes around the player and flashes as a new skill opens"
       # launch batch 3 (07.12.2026)
       rank_up: "badge burst with rising chevrons and a bright ring"
