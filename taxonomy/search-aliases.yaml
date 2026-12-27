@@ -2872,3 +2872,147 @@ aliases:
     variant: aura/hive_suns
     element: holy
     unverified: true
+  - terms:
+      en: ["little ghost"]
+      ru: ["призрак в простыне"]
+    variant: death/little_ghost
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["bone token"]
+      ru: ["черепок"]
+    variant: death/bone_token
+    element: physical
+    unverified: true
+  - terms:
+      en: ["burnt candle"]
+      ru: ["догоревшая свеча"]
+    variant: death/burnt_candle
+    element: fire
+    unverified: true
+  - terms:
+      en: ["broken heart"]
+      ru: ["разбитое сердце"]
+    variant: death/broken_heart
+    element: blood
+    unverified: true
+  - terms:
+      en: ["fallen crown"]
+      ru: ["падение короны"]
+    variant: death/fallen_crown
+    element: holy
+    unverified: true
+  - terms:
+      en: ["broken vial"]
+      ru: ["разбитая колба"]
+    variant: death/broken_vial
+    element: poison
+    unverified: true
+  - terms:
+      en: ["lost signal"]
+      ru: ["потеря сигнала"]
+    variant: death/lost_signal
+    element: tech
+    unverified: true
+  - terms:
+      en: ["farewell lantern"]
+      ru: ["прощальный фонарь"]
+    variant: death/farewell_lantern
+    element: wind
+    unverified: true
+  - terms:
+      en: ["withered bloom"]
+      ru: ["увядший цветок"]
+    variant: death/withered_bloom
+    element: nature
+    unverified: true
+  - terms:
+      en: ["vanishing fang"]
+      ru: ["клыки тьмы"]
+    variant: death/vanishing_fang
+    element: dark
+    unverified: true
+  - terms:
+      en: ["last chime"]
+      ru: ["последний звон"]
+    variant: death/last_chime
+    element: sound
+    unverified: true
+  - terms:
+      en: ["fractured mask"]
+      ru: ["расколотая маска"]
+    variant: death/fractured_mask
+    element: void
+    unverified: true
+  - terms:
+      en: ["sun hatch"]
+      ru: ["рождение солнца"]
+    variant: spawn/sun_hatch
+    element: holy
+    unverified: true
+  - terms:
+      en: ["spark fox"]
+      ru: ["искристый лис"]
+    variant: spawn/spark_fox
+    element: fire
+    unverified: true
+  - terms:
+      en: ["tide key"]
+      ru: ["ключ прилива"]
+    variant: spawn/tide_key
+    element: water
+    unverified: true
+  - terms:
+      en: ["mushroom circle in"]
+      ru: ["грибная колыбель"]
+    variant: spawn/mushroom_circle_in
+    element: nature
+    unverified: true
+  - terms:
+      en: ["clockwork chick"]
+      ru: ["заводной птенец"]
+    variant: spawn/clockwork_chick
+    element: tech
+    unverified: true
+  - terms:
+      en: ["clear sky"]
+      ru: ["ясное небо"]
+    variant: spawn/clear_sky
+    element: wind
+    unverified: true
+  - terms:
+      en: ["seed capsule"]
+      ru: ["капсула с семенем"]
+    variant: spawn/seed_capsule
+    element: nature
+    unverified: true
+  - terms:
+      en: ["winter owl"]
+      ru: ["зимняя сова"]
+    variant: spawn/winter_owl
+    element: ice
+    unverified: true
+  - terms:
+      en: ["rock helmet"]
+      ru: ["каменный шлем"]
+    variant: spawn/rock_helmet
+    element: earth
+    unverified: true
+  - terms:
+      en: ["new moon"]
+      ru: ["рождение луны"]
+    variant: spawn/new_moon
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["rook arrival"]
+      ru: ["прибытие ладьи"]
+    variant: spawn/rook_arrival
+    element: physical
+    unverified: true
+  - terms:
+      en: ["deep diver"]
+      ru: ["глубинный водолаз"]
+    variant: spawn/deep_diver
+    element: water
+    unverified: true

@@ -1461,8 +1461,33 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [dissolve, flash, ring, smoke, sparks]
-    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble]
+    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble, sun_hatch, spark_fox, tide_key, mushroom_circle_in, clockwork_chick, clear_sky, seed_capsule, winter_owl, rock_helmet, new_moon, rook_arrival, deep_diver]
+    variant_specs:
+      deep_diver: [realistic, water, basic]
+      rook_arrival: [realistic, physical, basic]
+      new_moon: [realistic, arcane, basic]
+      rock_helmet: [realistic, earth, basic]
+      winter_owl: [realistic, ice, basic]
+      seed_capsule: [realistic, nature, basic]
+      clear_sky: [realistic, wind, basic]
+      clockwork_chick: [realistic, tech, basic]
+      mushroom_circle_in: [realistic, nature, basic]
+      tide_key: [realistic, water, basic]
+      spark_fox: [realistic, fire, basic]
+      sun_hatch: [realistic, holy, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      deep_diver: "A brass diving helmet surfaces in a spray of luminous bubbles."
+      rook_arrival: "A stone rook snaps onto a marked square with a burst of mortar."
+      new_moon: "Two rising moons frame a small four-pointed star."
+      rock_helmet: "Stone chips lock into the crest of a heavy helmet."
+      winter_owl: "A round owl leaves a fan of frost on the ground."
+      seed_capsule: "A tiny leaf grows inside a ribbed pod before a green flash."
+      clear_sky: "A round sun emerges over three banks of cloud and rising wind."
+      clockwork_chick: "A wind-up chick opens tiny wings around a diamond-shaped beak."
+      mushroom_circle_in: "A spotted mushroom grows on a short spray of grass."
+      tide_key: "Water beads join the bow of a key as it lifts out of a ripple."
+      spark_fox: "A fox face peeks through an ember trail before the first step."
+      sun_hatch: "Sun rays split a rough eggshell as a young star rises."
       drop_pod: "pod streaks down, hits with a dust blast and opens with vented steam"
       dig_out: "ground bulges and cracks, dirt bursts up as the thing climbs out"
       # launch batch 3 (07.12.2026)
@@ -1484,8 +1509,33 @@ values:
     lifecycle: one_shot
     phases: [impact, linger, dissipation]
     anatomy: [dissolve, sparks, smoke, debris, linger]
-    variants: [dissolve_out, burn_away, ash, soul, shatter, crumble, melt, electrocute, pop, disintegrate, splat]
+    variants: [dissolve_out, burn_away, ash, soul, shatter, crumble, melt, electrocute, pop, disintegrate, splat, little_ghost, bone_token, burnt_candle, broken_heart, fallen_crown, broken_vial, lost_signal, farewell_lantern, withered_bloom, vanishing_fang, last_chime, fractured_mask]
+    variant_specs:
+      fractured_mask: [realistic, void, basic]
+      last_chime: [realistic, sound, basic]
+      vanishing_fang: [realistic, dark, basic]
+      withered_bloom: [realistic, nature, basic]
+      farewell_lantern: [realistic, wind, basic]
+      lost_signal: [realistic, tech, basic]
+      broken_vial: [realistic, poison, basic]
+      fallen_crown: [realistic, holy, basic]
+      broken_heart: [realistic, blood, basic]
+      burnt_candle: [realistic, fire, basic]
+      bone_token: [realistic, physical, basic]
+      little_ghost: [realistic, arcane, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      fractured_mask: "A pierced half mask splits into upward drifting porcelain flecks."
+      last_chime: "A cracked bell swings beneath two arcs of diminishing echoes."
+      vanishing_fang: "A grinning mouth with two long fangs evaporates into violet dust."
+      withered_bloom: "Bent leaves and a seed head peel away from the stem of a wilting flower."
+      farewell_lantern: "A sky lantern climbs, leaving two small tassels and a trail of embers."
+      lost_signal: "A tiny receiver loses two last radio pulses before its display goes dark."
+      broken_vial: "An alchemist’s vial splits along a jagged fault and exhales a puff of vapour."
+      fallen_crown: "Four jewels break free from a fallen crown above a fading gold ring."
+      broken_heart: "A cleft heart pulls apart above a fan of falling red sparks."
+      burnt_candle: "A shrinking candle drops a bead of wax as its flame drifts up."
+      bone_token: "A cracked bone token hangs for a breath above a burst of pale splinters."
+      little_ghost: "An escaping ghost peeks out of a ragged, fluttering sheet."
       crumble: "the body cracks and falls into a heap of dust that blows away"
       melt: "the body sags and melts into a steaming puddle that shrinks"
       electrocute: "arcs crawl over the body, a final flash and rising smoke"
