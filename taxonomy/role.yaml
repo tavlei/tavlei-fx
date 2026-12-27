@@ -1074,8 +1074,57 @@ values:
     lifecycle: compound
     phases: [loop, proc]
     anatomy: [glow, sparks, flash, ring]
-    variants: [coin, gem, xp_orb, heart, key, collect_burst, chest_open, ammo, medkit, mana_orb, powerup, weapon_drop, magnet_trail, crate_break, food, armor, scroll, relic]
+    variants: [coin, gem, xp_orb, heart, key, collect_burst, chest_open, ammo, medkit, mana_orb, powerup, weapon_drop, magnet_trail, crate_break, food, armor, scroll, relic, pocket_watch, ruby_circlet, miners_light, field_compass, lucky_die, explorer_pack, velvet_purse, sea_message, honey_jar, magnifier, scholar_stack, book_of_dusk, travel_fiddle, moon_mandolin, scallop, gold_acorn, dew_cradle, wrapped_gift, golden_ticket, wind_quill, lucky_shoe, swift_boot, guard_helm, sand_clock]
+    variant_specs:
+      sand_clock: [realistic, arcane, idle]
+      guard_helm: [realistic, ice, idle]
+      swift_boot: [realistic, wind, idle]
+      lucky_shoe: [realistic, physical, idle]
+      wind_quill: [realistic, wind, idle]
+      golden_ticket: [realistic, physical, idle]
+      wrapped_gift: [realistic, holy, idle]
+      dew_cradle: [realistic, water, idle]
+      gold_acorn: [realistic, nature, idle]
+      scallop: [realistic, water, idle]
+      moon_mandolin: [realistic, sound, idle]
+      travel_fiddle: [realistic, sound, idle]
+      book_of_dusk: [realistic, dark, idle]
+      scholar_stack: [realistic, arcane, idle]
+      magnifier: [realistic, crystal, idle]
+      honey_jar: [realistic, nature, idle]
+      sea_message: [realistic, water, idle]
+      velvet_purse: [realistic, arcane, idle]
+      explorer_pack: [realistic, earth, idle]
+      lucky_die: [realistic, fire, idle]
+      field_compass: [realistic, physical, idle]
+      miners_light: [realistic, fire, idle]
+      ruby_circlet: [realistic, holy, idle]
+      pocket_watch: [realistic, lightning, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      sand_clock: "A carved hourglass rocks gently in a river of reversed sand. A ring of gold grains rises from the stand."
+      guard_helm: "A silver helm with a blue crest gathers frost. Flakes whirl from the cheek plates when it changes hands."
+      swift_boot: "A buckled traveling boot skips through a cloud of fine dust. Two air streaks break away when it is taken."
+      lucky_shoe: "A blue steel horseshoe attracts seven glints. Brass sparks fly from the studded rim at pickup."
+      wind_quill: "A turquoise quill rides a climbing spiral of breeze. Fine pieces of vane scatter on pickup."
+      golden_ticket: "A foil ticket rocks on the diagonal. A white sheen runs across the punch marks and a small star rises from the centre."
+      wrapped_gift: "A ruby gift bobs on its bow. A white spark travels between the two loops before a golden shower escapes."
+      dew_cradle: "A clear drop hangs over six petals. A soft shower of smaller beads falls out as the bloom is gathered."
+      gold_acorn: "An acorn turns slowly as green leaves fall. A burst of fresh foliage marks the pickup."
+      scallop: "A porcelain pearl sits in a fan of fluted ribs with streams of bubbles curling along its edges."
+      moon_mandolin: "A round mandolin hums under a set of concentric ripples. The pickup sends a burst of pale light through its bridge."
+      travel_fiddle: "A short fiddle rises above drifting flecks of rosin. Four fine glints sweep its strings as it changes hands."
+      book_of_dusk: "A clasped purple field guide sheds dark smoke. A jade flash draws out the last of the haze on collection."
+      scholar_stack: "A gold clasp keeps three volumes in the air. Loose pages fan out and fold away as the reward is taken."
+      magnifier: "A glint moves over a turquoise lens and bursts into small iridescent facets on collection."
+      honey_jar: "A golden jar attracts a looping trail of tiny lights. Amber drops jump from the lid when picked up."
+      sea_message: "A ceramic ship flask travels through a spiralling current of bubbles. Collecting it frees a crest of sea spray."
+      velvet_purse: "A tied velvet purse tosses a loose fan of gold coins over its cord. Picking it up releases the rest."
+      explorer_pack: "A two-pocket field bag settles under falling leaves. The clasp blinks and a burst of loose fittings flies out."
+      lucky_die: "A red die shows each face in a continuous tumble, ending the roll with six paired flares."
+      field_compass: "A red compass needle rocks toward the north star. Four cardinal stars flash in sequence when claimed."
+      miners_light: "A hurricane lantern sways on its handle. A thin chimney of sparks opens when the player takes the light."
+      ruby_circlet: "A gold circlet spins into a halo. Three red stones catch fire on collection and throw angular glints upwards."
+      pocket_watch: "A loose ring of seconds clicks round a blue pocket watch. The dial splits into twelve bright spokes when picked up."
       ammo: "ammo box glints with a soft ring; on pickup a burst of small brass sparks"
       medkit: "medkit with a slow green pulse; on pickup a green cross burst rising"
       mana_orb: "floating blue orb bobbing with motes; on pickup it zips into the player"

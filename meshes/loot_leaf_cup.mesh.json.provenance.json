@@ -1,0 +1,12 @@
+{
+  "asset": "loot_leaf_cup.mesh.json",
+  "kind": "A blue dew drop floating above a folded flower of six long petals",
+  "triangles": 440,
+  "generator": {
+    "script": "tools/meshes/keepsakes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

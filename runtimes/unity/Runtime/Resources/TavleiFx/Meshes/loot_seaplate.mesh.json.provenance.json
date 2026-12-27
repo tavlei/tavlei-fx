@@ -1,0 +1,12 @@
+{
+  "asset": "loot_seaplate.mesh.json",
+  "kind": "A large fluted scallop carrying one white pearl inside",
+  "triangles": 650,
+  "generator": {
+    "script": "tools/meshes/keepsakes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

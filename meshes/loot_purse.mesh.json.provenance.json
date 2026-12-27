@@ -1,0 +1,12 @@
+{
+  "asset": "loot_purse.mesh.json",
+  "kind": "A gathered velvet coin purse with a braided cord and scattered gold pieces",
+  "triangles": 444,
+  "generator": {
+    "script": "tools/meshes/keepsakes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

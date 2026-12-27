@@ -1,0 +1,12 @@
+{
+  "asset": "loot_die.mesh.json",
+  "kind": "A beveled red die with recessed ivory pips on all six faces",
+  "triangles": 620,
+  "generator": {
+    "script": "tools/meshes/keepsakes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "loot_watch.mesh.json",
+  "kind": "An open pocket watch with gold crown, lapis dial and crossed hands",
+  "triangles": 944,
+  "generator": {
+    "script": "tools/meshes/keepsakes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

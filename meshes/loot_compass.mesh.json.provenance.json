@@ -1,0 +1,12 @@
+{
+  "asset": "loot_compass.mesh.json",
+  "kind": "A brass field compass with a red pointer and eight cardinal marks",
+  "triangles": 704,
+  "generator": {
+    "script": "tools/meshes/keepsakes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

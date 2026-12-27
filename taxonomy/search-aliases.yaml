@@ -856,3 +856,147 @@ aliases:
     variant: environment_loop/mail_plane
     element: wind
     unverified: true
+  - terms:
+      en: ["pocket watch"]
+      ru: ["карманные часы"]
+    variant: pickup/pocket_watch
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["ruby circlet"]
+      ru: ["рубиновый венец"]
+    variant: pickup/ruby_circlet
+    element: holy
+    unverified: true
+  - terms:
+      en: ["miners light"]
+      ru: ["шахтёрский фонарь"]
+    variant: pickup/miners_light
+    element: fire
+    unverified: true
+  - terms:
+      en: ["field compass"]
+      ru: ["походный компас"]
+    variant: pickup/field_compass
+    element: physical
+    unverified: true
+  - terms:
+      en: ["lucky die"]
+      ru: ["счастливая игральная кость"]
+    variant: pickup/lucky_die
+    element: fire
+    unverified: true
+  - terms:
+      en: ["explorer pack"]
+      ru: ["ранец исследователя"]
+    variant: pickup/explorer_pack
+    element: earth
+    unverified: true
+  - terms:
+      en: ["velvet purse"]
+      ru: ["кошель с монетами"]
+    variant: pickup/velvet_purse
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["sea message"]
+      ru: ["бутылка с посланием"]
+    variant: pickup/sea_message
+    element: water
+    unverified: true
+  - terms:
+      en: ["honey jar"]
+      ru: ["банка мёда"]
+    variant: pickup/honey_jar
+    element: nature
+    unverified: true
+  - terms:
+      en: ["magnifier"]
+      ru: ["волшебная лупа"]
+    variant: pickup/magnifier
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["scholar stack"]
+      ru: ["стопка книг"]
+    variant: pickup/scholar_stack
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["book of dusk"]
+      ru: ["книга сумерек"]
+    variant: pickup/book_of_dusk
+    element: dark
+    unverified: true
+  - terms:
+      en: ["travel fiddle"]
+      ru: ["дорожная скрипка"]
+    variant: pickup/travel_fiddle
+    element: sound
+    unverified: true
+  - terms:
+      en: ["moon mandolin"]
+      ru: ["лунная мандолина"]
+    variant: pickup/moon_mandolin
+    element: sound
+    unverified: true
+  - terms:
+      en: ["scallop"]
+      ru: ["раковина с жемчугом"]
+    variant: pickup/scallop
+    element: water
+    unverified: true
+  - terms:
+      en: ["gold acorn"]
+      ru: ["золотой жёлудь"]
+    variant: pickup/gold_acorn
+    element: nature
+    unverified: true
+  - terms:
+      en: ["dew cradle"]
+      ru: ["колыбель росы"]
+    variant: pickup/dew_cradle
+    element: water
+    unverified: true
+  - terms:
+      en: ["wrapped gift"]
+      ru: ["подарочная коробка"]
+    variant: pickup/wrapped_gift
+    element: holy
+    unverified: true
+  - terms:
+      en: ["golden ticket"]
+      ru: ["золотой билет"]
+    variant: pickup/golden_ticket
+    element: physical
+    unverified: true
+  - terms:
+      en: ["wind quill"]
+      ru: ["перо ветра"]
+    variant: pickup/wind_quill
+    element: wind
+    unverified: true
+  - terms:
+      en: ["lucky shoe"]
+      ru: ["счастливая подкова"]
+    variant: pickup/lucky_shoe
+    element: physical
+    unverified: true
+  - terms:
+      en: ["swift boot"]
+      ru: ["сапог скорохода"]
+    variant: pickup/swift_boot
+    element: wind
+    unverified: true
+  - terms:
+      en: ["guard helm"]
+      ru: ["шлем стража"]
+    variant: pickup/guard_helm
+    element: ice
+    unverified: true
+  - terms:
+      en: ["sand clock"]
+      ru: ["часы обратного хода"]
+    variant: pickup/sand_clock
+    element: arcane
+    unverified: true
