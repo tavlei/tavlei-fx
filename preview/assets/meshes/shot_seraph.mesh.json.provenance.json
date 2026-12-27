@@ -1,0 +1,12 @@
+{
+  "asset": "shot_seraph.mesh.json",
+  "kind": "Three-pronged gilded sun arrow with mitered tail and winglets",
+  "triangles": 592,
+  "generator": {
+    "script": "tools/meshes/artillery.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

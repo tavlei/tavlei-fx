@@ -12,6 +12,8 @@ The art comes from original Tavlei FX three.js renders. The selected views cover
 
 ## PixiJS 8 example
 
+[Try several sprites together](https://tavlei.github.io/tavlei-fx/sprites/pixi/). The [online example](https://github.com/tavlei/tavlei-fx/tree/main/examples/pixi) uses the same helper as the starter and adds six keyboard shortcuts and a cache for recently used sheets.
+
 To run the included interactive example, use Node.js 22.23 or later and npm from the extracted directory.
 
 ```sh

@@ -1,0 +1,12 @@
+{
+  "asset": "shot_hive.mesh.json",
+  "kind": "Ceramic capsule with a copper tip and six paired stingers",
+  "triangles": 448,
+  "generator": {
+    "script": "tools/meshes/artillery.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "shot_bolas.mesh.json",
+  "kind": "A three-ended spinning chain with heavy blue counterweights",
+  "triangles": 584,
+  "generator": {
+    "script": "tools/meshes/artillery.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

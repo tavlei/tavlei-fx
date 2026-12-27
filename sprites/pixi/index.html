@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100f19" />
+    <title>Tavlei FX · PixiJS spell stage</title>
+    <meta
+      name="description"
+      content="Try 48 transparent sprite animations together in a PixiJS 8 scene. Tap to cast, compare frame timings and take the example into your game."
+    />
+    <meta property="og:title" content="Cast 48 free game effects in PixiJS" />
+    <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/sprites/cover.jpg" />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="./screen.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../../"><img src="../mark.svg" alt="" /> Tavlei FX</a>
+      <span class="edition">PixiJS 8</span>
+      <a class="lib" href="../">Sprite sheets</a>
+      <a class="star" href="https://github.com/tavlei/tavlei-fx"
+        ><b aria-hidden="true">☆</b> <span>Star on</span> GitHub</a
+      >
+    </header>
+    <main>
+      <div class="lead">
+        <div>
+          <h1>Spell stage</h1>
+          <p>Pick a sprite, then tap anywhere to cast it.</p>
+        </div>
+        <div class="options">
+          <select id="set" aria-label="Sprite set"></select>
+          <button id="trio">Play trio</button><button id="reset">Clear</button>
+        </div>
+      </div>
+      <div id="stage">
+        <canvas id="backdrop" width="480" height="270" aria-hidden="true"></canvas>
+        <div id="screen" role="button" aria-label="Cast at center" tabindex="0"></div>
+        <div class="stats">
+          <span><i></i> <output id="live">0</output> active</span><span id="timing"></span>
+        </div>
+        <button class="repeat" id="repeat" aria-pressed="false">Loop trio</button>
+        <p id="status" role="status">Opening the stage…</p>
+      </div>
+      <div class="toolbar" id="cards" aria-label="Sprite shortcuts"></div>
+      <div class="caption">
+        <div><strong id="name"></strong> <span id="numbers"></span></div>
+        <div><a id="single" href="../" download>Get PNG ↓</a><a id="edit">Edit in 3D ↗</a></div>
+      </div>
+    </main>
+    <footer>
+      <a href="https://github.com/tavlei/tavlei-fx/tree/main/examples/pixi">Example source</a>
+      <a
+        href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-48-Sprites.zip"
+        >48 sprite sheets + starter ↓</a
+      >
+      <a href="./notices.txt">Licenses</a>
+    </footer>
+    <script src="../entries.js"></script>
+    <script src="../valley.js"></script>
+    <script type="module" src="stage.mjs"></script>
+  </body>
+</html>
