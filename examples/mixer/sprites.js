@@ -152,7 +152,8 @@ export async function bundleAtlas(result, layers, link) {
 import { AnimatedSprite, Assets } from 'pixi.js';
 
 export async function createEffect(url) {
-  const sheet = await Assets.load(url);
+  // Different exports share frame names such as fx_000.
+  const sheet = await Assets.load({ src: url, data: { cachePrefix: url + '#' } });
   const frames = sheet.data.animations.effect.map(name => ({
     texture: sheet.textures[name],
     time: sheet.data.frames[name].duration

@@ -54,6 +54,10 @@ test('ignores invalid sets, unknown slugs, numbers and palettes before fetching 
   const known = new URLSearchParams(serialize([layer(lib, orbit)], 'unknown'));
   assert.equal(parseQuery(known, lib).setting, 'studio');
 });
+test('single-hit sprite sheets end with the authored clip, including a short slash',()=>{
+ assert.equal(endTime([{duration:.75,at:0}]),.75);
+ assert.equal(endTime([]),1);
+});
 test('a delayed shot ends once and a loop can continue until the last layer', () => {
   const l = layer(lib, orbit, null, 0.2);
   assert.equal(frameFor(0.19, l), -1);

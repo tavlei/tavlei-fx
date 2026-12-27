@@ -6,7 +6,7 @@
 
 ## Take the collection offline
 
-[Download the 201-study snapshot](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-201-Studies.zip). Extract all files and open `Open.html`. Keep the folders next to it. This snapshot contains 257 element choices. A study with several palettes has a selector next to its description. The player, search and individual project downloads work offline. **Copy link** gives you the hosted version of the selected effect and element.
+[Download the 400-study snapshot](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-400-Studies.zip). Extract all files and open `Open.html`. Keep the folders next to it. This snapshot contains 512 element choices. A study with several palettes has a selector next to its description. The player, search and individual project downloads work offline. **Copy link** gives you the hosted version of the selected effect and element.
 
 ## Take one study into a game
 
