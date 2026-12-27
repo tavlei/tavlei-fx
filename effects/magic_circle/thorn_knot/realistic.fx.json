@@ -1,0 +1,5911 @@
+{
+  "defaultElement": "nature",
+  "duration": 4,
+  "elements": {
+    "nature": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "well_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "well",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -23.91,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.863,
+          "color": "#211f39",
+          "t": 0
+        },
+        {
+          "a": 0.863,
+          "color": "#211f39",
+          "t": 1
+        }
+      ],
+      "id": "well",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -5,
+        "texture": {
+          "file": "textures/procedural/seal_enamel.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.449682,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "etch_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "etch",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -23.01,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.946,
+          "color": "#272035",
+          "t": 0
+        },
+        {
+          "a": 0.946,
+          "color": "#272035",
+          "t": 1
+        }
+      ],
+      "id": "etch",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 0.923,
+        "mode": "horizontal",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/seal_briar.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.52611,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 8,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "seal_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "seal",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -23.01,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.839,
+          "color": "#148848",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.168
+        },
+        {
+          "a": 0.839,
+          "color": "#148848",
+          "t": 0.413
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.718
+        },
+        {
+          "a": 0.839,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "seal",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.572,
+        "mode": "horizontal",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/seal_briar.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.474,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 8,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "tint_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "tint",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -23.01,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.149,
+          "color": "#148848",
+          "t": 0
+        },
+        {
+          "a": 0.263,
+          "color": "#b9ef34",
+          "t": 0.168
+        },
+        {
+          "a": 0.149,
+          "color": "#148848",
+          "t": 0.413
+        },
+        {
+          "a": 0.263,
+          "color": "#b9ef34",
+          "t": 0.718
+        },
+        {
+          "a": 0.149,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "tint",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.113,
+        "mode": "horizontal",
+        "order": -1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.26556,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "thorn_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "thorn_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        35.730000000000004,
+        -24.779999999999998,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.112
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.863
+        },
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 1
+        }
+      ],
+      "id": "thorn_0",
+      "lifetime": 1.214,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.189,
+        "mesh": {
+          "file": "meshes/thorn_tip.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/thorn_bark.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.474,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.121
+        ],
+        [
+          0.289,
+          1
+        ],
+        [
+          0.674,
+          0.883
+        ],
+        [
+          1,
+          0.121
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.286
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bud_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bud_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        35.43,
+        -16.53,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f18616",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f18616",
+          "t": 1
+        }
+      ],
+      "id": "bud_0",
+      "lifetime": 0.973,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.469,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.482
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "thorn_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "thorn_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.277292000000003,
+        -24.779999999999998,
+        27.934839
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.112
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.863
+        },
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 1
+        }
+      ],
+      "id": "thorn_1",
+      "lifetime": 1.214,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.189,
+        "mesh": {
+          "file": "meshes/thorn_tip.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/thorn_bark.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        36,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.474,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.121
+        ],
+        [
+          0.289,
+          1
+        ],
+        [
+          0.674,
+          0.883
+        ],
+        [
+          1,
+          0.121
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.768
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bud_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bud_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.090245,
+        -16.53,
+        27.700290000000003
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f18616",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f18616",
+          "t": 1
+        }
+      ],
+      "id": "bud_1",
+      "lifetime": 0.973,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.469,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.964
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "thorn_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "thorn_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -7.950672,
+        -24.779999999999998,
+        34.834173
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.112
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.863
+        },
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 1
+        }
+      ],
+      "id": "thorn_2",
+      "lifetime": 1.214,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.189,
+        "mesh": {
+          "file": "meshes/thorn_tip.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/thorn_bark.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        72,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.474,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.121
+        ],
+        [
+          0.289,
+          1
+        ],
+        [
+          0.674,
+          0.883
+        ],
+        [
+          1,
+          0.121
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.25
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bud_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bud_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -7.883916,
+        -16.53,
+        34.541697000000006
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f18616",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f18616",
+          "t": 1
+        }
+      ],
+      "id": "bud_2",
+      "lifetime": 0.973,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.469,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.446
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "thorn_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "thorn_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -32.191617,
+        -24.779999999999998,
+        15.502665
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.112
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.863
+        },
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 1
+        }
+      ],
+      "id": "thorn_3",
+      "lifetime": 1.214,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.189,
+        "mesh": {
+          "file": "meshes/thorn_tip.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/thorn_bark.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        108,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.474,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.121
+        ],
+        [
+          0.289,
+          1
+        ],
+        [
+          0.674,
+          0.883
+        ],
+        [
+          1,
+          0.121
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.732
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bud_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bud_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -31.921326000000004,
+        -16.53,
+        15.372500999999998
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f18616",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f18616",
+          "t": 1
+        }
+      ],
+      "id": "bud_3",
+      "lifetime": 0.973,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.469,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.928
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "thorn_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "thorn_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -32.191617,
+        -24.779999999999998,
+        -15.502665
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.112
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.863
+        },
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 1
+        }
+      ],
+      "id": "thorn_4",
+      "lifetime": 1.214,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.189,
+        "mesh": {
+          "file": "meshes/thorn_tip.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/thorn_bark.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        144,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.474,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.121
+        ],
+        [
+          0.289,
+          1
+        ],
+        [
+          0.674,
+          0.883
+        ],
+        [
+          1,
+          0.121
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.214
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bud_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bud_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -31.921326000000004,
+        -16.53,
+        -15.372500999999998
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f18616",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f18616",
+          "t": 1
+        }
+      ],
+      "id": "bud_4",
+      "lifetime": 0.973,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.469,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.41
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "thorn_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "thorn_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -7.950672,
+        -24.779999999999998,
+        -34.834173
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.112
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.863
+        },
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 1
+        }
+      ],
+      "id": "thorn_5",
+      "lifetime": 1.214,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.189,
+        "mesh": {
+          "file": "meshes/thorn_tip.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/thorn_bark.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        180,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.474,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.121
+        ],
+        [
+          0.289,
+          1
+        ],
+        [
+          0.674,
+          0.883
+        ],
+        [
+          1,
+          0.121
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.696
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bud_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bud_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -7.883916,
+        -16.53,
+        -34.541697000000006
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f18616",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f18616",
+          "t": 1
+        }
+      ],
+      "id": "bud_5",
+      "lifetime": 0.973,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.469,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.892
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "thorn_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "thorn_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.277292000000003,
+        -24.779999999999998,
+        -27.934839
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.112
+        },
+        {
+          "a": 1,
+          "color": "#fff6e9",
+          "t": 0.863
+        },
+        {
+          "a": 0,
+          "color": "#fff6e9",
+          "t": 1
+        }
+      ],
+      "id": "thorn_6",
+      "lifetime": 1.214,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.189,
+        "mesh": {
+          "file": "meshes/thorn_tip.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/thorn_bark.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        216,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.474,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.121
+        ],
+        [
+          0.289,
+          1
+        ],
+        [
+          0.674,
+          0.883
+        ],
+        [
+          1,
+          0.121
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.178
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bud_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bud_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.090245,
+        -16.53,
+        -27.700290000000003
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff1a1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f18616",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f18616",
+          "t": 1
+        }
+      ],
+      "id": "bud_6",
+      "lifetime": 0.973,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.469,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        26.580000000000002,
+        -16.290000000000003,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_0",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1176471
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        31.034304,
+        -16.290000000000003,
+        -5.801316
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_1",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2352941
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        27.332796000000002,
+        -16.290000000000003,
+        -10.588782
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_2",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3529412
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        19.626002999999997,
+        -16.290000000000003,
+        -12.151908
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_3",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4705882
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        16.209498,
+        -16.290000000000003,
+        -14.776908
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_4",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5882353
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        16.592736000000002,
+        -16.290000000000003,
+        -21.972336000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_5",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7058824
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        14.151240000000001,
+        -16.290000000000003,
+        -28.419519
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_6",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8235294
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        7.787037000000001,
+        -16.290000000000003,
+        -27.368598
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_7",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9411765
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        2.070345,
+        -16.290000000000003,
+        -22.342572
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_8",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0588235
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_9_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -2.070345,
+        -16.290000000000003,
+        -22.342572
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_9",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1764706
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_10_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -7.787037000000001,
+        -16.290000000000003,
+        -27.368598
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_10",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2941176
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_11_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -14.151240000000001,
+        -16.290000000000003,
+        -28.419519
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_11",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4117647
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_12_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.592736000000002,
+        -16.290000000000003,
+        -21.972336000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_12",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5294118
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_13_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.209498,
+        -16.290000000000003,
+        -14.776908
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_13",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6470588
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_14_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -19.626002999999997,
+        -16.290000000000003,
+        -12.151908
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_14",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.7647059
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_15_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -27.332796000000002,
+        -16.290000000000003,
+        -10.588782
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_15",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.8823529
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_16_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -31.034304,
+        -16.290000000000003,
+        -5.801316
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_16",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_17_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -26.580000000000002,
+        -16.290000000000003,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_17",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.1176471
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_18_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_18",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -21.220545,
+        -16.290000000000003,
+        3.966807
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_18",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.2352941
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_19_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_19",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.237428,
+        -16.290000000000003,
+        8.614824
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_19",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.3529412
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_20_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_20",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -25.571538,
+        -16.290000000000003,
+        15.833226
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_20",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.4705882
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_21_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_21",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -23.076216,
+        -16.290000000000003,
+        21.03675
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_21",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.5882353
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_22_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_22",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -15.443319,
+        -16.290000000000003,
+        20.450262000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_22",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.7058824
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_23_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_23",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -9.544212,
+        -16.290000000000003,
+        19.167360000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_23",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.8235294
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_24_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_24",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -6.760887,
+        -16.290000000000003,
+        23.762052
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_24",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.9411765
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_25_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_25",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -2.8346430000000002,
+        -16.290000000000003,
+        30.590655
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_25",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.0588235
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_26_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_26",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        2.8346430000000002,
+        -16.290000000000003,
+        30.590655
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_26",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.1764706
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_27_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_27",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.760887,
+        -16.290000000000003,
+        23.762052
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_27",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.2941176
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_28_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_28",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        9.544212,
+        -16.290000000000003,
+        19.167360000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_28",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.4117647
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_29_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_29",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        15.443319,
+        -16.290000000000003,
+        20.450262000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_29",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.5294118
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_30_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_30",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        23.076216,
+        -16.290000000000003,
+        21.03675
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_30",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.6470588
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_31_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_31",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        25.571538,
+        -16.290000000000003,
+        15.833226
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_31",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.7647059
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_32_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_32",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        22.237428,
+        -16.290000000000003,
+        8.614824
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_32",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.8823529
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "leaf_33_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "leaf_33",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        21.220545,
+        -16.290000000000003,
+        3.966807
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#b9ef34",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#148848",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#148848",
+          "t": 1
+        }
+      ],
+      "id": "leaf_33",
+      "lifetime": 1.067,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.629,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/leaf_torn.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.294,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.551,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.341
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "dew_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "dew",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -16.02,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 23,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#d9ffae",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#d9ffae",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#58ce47",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#58ce47",
+          "t": 1
+        }
+      ],
+      "id": "dew",
+      "lifetime": [
+        0.615144,
+        1.349
+      ],
+      "loop": false,
+      "maxParticles": 25,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/spring_glint.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.611,
+        "type": "sphere"
+      },
+      "size": [
+        0.055198,
+        0.193
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        0.434,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "magic_circle/thorn_knot",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 4,
+      "name": "loop",
+      "start": 0
+    }
+  ],
+  "rigView": "elevated",
+  "seed": 94,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "area",
+      "caster"
+    ],
+    "intensity": "defensive",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "magic_circle"
+  }
+}

@@ -1,0 +1,7539 @@
+{
+  "defaultElement": "poison",
+  "duration": 4,
+  "elements": {
+    "poison": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "well_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "well",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -23.91,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.863,
+          "color": "#211f39",
+          "t": 0
+        },
+        {
+          "a": 0.863,
+          "color": "#211f39",
+          "t": 1
+        }
+      ],
+      "id": "well",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -5,
+        "texture": {
+          "file": "textures/procedural/seal_enamel.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.448689,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "etch_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "etch",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -23.01,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.946,
+          "color": "#272035",
+          "t": 0
+        },
+        {
+          "a": 0.946,
+          "color": "#272035",
+          "t": 1
+        }
+      ],
+      "id": "etch",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 0.923,
+        "mode": "horizontal",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/seal_braid.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.5250949999999994,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 8,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "seal_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "seal",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -23.01,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.839,
+          "color": "#608715",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#c4ff29",
+          "t": 0.168
+        },
+        {
+          "a": 0.839,
+          "color": "#608715",
+          "t": 0.413
+        },
+        {
+          "a": 1,
+          "color": "#c4ff29",
+          "t": 0.718
+        },
+        {
+          "a": 0.839,
+          "color": "#608715",
+          "t": 1
+        }
+      ],
+      "id": "seal",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.572,
+        "mode": "horizontal",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/seal_braid.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.473,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 8,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "tint_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "tint",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -23.01,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.149,
+          "color": "#608715",
+          "t": 0
+        },
+        {
+          "a": 0.263,
+          "color": "#c4ff29",
+          "t": 0.168
+        },
+        {
+          "a": 0.149,
+          "color": "#608715",
+          "t": 0.413
+        },
+        {
+          "a": 0.263,
+          "color": "#c4ff29",
+          "t": 0.718
+        },
+        {
+          "a": 0.149,
+          "color": "#608715",
+          "t": 1
+        }
+      ],
+      "id": "tint",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.113,
+        "mode": "horizontal",
+        "order": -1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.26462,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -13.440000000000001,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_0",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.0401337,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -13.560402,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_1",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        14.1226372,
+        -5.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.1164724,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -13.909818,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_2",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        28.1582037,
+        -10.5801345
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.18141,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -14.454048,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_3",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        42.0201655,
+        -14.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.22859,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -15.139818,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_4",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        55.623059,
+        -17.1190173
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.2533939,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -15.9,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_5",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        68.8830178,
+        -18
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.2533939,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -16.660182000000002,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_6",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        81.71829,
+        -17.1190173
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.22859,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -17.345952,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_7",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        94.0497416,
+        -14.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.18141,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -17.890182,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_8",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        105.8013454,
+        -10.5801345
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.1164724,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_9_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -18.239598,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_9",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        116.9006487,
+        -5.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.0401337,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_10_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -18.36,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_10",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        127.2792206,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.0401337,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_11_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -18.239598,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_11",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        136.8730738,
+        5.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.1164724,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_12_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -17.890182,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_12",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        145.623059,
+        10.5801345
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.18141,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_13_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -17.345952,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_13",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        153.4752296,
+        14.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.22859,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_14_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -16.660182000000002,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_14",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        160.3811744,
+        17.1190173
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.2533939,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_15_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -15.9,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_15",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        166.2983159,
+        18
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.2533939,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_16_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -15.139818,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_16",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        171.1901729,
+        17.1190173
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.22859,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.7083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_17_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -14.454048,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_17",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        175.0265857,
+        14.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.18141,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_18_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_18",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -13.909818,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_18",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        177.7839013,
+        10.5801345
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.1164724,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.9083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_19_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_19",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -13.560402,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_19",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        179.4451201,
+        5.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.0401337,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_20_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_20",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -13.440000000000001,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_20",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        180,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.0401337,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_21_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_21",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -13.560402,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_21",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        179.4451201,
+        -5.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.1164724,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_22_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_22",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -13.909818,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_22",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        177.7839013,
+        -10.5801345
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.18141,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_23_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_23",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -14.454048,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_23",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        175.0265857,
+        -14.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.22859,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_24_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_24",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -15.139818,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_24",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        171.1901729,
+        -17.1190173
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.2533939,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_25_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_25",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -15.9,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_25",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        166.2983159,
+        -18
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.2533939,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_26_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_26",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -16.660182000000002,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_26",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        160.3811744,
+        -17.1190173
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.22859,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.7083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_27_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_27",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -17.345952,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_27",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        153.4752296,
+        -14.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.18141,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_28_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_28",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -17.890182,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_28",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        145.623059,
+        -10.5801345
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.1164724,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.9083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_29_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_29",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -18.239598,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_29",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        136.8730738,
+        -5.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -0.0401337,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_30_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_30",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -18.36,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_30",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        127.2792206,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.0401337,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_31_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_31",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -18.239598,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_31",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        116.9006487,
+        5.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.1164724,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_32_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_32",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -17.890182,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_32",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        105.8013454,
+        10.5801345
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.18141,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_33_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_33",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -17.345952,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_33",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        94.0497416,
+        14.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.22859,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_34_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_34",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -16.660182000000002,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_34",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        81.71829,
+        17.1190173
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.2533939,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_35_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_35",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -15.9,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_35",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        68.8830178,
+        18
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.2533939,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_36_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_36",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -15.139818,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_36",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        55.623059,
+        17.1190173
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.22859,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.7083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_37_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_37",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -14.454048,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_37",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        42.0201655,
+        14.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.18141,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_38_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_38",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -13.909818,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_38",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        28.1582037,
+        10.5801345
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.1164724,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.9083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "elixir_39_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "elixir_39",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -13.560402,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "elixir_39",
+      "lifetime": 0.1001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.179,
+        "mesh": {
+          "file": "meshes/elixir.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/mint_glass.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        14.1226372,
+        5.5623059
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.911,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        0.0401337,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pour_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pour_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -0.9,
+        1.02
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 13,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#c4ff29",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#c4ff29",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#608715",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#608715",
+          "t": 1
+        }
+      ],
+      "gravity": 3.1082984,
+      "id": "pour_0",
+      "lifetime": 1.031,
+      "loop": false,
+      "maxParticles": 15,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.058,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.076,
+        "type": "sphere"
+      },
+      "size": 0.112,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.1714754,
+        0.9380853,
+        -0.0334426
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.231
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pour_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pour_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -0.9,
+        1.02
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 13,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#c4ff29",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#c4ff29",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#608715",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#608715",
+          "t": 1
+        }
+      ],
+      "gravity": 3.1082984,
+      "id": "pour_1",
+      "lifetime": 1.031,
+      "loop": false,
+      "maxParticles": 15,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.058,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.076,
+        "type": "sphere"
+      },
+      "size": 0.112,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.5857377,
+        0.9380853,
+        0.9810849
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.462
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pour_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pour_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -0.9,
+        1.02
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 13,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#c4ff29",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#c4ff29",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#608715",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#608715",
+          "t": 1
+        }
+      ],
+      "gravity": 3.1082984,
+      "id": "pour_2",
+      "lifetime": 1.031,
+      "loop": false,
+      "maxParticles": 15,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.058,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.076,
+        "type": "sphere"
+      },
+      "size": 0.112,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.5857377,
+        0.9380853,
+        -1.0479701
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_0",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2105263
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_1",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4210526
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_2",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6315789
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_3",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8421053
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_4",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0526316
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_5",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2631579
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_6",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4736842
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_7",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6842105
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_8",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.8947368
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_9_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_9",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.1052632
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_10_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_10",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.3157895
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_11_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_11",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.5263158
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_12_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_12",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.7368421
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_13_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_13",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.9473684
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_14_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_14",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.1578947
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_15_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_15",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.3684211
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_16_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_16",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.5789474
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_17_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_17",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.7894737
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fumes_18_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fumes_18",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -9.63,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f7ff8a",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f7ff8a",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#83de21",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#83de21",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "fumes_18",
+      "lifetime": 1.193,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.139
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.367,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.414,
+        "type": "sphere"
+      },
+      "size": [
+        0.081,
+        0.243
+      ],
+      "space": "world",
+      "speed": [
+        0.084,
+        0.32
+      ],
+      "sub": true,
+      "velocity": [
+        0.093,
+        0.617,
+        0.038
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "magic_circle/alchemist_braid",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 4,
+      "name": "loop",
+      "start": 0
+    }
+  ],
+  "rigView": "elevated",
+  "seed": 94,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "area",
+      "caster"
+    ],
+    "intensity": "defensive",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "magic_circle"
+  }
+}

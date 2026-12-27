@@ -635,8 +635,39 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [decal, mesh_shape, glow, sparks]
-    variants: [ground, vertical, summon, sigil, ritual, seal]
+    variants: [ground, vertical, summon, sigil, ritual, seal, astral_clock, blossom_wheel, thunder_compass, thorn_knot, watching_eye, winter_lace, soul_net, tidal_spiral, sun_dial, crystal_lock, moon_phases, amber_hive, feather_vortex, alchemist_braid, brass_gears]
+    variant_specs:
+      brass_gears: [realistic, tech, defensive]
+      alchemist_braid: [realistic, poison, defensive]
+      feather_vortex: [realistic, wind, defensive]
+      amber_hive: [realistic, nature, defensive]
+      moon_phases: [realistic, arcane, defensive]
+      crystal_lock: [realistic, crystal, defensive]
+      sun_dial: [realistic, holy, defensive]
+      tidal_spiral: [realistic, water, defensive]
+      soul_net: [realistic, void, defensive]
+      winter_lace: [realistic, ice, defensive]
+      watching_eye: [realistic, dark, defensive]
+      thorn_knot: [realistic, nature, defensive]
+      thunder_compass: [realistic, lightning, defensive]
+      blossom_wheel: [realistic, nature, defensive]
+      astral_clock: [realistic, arcane, defensive]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
+      brass_gears: "Two linked escapements run inside a toothed ring. At each half turn a spark jumps across the gap and blue light traces the outer case."
+      alchemist_braid: "Two shifting triangles counterrotate under a floating potion. Green bubbles spill into the three corners and dissolve into vapour."
+      feather_vortex: "Nine bright feathers spiral around an open centre. Two updrafts comb the outer rim into light wisps that lift away in opposite directions."
+      amber_hive: "A ring of amber cells pulses around a central hexagon. Six golden beads jump from one corner to the next as tiny sparks drift upward."
+      moon_phases: "Six gold crescents orbit a deep indigo core. A blue point slips between them and the inner stars go out in sequence."
+      crystal_lock: "A square lock of nested crystal plates opens in opposite directions. A blue key rises through the opening and settles as the diamonds align."
+      sun_dial: "A golden wheel hangs upright. Copper rays flare behind its rim and sparks escape in short looping prominences."
+      tidal_spiral: "Three hooked waves circle a pearl. Foam curls toward the centre and rolls back out in pale concentric rings."
+      soul_net: "A net of violet strands tightens around the centre. Blue motes trace the knots and are drawn up into a small suspended stone."
+      winter_lace: "An ice crystal turns above a bank of blue mist. Points appear in alternating pairs and loose snow drifts between the branches."
+      watching_eye: "An almond eye opens on a ring of rotating teeth. An amber glint follows the moving pupil and thin threads gather under the lower lid."
+      thorn_knot: "A garland of double vines moves across an inner rosette. Golden dew appears on the outside buds and pulled leaves follow the moving braid."
+      thunder_compass: "Six lightning pointers chase one another. A discharge crosses the circle and forks toward its nearest two points."
+      blossom_wheel: "Two layers of lit petals open and close. A moving flower rises out of the inner petals in a gentle stream of pollen."
+      astral_clock: "A thin brass orbit cuts through a face of turquoise hour marks. Two points of light track different hands and catch the dial at each quarter."
       ritual: "large multi-ring circle with candles of light at its points"
       seal: "glyph ring that closes around a target and locks with a flash"
     synonyms:

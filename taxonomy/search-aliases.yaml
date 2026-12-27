@@ -508,3 +508,93 @@ aliases:
     variant: zone/magnetic_well
     element: tech
     unverified: true
+  - terms:
+      en: ["astral clock"]
+      ru: ["звёздные часы"]
+    variant: magic_circle/astral_clock
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["blossom wheel"]
+      ru: ["печать цветения"]
+    variant: magic_circle/blossom_wheel
+    element: nature
+    unverified: true
+  - terms:
+      en: ["thunder compass"]
+      ru: ["грозовой компас"]
+    variant: magic_circle/thunder_compass
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["thorn knot"]
+      ru: ["узел терновника"]
+    variant: magic_circle/thorn_knot
+    element: nature
+    unverified: true
+  - terms:
+      en: ["watching eye"]
+      ru: ["всевидящее око"]
+    variant: magic_circle/watching_eye
+    element: dark
+    unverified: true
+  - terms:
+      en: ["winter lace"]
+      ru: ["морозное кружево"]
+    variant: magic_circle/winter_lace
+    element: ice
+    unverified: true
+  - terms:
+      en: ["soul net"]
+      ru: ["сеть душ"]
+    variant: magic_circle/soul_net
+    element: void
+    unverified: true
+  - terms:
+      en: ["tidal spiral"]
+      ru: ["приливная спираль"]
+    variant: magic_circle/tidal_spiral
+    element: water
+    unverified: true
+  - terms:
+      en: ["sun dial"]
+      ru: ["солнечный циферблат"]
+    variant: magic_circle/sun_dial
+    element: holy
+    unverified: true
+  - terms:
+      en: ["crystal lock"]
+      ru: ["хрустальный замок"]
+    variant: magic_circle/crystal_lock
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["moon phases"]
+      ru: ["лунные фазы"]
+    variant: magic_circle/moon_phases
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["amber hive"]
+      ru: ["янтарные соты"]
+    variant: magic_circle/amber_hive
+    element: nature
+    unverified: true
+  - terms:
+      en: ["feather vortex"]
+      ru: ["венец перьев"]
+    variant: magic_circle/feather_vortex
+    element: wind
+    unverified: true
+  - terms:
+      en: ["alchemist braid"]
+      ru: ["алхимическая вязь"]
+    variant: magic_circle/alchemist_braid
+    element: poison
+    unverified: true
+  - terms:
+      en: ["brass gears"]
+      ru: ["печать шестерён"]
+    variant: magic_circle/brass_gears
+    element: tech
+    unverified: true
