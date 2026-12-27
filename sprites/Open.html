@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101015" />
+    <title>Tavlei FX · 96 transparent sprite sheets for 2D games</title>
+    <meta
+      name="description"
+      content="Try 96 game animations in the browser and take them offline. Transparent PNG sprite sheets, JSON frame maps and a PixiJS 8 example."
+    />
+    <meta property="og:title" content="96 free sprite sheets for 2D games" />
+    <meta
+      property="og:description"
+      content="Watch all 3,456 rendered frames and download the PNGs, frame maps and code."
+    />
+    <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/sprites/cover.jpg" />
+    <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/sprites/" />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./sprites.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="https://tavlei.github.io/tavlei-fx/"
+        ><img width="28" height="31" src="mark.svg" alt="" />Tavlei FX</a
+      >
+      <span>Sprite sheets</span>
+      <nav>
+        <a href="https://tavlei.github.io/tavlei-fx/mix/">3D mixer</a>
+        <a class="star" href="https://github.com/tavlei/tavlei-fx"
+          ><b aria-hidden="true">☆</b> <i>Star on </i>GitHub</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section aria-label="Selected sprite">
+        <div class="headline">
+          <div>
+            <small id="category">Game VFX</small>
+            <h1 id="title">Sprite sheets</h1>
+          </div>
+          <div id="walk">
+            <button aria-label="Previous" id="prev">←</button>
+            <button aria-label="Next" id="next">→</button>
+          </div>
+        </div>
+        <div id="stage" class="vale">
+          <canvas id="land" width="480" height="270" aria-hidden="true"></canvas>
+          <canvas
+            id="view"
+            width="960"
+            height="540"
+            aria-label="Selected animation. Tap anywhere to play a copy there."
+          ></canvas>
+          <select id="scene" aria-label="Background">
+            <option value="vale">Dusk</option>
+            <option value="ink">Dark</option>
+            <option value="paper">Light</option>
+            <option value="alpha">Grid</option>
+          </select>
+          <span id="hint">Tap to place another copy</span>
+          <p id="loading" role="status">Loading sheet…</p>
+        </div>
+        <div class="controls">
+          <button id="play">Play</button>
+          <button id="reset" aria-label="Restart">↻</button>
+          <input type="range" id="seek" aria-label="Frame" min="1" max="36" step="1" value="1" />
+          <output id="clock">1 / 36</output>
+          <select id="rate" aria-label="Speed">
+            <option value=".25">¼×</option>
+            <option value=".5">½×</option>
+            <option selected value="1">1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+        <p id="details"></p>
+        <div class="actions">
+          <a id="png" download>Get PNG ↓</a>
+          <a id="json" download>Frame data ↓</a>
+          <a id="mixer">Edit in 3D ↗</a>
+          <a id="pixi" href="https://tavlei.github.io/tavlei-fx/sprites/pixi/">Cast in PixiJS ↗</a>
+        </div>
+        <div class="pitch">
+          <div>
+            <h2>All 96 sprite sheets</h2>
+            <p>Transparent PNGs, frame timings, offline previews and a PixiJS 8 example. MIT license.</p>
+          </div>
+          <a
+            id="pack"
+            href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-96-Sprites.zip"
+            >Download ZIP ↓</a
+          >
+        </div>
+        <p class="credit">
+          Each sheet has 36 frames in a 6 × 6 grid. Cut it into 256 px squares, starting from the top left.
+          <a href="https://tavlei.github.io/tavlei-fx/sprites/markers/">24 animated map markers ↗</a> · <a href="https://github.com/tavlei/tavlei-fx/tree/main/examples/sprites">Integration guide ↗</a>
+        </p>
+      </section>
+      <aside aria-label="Sprite library">
+        <div class="bar">
+          <h2>Choose a sprite</h2>
+          <span id="count">96</span>
+        </div>
+        <div class="filter">
+          <input id="find" aria-label="Search sprites" type="search" placeholder="Search sprites…" />
+          <select id="filter" aria-label="Category">
+            <option value="">All sets</option>
+          </select>
+        </div>
+        <div id="grid"></div>
+        <div id="empty" hidden>No matches. <button id="clear">Reset filters</button></div>
+        <small class="footer"
+          >Made with the <a href="https://tavlei.github.io/tavlei-fx/mix/">Tavlei FX mixer</a>. Includes 3D
+          studies in review.</small
+        >
+      </aside>
+    </main>
+    <script src="entries.js"></script>
+    <script src="valley.js"></script>
+    <script src="gallery.js"></script>
+  </body>
+</html>

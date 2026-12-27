@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tavlei FX · PixiJS starter</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100svh;
+        background: #12121a;
+        color: #ecebf4;
+        font: 16px system-ui;
+        display: flex;
+        flex-direction: column;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px;
+      }
+      select,
+      button {
+        font: inherit;
+        border: 1px solid #45434a;
+        background: #21212b;
+        color: inherit;
+        border-radius: 7px;
+        padding: 8px 14px;
+      }
+      button {
+        background: #ffdaa1;
+        color: #1a1423;
+        cursor: pointer;
+      }
+      #board {
+        overflow: hidden;
+        flex: 1;
+        min-height: 0;
+      }
+      canvas {
+        cursor: crosshair;
+        touch-action: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <strong>Tavlei FX</strong
+      ><select aria-label="Sprite"></select
+      ><button>Play</button><span>Tap anywhere to place an effect.</span><output></output>
+    </nav>
+    <div id="board"></div>
+    <script src="./entries.js"></script>
+    <script type="module" src="./pixi-demo.mjs"></script>
+  </body>
+</html>

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "awareness",
+    "title": "Awareness",
+    "ms": 2800,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/awareness/realistic.fx.ts",
+    "slug": "world_ui/awareness/realistic",
+    "description": "An iris turning left then blinking behind its eyelids."
+  },
+  {
+    "id": "blacksmith",
+    "title": "Blacksmith",
+    "ms": 1600,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/blacksmith/realistic.fx.ts",
+    "slug": "world_ui/blacksmith/realistic",
+    "description": "A hammer falls on an anvil and throws three bright chips."
+  },
+  {
+    "id": "bomb-fuse",
+    "title": "Bomb fuse",
+    "ms": 1600,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/bomb_fuse/realistic.fx.ts",
+    "slug": "world_ui/bomb_fuse/realistic",
+    "description": "The last spark moves along a coiled fuse above a round bomb."
+  },
+  {
+    "id": "boss-lair",
+    "title": "Boss lair",
+    "ms": 2200,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/boss_lair/realistic.fx.ts",
+    "slug": "world_ui/boss_lair/realistic",
+    "description": "A skull with a horned crown and narrowing eyes."
+  },
+  {
+    "id": "challenge",
+    "title": "Challenge",
+    "ms": 1800,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/challenge/realistic.fx.ts",
+    "slug": "world_ui/challenge/realistic",
+    "description": "Two swords crossing and glinting at their intersection."
+  },
+  {
+    "id": "conversation",
+    "title": "Conversation",
+    "ms": 1800,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/conversation/realistic.fx.ts",
+    "slug": "world_ui/conversation/realistic",
+    "description": "Two dialogue balloons with an animated typing indicator."
+  },
+  {
+    "id": "elevator",
+    "title": "Elevator",
+    "ms": 2800,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/elevator/realistic.fx.ts",
+    "slug": "world_ui/elevator/realistic",
+    "description": "Counter-moving car and weight on two lift cables."
+  },
+  {
+    "id": "fishing-spot",
+    "title": "Fishing spot",
+    "ms": 2200,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/fishing_spot/realistic.fx.ts",
+    "slug": "world_ui/fishing_spot/realistic",
+    "description": "A red bobber dips twice into a pair of concentric ripples."
+  },
+  {
+    "id": "gift-ready",
+    "title": "Gift ready",
+    "ms": 1800,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/gift_ready/realistic.fx.ts",
+    "slug": "world_ui/gift_ready/realistic",
+    "description": "A tied package with a springy lid and two loops of ribbon."
+  },
+  {
+    "id": "map-pin",
+    "title": "Map pin",
+    "ms": 2200,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/map_pin/realistic.fx.ts",
+    "slug": "world_ui/map_pin/realistic",
+    "description": "A folded map, a dotted route and a pulsing destination pin."
+  },
+  {
+    "id": "new-letter",
+    "title": "New letter",
+    "ms": 2200,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/new_letter/realistic.fx.ts",
+    "slug": "world_ui/new_letter/realistic",
+    "description": "A folded letter lifting out of an envelope with a wax seal."
+  },
+  {
+    "id": "next-floor",
+    "title": "Next floor",
+    "ms": 2400,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/next_floor/realistic.fx.ts",
+    "slug": "world_ui/next_floor/realistic",
+    "description": "A stepping light ascends four stairs toward a stone doorway."
+  },
+  {
+    "id": "ore-vein",
+    "title": "Ore vein",
+    "ms": 2400,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/ore_vein/realistic.fx.ts",
+    "slug": "world_ui/ore_vein/realistic",
+    "description": "Steel pick swinging over three exposed ore crystals."
+  },
+  {
+    "id": "party-join",
+    "title": "Party join",
+    "ms": 2400,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/party_join/realistic.fx.ts",
+    "slug": "world_ui/party_join/realistic",
+    "description": "A leader steps forward in front of two companions."
+  },
+  {
+    "id": "rest",
+    "title": "Rest",
+    "ms": 3200,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/rest/realistic.fx.ts",
+    "slug": "world_ui/rest/realistic",
+    "description": "A silver moon with three twinkling stars over a bed."
+  },
+  {
+    "id": "revive",
+    "title": "Revive",
+    "ms": 1600,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/revive/realistic.fx.ts",
+    "slug": "world_ui/revive/realistic",
+    "description": "A green heart expanding around a steady cross."
+  },
+  {
+    "id": "ripe-crop",
+    "title": "Ripe crop",
+    "ms": 2600,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/ripe_crop/realistic.fx.ts",
+    "slug": "world_ui/ripe_crop/realistic",
+    "description": "A ripening ear of grain bending back and forth."
+  },
+  {
+    "id": "safe-area",
+    "title": "Safe area",
+    "ms": 2600,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/safe_area/realistic.fx.ts",
+    "slug": "world_ui/safe_area/realistic",
+    "description": "A pair of plated chevrons slide up the face of a shield."
+  },
+  {
+    "id": "smelter",
+    "title": "Smelter",
+    "ms": 1800,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/smelter/realistic.fx.ts",
+    "slug": "world_ui/smelter/realistic",
+    "description": "Heat waves above a glowing smelting pot."
+  },
+  {
+    "id": "supply-cart",
+    "title": "Supply cart",
+    "ms": 2000,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/supply_cart/realistic.fx.ts",
+    "slug": "world_ui/supply_cart/realistic",
+    "description": "A mine cart rolling over uneven rails with two bouncing ore chunks."
+  },
+  {
+    "id": "trader",
+    "title": "Trader",
+    "ms": 2400,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/trader/realistic.fx.ts",
+    "slug": "world_ui/trader/realistic",
+    "description": "A striped awning with a shop bell that swings above a counter."
+  },
+  {
+    "id": "trail",
+    "title": "Trail",
+    "ms": 2400,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/trail/realistic.fx.ts",
+    "slug": "world_ui/trail/realistic",
+    "description": "Alternating paw prints across a ranger marker."
+  },
+  {
+    "id": "unlock",
+    "title": "Unlock",
+    "ms": 2800,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/unlock/realistic.fx.ts",
+    "slug": "world_ui/unlock/realistic",
+    "description": "The shackle rises, rotates to one side and clicks shut again."
+  },
+  {
+    "id": "upgrade",
+    "title": "Upgrade",
+    "ms": 3200,
+    "source": "https://github.com/tavlei/tavlei-fx/blob/a71f52c660214cef4da5edfedf9c882c36ff4f8f/effects/world_ui/upgrade/realistic.fx.ts",
+    "slug": "world_ui/upgrade/realistic",
+    "description": "A pair of gears rolling into alignment over the upgrade wedge."
+  }
+]

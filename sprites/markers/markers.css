@@ -1,0 +1,53 @@
+.tavlei-marker {
+  display: inline-block;
+  width: 96px;
+  aspect-ratio: 1;
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+  animation: tavlei-frame var(--loop) steps(1, end) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tavlei-marker { animation-play-state: paused; }
+}
+@keyframes tavlei-frame {
+  0% { background-position: 0% 0%; }
+  6.25% { background-position: 33.333333333333336% 0%; }
+  12.5% { background-position: 66.66666666666667% 0%; }
+  18.75% { background-position: 100% 0%; }
+  25% { background-position: 0% 33.333333333333336%; }
+  31.25% { background-position: 33.333333333333336% 33.333333333333336%; }
+  37.5% { background-position: 66.66666666666667% 33.333333333333336%; }
+  43.75% { background-position: 100% 33.333333333333336%; }
+  50% { background-position: 0% 66.66666666666667%; }
+  56.25% { background-position: 33.333333333333336% 66.66666666666667%; }
+  62.5% { background-position: 66.66666666666667% 66.66666666666667%; }
+  68.75% { background-position: 100% 66.66666666666667%; }
+  75% { background-position: 0% 100%; }
+  81.25% { background-position: 33.333333333333336% 100%; }
+  87.5% { background-position: 66.66666666666667% 100%; }
+  93.75% { background-position: 100% 100%; }
+}
+.tavlei-blacksmith { --loop: 1600ms; background-image: url("./blacksmith/effect.png"); }
+.tavlei-smelter { --loop: 1800ms; background-image: url("./smelter/effect.png"); }
+.tavlei-trader { --loop: 2400ms; background-image: url("./trader/effect.png"); }
+.tavlei-bomb-fuse { --loop: 1600ms; background-image: url("./bomb-fuse/effect.png"); }
+.tavlei-boss-lair { --loop: 2200ms; background-image: url("./boss-lair/effect.png"); }
+.tavlei-challenge { --loop: 1800ms; background-image: url("./challenge/effect.png"); }
+.tavlei-gift-ready { --loop: 1800ms; background-image: url("./gift-ready/effect.png"); }
+.tavlei-awareness { --loop: 2800ms; background-image: url("./awareness/effect.png"); }
+.tavlei-next-floor { --loop: 2400ms; background-image: url("./next-floor/effect.png"); }
+.tavlei-rest { --loop: 3200ms; background-image: url("./rest/effect.png"); }
+.tavlei-elevator { --loop: 2800ms; background-image: url("./elevator/effect.png"); }
+.tavlei-new-letter { --loop: 2200ms; background-image: url("./new-letter/effect.png"); }
+.tavlei-supply-cart { --loop: 2000ms; background-image: url("./supply-cart/effect.png"); }
+.tavlei-unlock { --loop: 2800ms; background-image: url("./unlock/effect.png"); }
+.tavlei-map-pin { --loop: 2200ms; background-image: url("./map-pin/effect.png"); }
+.tavlei-party-join { --loop: 2400ms; background-image: url("./party-join/effect.png"); }
+.tavlei-revive { --loop: 1600ms; background-image: url("./revive/effect.png"); }
+.tavlei-ripe-crop { --loop: 2600ms; background-image: url("./ripe-crop/effect.png"); }
+.tavlei-trail { --loop: 2400ms; background-image: url("./trail/effect.png"); }
+.tavlei-conversation { --loop: 1800ms; background-image: url("./conversation/effect.png"); }
+.tavlei-fishing-spot { --loop: 2200ms; background-image: url("./fishing-spot/effect.png"); }
+.tavlei-ore-vein { --loop: 2400ms; background-image: url("./ore-vein/effect.png"); }
+.tavlei-safe-area { --loop: 2600ms; background-image: url("./safe-area/effect.png"); }
+.tavlei-upgrade { --loop: 3200ms; background-image: url("./upgrade/effect.png"); }
