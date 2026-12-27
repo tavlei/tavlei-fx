@@ -340,3 +340,93 @@ aliases:
     variant: projectile/snowball
     element: ice
     unverified: true
+  - terms:
+      en: ["circuit grid"]
+      ru: ["печатный круг"]
+    variant: magic_circle/circuit_grid
+    element: tech
+    unverified: true
+  - terms:
+      en: ["radar ping"]
+      ru: ["отметки на радаре"]
+    variant: world_ui/radar_ping
+    element: tech
+    unverified: true
+  - terms:
+      en: ["battery"]
+      ru: ["заряженная батарея"]
+    variant: pickup/battery
+    element: tech
+    unverified: true
+  - terms:
+      en: ["railgun"]
+      ru: ["рельсовый ускоритель"]
+    variant: beam/railgun
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["pixel shift"]
+      ru: ["пиксельный переход"]
+    variant: teleport/pixel_shift
+    element: tech
+    unverified: true
+  - terms:
+      en: ["coilgun"]
+      ru: ["дульная катушка"]
+    variant: muzzle/coilgun
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["honeycomb"]
+      ru: ["сотовая защита"]
+    variant: shield/honeycomb
+    element: tech
+    unverified: true
+  - terms:
+      en: ["drone swarm"]
+      ru: ["эскорт дронов"]
+    variant: aura/drone_swarm
+    element: tech
+    unverified: true
+  - terms:
+      en: ["gyroscope"]
+      ru: ["гироскопический снаряд"]
+    variant: projectile/gyroscope
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["short circuit"]
+      ru: ["короткое замыкание"]
+    variant: impact_surface/short_circuit
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["shutter"]
+      ru: ["портал с диафрагмой"]
+    variant: portal/shutter
+    element: tech
+    unverified: true
+  - terms:
+      en: ["power outage"]
+      ru: ["импульс отключения"]
+    variant: nova/power_outage
+    element: tech
+    unverified: true
+  - terms:
+      en: ["piston run"]
+      ru: ["волна поршней"]
+    variant: line_wave/piston_run
+    element: tech
+    unverified: true
+  - terms:
+      en: ["arc welder"]
+      ru: ["сварочная дуга"]
+    variant: environment_loop/arc_welder
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["sentry bot"]
+      ru: ["призыв дрона"]
+    variant: summon/sentry_bot
+    element: tech
+    unverified: true
