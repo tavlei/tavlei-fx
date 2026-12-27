@@ -346,3 +346,81 @@ aliases:
     variant: environment_loop/cable_car
     element: tech
     unverified: true
+  - terms:
+      en: ["snowy owl"]
+      ru: ["белая сова"]
+    variant: summon/snowy_owl
+    element: ice
+    unverified: true
+  - terms:
+      en: ["moon bat"]
+      ru: ["лунная летучая мышь"]
+    variant: summon/moon_bat
+    element: dark
+    unverified: true
+  - terms:
+      en: ["snow hare"]
+      ru: ["снежный заяц"]
+    variant: summon/snow_hare
+    element: ice
+    unverified: true
+  - terms:
+      en: ["dawn stag"]
+      ru: ["олень рассвета"]
+    variant: summon/dawn_stag
+    element: holy
+    unverified: true
+  - terms:
+      en: ["meteor ram"]
+      ru: ["огненный баран"]
+    variant: summon/meteor_ram
+    element: fire
+    unverified: true
+  - terms:
+      en: ["frost hound"]
+      ru: ["ледяной волк"]
+    variant: summon/frost_hound
+    element: ice
+    unverified: true
+  - terms:
+      en: ["sun lion"]
+      ru: ["солнечный львёнок"]
+    variant: summon/sun_lion
+    element: fire
+    unverified: true
+  - terms:
+      en: ["masked scout"]
+      ru: ["енот разведчик"]
+    variant: summon/masked_scout
+    element: tech
+    unverified: true
+  - terms:
+      en: ["jade turtle"]
+      ru: ["нефритовая черепаха"]
+    variant: summon/jade_turtle
+    element: water
+    unverified: true
+  - terms:
+      en: ["pearl koi"]
+      ru: ["жемчужный карп"]
+    variant: summon/pearl_koi
+    element: water
+    unverified: true
+  - terms:
+      en: ["reef horse"]
+      ru: ["морской конёк"]
+    variant: summon/reef_horse
+    element: water
+    unverified: true
+  - terms:
+      en: ["bumblebee"]
+      ru: ["пчела хранитель"]
+    variant: summon/bumblebee
+    element: nature
+    unverified: true
+  - terms:
+      en: ["forest hedgehog"]
+      ru: ["лесной ёж"]
+    variant: summon/forest_hedgehog
+    element: earth
+    unverified: true

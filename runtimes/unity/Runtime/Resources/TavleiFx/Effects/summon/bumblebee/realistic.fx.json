@@ -1,0 +1,7809 @@
+{
+  "defaultElement": "nature",
+  "duration": 2.377,
+  "elements": {
+    "nature": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#332635",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#332635",
+          "t": 0.8
+        },
+        {
+          "a": 0,
+          "color": "#332635",
+          "t": 1
+        }
+      ],
+      "id": "shade",
+      "lifetime": 2.188,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.1755269999999998,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 0.983,
+          "color": "#fff588",
+          "t": 0.18
+        },
+        {
+          "a": 0.83555,
+          "color": "#f6941f",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "support",
+      "lifetime": 2.188,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.368,
+        "mode": "horizontal",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/sign_range.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.593,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.167
+        ],
+        [
+          0.164,
+          1
+        ],
+        [
+          0.795,
+          0.937
+        ],
+        [
+          1,
+          0.841
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.036
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shade_cloud_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shade_cloud",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        25.83,
+        -7.2
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#383149",
+          "t": 0
+        },
+        {
+          "a": 0.691,
+          "color": "#383149",
+          "t": 0.137
+        },
+        {
+          "a": 0.6702699999999999,
+          "color": "#383149",
+          "t": 0.732
+        },
+        {
+          "a": 0,
+          "color": "#383149",
+          "t": 1
+        }
+      ],
+      "id": "shade_cloud",
+      "lifetime": 1.954,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/scribe_halo.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.338886,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.62
+        ],
+        [
+          0.23,
+          0.97
+        ],
+        [
+          0.72,
+          1
+        ],
+        [
+          1,
+          1.14
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.312092
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "opening_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "opening",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        6.54,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 36,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 0.983,
+          "color": "#fff588",
+          "t": 0.18
+        },
+        {
+          "a": 0.83555,
+          "color": "#f6941f",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "gravity": 1.2,
+      "id": "opening",
+      "lifetime": [
+        0.244,
+        0.528
+      ],
+      "loop": false,
+      "maxParticles": 38,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.279
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.661,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.21,
+        "type": "sphere"
+      },
+      "size": [
+        0.061,
+        0.126
+      ],
+      "space": "world",
+      "speed": [
+        0.049,
+        0.627
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        0.93,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "soul_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "soul",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        14.49,
+        -4.92
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 0.775,
+          "color": "#fff588",
+          "t": 0.18
+        },
+        {
+          "a": 0.65875,
+          "color": "#f6941f",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "soul",
+      "lifetime": 0.931,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.439,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.94,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "nectar_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "nectar_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        33.6,
+        6.21,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "gravity": 10.2911142,
+      "id": "nectar_0",
+      "lifetime": 0.405,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.058,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.063,
+        "type": "sphere"
+      },
+      "size": 0.089,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.8,
+        3.1789821,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "nectar_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "nectar_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        16.8,
+        6.21,
+        29.098455
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "gravity": 10.2911142,
+      "id": "nectar_1",
+      "lifetime": 0.405,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.058,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.063,
+        "type": "sphere"
+      },
+      "size": 0.089,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.4,
+        3.1789821,
+        -2.4248712
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "nectar_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "nectar_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.8,
+        6.21,
+        29.098455
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "gravity": 10.2911142,
+      "id": "nectar_2",
+      "lifetime": 0.405,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.058,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.063,
+        "type": "sphere"
+      },
+      "size": 0.089,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.4,
+        3.1789821,
+        -2.4248712
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "nectar_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "nectar_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -33.6,
+        6.21,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "gravity": 10.2911142,
+      "id": "nectar_3",
+      "lifetime": 0.405,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.058,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.063,
+        "type": "sphere"
+      },
+      "size": 0.089,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.8,
+        3.1789821,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "nectar_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "nectar_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.8,
+        6.21,
+        -29.098455
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "gravity": 10.2911142,
+      "id": "nectar_4",
+      "lifetime": 0.405,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.058,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.063,
+        "type": "sphere"
+      },
+      "size": 0.089,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.4,
+        3.1789821,
+        2.4248712
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "nectar_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "nectar_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        16.8,
+        6.21,
+        -29.098455
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "gravity": 10.2911142,
+      "id": "nectar_5",
+      "lifetime": 0.405,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.058,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.063,
+        "type": "sphere"
+      },
+      "size": 0.089,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.4,
+        3.1789821,
+        2.4248712
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -1.179672,
+        26.744826,
+        8.387334
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.331,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.331,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_0",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -39,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.099603,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.3593438,
+        3.570347,
+        -0.0946696
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        2.399517,
+        32.823026999999996,
+        8.338389
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.691,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.691,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_1",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -38.3359509,
+        6.317186
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.2906359,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.2789992,
+        2.1249892,
+        -0.2807848
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        5.896992,
+        36.658685999999996,
+        8.005488000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_2",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -36.3664169,
+        10.7419595
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.4816689,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.121046,
+        0.8286386,
+        -0.4573383
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        9.193653,
+        38.004876,
+        7.399971
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_3",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -33.1584683,
+        11.9488101
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.6727018,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.8908631,
+        0.6221717,
+        -0.6183177
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        12.177234,
+        38.972493,
+        6.542454
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_4",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -28.8213478,
+        9.5762067
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.5962891,
+        0.5534527,
+        -0.758241
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        14.746134000000001,
+        40.414611,
+        5.462145
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_5",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -23.5027508,
+        4.3349
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.2473555,
+        -0.6704258,
+        -0.8723433
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        16.812873,
+        40.382196,
+        4.195827
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_6",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -17.3837959,
+        -2.2049942
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.8559446,
+        -2.6168729,
+        -0.956739
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_7_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        18.307068,
+        36.935712,
+        2.786625
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_7",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -10.6728566,
+        -8.0843477
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.4353856,
+        -3.5745223,
+        -1.0085541
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_8_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        19.177839000000002,
+        31.230939,
+        1.28253
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_8",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -3.598466,
+        -11.5419077
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -2.8885424,
+        -1.0260242
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_9_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        19.395534,
+        26.360079,
+        -0.265242
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_9",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        3.598466,
+        -11.5419077
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4353856,
+        -1.8124488,
+        -1.0085541
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_10_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        18.952734000000003,
+        23.561403000000002,
+        -1.8039809999999998
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_10",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        10.6728566,
+        -8.0843477
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.8559446,
+        -1.6524443,
+        -0.956739
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_11_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        17.864523,
+        21.208835999999998,
+        -3.281286
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_11",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        17.3837959,
+        -2.2049942
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.2473555,
+        -1.9046425,
+        -0.8723433
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_12_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        16.167957,
+        17.942799,
+        -4.646853
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_12",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        23.5027508,
+        4.3349
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.5962891,
+        -1.0864948,
+        -0.758241
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_13_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        13.920810000000001,
+        15.290406,
+        -5.854176000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_13",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        28.8213478,
+        9.5762067
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.8908631,
+        0.9588026,
+        -0.6183177
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_14_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        11.199606,
+        15.881594999999999,
+        -6.862143
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_14",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        33.1584683,
+        11.9488101
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.121046,
+        2.6528328,
+        -0.4573383
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_15_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        8.097014999999999,
+        19.793868,
+        -7.636424999999999
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_15",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        36.3664169,
+        10.7419595
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.2789992,
+        2.7867873,
+        -0.2807848
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_16_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        4.718688,
+        24.313257,
+        -8.150661
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_16",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        38.3359509,
+        6.317186
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.3593438,
+        2.108372,
+        -0.0946696
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_17_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.179672,
+        27.475815,
+        -8.387334
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_17",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        39,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.3593438,
+        2.108372,
+        0.0946696
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_18_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_18",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -2.399517,
+        30.299162999999997,
+        -8.338389
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_18",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        38.3359509,
+        -6.317186
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.2789992,
+        2.7867873,
+        0.2807848
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_19_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_19",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.896992,
+        34.546323,
+        -8.005488000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_19",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        36.3664169,
+        -10.7419595
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.121046,
+        2.6528328,
+        0.4573383
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_20_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_20",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -9.193653,
+        39.372588,
+        -7.399971
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_20",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        33.1584683,
+        -11.9488101
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.8908631,
+        0.9588026,
+        0.6183177
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_21_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_21",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -12.177234,
+        41.833439999999996,
+        -6.542454
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_21",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        28.8213478,
+        -9.5762067
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.5962891,
+        -1.0864948,
+        0.758241
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_22_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_22",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -14.746134000000001,
+        40.61277,
+        -5.462145
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_22",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        23.5027508,
+        -4.3349
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.2473555,
+        -1.9046425,
+        0.8723433
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_23_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_23",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.812873,
+        37.629708,
+        -4.195827
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_23",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        17.3837959,
+        2.2049942
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.8559446,
+        -1.6524443,
+        0.956739
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_24_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_24",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.307068,
+        35.231043,
+        -2.786625
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_24",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        10.6728566,
+        8.0843477
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4353856,
+        -1.8124488,
+        1.0085541
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_25_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_25",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -19.177839000000002,
+        33.050418,
+        -1.28253
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_25",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        3.598466,
+        11.5419077
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -2.8885424,
+        1.0260242
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_26_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_26",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -19.395534,
+        29.060595,
+        0.265242
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_26",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -3.598466,
+        11.5419077
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.4353856,
+        -3.5745223,
+        1.0085541
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_27_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_27",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.952734000000003,
+        23.219984999999998,
+        1.8039809999999998
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_27",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -10.6728566,
+        8.0843477
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.8559446,
+        -2.6168729,
+        0.956739
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_28_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_28",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -17.864523,
+        18.321452999999998,
+        3.281286
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_28",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -17.3837959,
+        2.2049942
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.2473555,
+        -0.6704258,
+        0.8723433
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_29_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_29",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.167957,
+        16.703874,
+        4.646853
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_29",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -23.5027508,
+        -4.3349
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.5962891,
+        0.5534527,
+        0.758241
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_30_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_30",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -13.920810000000001,
+        17.499693,
+        5.854176000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.8,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.8,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_30",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -28.8213478,
+        -9.5762067
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.8908631,
+        0.6221717,
+        0.6183177
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_31_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_31",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -11.199606,
+        18.329718000000003,
+        6.862143
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.6,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.6,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_31",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -33.1584683,
+        -11.9488101
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.121046,
+        0.8286386,
+        0.4573383
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_32_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_32",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -8.097014999999999,
+        18.924501,
+        7.636424999999999
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.4,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.4,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_32",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -36.3664169,
+        -10.7419595
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.2789992,
+        2.1249892,
+        0.2807848
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "bee_33_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "bee_33",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -4.718688,
+        21.389307000000002,
+        8.150661
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.2,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.2,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "bee_33",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/honey_keeper.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/moss_coat.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        -38.3359509,
+        -6.317186
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.837,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.3593438,
+        3.570347,
+        0.0946696
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        24.57,
+        6.51
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_0",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.088
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.957514490764566,
+        32.512871638592905,
+        6.0703942134223565
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_1",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.176
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        12.975378096632692,
+        36.30970593851846,
+        4.81094805110649
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_2",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.264
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        17.240844991498502,
+        33.97862310963403,
+        2.9017566961052643
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_3",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.352
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        19.177840235442364,
+        26.736406815057364,
+        0.6006670201060962
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_4",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.43999999999999995
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        18.524761887508493,
+        18.363364799675974,
+        -1.7815460653692596
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_5",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.528
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        15.369811797417414,
+        13.230075666992462,
+        -3.9231514828289584
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_6",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.616
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_7_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        10.139083457017877,
+        14.016024794923812,
+        -5.534913553599787
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_7",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.704
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_8_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        3.5390157131471454,
+        20.31096075565346,
+        -6.399154878942201
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_8",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7919999999999999
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_9_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -3.5390157131471405,
+        28.82903924434653,
+        -6.399154878942201
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_9",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8799999999999999
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_10_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -10.139083457017874,
+        35.123975205076185,
+        -5.534913553599788
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_10",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.968
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_11_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -15.369811797417414,
+        35.90992433300754,
+        -3.9231514828289598
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_11",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.056
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_12_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.524761887508493,
+        30.776635200324026,
+        -1.7815460653692612
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_12",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.144
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_13_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -19.177840235442368,
+        22.403593184942643,
+        0.6006670201060931
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_13",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.232
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_14_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -17.240844991498506,
+        15.161376890365986,
+        2.9017566961052603
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_14",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3199999999999998
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_15_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -12.975378096632703,
+        12.83029406148154,
+        4.810948051106488
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_15",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.408
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pollen_16_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pollen_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -6.957514490764567,
+        16.627128361407088,
+        6.0703942134223565
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff588",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f6941f",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f6941f",
+          "t": 1
+        }
+      ],
+      "id": "pollen_16",
+      "lifetime": [
+        0.178296,
+        0.391
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.107
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.859,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -23,
+        23
+      ],
+      "shape": {
+        "radius": 0.093,
+        "type": "sphere"
+      },
+      "size": [
+        0.034606,
+        0.121
+      ],
+      "space": "world",
+      "speed": [
+        0.011,
+        0.187
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        -0.274,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.213
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "cell_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "cell_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        32.82,
+        29.58,
+        -9.51
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6a3",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6a3",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#f99e27",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#f99e27",
+          "t": 1
+        }
+      ],
+      "id": "cell_0",
+      "lifetime": 0.725,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/optic_guard.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.431,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "cell_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "cell_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        16.410000000000004,
+        53.45632038233697,
+        -9.51
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6a3",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6a3",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#f99e27",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#f99e27",
+          "t": 1
+        }
+      ],
+      "id": "cell_1",
+      "lifetime": 0.725,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/optic_guard.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.431,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.387
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "cell_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "cell_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.409999999999997,
+        53.456320382336976,
+        -9.51
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6a3",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6a3",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#f99e27",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#f99e27",
+          "t": 1
+        }
+      ],
+      "id": "cell_2",
+      "lifetime": 0.725,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/optic_guard.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.431,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.474
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "cell_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "cell_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -32.82,
+        29.580000000000002,
+        -9.51
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6a3",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6a3",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#f99e27",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#f99e27",
+          "t": 1
+        }
+      ],
+      "id": "cell_3",
+      "lifetime": 0.725,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/optic_guard.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.431,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5609999999999999
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "cell_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "cell_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.410000000000014,
+        5.703679617663031,
+        -9.51
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6a3",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6a3",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#f99e27",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#f99e27",
+          "t": 1
+        }
+      ],
+      "id": "cell_4",
+      "lifetime": 0.725,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/optic_guard.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.431,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6479999999999999
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "cell_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "cell_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        16.410000000000004,
+        5.703679617663028,
+        -9.51
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff6a3",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff6a3",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#f99e27",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#f99e27",
+          "t": 1
+        }
+      ],
+      "id": "cell_5",
+      "lifetime": 0.725,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/optic_guard.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.431,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.127
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shadow_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shadow",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        33.6,
+        -9.96
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#543235",
+          "t": 0
+        },
+        {
+          "a": 0.947,
+          "color": "#543235",
+          "t": 0.137
+        },
+        {
+          "a": 0.9185899999999999,
+          "color": "#543235",
+          "t": 0.732
+        },
+        {
+          "a": 0,
+          "color": "#543235",
+          "t": 1
+        }
+      ],
+      "id": "shadow",
+      "lifetime": 1.486,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/scribe_halo.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.427,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.62
+        ],
+        [
+          0.23,
+          0.97
+        ],
+        [
+          0.72,
+          1
+        ],
+        [
+          1,
+          1.14
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    }
+  ],
+  "fxir": "1.0",
+  "id": "summon/bumblebee",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.451,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 1.834,
+      "name": "release",
+      "start": 0.451
+    },
+    {
+      "end": 2.377,
+      "name": "dissipation",
+      "start": 1.834
+    }
+  ],
+  "seed": 92,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "summon"
+  }
+}

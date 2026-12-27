@@ -86,7 +86,27 @@ export const midway = {
   gondola_cradle: 'harbor_slate',
   cable_posts: 'harbor_slate',
 } as const;
+export const bestiary = {
+  snowy_owl: 'snow_fur',
+  plume_right: 'snow_fur',
+  plume_left: 'snow_fur',
+  hare: 'snow_fur',
+  frost_hound: 'snow_fur',
+  dusk_bat: 'royal_felt',
+  bat_right: 'royal_felt',
+  bat_left: 'royal_felt',
+  hart: 'seal_fur',
+  comet_ram: 'seal_fur',
+  sun_lion: 'seal_fur',
+  hedge_scout: 'seal_fur',
+  sea_turtle: 'dawn_scale',
+  sea_horse: 'dawn_scale',
+  koi_spirit: 'harbor_brick',
+  bandit_kit: 'cliff_coat',
+  honey_keeper: 'moss_coat',
+} as const;
 export const coats = {
+  ...bestiary,
   ...midway,
   ...hamlets,
   ...springs,

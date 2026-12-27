@@ -850,8 +850,35 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [decal, ring, core, smoke, sparks, light]
-    variants: [rise, drop, totem, elemental_form, swarm, turret, familiar, clone, weapon]
+    variants: [rise, drop, totem, elemental_form, swarm, turret, familiar, clone, weapon, snowy_owl, moon_bat, snow_hare, dawn_stag, meteor_ram, frost_hound, sun_lion, masked_scout, jade_turtle, pearl_koi, reef_horse, bumblebee, forest_hedgehog]
+    variant_specs:
+      forest_hedgehog: [realistic, earth, damage]
+      bumblebee: [realistic, nature, damage]
+      reef_horse: [realistic, water, damage]
+      pearl_koi: [realistic, water, damage]
+      jade_turtle: [realistic, water, damage]
+      masked_scout: [realistic, tech, damage]
+      sun_lion: [realistic, fire, damage]
+      frost_hound: [realistic, ice, damage]
+      meteor_ram: [realistic, fire, damage]
+      dawn_stag: [realistic, holy, damage]
+      snow_hare: [realistic, ice, damage]
+      moon_bat: [realistic, dark, damage]
+      snowy_owl: [realistic, ice, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      forest_hedgehog: "A hedgehog rolls through a ring of copper leaves, plants its paws and sends loose spines skipping across the soil."
+      bumblebee: "A bumblebee hovers in a figure eight, scattering grains of pollen from its feet. A six-sided light mark follows the turns."
+      reef_horse: "Bubbles climb in a helix around a coral-crested sea horse. The tail twists as a pair of light currents floats past the fins."
+      pearl_koi: "A pearl carp vaults from one pool to the next. The body turns nose down at the crest and bronze droplets follow its tail into the water."
+      jade_turtle: "A turtle surfaces through a pair of breaking ripples, tilts to show its jade scales and vanishes under a curtain of bubbles."
+      masked_scout: "A masked scout peeks out of a blue scan circle. A line of gold markers climbs its striped tail and a small key flickers into view."
+      sun_lion: "A lion cub appears under a disk of copper rays. Its mane flashes, its forepaws land and a circle of sparks rolls outward."
+      frost_hound: "A pale wolf bounds out of a cobalt mark. Cold breath spills from its muzzle and three shards of frost sweep past its paws."
+      meteor_ram: "A ram comes down on a burning ring with a heavy first step. A pair of sparks runs around the horns and two smaller hoof strikes kick out glowing dust."
+      dawn_stag: "A stag rises from a ring of amber leaves. Two bright threads climb into branching antlers and flare at the tine tips."
+      snow_hare: "A white hare makes two uneven hops over a snow seal. Each landing puffs out loose powder before its ears settle."
+      moon_bat: "A pair of spiral shadows opens into a gold-eyed bat. Its hinged wings beat faster as it swoops across the violet seal."
+      snowy_owl: "A snowy owl lifts through blue frost with three beats of its wings. Falling ice crystals trace the tips as it turns to face the caster."
       elemental_form: "matter swirls together into a body shape, then solidifies with a burst"
       swarm: "a cloud of insects gathers from all sides and takes a shape"
       # launch batch 3 (07.12.2026)
