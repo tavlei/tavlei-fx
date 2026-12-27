@@ -1,0 +1,12 @@
+{
+  "asset": "bandit_kit.mesh.json",
+  "kind": "A little masked climber with ivory paws and a striped curled tail",
+  "triangles": 1476,
+  "generator": {
+    "script": "tools/meshes/bestiary.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

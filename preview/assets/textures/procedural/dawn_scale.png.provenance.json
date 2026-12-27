@@ -1,0 +1,11 @@
+{
+  "asset": "dawn_scale.png",
+  "kind": "Sea green shell, pale gold scales, coal blue and raspberry accents",
+  "generator": {
+    "script": "tools/meshes/bestiary.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
