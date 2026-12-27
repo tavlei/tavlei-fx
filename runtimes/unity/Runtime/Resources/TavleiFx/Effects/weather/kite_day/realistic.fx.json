@@ -1,0 +1,2031 @@
+{
+  "defaultElement": "wind",
+  "duration": 4.4,
+  "elements": {
+    "wind": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.007
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wind_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wind",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.9800000000000002,
+        11.370000000000001,
+        -14.309999999999999
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.811,
+          "color": "#7eacce",
+          "t": 0
+        },
+        {
+          "a": 0.811,
+          "color": "#7eacce",
+          "t": 1
+        }
+      ],
+      "id": "wind",
+      "lifetime": 4.4001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.243,
+        "mode": "billboard",
+        "order": -6,
+        "texture": {
+          "file": "textures/procedural/season_cloud.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.107,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 3.6363636363636362,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.007
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "warm_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "warm",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -11.52,
+        -6.960000000000001,
+        -8.040000000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.823,
+          "color": "#91bdca",
+          "t": 0
+        },
+        {
+          "a": 0.823,
+          "color": "#91bdca",
+          "t": 1
+        }
+      ],
+      "id": "warm",
+      "lifetime": 4.4001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.243,
+        "mode": "billboard",
+        "order": -4,
+        "texture": {
+          "file": "textures/procedural/season_cloud.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.315,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 3.6363636363636362,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0257714
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "copper_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "copper_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -38.316660000000006,
+        -12.13017,
+        3.6677999999999997
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ff8040",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ff8040",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#f33c33",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#f33c33",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#f33c33",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "copper_0",
+      "lifetime": 3.138,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.124
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -18,
+        16
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.386,
+        0.77
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 15.296367112810708,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      },
+      "velocity": [
+        0.8085336,
+        0.3874224,
+        -0.0386432
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6543429
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "copper_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "copper_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -40.848,
+        -20.461878,
+        -4.769997
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ff8040",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ff8040",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#f33c33",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#f33c33",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#f33c33",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "copper_1",
+      "lifetime": 3.138,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.124
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -18,
+        16
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.386,
+        0.77
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 15.296367112810708,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      },
+      "velocity": [
+        0.7985326,
+        0.3826302,
+        -0.0381652
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2829143
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "copper_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "copper_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -35.495340000000006,
+        5.196414,
+        13.072203
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ff8040",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ff8040",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#f33c33",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#f33c33",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#f33c33",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "copper_2",
+      "lifetime": 3.138,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.124
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -18,
+        16
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.386,
+        0.77
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 15.296367112810708,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 10
+      },
+      "velocity": [
+        0.8293316,
+        0.3973881,
+        -0.0396372
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.9114857
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "copper_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "copper_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -38.02668,
+        -3.135294,
+        4.634406
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ff8040",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ff8040",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#f33c33",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#f33c33",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#f33c33",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "copper_3",
+      "lifetime": 3.138,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.124
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -18,
+        16
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.386,
+        0.77
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 15.296367112810708,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 15
+      },
+      "velocity": [
+        0.8193306,
+        0.3925959,
+        -0.0391592
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.5400571
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "copper_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "copper_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -40.558017,
+        -11.467002,
+        -3.803394
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ff8040",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ff8040",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#f33c33",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#f33c33",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#f33c33",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "copper_4",
+      "lifetime": 3.138,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.124
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -18,
+        16
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.386,
+        0.77
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 15.296367112810708,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
+      "velocity": [
+        0.8093296,
+        0.3878038,
+        -0.0386812
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.1686286
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "copper_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "copper_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -35.205357,
+        -19.79871,
+        14.038809
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ff8040",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ff8040",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#f33c33",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#f33c33",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#f33c33",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "copper_5",
+      "lifetime": 3.138,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.124
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -18,
+        16
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.386,
+        0.77
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 15.296367112810708,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 9
+      },
+      "velocity": [
+        0.7993286,
+        0.3830116,
+        -0.0382032
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.7972
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "copper_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "copper_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -37.736697,
+        5.8595820000000005,
+        5.601009
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ff8040",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ff8040",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#f33c33",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#f33c33",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#f33c33",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "copper_6",
+      "lifetime": 3.138,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.124
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -18,
+        16
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.386,
+        0.77
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 15.296367112810708,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 14
+      },
+      "velocity": [
+        0.8301277,
+        0.3977695,
+        -0.0396752
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0300667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "white_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "white_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -39.84666,
+        2.5663199999999997,
+        -1.1922
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffeb7f",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffeb7f",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#3286d7",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#3286d7",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#3286d7",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "white_0",
+      "lifetime": 2.64,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.084
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.214,
+        0.514
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 12.121212121212121,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      },
+      "velocity": [
+        0.9358562,
+        0.0835929,
+        -0.041316
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7634
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "white_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "white_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -42.378,
+        -6.4934009999999995,
+        -9.629997
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffeb7f",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffeb7f",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#3286d7",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#3286d7",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#3286d7",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "white_1",
+      "lifetime": 2.64,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.084
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.214,
+        0.514
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 12.121212121212121,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      },
+      "velocity": [
+        0.8847639,
+        0.0790292,
+        -0.0390604
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4967333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "white_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "white_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -37.02534,
+        21.406878000000003,
+        8.212203
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffeb7f",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffeb7f",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#3286d7",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#3286d7",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#3286d7",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "white_2",
+      "lifetime": 2.64,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.084
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.214,
+        0.514
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 12.121212121212121,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 10
+      },
+      "velocity": [
+        1.0421076,
+        0.0930835,
+        -0.0460068
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.2300667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "white_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "white_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -39.55668,
+        12.347157,
+        -0.22559400000000002
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffeb7f",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffeb7f",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#3286d7",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#3286d7",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#3286d7",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "white_3",
+      "lifetime": 2.64,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.084
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.214,
+        0.514
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 12.121212121212121,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 15
+      },
+      "velocity": [
+        0.9910153,
+        0.0885198,
+        -0.0437512
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.9634
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "white_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "white_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -42.088017,
+        3.287433,
+        -8.663394
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffeb7f",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffeb7f",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#3286d7",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#3286d7",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#3286d7",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "white_4",
+      "lifetime": 2.64,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.084
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.214,
+        0.514
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 12.121212121212121,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
+      "velocity": [
+        0.9399229,
+        0.0839562,
+        -0.0414956
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.6967333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "white_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "white_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -36.735357,
+        -5.772288,
+        9.178809000000001
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffeb7f",
+          "t": 0
+        },
+        {
+          "a": 0.964,
+          "color": "#ffeb7f",
+          "t": 0.146
+        },
+        {
+          "a": 0.9292959999999999,
+          "color": "#3286d7",
+          "t": 0.586
+        },
+        {
+          "a": 0.723,
+          "color": "#3286d7",
+          "t": 0.868
+        },
+        {
+          "a": 0,
+          "color": "#3286d7",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "white_5",
+      "lifetime": 2.64,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.084
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.33,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/season_kite.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.09,
+        "type": "sphere"
+      },
+      "size": [
+        0.214,
+        0.514
+      ],
+      "space": "world",
+      "speed": [
+        0.017,
+        0.158
+      ],
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 12.121212121212121,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 9
+      },
+      "velocity": [
+        0.8888306,
+        0.0793925,
+        -0.03924
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "weather/kite_day",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 4.4,
+      "name": "loop",
+      "start": 0
+    }
+  ],
+  "seed": 105,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "area",
+      "screen"
+    ],
+    "intensity": "idle",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "weather"
+  }
+}

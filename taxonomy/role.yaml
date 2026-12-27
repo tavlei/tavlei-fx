@@ -1697,8 +1697,57 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [core, smoke, debris]
-    variants: [rain, snow, fog, haze, leaves, ash, sandstorm, storm, petals, heat_haze, aurora, wind_streaks, shooting_stars, spores]
+    variants: [rain, snow, fog, haze, leaves, ash, sandstorm, storm, petals, heat_haze, aurora, wind_streaks, shooting_stars, spores, after_rain, migration, maple_squall, downpour_feathers, seed_drift, moth_rush, hail_front, starlight_rain, double_halo, polar_ribbons, black_sun, forked_storm, bubble_current, soot_gale, puddle_rain, morning_beams, kite_day, bat_cloud, sun_dogs, samara, manta_pass, red_moon, milky_way, coin_rain]
+    variant_specs:
+      coin_rain: [realistic, physical, idle]
+      milky_way: [realistic, arcane, idle]
+      red_moon: [realistic, blood, idle]
+      manta_pass: [realistic, water, idle]
+      samara: [realistic, nature, idle]
+      sun_dogs: [realistic, ice, idle]
+      bat_cloud: [realistic, dark, idle]
+      kite_day: [realistic, wind, idle]
+      morning_beams: [realistic, holy, idle]
+      puddle_rain: [realistic, water, idle]
+      soot_gale: [realistic, fire, idle]
+      bubble_current: [realistic, water, idle]
+      forked_storm: [realistic, lightning, idle]
+      black_sun: [realistic, dark, idle]
+      polar_ribbons: [realistic, ice, idle]
+      double_halo: [realistic, holy, idle]
+      starlight_rain: [realistic, holy, idle]
+      hail_front: [realistic, ice, idle]
+      moth_rush: [realistic, arcane, idle]
+      seed_drift: [realistic, nature, idle]
+      downpour_feathers: [realistic, wind, idle]
+      maple_squall: [realistic, nature, idle]
+      migration: [realistic, wind, idle]
+      after_rain: [realistic, water, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      coin_rain: "Embossed coins flash on edge as two showers fall. Bright glints escape at ground level."
+      milky_way: "A spiral galaxy and distant star field wheel above an indigo cloud shelf."
+      red_moon: "Pale embers travel across a blood-red crescent. A low cloud catches its light."
+      manta_pass: "Broad rays pass beneath the surface and bubbles trail through the water column."
+      samara: "Green samaras spin along a rising draft, then turn brown and descend on the other side."
+      sun_dogs: "A true sun and two refracted discs burn across a frosty sky, joined by an ice halo."
+      bat_cloud: "Small and large bats rise past a copper harvest moon and scatter into violet haze."
+      kite_day: "Paper kites pass among bright cloud banks with long tails twisting in a crosswind."
+      morning_beams: "Daybreak cuts through dark clouds, leaving cones of gold and drifting pollen."
+      puddle_rain: "Raindrops land in shallow water with expanding ripples at different depths."
+      soot_gale: "Charred strips tumble over orange smoke as bright flecks escape through the cracks."
+      bubble_current: "Twin streams of bright air bubbles rise at different speeds through underwater light shafts."
+      forked_storm: "Three crooked lightning channels reach down from a bank of thunderclouds."
+      black_sun: "A cool sphere crosses the sun and leaves a ragged copper rim of light."
+      polar_ribbons: "Two folded green curtains move above a ragged blue cloud shelf."
+      double_halo: "Two nested light rings hold around a pale sun while thin clouds move in front."
+      starlight_rain: "Cold diffraction stars fall in slanting lanes past the dark edge of the moon."
+      hail_front: "Hailstones fall from a heavy cloud, bouncing as reflected flecks over the ground."
+      moth_rush: "Lilac and gold moths beat toward a cool crescent behind the clouds."
+      seed_drift: "Dandelion parachutes lift above a dark seedbed, each suspended on its own fine tether."
+      downpour_feathers: "Two feather banks fall in opposite drifts. Slow broad shafts catch the low light."
+      maple_squall: "Copper and burgundy maple leaves turn over in a warm crosswind."
+      migration: "A flock of fork-tailed swallows crosses an autumn sunset at two speeds."
+      after_rain: "A rainbow breaks across retreating clouds. A few late drops still run down in front."
       petals: "petals drifting and tumbling slowly across the view"
       heat_haze: "wavy heat distortion near the ground over the whole view"
       aurora: "slow waving curtains of coloured light high in the sky"

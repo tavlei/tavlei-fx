@@ -1864,3 +1864,147 @@ aliases:
     variant: telegraph/radiant_star
     element: holy
     unverified: true
+  - terms:
+      en: ["after rain"]
+      ru: ["радуга после дождя"]
+    variant: weather/after_rain
+    element: water
+    unverified: true
+  - terms:
+      en: ["migration"]
+      ru: ["перелёт ласточек"]
+    variant: weather/migration
+    element: wind
+    unverified: true
+  - terms:
+      en: ["maple squall"]
+      ru: ["клёновый вихрь"]
+    variant: weather/maple_squall
+    element: nature
+    unverified: true
+  - terms:
+      en: ["downpour feathers"]
+      ru: ["пух и перья"]
+    variant: weather/downpour_feathers
+    element: wind
+    unverified: true
+  - terms:
+      en: ["seed drift"]
+      ru: ["пух одуванчика"]
+    variant: weather/seed_drift
+    element: nature
+    unverified: true
+  - terms:
+      en: ["moth rush"]
+      ru: ["мотыльки в лунном свете"]
+    variant: weather/moth_rush
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["hail front"]
+      ru: ["фронт града"]
+    variant: weather/hail_front
+    element: ice
+    unverified: true
+  - terms:
+      en: ["starlight rain"]
+      ru: ["звёздная морось"]
+    variant: weather/starlight_rain
+    element: holy
+    unverified: true
+  - terms:
+      en: ["double halo"]
+      ru: ["двойной солнечный ореол"]
+    variant: weather/double_halo
+    element: holy
+    unverified: true
+  - terms:
+      en: ["polar ribbons"]
+      ru: ["полярные шторы"]
+    variant: weather/polar_ribbons
+    element: ice
+    unverified: true
+  - terms:
+      en: ["black sun"]
+      ru: ["чёрное солнце"]
+    variant: weather/black_sun
+    element: dark
+    unverified: true
+  - terms:
+      en: ["forked storm"]
+      ru: ["грозовой разряд"]
+    variant: weather/forked_storm
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["bubble current"]
+      ru: ["поток пузырьков"]
+    variant: weather/bubble_current
+    element: water
+    unverified: true
+  - terms:
+      en: ["soot gale"]
+      ru: ["метель из сажи"]
+    variant: weather/soot_gale
+    element: fire
+    unverified: true
+  - terms:
+      en: ["puddle rain"]
+      ru: ["круги на лужах"]
+    variant: weather/puddle_rain
+    element: water
+    unverified: true
+  - terms:
+      en: ["morning beams"]
+      ru: ["солнечные просветы"]
+    variant: weather/morning_beams
+    element: holy
+    unverified: true
+  - terms:
+      en: ["kite day"]
+      ru: ["день воздушных змеев"]
+    variant: weather/kite_day
+    element: wind
+    unverified: true
+  - terms:
+      en: ["bat cloud"]
+      ru: ["ночной рой"]
+    variant: weather/bat_cloud
+    element: dark
+    unverified: true
+  - terms:
+      en: ["sun dogs"]
+      ru: ["ложные солнца"]
+    variant: weather/sun_dogs
+    element: ice
+    unverified: true
+  - terms:
+      en: ["samara"]
+      ru: ["крылатки клёна"]
+    variant: weather/samara
+    element: nature
+    unverified: true
+  - terms:
+      en: ["manta pass"]
+      ru: ["скаты в глубине"]
+    variant: weather/manta_pass
+    element: water
+    unverified: true
+  - terms:
+      en: ["red moon"]
+      ru: ["красная луна"]
+    variant: weather/red_moon
+    element: blood
+    unverified: true
+  - terms:
+      en: ["milky way"]
+      ru: ["звёздная река"]
+    variant: weather/milky_way
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["coin rain"]
+      ru: ["монетный дождь"]
+    variant: weather/coin_rain
+    element: physical
+    unverified: true
