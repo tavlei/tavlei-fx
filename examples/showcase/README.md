@@ -92,3 +92,13 @@ For hosted links, follow the showcase setup above through dependency installatio
 For a built standalone project, see [the production preview checks](../../README.md#start-a-standalone-threejs-demo).
 
 If the renderer cannot start, the arena offers Retry and selectable text for a starter command and coding agent prompt. Shared combo links preserve the chosen layers. Run `node examples/showcase/check-fallback.mjs` after the offline build to test this path in Chromium with WebGL disabled.
+
+## Embed the arena
+
+Run `node scripts/arena-pages.mjs --embed` from the repository root after `npm ci`.
+Serve the contents of `out/arena-embed/` over HTTPS or archive them with `index.html`
+at the ZIP root for an HTML game host. The scene starts on Singularity unless the URL
+requests another selection. Shared links point to the public arena. The embedded page
+fetches textures locally on demand. Keep its license notices and provenance records.
+Use `node examples/showcase/check-embed.mjs` to check a sandboxed iframe at desktop
+and phone widths after building the embed.

@@ -1,0 +1,363 @@
+// A read-only FXIR viewer. The generated index pins every source link to the
+// revision of the emitting worktree. The URL selects a row, never a file path.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { playFx } from '../../runtimes/web/src/effect';
+import { texturesReady } from '../../runtimes/web/src/textures';
+import { placementFor, cameraFor, viewFor } from '../../tools/render/src/view';
+import rig from '../../spec/render-rig.json';
+
+const el = (name) => document.getElementById(name);
+const mobile = matchMedia('(max-width:899px)');
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(rig.fovDegrees, 1, 0.01, 100);
+const canvas = el('scene');
+const names = new Map();
+let controls, renderer, active, fx, instance, selection, request;
+let list = [],
+  visible = [];
+let ready = false,
+  playing = false,
+  last = 0,
+  cursor = 0,
+  sample = 0,
+  draw = true;
+const label = (s) => s.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
+const title = (row) => label(row.variant);
+const slider = el('timeline');
+
+function fit() {
+  if (!renderer) return;
+  const { clientWidth: w, clientHeight: h } = canvas;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = THREE.MathUtils.radToDeg(
+    2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(rig.fovDegrees / 2)) / Math.min(camera.aspect, 1)),
+  );
+  camera.updateProjectionMatrix();
+  draw = true;
+}
+function resetCamera() {
+  if (!controls || !fx) return;
+  const { position, lookAt } = cameraFor(rig, viewFor(fx));
+  camera.position.set(...position);
+  controls.target.set(...lookAt);
+  controls.update();
+  draw = true;
+}
+function setPlaying(value) {
+  playing = value;
+  last = 0;
+  el('play').textContent = playing ? 'Pause' : 'Play';
+}
+function place() {
+  const { from, to } = placementFor(fx, rig);
+  if (instance) instance.reset(from, to);
+  else {
+    instance = playFx(fx, { element: active.element, from, to, seed: fx.seed });
+    scene.add(instance.object);
+  }
+  cursor = sample = 0;
+  draw = true;
+}
+function showTime(t) {
+  slider.value = String(t);
+  el('time').textContent = t.toFixed(2) + ' s';
+}
+function advance(target) {
+  const step = 1 / 60;
+  if (target < cursor || (instance.done && target < fx.duration)) place();
+  const frame = Math.max(1, Math.round(target / step));
+  while (sample < frame && !instance.done) {
+    sample++;
+    instance.step(step);
+    draw = true;
+  }
+  cursor = target;
+  showTime(target);
+}
+function tick(now) {
+  if (ready && playing && instance && !document.hidden) {
+    const dt = last ? Math.min(0.09, (now - last) * 0.001) : 0;
+    last = now;
+    if (dt) {
+      const next = cursor + dt * Number(el('speed').value);
+      const loop = fx.phases.find((p) => p.name === 'loop');
+      if (loop && next >= loop.end && active.lifecycle !== 'one_shot') {
+        advance(loop.end);
+        cursor = loop.start;
+        sample = Math.round(loop.start * 60);
+        advance(loop.start + next - loop.end);
+      } else if (next > fx.duration) {
+        place();
+        advance(next - fx.duration);
+      } else advance(next);
+    }
+  }
+  if (renderer && ready && draw && !document.hidden) {
+    renderer.render(scene, camera);
+    draw = false;
+  }
+  requestAnimationFrame(tick);
+}
+function fallback(row) {
+  ready = false;
+  setPlaying(false);
+  canvas.hidden = el('view-controls').hidden = el('playback').hidden = el('help').hidden = true;
+  el('loading').hidden = true;
+  el('recording').src = reduced.matches ? 'thumbs/' + row.slug + '.png' : 'motion/' + row.slug + '.gif';
+  el('recording').hidden = false;
+}
+function select(row, writeUrl = true) {
+  if (!row) return;
+  request?.abort();
+  request = new AbortController();
+  const signal = request.signal;
+  const ticket = Symbol();
+  selection = ticket;
+  ready = false;
+  setPlaying(false);
+  instance?.dispose();
+  instance = null;
+  fx = null;
+  active = row;
+  const url = new URL(location.href);
+  url.hash = '';
+  url.searchParams.set('fx', row.slug);
+  if (writeUrl && url.href !== location.href) history.replaceState(null, '', url);
+  el('name').textContent = title(row);
+  document.title = title(row) + ' · Tavlei FX';
+  el('details').textContent = [
+    row.collection,
+    label(row.role),
+    label(row.element),
+    label(row.style),
+    row.duration + ' s',
+  ]
+    .filter((v, i, a) => a.indexOf(v) === i)
+    .join(' · ');
+  el('summary').textContent = row.description;
+  el('source').href = row.source;
+  el('review').href = 'https://github.com/tavlei/tavlei-fx/pull/' + row.pr;
+  el('link').hidden = true;
+  el('share').textContent = 'Copy link';
+  el('loading').hidden = false;
+  el('recording').hidden = el('help').hidden = true;
+  el('playback').hidden = el('view-controls').hidden = true;
+  el('proc').hidden = row.lifecycle !== 'compound';
+  el('loading').textContent = 'Loading effect…';
+  for (const [slug, card] of names) card.setAttribute('aria-current', String(slug === row.slug));
+  if (!renderer) {
+    fallback(row);
+    return;
+  }
+  canvas.hidden = false;
+  fit();
+  loadRow(row, ticket, signal);
+}
+async function loadRow(row, ticket, signal) {
+  try {
+    const response = await fetch('data/' + row.slug + '.json', { signal });
+    if (!response.ok) throw Error('Cannot load ' + row.slug);
+    const data = await response.json();
+    if (selection !== ticket) return;
+    fx = data;
+    place();
+    resetCamera();
+    await texturesReady();
+    if (selection !== ticket) return;
+    ready = true;
+    slider.max = String(fx.duration);
+    el('loading').hidden = true;
+    el('help').hidden = el('playback').hidden = el('view-controls').hidden = false;
+    setPlaying(!reduced.matches);
+    advance(reduced.matches ? fx.duration * 0.43 : 0.02);
+  } catch (error) {
+    if (signal.aborted || selection !== ticket) return;
+    console.warn('Displaying the recorded WebGL reference.', error);
+    instance?.dispose();
+    instance = null;
+    fallback(row);
+  }
+}
+
+function filter() {
+  const q = el('search').value.trim().toLowerCase().replaceAll('_', ' ');
+  const set = el('collection').value;
+  visible = list.filter(
+    (row) =>
+      (!set || set === row.collection) &&
+      [row.slug, row.element, row.collection, row.description]
+        .join(' ')
+        .toLowerCase()
+        .replace(/[_/]/g, ' ')
+        .includes(q.replaceAll('/', ' ')),
+  );
+  const allowed = new Set(visible.map((row) => row.slug));
+  for (const [slug, card] of names) card.hidden = !allowed.has(slug);
+  el('count').textContent =
+    (visible.length === list.length ? list.length : visible.length + ' of ' + list.length) + ' effects';
+  el('empty').hidden = visible.length !== 0;
+  el('previous').disabled = el('next').disabled = visible.length < 1;
+  if (!mobile.matches) document.querySelector('aside').scrollTop = 0;
+}
+function cycle(offset) {
+  if (!visible.length) return;
+  const current = visible.indexOf(active);
+  const index =
+    current < 0 ? (offset < 0 ? visible.length - 1 : 0) : (current + offset + visible.length) % visible.length;
+  select(visible[index]);
+  if (!mobile.matches) names.get(active.slug).scrollIntoView({ block: 'nearest' });
+}
+function buildCards() {
+  const groups = new Set();
+  for (const row of list) {
+    groups.add(row.collection);
+    const card = document.createElement('button');
+    const img = document.createElement('img');
+    const caption = document.createElement('span');
+    img.loading = 'lazy';
+    img.alt = '';
+    img.src = 'thumbs/' + row.slug + '.png';
+    caption.textContent = title(row);
+    card.setAttribute('aria-label', title(row) + ' · ' + label(row.role) + ' · ' + row.collection);
+    card.append(img, caption);
+    card.onclick = () => {
+      select(row);
+      if (mobile.matches) {
+        el('name').tabIndex = -1;
+        el('name').focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    };
+    names.set(row.slug, card);
+    el('cards').append(card);
+  }
+  for (const set of groups) el('collection').add(new Option(set, set));
+  filter();
+}
+
+el('search').oninput = el('collection').onchange = filter;
+el('clear').onclick = () => {
+  el('search').value = el('collection').value = '';
+  filter();
+  el('search').focus();
+};
+el('previous').onclick = () => cycle(-1);
+el('next').onclick = () => cycle(1);
+el('restart').onclick = () => {
+  if (ready) {
+    place();
+    advance(0);
+    setPlaying(true);
+  }
+};
+el('play').onclick = () => {
+  if (ready) setPlaying(!playing);
+};
+el('camera').onclick = resetCamera;
+el('day').onclick = () => {
+  const enabled = canvas.parentElement.classList.toggle('day');
+  el('day').setAttribute('aria-pressed', String(enabled));
+  el('day').textContent = enabled ? 'Dark background' : 'Light background';
+};
+el('proc').onclick = () => {
+  if (ready) {
+    instance.proc();
+    setPlaying(true);
+  }
+};
+slider.oninput = () => {
+  if (ready) {
+    setPlaying(false);
+    advance(Number(slider.value));
+  }
+};
+el('share').onclick = async () => {
+  const url = location.href.split('#')[0];
+  try {
+    await navigator.clipboard.writeText(url);
+    if (url === location.href.split('#')[0]) el('share').textContent = 'Copied';
+  } catch {
+    if (url !== location.href.split('#')[0]) return;
+    el('link').value = url;
+    el('link').hidden = false;
+    el('link').select();
+  }
+};
+window.addEventListener('keydown', (e) => {
+  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,select,button,a'))
+    return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    cycle(e.key === 'ArrowRight' ? 1 : -1);
+  } else if (e.key === ' ' && ready) {
+    e.preventDefault();
+    setPlaying(!playing);
+  }
+});
+reduced.addEventListener('change', () => {
+  if (reduced.matches) setPlaying(false);
+  if (!renderer && active) fallback(active);
+});
+
+async function start() {
+  list = await (await fetch('index.json')).json();
+  if (!list.length) throw Error('No previews in this build');
+  // Start the grid with examples of different roles. Keep the rest in batch order.
+  const highlights = [
+    'snow_globe',
+    'mushroom_circle',
+    'firestorm',
+    'crescent_wings',
+    'frozen_spires',
+    'lantern',
+    'seed_pod',
+    'ice_bridge',
+    'astrolabe',
+  ];
+  const rank = (r) => (highlights.includes(r.variant) ? highlights.indexOf(r.variant) : highlights.length);
+  list.sort((a, b) => rank(a) - rank(b));
+  buildCards();
+  if (canvas.getContext('webgl2', { alpha: true, antialias: true })) {
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setClearColor(0, 0);
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      controls = new OrbitControls(camera, canvas);
+      controls.enablePan = false;
+      controls.minDistance = 2;
+      controls.maxDistance = 15;
+      controls.addEventListener('change', () => {
+        draw = true;
+      });
+      controls.addEventListener('start', () => {
+        el('help').hidden = true;
+      });
+      new ResizeObserver(fit).observe(canvas);
+      fit();
+      canvas.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        renderer = null;
+        fallback(active);
+      });
+    } catch {
+      renderer = null;
+    }
+  }
+  const key = new URL(location.href).searchParams.get('fx');
+  const row =
+    list.find((r) => r.slug === key) ?? list.find((r) => r.slug === 'portal/snow_globe/toon') ?? list[0];
+  select(row);
+  if (!mobile.matches && key) {
+    const card = names.get(row.slug);
+    if (card.offsetTop > el('gallery').clientHeight) el('gallery').scrollTop = card.offsetTop - 148;
+  }
+  requestAnimationFrame(tick);
+}
+start().catch((error) => {
+  el('loading').textContent = 'Could not load the collection. Reload to try again.';
+  console.error(error);
+});

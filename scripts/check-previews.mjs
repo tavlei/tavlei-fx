@@ -1,0 +1,90 @@
+// After npm run previews from the repository root. Visit every card under a subpath.
+import { chromium } from 'playwright';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+
+const root = process.argv[2] ?? 'out/preview';
+const rows = JSON.parse(readFileSync(join(root, 'index.json'), 'utf8'));
+const base = 'https://example.invalid/tavlei-fx/preview/';
+const browser = await chromium.launch({ args: ['--mute-audio', '--enable-unsafe-swiftshader'] });
+try {
+  const page = await browser.newPage({ viewport: { width: 1080, height: 820 }, reducedMotion: 'reduce' });
+  const issues = [];
+  page.setDefaultTimeout(9500);
+  page.on('pageerror', (error) => issues.push(String(error)));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') issues.push(msg.text().slice(0, 180));
+  });
+  await page.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    const path = url.pathname.slice(new URL(base).pathname.length) || 'index.html';
+    if (!url.href.startsWith(base) || !/^[a-zA-Z0-9._/-]+$/.test(path) || path.includes('..')) {
+      issues.push(url.href);
+      return route.abort();
+    }
+    return route.fulfill({ path: join(root, path) });
+  });
+  await page.goto(base + '?fx=unknown');
+  const cards = page.locator('#cards button');
+  await page.locator('#play').waitFor();
+  assert.equal(await cards.count(), rows.length);
+  assert.equal(await page.locator('#play').textContent(), 'Play');
+  for (const row of rows) {
+    const button = page.locator('button:has(img[src="thumbs/' + row.slug + '.png"])');
+    await button.click();
+    await page.locator('#play').waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('fx'), row.slug);
+    assert.equal(await page.locator('#source').getAttribute('href'), row.source);
+    assert.equal(
+      await page.locator('#review').getAttribute('href'),
+      'https://github.com/tavlei/tavlei-fx/pull/' + row.pr,
+    );
+    assert.equal(await page.locator('#recording').isVisible(), false);
+    const trigger = page.locator('#proc');
+    assert.equal(await trigger.isVisible(), row.lifecycle === 'compound');
+    if (row.lifecycle === 'compound') await trigger.click();
+    await page.locator('#timeline').evaluate((n) => {
+      for (const t of [0.85, 0.17]) {
+        n.value = Number(n.max) * t;
+        n.dispatchEvent(new Event('input'));
+      }
+    });
+    assert.equal(await page.locator('#play').textContent(), 'Play');
+    assert.deepEqual(issues, []);
+  }
+  await page.locator('#search').fill('does-not-exist');
+  await page.locator('#clear').click();
+  assert.equal(await page.locator('#cards button:visible').count(), rows.length);
+  await page.locator('#day').click();
+  assert.equal(await page.locator('#day').getAttribute('aria-pressed'), 'true');
+  await page.locator('#restart').click();
+  assert.equal(await page.locator('#play').textContent(), 'Pause');
+  for (const [width, height] of [
+    [320, 568],
+    [393, 855],
+    [896, 414],
+    [1536, 864],
+  ]) {
+    await page.setViewportSize({ width, height });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  }
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+      return kind === 'webgl2' ? null : get.call(this, kind, ...args);
+    };
+  });
+  const picked = rows[0].slug;
+  await page.goto(base + '?fx=' + encodeURIComponent(picked));
+  await page.locator('#recording').waitFor();
+  assert.equal(await page.locator('#recording').getAttribute('src'), 'thumbs/' + picked + '.png');
+  assert.equal(await page.locator('#playback').isVisible(), false);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('#next').click();
+  assert.match(await page.locator('#recording').getAttribute('src'), /^motion\/.+\.gif$/);
+  assert.deepEqual(issues, []);
+  console.log(rows.length + ' interactive previews, subdirectory, controls, 4 viewports and fallback passed.');
+} finally {
+  await browser.close();
+}
