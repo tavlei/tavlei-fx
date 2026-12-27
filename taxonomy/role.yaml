@@ -658,8 +658,57 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, smoke, debris, sparks, distortion]
-    variants: [tornado, whirlwind, black_hole, whirlpool, blades, fire_whirl]
+    variants: [tornado, whirlwind, black_hole, whirlpool, blades, fire_whirl, corkscrew, starfish, torus_knot, razor, ribbon_cage, anemone, dune, event_horizon, wingbeats, blossom, twin_coil, clockface, cinders, ion_shell, fish_school, hail, spool, maypole, thornwheel, singularity, chains, hourglass, jellyfish, spokes]
+    variant_specs:
+      spokes: [realistic, wind, damage]
+      jellyfish: [realistic, water, damage]
+      hourglass: [realistic, earth, damage]
+      chains: [realistic, physical, damage]
+      singularity: [realistic, void, damage]
+      thornwheel: [realistic, poison, damage]
+      maypole: [realistic, wind, damage]
+      spool: [realistic, arcane, damage]
+      hail: [realistic, ice, damage]
+      fish_school: [realistic, water, damage]
+      ion_shell: [realistic, lightning, damage]
+      cinders: [realistic, fire, damage]
+      clockface: [realistic, arcane, damage]
+      twin_coil: [realistic, nature, damage]
+      blossom: [realistic, nature, damage]
+      wingbeats: [realistic, wind, damage]
+      event_horizon: [realistic, void, damage]
+      dune: [realistic, earth, damage]
+      anemone: [realistic, water, damage]
+      ribbon_cage: [realistic, holy, damage]
+      razor: [realistic, physical, damage]
+      torus_knot: [realistic, arcane, damage]
+      starfish: [realistic, water, damage]
+      corkscrew: [realistic, water, damage]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
+      spokes: "A wind turbine with carved sweeping vanes and an offset laurel."
+      jellyfish: "A translucent bell of cyan ribbons with scalloped fringe and trailing tendrils."
+      hourglass: "Two sand funnels flowing in opposite directions through a hot, narrow neck."
+      chains: "Interleaved iron links orbiting in a tilted band studded with hot rivets."
+      singularity: "Three concentric implosions tightening toward a faceted central stone."
+      thornwheel: "A nest of hooked thorns running around a crooked green stem."
+      maypole: "Four spirals of festival silk with long tails fluttering away from a mast."
+      spool: "A bobbin winding braided threads between a pair of diamond collars."
+      hail: "A cyclone of long crystal shards, milky contrails and broken glass."
+      fish_school: "A ring of fish weaving around a column of bubbles, fins trailing the turn."
+      ion_shell: "Four charged particle orbits with gold electrons on offset axes."
+      cinders: "Low whirl of twisted braziers and cinders burning at three different heights."
+      clockface: "Orbiting clock with a broken dial, twelve marks and two curved hands."
+      twin_coil: "Twin helices stitched across the gap by variegated rungs."
+      blossom: "Double flower of inward-rolled petals caught by a rotating updraft."
+      wingbeats: "Climbing pairs of silver feathers, each split around a gold quill."
+      event_horizon: "A black core circled by a warped tilted accretion disc and a polar arc."
+      dune: "Broken coils of sunlit sand across a hollow dust devil."
+      anemone: "Three tiers of curling sea grass swept outwards from a purple heart."
+      ribbon_cage: "Five angled archways threaded with gold winding into a cage."
+      razor: "Alternating inward and outward hooked scythes turning on one axle."
+      torus_knot: "A braided trefoil knot tracing a tilted torus with a suspended hexagonal bead."
+      starfish: "Five curling arms of tide with a pearl riding each crest."
+      corkscrew: "A trio of frayed copper streamers flaring at the lip of a waterspout."
       fire_whirl: "two braided ribbons of flame climb a hollow funnel and break into embers"
       blades: "spinning ring of blades whirling around a center"
     synonyms:

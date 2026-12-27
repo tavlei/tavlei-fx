@@ -1,0 +1,12 @@
+{
+  "asset": "eddy_torus_knot.mesh.json",
+  "kind": "A braided trefoil knot tracing a tilted torus with a suspended hexagonal bead",
+  "triangles": 1696,
+  "generator": {
+    "script": "tools/meshes/eddies.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

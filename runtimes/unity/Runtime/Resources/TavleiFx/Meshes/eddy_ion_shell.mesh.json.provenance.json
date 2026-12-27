@@ -1,0 +1,12 @@
+{
+  "asset": "eddy_ion_shell.mesh.json",
+  "kind": "Four charged particle orbits with gold electrons on offset axes",
+  "triangles": 1664,
+  "generator": {
+    "script": "tools/meshes/eddies.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

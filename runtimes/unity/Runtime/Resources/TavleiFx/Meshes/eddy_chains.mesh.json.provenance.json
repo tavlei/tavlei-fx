@@ -1,0 +1,12 @@
+{
+  "asset": "eddy_chains.mesh.json",
+  "kind": "Interleaved iron links orbiting in a tilted band studded with hot rivets",
+  "triangles": 2256,
+  "generator": {
+    "script": "tools/meshes/eddies.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1288,3 +1288,147 @@ aliases:
     variant: aoe/drill_break
     element: tech
     unverified: true
+  - terms:
+      en: ["corkscrew"]
+      ru: ["медный смерч"]
+    variant: vortex/corkscrew
+    element: water
+    unverified: true
+  - terms:
+      en: ["starfish"]
+      ru: ["морская звезда"]
+    variant: vortex/starfish
+    element: water
+    unverified: true
+  - terms:
+      en: ["torus knot"]
+      ru: ["узел трилистника"]
+    variant: vortex/torus_knot
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["razor"]
+      ru: ["жатва кос"]
+    variant: vortex/razor
+    element: physical
+    unverified: true
+  - terms:
+      en: ["ribbon cage"]
+      ru: ["шёлковый купол"]
+    variant: vortex/ribbon_cage
+    element: holy
+    unverified: true
+  - terms:
+      en: ["anemone"]
+      ru: ["вихрь актиний"]
+    variant: vortex/anemone
+    element: water
+    unverified: true
+  - terms:
+      en: ["dune"]
+      ru: ["песчаные ярусы"]
+    variant: vortex/dune
+    element: earth
+    unverified: true
+  - terms:
+      en: ["event horizon"]
+      ru: ["горизонт событий"]
+    variant: vortex/event_horizon
+    element: void
+    unverified: true
+  - terms:
+      en: ["wingbeats"]
+      ru: ["вихрь перьев"]
+    variant: vortex/wingbeats
+    element: wind
+    unverified: true
+  - terms:
+      en: ["blossom"]
+      ru: ["бутон вихря"]
+    variant: vortex/blossom
+    element: nature
+    unverified: true
+  - terms:
+      en: ["twin coil"]
+      ru: ["двойная спираль"]
+    variant: vortex/twin_coil
+    element: nature
+    unverified: true
+  - terms:
+      en: ["clockface"]
+      ru: ["часовая петля"]
+    variant: vortex/clockface
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["cinders"]
+      ru: ["угольный вихрь"]
+    variant: vortex/cinders
+    element: fire
+    unverified: true
+  - terms:
+      en: ["ion shell"]
+      ru: ["ионная оболочка"]
+    variant: vortex/ion_shell
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["fish school"]
+      ru: ["круговорот рыб"]
+    variant: vortex/fish_school
+    element: water
+    unverified: true
+  - terms:
+      en: ["hail"]
+      ru: ["ледяная карусель"]
+    variant: vortex/hail
+    element: ice
+    unverified: true
+  - terms:
+      en: ["spool"]
+      ru: ["катушка чар"]
+    variant: vortex/spool
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["maypole"]
+      ru: ["праздничный столб"]
+    variant: vortex/maypole
+    element: wind
+    unverified: true
+  - terms:
+      en: ["thornwheel"]
+      ru: ["колесо шипов"]
+    variant: vortex/thornwheel
+    element: poison
+    unverified: true
+  - terms:
+      en: ["singularity"]
+      ru: ["схлопывание звезды"]
+    variant: vortex/singularity
+    element: void
+    unverified: true
+  - terms:
+      en: ["chains"]
+      ru: ["вихрь цепей"]
+    variant: vortex/chains
+    element: physical
+    unverified: true
+  - terms:
+      en: ["hourglass"]
+      ru: ["песочные воронки"]
+    variant: vortex/hourglass
+    element: earth
+    unverified: true
+  - terms:
+      en: ["jellyfish"]
+      ru: ["купол медузы"]
+    variant: vortex/jellyfish
+    element: water
+    unverified: true
+  - terms:
+      en: ["spokes"]
+      ru: ["ветряные лопасти"]
+    variant: vortex/spokes
+    element: wind
+    unverified: true
