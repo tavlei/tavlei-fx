@@ -1,0 +1,46 @@
+# Effect mixer
+
+[Open the Svelte mixer](https://tavlei.github.io/tavlei-fx/mix/) and choose **Frost duel**. Drag the shockwave bar until the ring starts when the orb arrives. Select the orb track, change the palette and scrub through the same second. **Undo** restores the previous edit.
+
+- Combine up to six layers. Start time uses seconds. X and Y are offsets in metres from the normal rig anchors.
+- Click an eye to hide a track while keeping the other layers at their original times. Use the left and right arrow keys on a bar to move it by a tenth of a second. Number fields accept hundredths.
+- Short shots play once. Loops run to the end of the longest track. Compound effects also receive one hit halfway through their first cycle. The playback speed menu changes the preview rate.
+- **Copy link** saves the setting and current tracks in the URL, including hidden layers. No account is needed. **Download ZIP** creates a project in the browser. Draft links depend on the studies still being available during review.
+
+## Use the project
+
+Unzip your download and open `Play.html` in a WebGL 2 browser for offline playback. The snapshot includes the player, the scene, all selected effects and the required textures and models.
+
+The same ZIP contains an editable Svelte 5 and Vite project. Run these commands with Node.js 22.23 or newer and npm.
+
+```sh
+npm install
+npm run dev
+npm run build
+```
+
+Edit `score.json` for the timing or placement. Each layer stores a complete FXIR definition. The scene options are `studio`, `harbor`, `mage` and `duel`. Copy `Player.svelte`, `engine.js`, `score.json` and the contents of `public/assets` into an existing Svelte project with three.js and three.quarks. Preserve the directory structure under the public assets folder. Keep the license and provenance files.
+
+```svelte
+<script>
+  import Player from './Player.svelte';
+  import score from './score.json';
+</script>
+
+<Player {score} />
+```
+
+## How the editor works
+
+Svelte stores small immutable layer descriptions and undo history. Only the current composition loads the required FXIR and meshes. A player owns one renderer and advances each visible effect in fixed 1/60 s steps. When the playhead crosses a layer's start in reverse, that layer resets. Replaying from the same seed recovers the earlier pose. The editor, the HTML snapshot and the exported component share this code path.
+
+## Build and verify the mixer
+
+From the repository root, run `npm ci` and `npm run mix:build`. Serve `out/mix/` next to the [catalog](../../site) at `out/catalog/` and optionally the [review gallery](../previews) at `out/preview/`. Only the main catalog is required. The main library index comes from the compiled definitions, and reviewed studies are discovered from the gallery index.
+
+```sh
+node --test examples/mixer/mix.test.mjs
+node scripts/check-mixer.mjs out
+```
+
+The browser checks exercise keyboard and pointer controls, timing edits, link restoration, reduced motion, narrow viewports and an actual exported ZIP with the network disabled. Pass an extra output directory to keep that ZIP's extracted Svelte project.
