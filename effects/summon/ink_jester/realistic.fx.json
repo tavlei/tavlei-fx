@@ -1,0 +1,8918 @@
+{
+  "defaultElement": "arcane",
+  "duration": 2.81,
+  "elements": {
+    "arcane": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#332635",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#332635",
+          "t": 0.8
+        },
+        {
+          "a": 0,
+          "color": "#332635",
+          "t": 1
+        }
+      ],
+      "id": "shade",
+      "lifetime": 2.387,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.334937,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 0.983,
+          "color": "#fbcbfb",
+          "t": 0.18
+        },
+        {
+          "a": 0.83555,
+          "color": "#8223cd",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "id": "support",
+      "lifetime": 2.387,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.368,
+        "mode": "horizontal",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/scribe_circle.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.783,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.167
+        ],
+        [
+          0.164,
+          1
+        ],
+        [
+          0.795,
+          0.937
+        ],
+        [
+          1,
+          0.841
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.036
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "shade_cloud_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "shade_cloud",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        25.83,
+        -7.2
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#383149",
+          "t": 0
+        },
+        {
+          "a": 0.691,
+          "color": "#383149",
+          "t": 0.137
+        },
+        {
+          "a": 0.6702699999999999,
+          "color": "#383149",
+          "t": 0.732
+        },
+        {
+          "a": 0,
+          "color": "#383149",
+          "t": 1
+        }
+      ],
+      "id": "shade_cloud",
+      "lifetime": 2.153,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/scribe_halo.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.510266,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.62
+        ],
+        [
+          0.23,
+          0.97
+        ],
+        [
+          0.72,
+          1
+        ],
+        [
+          1,
+          1.14
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4498
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "opening_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "opening",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        6.54,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 36,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 0.983,
+          "color": "#fbcbfb",
+          "t": 0.18
+        },
+        {
+          "a": 0.83555,
+          "color": "#8223cd",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "gravity": 1.2,
+      "id": "opening",
+      "lifetime": [
+        0.244,
+        0.528
+      ],
+      "loop": false,
+      "maxParticles": 38,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.279
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.661,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.21,
+        "type": "sphere"
+      },
+      "size": [
+        0.061,
+        0.126
+      ],
+      "space": "world",
+      "speed": [
+        0.049,
+        0.627
+      ],
+      "sub": true,
+      "velocity": [
+        0,
+        0.93,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "soul_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "soul",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        14.49,
+        -4.92
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 0.775,
+          "color": "#fbcbfb",
+          "t": 0.18
+        },
+        {
+          "a": 0.65875,
+          "color": "#8223cd",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "id": "soul",
+      "lifetime": 0.931,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.439,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.94,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -0.251736,
+        18.618039,
+        6.939162
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.331,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.331,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_0",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.133518,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.5034737,
+        -0.4762376,
+        -0.0783237
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.512046,
+        18.308588999999998,
+        6.898665
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.691,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.691,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_1",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.389598,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.4863285,
+        -1.2860484,
+        -0.232304
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.2583920000000002,
+        16.591794,
+        6.623244
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_2",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.645678,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.452622,
+        -1.7106031,
+        -0.3783734
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.961886,
+        13.981947,
+        6.122277
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_3",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.901758,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.4035019,
+        -1.6227198,
+        -0.5115578
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        2.59857,
+        11.260869,
+        5.412821999999999
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_4",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.3406411,
+        -1.0487252,
+        -0.6273217
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        3.14676,
+        9.243702,
+        4.5190410000000005
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_5",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.2661802,
+        -0.1605685,
+        -0.7217229
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        3.587793,
+        8.534721,
+        3.471369
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_6",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.1826548,
+        0.775689,
+        -0.7915467
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_7_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        3.9066479999999997,
+        9.346311,
+        2.305482
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_7",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.0929094,
+        1.4795767,
+        -0.8344153
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_8_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        4.092468,
+        11.435349,
+        1.061085
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_8",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        1.7402339,
+        -0.8488689
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_9_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        4.138923,
+        14.176026,
+        -0.219444
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_9",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.0929094,
+        1.4795767,
+        -0.8344153
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_10_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        4.0444320000000005,
+        16.747335,
+        -1.4925000000000002
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_10",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.1826548,
+        0.775689,
+        -0.7915467
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_11_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        3.8122110000000005,
+        18.378999,
+        -2.7147330000000003
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_11",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.2661802,
+        -0.1605685,
+        -0.7217229
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_12_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        3.450171,
+        18.582225,
+        -3.8445180000000003
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_12",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.3406411,
+        -1.0487252,
+        -0.6273217
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_13_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        2.9706390000000003,
+        17.296134,
+        -4.843383
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_13",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4035019,
+        -1.6227198,
+        -0.5115578
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_14_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        2.389947,
+        14.905994999999999,
+        -5.6773109999999996
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_14",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.452622,
+        -1.7106031,
+        -0.3783734
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_15_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.727868,
+        12.127812,
+        -6.317907
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_15",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4863285,
+        -1.2860484,
+        -0.232304
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_16_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        1.006947,
+        9.793836,
+        -6.743352
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_16",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.5034737,
+        -0.4762376,
+        -0.0783237
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_17_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.251736,
+        8.603241,
+        -6.939162
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_17",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.5034737,
+        0.4762376,
+        0.0783237
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_18_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_18",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -0.512046,
+        8.912691,
+        -6.898665
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_18",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4863285,
+        1.2860484,
+        0.232304
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_19_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_19",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -1.2583920000000002,
+        10.629486000000002,
+        -6.623244
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_19",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.452622,
+        1.7106031,
+        0.3783734
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_20_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_20",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -1.961886,
+        13.239333,
+        -6.122277
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_20",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4035019,
+        1.6227198,
+        0.5115578
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_21_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_21",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -2.59857,
+        15.960411,
+        -5.412821999999999
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_21",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.3406411,
+        1.0487252,
+        0.6273217
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_22_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_22",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -3.14676,
+        17.977578,
+        -4.5190410000000005
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_22",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.2661802,
+        0.1605685,
+        0.7217229
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_23_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_23",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -3.587793,
+        18.686559,
+        -3.471369
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_23",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.1826548,
+        -0.775689,
+        0.7915467
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_24_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_24",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -3.9066479999999997,
+        17.874969,
+        -2.305482
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_24",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.0929094,
+        -1.4795767,
+        0.8344153
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_25_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_25",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -4.092468,
+        15.785931,
+        -1.061085
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_25",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -1.7402339,
+        0.8488689
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_26_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_26",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -4.138923,
+        13.045254,
+        0.219444
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_26",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.0929094,
+        -1.4795767,
+        0.8344153
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_27_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_27",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -4.0444320000000005,
+        10.473945,
+        1.4925000000000002
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_27",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.1826548,
+        -0.775689,
+        0.7915467
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_28_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_28",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -3.8122110000000005,
+        8.842281000000002,
+        2.7147330000000003
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_28",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.2661802,
+        0.1605685,
+        0.7217229
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_29_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_29",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -3.450171,
+        8.639055,
+        3.8445180000000003
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_29",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.3406411,
+        1.0487252,
+        0.6273217
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_30_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_30",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -2.9706390000000003,
+        9.925146000000002,
+        4.843383
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.8,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.8,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_30",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.4035019,
+        1.6227198,
+        0.5115578
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_31_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_31",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -2.389947,
+        12.315285000000001,
+        5.6773109999999996
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.6,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.6,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_31",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.452622,
+        1.7106031,
+        0.3783734
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_32_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_32",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -1.727868,
+        15.093468,
+        6.317907
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.4,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.4,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_32",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.4863285,
+        1.2860484,
+        0.232304
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "animal_33_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "animal_33",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -1.006947,
+        17.427443999999998,
+        6.743352
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.2,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.2,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "animal_33",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.5034737,
+        0.4762376,
+        0.0783237
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -1.137363,
+        19.882185,
+        7.002729
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.331,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.331,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_0",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.133518,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.6360671,
+        4.0051624,
+        0.1470267
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.082891,
+        26.294835,
+        7.30026
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.691,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.691,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_1",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        10.5882353,
+        10.1147667
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.389598,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.6532123,
+        3.1953516,
+        -0.0069536
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -9.045855,
+        31.300140000000003,
+        7.362864
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_2",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        21.1764706,
+        18.863478
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.645678,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.6869188,
+        2.7707969,
+        -0.153023
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -13.271361,
+        35.725977,
+        7.2156899999999995
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_3",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        31.7647059,
+        25.0645722
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.901758,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.296665,
+        2.2315152,
+        -0.3177448
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.03501,
+        40.713369,
+        6.893862
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_4",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        42.3529412,
+        27.8805569
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.3406411,
+        -1.0487252,
+        -0.6273217
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -17.48682,
+        38.696202,
+        6.000081000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_5",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        52.9411765,
+        26.931118
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.2661802,
+        -0.1605685,
+        -0.7217229
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -17.045787,
+        37.987221,
+        4.952409
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_6",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        63.5294118,
+        22.3444824
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.1826548,
+        0.775689,
+        -0.7915467
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_7_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.726931999999998,
+        38.798811,
+        3.786522
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_7",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        74.1176471,
+        14.7401006
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.0929094,
+        1.4795767,
+        -0.8344153
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_8_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.541112000000002,
+        40.887849,
+        2.542125
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_8",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        84.7058824,
+        5.1449865
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        1.7402339,
+        -0.8488689
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_9_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.494657,
+        43.628526,
+        1.261596
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_9",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        95.2941176,
+        -5.1449865
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.0929094,
+        1.4795767,
+        -0.8344153
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_10_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.589148,
+        46.199835,
+        -0.011460000000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_10",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        105.8823529,
+        -14.7401006
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.1826548,
+        0.775689,
+        -0.7915467
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_11_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -16.821369,
+        47.831499,
+        -1.2336930000000002
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_11",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        116.4705882,
+        -22.3444824
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.2661802,
+        -0.1605685,
+        -0.7217229
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_12_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -17.183409,
+        48.034725,
+        -2.3634779999999997
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_12",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        127.0588235,
+        -26.931118
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.3406411,
+        -1.0487252,
+        -0.6273217
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_13_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -17.662941,
+        46.748634,
+        -3.362343
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_13",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        137.6470588,
+        -27.8805569
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4035019,
+        -1.6227198,
+        -0.5115578
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_14_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.243633,
+        44.358495,
+        -4.196270999999999
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_14",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        148.2352941,
+        -25.0645722
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.452622,
+        -1.7106031,
+        -0.3783734
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_15_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.905712,
+        41.580312,
+        -4.836867000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_15",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        158.8235294,
+        -18.863478
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4863285,
+        -1.2860484,
+        -0.232304
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_16_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -19.626633,
+        39.246336,
+        -5.262312
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_16",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        169.4117647,
+        -10.1147667
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.5034737,
+        -0.4762376,
+        -0.0783237
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_17_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -20.381844,
+        38.055741,
+        -5.458122
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_17",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        180,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.5034737,
+        0.4762376,
+        0.0783237
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_18_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_18",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -21.145626,
+        38.365191,
+        -5.417625
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_18",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        190.5882353,
+        10.1147667
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4863285,
+        1.2860484,
+        0.232304
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_19_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_19",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -21.891972,
+        40.081986,
+        -5.142204
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_19",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        201.1764706,
+        18.863478
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.452622,
+        1.7106031,
+        0.3783734
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_20_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_20",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.595466000000002,
+        42.691833,
+        -4.641237
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_20",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        211.7647059,
+        25.0645722
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.4035019,
+        1.6227198,
+        0.5115578
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_21_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_21",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -23.23215,
+        45.412911,
+        -3.9317819999999997
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_21",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        222.3529412,
+        27.8805569
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.3406411,
+        1.0487252,
+        0.6273217
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_22_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_22",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -23.78034,
+        47.430078,
+        -3.038001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_22",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        232.9411765,
+        26.931118
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.2661802,
+        0.1605685,
+        0.7217229
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_23_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_23",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -24.221373,
+        48.139059,
+        -1.9903289999999998
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_23",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        243.5294118,
+        22.3444824
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.1826548,
+        -0.775689,
+        0.7915467
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_24_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_24",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -24.540228,
+        47.327469,
+        -0.824442
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_24",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        254.1176471,
+        14.7401006
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.0929094,
+        -1.4795767,
+        0.8344153
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_25_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_25",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -24.726048,
+        45.238431,
+        0.419955
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_25",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        264.7058824,
+        5.1449865
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0,
+        -1.7402339,
+        0.8488689
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_26_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_26",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -24.772503,
+        42.497754,
+        1.7004839999999999
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_26",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        275.2941176,
+        -5.1449865
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.0929094,
+        -1.4795767,
+        0.8344153
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_27_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_27",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -24.678012,
+        39.926445,
+        2.97354
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_27",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        285.8823529,
+        -14.7401006
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.1826548,
+        -0.775689,
+        0.7915467
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_28_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_28",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -24.445791,
+        38.294781,
+        4.195773
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_28",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        296.4705882,
+        -22.3444824
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.2661802,
+        0.1605685,
+        0.7217229
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_29_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_29",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -24.083751,
+        38.091555,
+        5.325558
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_29",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        307.0588235,
+        -26.931118
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.3406411,
+        1.0487252,
+        0.6273217
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_30_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_30",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -23.604219,
+        39.377646,
+        6.324423
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.8,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.8,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_30",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        317.6470588,
+        -27.8805569
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.4035019,
+        1.6227198,
+        0.5115578
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_31_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_31",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -23.023527,
+        41.767785,
+        7.158351000000001
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.6,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.6,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_31",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        328.2352941,
+        -25.0645722
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.452622,
+        1.7106031,
+        0.3783734
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_32_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_32",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.361448,
+        44.545968,
+        7.798947
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.4,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.4,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_32",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        338.8235294,
+        -18.863478
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.4863285,
+        1.2860484,
+        0.232304
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6583333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "joint_33_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "joint_33",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -21.640527000000002,
+        46.879944,
+        8.224392
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.2,
+          "color": "#fffafa",
+          "t": 0
+        },
+        {
+          "a": 0.2,
+          "color": "#fffafa",
+          "t": 1
+        }
+      ],
+      "id": "joint_33",
+      "lifetime": 0.050100000000000006,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/sprite_ink_jester_joint.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/royal_felt.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        349.4117647,
+        -10.1147667
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.122,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.5034737,
+        0.4762376,
+        0.0783237
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fan_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fan_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        36.6,
+        2.79,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#8223cd",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "gravity": 13.7874751,
+      "id": "fan_0",
+      "lifetime": 0.5343,
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.093,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.056,
+        "type": "sphere"
+      },
+      "size": 0.062,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -2.2875,
+        4.8209307,
+        0.313125
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.010183333333333332
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fan_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fan_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        28.037226,
+        2.79,
+        23.526027
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#8223cd",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "gravity": 18.2992302,
+      "id": "fan_1",
+      "lifetime": 0.5343,
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.093,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.056,
+        "type": "sphere"
+      },
+      "size": 0.062,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.7523266,
+        6.0616633,
+        -1.1572517
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.020366666666666665
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fan_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fan_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.355524,
+        2.79,
+        36.043965
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#8223cd",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "gravity": 22.8109852,
+      "id": "fan_2",
+      "lifetime": 0.5343,
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.093,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.056,
+        "type": "sphere"
+      },
+      "size": 0.062,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.3972202,
+        7.3023959,
+        -1.9396228
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.030549999999999997
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fan_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fan_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.3,
+        2.79,
+        31.69653
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#8223cd",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "gravity": 13.7874751,
+      "id": "fan_3",
+      "lifetime": 0.5343,
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.093,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.056,
+        "type": "sphere"
+      },
+      "size": 0.062,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.14375,
+        4.8209307,
+        -1.6679081
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.04073333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fan_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fan_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -34.39275,
+        2.79,
+        12.517938
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#8223cd",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "gravity": 18.2992302,
+      "id": "fan_4",
+      "lifetime": 0.5343,
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.093,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.056,
+        "type": "sphere"
+      },
+      "size": 0.062,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.1495469,
+        6.0616633,
+        -0.4692461
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.050916666666666666
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fan_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fan_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -34.39275,
+        2.79,
+        -12.517938
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#8223cd",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "gravity": 22.8109852,
+      "id": "fan_5",
+      "lifetime": 0.5343,
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.093,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.056,
+        "type": "sphere"
+      },
+      "size": 0.062,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        2.1495469,
+        7.3023959,
+        1.0954961
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.061099999999999995
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fan_6_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fan_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.3,
+        2.79,
+        -31.69653
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#8223cd",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "gravity": 13.7874751,
+      "id": "fan_6",
+      "lifetime": 0.5343,
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.093,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.056,
+        "type": "sphere"
+      },
+      "size": 0.062,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.14375,
+        4.8209307,
+        2.2941581
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.07128333333333332
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fan_7_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fan_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.355524,
+        2.79,
+        -36.043965
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#8223cd",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "gravity": 18.2992302,
+      "id": "fan_7",
+      "lifetime": 0.5343,
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.093,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.056,
+        "type": "sphere"
+      },
+      "size": 0.062,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -0.3972202,
+        6.0616633,
+        2.5658728
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.08146666666666666
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fan_8_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fan_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        28.037226,
+        2.79,
+        -23.526027
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fbcbfb",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#8223cd",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#8223cd",
+          "t": 1
+        }
+      ],
+      "gravity": 22.8109852,
+      "id": "fan_8",
+      "lifetime": 0.5343,
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.44,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.093,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.056,
+        "type": "sphere"
+      },
+      "size": 0.062,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.7523266,
+        7.3023959,
+        1.7835017
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "summon/ink_jester",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.65,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 2.389,
+      "name": "release",
+      "start": 0.65
+    },
+    {
+      "end": 2.81,
+      "name": "dissipation",
+      "start": 2.389
+    }
+  ],
+  "seed": 1025,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "summon"
+  }
+}

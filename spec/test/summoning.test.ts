@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   stage,
+  familiars,
   crossings,
   traces,
   honors,
@@ -36,6 +37,7 @@ import { fade } from '../src/layers';
 import { carried } from '../src/bands';
 
 const sources = [
+  [familiars, 'familiars'],
   [crossings, 'crossings'],
   [traces, 'traces'],
   [honors, 'honors'],

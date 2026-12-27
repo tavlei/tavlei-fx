@@ -24,7 +24,7 @@ import { haze, thread } from './channel';
 import { cycling, dustRoll } from './momentum';
 import { shimmer } from './remedies';
 
-const arrivalSize = (u: number) => Math.min(1, 0.119 + u * 7.76);
+export const arrivalSize = (u: number) => Math.min(1, 0.119 + u * 7.76);
 type Model = Parameters<typeof stage>[1];
 type Pose = { p: Vec3; rot?: Vec3; size?: number };
 type Settings = { at?: number; fade?: number; count?: number; order?: number; gain?: number; shade?: string };

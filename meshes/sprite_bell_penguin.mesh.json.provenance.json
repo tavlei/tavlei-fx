@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_bell_penguin.mesh.json",
+  "kind": "A penguin swings a small bell on a ribbon as it bobs on its feet.",
+  "triangles": 1208,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

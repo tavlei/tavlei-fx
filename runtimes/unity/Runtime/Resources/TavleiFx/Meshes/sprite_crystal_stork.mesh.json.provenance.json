@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_crystal_stork.mesh.json",
+  "kind": "A long-billed bird turns to inspect a glinting drop caught in its beak.",
+  "triangles": 730,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

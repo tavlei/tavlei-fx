@@ -3,7 +3,34 @@ import { Scene } from 'three';
 import { readFileSync } from 'node:fs';
 import type { Fxir } from '@tavlei-fx/spec';
 import { playFx } from '../src/effect';
+const moving = [
+  'lantern_mouse',
+  'snow_pup',
+  'red_squirrel',
+  'hat_ferret',
+  'harvest_duck',
+  'lotus_carp',
+  'reef_crab',
+  'tidal_ray',
+  'bell_penguin',
+  'bubble_seal',
+  'nut_courier',
+  'brass_mole',
+  'porcelain_cat',
+  'sky_tadpole',
+  'ink_jester',
+  'river_beaver',
+  'dune_fennec',
+  'copper_lamb',
+  'fan_peacock',
+  'crystal_stork',
+  'bud_dragon',
+  'clock_hermit',
+  'candle_wisp',
+  'ink_octopus',
+];
 const names = [
+  ...moving,
   'copper_drake',
   'cloud_gryphon',
   'silk_moth',
@@ -44,7 +71,8 @@ for (const name of names)
     const systems = (guest as unknown as { systems: { particleNum: number }[] }).systems;
     new Scene().add(guest.object);
     const expected = joint.length / 34;
-    expect([1, 3]).toContain(expected);
+    if (moving.includes(name)) expect(expected).toBe(2);
+    else expect([1, 3]).toContain(expected);
     try {
       const counts: number[] = [];
       for (let f = 0; f < fx.duration * 60; f++) {

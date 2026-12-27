@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_lantern_mouse.mesh.json",
+  "kind": "A round-eared explorer carries a dangling square lantern by its hook.",
+  "triangles": 1758,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

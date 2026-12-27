@@ -1556,8 +1556,32 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [decal, ring, core, smoke, sparks, light]
-    variants: [rise, drop, totem, elemental_form, swarm, turret, familiar, clone, weapon, snowy_owl, moon_bat, snow_hare, dawn_stag, meteor_ram, frost_hound, sun_lion, masked_scout, jade_turtle, pearl_koi, reef_horse, bumblebee, forest_hedgehog, copper_drake, cloud_gryphon, silk_moth, night_wyvern, ember_phoenix, orchid_fairy, mountain_lynx, miner_badger, forest_boar, bamboo_bear, stag_beetle, garden_snail, alpine_ibex, river_otter, frill_lizard, tusk_walrus, orca_calf, reef_axolotl, pond_king, lamp_jelly, stone_sentinel, brass_watcher, pumpkin_spirit, acorn_scout]
+    variants: [rise, drop, totem, elemental_form, swarm, turret, familiar, clone, weapon, snowy_owl, moon_bat, snow_hare, dawn_stag, meteor_ram, frost_hound, sun_lion, masked_scout, jade_turtle, pearl_koi, reef_horse, bumblebee, forest_hedgehog, copper_drake, cloud_gryphon, silk_moth, night_wyvern, ember_phoenix, orchid_fairy, mountain_lynx, miner_badger, forest_boar, bamboo_bear, stag_beetle, garden_snail, alpine_ibex, river_otter, frill_lizard, tusk_walrus, orca_calf, reef_axolotl, pond_king, lamp_jelly, stone_sentinel, brass_watcher, pumpkin_spirit, acorn_scout, lantern_mouse, snow_pup, red_squirrel, hat_ferret, harvest_duck, lotus_carp, reef_crab, tidal_ray, bell_penguin, bubble_seal, nut_courier, brass_mole, porcelain_cat, sky_tadpole, ink_jester, river_beaver, dune_fennec, copper_lamb, fan_peacock, crystal_stork, bud_dragon, clock_hermit, candle_wisp, ink_octopus]
     variant_specs:
+      ink_octopus: [realistic, void, damage]
+      candle_wisp: [realistic, arcane, damage]
+      clock_hermit: [realistic, earth, damage]
+      bud_dragon: [realistic, nature, damage]
+      crystal_stork: [realistic, ice, damage]
+      fan_peacock: [realistic, water, damage]
+      copper_lamb: [realistic, earth, damage]
+      dune_fennec: [realistic, fire, damage]
+      river_beaver: [realistic, earth, damage]
+      ink_jester: [realistic, arcane, damage]
+      sky_tadpole: [realistic, water, damage]
+      porcelain_cat: [realistic, ice, damage]
+      brass_mole: [realistic, earth, damage]
+      nut_courier: [realistic, nature, damage]
+      bubble_seal: [realistic, earth, damage]
+      bell_penguin: [realistic, ice, damage]
+      tidal_ray: [realistic, ice, damage]
+      reef_crab: [realistic, fire, damage]
+      lotus_carp: [realistic, water, damage]
+      harvest_duck: [realistic, earth, damage]
+      hat_ferret: [realistic, arcane, damage]
+      red_squirrel: [realistic, fire, damage]
+      snow_pup: [realistic, ice, damage]
+      lantern_mouse: [realistic, earth, damage]
       acorn_scout: [realistic, nature, damage]
       pumpkin_spirit: [realistic, fire, damage]
       brass_watcher: [realistic, tech, damage]
@@ -1596,6 +1620,30 @@ values:
       moon_bat: [realistic, dark, damage]
       snowy_owl: [realistic, ice, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      ink_octopus: "A hovering octopus unfurls a curved brush under its spotted mantle."
+      candle_wisp: "A hovering wax spirit protects a swaying lemon-yellow flame in a dark cup."
+      clock_hermit: "A little hermit carries a round brass clock with a fast minute hand."
+      bud_dragon: "A sleepy dragon opens a flower with its breath, bobbing under a wreath of leaves."
+      crystal_stork: "A long-billed bird turns to inspect a glinting drop caught in its beak."
+      fan_peacock: "An enamel peacock presents a sweeping fan with seven jewel-tipped feathers."
+      copper_lamb: "A woolly lamb nods between a pair of curled copper horns."
+      dune_fennec: "A sand fox makes one high leap and flicks a long black-tipped tail."
+      river_beaver: "A river builder balancing a log swings its broad flat tail."
+      ink_jester: "A painted jester floats over a three-pointed collar while juggling a tiny sun."
+      sky_tadpole: "A tadpole flies under a seed pod rotor with three spinning leaves."
+      porcelain_cat: "A little porcelain cat waves one raised paw beside a silver collar."
+      brass_mole: "A mining mole turns the diamond bit on a compact brass drill."
+      nut_courier: "A messenger sprout rides a spinning walnut wheel with a green hood and canvas sack."
+      bubble_seal: "A seal balances a two-tone ball on its whiskered nose."
+      bell_penguin: "A penguin swings a small bell on a ribbon as it bobs on its feet."
+      tidal_ray: "A blue manta follows a tide trail, wagging its long barbed tail."
+      reef_crab: "A pearl crab scuttles out with one oversized pincer opening and closing."
+      lotus_carp: "A rounded pond spirit blows bubbles under a folded lotus umbrella."
+      harvest_duck: "A duckling carries a nodding head of barley in its beak."
+      hat_ferret: "A stage ferret tips a purple top hat with a gold ribbon."
+      red_squirrel: "A squirrel lifts a striped brush behind a polished acorn."
+      snow_pup: "A soft-eared snow pup bounds into view and cocks its head."
+      lantern_mouse: "A round-eared explorer carries a dangling square lantern by its hook."
       acorn_scout: "An acorn scout with a leaf-shaped shield and bark helmet."
       pumpkin_spirit: "A walking jack-o-lantern with a tall leaf cap and branch arms."
       brass_watcher: "A floating brass automaton with a large iris and four hinged stabilizers."

@@ -4054,3 +4054,147 @@ aliases:
     variant: cast/tesseract
     element: tech
     unverified: true
+  - terms:
+      en: ["lantern mouse"]
+      ru: ["мышонок с фонариком"]
+    variant: summon/lantern_mouse
+    element: earth
+    unverified: true
+  - terms:
+      en: ["snow pup"]
+      ru: ["снежный щенок"]
+    variant: summon/snow_pup
+    element: ice
+    unverified: true
+  - terms:
+      en: ["red squirrel"]
+      ru: ["огненная белка"]
+    variant: summon/red_squirrel
+    element: fire
+    unverified: true
+  - terms:
+      en: ["hat ferret"]
+      ru: ["хорёк в цилиндре"]
+    variant: summon/hat_ferret
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["harvest duck"]
+      ru: ["утёнок с колоском"]
+    variant: summon/harvest_duck
+    element: earth
+    unverified: true
+  - terms:
+      en: ["lotus carp"]
+      ru: ["карп лотоса"]
+    variant: summon/lotus_carp
+    element: water
+    unverified: true
+  - terms:
+      en: ["reef crab"]
+      ru: ["краб с жемчужиной"]
+    variant: summon/reef_crab
+    element: fire
+    unverified: true
+  - terms:
+      en: ["tidal ray"]
+      ru: ["морской скат"]
+    variant: summon/tidal_ray
+    element: ice
+    unverified: true
+  - terms:
+      en: ["bell penguin"]
+      ru: ["пингвин со звонком"]
+    variant: summon/bell_penguin
+    element: ice
+    unverified: true
+  - terms:
+      en: ["bubble seal"]
+      ru: ["тюлень с мячиком"]
+    variant: summon/bubble_seal
+    element: earth
+    unverified: true
+  - terms:
+      en: ["nut courier"]
+      ru: ["ореховый курьер"]
+    variant: summon/nut_courier
+    element: nature
+    unverified: true
+  - terms:
+      en: ["brass mole"]
+      ru: ["медный крот"]
+    variant: summon/brass_mole
+    element: earth
+    unverified: true
+  - terms:
+      en: ["porcelain cat"]
+      ru: ["фарфоровый кот"]
+    variant: summon/porcelain_cat
+    element: ice
+    unverified: true
+  - terms:
+      en: ["sky tadpole"]
+      ru: ["головастик-вертолёт"]
+    variant: summon/sky_tadpole
+    element: water
+    unverified: true
+  - terms:
+      en: ["ink jester"]
+      ru: ["чернильный шут"]
+    variant: summon/ink_jester
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["river beaver"]
+      ru: ["речной бобр"]
+    variant: summon/river_beaver
+    element: earth
+    unverified: true
+  - terms:
+      en: ["dune fennec"]
+      ru: ["пустынный фенек"]
+    variant: summon/dune_fennec
+    element: fire
+    unverified: true
+  - terms:
+      en: ["copper lamb"]
+      ru: ["медный ягнёнок"]
+    variant: summon/copper_lamb
+    element: earth
+    unverified: true
+  - terms:
+      en: ["fan peacock"]
+      ru: ["павлин с веером"]
+    variant: summon/fan_peacock
+    element: water
+    unverified: true
+  - terms:
+      en: ["crystal stork"]
+      ru: ["хрустальный аист"]
+    variant: summon/crystal_stork
+    element: ice
+    unverified: true
+  - terms:
+      en: ["bud dragon"]
+      ru: ["росток-дракон"]
+    variant: summon/bud_dragon
+    element: nature
+    unverified: true
+  - terms:
+      en: ["clock hermit"]
+      ru: ["отшельник с часами"]
+    variant: summon/clock_hermit
+    element: earth
+    unverified: true
+  - terms:
+      en: ["candle wisp"]
+      ru: ["свечной дух"]
+    variant: summon/candle_wisp
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["ink octopus"]
+      ru: ["чернильный осьминог"]
+    variant: summon/ink_octopus
+    element: void
+    unverified: true

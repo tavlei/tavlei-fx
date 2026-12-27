@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_candle_wisp_joint.mesh.json",
+  "kind": "Pivoted detail for the candle wisp",
+  "triangles": 170,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_snow_pup.mesh.json",
+  "kind": "A soft-eared snow pup bounds into view and cocks its head.",
+  "triangles": 758,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
