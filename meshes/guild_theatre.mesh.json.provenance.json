@@ -1,0 +1,12 @@
+{
+  "asset": "guild_theatre.mesh.json",
+  "kind": "A travelling theatre stage with striped canopy, lintel lights and a curtained booth",
+  "triangles": 1520,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1576,3 +1576,147 @@ aliases:
     variant: world_ui/map_pin
     element: nature
     unverified: true
+  - terms:
+      en: ["bank vault"]
+      ru: ["банковский сейф"]
+    variant: environment_loop/bank_vault
+    element: tech
+    unverified: true
+  - terms:
+      en: ["pottery"]
+      ru: ["гончарная мастерская"]
+    variant: environment_loop/pottery
+    element: fire
+    unverified: true
+  - terms:
+      en: ["apothecary"]
+      ru: ["аптекарская лавка"]
+    variant: environment_loop/apothecary
+    element: nature
+    unverified: true
+  - terms:
+      en: ["bee farm"]
+      ru: ["пасека"]
+    variant: environment_loop/bee_farm
+    element: nature
+    unverified: true
+  - terms:
+      en: ["puppet stage"]
+      ru: ["кукольный театр"]
+    variant: environment_loop/puppet_stage
+    element: physical
+    unverified: true
+  - terms:
+      en: ["sorting office"]
+      ru: ["сортировка писем"]
+    variant: environment_loop/sorting_office
+    element: wind
+    unverified: true
+  - terms:
+      en: ["stable"]
+      ru: ["конюшня"]
+    variant: environment_loop/stable
+    element: nature
+    unverified: true
+  - terms:
+      en: ["weather vane"]
+      ru: ["флюгер на ратуше"]
+    variant: environment_loop/weather_vane
+    element: wind
+    unverified: true
+  - terms:
+      en: ["weavers loom"]
+      ru: ["ткацкая лавка"]
+    variant: environment_loop/weavers_loom
+    element: physical
+    unverified: true
+  - terms:
+      en: ["apple press"]
+      ru: ["яблочный пресс"]
+    variant: environment_loop/apple_press
+    element: nature
+    unverified: true
+  - terms:
+      en: ["fish market"]
+      ru: ["рыбная лавка"]
+    variant: environment_loop/fish_market
+    element: water
+    unverified: true
+  - terms:
+      en: ["hot spring"]
+      ru: ["горячий источник"]
+    variant: environment_loop/hot_spring
+    element: water
+    unverified: true
+  - terms:
+      en: ["moon library"]
+      ru: ["лунная библиотека"]
+    variant: environment_loop/moon_library
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["watch lantern"]
+      ru: ["дозорная башня"]
+    variant: environment_loop/watch_lantern
+    element: fire
+    unverified: true
+  - terms:
+      en: ["flower stall"]
+      ru: ["лавка цветов"]
+    variant: environment_loop/flower_stall
+    element: nature
+    unverified: true
+  - terms:
+      en: ["brewery"]
+      ru: ["пивоварня"]
+    variant: environment_loop/brewery
+    element: water
+    unverified: true
+  - terms:
+      en: ["tollgate"]
+      ru: ["застава со шлагбаумом"]
+    variant: environment_loop/tollgate
+    element: physical
+    unverified: true
+  - terms:
+      en: ["tailor"]
+      ru: ["лавка портного"]
+    variant: environment_loop/tailor
+    element: physical
+    unverified: true
+  - terms:
+      en: ["roadside inn"]
+      ru: ["придорожная таверна"]
+    variant: environment_loop/roadside_inn
+    element: fire
+    unverified: true
+  - terms:
+      en: ["sun temple"]
+      ru: ["храм солнца"]
+    variant: environment_loop/sun_temple
+    element: holy
+    unverified: true
+  - terms:
+      en: ["stamping press"]
+      ru: ["штамповочный пресс"]
+    variant: environment_loop/stamping_press
+    element: tech
+    unverified: true
+  - terms:
+      en: ["star market"]
+      ru: ["звёздная лавка"]
+    variant: environment_loop/star_market
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["plant nursery"]
+      ru: ["питомник растений"]
+    variant: environment_loop/plant_nursery
+    element: water
+    unverified: true
+  - terms:
+      en: ["snow station"]
+      ru: ["снежный метеопост"]
+    variant: environment_loop/snow_station
+    element: ice
+    unverified: true

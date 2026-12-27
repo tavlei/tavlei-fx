@@ -1,0 +1,12 @@
+{
+  "asset": "guild_wind_dial.mesh.json",
+  "kind": "A steep roofed town hall with a high vane spindle and double doors",
+  "triangles": 696,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

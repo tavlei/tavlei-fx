@@ -1,0 +1,12 @@
+{
+  "asset": "guild_mortar_sign.mesh.json",
+  "kind": "A circular pharmacy sign, brass chain and glowing flask",
+  "triangles": 192,
+  "generator": {
+    "script": "tools/meshes/guilds.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

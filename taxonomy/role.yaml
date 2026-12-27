@@ -1485,8 +1485,32 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane, bank_vault, pottery, apothecary, bee_farm, puppet_stage, sorting_office, stable, weather_vane, weavers_loom, apple_press, fish_market, hot_spring, moon_library, watch_lantern, flower_stall, brewery, tollgate, tailor, roadside_inn, sun_temple, stamping_press, star_market, plant_nursery, snow_station]
     variant_specs:
+      snow_station: [realistic, ice, idle]
+      plant_nursery: [realistic, water, idle]
+      star_market: [realistic, arcane, idle]
+      stamping_press: [realistic, tech, idle]
+      sun_temple: [realistic, holy, idle]
+      roadside_inn: [realistic, fire, idle]
+      tailor: [realistic, physical, idle]
+      tollgate: [realistic, physical, idle]
+      brewery: [realistic, water, idle]
+      flower_stall: [realistic, nature, idle]
+      watch_lantern: [realistic, fire, idle]
+      moon_library: [realistic, arcane, idle]
+      hot_spring: [realistic, water, idle]
+      fish_market: [realistic, water, idle]
+      apple_press: [realistic, nature, idle]
+      weavers_loom: [realistic, physical, idle]
+      weather_vane: [realistic, wind, idle]
+      stable: [realistic, nature, idle]
+      sorting_office: [realistic, wind, idle]
+      puppet_stage: [realistic, physical, idle]
+      bee_farm: [realistic, nature, idle]
+      apothecary: [realistic, nature, idle]
+      pottery: [realistic, fire, idle]
+      bank_vault: [realistic, tech, idle]
       mail_plane: [realistic, wind, idle]
       night_bazaar: [realistic, fire, idle]
       ferry_crossing: [realistic, water, idle]
@@ -1524,6 +1548,30 @@ values:
       watermill: [realistic, water, idle]
       windmill: [realistic, wind, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      snow_station: "An avalanche lookout on a rocky ledge with a cross-braced radio mast. The wind cups whirl as snow blows down across the sill."
+      plant_nursery: "A tree nursery with terraced beds and an iron sprinkler. A pair of bent nozzles spin above three terraces and scatter arcs of water."
+      star_market: "A night market astronomer dome opened to reveal a rotating miniature constellation. Five bright satellites wheel around a cobalt planet."
+      stamping_press: "A steel stamping machine under a gantry with two exhaust stacks. A heavy spring-loaded ram drops twice. Each strike ejects hot metal chips."
+      sun_temple: "A stepped sun temple with twin obelisks and a rotating reliquary. Sun rays turn around an empty centre as motes rise above the stone steps."
+      roadside_inn: "A warm roadside inn with an open chimney, balcony and lantern by the door. A frothy tankard sign sways by the balcony."
+      tailor: "A tailor shop with an arched shopfront and a giant spool on the roof. A metal sign in the shape of scissors twists beside the spool of thread."
+      tollgate: "Two toll towers supporting a lit bridge and a pivoting barrier. The red and cream barrier opens and rests briefly at either limit."
+      brewery: "A copper brewery with three fermentation vats and a high vent. A side lever rocks with pressure as clouds of steam leave the column."
+      flower_stall: "A flower cart on two iron wheels under a striped awning. A butterfly banks low above each cluster of flowers."
+      watch_lantern: "A square timber watch with crossed braces and a shaded lamp bracket. A lantern swings on a tall beam. Windows and tassel give off warm light."
+      moon_library: "A high reading room with a round window, balcony and violet spire. A loose folio floats out onto the balcony through a stream of blue sparks."
+      hot_spring: "A tiled bath and terrace under two pagoda roofs with a pivoting bamboo chute. A bamboo chute tips into a steaming bath."
+      fish_market: "A stone fish shed with a sorting pier, drying hooks and a hand winch. Two fresh catches swing from the same cord beneath a winch."
+      apple_press: "A screw press with oak braces, a barrel rack and apples stacked in a crate. A threaded jack travels down into the barrel and lifts out with its handles turning."
+      weavers_loom: "A timber loom with a stepped canopy, coloured warp and two side rolls. A pointed shuttle runs across the warp, slowing at each turn."
+      weather_vane: "A steep roofed town hall with a high vane spindle and double doors. A gilded rooster swivels to the wind, overshoots and settles on its spindle."
+      stable: "A half-timbered stable with an open stall and a hay rack. A pony sniffs the air, leans over the sill and dips its muzzle."
+      sorting_office: "A sorting office with mail slots and roof-mounted pigeon loft. A sealed envelope bobs and banks above its pigeonholes."
+      puppet_stage: "A travelling theatre stage with striped canopy, lintel lights and a curtained booth. A marionette jumps up to bow as the footlights blink."
+      bee_farm: "A beekeeper cabin, stacked skeps and a low garden fence. A bee traces a sideways figure eight above the high and low hives."
+      apothecary: "An apothecary with a vaulted extension, coloured bottles and a hanging bracket. A flask swings over the samples, giving off little motes of green light."
+      pottery: "An open-front studio with shelves of clay pots, a foot wheel and a kiln. A freshly thrown pot spins past the hot kiln while smoke drifts out of the chimney."
+      bank_vault: "A stone bank with three columns, a triangular pediment and a massive safe. A combination wheel turns first clockwise then snaps back as a tumbler catches."
       mail_plane: "A high-wing mail plane bobs on an updraft. Its airscrew spins while two pale streaks peel away astern."
       night_bazaar: "A chain of five lanterns ripples from amber to coral over a quay. Moths follow a figure eight above the fruit crates."
       ferry_crossing: "A covered ferry glides from one quay to the other, leaving short sparkling wakes between the lamp posts."
