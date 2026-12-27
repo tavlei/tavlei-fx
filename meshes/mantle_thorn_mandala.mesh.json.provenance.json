@@ -1,0 +1,12 @@
+{
+  "asset": "mantle_thorn_mandala.mesh.json",
+  "kind": "Two interwoven thorn stems carry alternating hooked leaves and berries.",
+  "triangles": 2170,
+  "generator": {
+    "script": "tools/meshes/regalia.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

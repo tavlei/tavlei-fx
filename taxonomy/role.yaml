@@ -1227,8 +1227,57 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [decal, ring, glow, sparks, fresnel_rim]
-    variants: [power, buff, ring, flame, rage, steam, wings, wisps, halo, sparkle, runes]
+    variants: [power, buff, ring, flame, rage, steam, wings, wisps, halo, sparkle, runes, seraph_fan, gear_halo, charmed_moons, beetle_shell, opal_spearwall, octane_wings, thorn_mandala, clock_hands, coral_antlers, luminous_veil, scarlet_blades, frozen_collar, papercraft_flock, brazen_bells, silver_web, sand_compass, sky_fins, saffron_flower, hanging_lamps, atom_cage, solar_jaws, acorn_chain, snow_spindle, hive_suns]
+    variant_specs:
+      hive_suns: [realistic, holy, defensive]
+      snow_spindle: [realistic, ice, defensive]
+      acorn_chain: [realistic, nature, defensive]
+      solar_jaws: [realistic, lava, defensive]
+      atom_cage: [realistic, tech, defensive]
+      hanging_lamps: [realistic, fire, defensive]
+      saffron_flower: [realistic, nature, defensive]
+      sky_fins: [realistic, water, defensive]
+      sand_compass: [realistic, earth, defensive]
+      silver_web: [realistic, dark, defensive]
+      brazen_bells: [realistic, sound, defensive]
+      papercraft_flock: [realistic, wind, defensive]
+      frozen_collar: [realistic, ice, defensive]
+      scarlet_blades: [realistic, blood, defensive]
+      luminous_veil: [realistic, holy, defensive]
+      coral_antlers: [realistic, water, defensive]
+      clock_hands: [realistic, sound, defensive]
+      thorn_mandala: [realistic, poison, defensive]
+      octane_wings: [realistic, tech, defensive]
+      opal_spearwall: [realistic, crystal, defensive]
+      beetle_shell: [realistic, nature, defensive]
+      charmed_moons: [realistic, arcane, defensive]
+      gear_halo: [realistic, tech, defensive]
+      seraph_fan: [realistic, holy, defensive]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      hive_suns: "Interlocked hexagonal cells catch light in a band behind the caster."
+      snow_spindle: "Six forked ice spears alternate with thin shards along a bright blue spindle."
+      acorn_chain: "An oak wreath sends turquoise leaves and copper acorns around the caster."
+      solar_jaws: "Two rows of jagged sun teeth surround a dense maroon arch."
+      atom_cage: "Three tilted elliptical orbits carry a staggered set of charged particles."
+      hanging_lamps: "Rows of red lanterns trail the tips of two gilded arches."
+      saffron_flower: "Eleven purple outer petals cradle an inner row of copper filaments."
+      sky_fins: "Two blue fins flare above a comb of rippling silver fins."
+      sand_compass: "A compass rose with split points and a set of floating wedges glides across the shoulders."
+      silver_web: "A silver web with violet knots stretches between two dark claws."
+      brazen_bells: "Seven chimes sway along an arch, each with a brass lip and a lapis bead."
+      papercraft_flock: "Four pairs of folded paper birds circle the player in loose formation."
+      frozen_collar: "Stratified ice teeth glint below a silver torque with two high shoulders."
+      scarlet_blades: "Seven scarlet knives travel edge-first around a warm iron ring."
+      luminous_veil: "Rows of hanging teal gems and gold chains trace a curved ceremonial veil."
+      coral_antlers: "Two coral antlers sprout pearls, with an inner pair of polished ruby tines."
+      clock_hands: "A rotating dial with a bent hand and twelve indexed turquoise hour stones."
+      thorn_mandala: "Two interwoven thorn stems carry alternating hooked leaves and berries."
+      octane_wings: "Four thruster nozzles point down and out from a dark crimson exoskeleton."
+      opal_spearwall: "A comb of opal pikes rises behind a pair of turquoise guard plates."
+      beetle_shell: "Six emerald wing cases unfold around a bright carapace with red joints."
+      charmed_moons: "Crescent moons travel with three small chains of stars in an open lantern frame."
+      gear_halo: "Three interleaved sets of spokes travel around a copper toothed halo."
+      seraph_fan: "A fan of gilded flight feathers breathes behind the shoulders."
       rage: "red heat haze rising from the body, pulsing with a faint vein glow"
       steam: "heated body venting thin steam from the shoulders and back"
       wings: "two energy wings unfold on the back and flicker slowly"

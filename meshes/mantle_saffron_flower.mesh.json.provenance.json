@@ -1,0 +1,12 @@
+{
+  "asset": "mantle_saffron_flower.mesh.json",
+  "kind": "Eleven purple outer petals cradle an inner row of copper filaments.",
+  "triangles": 2686,
+  "generator": {
+    "script": "tools/meshes/regalia.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

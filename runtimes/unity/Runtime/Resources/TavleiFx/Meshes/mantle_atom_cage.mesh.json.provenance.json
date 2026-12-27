@@ -1,0 +1,12 @@
+{
+  "asset": "mantle_atom_cage.mesh.json",
+  "kind": "Three tilted elliptical orbits carry a staggered set of charged particles.",
+  "triangles": 2012,
+  "generator": {
+    "script": "tools/meshes/regalia.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

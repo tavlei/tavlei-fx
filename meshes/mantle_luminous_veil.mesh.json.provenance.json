@@ -1,0 +1,12 @@
+{
+  "asset": "mantle_luminous_veil.mesh.json",
+  "kind": "Rows of hanging teal gems and gold chains trace a curved ceremonial veil.",
+  "triangles": 6568,
+  "generator": {
+    "script": "tools/meshes/regalia.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

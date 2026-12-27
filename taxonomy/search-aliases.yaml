@@ -2728,3 +2728,147 @@ aliases:
     variant: nova/toxic_spokes
     element: acid
     unverified: true
+  - terms:
+      en: ["seraph fan"]
+      ru: ["веер серафима"]
+    variant: aura/seraph_fan
+    element: holy
+    unverified: true
+  - terms:
+      en: ["gear halo"]
+      ru: ["шестерёнчатый нимб"]
+    variant: aura/gear_halo
+    element: tech
+    unverified: true
+  - terms:
+      en: ["charmed moons"]
+      ru: ["заколдованные луны"]
+    variant: aura/charmed_moons
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["beetle shell"]
+      ru: ["панцирь скарабея"]
+    variant: aura/beetle_shell
+    element: nature
+    unverified: true
+  - terms:
+      en: ["opal spearwall"]
+      ru: ["опаловые копья"]
+    variant: aura/opal_spearwall
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["octane wings"]
+      ru: ["турбинные крылья"]
+    variant: aura/octane_wings
+    element: tech
+    unverified: true
+  - terms:
+      en: ["thorn mandala"]
+      ru: ["венок из терний"]
+    variant: aura/thorn_mandala
+    element: poison
+    unverified: true
+  - terms:
+      en: ["clock hands"]
+      ru: ["стрелки времени"]
+    variant: aura/clock_hands
+    element: sound
+    unverified: true
+  - terms:
+      en: ["coral antlers"]
+      ru: ["коралловые рога"]
+    variant: aura/coral_antlers
+    element: water
+    unverified: true
+  - terms:
+      en: ["luminous veil"]
+      ru: ["световая вуаль"]
+    variant: aura/luminous_veil
+    element: holy
+    unverified: true
+  - terms:
+      en: ["scarlet blades"]
+      ru: ["алые клинки"]
+    variant: aura/scarlet_blades
+    element: blood
+    unverified: true
+  - terms:
+      en: ["frozen collar"]
+      ru: ["морозное ожерелье"]
+    variant: aura/frozen_collar
+    element: ice
+    unverified: true
+  - terms:
+      en: ["papercraft flock"]
+      ru: ["стая бумажных птиц"]
+    variant: aura/papercraft_flock
+    element: wind
+    unverified: true
+  - terms:
+      en: ["brazen bells"]
+      ru: ["медные бубенцы"]
+    variant: aura/brazen_bells
+    element: sound
+    unverified: true
+  - terms:
+      en: ["silver web"]
+      ru: ["серебряная паутина"]
+    variant: aura/silver_web
+    element: dark
+    unverified: true
+  - terms:
+      en: ["sand compass"]
+      ru: ["компас песков"]
+    variant: aura/sand_compass
+    element: earth
+    unverified: true
+  - terms:
+      en: ["sky fins"]
+      ru: ["небесные плавники"]
+    variant: aura/sky_fins
+    element: water
+    unverified: true
+  - terms:
+      en: ["saffron flower"]
+      ru: ["цветок шафрана"]
+    variant: aura/saffron_flower
+    element: nature
+    unverified: true
+  - terms:
+      en: ["hanging lamps"]
+      ru: ["гирлянда фонарей"]
+    variant: aura/hanging_lamps
+    element: fire
+    unverified: true
+  - terms:
+      en: ["atom cage"]
+      ru: ["атомная клетка"]
+    variant: aura/atom_cage
+    element: tech
+    unverified: true
+  - terms:
+      en: ["solar jaws"]
+      ru: ["солнечные челюсти"]
+    variant: aura/solar_jaws
+    element: lava
+    unverified: true
+  - terms:
+      en: ["acorn chain"]
+      ru: ["ожерелье из желудей"]
+    variant: aura/acorn_chain
+    element: nature
+    unverified: true
+  - terms:
+      en: ["snow spindle"]
+      ru: ["снежное веретено"]
+    variant: aura/snow_spindle
+    element: ice
+    unverified: true
+  - terms:
+      en: ["hive suns"]
+      ru: ["медовые соты"]
+    variant: aura/hive_suns
+    element: holy
+    unverified: true
