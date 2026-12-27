@@ -190,3 +190,87 @@ aliases:
     variant: environment_loop/wishing_well
     element: holy
     unverified: true
+  - terms:
+      en: ["gold willow"]
+      ru: ["золотая ива"]
+    variant: celebration/gold_willow
+    element: fire
+    unverified: true
+  - terms:
+      en: ["peony shell"]
+      ru: ["пион в небе"]
+    variant: celebration/peony_shell
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["heart shell"]
+      ru: ["сердце из огней"]
+    variant: celebration/heart_shell
+    element: fire
+    unverified: true
+  - terms:
+      en: ["ringed planet"]
+      ru: ["планета с кольцами"]
+    variant: celebration/ringed_planet
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["silver palm"]
+      ru: ["серебряная пальма"]
+    variant: celebration/silver_palm
+    element: ice
+    unverified: true
+  - terms:
+      en: ["crossette"]
+      ru: ["крестовые огни"]
+    variant: celebration/crossette
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["roman candles"]
+      ru: ["римские свечи"]
+    variant: celebration/roman_candles
+    element: fire
+    unverified: true
+  - terms:
+      en: ["peacock fan"]
+      ru: ["огненный павлин"]
+    variant: celebration/peacock_fan
+    element: nature
+    unverified: true
+  - terms:
+      en: ["whistling bees"]
+      ru: ["рой огненных пчёл"]
+    variant: celebration/whistling_bees
+    element: fire
+    unverified: true
+  - terms:
+      en: ["lucky cat"]
+      ru: ["салют в форме кота"]
+    variant: celebration/lucky_cat
+    element: holy
+    unverified: true
+  - terms:
+      en: ["lotus firework"]
+      ru: ["салют лотос"]
+    variant: celebration/lotus_firework
+    element: nature
+    unverified: true
+  - terms:
+      en: ["meteor curtain"]
+      ru: ["звёздный занавес"]
+    variant: celebration/meteor_curtain
+    element: ice
+    unverified: true
+  - terms:
+      en: ["sun wheel"]
+      ru: ["солнечное колесо"]
+    variant: celebration/sun_wheel
+    element: fire
+    unverified: true
+  - terms:
+      en: ["triple finale"]
+      ru: ["тройной финал"]
+    variant: celebration/triple_finale
+    element: arcane
+    unverified: true

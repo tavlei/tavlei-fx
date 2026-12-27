@@ -1007,8 +1007,37 @@ values:
     lifecycle: one_shot
     phases: [travel, impact, dissipation]
     anatomy: [sparks, trail, flash, smoke]
-    variants: [fireworks, confetti, streamers, sparkler, balloons, star_burst, coin_shower]
+    variants: [fireworks, confetti, streamers, sparkler, balloons, star_burst, coin_shower, gold_willow, peony_shell, heart_shell, ringed_planet, silver_palm, crossette, roman_candles, peacock_fan, whistling_bees, lucky_cat, lotus_firework, meteor_curtain, sun_wheel, triple_finale]
+    variant_specs:
+      triple_finale: [realistic, arcane, damage]
+      sun_wheel: [realistic, fire, damage]
+      meteor_curtain: [realistic, ice, damage]
+      lotus_firework: [realistic, nature, damage]
+      lucky_cat: [realistic, holy, damage]
+      whistling_bees: [realistic, fire, damage]
+      peacock_fan: [realistic, nature, damage]
+      roman_candles: [realistic, fire, damage]
+      crossette: [realistic, lightning, damage]
+      silver_palm: [realistic, ice, damage]
+      ringed_planet: [realistic, crystal, damage]
+      heart_shell: [realistic, fire, damage]
+      peony_shell: [realistic, arcane, damage]
+      gold_willow: [realistic, fire, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      triple_finale: "A gold shell climbs above two crossing comets. Rose and teal bursts frame a white final peony with falling silver leaves."
+      sun_wheel: "Three moving ignition points chase each other around a golden wheel, throwing showers of copper sparks along the tangents."
+      meteor_curtain: "An icy fuse runs along a suspended line. A curtain of fine blue sparks descends in ripples with bright points at the lower edge."
+      lotus_firework: "Five pairs of coral petals unfold around a spray of amber pollen. A second ring skims across the water below."
+      lucky_cat: "A gold outline follows the pointed ears and whiskers of a cat. The eyes flash turquoise and drift apart into the night."
+      whistling_bees: "A violet mine ejects a swarm of whistling embers. Each one bends into a crooked second flight before a final pinprick."
+      peacock_fan: "A tail of fan-shaped green plumes opens above a blue centre. Two concentric layers finish in gold and turquoise eyes."
+      roman_candles: "A row of five angled tubes fires in sequence. Each rising flare breaks into a different coloured spray with a curling trail."
+      crossette: "Eight violet comets split simultaneously into crisp four-point crosses. Short gold tails descend behind them."
+      silver_palm: "A bright trunk rises in three parallel streaks. Heavy fronds bend outward and a silver curtain falls one leaf at a time."
+      ringed_planet: "A turquoise globe blooms inside two tilted rings. The near and far arcs separate in depth as the blue centre crumbles."
+      heart_shell: "Two rising comets meet and a curved fan of pink points draws a heart. The tips break into red sparks as the outline falls."
+      peony_shell: "Nested shells of rose, indigo and lemon light expand into a peony. A second ring of white stars breaks inside the first."
+      gold_willow: "A gold shell breaks high overhead. Long drooping trails open into a willow and end in tiny orange stars just above the ground."
       streamers: "curled ribbons shot up from two sides, falling and twisting"
       sparkler: "hand sparkler loop: a spitting core and bright short-lived sparks"
       # launch batch 3 (07.12.2026)
