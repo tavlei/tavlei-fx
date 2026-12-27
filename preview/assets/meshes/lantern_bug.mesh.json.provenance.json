@@ -1,0 +1,12 @@
+{
+  "asset": "lantern_bug.mesh.json",
+  "kind": "Gilt beetle with wing covers and small black feelers",
+  "triangles": 300,
+  "generator": {
+    "script": "tools/meshes/menagerie.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

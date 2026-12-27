@@ -1,0 +1,12 @@
+{
+  "asset": "emberkit.mesh.json",
+  "kind": "Long-eared forest familiar with a white tail tip and a crystal collar",
+  "triangles": 1984,
+  "generator": {
+    "script": "tools/meshes/menagerie.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
