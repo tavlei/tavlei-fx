@@ -10,6 +10,10 @@ Cast a fireball, freeze the ground or open a black hole in three.js or Unity 6 U
 
 [Choose one of eight scenes](https://tavlei.github.io/tavlei-fx/) · [Offline arena](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-Arena.zip) · [Eight Vite starters](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-8-Starters.zip) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
 
+## Embed one effect
+
+Choose an effect and element in the [catalog](https://tavlei.github.io/tavlei-fx/catalog/), then use **Copy embed**. Paste the iframe into an HTML page to give visitors a [live preview](https://tavlei.github.io/tavlei-fx/embed/?fx=projectile%2Forb%2Ftoon&element=ice). They can rotate it, replay the shot or trigger a hit on a status effect. [Embed options](examples/embed) include a transparent background and starting paused.
+
 ## React Three Fiber
 
 [Play Rune Break](https://tavlei.github.io/tavlei-fx/fiber/) or [download its source](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-React.zip). Cast a fireball, an ice blade or a lightning bolt to break nine runes. The [React example](examples/fiber) shows how to play an impact from `onHit`, step the effects in `useFrame` and dispose the runtime on unmount. It bundles eight definitions and one texture. In the extracted folder run `npm install` and `npm run dev`.

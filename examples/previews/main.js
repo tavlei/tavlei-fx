@@ -1,5 +1,6 @@
 // A read-only FXIR viewer. The generated index pins every source link to the
 // revision of the emitting worktree. The URL selects a row, never a file path.
+import { embedTag } from '../embed/links.mjs';
 import { resource, local, mapAssets } from './files.js';
 import { prepareDownload, saveDownload } from './download.js';
 import * as THREE from 'three';
@@ -164,6 +165,7 @@ function select(row, element) {
   el('review').href = 'https://github.com/tavlei/tavlei-fx/pull/' + row.pr;
   el('link').hidden = true;
   el('share').textContent = 'Copy link';
+  el('embed').textContent = 'Copy embed';
   el('loading').hidden = false;
   el('recording').hidden = el('help').hidden = true;
   el('playback').hidden = el('view-controls').hidden = true;
@@ -322,18 +324,39 @@ slider.oninput = () => {
     advance(Number(slider.value));
   }
 };
-el('share').onclick = async () => {
-  const url = shareUrl();
-  try {
-    await navigator.clipboard.writeText(url);
-    if (url === shareUrl()) el('share').textContent = 'Copied';
-  } catch {
-    if (url !== shareUrl()) return;
-    el('link').value = url;
-    el('link').hidden = false;
-    el('link').select();
-  }
-};
+for (const [id, value] of [
+  ['share', shareUrl],
+  [
+    'embed',
+    () =>
+      embedTag(active.slug, chosen, {
+        review: true,
+        light: el('day').getAttribute('aria-pressed') === 'true',
+      }),
+  ],
+]) {
+  const button = el(id),
+    label = button.textContent;
+  let restore;
+  button.onclick = async () => {
+    const text = value();
+    el('link').hidden = true;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (text !== value()) return;
+      button.textContent = 'Copied';
+      clearTimeout(restore);
+      restore = setTimeout(() => {
+        button.textContent = label;
+      }, 1750);
+    } catch {
+      if (text !== value()) return;
+      el('link').value = text;
+      el('link').hidden = false;
+      el('link').select();
+    }
+  };
+}
 window.addEventListener('keydown', (e) => {
   if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,select,button,a'))
     return;
@@ -400,7 +423,8 @@ async function start() {
     }
   }
   const key = new URL(location.href).searchParams.get('fx');
-  const row = list.find((r) => r.slug === key) ?? list.find((r) => r.slug === 'portal/snow_globe/toon') ?? list[0];
+  const row =
+    list.find((r) => r.slug === key) ?? list.find((r) => r.slug === 'portal/snow_globe/toon') ?? list[0];
   select(row, key === row.slug ? new URL(location.href).searchParams.get('element') : undefined);
   if (!mobile.matches && key) {
     const card = names.get(row.slug);
