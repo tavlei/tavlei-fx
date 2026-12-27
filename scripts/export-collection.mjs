@@ -22,6 +22,7 @@ function include(path, data, compressed = false) {
   const bytes = typeof data === 'string' ? strToU8(data) : data;
   tree[name + '/' + path] = compressed ? [bytes, { level: 0 }] : bytes;
 }
+let part = 0;
 function resource(path, mime = 'application/octet-stream') {
   if (Object.hasOwn(files, path)) return;
   const bytes = read(path);
@@ -32,7 +33,19 @@ function resource(path, mime = 'application/octet-stream') {
     )
   )
     throw Error('Found a machine-specific reference in ' + path);
-  files[path] = 'data:' + mime + ';base64,' + bytes.toString('base64');
+  const data = 'data:' + mime + ';base64,' + bytes.toString('base64');
+  if (path === 'index.json') {
+    files[path] = data;
+    return;
+  }
+  // Classic scripts are readable from a local file without HTTP. Pack each
+  // payload once and defer its parsing until the player or its ZIP needs it.
+  const slot = part++;
+  files[path] = slot;
+  include(
+    'assets/parts/' + slot + '.js',
+    'globalThis.TavleiCollection[' + JSON.stringify(path) + ']=' + JSON.stringify(data) + ';\n',
+  );
 }
 function json(path) {
   resource(path, 'application/json');
@@ -76,8 +89,8 @@ for (const row of rows) {
   for (const file of ['thumbs/' + s + '.png', 'motion/' + s + '.gif']) include(file, read(file), true);
 }
 // Chrome and WebKit cannot fetch arbitrary file:// URLs. Images can stay
-// ordinary local files. Textures, definitions, licenses and kit files are
-// data URLs so the offline export uses the normal browser fetch path.
+// ordinary local files. This small index maps every other file to its
+// numbered script. The viewer shares repeated loads between selections.
 include('assets/collection.js', 'globalThis.TavleiCollection=' + JSON.stringify(files) + ';\n');
 const js = buildSync({
   entryPoints: ['examples/previews/main.js'],
@@ -114,6 +127,7 @@ include(
     'The gallery works without an internet connection. Keep all the folders next to Open.html.',
     '',
     'Search by name or element. Arrow keys browse and Space pauses playback.',
+    'Keep assets/parts intact. The player reads only the files needed for each selection.',
     'Drag the model to orbit it. Use the timeline to inspect a frame.',
     'Choose an element where available. Click Hit for effects that react to events.',
     'Download ZIP saves one project locally. Extract it and double-click Play.html,',

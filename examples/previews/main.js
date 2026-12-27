@@ -2,7 +2,8 @@
 // revision of the emitting worktree. The URL selects a row, never a file path.
 import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
-import { resource, local, mapAssets } from './files.js';
+import { assetsFor } from '../../scripts/fx-assets.mjs';
+import { resource, local, mapAssets, prepareResource } from './files.js';
 import { prepareDownload, saveDownload } from './download.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -204,9 +205,14 @@ function select(row, element) {
 }
 async function loadRow(row, ticket, signal) {
   try {
-    const response = await fetch(resource('data/' + row.slug + '.json'), { signal });
+    const definition = 'data/' + row.slug + '.json';
+    if (local) await prepareResource(definition);
+    if (selection !== ticket) return;
+    const response = await fetch(resource(definition), { signal });
     if (!response.ok) throw Error('Cannot load ' + row.slug);
     const data = await response.json();
+    if (selection !== ticket) return;
+    if (local) await Promise.all(assetsFor(data).map((path) => prepareResource('assets/' + path)));
     if (selection !== ticket) return;
     await preloadMeshes(data);
     if (selection !== ticket) return;

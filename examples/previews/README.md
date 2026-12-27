@@ -14,6 +14,8 @@ Open a set such as [Wonders](https://tavlei.github.io/tavlei-fx/preview/?set=Won
 
 [Download the 400-study snapshot](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-400-Studies.zip). Extract all files and open `Open.html`. Keep the folders next to it. This snapshot contains 512 element choices. A study with several palettes has a selector next to its description. The player, search and individual project downloads work offline. **Copy link** gives you the hosted version of the selected effect and element.
 
+New archives keep the initial page small. The gallery reads a study and its assets from `assets/parts/` when you select it. Leave this directory next to the rest of the extracted gallery, even if you only plan to use the individual ZIP exports.
+
 ## Save or edit a recording
 
 **Reference GIF** downloads the short render from the review pass with its default palette and camera. To change the color, timing or angle, pick an element and open **Edit in mixer**. The mixer starts with the selected effect, palette and stage. Orbit the camera, then choose **Sprites + GIF** to make a square GIF or a transparent PNG atlas. These exports isolate your effect from the stage.
