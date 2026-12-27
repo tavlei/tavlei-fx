@@ -1,0 +1,12 @@
+{
+  "asset": "gauntlet.mesh.json",
+  "kind": "Detached boulder fist with three jointed knuckles",
+  "triangles": 320,
+  "generator": {
+    "script": "tools/meshes/menagerie.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

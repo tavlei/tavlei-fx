@@ -1,0 +1,12 @@
+{
+  "asset": "wanderer.mesh.json",
+  "kind": "Travelling mage with a swept hood, split mantle and brass clasp",
+  "triangles": 1194,
+  "generator": {
+    "script": "tools/meshes/menagerie.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

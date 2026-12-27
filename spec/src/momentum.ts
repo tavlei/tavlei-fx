@@ -84,7 +84,11 @@ export function dustRoll(
   wind: Vec3,
   diameter: number,
   life: number,
-  opt: Track & { kind?: 'dust_kick' | 'smoke_wisp' | 'smoke_plume'; dye?: Gradient; count?: number } = {},
+  opt: Track & {
+    kind?: 'dust_kick' | 'smoke_wisp' | 'smoke_plume' | 'smoke_billow';
+    dye?: Gradient;
+    count?: number;
+  } = {},
 ): Emitter[] {
   return at(
     pos,

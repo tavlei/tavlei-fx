@@ -1,0 +1,134 @@
+// Summoning, transformation and portal studies. Original miniature meshes
+// share one material strip each. Units are metres, model fronts face +Z.
+import type { Emitter, PhaseName, Gradient, Vec3 } from './fxir';
+import { part, at, sprite, paint, flat, radial, gradient, tau } from './layers';
+import { inscription } from './channel';
+export const coats = {
+  emberkit: 'amber_coat',
+  mole: 'burrow_coat',
+  chick: 'moss_coat',
+  puddle_sprite: 'moss_coat',
+  lantern_bug: 'moss_coat',
+  eggshell: 'moss_coat',
+  eggtop: 'moss_coat',
+  wanderer: 'violet_coat',
+  sentinel: 'cliff_coat',
+  gauntlet: 'cliff_coat',
+  sentry_base: 'cliff_coat',
+  sentry_eye: 'cliff_coat',
+  looking_glass: 'cliff_coat',
+} as const;
+type Form = keyof typeof coats;
+
+export function figure(name: Form, order = 1, intensity = 1.115, coat?: (typeof coats)[Form]): Emitter['render'] {
+  return {
+    ...paint(sprite(coat ?? coats[name]), order, intensity),
+    mode: 'mesh',
+    mesh: { file: 'meshes/' + name + '.mesh.json' },
+    cull: 'back',
+  };
+}
+export function solidify(pigment = '#fff6e9', fadeIn = 0.112, fadeOut = 0.863): Gradient {
+  if (!(fadeIn > 0 && fadeIn < fadeOut && fadeOut < 1)) throw Error('Invalid hold interval');
+  return gradient([0, pigment, 0], [fadeIn, pigment, 1], [fadeOut, pigment, 1], [1, pigment, 0]);
+}
+export const vanishCoat = (pigment = '#fff6e9', start = 0.724): Gradient =>
+  gradient([0, pigment, 1], [start, pigment, 1], [1, pigment, 0]);
+
+type FigureOptions = {
+  phase?: PhaseName;
+  anchor?: Emitter['anchor'];
+  gravity?: number;
+  velocity?: Vec3;
+  spin?: Vec3;
+  gain?: number;
+  hue?: Gradient;
+  order?: number;
+  coat?: (typeof coats)[Form];
+  curve?: Emitter['sizeOverLifetime'];
+  aim?: boolean;
+};
+export function stage(
+  id: string,
+  model: Form,
+  position: Vec3,
+  time: number,
+  life: number,
+  scale: number,
+  options: FigureOptions = {},
+): Emitter[] {
+  return at(
+    position,
+    part({
+      id,
+      phase: options.phase ?? 'anticipation',
+      anchor: options.anchor ?? 'source',
+      aim: options.aim ?? false,
+      lifetime: life,
+      size: scale,
+      rotation3d: options.spin ?? [0, -11, 0],
+      color: options.hue ?? solidify(),
+      ...(options.curve ? { sizeOverLifetime: options.curve } : {}),
+      ...(options.velocity ? { velocity: options.velocity } : {}),
+      ...(options.gravity === undefined ? {} : { gravity: options.gravity }),
+      render: figure(model, options.order, options.gain, options.coat),
+    }),
+    time,
+  );
+}
+export function dais(diameter: number, life: number, tint: Gradient, kind = 'scribe_circle', time = 0): Emitter[] {
+  return [
+    part({
+      id: 'shade',
+      phase: 'anticipation',
+      lifetime: life,
+      size: diameter * 0.839,
+      time,
+      color: vanishCoat('#332635', 0.8),
+      render: flat('soft_circle', -4),
+    }),
+    part({
+      id: 'support',
+      phase: 'anticipation',
+      lifetime: life,
+      size: diameter,
+      time,
+      color: tint,
+      sizeOverLifetime: [
+        [0, 0.167],
+        [0.164, 1],
+        [0.795, 0.937],
+        [1, 0.841],
+      ],
+      render: flat(sprite(kind), -2, 1.368),
+    }),
+  ];
+}
+
+/** Follow a tapered helical path from the outer edge toward the centre. */
+export function vortexTrail(
+  id: string,
+  phase: PhaseName,
+  turn: number,
+  wide: number,
+  finish: number,
+  twist: number,
+  height: number,
+  draw: number,
+  life: number,
+  color: Gradient,
+  opts: { y?: number; width?: number; steps?: number; time?: number; order?: number } = {},
+): Emitter[] {
+  const steps = opts.steps ?? 15;
+  const points = Array.from({ length: steps + 1 }, (_, j) => {
+    const u = j / steps;
+    return radial((turn + twist * u) * tau, wide + (finish - wide) * u, (opts.y ?? 0) + height * u);
+  });
+  return inscription(id, points, opts.width ?? 0.072, draw, life, color, {
+    phase,
+    time: opts.time,
+    order: opts.order,
+    taper: 0.478,
+    texture: sprite('pace_slip'),
+  });
+}

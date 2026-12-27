@@ -1,0 +1,12 @@
+{
+  "asset": "looking_glass.mesh.json",
+  "kind": "Oval standing mirror with a gilded rim and two stone feet",
+  "triangles": 904,
+  "generator": {
+    "script": "tools/meshes/menagerie.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
