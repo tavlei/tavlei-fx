@@ -1,0 +1,279 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { playFx } from '../../runtimes/web/src/effect';
+import { texturesReady } from '../../runtimes/web/src/textures';
+import { preloadMeshes } from '../../runtimes/web/src/modules/mesh';
+import { prepareDownload, saveDownload } from '../../examples/previews/download';
+import { byId as el, address } from './navigation';
+import { callFor, pretty } from './labels.mjs';
+
+const { rows, t } = JSON.parse(el('study').textContent);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const canvas = el('scene'),
+  scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 100);
+const initial = new URL(location.href).searchParams;
+const loading = new Map();
+let renderer, controls, row, element, fx, instance, controller;
+let ready = false,
+  play = false,
+  last = 0,
+  time = 0,
+  stepIndex = 0,
+  dirty = true;
+const missing = new Set();
+THREE.DefaultLoadingManager.onError = (url) => missing.add(url);
+
+function resize() {
+  if (!renderer || canvas.hidden) return;
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = THREE.MathUtils.radToDeg(
+    2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(row.fov / 2)) / Math.min(camera.aspect, 1)),
+  );
+  camera.updateProjectionMatrix();
+  dirty = true;
+}
+
+function cameraHome() {
+  camera.position.set(...row.camera.position);
+  controls.target.set(...row.camera.lookAt);
+  controls.update();
+  dirty = true;
+}
+function playing(value) {
+  play = value;
+  el('play').textContent = value ? t.pause : t.play;
+  last = 0;
+}
+function reset() {
+  instance.reset(row.from, row.to);
+  time = 0;
+  stepIndex = 0;
+  dirty = true;
+}
+function advance(target) {
+  if (target < time) reset();
+  const n = Math.max(1, Math.round(target * 60));
+  while (stepIndex < n && !instance.done) {
+    instance.step(1 / 60);
+    stepIndex++;
+    dirty = true;
+  }
+  time = target;
+  el('clock').value = String(time);
+  el('time').textContent = time.toFixed(2) + ' s';
+}
+function tick(now) {
+  if (ready && !document.hidden) {
+    if (play) {
+      const dt = last ? Math.min((now - last) / 1000, 0.092) : 0;
+      last = now;
+      const next = time + dt * Number(el('rate').value);
+      const loop = fx.phases.find((phase) => phase.name === 'loop');
+      if (loop && next >= loop.end) {
+        advance(loop.end);
+        time = loop.start;
+        stepIndex = Math.round(time * 60);
+        advance(time + next - loop.end);
+      } else if (next > fx.duration) {
+        reset();
+        advance(next - fx.duration);
+      } else if (dt) advance(next);
+    }
+    if (dirty) {
+      renderer.render(scene, camera);
+      dirty = false;
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+function staticView(message) {
+  ready = false;
+  playing(false);
+  el('camera').hidden = el('playback').hidden = canvas.hidden = true;
+  el('poster').hidden = false;
+  el('status').textContent = message;
+  el('status').hidden = false;
+}
+async function select(next, selected) {
+  controller?.abort();
+  controller = new AbortController();
+  const signal = controller.signal;
+  if (instance) {
+    scene.remove(instance.object);
+    instance.dispose();
+    instance = null;
+  }
+  row = next;
+  element = row.elements.includes(selected) ? selected : row.element;
+  el('style').value = row.style;
+  el('element').replaceChildren(...row.elements.map((k) => new Option(pretty(k), k)));
+  el('element').value = element;
+  el('element').disabled = row.elements.length < 2;
+  el('source').href = row.source;
+  el('fxir').href = row.definition;
+  el('snippet').textContent = callFor(row, element);
+  el('duration').textContent = row.duration + ' s';
+  el('phases').textContent = row.phases.join(' → ');
+  el('count').textContent = String(row.count);
+  el('manual').hidden = true;
+  el('origins').replaceChildren(
+    ...row.files.map((file) => {
+      const a = document.createElement('a');
+      a.href = 'assets/' + file + '.provenance.json';
+      a.textContent = file.split('/').at(-1);
+      a.title = t.provenance;
+      return a;
+    }),
+  );
+  el('poster').src = 'thumbs/' + row.slug + '.png';
+  el('zip').disabled = false;
+  el('help').textContent = t.starter;
+  el('hit').hidden = row.lifecycle !== 'compound';
+  el('clock').max = String(row.duration);
+  address({ style: row === rows[0] ? '' : row.style, element: element === row.element ? '' : element });
+  staticView(renderer ? t.playing : t.offline);
+  if (!renderer) return;
+  try {
+    let def = loading.get(row.slug);
+    if (!def) {
+      const response = await fetch('data/' + row.slug + '.json', { signal });
+      if (!response.ok) throw Error('FXIR was unavailable');
+      def = await response.json();
+      if (signal.aborted) return;
+      if (def.id + '/' + def.style !== row.slug) throw Error('Unexpected effect');
+      loading.set(row.slug, def);
+    }
+    await preloadMeshes(def);
+    if (signal.aborted) return;
+    fx = def;
+    instance = playFx(fx, { from: row.from, to: row.to, element, seed: fx.seed });
+    scene.add(instance.object);
+    await texturesReady();
+    if (signal.aborted) return;
+    if (row.files.some((f) => missing.has(new URL('assets/' + f, document.baseURI).href)))
+      throw Error('Missing asset');
+    el('poster').hidden = el('status').hidden = true;
+    el('camera').hidden = el('playback').hidden = canvas.hidden = false;
+    cameraHome();
+    resize();
+    ready = true;
+    time = stepIndex = 0;
+    advance(reduced.matches ? row.frame : 0.02);
+    playing(!reduced.matches);
+  } catch (e) {
+    if (signal.aborted) return;
+    console.warn(e);
+    staticView(t.offline);
+  }
+}
+
+el('style').onchange = () =>
+  select(
+    rows.find((item) => item.style === el('style').value),
+    element,
+  );
+el('element').onchange = () => select(row, el('element').value);
+el('home-view').onclick = cameraHome;
+el('day').onclick = () => {
+  const on = el('stage').classList.toggle('day');
+  el('day').textContent = on ? t.dark : t.light;
+  el('day').setAttribute('aria-pressed', String(on));
+};
+el('clock').oninput = () => {
+  if (ready) {
+    playing(false);
+    advance(Number(el('clock').value));
+  }
+};
+el('play').onclick = () => {
+  if (ready) playing(!play);
+};
+el('restart').onclick = () => {
+  if (ready) {
+    reset();
+    advance(0);
+    playing(true);
+  }
+};
+el('hit').onclick = () => {
+  if (ready) {
+    instance.proc();
+    playing(true);
+  }
+};
+reduced.addEventListener('change', (e) => {
+  if (e.matches) playing(false);
+});
+document.addEventListener('visibilitychange', () => {
+  last = 0;
+});
+el('zip').onclick = async () => {
+  const signal = controller.signal;
+  el('zip').disabled = true;
+  el('help').textContent = t.working;
+  try {
+    const archive = await prepareDownload({ ...row, preferred: element }, signal);
+    if (signal.aborted) return;
+    saveDownload(archive);
+    el('help').textContent = t.zipReady;
+  } catch (e) {
+    if (!signal.aborted) el('help').textContent = t.retry;
+  } finally {
+    if (!signal.aborted) el('zip').disabled = false;
+  }
+};
+for (const [id, get] of [
+  ['copy', () => el('snippet').textContent],
+  ['share', () => location.href],
+]) {
+  const button = el(id),
+    label = button.textContent;
+  let timer;
+  button.onclick = async () => {
+    const value = get();
+    el('manual').hidden = true;
+    try {
+      await navigator.clipboard.writeText(value);
+      clearTimeout(timer);
+      button.textContent = t.copied;
+      timer = setTimeout(() => {
+        button.textContent = label;
+      }, 1700);
+    } catch {
+      const box = el('manual');
+      box.value = value;
+      box.hidden = false;
+      box.focus();
+      box.select();
+    }
+  };
+}
+try {
+  if (canvas.getContext('webgl2', { alpha: true, antialias: true })) {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0, 0);
+    controls = new OrbitControls(camera, canvas);
+    controls.minDistance = 1;
+    controls.maxDistance = 22;
+    controls.addEventListener('change', () => {
+      dirty = true;
+    });
+    new ResizeObserver(resize).observe(el('stage'));
+    requestAnimationFrame(tick);
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      staticView(t.offline);
+    });
+    canvas.addEventListener('webglcontextrestored', () => select(row, element));
+  }
+} catch {
+  renderer = undefined;
+}
+select(rows.find((r) => r.style === initial.get('style')) || rows[0], initial.get('element'));

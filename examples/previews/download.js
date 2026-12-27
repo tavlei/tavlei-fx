@@ -28,7 +28,9 @@ function readme(row, fx) {
   return [
     '# Tavlei FX · ' + fx.id + ' (' + fx.style + ')',
     '',
-    'This effect is a study in review. The art and API may change.',
+    row.pr
+      ? 'This effect is a study in review. The art and API may change.'
+      : 'This effect is included in the Tavlei FX library.',
     '',
     '## Play offline',
     '',
@@ -75,9 +77,9 @@ function readme(row, fx) {
     '',
     '[Original source](' +
       row.source +
-      ') · [Review on GitHub](https://github.com/tavlei/tavlei-fx/pull/' +
-      row.pr +
-      ') · [Tavlei FX](https://github.com/tavlei/tavlei-fx)',
+      ')' +
+      (row.pr ? ' · [Review on GitHub](https://github.com/tavlei/tavlei-fx/pull/' + row.pr + ')' : '') +
+      ' · [Tavlei FX](https://github.com/tavlei/tavlei-fx)',
     '',
     'Tavlei FX is MIT licensed. See LICENSE.txt, the library notices and the provenance records next to each PNG or mesh.',
     '',
@@ -95,7 +97,7 @@ export async function prepareDownload(row, signal) {
   files['effect.json'] = data;
   await Promise.all([
     ...baseFiles.map(async (path) => {
-      files[path] = await file('kit/' + path, signal);
+      files[path] = await file('kit/' + (path === 'index.html' ? 'page.html.txt' : path), signal);
     }),
     ...credits.map(async (path) => {
       files[path] = await file(path, signal);
@@ -111,7 +113,11 @@ export async function prepareDownload(row, signal) {
     paths.map((path) => [path, 'data:' + assetMime(path) + ';base64,' + binary(files['public/assets/' + path])]),
   );
   const bootstrap = '<script type="module" src="./main.js"></script>';
-  const html = strFromU8(files['index.html']);
+  let html = strFromU8(files['index.html']);
+  if (row.preferred && /^[a-z0-9_]+$/.test(row.preferred) && Object.hasOwn(fx.elements, row.preferred)) {
+    html = html.replace('<html lang="en">', '<html lang="en" data-element="' + row.preferred + '">');
+    files['index.html'] = strToU8(html);
+  }
   if (!html.includes(bootstrap)) throw Error('Unexpected starter markup');
   const runtime = strFromU8(files['player.js']).replace(/<\/script/gi, '<\\/script');
   const script =

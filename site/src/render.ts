@@ -27,7 +27,7 @@ export function renderMarkdown(page: Page, cfg: SiteConfig): string {
   return body + '\n';
 }
 
-function jsonLd(page: Page, cfg: SiteConfig): object {
+export function jsonLd(page: Page, cfg: SiteConfig): object {
   const url = cfg.base + page.path;
   const graph: object[] = [];
   if (page.crumbs.length) {
