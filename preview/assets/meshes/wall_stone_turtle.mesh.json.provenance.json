@@ -1,0 +1,12 @@
+{
+  "asset": "wall_stone_turtle.mesh.json",
+  "kind": "A mosaic of seven fitted plates locks together in a tortoise shell.",
+  "triangles": 1860,
+  "generator": {
+    "script": "tools/meshes/bastions.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
