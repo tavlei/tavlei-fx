@@ -74,6 +74,11 @@ export async function main(argv: string[]): Promise<number> {
         if (!r.cells.some(c => c.element === v.element && c.style === v.style)) out(`  ${v.element} ${v.style}`);
       }
       for (const f of r.authored) out(`  file: ${f}`);
+      for (const ex of r.examples) {
+        out('  ' + ex.source);
+        if (ex.cleanup) out('  // Stop later with ' + ex.cleanup);
+        out('  ' + ex.preview);
+      }
     }
     return 0;
   }

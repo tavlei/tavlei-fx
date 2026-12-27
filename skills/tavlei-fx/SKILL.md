@@ -7,6 +7,7 @@ description: Use when adding or adapting 3D game VFX in three.js or Unity 6 URP 
 
 ## Locate the library and game
 
+- For a connected Tavlei FX MCP server, try `find_effect` and `show_effect` first. Check `examples` for three.js calls, cleanup and preview links. A tools-only install includes the catalog and FXIR, with the game runtime available separately. Use the checkout for Unity and for generating a starter or selective registry.
 - Identify the game root and the Tavlei FX checkout. The checkout contains `tools/cli/bin/tavlei-fx.mjs`, `catalog.json` and `effects/`. If the skill was copied separately, locate the checkout before running commands.
 - Use Node.js 22.23 with npm. In a fresh checkout run `npm ci` at its root. Keep the CLI and runtime on the same revision. Avoid fetching an unrelated registry package.
 - Inspect the game's renderer, frame loop, scene units and ability events. For `three` or `@react-three/fiber` follow [three.js](references/threejs.md). For Unity 6 check that URP is active and follow [Unity](references/unity.md).

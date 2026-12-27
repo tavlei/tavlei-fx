@@ -244,13 +244,4 @@ export const publicText = {
   },
 };
 export const pretty = (s) => s.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
-export function callFor(row, element) {
-  const ref = "'" + row.id + ':' + element + "'",
-    style = "style: '" + row.style + "'";
-  if (row.lifecycle !== 'one_shot')
-    return 'const handle = fx.loop(' + ref + ', ' + JSON.stringify(row.from) + ', { ' + style + ' })';
-  const pos = row.single
-    ? 'at: ' + JSON.stringify(row.from)
-    : 'from: ' + JSON.stringify(row.from) + ', to: ' + JSON.stringify(row.to);
-  return 'fx.play(' + ref + ', { ' + pos + ', ' + style + ' })';
-}
+export { callFor } from '../../scripts/effect-call.mjs';

@@ -165,7 +165,15 @@ public class Fireball : MonoBehaviour
 
 ## CLI and MCP
 
-Run from the checkout root after `npm ci`. Search works without building the web package.
+To try one effect without a checkout, use the [tools archive](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/tavlei-fx-tools-0.1.0-preview.1.tgz) with Node.js 22.23 or later and npm.
+
+```sh
+npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/tavlei-fx-tools-0.1.0-preview.1.tgz tavlei-fx show projectile/orb:ice
+```
+
+This prints a three.js call and a playable link for each available style. The [MCP setup](tools/cli/README.md) uses the same catalog and five local, read-only tools. Install the web runtime separately when you add effects to a game.
+
+In a checkout, run these commands from the root after `npm ci`. Search works without building the web package.
 
 ```sh
 npx tavlei-fx find "fireball" --limit 1 --json

@@ -1,0 +1,105 @@
+// Install the release tarball in an empty directory. Start the actual stdio
+// process from a different working directory and exercise every advertised tool.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, globSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+
+const input = process.argv[2];
+if (!input) throw Error('Supply the path to the built tools archive');
+const version =
+  /^https:\/\/github\.com\/tavlei\/tavlei-fx\/releases\/download\/v(\d+\.\d+\.\d+-preview\.\d+)\/tavlei-fx-tools-\1\.tgz$/;
+const pkg = version.test(input) ? input : resolve(input);
+const dest = mkdtempSync(join(tmpdir(), 'tavlei cli '));
+const cli = new Client({ name: 'tavlei-fx-check', version: '1.0.0' });
+const npm = process.env.npm_execpath;
+const check = (args, cwd) =>
+  npm
+    ? execFileSync(process.execPath, [npm, ...args], { cwd, encoding: 'utf8', timeout: 165000 })
+    : execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', args, {
+        cwd,
+        encoding: 'utf8',
+        timeout: 165000,
+      });
+try {
+  writeFileSync(join(dest, 'package.json'), '{"private":true}\n');
+  check(['install', '--ignore-scripts', '--no-audit', '--no-fund', '--prefer-offline', '--no-save', pkg], dest);
+  const base = join(dest, 'node_modules/tavlei-fx-tools');
+  const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
+  const spec = read(join(base, 'package.json'));
+  const file = join(base, spec.bin['tavlei-fx']);
+  const cwd = join(dest, 'another directory');
+  mkdirSync(cwd);
+  const defs = globSync('effects/*/*/*.fx.json', { cwd: base });
+  const local = globSync('effects/*/*/*.fx.json');
+  assert.equal(defs.length, local.length);
+  for (const path of local) assert.deepEqual(read(join(base, path)), read(path));
+  const expected = new Set(local.map((x) => x.replaceAll('\\', '/').split('/').slice(1, 3).join('/')));
+  assert.ok(!spec.scripts);
+  const run = (...args) =>
+    JSON.parse(
+      execFileSync(process.execPath, [file, ...args, '--json'], { cwd, encoding: 'utf8', timeout: 30000 }),
+    );
+  const list = run('list');
+  assert.equal(list.effects.length, expected.size);
+  const best = run('find', 'fireball', '--limit', '1');
+  assert.equal(best.hits[0].id, 'projectile/orb');
+  const show = run('show', 'projectile/orb:ice');
+  assert.ok(show.examples.some((x) => x.source.includes('orb:ice') && x.preview.includes('element=ice')));
+  const diagnostics = [];
+  const transport = new StdioClientTransport({
+    command: process.execPath,
+    args: [file, 'mcp'],
+    cwd,
+    stderr: 'pipe',
+  });
+  transport.stderr?.on('data', (chunk) => diagnostics.push(chunk.toString()));
+  await cli.connect(transport);
+  assert.equal(cli.getServerVersion()?.version, spec.version);
+  const tools = await cli.listTools();
+  assert.ok(
+    tools.tools.every(
+      (item) => item.annotations?.readOnlyHint === true && item.annotations.openWorldHint === false,
+    ),
+  );
+  const request = async (name, args = {}) => {
+    const response = await cli.callTool({ name, arguments: args });
+    assert.ok(!response.isError, name + JSON.stringify(response.content).slice(0, 160));
+    return JSON.parse(response.content[0].text);
+  };
+  assert.deepEqual(await request('find_effect', { phrase: 'fireball', limit: 1 }), best);
+  assert.deepEqual(await request('show_effect', { id: 'projectile/orb:ice' }), show);
+  assert.deepEqual(await request('list_effects', { role: 'nova' }), run('list', '--role', 'nova'));
+  const { combos } = await request('list_combos');
+  assert.equal(combos.length, 8);
+  for (const combo of combos) {
+    const result = await request('show_combo', { selection: combo.key, language: 'ts' });
+    assert.ok(result.source.includes('playCombo'));
+    for (const key of result.registryKeys)
+      assert.ok(defs.map((p) => p.replaceAll('\\', '/')).includes('effects/' + key + '.fx.json'));
+  }
+  assert.equal(
+    (await cli.callTool({ name: 'show_effect', arguments: { id: 'missing/not_an_effect' } })).isError,
+    true,
+  );
+  assert.deepEqual(diagnostics, []);
+  console.log(
+    'Installed and tested',
+    spec.name,
+    spec.version,
+    expected.size,
+    'IDs,',
+    defs.length,
+    'definitions,',
+    tools.tools.length,
+    'stdio tools,',
+    combos.length,
+    'combos',
+  );
+} finally {
+  await cli.close();
+  rmSync(dest, { recursive: true, force: true });
+}
