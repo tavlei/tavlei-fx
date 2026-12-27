@@ -26,6 +26,9 @@ for (const invalid of [
 ])
   assert.equal(parseSelection(new URLSearchParams(invalid)), undefined);
 
+assert.equal(parseSelection(new URLSearchParams('fx=a/b/c&stage=../x')).stage, '');
+assert.equal(embedTag('a/b/c', 'ice', { stage: 'unknown' }), embedTag('a/b/c', 'ice'));
+
 async function check({
   path,
   slug,
@@ -36,6 +39,7 @@ async function check({
   mesh = false,
   disable = false,
   manual = false,
+  stage = '',
 }) {
   const page = await browser.newPage({ viewport: { width: 930, height: 790 }, reducedMotion: 'reduce' });
   page.setDefaultTimeout(10000);
@@ -77,6 +81,20 @@ async function check({
     await page.goto(root + path);
     if (!disable) {
       await page.locator('#day').click();
+      if (stage) {
+        const menu = page.locator('#setting');
+        await menu.selectOption('harbor');
+        assert.ok(await page.locator('#day').isHidden());
+        await menu.selectOption('');
+        assert.equal(new URL(page.url()).searchParams.has('stage'), false);
+        assert.ok(await page.locator('#day').isVisible());
+        await menu.selectOption(stage);
+        assert.equal(new URL(page.url()).searchParams.get('stage'), stage);
+        await page.reload();
+        await page.locator('#setting').waitFor();
+        assert.equal(await menu.inputValue(), stage);
+        assert.ok(await page.locator('#day').isHidden());
+      }
     }
     await page.click('#embed');
     if (manual) {
@@ -87,7 +105,10 @@ async function check({
       await page.waitForFunction(() => window.copied);
       snippet = await page.evaluate(() => window.copied);
     }
-    assert.equal(snippet, embedTag(slug, palette, { review, lang: locale, light: !disable }));
+    assert.equal(
+      snippet,
+      embedTag(slug, palette, { review, lang: locale, stage, light: !disable && !stage }),
+    );
   } else snippet = embedTag(slug, palette, { review });
   requests.length = 0;
   await page.goto(host);
@@ -99,6 +120,7 @@ async function check({
       review ? '../preview/' : '../catalog/' + locale + '/effects/',
     ),
   );
+  if (stage) assert.equal(new URL(await open.getAttribute('href'), root).searchParams.get('stage'), stage);
   const poster = element.locator('img');
   await poster.waitFor();
   assert.equal(await poster.evaluate((i) => i.complete && i.naturalWidth > 0), true);
@@ -143,6 +165,7 @@ try {
     slug: orb,
     palette: 'ice',
     locale: 'ru',
+    stage: 'duel',
   });
   await check({
     path: 'catalog/ja/effects/projectile/orb/?style=toon&element=ice',
@@ -166,6 +189,7 @@ try {
         compound: row.lifecycle === 'compound',
         mesh: true,
         manual: slug.startsWith('summon/'),
+        stage: slug.startsWith('status/') ? 'mage' : '',
       });
     }
   }

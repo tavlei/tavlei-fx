@@ -17,6 +17,7 @@ Open an effect in the [catalog](https://tavlei.github.io/tavlei-fx/catalog/), ch
 | --- | --- |
 | `fx` | Required effect ID and style, for example `projectile/orb/toon` |
 | `element` | An available palette for that style. Omit it for the default |
+| `stage` | Optional 3D setting. Use `harbor`, `mage` or [`duel`](https://tavlei.github.io/tavlei-fx/embed/?fx=projectile%2Forb%2Ftoon&element=ice&stage=duel). The setting fills the background during playback |
 | `light=1` | Use a pale stage |
 | `transparent=1` | Composite the WebGL scene over the parent background |
 | `paused=1` | Start with the poster. Load the scene after a click |

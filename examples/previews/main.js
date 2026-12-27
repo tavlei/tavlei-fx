@@ -1,5 +1,6 @@
 // A read-only FXIR viewer. The generated index pins every source link to the
 // revision of the emitting worktree. The URL selects a row, never a file path.
+import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { resource, local, mapAssets } from './files.js';
 import { prepareDownload, saveDownload } from './download.js';
@@ -18,12 +19,14 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(rig.fovDegrees, 1, 0.01, 100);
 const canvas = el('scene');
 const names = new Map();
-let controls, renderer, active, fx, instance, selection, request, chosen;
+let pose, controls, renderer, active, fx, instance, selection, request, chosen;
 const palette = el('palette');
 function shareUrl() {
   const url = new URL(local ? 'https://tavlei.github.io/tavlei-fx/preview/' : location.href);
   url.hash = '';
   url.searchParams.set('fx', active.slug);
+  if (el('setting').value) url.searchParams.set('stage', el('setting').value);
+  else url.searchParams.delete('stage');
   if (chosen !== active.element) url.searchParams.set('element', chosen);
   else url.searchParams.delete('element');
   return url.href;
@@ -128,6 +131,7 @@ function tick(now) {
     }
   }
   if (renderer && ready && draw && !document.hidden) {
+    pose?.(cursor, fx);
     renderer.render(scene, camera);
     draw = false;
   }
@@ -331,6 +335,7 @@ for (const [id, value] of [
     () =>
       embedTag(active.slug, chosen, {
         review: true,
+        stage: el('setting').value,
         light: el('day').getAttribute('aria-pressed') === 'true',
       }),
   ],
@@ -405,6 +410,10 @@ async function start() {
       controls.enablePan = false;
       controls.minDistance = 2;
       controls.maxDistance = 15;
+      pose = bindHarbor(scene, controls, el, () => {
+        draw = true;
+        if (active && !local) history.replaceState(null, '', shareUrl());
+      });
       controls.addEventListener('change', () => {
         draw = true;
       });

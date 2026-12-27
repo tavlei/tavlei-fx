@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createHarbor } from '../previews/harbor.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { playFx } from '../../runtimes/web/src/effect';
 import { assetUrl, texturesReady } from '../../runtimes/web/src/textures';
@@ -26,7 +27,7 @@ export async function createScene(canvas, fx, selection) {
     missing = true;
   };
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  let instance, controls;
+  let instance, controls, harbor;
   try {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setClearColor(0, 0);
@@ -38,6 +39,11 @@ export async function createScene(canvas, fx, selection) {
     controls.target.set(...position.lookAt);
     controls.enablePan = false;
     controls.enableZoom = false;
+    if (selection.stage) {
+      harbor = createHarbor(scene);
+      harbor.choose(selection.stage);
+      controls.maxPolarAngle = Math.PI * 0.494;
+    }
     controls.update();
     controls.saveState();
     await preloadMeshes(fx);
@@ -46,7 +52,10 @@ export async function createScene(canvas, fx, selection) {
     scene.add(instance.object);
     await texturesReady();
     if (missing) throw Error('Missing FXIR resource');
-    const render = () => renderer.render(scene, camera);
+    const render = () => {
+      harbor?.pose(age, fx);
+      renderer.render(scene, camera);
+    };
     const fit = () => {
       const { clientWidth: w, clientHeight: h } = canvas;
       if (!w || !h) return;
@@ -94,12 +103,14 @@ export async function createScene(canvas, fx, selection) {
       },
       destroy() {
         observe.disconnect();
+        harbor?.dispose();
         controls.dispose();
         instance.dispose();
         renderer.dispose();
       },
     };
   } catch (err) {
+    harbor?.dispose();
     controls?.dispose();
     instance?.dispose();
     renderer.dispose();

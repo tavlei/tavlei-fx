@@ -149,7 +149,8 @@ function effectView(ctx) {
  <article class="study">
  <div class="work">
   <div id="stage"><img id="poster" alt="${esc(title)}" src="${poster(row)}" fetchpriority="high" width="320" height="320"><canvas aria-label="${t.orbit}" id="scene" hidden></canvas>
-   <div class="top" id="camera" hidden><button id="home-view" type="button" aria-label="${t.view}" title="${t.view}">⌖</button>
+   <div class="top" id="camera" hidden><select id="setting" aria-label="${t.scene}" title="${t.scene}"><option value="">${t.settings[0]}</option><option value="harbor">${t.settings[1]}</option><option value="mage">${t.settings[2]}</option><option value="duel">${t.settings[3]}</option></select>
+    <button id="home-view" type="button" aria-label="${t.view}" title="${t.view}">⌖</button>
     <button id="day" type="button" aria-pressed="false">${t.light}</button></div>
    <span id="status" role="status" hidden></span><span id="hint">${t.orbit}</span>
   </div>
