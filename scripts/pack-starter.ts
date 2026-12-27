@@ -50,6 +50,8 @@ export function packStarter(target: string, textures: Set<string>, npm: string) 
   try {
     const dist = join(stage, 'dist');
     mkdirSync(dist);
+    copyFileSync('LICENSE', join(stage, 'LICENSE'));
+    copyFileSync('node_modules/zod/LICENSE', join(stage, 'ZOD-LICENSE.txt'));
     const exports = 'export { createFxWithRegistry, createRegistry, texturesReady }';
     buildSync({
       stdin: { contents: exports + " from './dist/index.js';", resolveDir: web },

@@ -103,10 +103,25 @@ Import `playCombo` from the generated file. Call `const stopLoops = playCombo(fx
 
 ## three.js
 
-From the checkout root, run `npm ci` and `npm run build -w tavlei-fx` if you skipped the development server setup. Then run `npm install three@0.187.0 "/absolute/path/to/tavlei-fx/runtimes/web"` in your app. Use its existing scene, renderer and camera.
+Install the full web preview in your project from the public GitHub release. You can use this command without cloning the repository.
+
+```sh
+npm install three@0.187.0 https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/tavlei-fx-0.1.0-preview.1.tgz
+```
+
+For Vite, add the archive’s texture plugin to your existing configuration. It serves the PNGs in development and copies them into the production build. The browser requests textures as effects use them. For a bundle with only the effects you select, use a [standalone starter](#start-a-standalone-threejs-demo).
 
 ```js
-import { createFx } from 'tavlei-fx'
+// vite.config.js
+import textures from 'tavlei-fx/vite'
+
+export default { plugins: [textures] }
+```
+
+In your game, reuse the scene, renderer and camera.
+
+```js
+import { createFx } from 'tavlei-fx/game'
 
 const fx = createFx({ scene, renderer, camera })
 
@@ -118,7 +133,9 @@ function cast(player, enemy) {
 
 Call `cast(player, enemy)` with two objects in your scene. Run `fx.update(dt)` once per frame before rendering, with `dt` in seconds. Call `fx.dispose()` on teardown.
 
-[Complete scene, Vite texture setup and React Three Fiber](skills/tavlei-fx/references/threejs.md)
+[Complete scene, local checkout setup and React Three Fiber](skills/tavlei-fx/references/threejs.md)
+
+To reproduce the web archive from a checkout, run `npm ci`, `npm run web:archive -- 0.1.0-preview.1` and `npm run test:web-archive -- out/tavlei-fx-0.1.0-preview.1.tgz`. The test installs the archive in a temporary Vite app and plays a fire orb that triggers a blizzard.
 
 ## Unity
 

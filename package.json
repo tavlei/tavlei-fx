@@ -18,6 +18,8 @@
     "site"
   ],
   "scripts": {
+    "web:archive": "tsx scripts/web-archive.ts",
+    "test:web-archive": "node scripts/check-web-archive.mjs",
     "previews": "tsx scripts/build-previews.ts",
     "fiber:starter": "tsx scripts/fiber-starter.ts",
     "arena:demo": "tsx scripts/arena-starter.ts --dev",
