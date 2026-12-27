@@ -6,7 +6,7 @@ Cast a fireball, freeze the ground or open a black hole in three.js or Unity 6 U
 
 [Mix your own spell](https://tavlei.github.io/tavlei-fx/mix/). Layer up to six effects in a browser, drag their start times and share a link. Export transparent PNG sprite sheets for 2D games with a [PixiJS example](examples/mixer#export-a-transparent-sprite-sheet). Download a self-contained HTML player and an [editable Svelte 5 project](examples/mixer) with the scene and its assets.
 
-[Play 48 sprite sheets](https://tavlei.github.io/tavlei-fx/sprites/) or [download the pack for 2D games](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-48-Sprites.zip). Each sheet includes 36 transparent frames, a JSON atlas and exact frame durations. The [PixiJS 8 example](examples/sprites) shows how to spawn a cast on click.
+[Play 48 sprite sheets](https://tavlei.github.io/tavlei-fx/sprites/) or [download the pack for 2D games](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-48-Sprites.zip). Each sheet includes 36 transparent frames, a JSON atlas and exact frame durations. [Cast a trio in PixiJS 8](https://tavlei.github.io/tavlei-fx/sprites/pixi/) and see [how it works](examples/pixi).
 
 [Try the effects in review](https://tavlei.github.io/tavlei-fx/preview/) or [take 400 studies offline](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-400-Studies.zip). Extract the collection and open `Open.html`. Choose an element, orbit a cast or scrub its timeline. **Download ZIP** saves the selected effect as an editable three.js project, even offline. These studies are separate from the counts above.
 

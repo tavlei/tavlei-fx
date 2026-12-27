@@ -274,6 +274,9 @@ output {
 #pack {
   padding: 11px 18px;
 }
+.actions {
+  flex-wrap: wrap;
+}
 .pitch {
   margin-top: 24px;
   padding-top: 22px;
