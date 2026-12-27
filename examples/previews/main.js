@@ -25,6 +25,10 @@ function shareUrl() {
   const url = new URL(local ? 'https://tavlei.github.io/tavlei-fx/preview/' : location.href);
   url.hash = '';
   url.searchParams.set('fx', active.slug);
+  const set = el('collection').value;
+  if (new URL(location.href).searchParams.get('lang') === 'ru') url.searchParams.set('lang', 'ru');
+  if (set && set === active.collection) url.searchParams.set('set', set);
+  else url.searchParams.delete('set');
   if (el('setting').value) url.searchParams.set('stage', el('setting').value);
   else url.searchParams.delete('stage');
   if (chosen !== active.element) url.searchParams.set('element', chosen);
@@ -65,7 +69,12 @@ let ready = false,
   sample = 0,
   draw = true;
 const label = (s) => s.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
-const title = (row) => label(row.variant);
+const russian = new URL(location.href).searchParams.get('lang') === 'ru';
+const russianName = (row) => row.aliases?.find((name) => /[а-яё]/i.test(name));
+const title = (row) => {
+  const alias = russian && russianName(row);
+  return alias ? alias[0].toUpperCase() + alias.slice(1) : label(row.variant);
+};
 const slider = el('timeline');
 
 function fit() {
@@ -221,17 +230,27 @@ async function loadRow(row, ticket, signal) {
   }
 }
 
+const normalize = (s) =>
+  s
+    .toLowerCase()
+    .replaceAll('ё', 'е')
+    .replace(/[_/\s]+/g, ' ')
+    .trim();
 function filter() {
-  const q = el('search').value.trim().toLowerCase().replaceAll('_', ' ');
+  const q = normalize(el('search').value);
   const set = el('collection').value;
   visible = list.filter(
     (row) =>
       (!set || set === row.collection) &&
-      [row.slug, ...(row.elements ?? [row.element]), row.collection, row.description]
-        .join(' ')
-        .toLowerCase()
-        .replace(/[_/]/g, ' ')
-        .includes(q.replaceAll('/', ' ')),
+      normalize(
+        [
+          row.slug,
+          ...(row.elements ?? [row.element]),
+          row.collection,
+          row.description,
+          ...(row.aliases ?? []),
+        ].join(' '),
+      ).includes(q),
   );
   const allowed = new Set(visible.map((row) => row.slug));
   for (const [slug, card] of names) card.hidden = !allowed.has(slug);
@@ -245,7 +264,11 @@ function cycle(offset) {
   if (!visible.length) return;
   const current = visible.indexOf(active);
   const index =
-    current < 0 ? (offset < 0 ? visible.length - 1 : 0) : (current + offset + visible.length) % visible.length;
+    current < 0
+      ? offset < 0
+        ? visible.length - 1
+        : 0
+      : (current + offset + visible.length) % visible.length;
   select(visible[index]);
   if (!mobile.matches) names.get(active.slug).scrollIntoView({ block: 'nearest' });
 }
@@ -260,6 +283,8 @@ function buildCards() {
     img.alt = '';
     img.src = 'thumbs/' + row.slug + '.png';
     caption.textContent = title(row);
+    const alternate = russian ? label(row.variant) : russianName(row);
+    if (alternate) card.title = alternate;
     card.setAttribute('aria-label', title(row) + ' · ' + label(row.role) + ' · ' + row.collection);
     card.append(img, caption);
     card.onclick = () => {
@@ -273,7 +298,12 @@ function buildCards() {
     names.set(row.slug, card);
     el('cards').append(card);
   }
-  for (const set of groups) el('collection').add(new Option(set, set));
+  const requested = new URL(location.href).searchParams.get('set')?.toLowerCase();
+  for (const set of [...groups].sort()) {
+    const option = new Option(set, set);
+    el('collection').add(option);
+    if (requested === set.toLowerCase()) el('collection').value = set;
+  }
   filter();
 }
 
@@ -301,10 +331,16 @@ el('download').onclick = async () => {
 };
 
 palette.onchange = () => select(active, palette.value);
-el('search').oninput = el('collection').onchange = filter;
+el('search').oninput = filter;
+el('collection').onchange = () => {
+  filter();
+  if (visible.length && !visible.includes(active)) select(visible[0]);
+  else if (active && !local) history.replaceState(null, '', shareUrl());
+};
 el('clear').onclick = () => {
   el('search').value = el('collection').value = '';
   filter();
+  if (active && !local) history.replaceState(null, '', shareUrl());
   el('search').focus();
 };
 el('previous').onclick = () => cycle(-1);
@@ -394,6 +430,12 @@ async function start() {
   if (!list.length) throw Error('No previews in this build');
   // Start the grid with examples of different roles. Keep the rest in batch order.
   const highlights = [
+    'cloud_keep',
+    'copper_drake',
+    'frost_dial',
+    'ember_spiral',
+    'rose_chapel',
+    'heartline',
     'sunset_strait',
     'pocket_watch',
     'fair_wheel',
@@ -447,7 +489,9 @@ async function start() {
   }
   const key = new URL(location.href).searchParams.get('fx');
   const row =
-    list.find((r) => r.slug === key) ?? list.find((r) => r.slug === 'portal/snow_globe/toon') ?? list[0];
+    visible.find((r) => r.slug === key) ??
+    (el('collection').value ? visible[0] : list.find((r) => r.slug === 'portal/snow_globe/toon')) ??
+    visible[0];
   select(row, key === row.slug ? new URL(location.href).searchParams.get('element') : undefined);
   if (!mobile.matches && key) {
     const card = names.get(row.slug);

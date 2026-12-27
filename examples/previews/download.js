@@ -97,7 +97,7 @@ export async function prepareDownload(row, signal) {
   const name = projectName(slug);
   const paths = assetsFor(fx);
   const files = Object.create(null);
-  files['effect.json'] = data;
+  files['effect.json'] = strToU8(JSON.stringify(fx, null, 2) + '\n');
   await Promise.all([
     ...baseFiles.map(async (path) => {
       files[path] = await file('kit/' + (path === 'index.html' ? 'page.html.txt' : path), signal);
@@ -113,7 +113,10 @@ export async function prepareDownload(row, signal) {
   ]);
   signal.throwIfAborted();
   const embedded = Object.fromEntries(
-    paths.map((path) => [path, 'data:' + assetMime(path) + ';base64,' + binary(files['public/assets/' + path])]),
+    paths.map((path) => [
+      path,
+      'data:' + assetMime(path) + ';base64,' + binary(files['public/assets/' + path]),
+    ]),
   );
   const bootstrap = '<script type="module" src="./main.js"></script>';
   let html = strFromU8(files['index.html']);

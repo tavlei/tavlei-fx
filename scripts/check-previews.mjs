@@ -81,11 +81,11 @@ try {
     await page.selectOption('#palette', selected);
     await page.locator('#play').waitFor();
     assert.equal(new URL(page.url()).searchParams.get('element'), selected);
-    await page.selectOption('#setting','duel');
+    await page.selectOption('#setting', 'duel');
     const mix = new URL(await page.locator('#mixer').getAttribute('href'));
     assert.equal(mix.searchParams.get('fx'), [multiple.slug, selected, 0, 0, 0, 0].join(','));
     assert.equal(mix.searchParams.get('stage'), 'duel');
-    await page.selectOption('#setting','');
+    await page.selectOption('#setting', '');
     await page.reload();
     await page.locator('#play').waitFor();
     assert.equal(await page.inputValue('#palette'), selected);
@@ -93,6 +93,40 @@ try {
     await page.locator('#play').waitFor();
     assert.equal(new URL(page.url()).searchParams.get('element'), null);
   }
+  const group = rows.at(-1).collection;
+  const inGroup = rows.filter((row) => row.collection === group);
+  await page.goto(base + '?set=' + encodeURIComponent(group.toLowerCase()));
+  await page.locator('#play').waitFor();
+  assert.equal(await page.inputValue('#collection'), group);
+  assert.equal(await page.locator('#cards button:visible').count(), inGroup.length);
+  await page.locator('#next').click();
+  await page.locator('#play').waitFor();
+  const shared = new URL(page.url());
+  assert.equal(shared.searchParams.get('set'), group);
+  assert.ok(inGroup.some((row) => row.slug === shared.searchParams.get('fx')));
+  await page.reload();
+  await page.locator('#play').waitFor();
+  assert.equal(page.url(), shared.href);
+  await page.selectOption('#collection', '');
+  assert.equal(new URL(page.url()).searchParams.has('set'), false);
+  const translated = rows.find((row) => row.aliases?.some((name) => /[а-яё]/i.test(name)));
+  if (translated) {
+    const term = translated.aliases.find((name) => /[а-яё]/i.test(name));
+    const previous = page.url();
+    await page.locator('#search').fill(term.toUpperCase().replaceAll(' ', '  '));
+    assert.ok(await page.locator('button:has(img[src="thumbs/' + translated.slug + '.png"])').isVisible());
+    assert.equal(page.url(), previous);
+    await page.goto(base + '?lang=ru&fx=' + encodeURIComponent(translated.slug));
+    await page.locator('#play').waitFor();
+    assert.equal((await page.locator('#name').innerText()).toLowerCase(), term.toLowerCase());
+    await page.click('#next');
+    await page.locator('#play').waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('lang'), 'ru');
+  }
+  await page.goto(base + '?set=NotACollection');
+  await page.locator('#play').waitFor();
+  assert.equal(await page.inputValue('#collection'), '');
+  assert.equal(new URL(page.url()).searchParams.has('set'), false);
   await page.locator('#search').fill('does-not-exist');
   await page.locator('#clear').click();
   assert.equal(await page.locator('#cards button:visible').count(), rows.length);
@@ -124,7 +158,9 @@ try {
   await page.locator('#next').click();
   assert.match(await page.locator('#recording').getAttribute('src'), /^motion\/.+\.gif$/);
   assert.deepEqual(issues, []);
-  console.log(rows.length + ' interactive previews, subdirectory, controls, 4 viewports and fallback passed.');
+  console.log(
+    rows.length + ' interactive previews, subdirectory, controls, 4 viewports and fallback passed.',
+  );
 } finally {
   await browser.close();
 }
