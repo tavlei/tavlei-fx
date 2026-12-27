@@ -175,3 +175,11 @@ export function inks(parts: Emitter[], groups: Record<string, Gradient>): Record
   }
   return mapped;
 }
+
+// A marker with a telegraph and an impact is still a single point. Assign
+// its carriers and children to one origin so the rig and game agree.
+export function bindPoint(origin: 'source' | 'target', emitters: Emitter[]): Emitter[] {
+  if (emitters.some((e) => e.aim || e.anchor === 'projectile'))
+    throw Error('Directional effects require both points');
+  return emitters.map((e) => ({ ...e, anchor: origin }));
+}

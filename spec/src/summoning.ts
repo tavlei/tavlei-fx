@@ -19,7 +19,16 @@ export const battlewear = {
   war_horns: 'kiln_coat',
   greenbottle: 'thorn_bark',
 } as const;
+export const beacons = {
+  standard: 'cliff_coat',
+  gate_key: 'mint_glass',
+  astrolith: 'rain_glass',
+  signal: 'kiln_coat',
+  waystone: 'violet_coat',
+  sextant: 'cliff_coat',
+} as const;
 export const coats = {
+  ...beacons,
   ...battlewear,
   ...apothecary,
   emberkit: 'amber_coat',

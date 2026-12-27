@@ -56,14 +56,14 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 16.87% on light vs 17.65% on dark (need >=
+      - detail: "peak frame_07.png: coverage 16.42% on light vs 17.32% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: shield/absorb
       style: realistic
-    renderedHash: 499ed745d038298e9a61fd8f1af65e1287490bd37fe82bcfc9e416c9adbcf563
+    renderedHash: 89fb55315f632f37900d9dbe6c98a57ae64f43b46036fcce733b2c9247a73ec6
     rounds: 0
     state: critic
   - cells:

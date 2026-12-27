@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { carried } from '../src/bands';
 import { fade } from '../src/layers';
-import { inks, inscription, thread } from '../src/channel';
+import { bindPoint, inks, inscription, thread } from '../src/channel';
 import type { Vec3 } from '../src/fxir';
 const gold = fade('#ffdfad', '#ff5900');
 const line: Vec3[] = [
@@ -29,4 +29,13 @@ it('catches a flying mote at the intended height even on a fractional frame', ()
     expect(light!.aim).toBe(true);
     for (let j = 0; j < 3; j++) expect(born[j]! + displacement[j]!).toBeCloseTo(to[j]!, 5);
   }
+});
+
+it('keeps the burst, the carrier and the visible marker at one point', () => {
+  const aim = thread('point', line[0]!, line[1]!, 0.113, 0.48, gold);
+  const target = bindPoint('target', aim);
+  expect(target.every((e) => e.anchor === 'target')).toBe(true);
+  expect(aim.every((e) => e.anchor === 'source')).toBe(true);
+  expect(() => bindPoint('source', [{ ...aim[0]!, aim: true }])).toThrow();
+  expect(() => bindPoint('source', [{ ...aim[0]!, anchor: 'projectile' }])).toThrow();
 });

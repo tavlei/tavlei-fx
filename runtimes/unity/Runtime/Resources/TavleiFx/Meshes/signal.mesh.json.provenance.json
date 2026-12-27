@@ -1,0 +1,12 @@
+{
+  "asset": "signal.mesh.json",
+  "kind": "Tapered brass exclamation point with a faceted triangular stud",
+  "triangles": 208,
+  "generator": {
+    "script": "tools/meshes/beacons.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
