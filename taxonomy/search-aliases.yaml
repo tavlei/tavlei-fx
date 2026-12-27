@@ -202,3 +202,63 @@ aliases:
     variant: level_up/zenith
     element: holy
     unverified: true
+  - terms:
+      en: ["mushroom circle"]
+      ru: ["грибной круг"]
+    variant: aoe/mushroom_circle
+    element: nature
+    unverified: true
+  - terms:
+      en: ["bramble patch"]
+      ru: ["кустарник с шипами"]
+    variant: zone/bramble_patch
+    element: poison
+    unverified: true
+  - terms:
+      en: ["sprout"]
+      ru: ["росток в ладони"]
+    variant: cast/sprout
+    element: nature
+    unverified: true
+  - terms:
+      en: ["pollen burst"]
+      ru: ["целебная пыльца"]
+    variant: heal/pollen_burst
+    element: nature
+    unverified: true
+  - terms:
+      en: ["pond lily"]
+      ru: ["кувшинка на воде"]
+    variant: environment_loop/pond_lily
+    element: water
+    unverified: true
+  - terms:
+      en: ["butterflies"]
+      ru: ["рой бабочек"]
+    variant: celebration/butterflies
+    element: nature
+    unverified: true
+  - terms:
+      en: ["dandelion"]
+      ru: ["одуванчик на ветру"]
+    variant: nova/dandelion
+    element: wind
+    unverified: true
+  - terms:
+      en: ["seedling"]
+      ru: ["рождение саженца"]
+    variant: spawn/seedling
+    element: nature
+    unverified: true
+  - terms:
+      en: ["thorn"]
+      ru: ["укол шипами"]
+    variant: impact/thorn
+    element: poison
+    unverified: true
+  - terms:
+      en: ["seed pod"]
+      ru: ["летучее семя"]
+    variant: projectile/seed_pod
+    element: nature
+    unverified: true

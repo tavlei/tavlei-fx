@@ -1,0 +1,13 @@
+{
+  "asset": "grove_frond.png",
+  "made_by": "tavlei-fx",
+  "licence": "CC0-1.0",
+  "tool": "pngjs",
+  "generator": "procedural geometry",
+  "script": "tools/textures/spellbook/garden.mjs",
+  "ai_generated": false,
+  "code_assisted": true,
+  "cols": 4,
+  "rows": 4,
+  "loop": false
+}
