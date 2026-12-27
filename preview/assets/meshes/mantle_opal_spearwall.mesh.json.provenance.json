@@ -1,0 +1,12 @@
+{
+  "asset": "mantle_opal_spearwall.mesh.json",
+  "kind": "A comb of opal pikes rises behind a pair of turquoise guard plates.",
+  "triangles": 640,
+  "generator": {
+    "script": "tools/meshes/regalia.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

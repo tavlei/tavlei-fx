@@ -1,0 +1,12 @@
+{
+  "asset": "mantle_charmed_moons.mesh.json",
+  "kind": "Crescent moons travel with three small chains of stars in an open lantern frame.",
+  "triangles": 2966,
+  "generator": {
+    "script": "tools/meshes/regalia.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
