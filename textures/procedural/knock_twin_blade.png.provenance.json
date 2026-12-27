@@ -1,0 +1,19 @@
+{
+  "asset": "knock_twin_blade.png",
+  "kind": "Two twisting crescents kick a fine stream of dust in opposite directions.",
+  "flipbook": {
+    "cols": 4,
+    "rows": 4,
+    "frames": 16,
+    "cell": 128,
+    "timing": "lifetime",
+    "alpha": "straight"
+  },
+  "generator": {
+    "script": "tools/textures/procedural/contacts.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

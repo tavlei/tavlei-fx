@@ -3766,3 +3766,147 @@ aliases:
     variant: environment_loop/orbital_shuttle
     element: arcane
     unverified: true
+  - terms:
+      en: ["hammer echo"]
+      ru: ["эхо молота"]
+    variant: impact/hammer_echo
+    element: physical
+    unverified: true
+  - terms:
+      en: ["glass needle"]
+      ru: ["стеклянная игла"]
+    variant: impact/glass_needle
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["ice crush"]
+      ru: ["ледяной хруст"]
+    variant: impact/ice_crush
+    element: ice
+    unverified: true
+  - terms:
+      en: ["spark jack"]
+      ru: ["грозовая вилка"]
+    variant: impact/spark_jack
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["tusk snap"]
+      ru: ["щёлкнувшие бивни"]
+    variant: impact/tusk_snap
+    element: earth
+    unverified: true
+  - terms:
+      en: ["amber sting"]
+      ru: ["янтарное жало"]
+    variant: impact/amber_sting
+    element: poison
+    unverified: true
+  - terms:
+      en: ["cinder claw"]
+      ru: ["угольные когти"]
+    variant: impact/cinder_claw
+    element: fire
+    unverified: true
+  - terms:
+      en: ["lily burst"]
+      ru: ["вспышка лилии"]
+    variant: impact/lily_burst
+    element: nature
+    unverified: true
+  - terms:
+      en: ["meteor dent"]
+      ru: ["метеоритная вмятина"]
+    variant: impact/meteor_dent
+    element: lava
+    unverified: true
+  - terms:
+      en: ["well invert"]
+      ru: ["обратная воронка"]
+    variant: impact/well_invert
+    element: void
+    unverified: true
+  - terms:
+      en: ["solar scar"]
+      ru: ["солнечный шрам"]
+    variant: impact/solar_scar
+    element: holy
+    unverified: true
+  - terms:
+      en: ["steam pop"]
+      ru: ["хлопок пара"]
+    variant: impact/steam_pop
+    element: water
+    unverified: true
+  - terms:
+      en: ["gyro bash"]
+      ru: ["гироскопический удар"]
+    variant: impact/gyro_bash
+    element: tech
+    unverified: true
+  - terms:
+      en: ["brass gong"]
+      ru: ["медный гонг"]
+    variant: impact/brass_gong
+    element: sound
+    unverified: true
+  - terms:
+      en: ["vine lash"]
+      ru: ["удар лозы"]
+    variant: impact/vine_lash
+    element: nature
+    unverified: true
+  - terms:
+      en: ["ink spill"]
+      ru: ["чернильный всплеск"]
+    variant: impact/ink_spill
+    element: dark
+    unverified: true
+  - terms:
+      en: ["twin blade"]
+      ru: ["двойная кромка"]
+    variant: impact/twin_blade
+    element: wind
+    unverified: true
+  - terms:
+      en: ["ruby spall"]
+      ru: ["рубиновый скол"]
+    variant: impact/ruby_spall
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["pressure valve"]
+      ru: ["сброс давления"]
+    variant: impact/pressure_valve
+    element: tech
+    unverified: true
+  - terms:
+      en: ["hail point"]
+      ru: ["градовая точка"]
+    variant: impact/hail_point
+    element: ice
+    unverified: true
+  - terms:
+      en: ["acid spit"]
+      ru: ["брызги кислоты"]
+    variant: impact/acid_spit
+    element: acid
+    unverified: true
+  - terms:
+      en: ["hour crack"]
+      ru: ["трещина времени"]
+    variant: impact/hour_crack
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["gold tooth"]
+      ru: ["золотой зубец"]
+    variant: impact/gold_tooth
+    element: physical
+    unverified: true
+  - terms:
+      en: ["comet tail"]
+      ru: ["кометный шлейф"]
+    variant: impact/comet_tail
+    element: fire
+    unverified: true
