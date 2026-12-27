@@ -1,0 +1,12 @@
+{
+  "asset": "open_valve.mesh.json",
+  "kind": "Recessed release valve with six bronze bars and a red actuator",
+  "triangles": 488,
+  "generator": {
+    "script": "tools/meshes/dungeon.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
