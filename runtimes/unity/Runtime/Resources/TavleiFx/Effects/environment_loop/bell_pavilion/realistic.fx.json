@@ -6197,6 +6197,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -6320,6 +6327,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -6443,6 +6457,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -6566,6 +6587,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -6689,6 +6717,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -6812,6 +6847,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -6935,6 +6977,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -7058,6 +7107,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -7181,6 +7237,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -7304,6 +7367,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -7427,6 +7497,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -7550,6 +7627,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,
@@ -7673,6 +7757,13 @@
       "space": "world",
       "speed": 0,
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 10,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      },
       "velocity": [
         0.94,
         -0.744,

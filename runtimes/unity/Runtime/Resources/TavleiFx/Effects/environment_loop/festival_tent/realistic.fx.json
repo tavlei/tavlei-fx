@@ -1552,6 +1552,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,
@@ -1672,6 +1679,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,
@@ -1792,6 +1806,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,
@@ -1912,6 +1933,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,
@@ -2032,6 +2060,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,
@@ -2152,6 +2187,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,
@@ -2272,6 +2314,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,
@@ -2392,6 +2441,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,
@@ -2512,6 +2568,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,
@@ -2632,6 +2695,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,
@@ -2752,6 +2822,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,
@@ -2872,6 +2949,13 @@
         0.895
       ],
       "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 13,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 3
+      },
       "velocity": [
         0.036,
         1.162,

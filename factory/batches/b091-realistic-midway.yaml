@@ -18,7 +18,7 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.006
+      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.004
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
@@ -31,7 +31,7 @@ jobs:
     key:
       id: environment_loop/festival_tent
       style: realistic
-    renderedHash: 34c05af1dde0cb96d35377316747feacf9e762d4e3af8cccae5361d7d4d08e37
+    renderedHash: b235174304ce15198dd0ae999e35db175021d26632b1e082dfce6a57a1060929
     rounds: 0
     state: critic
   - cells:

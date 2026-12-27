@@ -266,20 +266,20 @@ jobs:
       - detail: 12 frames byte-identical
         name: determinism
         status: pass
-      - detail: gridIou 0.986, coverageRatio 0.999, histDistance 0.011
+      - detail: gridIou 0.990, coverageRatio 1.000, histDistance 0.010
         name: seam
         status: pass
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_07.png: coverage 22.73% on light vs 26.60% on dark (need >=
+      - detail: "peak frame_06.png: coverage 22.78% on light vs 26.49% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: environment_loop/bell_pavilion
       style: realistic
-    renderedHash: 86af611bf1e5c3153026b6182b63d2e9494380ddfd54d9684a68dced58e76d14
+    renderedHash: b786d87c56703da8e3d8eef13e64c2b6a424b0468970219b3e8e2eb6be32cd2a
     rounds: 0
     state: critic
 localFilter: off

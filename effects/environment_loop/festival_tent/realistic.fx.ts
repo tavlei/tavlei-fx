@@ -1,12 +1,13 @@
 // A striped tent sends a spiral of paper stars around its pennant. Lanterns flicker over the open curtains and warm confetti escapes the door.
 import { nib } from '../../../spec/src/channel';
+import { cycling } from '../../../spec/src/momentum';
 import { vortexTrail } from '../../../spec/src/summoning';
 import { shimmer } from '../../../spec/src/remedies';
 import { puffs } from '../../../spec/src/habitat';
 import { plot } from '../../../spec/src/machinery';
 import { defineEffect } from '../../../spec/src/dsl';
 import type { Emitter } from '../../../spec/src/fxir';
-import { sprite, fade, swell, paint, phases, radial, ring, colors } from '../../../spec/src/layers';
+import { sprite, sheet, fade, swell, paint, phases, radial, ring, colors } from '../../../spec/src/layers';
 const period = 4;
 const emitters: Emitter[] = [
   ...plot('striped_tent', period, 3.294),
@@ -27,13 +28,21 @@ const emitters: Emitter[] = [
     [0.081, 0.149],
     swell('#ffd47d', '#ff3e32'),
     paint(sprite('sky_petal'), 3, 1.317),
-    { turn: [-124, 135], rate: 12, count: 2, speed: [0.13, 0.895], gravity: 1.211 },
+    { sheet: cycling(13, 3), turn: [-124, 135], rate: 12, count: 2, speed: [0.13, 0.895], gravity: 1.211 },
   ),
-  ...vortexTrail('stars', 'loop', 0.17, 0.812, 0.064, 1.467, 0.858, 2.164, 1.061, fade('#ffeb9e', '#ff9a39'), {
-    y: 0.993,
-    width: 0.041,
-    steps: 23,
-  }),
+  ...vortexTrail(
+    'stars',
+    'loop',
+    0.17,
+    0.812,
+    0.064,
+    1.467,
+    0.858,
+    2.164,
+    1.061,
+    fade('#ffeb9e', '#ff9a39'),
+    { y: 0.993, width: 0.041, steps: 23 },
+  ),
   ...shimmer(
     'crest',
     'loop',
