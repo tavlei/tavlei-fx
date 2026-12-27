@@ -1,0 +1,11 @@
+{
+  "asset": "treasure_brass.png",
+  "kind": "Four strips of hammered gold, oxidised silver, red enamel and midnight leather",
+  "generator": {
+    "script": "tools/meshes/prizes.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
