@@ -15,7 +15,10 @@ it('joins the final translation to the first point in the same coordinate system
   expect(parts).toHaveLength(48);
   const init = parts[46]!,
     last = parts[47]!;
-  expect(init.bursts[0]!.time).toBeCloseTo(2 - 2 / 24, 6);
+  const start = parts[0]!.bursts[0]!.time;
+  expect(start).toBeGreaterThan(0);
+  expect(start).toBeLessThan(1 / 60);
+  expect(init.bursts[0]!.time - start).toBeCloseTo(2 - 2 / 24, 6);
   expect(last.rotation3d).toEqual([0, 345, 0]);
   expect(last.sub).toBe(true);
   expect(init.loop).toBe(true);

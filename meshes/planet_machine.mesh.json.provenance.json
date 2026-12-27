@@ -1,0 +1,12 @@
+{
+  "asset": "planet_machine.mesh.json",
+  "kind": "Clockwork plinth with engraved brass collar, spindle and small sun",
+  "triangles": 752,
+  "generator": {
+    "script": "tools/meshes/midway.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

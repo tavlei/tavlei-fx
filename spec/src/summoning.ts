@@ -66,7 +66,28 @@ export const hamlets = {
   hour_tower: 'harbor_slate',
   clock_hand: 'harbor_slate',
 } as const;
+export const midway = {
+  cloud_basket: 'harbor_brick',
+  paper_light: 'harbor_brick',
+  night_train: 'harbor_brick',
+  connecting_rod: 'harbor_brick',
+  merry_band: 'harbor_brick',
+  wooden_ponies: 'harbor_brick',
+  swing_arch: 'harbor_brick',
+  swing_hull: 'harbor_brick',
+  striped_tent: 'harbor_brick',
+  cloud_cutter: 'harbor_copper',
+  great_wheel: 'harbor_copper',
+  cliff_isle: 'harbor_copper',
+  planet_machine: 'harbor_copper',
+  brass_orbits: 'harbor_copper',
+  pipe_keys: 'harbor_copper',
+  fair_frame: 'harbor_slate',
+  gondola_cradle: 'harbor_slate',
+  cable_posts: 'harbor_slate',
+} as const;
 export const coats = {
+  ...midway,
   ...hamlets,
   ...springs,
   ...currents,

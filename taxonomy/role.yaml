@@ -1095,8 +1095,20 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car]
     variant_specs:
+      cable_car: [realistic, tech, idle]
+      festival_tent: [realistic, fire, idle]
+      steam_organ: [realistic, sound, idle]
+      swing_boat: [realistic, physical, idle]
+      orrery: [realistic, arcane, idle]
+      floating_cottage: [realistic, arcane, idle]
+      carousel: [realistic, holy, idle]
+      fair_wheel: [realistic, tech, idle]
+      steam_train: [realistic, physical, idle]
+      lantern_fleet: [realistic, fire, idle]
+      airship: [realistic, wind, idle]
+      hot_air_balloon: [realistic, wind, idle]
       wishing_well: [realistic, holy, idle]
       smithy: [realistic, fire, idle]
       bell_pavilion: [realistic, sound, idle]
@@ -1107,6 +1119,18 @@ values:
       watermill: [realistic, water, idle]
       windmill: [realistic, wind, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      cable_car: "A glass carriage follows the sag of a cable between two towers. The windows shine at dusk as a gust blows snow through the pass."
+      festival_tent: "A striped tent sends a spiral of paper stars around its pennant. Lanterns flicker over the open curtains and warm confetti escapes the door."
+      steam_organ: "A fairground organ exhales a sequence of coloured vapours. Each pipe gives a distinct flash, followed by a shower of motes above its mouth."
+      swing_boat: "A miniature pirate boat arcs through the gantry. The pendulum slows at either end of the swing and catches a flash of light at the bottom."
+      orrery: "Three tilted brass rings carry small enamel planets around a miniature sun. A halo pulses on the spindle and cold stars blink between the orbits."
+      floating_cottage: "A tiny house and its fir trees float on an island of dark rock. Crystal spurs glimmer beneath it while a thin trail escapes from the chimney."
+      carousel: "Four carved horses circle beneath a striped canopy. Brass poles glint as they pass the front of the roundabout."
+      fair_wheel: "A Ferris wheel turns behind a ticket kiosk. A wave of warm bulbs circles the rim and a colder star blinks at the hub."
+      steam_train: "A miniature steam engine pumps its connecting rods while the chimney throws rhythmic puffs of smoke. A bright headlamp cuts through the exhaust."
+      lantern_fleet: "Silk lanterns drift upward in pairs and curve into a scattered procession. Sparks from the lower hoops float in their wake."
+      airship: "A brass skyship rocks on a current of air. An engine glows behind the gondola and narrow wind lines slip past the bow."
+      hot_air_balloon: "A striped balloon drifts above a bank of clouds. The burner flares beneath the envelope as the basket rises and gently lists."
       wishing_well: "A wooden bucket lifts a glowing draught from a stone well. Droplets return to the pool and a little burst of starlight marks the wish."
       smithy: "A trip hammer falls twice on a bar of hot metal. Hammer blows throw sparks past the anvil while smoke rises from the stone chimney."
       bell_pavilion: "A hanging bell swings beneath lacquered eaves. Each side of the swing sends another soft wave across the steps."

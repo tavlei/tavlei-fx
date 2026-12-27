@@ -1,0 +1,12 @@
+{
+  "asset": "cloud_cutter.mesh.json",
+  "kind": "Gold keel skyship with rigging, a rudder and a three part gas bag",
+  "triangles": 956,
+  "generator": {
+    "script": "tools/meshes/midway.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
