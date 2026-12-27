@@ -1985,8 +1985,32 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane, bank_vault, pottery, apothecary, bee_farm, puppet_stage, sorting_office, stable, weather_vane, weavers_loom, apple_press, fish_market, hot_spring, moon_library, watch_lantern, flower_stall, brewery, tollgate, tailor, roadside_inn, sun_temple, stamping_press, star_market, plant_nursery, snow_station, tiered_pagoda, sun_ziggurat, rose_chapel, suspended_viaduct, garden_minaret, cloud_keep, pearl_rotunda, fire_watch, basalt_oracle, stone_aqueduct, star_museum, meadow_shrine, hill_fort, saffron_arch, midnight_stage, wind_harp, crystal_reservoir, ice_citadel, lotus_court, amber_colossus, ribbon_lift, lunar_bridge, hourglass_hall, dragon_gate, orbital_radar, launch_bay, power_pylon, ice_drill, solar_tracker, pressure_gate, fusion_lab, scout_pad, freight_bot, thermal_vent, docking_clamp, cargo_sling, relay_dish, ore_separator, rescue_beacon, listening_array, radio_silo, plasma_hammer, colony_centrifuge, airlock_stairs, transfer_pipe, bio_foundry, scanner_arch, hydrogen_stack]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane, bank_vault, pottery, apothecary, bee_farm, puppet_stage, sorting_office, stable, weather_vane, weavers_loom, apple_press, fish_market, hot_spring, moon_library, watch_lantern, flower_stall, brewery, tollgate, tailor, roadside_inn, sun_temple, stamping_press, star_market, plant_nursery, snow_station, tiered_pagoda, sun_ziggurat, rose_chapel, suspended_viaduct, garden_minaret, cloud_keep, pearl_rotunda, fire_watch, basalt_oracle, stone_aqueduct, star_museum, meadow_shrine, hill_fort, saffron_arch, midnight_stage, wind_harp, crystal_reservoir, ice_citadel, lotus_court, amber_colossus, ribbon_lift, lunar_bridge, hourglass_hall, dragon_gate, orbital_radar, launch_bay, power_pylon, ice_drill, solar_tracker, pressure_gate, fusion_lab, scout_pad, freight_bot, thermal_vent, docking_clamp, cargo_sling, relay_dish, ore_separator, rescue_beacon, listening_array, radio_silo, plasma_hammer, colony_centrifuge, airlock_stairs, transfer_pipe, bio_foundry, scanner_arch, hydrogen_stack, hill_tram, forest_express, harbor_bus, snow_rescue, orchard_cart, race_pit, canal_metro, dune_buggy, pearl_junk, reef_sub, river_paddle, harbor_tug, port_lock, islet_skiff, canal_gondola, kayak_race, medevac_pad, twin_lift, storm_kite, ridge_glider, signal_blimp, cargo_drop, runway_beacon, orbital_shuttle]
     variant_specs:
+      orbital_shuttle: [realistic, arcane, idle]
+      runway_beacon: [realistic, tech, idle]
+      cargo_drop: [realistic, fire, idle]
+      signal_blimp: [realistic, arcane, idle]
+      ridge_glider: [realistic, earth, idle]
+      storm_kite: [realistic, nature, idle]
+      twin_lift: [realistic, tech, idle]
+      medevac_pad: [realistic, fire, idle]
+      kayak_race: [realistic, earth, idle]
+      canal_gondola: [realistic, arcane, idle]
+      islet_skiff: [realistic, nature, idle]
+      port_lock: [realistic, nature, idle]
+      harbor_tug: [realistic, tech, idle]
+      river_paddle: [realistic, fire, idle]
+      reef_sub: [realistic, earth, idle]
+      pearl_junk: [realistic, fire, idle]
+      dune_buggy: [realistic, earth, idle]
+      canal_metro: [realistic, tech, idle]
+      race_pit: [realistic, fire, idle]
+      orchard_cart: [realistic, nature, idle]
+      snow_rescue: [realistic, arcane, idle]
+      harbor_bus: [realistic, tech, idle]
+      forest_express: [realistic, nature, idle]
+      hill_tram: [realistic, fire, idle]
       hydrogen_stack: [realistic, arcane, idle]
       scanner_arch: [realistic, earth, idle]
       bio_foundry: [realistic, nature, idle]
@@ -2096,6 +2120,30 @@ values:
       watermill: [realistic, water, idle]
       windmill: [realistic, wind, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      orbital_shuttle: "A winged research shuttle clears a three storey gantry and its exhaust pit."
+      runway_beacon: "A runway control mast sweeps two beams above a lined tarmac and airport terminal."
+      cargo_drop: "A striped parachute steers a supply crate onto a marked landing zone."
+      signal_blimp: "Twin suspended signal lamps drift between a pair of city radio towers."
+      ridge_glider: "A slender glider banks into a thermal above three chalk ridges."
+      storm_kite: "A diamond kite leans in gusts above a line of windbreak trees."
+      twin_lift: "Fan blades tilt as the loading bay tests a twin lift plane."
+      medevac_pad: "A rescue helicopter runs up its three blades on the roof of a rural clinic."
+      kayak_race: "A pair of paddlers weave under a suspended slalom gate."
+      canal_gondola: "A high-prowed gondola slips past a canal palace with striped posts."
+      islet_skiff: "An outrigger skiff swings at anchor with a leaning palm and a stone marker."
+      port_lock: "A canal lock lifts a narrowboat and its water surface between depth gauges."
+      harbor_tug: "A tire-fender tug shuttles along stacks of containers on a quay."
+      river_paddle: "The red paddle of a twin stack packet boat turns under a white railing."
+      reef_sub: "A riveted yellow submersible surfaces along a branching coral ledge."
+      pearl_junk: "A junk rocks at its mooring below a broad eaved pearl house."
+      dune_buggy: "A roll-cage buggy bounces alongside a pair of eroded stone mesas."
+      canal_metro: "An elevated monorail crosses a canal with a line of lights reflected in the water."
+      race_pit: "A small race car runs through a start gate below a checkered sign."
+      orchard_cart: "A two-wheel fruit cart rolls below the bright crop in an orchard."
+      snow_rescue: "A gold plough clears the road beneath a pair of snowy peaks."
+      harbor_bus: "A bright commuter bus passes three high-rise buildings and a covered stop."
+      forest_express: "A forest engine shuttles between an evergreen stand and a red signal light."
+      hill_tram: "A single-car tram glides past a station clock on a red tiled platform."
       hydrogen_stack: "Two storage tanks flank an illuminated pressure gauge with a fluttering needle."
       scanner_arch: "A glowing crossbar scans a shipping container from top to bottom."
       bio_foundry: "A living sample spins in an open incubation pod between two ribbed filters."

@@ -3622,3 +3622,147 @@ aliases:
     variant: dash/last_stand
     element: holy
     unverified: true
+  - terms:
+      en: ["hill tram"]
+      ru: ["холмовой трамвай"]
+    variant: environment_loop/hill_tram
+    element: fire
+    unverified: true
+  - terms:
+      en: ["forest express"]
+      ru: ["лесной экспресс"]
+    variant: environment_loop/forest_express
+    element: nature
+    unverified: true
+  - terms:
+      en: ["harbor bus"]
+      ru: ["портовый автобус"]
+    variant: environment_loop/harbor_bus
+    element: tech
+    unverified: true
+  - terms:
+      en: ["snow rescue"]
+      ru: ["снежный спасатель"]
+    variant: environment_loop/snow_rescue
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["orchard cart"]
+      ru: ["телега в саду"]
+    variant: environment_loop/orchard_cart
+    element: nature
+    unverified: true
+  - terms:
+      en: ["race pit"]
+      ru: ["пит-стоп"]
+    variant: environment_loop/race_pit
+    element: fire
+    unverified: true
+  - terms:
+      en: ["canal metro"]
+      ru: ["монорельс у канала"]
+    variant: environment_loop/canal_metro
+    element: tech
+    unverified: true
+  - terms:
+      en: ["dune buggy"]
+      ru: ["песчаный багги"]
+    variant: environment_loop/dune_buggy
+    element: earth
+    unverified: true
+  - terms:
+      en: ["pearl junk"]
+      ru: ["джонка ловцов жемчуга"]
+    variant: environment_loop/pearl_junk
+    element: fire
+    unverified: true
+  - terms:
+      en: ["reef sub"]
+      ru: ["подлодка у рифа"]
+    variant: environment_loop/reef_sub
+    element: earth
+    unverified: true
+  - terms:
+      en: ["river paddle"]
+      ru: ["колёсный пароход"]
+    variant: environment_loop/river_paddle
+    element: fire
+    unverified: true
+  - terms:
+      en: ["harbor tug"]
+      ru: ["портовый буксир"]
+    variant: environment_loop/harbor_tug
+    element: tech
+    unverified: true
+  - terms:
+      en: ["port lock"]
+      ru: ["шлюз канала"]
+    variant: environment_loop/port_lock
+    element: nature
+    unverified: true
+  - terms:
+      en: ["islet skiff"]
+      ru: ["лодка у острова"]
+    variant: environment_loop/islet_skiff
+    element: nature
+    unverified: true
+  - terms:
+      en: ["canal gondola"]
+      ru: ["гондола у палаццо"]
+    variant: environment_loop/canal_gondola
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["kayak race"]
+      ru: ["гребной слалом"]
+    variant: environment_loop/kayak_race
+    element: earth
+    unverified: true
+  - terms:
+      en: ["medevac pad"]
+      ru: ["вертолёт санитарной службы"]
+    variant: environment_loop/medevac_pad
+    element: fire
+    unverified: true
+  - terms:
+      en: ["twin lift"]
+      ru: ["винты конвертоплана"]
+    variant: environment_loop/twin_lift
+    element: tech
+    unverified: true
+  - terms:
+      en: ["storm kite"]
+      ru: ["высотный змей"]
+    variant: environment_loop/storm_kite
+    element: nature
+    unverified: true
+  - terms:
+      en: ["ridge glider"]
+      ru: ["планер над хребтом"]
+    variant: environment_loop/ridge_glider
+    element: earth
+    unverified: true
+  - terms:
+      en: ["signal blimp"]
+      ru: ["дирижабль связи"]
+    variant: environment_loop/signal_blimp
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["cargo drop"]
+      ru: ["сброс груза"]
+    variant: environment_loop/cargo_drop
+    element: fire
+    unverified: true
+  - terms:
+      en: ["runway beacon"]
+      ru: ["огни аэродрома"]
+    variant: environment_loop/runway_beacon
+    element: tech
+    unverified: true
+  - terms:
+      en: ["orbital shuttle"]
+      ru: ["орбитальный челнок"]
+    variant: environment_loop/orbital_shuttle
+    element: arcane
+    unverified: true
