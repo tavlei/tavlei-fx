@@ -1,0 +1,134 @@
+// After npm run previews. Build from explicit entries and allowlisted content
+// only. A previous preview build may have left unrelated files under out/.
+import { readFileSync, writeFileSync, statSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
+import { buildSync } from 'esbuild';
+import { assetMime, assetsFor } from './fx-assets.mjs';
+
+const source = process.argv[2] ?? 'out/preview',
+  name = 'Tavlei-FX-Studies',
+  out = process.argv[3] ?? 'out/' + name + '.zip';
+const read = (p) => readFileSync(join(source, p));
+const string = (p) => read(p).toString('utf8');
+const rows = JSON.parse(string('index.json'));
+if (!rows.length) throw Error('No effects in that gallery.');
+const tree = Object.create(null),
+  files = Object.create(null),
+  used = new Set();
+function include(path, data, compressed = false) {
+  if (!/^[\w./-]+$/.test(path) || path.startsWith('/') || path.includes('..'))
+    throw Error('Invalid filename ' + path);
+  const bytes = typeof data === 'string' ? strToU8(data) : data;
+  tree[name + '/' + path] = compressed ? [bytes, { level: 0 }] : bytes;
+}
+function resource(path, mime = 'application/octet-stream') {
+  if (Object.hasOwn(files, path)) return;
+  const bytes = read(path);
+  if (
+    mime !== 'image/png' &&
+    /\/Users\/|\/home\/|file:\/\/\/|\/private\/var\/|https?:\/\/localhost:\d+|gh[pousr]_[A-Za-z0-9]{20,}/i.test(
+      bytes.toString(),
+    )
+  )
+    throw Error('Found a machine-specific reference in ' + path);
+  files[path] = 'data:' + mime + ';base64,' + bytes.toString('base64');
+}
+function json(path) {
+  resource(path, 'application/json');
+  return JSON.parse(string(path));
+}
+function license(path) {
+  include('licenses/' + path, read(path));
+  resource(path, 'text/plain');
+}
+for (const licenseName of [
+  'LICENSE.txt',
+  'three-license.txt',
+  'three.quarks-license.txt',
+  'quarks.core-license.txt',
+  'fflate-license.txt',
+  'zod-license.txt',
+])
+  license(licenseName);
+for (const kitFile of ['page.html.txt', 'main.js', 'scene.js', 'player.js', 'runtime.js'])
+  resource('kit/' + kitFile);
+resource('index.json', 'application/json');
+let paletteCount = 0;
+for (const row of rows) {
+  const s = row.slug;
+  if (!/^[a-z0-9_]+\/[a-z0-9_]+\/[a-z0-9_]+$/.test(s) || used.has(s))
+    throw Error('Invalid or duplicate effect ' + s);
+  used.add(s);
+  const fx = json('data/' + s + '.json');
+  if (
+    fx.id + '/' + fx.style !== s ||
+    fx.defaultElement !== row.element ||
+    JSON.stringify(Object.keys(fx.elements)) !== JSON.stringify(row.elements)
+  )
+    throw Error('Rebuild the gallery for ' + s);
+  paletteCount += row.elements.length;
+  for (const path of assetsFor(fx)) {
+    const mime = assetMime(path);
+    resource('assets/' + path, mime);
+    resource('assets/' + path + '.provenance.json', 'application/json');
+  }
+  for (const file of ['thumbs/' + s + '.png', 'motion/' + s + '.gif']) include(file, read(file), true);
+}
+// Chrome and WebKit cannot fetch arbitrary file:// URLs. Images can stay
+// ordinary local files. Textures, definitions, licenses and kit files are
+// data URLs so the offline export uses the normal browser fetch path.
+include('assets/collection.js', 'globalThis.TavleiCollection=' + JSON.stringify(files) + ';\n');
+const js = buildSync({
+  entryPoints: ['examples/previews/main.js'],
+  bundle: true,
+  format: 'iife',
+  minify: true,
+  legalComments: 'inline',
+  target: 'es2022',
+  write: false,
+  banner: { js: "var viewerBase=new URL('assets/viewer.js',document.baseURI).href;" },
+  define: { 'import.meta.url': 'viewerBase' },
+  alias: { '@tavlei-fx/spec': resolve('runtimes/web/src/spec-shim.ts') },
+});
+include('assets/viewer.js', js.outputFiles[0].contents);
+include('viewer.css', read('viewer.css'));
+const placeholder = '<script type="module" src="./assets/viewer.js"></script>';
+const html = string('index.html');
+if (!html.includes(placeholder)) throw Error('Missing viewer entry point');
+include(
+  'Open.html',
+  html
+    .replace(
+      placeholder,
+      '<script src="./assets/collection.js"></script><script src="./assets/viewer.js"></script>',
+    )
+    .replace('>Effect previews</span>', '>Offline collection</span>'),
+);
+include(
+  'README.txt',
+  [
+    'Tavlei FX · ' + rows.length + ' effects in review · ' + paletteCount + ' authored element choices',
+    '',
+    'Extract the entire archive. Open Open.html in a current WebGL 2 browser.',
+    'The gallery works without an internet connection. Keep all the folders next to Open.html.',
+    '',
+    'Search by name or element. Arrow keys browse and Space pauses playback.',
+    'Drag the model to orbit it. Use the timeline to inspect a frame.',
+    'Choose an element where available. Click Hit for effects that react to events.',
+    'Download ZIP saves one project locally. Extract it and double-click Play.html,',
+    'or read the included project README to edit the three.js example.',
+    '',
+    'Copy link gives you a public URL with the selected effect and palette.',
+    'Source and feedback links open GitHub and need a connection.',
+    'Recorded previews show the default element when WebGL is unavailable.',
+    '',
+    'These studies are in review. Art selection and cross-engine checks are pending.',
+    'See licenses/ for the MIT license and third-party notices. Individual exports',
+    'also include the asset provenance records.',
+    'https://github.com/tavlei/tavlei-fx',
+    '',
+  ].join('\n'),
+);
+writeFileSync(out, zipSync(tree, { level: 5, mtime: new Date(2026, 0, 1, 0, 0, 0) }), { flag: 'wx' });
+console.log('Built', out, statSync(out).size, 'bytes,', rows.length, 'studies,', paletteCount, 'palettes');

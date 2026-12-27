@@ -4,7 +4,7 @@ Cast a fireball, freeze the ground or open a black hole in three.js or Unity 6 U
 
 [Browse the catalog](https://tavlei.github.io/tavlei-fx/catalog/) and download one effect at a time. Each ZIP includes a player that opens offline and a Vite project you can edit. This checkout contains 461 effect IDs across 639 FXIR files.
 
-[Try the effects in review](https://tavlei.github.io/tavlei-fx/preview/). Orbit a cast or scrub its timeline. Choose **Download ZIP** on any card and open `Play.html` offline. Each ZIP includes the editable three.js project, FXIR and texture files for that effect. These studies are separate from the counts above.
+[Try the effects in review](https://tavlei.github.io/tavlei-fx/preview/) or [take 201 studies offline](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-201-Studies.zip). Extract the collection and open `Open.html`. Choose an element, orbit a cast or scrub its timeline. **Download ZIP** saves the selected effect as an editable three.js project, even offline. These studies are separate from the counts above.
 
 ![Tavlei FX arena preview](docs/media/arena-preview.webp)
 

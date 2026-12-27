@@ -1,5 +1,6 @@
 // A read-only FXIR viewer. The generated index pins every source link to the
 // revision of the emitting worktree. The URL selects a row, never a file path.
+import { resource, local, mapAssets } from './files.js';
 import { prepareDownload, saveDownload } from './download.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -16,7 +17,34 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(rig.fovDegrees, 1, 0.01, 100);
 const canvas = el('scene');
 const names = new Map();
-let controls, renderer, active, fx, instance, selection, request;
+let controls, renderer, active, fx, instance, selection, request, chosen;
+const palette = el('palette');
+function shareUrl() {
+  const url = new URL(local ? 'https://tavlei.github.io/tavlei-fx/preview/' : location.href);
+  url.hash = '';
+  url.searchParams.set('fx', active.slug);
+  if (chosen !== active.element) url.searchParams.set('element', chosen);
+  else url.searchParams.delete('element');
+  return url.href;
+}
+function showPalette(row, selected, recording = false) {
+  const choices = row.elements ?? [row.element];
+  chosen = choices.includes(selected) ? selected : row.element;
+  palette.replaceChildren(...choices.map((key) => new Option(label(key), key)));
+  palette.value = chosen;
+  palette.hidden = recording || choices.length < 2;
+  el('details').textContent = [
+    row.collection,
+    label(row.role),
+    palette.hidden ? label(chosen) : '',
+    label(row.style),
+    row.duration + ' s',
+  ]
+    .filter((v, i, a) => v && a.indexOf(v) === i)
+    .join(' · ');
+  const url = shareUrl();
+  if (!local && url !== location.href) history.replaceState(null, '', url);
+}
 let list = [],
   visible = [];
 let ready = false,
@@ -58,7 +86,7 @@ function place() {
   const { from, to } = placementFor(fx, rig);
   if (instance) instance.reset(from, to);
   else {
-    instance = playFx(fx, { element: active.element, from, to, seed: fx.seed });
+    instance = playFx(fx, { element: chosen, from, to, seed: fx.seed });
     scene.add(instance.object);
   }
   cursor = sample = 0;
@@ -105,6 +133,7 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 function fallback(row) {
+  showPalette(row, row.element, true);
   ready = false;
   setPlaying(false);
   canvas.hidden = el('view-controls').hidden = el('playback').hidden = el('help').hidden = true;
@@ -112,7 +141,7 @@ function fallback(row) {
   el('recording').src = reduced.matches ? 'thumbs/' + row.slug + '.png' : 'motion/' + row.slug + '.gif';
   el('recording').hidden = false;
 }
-function select(row, writeUrl = true) {
+function select(row, element) {
   if (!row) return;
   request?.abort();
   request = new AbortController();
@@ -127,21 +156,9 @@ function select(row, writeUrl = true) {
   active = row;
   el('download').disabled = false;
   el('export-status').textContent = '';
-  const url = new URL(location.href);
-  url.hash = '';
-  url.searchParams.set('fx', row.slug);
-  if (writeUrl && url.href !== location.href) history.replaceState(null, '', url);
+  showPalette(row, element);
   el('name').textContent = title(row);
   document.title = title(row) + ' · Tavlei FX';
-  el('details').textContent = [
-    row.collection,
-    label(row.role),
-    label(row.element),
-    label(row.style),
-    row.duration + ' s',
-  ]
-    .filter((v, i, a) => a.indexOf(v) === i)
-    .join(' · ');
   el('summary').textContent = row.description;
   el('source').href = row.source;
   el('review').href = 'https://github.com/tavlei/tavlei-fx/pull/' + row.pr;
@@ -163,7 +180,7 @@ function select(row, writeUrl = true) {
 }
 async function loadRow(row, ticket, signal) {
   try {
-    const response = await fetch('data/' + row.slug + '.json', { signal });
+    const response = await fetch(resource('data/' + row.slug + '.json'), { signal });
     if (!response.ok) throw Error('Cannot load ' + row.slug);
     const data = await response.json();
     if (selection !== ticket) return;
@@ -195,7 +212,7 @@ function filter() {
   visible = list.filter(
     (row) =>
       (!set || set === row.collection) &&
-      [row.slug, row.element, row.collection, row.description]
+      [row.slug, ...(row.elements ?? [row.element]), row.collection, row.description]
         .join(' ')
         .toLowerCase()
         .replace(/[_/]/g, ' ')
@@ -247,7 +264,7 @@ function buildCards() {
 
 el('download').onclick = async () => {
   if (!active || el('download').disabled) return;
-  const row = active;
+  const row = { ...active, preferred: chosen };
   const signal = request.signal;
   const status = el('export-status');
   const button = el('download');
@@ -259,12 +276,16 @@ el('download').onclick = async () => {
     saveDownload(archive);
     status.textContent = 'Extract the ZIP and open Play.html. Editable Vite source is included.';
   } catch (error) {
-    if (!signal.aborted) status.textContent = 'Download failed. Check your connection and try again.';
+    if (!signal.aborted)
+      status.textContent = local
+        ? 'Could not export. Try extracting the entire collection again.'
+        : 'Download failed. Check your connection and try again.';
   } finally {
     if (!signal.aborted) button.disabled = false;
   }
 };
 
+palette.onchange = () => select(active, palette.value);
 el('search').oninput = el('collection').onchange = filter;
 el('clear').onclick = () => {
   el('search').value = el('collection').value = '';
@@ -302,12 +323,12 @@ slider.oninput = () => {
   }
 };
 el('share').onclick = async () => {
-  const url = location.href.split('#')[0];
+  const url = shareUrl();
   try {
     await navigator.clipboard.writeText(url);
-    if (url === location.href.split('#')[0]) el('share').textContent = 'Copied';
+    if (url === shareUrl()) el('share').textContent = 'Copied';
   } catch {
-    if (url !== location.href.split('#')[0]) return;
+    if (url !== shareUrl()) return;
     el('link').value = url;
     el('link').hidden = false;
     el('link').select();
@@ -330,19 +351,24 @@ reduced.addEventListener('change', () => {
 });
 
 async function start() {
-  list = await (await fetch('index.json')).json();
+  if (local) el('get-all').hidden = true;
+  mapAssets(THREE.DefaultLoadingManager);
+  list = await (await fetch(resource('index.json'))).json();
   if (!list.length) throw Error('No previews in this build');
   // Start the grid with examples of different roles. Keep the rest in batch order.
   const highlights = [
     'snow_globe',
     'mushroom_circle',
+    'tome',
     'firestorm',
     'crescent_wings',
     'frozen_spires',
+    'sword_rain',
     'lantern',
     'seed_pod',
     'ice_bridge',
     'astrolabe',
+    'prism',
   ];
   const rank = (r) => (highlights.includes(r.variant) ? highlights.indexOf(r.variant) : highlights.length);
   list.sort((a, b) => rank(a) - rank(b));
@@ -375,7 +401,7 @@ async function start() {
   }
   const key = new URL(location.href).searchParams.get('fx');
   const row = list.find((r) => r.slug === key) ?? list.find((r) => r.slug === 'portal/snow_globe/toon') ?? list[0];
-  select(row);
+  select(row, key === row.slug ? new URL(location.href).searchParams.get('element') : undefined);
   if (!mobile.matches && key) {
     const card = names.get(row.slug);
     if (card.offsetTop > el('gallery').clientHeight) el('gallery').scrollTop = card.offsetTop - 148;

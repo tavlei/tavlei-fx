@@ -1,0 +1,135 @@
+// Run the actual archive in a browser that cannot reach any servers. Also
+// extract a textured effect as a nested project, preserving its chosen palette.
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { unzipSync, strFromU8 } from 'three/addons/libs/fflate.module.js';
+import { mkdtempSync, rmSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { resolve, dirname, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
+
+const archive = process.argv[2] ?? 'out/Tavlei-FX-Studies.zip';
+const entries = unzipSync(readFileSync(archive));
+const rows = JSON.parse(readFileSync(join(process.argv[3] ?? 'out/preview', 'index.json'), 'utf8'));
+const prefix = 'Tavlei-FX-Studies/';
+const pick =
+  rows.find((r) => r.hasMesh && r.elements.length > 1) ?? rows.find((r) => r.elements.length > 1) ?? rows[0];
+assert.ok(pick);
+const tmp = mkdtempSync(join(tmpdir(), 'FX offline '));
+const browser = await chromium.launch({ args: ['--mute-audio', '--enable-unsafe-swiftshader'] });
+try {
+  for (const [name, bytes] of Object.entries(entries)) {
+    assert.ok(name.startsWith(prefix) && !name.includes('..') && /^[\w./-]+$/.test(name), name);
+    const dest = resolve(tmp, name);
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, bytes);
+  }
+  const ctx = await browser.newContext({
+    offline: true,
+    acceptDownloads: true,
+    reducedMotion: 'reduce',
+    viewport: { width: 1032, height: 818 },
+  });
+  const p = await ctx.newPage(),
+    errors = [];
+  ctx.on('request', (r) => {
+    if (/^https?:/.test(r.url())) errors.push('Network ' + r.url().slice(0, 150));
+  });
+  ctx.on('page', (page) => page.on('pageerror', (e) => errors.push(e.message)));
+  p.on('pageerror', (e) => errors.push(e.message));
+  p.on('console', (m) => {
+    if (m.type() === 'error' || m.text().startsWith('Displaying the recorded'))
+      errors.push(m.text().slice(0, 220));
+  });
+  p.setDefaultTimeout(14000);
+  await p.addInitScript(() =>
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }),
+  );
+  const start = pathToFileURL(join(tmp, prefix, 'Open.html')).href;
+  await p.goto(start);
+  const ready = async () => {
+    await p.waitForSelector('#loading[hidden]', { state: 'attached' });
+    assert.deepEqual(errors, []);
+    assert.equal(await p.locator('#play').isVisible(), true);
+    assert.equal(await p.locator('#recording').isVisible(), false);
+  };
+  await ready();
+  const count = await p.locator('#cards button').count();
+  assert.equal(count, rows.length);
+  const focus = async (row) => {
+    await p.locator('button:has(img[src="thumbs/' + row.slug + '.png"])').click();
+    await ready();
+    assert.equal(await p.getAttribute('#source', 'href'), row.source);
+    assert.equal(await p.inputValue('#palette'), row.element);
+  };
+  if (process.argv.includes('--all')) {
+    for (const row of rows) {
+      await focus(row);
+      for (const palette of row.elements) {
+        if (palette === row.element) continue;
+        await p.selectOption('#palette', palette);
+        await ready();
+        assert.equal(await p.inputValue('#palette'), palette);
+      }
+    }
+  } else {
+    for (const row of new Set([
+      rows.at(-1),
+      rows.find((r) => r.hasMesh),
+      rows.find((r) => r.lifecycle === 'compound'),
+    ]))
+      if (row) await focus(row);
+  }
+  await focus(pick);
+  const tint = pick.elements.find((x) => x !== pick.element) ?? pick.element;
+  if (tint !== pick.element) await p.selectOption('#palette', tint);
+  await ready();
+  await p.click('#share');
+  const share = new URL(await p.inputValue('#link'));
+  assert.equal(share.origin, 'https://tavlei.github.io');
+  assert.equal(share.pathname, '/tavlei-fx/preview/');
+  assert.equal(share.searchParams.get('fx'), pick.slug);
+  assert.equal(share.searchParams.get('element') ?? pick.element, tint);
+  for (const width of [320, 391, 905, 1176]) {
+    await p.setViewportSize({ width, height: 861 });
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
+  }
+  if (process.env.CAPTURE_PREVIEW) await p.screenshot({ path: 'out/offline.jpg', type: 'jpeg', quality: 85 });
+  const [download] = await Promise.all([p.waitForEvent('download'), p.click('#download')]);
+  const files = unzipSync(readFileSync(await download.path()));
+  const folder = download.suggestedFilename().slice(0, -4) + '/';
+  const html = files[folder + 'Play.html'];
+  const fx = JSON.parse(strFromU8(files[folder + 'effect.json']));
+  assert.equal(fx.id + '/' + fx.style, pick.slug);
+  assert.ok(html);
+  writeFileSync(join(tmp, 'Play.html'), html);
+  const nested = await ctx.newPage();
+  await nested.goto(pathToFileURL(join(tmp, 'Play.html')).href);
+  await nested.locator('#scene').waitFor();
+  assert.equal(await nested.inputValue('#element'), tint);
+  await nested.close();
+  await p.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+      return kind === 'webgl2' ? null : get.call(this, kind, ...args);
+    };
+  });
+  await p.goto(start);
+  await p.locator('#recording').waitFor();
+  assert.ok(await p.locator('#recording').evaluate((n) => n.decode().then(() => n.naturalWidth)));
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  await p.click('#next');
+  await p.waitForFunction(() => document.getElementById('recording').src.endsWith('.gif'));
+  assert.ok(await p.locator('#recording').evaluate((n) => n.decode().then(() => n.naturalWidth)));
+  assert.deepEqual(errors, []);
+  console.log(
+    'Passed offline collection, public links, still and animated fallback, nested ZIP and palette',
+    count,
+    pick.slug,
+    tint,
+    process.argv.includes('--all') ? 'all palettes' : 'sample',
+  );
+} finally {
+  await browser.close();
+  rmSync(tmp, { recursive: true, force: true });
+}

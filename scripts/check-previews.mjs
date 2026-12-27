@@ -53,6 +53,24 @@ try {
     assert.equal(await page.locator('#play').textContent(), 'Play');
     assert.deepEqual(issues, []);
   }
+  const multiple = rows.find((r) => r.elements?.length > 1);
+  if (multiple) {
+    const selected = multiple.elements.find((x) => x !== multiple.element);
+    const baseFx = base + '?fx=' + encodeURIComponent(multiple.slug);
+    await page.goto(baseFx + '&element=unknown');
+    await page.locator('#play').waitFor();
+    assert.equal(page.url(), baseFx);
+    assert.equal(await page.inputValue('#palette'), multiple.element);
+    await page.selectOption('#palette', selected);
+    await page.locator('#play').waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('element'), selected);
+    await page.reload();
+    await page.locator('#play').waitFor();
+    assert.equal(await page.inputValue('#palette'), selected);
+    await page.click('#next');
+    await page.locator('#play').waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('element'), null);
+  }
   await page.locator('#search').fill('does-not-exist');
   await page.locator('#clear').click();
   assert.equal(await page.locator('#cards button:visible').count(), rows.length);

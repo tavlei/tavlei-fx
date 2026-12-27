@@ -24,7 +24,7 @@
         <a href="#gallery" class="browse">Browse</a
         ><a class="arena" href="https://tavlei.github.io/tavlei-fx/">Arena</a>
         <a class="arena" href="https://tavlei.github.io/tavlei-fx/catalog/">Library</a>
-        <a class="star" href="https://github.com/tavlei/tavlei-fx"><span aria-hidden="true">☆</span> GitHub</a>
+        <a class="star" href="https://github.com/tavlei/tavlei-fx"><span aria-hidden="true">☆</span><b>Star on</b> GitHub</a>
       </nav>
     </header>
     <main>
@@ -59,7 +59,10 @@
               ><button id="next" aria-label="Next effect">→</button>
             </div>
           </div>
-          <p id="details"></p>
+          <div class="meta">
+            <p id="details"></p>
+            <select id="palette" hidden aria-label="Element"></select>
+          </div>
           <p id="summary"></p>
           <div class="actions">
             <button type="button" class="primary" id="download" disabled>Download ZIP</button>
@@ -67,6 +70,7 @@
             <a id="review" target="_blank" rel="noopener">Leave feedback</a>
             <button id="share" type="button">Copy link</button>
           </div>
+          <small id="get-all"><a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-201-Studies.zip">Get 201 effects for offline use ↓</a></small>
           <small id="export-status" aria-live="polite"></small>
           <input id="link" readonly hidden aria-label="Shareable link" />
           <small

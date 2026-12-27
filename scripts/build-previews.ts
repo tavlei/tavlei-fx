@@ -101,6 +101,7 @@ for (let i = 0; i < args.length; i += 3) {
       collection,
       pr: Number(pr),
       element: el,
+      elements: Object.keys(fx.elements),
       role,
       style: key.style,
       variant,
