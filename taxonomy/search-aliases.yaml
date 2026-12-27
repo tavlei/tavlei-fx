@@ -430,3 +430,99 @@ aliases:
     variant: summon/sentry_bot
     element: tech
     unverified: true
+  - terms:
+      en: ["skipping stone"]
+      ru: ["прыгающий по воде камень"]
+    variant: splash/skipping_stone
+    element: water
+    unverified: true
+  - terms:
+      en: ["whale spout"]
+      ru: ["хвост кита"]
+    variant: splash/whale_spout
+    element: water
+    unverified: true
+  - terms:
+      en: ["reef break"]
+      ru: ["прибой на рифе"]
+    variant: line_wave/reef_break
+    element: water
+    unverified: true
+  - terms:
+      en: ["coral maze"]
+      ru: ["коралловая чаща"]
+    variant: zone/coral_maze
+    element: nature
+    unverified: true
+  - terms:
+      en: ["sea conch"]
+      ru: ["зов ракушки"]
+    variant: cast/sea_conch
+    element: water
+    unverified: true
+  - terms:
+      en: ["jellyfish"]
+      ru: ["светящиеся медузы"]
+    variant: environment_loop/jellyfish
+    element: water
+    unverified: true
+  - terms:
+      en: ["pufferfish"]
+      ru: ["рыба-шар"]
+    variant: projectile/pufferfish
+    element: water
+    unverified: true
+  - terms:
+      en: ["pearl"]
+      ru: ["морская жемчужина"]
+    variant: pickup/pearl
+    element: water
+    unverified: true
+  - terms:
+      en: ["koi pair"]
+      ru: ["два карпа кои"]
+    variant: aura/koi_pair
+    element: water
+    unverified: true
+  - terms:
+      en: ["sea spray"]
+      ru: ["исцеляющие брызги"]
+    variant: heal/sea_spray
+    element: water
+    unverified: true
+  - terms:
+      en: ["anchor drop"]
+      ru: ["удар якорем"]
+    variant: aoe/anchor_drop
+    element: water
+    unverified: true
+  - terms:
+      en: ["tide shell"]
+      ru: ["водяной купол с ракушками"]
+    variant: shield/tide_shell
+    element: water
+    unverified: true
+  - terms:
+      en: ["water whip"]
+      ru: ["водяной хлыст"]
+    variant: chain/water_whip
+    element: water
+    unverified: true
+  - terms:
+      en: ["sea foam"]
+      ru: ["рассыпаться пеной"]
+    variant: death/sea_foam
+    element: water
+    unverified: true
+  - terms:
+      en: ["porthole"]
+      ru: ["морской иллюминатор"]
+    variant: portal/porthole
+    element: water
+    unverified: true
+  - terms:
+      en: ["brine jet"]
+      ru: ["струя солёной воды"]
+    variant: cone/brine_jet
+    element: water
+    unverified: true
