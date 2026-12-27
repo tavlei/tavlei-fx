@@ -1,0 +1,11 @@
+{
+  "asset": "edge_dawn.png",
+  "kind": "Shaded blade backing. The first rays of a sunrise break over a low sword line",
+  "generator": {
+    "script": "tools/textures/procedural/fencing.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1000,3 +1000,147 @@ aliases:
     variant: pickup/sand_clock
     element: arcane
     unverified: true
+  - terms:
+      en: ["swallow turn"]
+      ru: ["поворот ласточки"]
+    variant: slash/swallow_turn
+    element: wind
+    unverified: true
+  - terms:
+      en: ["orchid draw"]
+      ru: ["распускающийся клинок"]
+    variant: slash/orchid_draw
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["widow shears"]
+      ru: ["ножницы вдовы"]
+    variant: slash/widow_shears
+    element: blood
+    unverified: true
+  - terms:
+      en: ["three reapers"]
+      ru: ["три косы"]
+    variant: slash/three_reapers
+    element: void
+    unverified: true
+  - terms:
+      en: ["stag crown"]
+      ru: ["ветвистый удар"]
+    variant: slash/stag_crown
+    element: nature
+    unverified: true
+  - terms:
+      en: ["manta dive"]
+      ru: ["нырок ската"]
+    variant: slash/manta_dive
+    element: water
+    unverified: true
+  - terms:
+      en: ["broken spine"]
+      ru: ["перелом клинка"]
+    variant: slash/broken_spine
+    element: ice
+    unverified: true
+  - terms:
+      en: ["viper tongue"]
+      ru: ["змеиный язык"]
+    variant: slash/viper_tongue
+    element: poison
+    unverified: true
+  - terms:
+      en: ["waning moon"]
+      ru: ["убывающая луна"]
+    variant: slash/waning_moon
+    element: ice
+    unverified: true
+  - terms:
+      en: ["coil cutter"]
+      ru: ["конический разрез"]
+    variant: slash/coil_cutter
+    element: wind
+    unverified: true
+  - terms:
+      en: ["tusk flurry"]
+      ru: ["удар клыками"]
+    variant: slash/tusk_flurry
+    element: physical
+    unverified: true
+  - terms:
+      en: ["ribbon eight"]
+      ru: ["восьмёрка сабли"]
+    variant: slash/ribbon_eight
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["cage cut"]
+      ru: ["решётка разрезов"]
+    variant: slash/cage_cut
+    element: tech
+    unverified: true
+  - terms:
+      en: ["sunrise edge"]
+      ru: ["кромка рассвета"]
+    variant: slash/sunrise_edge
+    element: holy
+    unverified: true
+  - terms:
+      en: ["thorned hook"]
+      ru: ["шипастый крюк"]
+    variant: slash/thorned_hook
+    element: nature
+    unverified: true
+  - terms:
+      en: ["screw thrust"]
+      ru: ["винтовой выпад"]
+    variant: slash/screw_thrust
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["wave rake"]
+      ru: ["волновые порезы"]
+    variant: slash/wave_rake
+    element: water
+    unverified: true
+  - terms:
+      en: ["sun spikes"]
+      ru: ["солнечные спицы"]
+    variant: slash/sun_spikes
+    element: fire
+    unverified: true
+  - terms:
+      en: ["crane feather"]
+      ru: ["перо журавля"]
+    variant: slash/crane_feather
+    element: wind
+    unverified: true
+  - terms:
+      en: ["scorpion sting"]
+      ru: ["жало скорпиона"]
+    variant: slash/scorpion_sting
+    element: poison
+    unverified: true
+  - terms:
+      en: ["fleche"]
+      ru: ["стреловидный выпад"]
+    variant: slash/fleche
+    element: physical
+    unverified: true
+  - terms:
+      en: ["compass cut"]
+      ru: ["восьмисторонний удар"]
+    variant: slash/compass_cut
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["hurricane blades"]
+      ru: ["лезвия урагана"]
+    variant: slash/hurricane_blades
+    element: wind
+    unverified: true
+  - terms:
+      en: ["wolf jaw"]
+      ru: ["волчья пасть"]
+    variant: slash/wolf_jaw
+    element: blood
+    unverified: true
