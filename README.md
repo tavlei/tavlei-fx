@@ -6,7 +6,11 @@ This checkout contains 461 effect IDs across 639 FXIR files. Each file describes
 
 ![Tavlei FX arena preview](docs/media/arena-preview.webp)
 
-[Play online](https://tavlei.github.io/tavlei-fx/) · [Run the arena](#run-the-arena) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
+[Play online](https://tavlei.github.io/tavlei-fx/) · [Offline arena](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-Arena.zip) · [Eight Vite starters](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-8-Starters.zip) · [Ask a coding agent](#ask-a-coding-agent) · [three.js](#threejs) · [Unity](#unity) · [CLI and MCP](#cli-and-mcp)
+
+## React Three Fiber
+
+[Play Rune Break](https://tavlei.github.io/tavlei-fx/fiber/) or [download its source](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-React.zip). Cast a fireball, an ice blade or a lightning bolt to break nine runes. The [React example](examples/fiber) shows how to play an impact from `onHit`, step the effects in `useFrame` and dispose the runtime on unmount. It bundles eight definitions and one texture. In the extracted folder run `npm install` and `npm run dev`.
 
 ## Run the arena
 

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "A fresh Vite project that plays a tavlei-fx effect. Installs the package from a local checkout (the repo is private until launch).",
+  "description": "A Vite project that plays a tavlei-fx effect using the package in this checkout.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
