@@ -1,0 +1,2593 @@
+{
+  "defaultElement": "dark",
+  "duration": 3.61,
+  "elements": {
+    "dark": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#281a47",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#281a47",
+          "t": 1
+        }
+      ],
+      "id": "pit",
+      "lifetime": 3.61,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -3,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.09,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "mark",
+      "lifetime": 3.61,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -1,
+        "texture": {
+          "file": "textures/toon/dusk_glyph.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 3.285,
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 6,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "hand_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "hand_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        32.82,
+        6.42,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "hand_0",
+      "lifetime": 2.021,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/dusk_grasp.png"
+        }
+      },
+      "rotation": 16,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.231,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.351
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "hand_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "hand_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        14.853552,
+        6.42,
+        10.791738
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "hand_1",
+      "lifetime": 2.021,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_grasp.png"
+        }
+      },
+      "rotation": 12.9442719,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.4300000000000002,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.702
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "hand_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "hand_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        10.141938,
+        6.42,
+        31.213673999999997
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "hand_2",
+      "lifetime": 2.021,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/dusk_grasp.png"
+        }
+      },
+      "rotation": 4.9442719,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.629,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.053
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "hand_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "hand_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.673552,
+        6.42,
+        17.461398
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "hand_3",
+      "lifetime": 2.021,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_grasp.png"
+        }
+      },
+      "rotation": -4.9442719,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.231,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.404
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "hand_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "hand_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -26.551938,
+        6.42,
+        19.291113000000003
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "hand_4",
+      "lifetime": 2.021,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/dusk_grasp.png"
+        }
+      },
+      "rotation": -12.9442719,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.4300000000000002,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.755
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "hand_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "hand_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.36,
+        6.42,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "hand_5",
+      "lifetime": 2.021,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_grasp.png"
+        }
+      },
+      "rotation": -16,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.629,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.106
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "hand_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "hand_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -26.551938,
+        6.42,
+        -19.291113000000003
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "hand_6",
+      "lifetime": 2.021,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/dusk_grasp.png"
+        }
+      },
+      "rotation": -12.9442719,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.231,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.457
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "hand_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "hand_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.673552,
+        6.42,
+        -17.461398
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "hand_7",
+      "lifetime": 2.021,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_grasp.png"
+        }
+      },
+      "rotation": -4.9442719,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.4300000000000002,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.808
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "hand_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "hand_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        10.141938,
+        6.42,
+        -31.213673999999997
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "hand_8",
+      "lifetime": 2.021,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/toon/dusk_grasp.png"
+        }
+      },
+      "rotation": 4.9442719,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.629,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.159
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "hand_9_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "hand_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        14.853552,
+        6.42,
+        -10.791738
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "hand_9",
+      "lifetime": 2.021,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/toon/dusk_grasp.png"
+        }
+      },
+      "rotation": 12.9442719,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.231,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.06
+        ],
+        [
+          0.36,
+          1.08
+        ],
+        [
+          0.55,
+          1
+        ],
+        [
+          0.84,
+          0.91
+        ],
+        [
+          1,
+          0.13
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      },
+      "velocity": [
+        0,
+        0.153,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.126
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fingers_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fingers_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        32.82,
+        23.67,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#ff539b",
+          "t": 1
+        }
+      ],
+      "id": "fingers_0",
+      "lifetime": 0.674,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "star"
+      },
+      "shape": {
+        "radius": 0.117,
+        "type": "sphere"
+      },
+      "size": 0.111,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0.382,
+      "sub": true,
+      "velocity": [
+        0,
+        0.33,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4769999999999999
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fingers_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fingers_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        14.853552,
+        23.67,
+        10.791738
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#ff539b",
+          "t": 1
+        }
+      ],
+      "id": "fingers_1",
+      "lifetime": 0.674,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "star"
+      },
+      "shape": {
+        "radius": 0.117,
+        "type": "sphere"
+      },
+      "size": 0.111,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0.382,
+      "sub": true,
+      "velocity": [
+        0,
+        0.33,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.8279999999999998
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fingers_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fingers_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        10.141938,
+        23.67,
+        31.213673999999997
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#ff539b",
+          "t": 1
+        }
+      ],
+      "id": "fingers_2",
+      "lifetime": 0.674,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "star"
+      },
+      "shape": {
+        "radius": 0.117,
+        "type": "sphere"
+      },
+      "size": 0.111,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0.382,
+      "sub": true,
+      "velocity": [
+        0,
+        0.33,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.179
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fingers_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fingers_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.673552,
+        23.67,
+        17.461398
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#ff539b",
+          "t": 1
+        }
+      ],
+      "id": "fingers_3",
+      "lifetime": 0.674,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "star"
+      },
+      "shape": {
+        "radius": 0.117,
+        "type": "sphere"
+      },
+      "size": 0.111,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0.382,
+      "sub": true,
+      "velocity": [
+        0,
+        0.33,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.53
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fingers_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fingers_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -26.551938,
+        23.67,
+        19.291113000000003
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#ff539b",
+          "t": 1
+        }
+      ],
+      "id": "fingers_4",
+      "lifetime": 0.674,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "star"
+      },
+      "shape": {
+        "radius": 0.117,
+        "type": "sphere"
+      },
+      "size": 0.111,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0.382,
+      "sub": true,
+      "velocity": [
+        0,
+        0.33,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.881
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fingers_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fingers_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.36,
+        23.67,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#ff539b",
+          "t": 1
+        }
+      ],
+      "id": "fingers_5",
+      "lifetime": 0.674,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "star"
+      },
+      "shape": {
+        "radius": 0.117,
+        "type": "sphere"
+      },
+      "size": 0.111,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0.382,
+      "sub": true,
+      "velocity": [
+        0,
+        0.33,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.2319999999999998
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fingers_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fingers_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -26.551938,
+        23.67,
+        -19.291113000000003
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#ff539b",
+          "t": 1
+        }
+      ],
+      "id": "fingers_6",
+      "lifetime": 0.674,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "star"
+      },
+      "shape": {
+        "radius": 0.117,
+        "type": "sphere"
+      },
+      "size": 0.111,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0.382,
+      "sub": true,
+      "velocity": [
+        0,
+        0.33,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.5829999999999997
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fingers_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fingers_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.673552,
+        23.67,
+        -17.461398
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#ff539b",
+          "t": 1
+        }
+      ],
+      "id": "fingers_7",
+      "lifetime": 0.674,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "star"
+      },
+      "shape": {
+        "radius": 0.117,
+        "type": "sphere"
+      },
+      "size": 0.111,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0.382,
+      "sub": true,
+      "velocity": [
+        0,
+        0.33,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.32399999999999984
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fingers_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fingers_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        10.141938,
+        23.67,
+        -31.213673999999997
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#ff539b",
+          "t": 1
+        }
+      ],
+      "id": "fingers_8",
+      "lifetime": 0.674,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "star"
+      },
+      "shape": {
+        "radius": 0.117,
+        "type": "sphere"
+      },
+      "size": 0.111,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0.382,
+      "sub": true,
+      "velocity": [
+        0,
+        0.33,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6750000000000003
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "fingers_9_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "fingers_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        14.853552,
+        23.67,
+        -10.791738
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ff539b",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#ff539b",
+          "t": 1
+        }
+      ],
+      "id": "fingers_9",
+      "lifetime": 0.674,
+      "loop": false,
+      "maxParticles": 9,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "star"
+      },
+      "shape": {
+        "radius": 0.117,
+        "type": "sphere"
+      },
+      "size": 0.111,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.01
+        ],
+        [
+          0.25,
+          1.03
+        ],
+        [
+          0.67,
+          0.45
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "world",
+      "speed": 0.382,
+      "sub": true,
+      "velocity": [
+        0,
+        0.33,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "zone/grasping_hands",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 3.61,
+      "name": "loop",
+      "start": 0
+    }
+  ],
+  "rigView": "elevated",
+  "seed": 74,
+  "style": "toon",
+  "taxonomy": {
+    "attach": [
+      "area"
+    ],
+    "intensity": "damage",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "zone"
+  }
+}

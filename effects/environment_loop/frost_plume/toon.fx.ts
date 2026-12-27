@@ -1,0 +1,106 @@
+// A hot spring under a layer of ice exhales drifting puffs. Frozen flecks condense in the cold air above the vent.
+import { cel, bloom, glint, out, ink } from '../../../spec/src/cels';
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter } from '../../../spec/src/fxir';
+import {
+  sphere,
+  circle,
+  drift,
+  fade,
+  solid,
+  paint,
+  flat,
+  phases,
+  part,
+  at,
+  radial,
+  ring,
+  colors,
+} from '../../../spec/src/layers';
+
+const emitters: Emitter[] = [
+  ...[-1, 1].flatMap((s) =>
+    at(
+      [0.43 * s, 0.11, -0.05],
+      cel({
+        id: 'rock_' + (s + 1),
+        phase: 'loop',
+        map: 'rime_spire',
+        frames: 1,
+        rotation: -s * 35,
+        lifetime: 3.3,
+        size: s === 1 ? 0.78 : 1.08,
+        order: 1,
+      }),
+    ),
+  ),
+  part({
+    id: 'vent',
+    phase: 'loop',
+    size: 0.893,
+    lifetime: 3.3,
+    color: solid('#59d1f6'),
+    render: flat('disc', -1),
+  }),
+  cel({
+    id: 'billow',
+    phase: 'loop',
+    map: 'rime_powder',
+    count: 0,
+    bursts: Array.from({ length: 10 }, (_, i) => ({ time: i * 0.336, count: i % 5 ? 2 : 4 })),
+    shape: sphere(0.105),
+    lifetime: [0.882, 1.326],
+    velocity: [0.417, 0.954, 0],
+    noise: drift(0.223, 0.93),
+    speed: 0.122,
+    size: [0.77, 1.173],
+    sizeOverLifetime: out,
+    color: fade('#94d4ff', '#e5fcff', 0.74),
+    order: 2,
+  }),
+  ...ring(8, (a, i) =>
+    at(
+      radial(a, 0.14, 0.69),
+      cel({
+        id: 'nucleate_' + i,
+        phase: 'loop',
+        map: 'rime_flake',
+        frames: 24,
+        size: 0.316 + (i % 3) * 0.083,
+        velocity: radial(a, 0.697, 0.532),
+        gravity: 0.47,
+        lifetime: 1.166,
+        noise: drift(0.28),
+        sizeOverLifetime: glint,
+        order: 3,
+      }),
+      i * 0.394,
+    ),
+  ),
+  part({
+    id: 'mist',
+    phase: 'loop',
+    rate: 16,
+    count: 0,
+    lifetime: 0.761,
+    shape: circle(0.23),
+    speed: 0.47,
+    velocity: [0, 1.32, 0],
+    size: [0.076, 0.178],
+    color: ink('#9ed9fa'),
+    sizeOverLifetime: bloom,
+    render: paint('disc', 2),
+  }),
+];
+export default defineEffect({
+  id: 'environment_loop/frost_plume',
+  style: 'toon',
+  taxonomy: { role: 'environment_loop', attach: ['point'], lifecycle: 'loop', intensity: 'idle', perf: 'pc' },
+  seed: 70,
+  duration: 3.3,
+  phases: phases(['loop', 3.3]),
+  motion: { kind: 'none' },
+  defaultElement: 'ice',
+  elements: colors('ice'),
+  emitters,
+});

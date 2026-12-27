@@ -1,4 +1,5 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { parse as parseYaml } from 'yaml';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
@@ -57,10 +58,23 @@ describe('jobsFromCatalog', () => {
     expect(jobsFromCatalog([core, { ...gen, element: 'fire', key: 'slash/arc:fire:toon:damage' }])[0]!.cells).toHaveLength(2);
   });
 
-  it('1760 cells group into 905 jobs including six toon spell studies', () => {
+  it('keeps the 1760 base cells and 905 jobs and adds one job per explicit variant spec', () => {
     const cells = loadCatalogCells(join(import.meta.dirname, '../../../catalog.yaml'));
-    expect(cells).toHaveLength(1760);
-    expect(jobsFromCatalog(cells)).toHaveLength(905);
+    const roles = parseYaml(readFileSync(join(import.meta.dirname, '../../../taxonomy/role.yaml'), 'utf8')) as {
+      values: Array<{ id: string; variant_specs?: Record<string, [string, string, string]> }>;
+    };
+    const expected = new Map(roles.values.flatMap(role =>
+      Object.entries(role.variant_specs ?? {}).map(([variant, [style, element, intensity]]) => {
+        const id = role.id + '/' + variant;
+        return [id, [id, element, style, intensity].join(':')] as const;
+      }),
+    ));
+    const base = cells.filter(c => !expected.has(c.id));
+    expect(base).toHaveLength(1760);
+    expect(jobsFromCatalog(base)).toHaveLength(905);
+    const additions = cells.filter(c => expected.has(c.id));
+    expect(additions.map(c => c.key).sort()).toEqual([...expected.values()].sort());
+    expect(jobsFromCatalog(cells)).toHaveLength(905 + expected.size);
   });
 });
 

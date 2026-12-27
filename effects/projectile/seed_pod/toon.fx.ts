@@ -1,0 +1,97 @@
+// A whirling three-winged pod drags a spray of leaves along its arc and germinates into a tiny thicket on contact.
+import { cel, pop, bloom, implode, ink, flash } from '../../../spec/src/cels';
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter } from '../../../spec/src/fxir';
+import { sphere, drift, solid, paint, phases, part, at, colors } from '../../../spec/src/layers';
+
+const emitters: Emitter[] = [
+  part({
+    id: 'release',
+    phase: 'anticipation',
+    size: 0.42,
+    lifetime: 0.16,
+    color: solid('#ffb950'),
+    sizeOverLifetime: pop,
+    render: paint('star'),
+  }),
+  cel({
+    id: 'seed',
+    phase: 'travel',
+    map: 'grove_pod',
+    frames: 24,
+    cycles: 3,
+    space: 'local',
+    size: 0.86,
+    lifetime: 0.78,
+    order: 4,
+  }),
+  cel({
+    id: 'leaves',
+    phase: 'travel',
+    map: 'grove_leaf',
+    frames: 24,
+    rate: 25,
+    size: [0.173, 0.338],
+    shape: sphere(0.206),
+    noise: drift(0.39),
+    lifetime: 0.62,
+    rotation: [-146, 149],
+    sizeOverLifetime: implode,
+    velocity: [0, -0.29, 0],
+    order: 1,
+  }),
+  part({
+    id: 'grain',
+    phase: 'travel',
+    size: 0.105,
+    rate: 47,
+    lifetime: 0.37,
+    velocity: [0, -0.15, 0],
+    color: ink('#ffbd57'),
+    sizeOverLifetime: implode,
+    render: paint('disc', 2),
+  }),
+  flash('burst', 'impact', 1, 0.2, '#fff9b5'),
+  ...[-1, 0, 1].flatMap((s) =>
+    at(
+      [s * 0.25, 0.23, 0],
+      cel({
+        id: 'bush_' + (s + 1),
+        phase: 'impact',
+        map: 'grove_frond',
+        size: s === 0 ? 1.548 : 1.17,
+        lifetime: 0.87,
+        rotation: s * -33,
+        order: 2,
+        sizeOverLifetime: bloom,
+      }),
+      Math.abs(s) * 0.13,
+    ),
+  ),
+  part({
+    id: 'sap',
+    phase: 'impact',
+    count: 19,
+    size: [0.086, 0.17],
+    shape: sphere(0.18),
+    speed: [0.5, 1.46],
+    velocity: [0, 1.73, 0],
+    gravity: 4.01,
+    lifetime: [0.51, 0.85],
+    sizeOverLifetime: implode,
+    color: ink('#beee62'),
+    render: paint('disc', 3),
+  }),
+];
+export default defineEffect({
+  id: 'projectile/seed_pod',
+  style: 'toon',
+  taxonomy: { role: 'projectile', attach: ['from_to'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
+  seed: 69,
+  duration: 1.94,
+  phases: phases(['anticipation', 0.12], ['travel', 0.88], ['impact', 1.16], ['dissipation', 1.94]),
+  motion: { kind: 'arc', height: 0.91 },
+  defaultElement: 'nature',
+  elements: colors('nature'),
+  emitters,
+});

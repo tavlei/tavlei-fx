@@ -1,0 +1,13 @@
+{
+  "asset": "dusk_mist.png",
+  "made_by": "tavlei-fx",
+  "licence": "CC0-1.0",
+  "tool": "pngjs",
+  "generator": "procedural geometry",
+  "script": "tools/textures/spellbook/night.mjs",
+  "ai_generated": false,
+  "code_assisted": true,
+  "cols": 4,
+  "rows": 4,
+  "loop": false
+}

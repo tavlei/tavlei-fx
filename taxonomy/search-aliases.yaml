@@ -136,3 +136,603 @@ aliases:
     variant: aoe/firestorm
     element: fire
     unverified: true
+  - terms:
+      en: ["constellation"]
+      ru: ["вспышка созвездия"]
+    variant: nova/constellation
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["moonfall"]
+      ru: ["падение луны"]
+    variant: sky_strike/moonfall
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["orbit lock"]
+      ru: ["орбитальная ловушка"]
+    variant: aoe/orbit_lock
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["star compass"]
+      ru: ["звёздный компас"]
+    variant: portal/star_compass
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["sundial"]
+      ru: ["солнечные часы"]
+    variant: cast/sundial
+    element: holy
+    unverified: true
+  - terms:
+      en: ["hourglass"]
+      ru: ["песочные часы над зоной"]
+    variant: telegraph/hourglass
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["astrolabe"]
+      ru: ["щит астролябия"]
+    variant: shield/astrolabe
+    element: holy
+    unverified: true
+  - terms:
+      en: ["crescent wings"]
+      ru: ["крылья из лунных перьев"]
+    variant: aura/crescent_wings
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["comet shard"]
+      ru: ["осколок кометы"]
+    variant: projectile/comet_shard
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["north star"]
+      ru: ["полярная звезда"]
+    variant: world_ui/north_star
+    element: holy
+    unverified: true
+  - terms:
+      en: ["zenith"]
+      ru: ["достижение зенита"]
+    variant: level_up/zenith
+    element: holy
+    unverified: true
+  - terms:
+      en: ["mushroom circle"]
+      ru: ["грибной круг"]
+    variant: aoe/mushroom_circle
+    element: nature
+    unverified: true
+  - terms:
+      en: ["bramble patch"]
+      ru: ["кустарник с шипами"]
+    variant: zone/bramble_patch
+    element: poison
+    unverified: true
+  - terms:
+      en: ["sprout"]
+      ru: ["росток в ладони"]
+    variant: cast/sprout
+    element: nature
+    unverified: true
+  - terms:
+      en: ["pollen burst"]
+      ru: ["целебная пыльца"]
+    variant: heal/pollen_burst
+    element: nature
+    unverified: true
+  - terms:
+      en: ["pond lily"]
+      ru: ["кувшинка на воде"]
+    variant: environment_loop/pond_lily
+    element: water
+    unverified: true
+  - terms:
+      en: ["butterflies"]
+      ru: ["рой бабочек"]
+    variant: celebration/butterflies
+    element: nature
+    unverified: true
+  - terms:
+      en: ["dandelion"]
+      ru: ["одуванчик на ветру"]
+    variant: nova/dandelion
+    element: wind
+    unverified: true
+  - terms:
+      en: ["seedling"]
+      ru: ["рождение саженца"]
+    variant: spawn/seedling
+    element: nature
+    unverified: true
+  - terms:
+      en: ["thorn"]
+      ru: ["укол шипами"]
+    variant: impact/thorn
+    element: poison
+    unverified: true
+  - terms:
+      en: ["seed pod"]
+      ru: ["летучее семя"]
+    variant: projectile/seed_pod
+    element: nature
+    unverified: true
+  - terms:
+      en: ["ice totem"]
+      ru: ["ледяной тотем"]
+    variant: aoe/ice_totem
+    element: ice
+    unverified: true
+  - terms:
+      en: ["ice bridge"]
+      ru: ["ледяной мост"]
+    variant: line_wave/ice_bridge
+    element: ice
+    unverified: true
+  - terms:
+      en: ["glacier"]
+      ru: ["ледяной бастион"]
+    variant: shield/glacier
+    element: ice
+    unverified: true
+  - terms:
+      en: ["snowflake"]
+      ru: ["взрыв снежинки"]
+    variant: nova/snowflake
+    element: ice
+    unverified: true
+  - terms:
+      en: ["avalanche"]
+      ru: ["предупреждение о лавине"]
+    variant: telegraph/avalanche
+    element: ice
+    unverified: true
+  - terms:
+      en: ["frozen spires"]
+      ru: ["ледяные пики"]
+    variant: ground_slam/frozen_spires
+    element: ice
+    unverified: true
+  - terms:
+      en: ["icicle"]
+      ru: ["луч из сосулек"]
+    variant: beam/icicle
+    element: ice
+    unverified: true
+  - terms:
+      en: ["frost plume"]
+      ru: ["ледяной пар"]
+    variant: environment_loop/frost_plume
+    element: ice
+    unverified: true
+  - terms:
+      en: ["frost crown"]
+      ru: ["корона стужи"]
+    variant: cast/frost_crown
+    element: ice
+    unverified: true
+  - terms:
+      en: ["snow globe"]
+      ru: ["портал в снежный шар"]
+    variant: portal/snow_globe
+    element: ice
+    unverified: true
+  - terms:
+      en: ["skate"]
+      ru: ["ледяное скольжение"]
+    variant: movement/skate
+    element: ice
+    unverified: true
+  - terms:
+      en: ["snow flurry"]
+      ru: ["снежная круговерть"]
+    variant: vortex/snow_flurry
+    element: ice
+    unverified: true
+  - terms:
+      en: ["snowball"]
+      ru: ["снежок"]
+    variant: projectile/snowball
+    element: ice
+    unverified: true
+  - terms:
+      en: ["circuit grid"]
+      ru: ["печатный круг"]
+    variant: magic_circle/circuit_grid
+    element: tech
+    unverified: true
+  - terms:
+      en: ["radar ping"]
+      ru: ["отметки на радаре"]
+    variant: world_ui/radar_ping
+    element: tech
+    unverified: true
+  - terms:
+      en: ["battery"]
+      ru: ["заряженная батарея"]
+    variant: pickup/battery
+    element: tech
+    unverified: true
+  - terms:
+      en: ["railgun"]
+      ru: ["рельсовый ускоритель"]
+    variant: beam/railgun
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["pixel shift"]
+      ru: ["пиксельный переход"]
+    variant: teleport/pixel_shift
+    element: tech
+    unverified: true
+  - terms:
+      en: ["coilgun"]
+      ru: ["дульная катушка"]
+    variant: muzzle/coilgun
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["honeycomb"]
+      ru: ["сотовая защита"]
+    variant: shield/honeycomb
+    element: tech
+    unverified: true
+  - terms:
+      en: ["drone swarm"]
+      ru: ["эскорт дронов"]
+    variant: aura/drone_swarm
+    element: tech
+    unverified: true
+  - terms:
+      en: ["gyroscope"]
+      ru: ["гироскопический снаряд"]
+    variant: projectile/gyroscope
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["short circuit"]
+      ru: ["короткое замыкание"]
+    variant: impact_surface/short_circuit
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["shutter"]
+      ru: ["портал с диафрагмой"]
+    variant: portal/shutter
+    element: tech
+    unverified: true
+  - terms:
+      en: ["power outage"]
+      ru: ["импульс отключения"]
+    variant: nova/power_outage
+    element: tech
+    unverified: true
+  - terms:
+      en: ["piston run"]
+      ru: ["волна поршней"]
+    variant: line_wave/piston_run
+    element: tech
+    unverified: true
+  - terms:
+      en: ["arc welder"]
+      ru: ["сварочная дуга"]
+    variant: environment_loop/arc_welder
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["sentry bot"]
+      ru: ["призыв дрона"]
+    variant: summon/sentry_bot
+    element: tech
+    unverified: true
+  - terms:
+      en: ["skipping stone"]
+      ru: ["прыгающий по воде камень"]
+    variant: splash/skipping_stone
+    element: water
+    unverified: true
+  - terms:
+      en: ["whale spout"]
+      ru: ["хвост кита"]
+    variant: splash/whale_spout
+    element: water
+    unverified: true
+  - terms:
+      en: ["reef break"]
+      ru: ["прибой на рифе"]
+    variant: line_wave/reef_break
+    element: water
+    unverified: true
+  - terms:
+      en: ["coral maze"]
+      ru: ["коралловая чаща"]
+    variant: zone/coral_maze
+    element: nature
+    unverified: true
+  - terms:
+      en: ["sea conch"]
+      ru: ["зов ракушки"]
+    variant: cast/sea_conch
+    element: water
+    unverified: true
+  - terms:
+      en: ["jellyfish"]
+      ru: ["светящиеся медузы"]
+    variant: environment_loop/jellyfish
+    element: water
+    unverified: true
+  - terms:
+      en: ["pufferfish"]
+      ru: ["рыба-шар"]
+    variant: projectile/pufferfish
+    element: water
+    unverified: true
+  - terms:
+      en: ["pearl"]
+      ru: ["морская жемчужина"]
+    variant: pickup/pearl
+    element: water
+    unverified: true
+  - terms:
+      en: ["koi pair"]
+      ru: ["два карпа кои"]
+    variant: aura/koi_pair
+    element: water
+    unverified: true
+  - terms:
+      en: ["sea spray"]
+      ru: ["исцеляющие брызги"]
+    variant: heal/sea_spray
+    element: water
+    unverified: true
+  - terms:
+      en: ["anchor drop"]
+      ru: ["удар якорем"]
+    variant: aoe/anchor_drop
+    element: water
+    unverified: true
+  - terms:
+      en: ["tide shell"]
+      ru: ["водяной купол с ракушками"]
+    variant: shield/tide_shell
+    element: water
+    unverified: true
+  - terms:
+      en: ["water whip"]
+      ru: ["водяной хлыст"]
+    variant: chain/water_whip
+    element: water
+    unverified: true
+  - terms:
+      en: ["sea foam"]
+      ru: ["рассыпаться пеной"]
+    variant: death/sea_foam
+    element: water
+    unverified: true
+  - terms:
+      en: ["porthole"]
+      ru: ["морской иллюминатор"]
+    variant: portal/porthole
+    element: water
+    unverified: true
+  - terms:
+      en: ["brine jet"]
+      ru: ["струя солёной воды"]
+    variant: cone/brine_jet
+    element: water
+    unverified: true
+  - terms:
+      en: ["caldera"]
+      ru: ["огненная кальдера"]
+    variant: aoe/caldera
+    element: lava
+    unverified: true
+  - terms:
+      en: ["basalt fault"]
+      ru: ["базальтовый разлом"]
+    variant: zone/basalt_fault
+    element: lava
+    unverified: true
+  - terms:
+      en: ["magma bomb"]
+      ru: ["магматическая бомба"]
+    variant: explosion/magma_bomb
+    element: lava
+    unverified: true
+  - terms:
+      en: ["forge hammer"]
+      ru: ["небесный молот кузнеца"]
+    variant: sky_strike/forge_hammer
+    element: fire
+    unverified: true
+  - terms:
+      en: ["ash column"]
+      ru: ["столб раскалённого пепла"]
+    variant: vortex/ash_column
+    element: fire
+    unverified: true
+  - terms:
+      en: ["obsidian"]
+      ru: ["обсидиановая броня"]
+    variant: shield/obsidian
+    element: lava
+    unverified: true
+  - terms:
+      en: ["anvil"]
+      ru: ["удар по наковальне"]
+    variant: ground_slam/anvil
+    element: fire
+    unverified: true
+  - terms:
+      en: ["cinder wheel"]
+      ru: ["огненное колесо"]
+    variant: projectile/cinder_wheel
+    element: fire
+    unverified: true
+  - terms:
+      en: ["ember sickle"]
+      ru: ["серп из огня"]
+    variant: slash/ember_sickle
+    element: fire
+    unverified: true
+  - terms:
+      en: ["kiln"]
+      ru: ["кузнечное пламя в ладони"]
+    variant: cast/kiln
+    element: fire
+    unverified: true
+  - terms:
+      en: ["ember rain"]
+      ru: ["огненный дождь"]
+    variant: weather/ember_rain
+    element: fire
+    unverified: true
+  - terms:
+      en: ["infernal gate"]
+      ru: ["врата преисподней"]
+    variant: portal/infernal_gate
+    element: lava
+    unverified: true
+  - terms:
+      en: ["solar rake"]
+      ru: ["солнечный резак"]
+    variant: beam/solar_rake
+    element: fire
+    unverified: true
+  - terms:
+      en: ["firewalk"]
+      ru: ["огненные шаги"]
+    variant: dash/firewalk
+    element: fire
+    unverified: true
+  - terms:
+      en: ["pyroclastic"]
+      ru: ["пирокластическое облако"]
+    variant: smoke_cloud/pyroclastic
+    element: lava
+    unverified: true
+  - terms:
+      en: ["obsidian crack"]
+      ru: ["трещина в обсидиане"]
+    variant: impact_surface/obsidian_crack
+    element: lava
+    unverified: true
+  - terms:
+      en: ["vent line"]
+      ru: ["предупреждение о прорыве лавы"]
+    variant: telegraph/vent_line
+    element: lava
+    unverified: true
+  - terms:
+      en: ["maw"]
+      ru: ["портал-пасть"]
+    variant: portal/maw
+    element: dark
+    unverified: true
+  - terms:
+      en: ["ravens"]
+      ru: ["рассыпаться стаей воронов"]
+    variant: death/ravens
+    element: dark
+    unverified: true
+  - terms:
+      en: ["bat swarm"]
+      ru: ["переход через стаю летучих мышей"]
+    variant: teleport/bat_swarm
+    element: dark
+    unverified: true
+  - terms:
+      en: ["eclipsed eye"]
+      ru: ["глаз затмения"]
+    variant: cast/eclipsed_eye
+    element: void
+    unverified: true
+  - terms:
+      en: ["specter"]
+      ru: ["снаряд-призрак"]
+    variant: projectile/specter
+    element: dark
+    unverified: true
+  - terms:
+      en: ["grasping hands"]
+      ru: ["поле хватающих рук"]
+    variant: zone/grasping_hands
+    element: dark
+    unverified: true
+  - terms:
+      en: ["dark star"]
+      ru: ["тёмная звезда"]
+    variant: nova/dark_star
+    element: void
+    unverified: true
+  - terms:
+      en: ["talon rake"]
+      ru: ["след призрачных когтей"]
+    variant: slash/talon_rake
+    element: dark
+    unverified: true
+  - terms:
+      en: ["night watch"]
+      ru: ["ночной дозор"]
+    variant: aura/night_watch
+    element: dark
+    unverified: true
+  - terms:
+      en: ["gravekeeper"]
+      ru: ["страж склепа"]
+    variant: summon/gravekeeper
+    element: dark
+    unverified: true
+  - terms:
+      en: ["night spears"]
+      ru: ["копья из тьмы"]
+    variant: sky_strike/night_spears
+    element: dark
+    unverified: true
+  - terms:
+      en: ["grim mark"]
+      ru: ["метка рока"]
+    variant: impact/grim_mark
+    element: dark
+    unverified: true
+  - terms:
+      en: ["soul thread"]
+      ru: ["нить отнятой души"]
+    variant: beam/soul_thread
+    element: void
+    unverified: true
+  - terms:
+      en: ["gargoyle"]
+      ru: ["каменная маска горгульи"]
+    variant: shield/gargoyle
+    element: dark
+    unverified: true
+  - terms:
+      en: ["cursed"]
+      ru: ["проклятый лут"]
+    variant: loot_beam/cursed
+    element: dark
+    unverified: true
+  - terms:
+      en: ["void bloom"]
+      ru: ["вспышка пустоцвета"]
+    variant: explosion/void_bloom
+    element: void
+    unverified: true
+  - terms:
+      en: ["chain cage"]
+      ru: ["клетка из цепей"]
+    variant: ground_slam/chain_cage
+    element: dark
+    unverified: true
+  - terms:
+      en: ["dusk roost"]
+      ru: ["летучие мыши в сумерках"]
+    variant: environment_loop/dusk_roost
+    element: dark
+    unverified: true
