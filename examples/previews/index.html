@@ -9,6 +9,14 @@
       content="Spin, slow down and inspect new Tavlei FX particle effects for three.js. Browse the source and leave feedback before they join the main collection."
     />
     <title>Effect previews · Tavlei FX</title>
+    <meta property="og:title" content="Tavlei FX · 1,000 playable VFX studies" />
+    <meta property="og:description" content="Explore spells, impacts and moving dioramas in WebGL. Download a scene, a GIF or the complete offline collection." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/home/studies.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A selection of magic, creatures and moving buildings rendered in Tavlei FX." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="./viewer.css" />
     <link rel="icon" href="data:," />
   </head>
@@ -72,6 +80,7 @@
           <p id="summary"></p>
           <div class="actions">
             <button type="button" class="primary" id="download" disabled>Download ZIP</button>
+            <button id="model" type="button" title="Animated meshes and textures. For particle layers, use Download ZIP." hidden>Download GLB</button>
             <a id="mixer">Edit in mixer ↗</a>
             <a id="gif" download title="Default palette and studio camera">Reference GIF ↓</a>
             <a id="source" target="_blank" rel="noopener">View source</a>
@@ -79,7 +88,7 @@
             <button id="share" disabled type="button">Copy link</button>
             <button id="embed" disabled type="button" title="Copy an HTML iframe for this effect">Copy embed</button>
           </div>
-          <small id="get-all"><a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-400-Studies.zip">Get 400 effects for offline use ↓</a></small>
+          <small id="get-all"><a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-1000-Studies.zip">Get 1,000 previews offline ↓</a></small>
           <small id="export-status" aria-live="polite"></small>
           <input id="link" readonly hidden aria-label="Link or HTML to copy" />
           <small

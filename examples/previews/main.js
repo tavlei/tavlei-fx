@@ -4,7 +4,8 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
-import { prepareDownload, saveDownload } from './download.js';
+import { hasDiorama } from './diorama.mjs';
+import { prepareDiorama, prepareDownload, saveDownload } from './download.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { playFx } from '../../runtimes/web/src/effect';
@@ -176,6 +177,8 @@ function select(row, element) {
   instance = null;
   fx = null;
   active = row;
+  el('model').hidden = !hasDiorama(row);
+  el('model').disabled = false;
   for (const id of ['download', 'share', 'embed']) el(id).disabled = false;
   el('export-status').textContent = '';
   showPalette(row, element);
@@ -270,11 +273,7 @@ function cycle(offset) {
   if (!visible.length) return;
   const current = visible.indexOf(active);
   const index =
-    current < 0
-      ? offset < 0
-        ? visible.length - 1
-        : 0
-      : (current + offset + visible.length) % visible.length;
+    current < 0 ? (offset < 0 ? visible.length - 1 : 0) : (current + offset + visible.length) % visible.length;
   select(visible[index]);
   if (!mobile.matches) names.get(active.slug).scrollIntoView({ block: 'nearest' });
 }
@@ -312,6 +311,26 @@ function buildCards() {
   }
   filter();
 }
+
+el('model').onclick = async () => {
+  const button = el('model');
+  if (!active || !hasDiorama(active) || button.disabled) return;
+  const signal = request.signal;
+  const status = el('export-status');
+  button.disabled = true;
+  status.textContent = 'Building the animated model…';
+  try {
+    const payload = await prepareDiorama(active, signal);
+    if (signal.aborted) return;
+    saveDownload(payload);
+    status.textContent =
+      'The GLB includes both meshes, textures and one looping animation. Use Download ZIP for particles.';
+  } catch {
+    if (!signal.aborted) status.textContent = 'Could not build the GLB. Check the gallery files and try again.';
+  } finally {
+    if (!signal.aborted) button.disabled = false;
+  }
+};
 
 el('download').onclick = async () => {
   if (!active || el('download').disabled) return;
@@ -437,8 +456,14 @@ async function start() {
   // Start the grid with examples of different roles. Keep the rest in batch order.
   const highlights = [
     'cloud_keep',
+    'lantern_mouse',
+    'solar_scar',
     'copper_drake',
+    'hill_tram',
+    'celestial_knot',
     'frost_dial',
+    'knight_order',
+    'comet_dive',
     'ember_spiral',
     'rose_chapel',
     'heartline',

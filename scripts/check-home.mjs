@@ -1,6 +1,7 @@
 // Run after node scripts/arena-pages.mjs. Optionally point PREVIEWS at a built gallery.
 import { chromium } from 'playwright';
 import { strict as assert } from 'node:assert';
+import { readFileSync } from 'node:fs';
 import { effectCount } from './home.mjs';
 import { resolve, sep } from 'node:path';
 
@@ -48,6 +49,25 @@ try {
   assert.ok((await page.title()).includes(String(effectCount())));
   assert.equal(await page.inputValue('#combo'), 'wings');
   assert.equal(await page.locator('#rail button').count(), 8);
+  const sets = await page
+    .locator('.strip a')
+    .evaluateAll((links) =>
+      links.map((link) => [link.textContent.trim(), link.href, link.querySelector('img').src]),
+    );
+  assert.equal(new Set(sets.map(([key]) => key)).size, 6);
+  const studies = preview ? JSON.parse(readFileSync(resolve(preview, 'index.json'), 'utf8')) : null;
+  for (const [name, dest, thumb] of sets) {
+    const url = new URL(dest);
+    assert.equal(url.pathname, '/tavlei-fx/preview/');
+    assert.equal(url.searchParams.get('set'), name);
+    const slug = url.searchParams.get('fx');
+    assert.equal(thumb, home + 'preview/thumbs/' + slug + '.png');
+    if (studies)
+      assert.ok(
+        studies.some((row) => row.collection === name && row.slug === slug),
+        name,
+      );
+  }
   for (const width of [320, 390, 701, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 925 });
     await page.locator('footer').scrollIntoViewIfNeeded();

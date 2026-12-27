@@ -1,5 +1,6 @@
 // Run the actual archive in a browser that cannot reach any servers. Also
 // extract a textured effect as a nested project, preserving its chosen palette.
+import { hasDiorama } from '../examples/previews/diorama.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { unzipSync, strFromU8 } from 'three/addons/libs/fflate.module.js';
@@ -78,17 +79,34 @@ try {
   if (rows.length >= 4) {
     await p.evaluate(
       (keys) => {
-        for (const slug of keys)
-          document.querySelector('button:has(img[src="thumbs/' + slug + '.png"])').click();
+        for (const slug of keys) document.querySelector('button:has(img[src="thumbs/' + slug + '.png"])').click();
       },
       [rows[1].slug, rows[2].slug, rows[1].slug, rows[3].slug],
     );
     await ready();
     assert.equal(await p.getAttribute('#source', 'href'), rows[3].source);
   }
+  const diorama = rows.find(hasDiorama);
+  if (diorama) {
+    await focus(diorama);
+    const [download] = await Promise.all([p.waitForEvent('download'), p.click('#model')]);
+    const file = readFileSync(await download.path());
+    assert.equal(file.toString('ascii', 0, 4), 'glTF');
+    assert.equal(file.readUInt32LE(8), file.length);
+    const doc = JSON.parse(file.toString('utf8', 20, 20 + file.readUInt32LE(12)));
+    assert.equal(doc.asset.extras.effect, diorama.slug);
+    assert.equal(doc.animations[0].channels.length, 2);
+    assert.ok(!(await status()).kitReady);
+    const other = rows.find((row) => !hasDiorama(row));
+    if (other) {
+      await focus(other);
+      assert.ok(await p.locator('#model').isHidden());
+    }
+  }
   if (process.argv.includes('--all')) {
-    for (const row of rows) {
+    for (const [index, row] of rows.entries()) {
       await focus(row);
+      if ((index + 1) % 100 === 0) console.log('Checked offline studies', index + 1);
       for (const palette of row.elements) {
         if (palette === row.element) continue;
         await p.selectOption('#palette', palette);
