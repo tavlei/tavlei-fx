@@ -9,6 +9,23 @@
 
 [![An orb changes from ice to fire and moves along the timeline. Two more presets show a windmill and a winged mage.](https://tavlei.github.io/tavlei-fx/mixer.gif)](https://tavlei.github.io/tavlei-fx/mix/?preset=frost%20duel)
 
+## Export a transparent sprite sheet
+
+Turn the camera to the angle you want. Choose **Sprites** in the toolbar or the four-square icon on a phone. Only visible layers enter the PNG. The stage and actors stay out of the image. Check the crop against a light or dark background. If an edge is clipped, close the dialog, zoom out and try again.
+
+Choose 16, 36 or 64 frames. Each square cell is 128, 256 or 512 pixels, up to 2048 pixels per side for the sheet. **Save sprites** gives you `effect.png`, `effect.json`, a helper for [PixiJS 8 animated sprites](https://pixijs.download/release/docs/scene.AnimatedSprite.html) named `pixi.mjs`, a local `Preview.html` and license notes. To play the sheet in PixiJS, copy both asset files to your public sprites directory and the helper to your game.
+
+```js
+import { createEffect } from './pixi.mjs';
+
+const spell = await createEffect('./sprites/effect.json');
+spell.position.set(180, 240);
+app.stage.addChild(spell);
+spell.play();
+```
+
+The PNG uses straight alpha. When additive light exceeds the original alpha, the exporter raises the alpha to preserve colour over black. A single RGBA layer can only approximate the original glow on brighter backgrounds. Effects that distort a 3D scene lose that interaction in the flat image.
+
 ## Use the project
 
 Unzip your download and open `Play.html` in a WebGL 2 browser for offline playback. The snapshot includes the player, the scene, all selected effects and the required textures and models.

@@ -1,5 +1,6 @@
 <script>
   import { onMount } from 'svelte';
+  import SheetDialog from './SheetDialog.svelte';
   import {
     MAX,
     settings,
@@ -210,6 +211,7 @@
     }
   }
   function shortcuts(e) {
+    if (document.querySelector('dialog[open]')) return;
     if (e.defaultPrevented || e.target.closest('button,input,select,a,textarea')) return;
     if (e.code === 'Space' && engine && !busy) {
       e.preventDefault();
@@ -337,6 +339,13 @@
           ><path d="M9 15l6-6m-4-3 2.5-2.5a5 5 0 0 1 7 7L18 13M6 11l-2.5 2.5a5 5 0 0 0 7 7L13 18" /></svg
         ><span>Copy link</span></button
       >
+      <SheetDialog
+        {engine}
+        {layers}
+        {playing}
+        link={bookmark}
+        disabled={!engine || saving || busy || !!issue || layers.every((l) => l.mute)}
+      />
       <button
         class="solid"
         disabled={saving || busy || !layers.length || layers.every((l) => l.mute)}
