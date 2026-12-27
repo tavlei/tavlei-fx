@@ -55,3 +55,24 @@ export function gridInfo(grid, tile, seconds) {
     },
   };
 }
+
+// GIF stores centiseconds. Some decoders turn delays shorter than 20 ms
+// into a long pause. Merge adjacent samples before quantizing the clock.
+export function gifPlan(frames, seconds) {
+  if (
+    !Number.isInteger(frames) ||
+    frames < 1 ||
+    frames > 64 ||
+    !Number.isFinite(seconds) ||
+    seconds <= 0 ||
+    seconds > 126
+  )
+    throw Error('Invalid clip');
+  const ticks = Math.max(2, Math.round(seconds * 100));
+  const count = Math.min(frames, Math.floor(ticks / 2));
+  const boundary = (i) => Math.round((i * ticks) / count);
+  return Array.from({ length: count }, (_, i) => ({
+    index: Math.floor(((i + 0.5) * frames) / count),
+    delay: 10 * (boundary(i + 1) - boundary(i)),
+  }));
+}

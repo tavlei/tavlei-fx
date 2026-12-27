@@ -49,6 +49,10 @@ try {
     await page.locator('#play').waitFor();
     assert.equal(new URL(page.url()).searchParams.get('fx'), row.slug);
     assert.equal(await page.locator('#source').getAttribute('href'), row.source);
+    assert.equal(await page.locator('#gif').getAttribute('href'), 'motion/' + row.slug + '.gif');
+    const mix = new URL(await page.locator('#mixer').getAttribute('href'));
+    assert.equal(mix.pathname, '/tavlei-fx/mix/');
+    assert.equal(mix.searchParams.get('fx'), [row.slug, row.element, 0, 0, 0, 0].join(','));
     assert.equal(
       await page.locator('#review').getAttribute('href'),
       'https://github.com/tavlei/tavlei-fx/pull/' + row.pr,
@@ -77,6 +81,11 @@ try {
     await page.selectOption('#palette', selected);
     await page.locator('#play').waitFor();
     assert.equal(new URL(page.url()).searchParams.get('element'), selected);
+    await page.selectOption('#setting','duel');
+    const mix = new URL(await page.locator('#mixer').getAttribute('href'));
+    assert.equal(mix.searchParams.get('fx'), [multiple.slug, selected, 0, 0, 0, 0].join(','));
+    assert.equal(mix.searchParams.get('stage'), 'duel');
+    await page.selectOption('#setting','');
     await page.reload();
     await page.locator('#play').waitFor();
     assert.equal(await page.inputValue('#palette'), selected);

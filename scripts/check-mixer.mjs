@@ -209,6 +209,65 @@ try {
   await flat.getByRole('button', { name: 'Next frame' }).click();
   assert.equal(await flat.locator('canvas').evaluate((el) => el.width), 128);
   await flat.close();
+  const intendedMs = Object.values(manifest.frames).reduce((sum, f) => sum + f.duration, 0);
+  for (const skin of ['ink', 'paper']) {
+    await dialog.getByLabel('Preview background').selectOption(skin);
+    const pendingGif = p.waitForEvent('download');
+    await dialog.getByRole('button', { name: 'Save GIF' }).click();
+    const download = await pendingGif;
+    assert.equal(download.suggestedFilename(), 'tavlei-fx-128px.gif');
+    const gifBytes = readFileSync(await download.path());
+    assert.equal(gifBytes.subarray(0, 6).toString(), 'GIF89a');
+    writeFileSync(join(dir, 'sprite', skin + '.gif'), gifBytes);
+    const decoded = await p.evaluate(async (data) => {
+      const decoder = new ImageDecoder({
+        type: 'image/gif',
+        data: Uint8Array.from(atob(data), (c) => c.charCodeAt(0)),
+      });
+      try {
+        await decoder.tracks.ready;
+        const track = decoder.tracks.selectedTrack;
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 128;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        let ms = 0,
+          sum = new Set(),
+          corner;
+        for (let index = 0; index < track.frameCount; index++) {
+          const { image } = await decoder.decode({ frameIndex: index });
+          if (image.displayWidth !== 128 || image.displayHeight !== 128) throw Error('Wrong GIF dimensions');
+          ms += image.duration / 1000;
+          ctx.drawImage(image, 0, 0);
+          const pixels = ctx.getImageData(0, 0, 128, 128).data;
+          if (index === 0) corner = pixels[0];
+          sum.add(pixels.reduce((s, v) => s + v, 0));
+          image.close();
+        }
+        return [track.frameCount, track.repetitionCount === Infinity, ms, sum.size, corner];
+      } finally {
+        decoder.close();
+      }
+    }, gifBytes.toString('base64'));
+    assert.equal(decoded[0], 16);
+    assert.equal(decoded[1], true);
+    assert.ok(Math.abs(decoded[2] - intendedMs) <= 6);
+    assert.ok(decoded[3] > 5);
+    assert.ok(skin === 'paper' ? decoded[4] > 194 : decoded[4] < 68);
+  }
+  assert.equal(await dialog.getByLabel('Sprite frame').inputValue(), '5');
+  let cancelled = false;
+  const unexpected = () => {
+    cancelled = true;
+  };
+  p.on('download', unexpected);
+  await dialog.getByRole('button', { name: 'Save GIF' }).click();
+  await p.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  await p.waitForTimeout(410);
+  p.off('download', unexpected);
+  assert.ok(!cancelled);
+  console.log('Looping GIF files decoded at both backgrounds, timing and cancellation passed');
+  await shot.click();
   await dialog.getByRole('button', { name: 'Close' }).click();
   console.log(
     'Transparent sprite ZIP, alpha, frame map, cancellation, phone layout and offline flipbook passed',

@@ -163,8 +163,8 @@ export async function prepareDownload(row, signal) {
   );
   return { filename: name + '.zip', bytes: zipSync(tree, { level: 5 }) };
 }
-export function saveDownload({ filename, bytes }) {
-  const url = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
+export function saveDownload({ filename, bytes, mime = 'application/zip' }) {
+  const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
   const link = document.createElement('a');
   link.href = url;
   link.download = filename;

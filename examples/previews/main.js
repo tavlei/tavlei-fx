@@ -31,6 +31,12 @@ function shareUrl() {
   else url.searchParams.delete('element');
   return url.href;
 }
+function editLink() {
+  const url = new URL('../mix/', shareUrl());
+  url.searchParams.set('stage', el('setting').value || 'studio');
+  url.searchParams.set('fx', [active.slug, chosen, 0, 0, 0, 0].join(','));
+  el('mixer').href = url.href;
+}
 function showPalette(row, selected, recording = false) {
   const choices = row.elements ?? [row.element];
   chosen = choices.includes(selected) ? selected : row.element;
@@ -46,6 +52,7 @@ function showPalette(row, selected, recording = false) {
   ]
     .filter((v, i, a) => v && a.indexOf(v) === i)
     .join(' · ');
+  editLink();
   const url = shareUrl();
   if (!local && url !== location.href) history.replaceState(null, '', url);
 }
@@ -166,6 +173,8 @@ function select(row, element) {
   document.title = title(row) + ' · Tavlei FX';
   el('summary').textContent = row.description;
   el('source').href = row.source;
+  el('gif').href = 'motion/' + row.slug + '.gif';
+  el('gif').download = 'tavlei-' + row.slug.replaceAll('/', '-') + '.gif';
   el('review').href = 'https://github.com/tavlei/tavlei-fx/pull/' + row.pr;
   el('link').hidden = true;
   el('share').textContent = 'Copy link';
@@ -385,6 +394,10 @@ async function start() {
   if (!list.length) throw Error('No previews in this build');
   // Start the grid with examples of different roles. Keep the rest in batch order.
   const highlights = [
+    'sunset_strait',
+    'pocket_watch',
+    'fair_wheel',
+    'familiar',
     'snow_globe',
     'mushroom_circle',
     'tome',
@@ -412,6 +425,7 @@ async function start() {
       controls.maxDistance = 15;
       pose = bindHarbor(scene, controls, el, () => {
         draw = true;
+        if (active) editLink();
         if (active && !local) history.replaceState(null, '', shareUrl());
       });
       controls.addEventListener('change', () => {
