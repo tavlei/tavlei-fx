@@ -1,0 +1,12 @@
+{
+  "asset": "water_lily.mesh.json",
+  "kind": "Two whorls of curved petals with a saffron centre",
+  "triangles": 1488,
+  "generator": {
+    "script": "tools/meshes/apothecary.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
