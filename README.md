@@ -15,6 +15,7 @@
 
 - **3D** — Open the [catalog](https://tavlei.github.io/tavlei-fx/catalog/) and choose **Download ZIP**. Each effect comes with an offline player and a Vite project you can edit. This checkout contains 461 effect IDs across 639 FXIR files.
 - **2D** — [Play 96 sprite sheets](https://tavlei.github.io/tavlei-fx/sprites/) or [download the pack](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-96-Sprites.zip). Each sheet has 36 transparent frames and a JSON timing map. [Play three at once in PixiJS 8](https://tavlei.github.io/tavlei-fx/sprites/pixi/) or [read the example](examples/pixi).
+- **Vue and Canvas** — [Play Spellstep](https://tavlei.github.io/tavlei-fx/steps/) or [get the offline game and source](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-Spellstep.zip). [The example](examples/steps) uses the last frame of each of 24 animated attacks as its hit map.
 - **Map markers** — [Try 24 animated signs](https://tavlei.github.io/tavlei-fx/sprites/markers/) or [download their PNGs, JSON and CSS](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-24-Markers.zip). Each 4 × 4 sheet loops on its own.
 - **Custom spells** — [Layer up to six effects](https://tavlei.github.io/tavlei-fx/mix/), drag their start times and share a link. Save the result as a GIF, a [transparent sprite sheet](examples/mixer#export-a-transparent-sprite-sheet) or a ZIP with an offline player and an [editable Svelte 5 project](examples/mixer).
 
