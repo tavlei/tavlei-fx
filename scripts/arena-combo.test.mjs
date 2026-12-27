@@ -1,7 +1,7 @@
 // Run from the checkout with npm run test:arena. Also included in npm test.
 import { globSync, mkdirSync, rmSync, mkdtempSync, writeFileSync, readFileSync, unlinkSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, sep } from 'node:path';
 import { assetMime, assetsFor } from './fx-assets.mjs';
 import { textureSelection, comboAssets } from './combo-assets.ts';
 import { parseCombo } from './parse-combo.ts';
@@ -283,7 +283,7 @@ test('texture CLI lists selected package assets, including impact dependencies',
     const expected = new Set();
     for (const id of ids) {
       const json = readFileSync('effects/' + id + '/realistic.fx.json', 'utf8');
-      for (const file of json.match(/textures\/[\w/-]+\.png/g) ?? []) expected.add('assets/' + file);
+      for (const file of json.match(/(?:textures\/[\w/-]+\.png|meshes\/[\w/-]+\.mesh\.json)/g) ?? []) expected.add('assets/' + file);
     }
     assert.ok(expected.size);
     assert.deepEqual(JSON.parse(result.stdout), [...expected].sort());
@@ -321,7 +321,10 @@ test('catalogue textures use only exact published ID and style pairs', () => {
   const result = run('aoe/blizzard/toon');
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), ['assets/textures/toon/frost_flake.png', 'assets/textures/toon/frost_shard.png']);
-  for (const name of ['aoe/blizzard/realistic', 'aoe/blizzard/TOON', '../aoe/blizzard/toon', 'aoe/blizzard/*']) {
+  // A previously missing style can be authored later. Derive an absent pair from the current catalog.
+  const published = new Set(globSync('effects/*/*/*.fx.json').map(path => path.split(sep).join('/').slice('effects/'.length, -'.fx.json'.length)));
+  const opposite = [...published].map(k => k.replace(/\/(realistic|toon)$/, (_, style) => style === 'toon' ? '/realistic' : '/toon')).find(k => !published.has(k));
+  for (const name of [opposite ?? 'aoe/blizzard/not_published', 'aoe/blizzard/TOON', '../aoe/blizzard/toon', 'aoe/blizzard/*']) {
     const invalid = run(name);
     assert.equal(invalid.status, 1);
     assert.equal(invalid.stdout, '');
@@ -334,7 +337,7 @@ test('copied catalogue links select exactly the files of their published style',
   for (const path of paths) {
     const raw = readFileSync(path, 'utf8');
     const { id, style, elements } = JSON.parse(raw);
-    const files = new Set(raw.match(/textures\/[\w/-]+\.png/g) ?? []);
+    const files = new Set(raw.match(/(?:textures\/[\w/-]+\.png|meshes\/[\w/-]+\.mesh\.json)/g) ?? []);
     for (const element of Object.keys(elements)) {
       const query = '?' + new URLSearchParams({ fx: id, style, element });
       assert.deepEqual(textureSelection(query), files, query);
