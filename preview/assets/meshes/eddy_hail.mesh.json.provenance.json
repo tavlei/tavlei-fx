@@ -1,0 +1,12 @@
+{
+  "asset": "eddy_hail.mesh.json",
+  "kind": "A cyclone of long crystal shards, milky contrails and broken glass",
+  "triangles": 3640,
+  "generator": {
+    "script": "tools/meshes/eddies.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

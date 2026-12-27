@@ -1,0 +1,12 @@
+{
+  "asset": "eddy_jellyfish.mesh.json",
+  "kind": "A translucent bell of cyan ribbons with scalloped fringe and trailing tendrils",
+  "triangles": 3488,
+  "generator": {
+    "script": "tools/meshes/eddies.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

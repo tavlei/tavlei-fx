@@ -1,0 +1,12 @@
+{
+  "asset": "eddy_blossom.mesh.json",
+  "kind": "Double flower of inward-rolled petals caught by a rotating updraft",
+  "triangles": 2880,
+  "generator": {
+    "script": "tools/meshes/eddies.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
