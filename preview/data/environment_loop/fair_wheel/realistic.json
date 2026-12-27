@@ -1,0 +1,7917 @@
+{
+  "defaultElement": "tech",
+  "duration": 4,
+  "elements": {
+    "tech": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "foundation_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "foundation",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -28.139999999999997,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.863,
+          "color": "#161528",
+          "t": 0
+        },
+        {
+          "a": 0.863,
+          "color": "#161528",
+          "t": 1
+        }
+      ],
+      "id": "foundation",
+      "lifetime": 4,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "horizontal",
+        "order": -4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.781,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.008333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "structure_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "structure",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        -28.59,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "structure",
+      "lifetime": 4.0001,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.146,
+        "mesh": {
+          "file": "meshes/fair_frame.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/harbor_slate.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_0",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.075
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_1",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        1
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_2",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        2
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_3",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        3
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.275
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_4",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        4
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_5",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        5
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_6",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        6
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.475
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_7",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        7
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.5416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_8",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        8
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_9_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_9",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        9
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.675
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_10_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_10",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        10
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_11_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_11",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        11
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_12_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_12",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_12",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        12
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.875
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_13_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_13",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_13",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        13
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_14_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_14",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_14",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        14
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_15_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_15",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_15",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        15
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.075
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_16_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_16",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_16",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        16
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_17_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_17",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_17",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        17
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_18_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_18",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_18",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        18
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.275
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_19_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_19",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_19",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        19
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_20_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_20",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_20",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        20
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_21_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_21",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_21",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        21
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.475
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_22_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_22",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_22",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        22
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_23_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_23",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_23",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        23
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_24_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_24",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_24",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        24
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.675
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_25_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_25",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_25",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        25
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.7416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_26_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_26",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_26",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        26
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_27_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_27",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_27",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        27
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.875
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_28_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_28",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_28",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        28
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.9416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_29_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_29",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_29",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        29
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_30_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_30",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_30",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        30
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.075
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_31_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_31",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_31",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        31
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.1416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_32_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_32",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_32",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        32
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_33_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_33",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_33",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        33
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.275
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_34_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_34",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_34",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        34
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.3416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_35_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_35",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_35",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        35
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_36_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_36",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_36",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        36
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.475
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_37_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_37",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_37",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        37
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.5416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_38_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_38",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_38",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        38
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_39_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_39",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_39",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        39
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.675
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_40_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_40",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_40",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        40
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.7416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_41_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_41",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_41",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        41
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_42_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_42",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_42",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        42
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.875
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_43_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_43",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_43",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        43
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.9416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_44_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_44",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_44",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        44
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.0083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_45_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_45",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_45",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        45
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.075
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_46_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_46",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_46",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        46
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.1416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_47_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_47",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_47",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        47
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.2083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_48_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_48",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_48",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        48
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.275
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_49_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_49",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_49",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        49
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.3416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_50_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_50",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_50",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        50
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.4083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_51_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_51",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_51",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        51
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.475
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_52_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_52",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_52",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        52
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.5416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_53_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_53",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_53",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        53
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.6083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_54_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_54",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_54",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        54
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.675
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_55_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_55",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_55",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        55
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.7416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_56_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_56",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_56",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        56
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.8083333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_57_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_57",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_57",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        57
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.875
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_58_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_58",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_58",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        58
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.9416667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wheel_59_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wheel_59",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "wheel_59",
+      "lifetime": 0.0667667,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.076,
+        "mesh": {
+          "file": "meshes/great_wheel.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/harbor_copper.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        0,
+        59
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        35.43,
+        15,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_0",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        29.022891475101396,
+        35.32133535042633,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_1",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6666666666666666
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        12.118869860316867,
+        48.29291055628365,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_2",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -9.168268570396148,
+        49.22320486776606,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_3",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.3333333333333333
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -27.139454886181397,
+        37.775752204503036,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_4",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.6666666666666667
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -35.294923857210584,
+        18.09083320703454,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_5",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -30.685029716121154,
+        -2.711969154240358,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_6",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.3333333333333335
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -14.977065268459478,
+        -17.108759177898868,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_7",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.6666666666666665
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_8_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_8",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.147759611576366,
+        -19.89254865667268,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_8",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_9_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_9",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        25.04908107550398,
+        -10.056504889406035,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_9",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.3333333333333335
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_10_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_10",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        34.89072537884802,
+        8.841901061381764,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_10",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.6666666666666665
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "lamp_11_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "lamp_11",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        32.11319587385374,
+        29.9675499253386,
+        6.18
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#ffdf67",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffdf67",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#ff6e19",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#ff6e19",
+          "t": 1
+        }
+      ],
+      "id": "lamp_11",
+      "lifetime": 0.913,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.589,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "hub_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "hub",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        14.85,
+        14.37
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.254,
+          "color": "#54a6ee",
+          "t": 0
+        },
+        {
+          "a": 0.855,
+          "color": "#bcfaff",
+          "t": 0.168
+        },
+        {
+          "a": 0.254,
+          "color": "#54a6ee",
+          "t": 0.413
+        },
+        {
+          "a": 0.855,
+          "color": "#bcfaff",
+          "t": 0.718
+        },
+        {
+          "a": 0.254,
+          "color": "#54a6ee",
+          "t": 1
+        }
+      ],
+      "id": "hub",
+      "lifetime": 4,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.216,
+        "mode": "billboard",
+        "order": 4,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.817,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "kiosk_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "kiosk",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -22.2,
+        -13.23,
+        17.73
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.318,
+          "color": "#25a2df",
+          "t": 0
+        },
+        {
+          "a": 0.731,
+          "color": "#5cf5ff",
+          "t": 0.168
+        },
+        {
+          "a": 0.318,
+          "color": "#25a2df",
+          "t": 0.413
+        },
+        {
+          "a": 0.731,
+          "color": "#5cf5ff",
+          "t": 0.718
+        },
+        {
+          "a": 0.318,
+          "color": "#25a2df",
+          "t": 1
+        }
+      ],
+      "id": "kiosk",
+      "lifetime": 4,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.216,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.871,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    }
+  ],
+  "fxir": "1.0",
+  "id": "environment_loop/fair_wheel",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 4,
+      "name": "loop",
+      "start": 0
+    }
+  ],
+  "seed": 91,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "idle",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "environment_loop"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "great_wheel.mesh.json",
+  "kind": "Twelve lantern sockets connected by a rim and alternating steel spokes",
+  "triangles": 1344,
+  "generator": {
+    "script": "tools/meshes/midway.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
