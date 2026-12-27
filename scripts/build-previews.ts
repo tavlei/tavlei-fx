@@ -20,7 +20,40 @@ const entries = [];
 const seen = new Set<string>();
 const assets = new Map<string, string>();
 const revisions = new Map<string, string>();
+// A draft can have its own vocabulary. Read the same committed taxonomy
+// as the selected definition, even when several batches share a checkout.
+type Alias = { variant?: string; terms: Record<string, string[]> };
+type Role = { id: string; variant_briefs?: Record<string, string> };
+const dictionaries = new Map<string, { roles: Role[]; names: Map<string, Set<string>> }>();
+function dictionary(repo: string) {
+  const known = dictionaries.get(repo);
+  if (known) return known;
+  const names = new Map<string, Set<string>>();
+  const rows: Alias[] = yaml.parse(read(join(repo, 'taxonomy/search-aliases.yaml'))).aliases;
+  for (const { variant, terms } of rows) {
+    if (!variant) continue;
+    const aliases = names.get(variant) ?? new Set<string>();
+    for (const phrase of Object.values(terms).flat())
+      if (
+        typeof phrase === 'string' &&
+        phrase !== variant.slice(variant.indexOf('/') + 1).replaceAll('_', ' ')
+      )
+        aliases.add(phrase);
+    names.set(variant, aliases);
+  }
+  // Older studies predate per-variant aliases. Keep their search names
+  // outside the generated runtime and prefer the author's own translation.
+  for (const [id, name] of Object.entries(earlyRussian)) {
+    const terms = names.get(id) ?? new Set<string>();
+    if (![...terms].some((x) => /[а-яё]/i.test(x))) terms.add(name);
+    names.set(id, terms);
+  }
+  const result = { roles: yaml.parse(read(join(repo, 'taxonomy/role.yaml'))).values as Role[], names };
+  dictionaries.set(repo, result);
+  return result;
+}
 const read = (file: string) => readFileSync(file, 'utf8');
+const earlyRussian: Record<string, string> = JSON.parse(read('examples/previews/keywords.ru.json'));
 function copy(source: string, relative: string) {
   const to = join(root, relative);
   mkdirSync(dirname(to), { recursive: true });
@@ -28,9 +61,20 @@ function copy(source: string, relative: string) {
 }
 function revision(repo: string) {
   if (!revisions.has(repo)) {
-    const git = (...params: string[]) => execFileSync('git', ['-C', repo, ...params], { encoding: 'utf8' }).trim();
+    const git = (...params: string[]) =>
+      execFileSync('git', ['-C', repo, ...params], { encoding: 'utf8' }).trim();
     if (
-      git('status', '--porcelain', '--', 'effects', 'textures', 'meshes', 'taxonomy/role.yaml', 'factory/batches')
+      git(
+        'status',
+        '--porcelain',
+        '--',
+        'effects',
+        'textures',
+        'meshes',
+        'taxonomy/role.yaml',
+        'taxonomy/search-aliases.yaml',
+        'factory/batches',
+      )
     )
       throw Error('Commit the review inputs before building previews in ' + repo);
     revisions.set(repo, git('rev-parse', 'HEAD'));
@@ -45,8 +89,9 @@ for (let i = 0; i < args.length; i += 3) {
   const repo = resolve(dirname(manifest), '../..');
   const commit = revision(repo);
   const { batch, jobs } = readRecord(manifest, BatchManifest);
-  if (!/^[a-z0-9_-]+$/.test(batch) || basename(manifest) !== batch + '.yaml') throw Error('Unexpected batch name');
-  const roles = yaml.parse(read(join(repo, 'taxonomy/role.yaml'))).values;
+  if (!/^[a-z0-9_-]+$/.test(batch) || basename(manifest) !== batch + '.yaml')
+    throw Error('Unexpected batch name');
+  const { roles, names } = dictionary(repo);
   for (const job of jobs) {
     const { key } = job;
     const slug = key.id + '/' + key.style;
@@ -74,10 +119,14 @@ for (let i = 0; i < args.length; i += 3) {
       throw Error('Missing or stale render for ' + slug);
 
     const frame =
-      report.results.find((r) => r.name === 'silhouette')?.detail.match(/frame_\d\d\.png/)?.[0] ?? 'frame_04.png';
+      report.results.find((r) => r.name === 'silhouette')?.detail.match(/frame_\d\d\.png/)?.[0] ??
+      'frame_04.png';
     copy(join(dir, frame), 'thumbs/' + slug + '.png');
     copy(join(dir, 'anim.gif'), 'motion/' + slug + '.gif');
-    copy(src, 'data/' + slug + '.json');
+    // Format JSON for editing only when a player downloads the project.
+    const data = join(root, 'data', slug + '.json');
+    mkdirSync(dirname(data), { recursive: true });
+    writeFileSync(data, JSON.stringify(fx));
     const files = assetsFor(fx);
     for (const file of files) {
       const original = join(repo, file);
@@ -94,7 +143,8 @@ for (let i = 0; i < args.length; i += 3) {
     const author = path.replace(/\.json$/, '.ts');
     const brief = roles.find((r: { id: string }) => r.id === role)?.variant_briefs?.[variant];
     const authored = read(join(repo, author)).match(/^\/\/ ([^\r\n]{10,240}\.)\r?\n/)?.[1];
-    const description = authored ?? (brief ? brief[0].toUpperCase() + brief.slice(1).replace(/[.]?$/, '.') : '');
+    const description =
+      authored ?? (brief ? brief[0].toUpperCase() + brief.slice(1).replace(/[.]?$/, '.') : '');
     entries.push({
       slug,
       ...(files.some((f) => f.endsWith('.mesh.json')) ? { hasMesh: true } : {}),
@@ -108,6 +158,7 @@ for (let i = 0; i < args.length; i += 3) {
       duration: fx.duration,
       lifecycle: fx.taxonomy.lifecycle,
       description,
+      ...(names.get(key.id)?.size ? { aliases: [...names.get(key.id)!] } : {}),
       source: 'https://github.com/tavlei/tavlei-fx/blob/' + commit + '/' + author,
     });
   }

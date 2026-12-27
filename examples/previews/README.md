@@ -4,6 +4,12 @@
 
 **Studio** shows the effect in isolation. Switch to **Harbor** to see it against a sky, a town and a stone pier. **Mage** adds a character at the centre. **Duel** puts the caster and target at opposite ends of the shot. Try [an aurora above the mage](https://tavlei.github.io/tavlei-fx/preview/?fx=weather%2Faurora%2Frealistic&stage=mage). The environment stays in the gallery and the copied iframe. Single-effect downloads contain only the chosen effect and its assets.
 
+## Share a set
+
+Open a set such as [Wonders](https://tavlei.github.io/tavlei-fx/preview/?set=Wonders), [Guardians](https://tavlei.github.io/tavlei-fx/preview/?set=Guardians) or [Crossfire](https://tavlei.github.io/tavlei-fx/preview/?set=Crossfire). Use the arrows to stay within the set. **Copy link** includes the active set, study, element and scene. The text you type in the search box stays local. You can search for translated names where available, including `пагода` and `медный дракончик`. Select **All sets** to search the whole gallery.
+
+[Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
+
 ## Take the collection offline
 
 [Download the 400-study snapshot](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-400-Studies.zip). Extract all files and open `Open.html`. Keep the folders next to it. This snapshot contains 512 element choices. A study with several palettes has a selector next to its description. The player, search and individual project downloads work offline. **Copy link** gives you the hosted version of the selected effect and element.
