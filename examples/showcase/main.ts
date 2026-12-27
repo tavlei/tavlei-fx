@@ -22,6 +22,10 @@ window.__hits = 0;
 
 const params = new URLSearchParams(location.search);
 const capture = params.get('capture');
+const embeddedBuild = document.querySelector('meta[name="tavlei-embed"]') !== null;
+if (embeddedBuild && !capture && !['show', 'fx', 'spell'].some(k => params.has(k))) {
+  params.set('show', 'void');
+}
 
 async function main(): Promise<void> {
   const canvas = document.createElement('canvas');
@@ -210,12 +214,16 @@ async function main(): Promise<void> {
   };
   copy.onclick = async () => {
     const url = spellUrl(copy.dataset.spell!);
+    // An embed host's private asset URL is not a shareable link. Keep history on
+    // this origin while sending a portable selection to the public playground.
+    const link = offline ? url.search : embeddedBuild
+      ? 'https://tavlei.github.io/tavlei-fx/Tavlei-Arena.html' + url.search : url.href;
     auto = false;
     try {
-      await navigator.clipboard.writeText(offline ? url.search : url.href);
+      await navigator.clipboard.writeText(link);
       copied(offline ? 'Preset copied' : 'Link copied');
     } catch {
-      window.prompt(offline ? 'Copy this preset' : 'Copy this link', offline ? url.search : url.href);
+      window.prompt(offline ? 'Copy this preset' : 'Copy this link', link);
     }
   };
   const select = (name: string) => {

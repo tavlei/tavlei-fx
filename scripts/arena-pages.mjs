@@ -1,9 +1,10 @@
 // Build a static site with the offline arena's exact bundle but fetch only textures in use.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import './arena-offline.mjs';
 
-const output = 'out/arena-pages';
+const embed = process.argv.includes('--embed');
+const output = embed ? 'out/arena-embed' : 'out/arena-pages';
 mkdirSync(output, { recursive: true });
 const html = readFileSync('out/Tavlei-Arena.html', 'utf8');
 const prefix = 'window.arenaTextures=';
@@ -17,11 +18,22 @@ for (const [path, data] of Object.entries(textures)) {
   }
   mkdirSync(dirname(output + '/' + path), { recursive: true });
   writeFileSync(output + '/' + path, Buffer.from(data.split(',')[1], 'base64'));
+  if (embed) copyFileSync(path + '.provenance.json', output + '/' + path + '.provenance.json');
   textures[path] = './' + path;
 }
-writeFileSync(output + '/Tavlei-Arena.html', html.slice(0, start) + JSON.stringify(textures) + html.slice(end));
-writeFileSync(output + '/index.html', readFileSync('out/Start.html', 'utf8')
-  .replace('<header>Tavlei FX', '<header><a href="https://github.com/tavlei/tavlei-fx">Tavlei FX ↗</a>')
-  .replace('Everything runs locally.', '<a href="https://github.com/tavlei/tavlei-fx"><u>Get the source on GitHub</u></a>.'));
-writeFileSync(output + '/arena-preview.webp', readFileSync('out/arena-preview.webp'));
-writeFileSync(output + '/.nojekyll', '');
+const arena = html.slice(0, start) + JSON.stringify(textures) + html.slice(end);
+if (embed) {
+  writeFileSync(output + '/index.html', arena.replace('<head>', '<head>\n    <meta name="tavlei-embed" content="1">'));
+  copyFileSync('LICENSE', output + '/LICENSE.txt');
+  copyFileSync('examples/showcase/audio/sources.md', output + '/audio-sources.md');
+  for (const dependency of ['three', 'three.quarks', 'quarks.core']) {
+    copyFileSync('node_modules/' + dependency + '/LICENSE', output + '/' + dependency + '-license.txt');
+  }
+} else {
+  writeFileSync(output + '/Tavlei-Arena.html', arena);
+  writeFileSync(output + '/index.html', readFileSync('out/Start.html', 'utf8')
+    .replace('<header>Tavlei FX', '<header><a href="https://github.com/tavlei/tavlei-fx">Tavlei FX ↗</a>')
+    .replace('Everything runs locally.', '<a href="https://github.com/tavlei/tavlei-fx"><u>Get the source on GitHub</u></a>.'));
+  copyFileSync('docs/media/arena-preview.webp', output + '/arena-preview.webp');
+  writeFileSync(output + '/.nojekyll', '');
+}
