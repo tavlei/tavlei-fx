@@ -138,8 +138,57 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [mesh_shape, trail, sparks, flash, smoke]
-    variants: [arc, cross, spin, thrust, uppercut, claw, ground, combo, overhead, whip, wave, iaido, flurry, scythe, dual, chop, quick, plunge, cleave]
+    variants: [arc, cross, spin, thrust, uppercut, claw, ground, combo, overhead, whip, wave, iaido, flurry, scythe, dual, chop, quick, plunge, cleave, swallow_turn, orchid_draw, widow_shears, three_reapers, stag_crown, manta_dive, broken_spine, viper_tongue, waning_moon, coil_cutter, tusk_flurry, ribbon_eight, cage_cut, sunrise_edge, thorned_hook, screw_thrust, wave_rake, sun_spikes, crane_feather, scorpion_sting, fleche, compass_cut, hurricane_blades, wolf_jaw]
+    variant_specs:
+      wolf_jaw: [realistic, blood, damage]
+      hurricane_blades: [realistic, wind, damage]
+      compass_cut: [realistic, arcane, damage]
+      fleche: [realistic, physical, damage]
+      scorpion_sting: [realistic, poison, damage]
+      crane_feather: [realistic, wind, damage]
+      sun_spikes: [realistic, fire, damage]
+      wave_rake: [realistic, water, damage]
+      screw_thrust: [realistic, lightning, damage]
+      thorned_hook: [realistic, nature, damage]
+      sunrise_edge: [realistic, holy, damage]
+      cage_cut: [realistic, tech, damage]
+      ribbon_eight: [realistic, arcane, damage]
+      tusk_flurry: [realistic, physical, damage]
+      coil_cutter: [realistic, wind, damage]
+      waning_moon: [realistic, ice, damage]
+      viper_tongue: [realistic, poison, damage]
+      broken_spine: [realistic, ice, damage]
+      manta_dive: [realistic, water, damage]
+      stag_crown: [realistic, nature, damage]
+      three_reapers: [realistic, void, damage]
+      widow_shears: [realistic, blood, damage]
+      orchid_draw: [realistic, arcane, damage]
+      swallow_turn: [realistic, wind, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      wolf_jaw: "Four red teeth snap across a pair of bowed edges, ending in a concentrated spray of sparks."
+      hurricane_blades: "A pair of opposing hooks coils into a tight eye. The last glint hangs at the centre of the cyclone."
+      compass_cut: "Four rapid cuts form an eight-point compass with a flare running along each axis in turn."
+      fleche: "A thin thrust glances off steel, splitting into four orange deflections and short metal sparks."
+      scorpion_sting: "A coiled point drops through a pair of claws, leaving a scattering of bright green venom."
+      crane_feather: "A bright upward thrust with four trailing strokes spreads out into a bird wing."
+      sun_spikes: "Nine short rays burst from a curved cut and reach the shoulder of its orange rim."
+      wave_rake: "Three staggered blades break over each other like ocean swell. Foam hangs briefly along the cut."
+      screw_thrust: "Two charged blades corkscrew around a single forward thrust. A white fleck shoots from the join."
+      thorned_hook: "Seven barbs curl in from the edge of a hooking slash, flashing as the point crosses the centre."
+      sunrise_edge: "A flat gold draw throws open a hand fan of light over a half circle."
+      cage_cut: "A fast rake crosses a slower one. The six edges make a brief glowing cage with a spark at each corner."
+      ribbon_eight: "Two intertwined loops cross twice over the grip, tracing a double knot of violet light."
+      tusk_flurry: "Two bronze tusks lift from the ground. A low third stroke drives a spray of sparks sideways."
+      coil_cutter: "A falling gyre makes three shrinking loops and hits the ground with a small twist of dust."
+      waning_moon: "A tall double crescent folds toward its lower tip with a blue-white spark behind each edge."
+      viper_tongue: "A green blade uncoils in a long wave. A second point splits off and spits droplets at the crest."
+      broken_spine: "A single cold fracture opens ten side cuts in a staggered row, shedding tiny chips on contact."
+      manta_dive: "Blue fins dive into a needle point. A scattering of wet stars catches the descending slash."
+      stag_crown: "Two deep green cuts rise like antlers and branch apart. The last stroke shakes a handful of leaves loose."
+      three_reapers: "Three purple reapers sweep past each other in a rotating pinwheel, trailing points of cold light."
+      widow_shears: "Four fine scissor cuts close over one point with crimson sparks on opposite edges."
+      orchid_draw: "Five narrow loops unfold one at a time from a small violet star. The petals close around a pink flash."
+      swallow_turn: "A rising wing whips up at the far end of its arc and cuts back past the wrist. White feathers drift after it."
       overhead: "vertical top-down chop arc that ends in a short ground chip and dust"
       whip: "long thin sinuous lash trail with a crack flash at the tip"
       wave: "crescent of cutting energy that leaves the blade and flies forward a short range"
@@ -456,8 +505,57 @@ values:
     lifecycle: one_shot
     phases: [telegraph, impact, linger, dissipation]
     anatomy: [flash, ring, core, debris, smoke, decal, light]
-    variants: [circle, eruption, spikes, acid_rain, blizzard, firestorm, quicksand, bramble, cross, cage, lotus]
+    variants: [circle, eruption, spikes, acid_rain, blizzard, firestorm, quicksand, bramble, cross, cage, lotus, glacial_shelf, stone_uppercut, snap_trap, fault_line, sun_ziggurat, seed_of_dawn, thunder_bell, amber_comb, sea_urchin, tombstone, twin_relics, dolmen, kraken_pool, cobra_strike, crab_clutch, coral_fan, sundial, antler_grove, witch_brew, spore_burst, rib_prison, siege_keep, lion_spout, drill_break]
+    variant_specs:
+      drill_break: [realistic, tech, damage]
+      lion_spout: [realistic, water, damage]
+      siege_keep: [realistic, earth, damage]
+      rib_prison: [realistic, dark, damage]
+      spore_burst: [realistic, poison, damage]
+      witch_brew: [realistic, acid, damage]
+      antler_grove: [realistic, nature, damage]
+      sundial: [realistic, arcane, damage]
+      coral_fan: [realistic, water, damage]
+      crab_clutch: [realistic, physical, damage]
+      cobra_strike: [realistic, poison, damage]
+      kraken_pool: [realistic, void, damage]
+      dolmen: [realistic, earth, damage]
+      twin_relics: [realistic, physical, damage]
+      tombstone: [realistic, dark, damage]
+      sea_urchin: [realistic, water, damage]
+      amber_comb: [realistic, earth, damage]
+      thunder_bell: [realistic, sound, damage]
+      seed_of_dawn: [realistic, nature, damage]
+      sun_ziggurat: [realistic, holy, damage]
+      fault_line: [realistic, lava, damage]
+      snap_trap: [realistic, nature, damage]
+      stone_uppercut: [realistic, earth, damage]
+      glacial_shelf: [realistic, ice, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      drill_break: "A spinning stepped drill with a swept helical cutting edge and three exhaust ports."
+      lion_spout: "An iron lion fountain face on a stepped fountain base."
+      siege_keep: "A small fortress with a portcullis, broken parapet and four towers."
+      rib_prison: "Whalebone ribs closing inwards in parallel arcs over a spinal ridge."
+      spore_burst: "A spotted mushroom with four siblings bent away from the central stem."
+      witch_brew: "A round three-footed kettle with handles, a ladle and a swell of bubbles."
+      antler_grove: "A white antler tree with a gemstone caught in its fork."
+      sundial: "A dial with hour pins, a tall gnomon and two offset hands."
+      coral_fan: "A branching fan coral with anemones and yellow-polyped tips."
+      crab_clutch: "Large red claws with ivory cutting edges close to the centre."
+      cobra_strike: "A rearing cobra unfolding a ribbed hood above two heavy coils."
+      kraken_pool: "Four detached suckered tentacles curled over a tidal hole."
+      dolmen: "A ring of dolmens climbing from low rubble to a tall trilithon."
+      twin_relics: "Blades crossed above a plinth with gilded quillons and a red cabochon."
+      tombstone: "A broken tomb slab, three leaning headstones and a glowing inset glyph."
+      sea_urchin: "Rough ridges of a blue shell, smashed apart along a serrated centreline."
+      amber_comb: "A spiral staircase of amber hexagonal columns, each with a polished cap."
+      thunder_bell: "Copper bell erupting from three separate sound rings."
+      seed_of_dawn: "A blue seed rising from two concentric sets of bent ivory petals."
+      sun_ziggurat: "A stepped pyramid with floating square windows and a marble cap."
+      fault_line: "A displaced ring of tall basalt blocks with narrow live seams."
+      snap_trap: "A pair of folded carnivorous leaves around a copper seed."
+      stone_uppercut: "A closed granite fist with four stone knuckles breaking through its iron cuff."
+      glacial_shelf: "A jagged blue shelf with two split ridges and a tilted keystone."
       lotus: "overlapping whorls of pointed petals unfold from the ground in successive tiers"
       acid_rain: "local cloud that rains green droplets; each drop sizzles where it lands"
       blizzard: "swirling snow and ice shards inside a circle, frost spreading on the ground"
@@ -560,8 +658,57 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, smoke, debris, sparks, distortion]
-    variants: [tornado, whirlwind, black_hole, whirlpool, blades, fire_whirl]
+    variants: [tornado, whirlwind, black_hole, whirlpool, blades, fire_whirl, corkscrew, starfish, torus_knot, razor, ribbon_cage, anemone, dune, event_horizon, wingbeats, blossom, twin_coil, clockface, cinders, ion_shell, fish_school, hail, spool, maypole, thornwheel, singularity, chains, hourglass, jellyfish, spokes]
+    variant_specs:
+      spokes: [realistic, wind, damage]
+      jellyfish: [realistic, water, damage]
+      hourglass: [realistic, earth, damage]
+      chains: [realistic, physical, damage]
+      singularity: [realistic, void, damage]
+      thornwheel: [realistic, poison, damage]
+      maypole: [realistic, wind, damage]
+      spool: [realistic, arcane, damage]
+      hail: [realistic, ice, damage]
+      fish_school: [realistic, water, damage]
+      ion_shell: [realistic, lightning, damage]
+      cinders: [realistic, fire, damage]
+      clockface: [realistic, arcane, damage]
+      twin_coil: [realistic, nature, damage]
+      blossom: [realistic, nature, damage]
+      wingbeats: [realistic, wind, damage]
+      event_horizon: [realistic, void, damage]
+      dune: [realistic, earth, damage]
+      anemone: [realistic, water, damage]
+      ribbon_cage: [realistic, holy, damage]
+      razor: [realistic, physical, damage]
+      torus_knot: [realistic, arcane, damage]
+      starfish: [realistic, water, damage]
+      corkscrew: [realistic, water, damage]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
+      spokes: "A wind turbine with carved sweeping vanes and an offset laurel."
+      jellyfish: "A translucent bell of cyan ribbons with scalloped fringe and trailing tendrils."
+      hourglass: "Two sand funnels flowing in opposite directions through a hot, narrow neck."
+      chains: "Interleaved iron links orbiting in a tilted band studded with hot rivets."
+      singularity: "Three concentric implosions tightening toward a faceted central stone."
+      thornwheel: "A nest of hooked thorns running around a crooked green stem."
+      maypole: "Four spirals of festival silk with long tails fluttering away from a mast."
+      spool: "A bobbin winding braided threads between a pair of diamond collars."
+      hail: "A cyclone of long crystal shards, milky contrails and broken glass."
+      fish_school: "A ring of fish weaving around a column of bubbles, fins trailing the turn."
+      ion_shell: "Four charged particle orbits with gold electrons on offset axes."
+      cinders: "Low whirl of twisted braziers and cinders burning at three different heights."
+      clockface: "Orbiting clock with a broken dial, twelve marks and two curved hands."
+      twin_coil: "Twin helices stitched across the gap by variegated rungs."
+      blossom: "Double flower of inward-rolled petals caught by a rotating updraft."
+      wingbeats: "Climbing pairs of silver feathers, each split around a gold quill."
+      event_horizon: "A black core circled by a warped tilted accretion disc and a polar arc."
+      dune: "Broken coils of sunlit sand across a hollow dust devil."
+      anemone: "Three tiers of curling sea grass swept outwards from a purple heart."
+      ribbon_cage: "Five angled archways threaded with gold winding into a cage."
+      razor: "Alternating inward and outward hooked scythes turning on one axle."
+      torus_knot: "A braided trefoil knot tracing a tilted torus with a suspended hexagonal bead."
+      starfish: "Five curling arms of tide with a pearl riding each crest."
+      corkscrew: "A trio of frayed copper streamers flaring at the lip of a waterspout."
       fire_whirl: "two braided ribbons of flame climb a hollow funnel and break into embers"
       blades: "spinning ring of blades whirling around a center"
     synonyms:
@@ -1074,8 +1221,57 @@ values:
     lifecycle: compound
     phases: [loop, proc]
     anatomy: [glow, sparks, flash, ring]
-    variants: [coin, gem, xp_orb, heart, key, collect_burst, chest_open, ammo, medkit, mana_orb, powerup, weapon_drop, magnet_trail, crate_break, food, armor, scroll, relic]
+    variants: [coin, gem, xp_orb, heart, key, collect_burst, chest_open, ammo, medkit, mana_orb, powerup, weapon_drop, magnet_trail, crate_break, food, armor, scroll, relic, pocket_watch, ruby_circlet, miners_light, field_compass, lucky_die, explorer_pack, velvet_purse, sea_message, honey_jar, magnifier, scholar_stack, book_of_dusk, travel_fiddle, moon_mandolin, scallop, gold_acorn, dew_cradle, wrapped_gift, golden_ticket, wind_quill, lucky_shoe, swift_boot, guard_helm, sand_clock]
+    variant_specs:
+      sand_clock: [realistic, arcane, idle]
+      guard_helm: [realistic, ice, idle]
+      swift_boot: [realistic, wind, idle]
+      lucky_shoe: [realistic, physical, idle]
+      wind_quill: [realistic, wind, idle]
+      golden_ticket: [realistic, physical, idle]
+      wrapped_gift: [realistic, holy, idle]
+      dew_cradle: [realistic, water, idle]
+      gold_acorn: [realistic, nature, idle]
+      scallop: [realistic, water, idle]
+      moon_mandolin: [realistic, sound, idle]
+      travel_fiddle: [realistic, sound, idle]
+      book_of_dusk: [realistic, dark, idle]
+      scholar_stack: [realistic, arcane, idle]
+      magnifier: [realistic, crystal, idle]
+      honey_jar: [realistic, nature, idle]
+      sea_message: [realistic, water, idle]
+      velvet_purse: [realistic, arcane, idle]
+      explorer_pack: [realistic, earth, idle]
+      lucky_die: [realistic, fire, idle]
+      field_compass: [realistic, physical, idle]
+      miners_light: [realistic, fire, idle]
+      ruby_circlet: [realistic, holy, idle]
+      pocket_watch: [realistic, lightning, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      sand_clock: "A carved hourglass rocks gently in a river of reversed sand. A ring of gold grains rises from the stand."
+      guard_helm: "A silver helm with a blue crest gathers frost. Flakes whirl from the cheek plates when it changes hands."
+      swift_boot: "A buckled traveling boot skips through a cloud of fine dust. Two air streaks break away when it is taken."
+      lucky_shoe: "A blue steel horseshoe attracts seven glints. Brass sparks fly from the studded rim at pickup."
+      wind_quill: "A turquoise quill rides a climbing spiral of breeze. Fine pieces of vane scatter on pickup."
+      golden_ticket: "A foil ticket rocks on the diagonal. A white sheen runs across the punch marks and a small star rises from the centre."
+      wrapped_gift: "A ruby gift bobs on its bow. A white spark travels between the two loops before a golden shower escapes."
+      dew_cradle: "A clear drop hangs over six petals. A soft shower of smaller beads falls out as the bloom is gathered."
+      gold_acorn: "An acorn turns slowly as green leaves fall. A burst of fresh foliage marks the pickup."
+      scallop: "A porcelain pearl sits in a fan of fluted ribs with streams of bubbles curling along its edges."
+      moon_mandolin: "A round mandolin hums under a set of concentric ripples. The pickup sends a burst of pale light through its bridge."
+      travel_fiddle: "A short fiddle rises above drifting flecks of rosin. Four fine glints sweep its strings as it changes hands."
+      book_of_dusk: "A clasped purple field guide sheds dark smoke. A jade flash draws out the last of the haze on collection."
+      scholar_stack: "A gold clasp keeps three volumes in the air. Loose pages fan out and fold away as the reward is taken."
+      magnifier: "A glint moves over a turquoise lens and bursts into small iridescent facets on collection."
+      honey_jar: "A golden jar attracts a looping trail of tiny lights. Amber drops jump from the lid when picked up."
+      sea_message: "A ceramic ship flask travels through a spiralling current of bubbles. Collecting it frees a crest of sea spray."
+      velvet_purse: "A tied velvet purse tosses a loose fan of gold coins over its cord. Picking it up releases the rest."
+      explorer_pack: "A two-pocket field bag settles under falling leaves. The clasp blinks and a burst of loose fittings flies out."
+      lucky_die: "A red die shows each face in a continuous tumble, ending the roll with six paired flares."
+      field_compass: "A red compass needle rocks toward the north star. Four cardinal stars flash in sequence when claimed."
+      miners_light: "A hurricane lantern sways on its handle. A thin chimney of sparks opens when the player takes the light."
+      ruby_circlet: "A gold circlet spins into a halo. Three red stones catch fire on collection and throw angular glints upwards."
+      pocket_watch: "A loose ring of seconds clicks round a blue pocket watch. The dial splits into twelve bright spokes when picked up."
       ammo: "ammo box glints with a soft ring; on pickup a burst of small brass sparks"
       medkit: "medkit with a slow green pulse; on pickup a green cross burst rising"
       mana_orb: "floating blue orb bobbing with motes; on pickup it zips into the player"
@@ -1210,8 +1406,57 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [decal, ring, glow, fresnel_rim]
-    variants: [selection_ring, waypoint, quest_marker, highlight, ping, damage_number, capture_point, interact_glint, target_lock, move_order, range_ring, alert, checkpoint, spawn_point, guide_path, hit_marker, cooldown_ring]
+    variants: [selection_ring, waypoint, quest_marker, highlight, ping, damage_number, capture_point, interact_glint, target_lock, move_order, range_ring, alert, checkpoint, spawn_point, guide_path, hit_marker, cooldown_ring, trader, unlock, blacksmith, rest, conversation, ore_vein, ripe_crop, fishing_spot, gift_ready, new_letter, trail, awareness, revive, boss_lair, challenge, bomb_fuse, next_floor, safe_area, elevator, smelter, upgrade, party_join, supply_cart, map_pin]
+    variant_specs:
+      map_pin: [realistic, nature, idle]
+      supply_cart: [realistic, holy, idle]
+      party_join: [realistic, nature, idle]
+      upgrade: [realistic, tech, idle]
+      smelter: [realistic, fire, idle]
+      elevator: [realistic, holy, idle]
+      safe_area: [realistic, tech, idle]
+      next_floor: [realistic, arcane, idle]
+      bomb_fuse: [realistic, physical, idle]
+      challenge: [realistic, physical, idle]
+      boss_lair: [realistic, physical, idle]
+      revive: [realistic, nature, idle]
+      awareness: [realistic, arcane, idle]
+      trail: [realistic, nature, idle]
+      new_letter: [realistic, holy, idle]
+      gift_ready: [realistic, physical, idle]
+      fishing_spot: [realistic, tech, idle]
+      ripe_crop: [realistic, nature, idle]
+      ore_vein: [realistic, tech, idle]
+      conversation: [realistic, tech, idle]
+      rest: [realistic, arcane, idle]
+      blacksmith: [realistic, fire, idle]
+      unlock: [realistic, holy, idle]
+      trader: [realistic, fire, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      map_pin: "A folded map, a dotted route and a pulsing destination pin."
+      supply_cart: "A mine cart rolling over uneven rails with two bouncing ore chunks."
+      party_join: "A leader steps forward in front of two companions."
+      upgrade: "A pair of gears rolling into alignment over the upgrade wedge."
+      smelter: "Heat waves above a glowing smelting pot."
+      elevator: "Counter-moving car and weight on two lift cables."
+      safe_area: "A pair of plated chevrons slide up the face of a shield."
+      next_floor: "A stepping light ascends four stairs toward a stone doorway."
+      bomb_fuse: "The last spark moves along a coiled fuse above a round bomb."
+      challenge: "Two swords crossing and glinting at their intersection."
+      boss_lair: "A skull with a horned crown and narrowing eyes."
+      revive: "A green heart expanding around a steady cross."
+      awareness: "An iris turning left then blinking behind its eyelids."
+      trail: "Alternating paw prints across a ranger marker."
+      new_letter: "A folded letter lifting out of an envelope with a wax seal."
+      gift_ready: "A tied package with a springy lid and two loops of ribbon."
+      fishing_spot: "A red bobber dips twice into a pair of concentric ripples."
+      ripe_crop: "A ripening ear of grain bending back and forth."
+      ore_vein: "Steel pick swinging over three exposed ore crystals."
+      conversation: "Two dialogue balloons with an animated typing indicator."
+      rest: "A silver moon with three twinkling stars over a bed."
+      blacksmith: "A hammer falls on an anvil and throws three bright chips."
+      unlock: "The shackle rises, rotates to one side and clicks shut again."
+      trader: "A striped awning with a shop bell that swings above a counter."
       capture_point: "ring on the ground that fills with team colour as the point is captured"
       interact_glint: "small periodic glint on an object the player can use"
       target_lock: "corner brackets close in on the target and lock with a click flash"

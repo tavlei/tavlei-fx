@@ -1,0 +1,12 @@
+{
+  "asset": "eddy_spool.mesh.json",
+  "kind": "A bobbin winding braided threads between a pair of diamond collars",
+  "triangles": 2112,
+  "generator": {
+    "script": "tools/meshes/eddies.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

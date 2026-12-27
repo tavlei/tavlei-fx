@@ -1,0 +1,12 @@
+{
+  "asset": "eddy_spokes.mesh.json",
+  "kind": "A wind turbine with carved sweeping vanes and an offset laurel",
+  "triangles": 2336,
+  "generator": {
+    "script": "tools/meshes/eddies.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

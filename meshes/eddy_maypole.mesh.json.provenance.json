@@ -1,0 +1,12 @@
+{
+  "asset": "eddy_maypole.mesh.json",
+  "kind": "Four spirals of festival silk with long tails fluttering away from a mast",
+  "triangles": 1520,
+  "generator": {
+    "script": "tools/meshes/eddies.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

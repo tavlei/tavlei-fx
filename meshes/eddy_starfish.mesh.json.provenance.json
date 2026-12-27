@@ -1,0 +1,12 @@
+{
+  "asset": "eddy_starfish.mesh.json",
+  "kind": "Five curling arms of tide with a pearl riding each crest",
+  "triangles": 3968,
+  "generator": {
+    "script": "tools/meshes/eddies.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

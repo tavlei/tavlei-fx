@@ -1,0 +1,12 @@
+{
+  "asset": "rise_relic_blades.mesh.json",
+  "kind": "Blades crossed above a plinth with gilded quillons and a red cabochon",
+  "triangles": 494,
+  "generator": {
+    "script": "tools/meshes/upheaval.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

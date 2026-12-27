@@ -1,0 +1,12 @@
+{
+  "asset": "loot_honey.mesh.json",
+  "kind": "Glass jar of golden honey with cloth cap, label and pinched dipper",
+  "triangles": 374,
+  "generator": {
+    "script": "tools/meshes/keepsakes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,11 @@
+{
+  "asset": "signpost_parcel.png",
+  "kind": "A tied package with a springy lid and two loops of ribbon",
+  "generator": {
+    "script": "tools/textures/procedural/signposts.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
