@@ -1,3 +1,4 @@
+import { dioramaRig, makeDiorama } from './diorama.mjs';
 import { resource, prepareResource, local } from './files.js';
 import { assetMime, assetsFor } from '../../scripts/fx-assets.mjs';
 import { zipSync, strToU8, strFromU8 } from 'three/addons/libs/fflate.module.js';
@@ -90,6 +91,22 @@ function readme(row, fx) {
     '',
   ].join('\n');
 }
+export async function prepareDiorama(row, signal) {
+  if (!allowed.test(row.slug)) throw Error('Unexpected study name');
+  const data = await file('data/' + row.slug + '.json', signal);
+  const fx = JSON.parse(strFromU8(data));
+  const { files } = dioramaRig(row, fx);
+  const assets = new Map(
+    await Promise.all(files.map(async (path) => [path, await file('assets/' + path, signal)])),
+  );
+  signal.throwIfAborted();
+  return {
+    filename: 'tavlei-' + row.variant.replaceAll('_', '-') + '.glb',
+    mime: 'model/gltf-binary',
+    bytes: makeDiorama(row, fx, assets),
+  };
+}
+
 export async function prepareDownload(row, signal) {
   const { slug } = row;
   if (!allowed.test(slug)) throw Error('Unexpected study name');
@@ -115,10 +132,7 @@ export async function prepareDownload(row, signal) {
   ]);
   signal.throwIfAborted();
   const embedded = Object.fromEntries(
-    paths.map((path) => [
-      path,
-      'data:' + assetMime(path) + ';base64,' + binary(files['public/assets/' + path]),
-    ]),
+    paths.map((path) => [path, 'data:' + assetMime(path) + ';base64,' + binary(files['public/assets/' + path])]),
   );
   const bootstrap = '<script type="module" src="./main.js"></script>';
   let html = strFromU8(files['index.html']);
