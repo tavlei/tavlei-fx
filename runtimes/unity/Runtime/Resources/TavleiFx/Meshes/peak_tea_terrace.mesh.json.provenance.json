@@ -1,0 +1,12 @@
+{
+  "asset": "peak_tea_terrace.mesh.json",
+  "kind": "A teapot suspended from a bamboo hoist tips over a waiting cup.",
+  "triangles": 1332,
+  "generator": {
+    "script": "tools/meshes/highlands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

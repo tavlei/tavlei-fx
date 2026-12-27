@@ -1,0 +1,12 @@
+{
+  "asset": "vault_prism_cube.mesh.json",
+  "kind": "An open cube traps a cut prism behind riveted edges.",
+  "triangles": 484,
+  "generator": {
+    "script": "tools/meshes/treasury.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

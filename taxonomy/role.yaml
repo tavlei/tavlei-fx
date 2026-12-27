@@ -489,8 +489,59 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, core, glow, sparks, flash, light]
-    variants: [laser, ray, tether, pillar, sweep, drain, spiral, cutting, heal, pulse, prism, tractor]
+    variants: [laser, ray, tether, pillar, sweep, drain, spiral, cutting, heal, pulse, prism, tractor, charged_rail, solar_loop, sky_cable, spirit_fork, snake_arc, ion_interlock, dragon_rib, ether_drop, star_bridge, tidal_string, ice_spindle, ember_spring, briar_lace, pearl_chain, red_heartline, vine_cradle, silver_chimes, warp_loom, smoke_fuse, air_ribbon, optic_train, violet_current, frost_tines, impact_echo, morning_star]
+    variant_specs:
+      morning_star: [realistic, holy, damage]
+      impact_echo: [realistic, lightning, damage]
+      frost_tines: [realistic, ice, damage]
+      violet_current: [realistic, arcane, damage]
+      optic_train: [realistic, tech, damage]
+      air_ribbon: [realistic, wind, damage]
+      smoke_fuse: [realistic, earth, damage]
+      warp_loom: [realistic, void, damage]
+      silver_chimes: [realistic, sound, damage]
+      vine_cradle: [realistic, nature, damage]
+      red_heartline: [realistic, blood, damage]
+      pearl_chain: [realistic, water, damage]
+      briar_lace: [realistic, nature, damage]
+      ember_spring: [realistic, fire, damage]
+      ice_spindle: [realistic, ice, damage]
+      tidal_string: [realistic, water, damage]
+      star_bridge: [realistic, holy, damage]
+      ether_drop: [realistic, arcane, damage]
+      dragon_rib: [realistic, lava, damage]
+      ion_interlock: [realistic, tech, damage]
+      snake_arc: [realistic, poison, damage]
+      spirit_fork: [realistic, holy, damage]
+      sky_cable: [realistic, tech, damage]
+      solar_loop: [realistic, fire, damage]
+      charged_rail: [realistic, lightning, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      morning_star: "Two loops spiral towards a hanging sun and drop to the target."
+      impact_echo: "A shadow trace answers the angular golden shock a moment later."
+      frost_tines: "A narrow frozen trunk grows a pair of sawtooth edges in opposite directions."
+      violet_current: "Two rising violet swells make an asymmetric infinity sign."
+      optic_train: "Alternating lengths of lit conduit are offset by the return wire."
+      air_ribbon: "Two broad air ribbons take a half turn and splay into narrow tips."
+      smoke_fuse: "A burnt orange fuse climbs over three uneven pressure ridges."
+      warp_loom: "A broad violet knot doubles back through a narrower aperture."
+      silver_chimes: "Descending silver chimes send a diminishing ripple back down a wire."
+      vine_cradle: "A green cradle tapers to a point under the arched cover of a leaf."
+      red_heartline: "A sharp crimson pulse races back from the target."
+      pearl_chain: "Pairs of white pearls outline a chain of flattened blue ovals."
+      briar_lace: "Five hooked sprouts bridge a thin thorn branch."
+      ember_spring: "A slack coil tightens around a fine flame thread."
+      ice_spindle: "Six mirrored facets grow from a frozen spine and meet at the far end."
+      tidal_string: "A ripple travels along a lower current and meets a wave from above."
+      star_bridge: "A gold arch with a flatter lower rail spans the flight path."
+      ether_drop: "A small reverse pulse loops around one end of a descending teardrop."
+      dragon_rib: "A line of three ember cages carries a pulse between hot joints."
+      ion_interlock: "Two jagged traces interlock in an alternating pattern of blue sparks."
+      snake_arc: "Poison burns a twisting green track with a finned outer ridge."
+      spirit_fork: "A forked channel reassembles first at the midpoint then at the target."
+      sky_cable: "Two silver suspended lines sag under the charge and snap bright at the endpoints."
+      solar_loop: "A broad flare arches around the target line and pinches back together."
+      charged_rail: "A row of paired capacitors lines a tight rail of electricity."
       sweep: "beam that sweeps across the ground and leaves a burning line behind it"
       drain: "stream of particles flowing from the target back to the caster, pulsing as it drains"
       spiral: "two strands twisting around a core into a helix as the beam reaches out"
@@ -1392,8 +1443,57 @@ values:
     lifecycle: compound
     phases: [intro, loop, proc, outro]
     anatomy: [mesh_shape, fresnel_rim, glow, dissolve, ring]
-    variants: [dome, bubble, hex, wall, hit_ripple, break, deflect, absorb, recharge, orbit, handheld]
+    variants: [dome, bubble, hex, wall, hit_ripple, break, deflect, absorb, recharge, orbit, handheld, sunwall, snow_warden, mantis_plate, clock_dome, wing_bulwark, snake_guard, bloom_fort, lighthouse_glass, stone_ram, jewel_iris, eagle_kite, sea_lily, night_crescent, forge_buckler, rift_lock, mist_fort, lotus_guard, stone_turtle, silver_snowbird, vigil_flame, star_gate, lucky_beetle, royal_anchor, ion_fortress]
+    variant_specs:
+      ion_fortress: [realistic, ice, defensive]
+      royal_anchor: [realistic, earth, defensive]
+      lucky_beetle: [realistic, nature, defensive]
+      star_gate: [realistic, arcane, defensive]
+      vigil_flame: [realistic, fire, defensive]
+      silver_snowbird: [realistic, ice, defensive]
+      stone_turtle: [realistic, earth, defensive]
+      lotus_guard: [realistic, fire, defensive]
+      mist_fort: [realistic, nature, defensive]
+      rift_lock: [realistic, ice, defensive]
+      forge_buckler: [realistic, earth, defensive]
+      night_crescent: [realistic, arcane, defensive]
+      sea_lily: [realistic, nature, defensive]
+      eagle_kite: [realistic, fire, defensive]
+      jewel_iris: [realistic, arcane, defensive]
+      stone_ram: [realistic, earth, defensive]
+      lighthouse_glass: [realistic, ice, defensive]
+      bloom_fort: [realistic, fire, defensive]
+      snake_guard: [realistic, nature, defensive]
+      wing_bulwark: [realistic, arcane, defensive]
+      clock_dome: [realistic, earth, defensive]
+      mantis_plate: [realistic, nature, defensive]
+      snow_warden: [realistic, ice, defensive]
+      sunwall: [realistic, fire, defensive]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      ion_fortress: "An angular reactor core hangs behind two pairs of charged rails."
+      royal_anchor: "Long flukes and a narrow shank frame a pair of studded crossbars."
+      lucky_beetle: "A little winged scarab holds up a bright red disc."
+      star_gate: "A seven-sided door with three nested loops seals the central keyhole."
+      vigil_flame: "A tilted tongue of flame glows within a segmented stone barricade."
+      silver_snowbird: "A gliding bird floats over a narrow diamond-shaped ice crest."
+      stone_turtle: "A mosaic of seven fitted plates locks together in a tortoise shell."
+      lotus_guard: "Four blades of a lotus flower overhang the corners of a small round shield."
+      mist_fort: "Three green scrolls rise from a rounded bronze cauldron."
+      rift_lock: "An electric breach cuts a solid dark slab from corner to corner."
+      forge_buckler: "A black iron anvil and a raised hammer occupy a chamfered foundry plate."
+      night_crescent: "A silver crescent cradles two bright stars on an oval plate."
+      sea_lily: "A six-lobed shell reflects the light under a string of seed pearls."
+      eagle_kite: "A sweeping golden eagle drops from the high shoulders of a kite shield."
+      jewel_iris: "An all-seeing eye is set in a faceted floating diamond."
+      stone_ram: "A squared iron hide with curled horns stubbornly turns aside a hit."
+      lighthouse_glass: "A striped watchtower projects its beam across a blue shield."
+      bloom_fort: "A rose of five overlapping petals brightens at the first strike."
+      snake_guard: "A serpentine ridge follows the spine of a flexible pointed shield."
+      wing_bulwark: "A low pointed buckler carries a spread of four feathers on either side."
+      clock_dome: "A stepped clock face with two rigid hands absorbs a hit like a brass bell."
+      mantis_plate: "Long green scythes close around the silver crest of a kite shield."
+      snow_warden: "A broad hexagonal shield picks up a branched ice crystal on all six arms."
+      sunwall: "A fluted sun disk catches the hit in a central enamel lens."
       deflect: "projectile bounces off: a bright angled flash and a streak along the new path"
       absorb: "incoming hits are sucked into the barrier as streaks that swirl and fade"
       recharge: "a shimmer fills the barrier from the bottom up and ends with a soft pulse"
@@ -1892,7 +1992,57 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [mesh_shape, glow, sparks, decal]
-    variants: [common, uncommon, rare, epic, legendary]
+    variants: [common, uncommon, rare, epic, legendary, dawn_sword, astral_key, bee_sceptre, rain_flask, embers_bell, tidal_trident, moon_lyre, gilded_fan, prism_cube, lotus_crown, bird_pin, winding_dial, vine_bow, clockwork_wing, marine_locket, rose_compass, lunar_quiver, guardian_lantern, arc_companion, rune_hammer, sun_mirror, aquifer_crystal, seed_pendant, star_chalice]
+    variant_specs:
+      star_chalice: [realistic, arcane, basic]
+      seed_pendant: [realistic, nature, basic]
+      aquifer_crystal: [realistic, ice, basic]
+      sun_mirror: [realistic, fire, basic]
+      rune_hammer: [realistic, arcane, basic]
+      arc_companion: [realistic, ice, basic]
+      guardian_lantern: [realistic, earth, basic]
+      lunar_quiver: [realistic, arcane, basic]
+      rose_compass: [realistic, fire, basic]
+      marine_locket: [realistic, ice, basic]
+      clockwork_wing: [realistic, earth, basic]
+      vine_bow: [realistic, nature, basic]
+      winding_dial: [realistic, earth, basic]
+      bird_pin: [realistic, fire, basic]
+      lotus_crown: [realistic, nature, basic]
+      prism_cube: [realistic, ice, basic]
+      gilded_fan: [realistic, nature, basic]
+      moon_lyre: [realistic, arcane, basic]
+      tidal_trident: [realistic, earth, basic]
+      embers_bell: [realistic, fire, basic]
+      rain_flask: [realistic, ice, basic]
+      bee_sceptre: [realistic, nature, basic]
+      astral_key: [realistic, arcane, basic]
+      dawn_sword: [realistic, fire, basic]
+    variant_briefs:
+      star_chalice: "A narrow stem and broad two-handled bowl support a golden wishing star."
+      seed_pendant: "A young shoot climbs out of a golden pendant with three bright berries."
+      aquifer_crystal: "A faceted blue mineral shard rests in a three-claw clasp."
+      sun_mirror: "A hand mirror surrounded by flame rays catches a floating star."
+      rune_hammer: "A long rune hammer with crystal pins and a wrapped haft."
+      arc_companion: "A pair of electrodes hold a bent plasma filament in a steel frame."
+      guardian_lantern: "A four-post lantern shows a suspended teal flame in a plated cage."
+      lunar_quiver: "Three fletched arrows rise from a banded velvet quiver."
+      rose_compass: "A double needle sits above four compass points and a black enamel rose."
+      marine_locket: "A turquoise porthole opens on three little crests in a scalloped frame."
+      clockwork_wing: "A clockwork glider with a geared pin and two arrays of steel winglets."
+      vine_bow: "A vine bow holds a nocked luminous shaft and curled bark tips."
+      winding_dial: "A luminous clock face hangs from a small winding handle."
+      bird_pin: "A little firebird brooch fans out three gilded tail feathers."
+      lotus_crown: "A flower crown holds seven raised petals on two enamel hoops."
+      prism_cube: "An open cube traps a cut prism behind riveted edges."
+      gilded_fan: "An open festival fan with gilded ribs and a tassel at its hinge."
+      moon_lyre: "Five silver strings bridge the curved arms of a moon lyre."
+      tidal_trident: "A teal trident with an anchor grip forks into three unequal tines."
+      embers_bell: "A flared temple bell with a tall ring and a glowing clapper."
+      rain_flask: "A pale silver rain flask holds a blue lens and a dark stopper."
+      bee_sceptre: "A honey sceptre with hexagonal amber cells and short glass wings."
+      astral_key: "A double-walled key carries a little sun around its bow."
+      dawn_sword: "A two-edged sword with a ruby fuller and a rising brass guard."
     synonyms:
       en: [loot beam, loot drop, drop highlight, rarity beam]
       zh: [光柱]
@@ -2131,8 +2281,35 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane, bank_vault, pottery, apothecary, bee_farm, puppet_stage, sorting_office, stable, weather_vane, weavers_loom, apple_press, fish_market, hot_spring, moon_library, watch_lantern, flower_stall, brewery, tollgate, tailor, roadside_inn, sun_temple, stamping_press, star_market, plant_nursery, snow_station, tiered_pagoda, sun_ziggurat, rose_chapel, suspended_viaduct, garden_minaret, cloud_keep, pearl_rotunda, fire_watch, basalt_oracle, stone_aqueduct, star_museum, meadow_shrine, hill_fort, saffron_arch, midnight_stage, wind_harp, crystal_reservoir, ice_citadel, lotus_court, amber_colossus, ribbon_lift, lunar_bridge, hourglass_hall, dragon_gate, orbital_radar, launch_bay, power_pylon, ice_drill, solar_tracker, pressure_gate, fusion_lab, scout_pad, freight_bot, thermal_vent, docking_clamp, cargo_sling, relay_dish, ore_separator, rescue_beacon, listening_array, radio_silo, plasma_hammer, colony_centrifuge, airlock_stairs, transfer_pipe, bio_foundry, scanner_arch, hydrogen_stack, hill_tram, forest_express, harbor_bus, snow_rescue, orchard_cart, race_pit, canal_metro, dune_buggy, pearl_junk, reef_sub, river_paddle, harbor_tug, port_lock, islet_skiff, canal_gondola, kayak_race, medevac_pad, twin_lift, storm_kite, ridge_glider, signal_blimp, cargo_drop, runway_beacon, orbital_shuttle]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane, bank_vault, pottery, apothecary, bee_farm, puppet_stage, sorting_office, stable, weather_vane, weavers_loom, apple_press, fish_market, hot_spring, moon_library, watch_lantern, flower_stall, brewery, tollgate, tailor, roadside_inn, sun_temple, stamping_press, star_market, plant_nursery, snow_station, tiered_pagoda, sun_ziggurat, rose_chapel, suspended_viaduct, garden_minaret, cloud_keep, pearl_rotunda, fire_watch, basalt_oracle, stone_aqueduct, star_museum, meadow_shrine, hill_fort, saffron_arch, midnight_stage, wind_harp, crystal_reservoir, ice_citadel, lotus_court, amber_colossus, ribbon_lift, lunar_bridge, hourglass_hall, dragon_gate, orbital_radar, launch_bay, power_pylon, ice_drill, solar_tracker, pressure_gate, fusion_lab, scout_pad, freight_bot, thermal_vent, docking_clamp, cargo_sling, relay_dish, ore_separator, rescue_beacon, listening_array, radio_silo, plasma_hammer, colony_centrifuge, airlock_stairs, transfer_pipe, bio_foundry, scanner_arch, hydrogen_stack, hill_tram, forest_express, harbor_bus, snow_rescue, orchard_cart, race_pit, canal_metro, dune_buggy, pearl_junk, reef_sub, river_paddle, harbor_tug, port_lock, islet_skiff, canal_gondola, kayak_race, medevac_pad, twin_lift, storm_kite, ridge_glider, signal_blimp, cargo_drop, runway_beacon, orbital_shuttle, cloud_inn, milk_coop, granite_pit, butterfly_lodge, red_pass, coal_slope, winter_mill, tea_terrace, maple_temple, feather_archive, pumpkin_loft, cloud_seer, sundial_house, copper_forge, falcon_roost, opal_chapel, mist_bridge, lunar_aquarium, berry_cottage, echo_hall, pine_yard, sapphire_silo, mushroom_mill, stone_zipline, silver_nest, wind_turbine, cliff_monastery]
     variant_specs:
+      cliff_monastery: [realistic, arcane, idle]
+      wind_turbine: [realistic, earth, idle]
+      silver_nest: [realistic, tech, idle]
+      stone_zipline: [realistic, earth, idle]
+      mushroom_mill: [realistic, fire, idle]
+      sapphire_silo: [realistic, tech, idle]
+      pine_yard: [realistic, nature, idle]
+      echo_hall: [realistic, arcane, idle]
+      berry_cottage: [realistic, fire, idle]
+      lunar_aquarium: [realistic, tech, idle]
+      mist_bridge: [realistic, arcane, idle]
+      opal_chapel: [realistic, tech, idle]
+      falcon_roost: [realistic, nature, idle]
+      copper_forge: [realistic, earth, idle]
+      sundial_house: [realistic, earth, idle]
+      cloud_seer: [realistic, arcane, idle]
+      pumpkin_loft: [realistic, fire, idle]
+      feather_archive: [realistic, arcane, idle]
+      maple_temple: [realistic, fire, idle]
+      tea_terrace: [realistic, nature, idle]
+      winter_mill: [realistic, tech, idle]
+      coal_slope: [realistic, tech, idle]
+      red_pass: [realistic, fire, idle]
+      butterfly_lodge: [realistic, nature, idle]
+      granite_pit: [realistic, earth, idle]
+      milk_coop: [realistic, nature, idle]
+      cloud_inn: [realistic, fire, idle]
       orbital_shuttle: [realistic, arcane, idle]
       runway_beacon: [realistic, tech, idle]
       cargo_drop: [realistic, fire, idle]
@@ -2266,6 +2443,33 @@ values:
       watermill: [realistic, water, idle]
       windmill: [realistic, wind, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      cliff_monastery: "A small banner flies over a walled sanctuary and its hillside stairs."
+      wind_turbine: "Three broad sails spin on the top of a tapering mast above a power shed."
+      silver_nest: "A hatching egg peeks above a crown of sloping silver beams."
+      stone_zipline: "A freely hanging basket rides between two limestone shelves."
+      mushroom_mill: "A polka-dot roof shelters a little flour mill and its six vanes."
+      sapphire_silo: "An enclosed bucket conveyor carries grain to a sapphire silo."
+      pine_yard: "A pair of crossed axes turn on the sign of a forest yard."
+      echo_hall: "A swinging concert bell fills the circular opening of a tall echo hall."
+      berry_cottage: "A round berry cottage with a door that swings outward on its hinges."
+      lunar_aquarium: "A small fish swims through the lit tank of an alpine aquarium."
+      mist_bridge: "A keeper sends a glowing carriage through two archways on a high stone crossing."
+      opal_chapel: "A crystal nave opens its front iris in a slow pendulum swing."
+      falcon_roost: "A falcon banks in front of a pair of watch perches."
+      copper_forge: "A ladle tips hot ore into a mould under an angled flue."
+      sundial_house: "A long gnomon crosses a ring of turquoise hour markers."
+      cloud_seer: "A blue crystal ball rises free of the brass cup of a fortune teller."
+      pumpkin_loft: "A crow rocks on the bent stalk of a pumpkin-shaped home."
+      feather_archive: "A giant quill leans back and forth over an illuminated manuscript."
+      maple_temple: "A lacquered prayer drum spins inside a two-storey maple shrine."
+      tea_terrace: "A teapot suspended from a bamboo hoist tips over a waiting cup."
+      winter_mill: "A vertical ice saw spins at the foot of a narrow winter mill."
+      coal_slope: "A mine cart climbs a slanted pair of rails to a hillside bunker."
+      red_pass: "A signal arm waves travellers through a saddle between two red towers."
+      butterfly_lodge: "A butterfly circles the copper roof of a glass-fronted lodge."
+      granite_pit: "A timber derrick hoists a block out of a stepped granite quarry."
+      milk_coop: "A cheese wheel rolls between the uprights of a timber press."
+      cloud_inn: "A little traveller inn rocks its welcoming mug sign above the steps."
       orbital_shuttle: "A winged research shuttle clears a three storey gantry and its exhaust pit."
       runway_beacon: "A runway control mast sweeps two beams above a lined tarmac and airport terminal."
       cargo_drop: "A striped parachute steers a supply crate onto a marked landing zone."

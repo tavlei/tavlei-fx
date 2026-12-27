@@ -1,0 +1,12 @@
+{
+  "asset": "vault_marine_locket.mesh.json",
+  "kind": "A turquoise porthole opens on three little crests in a scalloped frame.",
+  "triangles": 760,
+  "generator": {
+    "script": "tools/meshes/treasury.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

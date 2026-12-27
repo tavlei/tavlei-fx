@@ -1,0 +1,12 @@
+{
+  "asset": "peak_winter_mill.mesh.json",
+  "kind": "A vertical ice saw spins at the foot of a narrow winter mill.",
+  "triangles": 982,
+  "generator": {
+    "script": "tools/meshes/highlands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "peak_cliff_monastery.mesh.json",
+  "kind": "A small banner flies over a walled sanctuary and its hillside stairs.",
+  "triangles": 1392,
+  "generator": {
+    "script": "tools/meshes/highlands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

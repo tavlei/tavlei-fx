@@ -1,0 +1,12 @@
+{
+  "asset": "peak_echo_hall_joint.mesh.json",
+  "kind": "Moving detail for the echo hall",
+  "triangles": 224,
+  "generator": {
+    "script": "tools/meshes/highlands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

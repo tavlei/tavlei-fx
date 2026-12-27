@@ -1,0 +1,12 @@
+{
+  "asset": "peak_mist_bridge.mesh.json",
+  "kind": "A keeper sends a glowing carriage through two archways on a high stone crossing.",
+  "triangles": 1032,
+  "generator": {
+    "script": "tools/meshes/highlands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

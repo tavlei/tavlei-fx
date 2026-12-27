@@ -1,0 +1,12 @@
+{
+  "asset": "peak_stone_zipline.mesh.json",
+  "kind": "A freely hanging basket rides between two limestone shelves.",
+  "triangles": 844,
+  "generator": {
+    "script": "tools/meshes/highlands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

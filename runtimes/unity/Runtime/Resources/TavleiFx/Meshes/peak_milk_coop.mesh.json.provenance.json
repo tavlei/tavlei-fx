@@ -1,0 +1,12 @@
+{
+  "asset": "peak_milk_coop.mesh.json",
+  "kind": "A cheese wheel rolls between the uprights of a timber press.",
+  "triangles": 1252,
+  "generator": {
+    "script": "tools/meshes/highlands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

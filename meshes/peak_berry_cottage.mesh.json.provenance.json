@@ -1,0 +1,12 @@
+{
+  "asset": "peak_berry_cottage.mesh.json",
+  "kind": "A round berry cottage with a door that swings outward on its hinges.",
+  "triangles": 740,
+  "generator": {
+    "script": "tools/meshes/highlands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

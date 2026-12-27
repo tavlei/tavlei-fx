@@ -1,0 +1,12 @@
+{
+  "asset": "peak_sundial_house.mesh.json",
+  "kind": "A long gnomon crosses a ring of turquoise hour markers.",
+  "triangles": 1056,
+  "generator": {
+    "script": "tools/meshes/highlands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

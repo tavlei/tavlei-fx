@@ -1,0 +1,12 @@
+{
+  "asset": "vault_vine_bow.mesh.json",
+  "kind": "A vine bow holds a nocked luminous shaft and curled bark tips.",
+  "triangles": 240,
+  "generator": {
+    "script": "tools/meshes/treasury.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
