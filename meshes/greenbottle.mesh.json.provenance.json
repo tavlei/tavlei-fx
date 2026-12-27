@@ -1,0 +1,12 @@
+{
+  "asset": "greenbottle.mesh.json",
+  "kind": "A tiny winged insect with an abdomen, eyes and two pairs of wings",
+  "triangles": 362,
+  "generator": {
+    "script": "tools/meshes/battlewear.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,105 @@
+// A blade rests in an oval of gold light. A travelling gleam runs from tip to hilt and the metal sheds a spray of motes on pickup.
+import { aperture } from '../../../spec/src/voltage';
+import { prop } from '../../../spec/src/skyfall';
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter } from '../../../spec/src/fxir';
+import {
+  circle,
+  sprite,
+  gradient,
+  fade,
+  swell,
+  solid,
+  paint,
+  glow,
+  streak,
+  flat,
+  phases,
+  part,
+  at,
+  colors,
+} from '../../../spec/src/layers';
+
+const emitters: Emitter[] = [
+  ...at(
+    [-0.753, 0.052, 0.164],
+    part({
+      id: 'relic',
+      phase: 'loop',
+      size: 1.018,
+      lifetime: 2.4,
+      rotation3d: [78, 2, -103],
+      color: solid('#f2f6fa'),
+      render: prop('watch_blade', 1, 1.27),
+    }),
+  ),
+  part({
+    id: 'halo',
+    phase: 'loop',
+    size: 2.78,
+    lifetime: 2.4,
+    color: gradient([0, '#c28c47', 0.43], [0.487, '#ffda87', 0.9], [1, '#c28c47', 0.43]),
+    render: flat(sprite('pressure_lip'), -2, 1.14),
+  }),
+  part({
+    id: 'pad',
+    phase: 'loop',
+    size: 2.11,
+    lifetime: 2.4,
+    color: solid('#735431', 0.58),
+    render: flat('soft_circle', -3),
+  }),
+  ...at(
+    [-0.622, 0.1, 0.124],
+    part({
+      id: 'gleam',
+      phase: 'loop',
+      size: 0.631,
+      lifetime: 1.38,
+      velocity: [0.886, 0.013, -0.221],
+      color: swell('#fffcd4', '#ddc592'),
+      render: glow(1.43, 2, sprite('optic_lens')),
+    }),
+    0.33,
+  ),
+  part({
+    id: 'gold',
+    phase: 'loop',
+    rate: 13,
+    count: 0,
+    size: [0.022, 0.052],
+    shape: circle(0.77),
+    speed: [0.02, 0.12],
+    velocity: [0, 0.49, 0.02],
+    lifetime: [0.57, 1.18],
+    color: swell('#dba862', '#f2db95'),
+    render: paint('soft_circle', 1, 1.38),
+  }),
+  aperture('flash', 'proc', 0, 2.14, 0.413, fade('#fff4ce', '#ca8531'), 'source'),
+  part({
+    id: 'collect',
+    phase: 'proc',
+    anchor: 'source',
+    count: 36,
+    lifetime: [0.46, 0.84],
+    velocity: [0, 1.43, 0],
+    shape: circle(0.71),
+    speed: [0.12, 0.56],
+    size: [0.014, 0.049],
+    color: fade('#fff5cf', '#ce8e35'),
+    render: streak(0.124, 2, 1.39),
+  }),
+];
+export default defineEffect({
+  id: 'pickup/weapon_drop',
+  style: 'realistic',
+  taxonomy: { role: 'pickup', attach: ['point'], lifecycle: 'compound', intensity: 'idle', perf: 'pc' },
+  seed: 78,
+  duration: 2.4,
+  phases: phases(['loop', 2.4], ['proc', 0.86]),
+  motion: { kind: 'none' },
+  defaultElement: 'neutral',
+  elements: colors('neutral'),
+  emitters,
+  rigView: 'elevated',
+});

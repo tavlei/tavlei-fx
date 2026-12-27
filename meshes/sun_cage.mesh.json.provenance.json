@@ -1,0 +1,12 @@
+{
+  "asset": "sun_cage.mesh.json",
+  "kind": "Suspended silver crystal between two gold caps and four vanes",
+  "triangles": 432,
+  "generator": {
+    "script": "tools/meshes/prizes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

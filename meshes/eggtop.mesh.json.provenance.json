@@ -1,0 +1,12 @@
+{
+  "asset": "eggtop.mesh.json",
+  "kind": "Upper half of a speckled egg with the matching broken edge",
+  "triangles": 140,
+  "generator": {
+    "script": "tools/meshes/menagerie.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

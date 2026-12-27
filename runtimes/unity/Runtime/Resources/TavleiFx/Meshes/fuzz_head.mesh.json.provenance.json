@@ -1,0 +1,12 @@
+{
+  "asset": "fuzz_head.mesh.json",
+  "kind": "A dandelion with a bent stem and a spherical head of pale wind-borne seeds",
+  "triangles": 1864,
+  "generator": {
+    "script": "tools/meshes/springs.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

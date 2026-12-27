@@ -1,0 +1,12 @@
+{
+  "asset": "copper_pot.mesh.json",
+  "kind": "Riveted cauldron with loop handles on a tripod and a pool of green liquid",
+  "triangles": 1576,
+  "generator": {
+    "script": "tools/meshes/springs.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

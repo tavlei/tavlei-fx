@@ -1,0 +1,11 @@
+{
+  "asset": "treasure_lacquer.png",
+  "kind": "Ivory lacquer, evergreen paint, umber wood and ruby glaze",
+  "generator": {
+    "script": "tools/meshes/prizes.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

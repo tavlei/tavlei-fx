@@ -1,0 +1,12 @@
+{
+  "asset": "gate_key.mesh.json",
+  "kind": "A worn brass key with a circular grip, long bit and enamel setting",
+  "triangles": 690,
+  "generator": {
+    "script": "tools/meshes/beacons.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

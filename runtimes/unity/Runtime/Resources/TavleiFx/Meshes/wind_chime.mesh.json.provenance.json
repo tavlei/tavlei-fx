@@ -1,0 +1,12 @@
+{
+  "asset": "wind_chime.mesh.json",
+  "kind": "A chased bronze bell with a pivot ring and a clapper",
+  "triangles": 584,
+  "generator": {
+    "script": "tools/meshes/apothecary.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

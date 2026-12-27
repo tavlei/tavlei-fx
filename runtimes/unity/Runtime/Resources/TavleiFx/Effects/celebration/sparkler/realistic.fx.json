@@ -1,0 +1,1337 @@
+{
+  "defaultElement": "fire",
+  "duration": 2.425,
+  "elements": {
+    "fire": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "wire_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "wire_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0.12829144436991718,
+        0.4780860856597695,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#706061",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#706061",
+          "t": 1
+        }
+      ],
+      "id": "wire_0",
+      "lifetime": 1.84,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 0.789,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 61.73443629774227,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.033,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.004146794161451869,
+        0.01545328761728548,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "smoke_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "smoke",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        1.7100000000000002,
+        -3.5100000000000002
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#5b3636",
+          "t": 0
+        },
+        {
+          "a": 0.86,
+          "color": "#5b3636",
+          "t": 0.137
+        },
+        {
+          "a": 0.8341999999999999,
+          "color": "#5b3636",
+          "t": 0.732
+        },
+        {
+          "a": 0,
+          "color": "#5b3636",
+          "t": 1
+        }
+      ],
+      "id": "smoke",
+      "lifetime": 1.928,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/scribe_halo.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.892,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.62
+        ],
+        [
+          0.23,
+          0.97
+        ],
+        [
+          0.72,
+          1
+        ],
+        [
+          1,
+          1.14
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.627,
+          "color": "#ff7828",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffc449",
+          "t": 0.52
+        },
+        {
+          "a": 0.686,
+          "color": "#f98317",
+          "t": 1
+        }
+      ],
+      "id": "core",
+      "lifetime": 1.818,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.46,
+        "mode": "billboard",
+        "order": 2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.819,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 42,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f68113",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f68113",
+          "t": 1
+        }
+      ],
+      "gravity": 3.819,
+      "id": "ember",
+      "lifetime": [
+        0.156,
+        0.381
+      ],
+      "loop": true,
+      "maxParticles": 72,
+      "phase": "loop",
+      "rate": 71,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.6,
+        "mode": "stretched",
+        "order": 3,
+        "stretch": 0.091,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.041,
+        "type": "sphere"
+      },
+      "size": [
+        0.012,
+        0.033
+      ],
+      "space": "world",
+      "speed": [
+        0.682,
+        3.37
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 36,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fcde79",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fcde79",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#dc5714",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#dc5714",
+          "t": 1
+        }
+      ],
+      "gravity": 3.197,
+      "id": "ash",
+      "lifetime": [
+        0.43,
+        0.669
+      ],
+      "loop": true,
+      "maxParticles": 67,
+      "phase": "loop",
+      "rate": 42,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.427,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 0.021,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.131,
+        "type": "sphere"
+      },
+      "size": [
+        0.011,
+        0.027
+      ],
+      "space": "world",
+      "speed": [
+        0.479,
+        1.864
+      ],
+      "velocity": [
+        0.151,
+        0.274,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "spit_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "spit_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f68113",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f68113",
+          "t": 1
+        }
+      ],
+      "id": "spit_0",
+      "lifetime": 0.341,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.9810000000000001,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.223
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "spit_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "spit_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f68113",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f68113",
+          "t": 1
+        }
+      ],
+      "id": "spit_1",
+      "lifetime": 0.341,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.653235498012183,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.446
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "spit_2_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "spit_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f68113",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f68113",
+          "t": 1
+        }
+      ],
+      "id": "spit_2",
+      "lifetime": 0.341,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.789,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.669
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "spit_3_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "spit_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f68113",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f68113",
+          "t": 1
+        }
+      ],
+      "id": "spit_3",
+      "lifetime": 0.341,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.9247645019878172,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.892
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "spit_4_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "spit_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f68113",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f68113",
+          "t": 1
+        }
+      ],
+      "id": "spit_4",
+      "lifetime": 0.341,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.597,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.115
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "spit_5_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "spit_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f68113",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f68113",
+          "t": 1
+        }
+      ],
+      "id": "spit_5",
+      "lifetime": 0.341,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.924764501987817,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.338
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "spit_6_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "spit_6",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f68113",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f68113",
+          "t": 1
+        }
+      ],
+      "id": "spit_6",
+      "lifetime": 0.341,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.7890000000000001,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.561
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "spit_7_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "spit_7",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f68113",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f68113",
+          "t": 1
+        }
+      ],
+      "id": "spit_7",
+      "lifetime": 0.341,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.653235498012183,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 23,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fffcda",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#f68113",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#f68113",
+          "t": 1
+        }
+      ],
+      "gravity": 4.79,
+      "id": "cool",
+      "lifetime": [
+        0.271,
+        0.57
+      ],
+      "loop": false,
+      "maxParticles": 25,
+      "phase": "outro",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.199,
+        "mode": "billboard",
+        "order": 2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.044,
+        "type": "sphere"
+      },
+      "size": [
+        0.018,
+        0.063
+      ],
+      "space": "world",
+      "speed": [
+        0.341,
+        1.183
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "celebration/sparkler",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 1.8,
+      "name": "loop",
+      "start": 0
+    },
+    {
+      "end": 2.425,
+      "name": "outro",
+      "start": 1.8
+    }
+  ],
+  "seed": 80,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "damage",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "celebration"
+  }
+}

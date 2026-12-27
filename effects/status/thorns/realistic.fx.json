@@ -1,0 +1,786 @@
+{
+  "defaultElement": "nature",
+  "duration": 2.614,
+  "elements": {
+    "nature": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "body",
+      "lifetime": 2.614,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.045,
+        "mesh": {
+          "file": "meshes/briar.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/thorn_bark.png"
+        }
+      },
+      "rotation3d": [
+        5,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.073,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#cae6be",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#cae6be",
+          "t": 1
+        }
+      ],
+      "id": "briar_inner",
+      "lifetime": 2.614,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.238,
+        "mesh": {
+          "file": "meshes/briar.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/thorn_bark.png"
+        }
+      },
+      "rotation3d": [
+        -9,
+        176,
+        17
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.874,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.598,
+          "color": "#123930",
+          "t": 0
+        },
+        {
+          "a": 0.893,
+          "color": "#1f6133",
+          "t": 0.168
+        },
+        {
+          "a": 0.598,
+          "color": "#123930",
+          "t": 0.413
+        },
+        {
+          "a": 0.893,
+          "color": "#1f6133",
+          "t": 0.718
+        },
+        {
+          "a": 0.598,
+          "color": "#123930",
+          "t": 1
+        }
+      ],
+      "id": "bark",
+      "lifetime": 2.614,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/scribe_halo.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.366,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f6ed94",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f6ed94",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#9ced70",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#9ced70",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "flecks",
+      "lifetime": [
+        0.7586340000000001,
+        1.114
+      ],
+      "loop": true,
+      "maxParticles": 16,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.219
+      },
+      "phase": "loop",
+      "rate": 12,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.384,
+        "mode": "billboard",
+        "order": 2,
+        "texture": "soft_circle"
+      },
+      "rotation": [
+        -34,
+        34
+      ],
+      "shape": {
+        "radius": 0.786,
+        "type": "sphere"
+      },
+      "size": [
+        0.055929999999999994,
+        0.119
+      ],
+      "space": "local",
+      "speed": [
+        0,
+        0.122
+      ],
+      "velocity": [
+        0,
+        0.114,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 7,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#f6ed94",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#f6ed94",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#9ced70",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#9ced70",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "flecks_start",
+      "lifetime": [
+        0.355366,
+        1.114
+      ],
+      "loop": false,
+      "maxParticles": 16,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.219
+      },
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.384,
+        "mode": "billboard",
+        "order": 2,
+        "texture": "soft_circle"
+      },
+      "rotation": [
+        -34,
+        34
+      ],
+      "shape": {
+        "radius": 0.786,
+        "type": "sphere"
+      },
+      "size": [
+        0.055929999999999994,
+        0.119
+      ],
+      "space": "local",
+      "speed": [
+        0,
+        0.122
+      ],
+      "velocity": [
+        0,
+        0.114,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#88cc45",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#88cc45",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#496619",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#496619",
+          "t": 1
+        }
+      ],
+      "gravity": 0.256,
+      "id": "buds",
+      "lifetime": [
+        0.9785970000000002,
+        1.437
+      ],
+      "loop": true,
+      "maxParticles": 8,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.19
+      },
+      "phase": "loop",
+      "rate": 4,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/leaf_tumble_b.png"
+        }
+      },
+      "rotation": [
+        -34,
+        34
+      ],
+      "shape": {
+        "radius": 0.596,
+        "type": "sphere"
+      },
+      "size": [
+        0.08506999999999999,
+        0.181
+      ],
+      "space": "local",
+      "speed": [
+        0,
+        0.122
+      ],
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.059,
+        -0.237,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#88cc45",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#88cc45",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#496619",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#496619",
+          "t": 1
+        }
+      ],
+      "gravity": 0.256,
+      "id": "buds_start",
+      "lifetime": [
+        0.458403,
+        1.437
+      ],
+      "loop": false,
+      "maxParticles": 8,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.19
+      },
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/leaf_tumble_b.png"
+        }
+      },
+      "rotation": [
+        -34,
+        34
+      ],
+      "shape": {
+        "radius": 0.596,
+        "type": "sphere"
+      },
+      "size": [
+        0.08506999999999999,
+        0.181
+      ],
+      "space": "local",
+      "speed": [
+        0,
+        0.122
+      ],
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.059,
+        -0.237,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 19,
+          "time": 0.024
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffe28b",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffe28b",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#de9328",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#de9328",
+          "t": 1
+        }
+      ],
+      "gravity": 0.158,
+      "id": "counter",
+      "lifetime": [
+        0.26314,
+        0.446
+      ],
+      "loop": false,
+      "maxParticles": 21,
+      "phase": "proc",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.347,
+        "mode": "stretched",
+        "order": 3,
+        "stretch": 0.138,
+        "texture": {
+          "file": "textures/procedural/pressure_thorn.png"
+        }
+      },
+      "rotation": [
+        -78,
+        78
+      ],
+      "shape": {
+        "radius": 0.461,
+        "type": "sphere"
+      },
+      "size": [
+        0.06369000000000001,
+        0.193
+      ],
+      "space": "world",
+      "speed": [
+        0.7170239999999999,
+        2.037
+      ],
+      "velocity": [
+        0,
+        0.142,
+        0.06
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 14,
+          "time": 0.024
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#d6df3e",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#d6df3e",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#298d46",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#298d46",
+          "t": 1
+        }
+      ],
+      "gravity": 1.821,
+      "id": "leaves",
+      "lifetime": [
+        0.5085799999999999,
+        0.862
+      ],
+      "loop": false,
+      "maxParticles": 16,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.233
+      },
+      "phase": "proc",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 4,
+        "texture": {
+          "file": "textures/procedural/leaf_tumble_a.png"
+        }
+      },
+      "rotation": [
+        -78,
+        78
+      ],
+      "shape": {
+        "radius": 0.339,
+        "type": "sphere"
+      },
+      "size": [
+        0.10263,
+        0.311
+      ],
+      "space": "world",
+      "speed": [
+        0.39424000000000003,
+        1.12
+      ],
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0,
+        0.428,
+        0.127
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "thornring_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "proc",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "thornring",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fff19e",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fff19e",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#a8dc47",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#a8dc47",
+          "t": 1
+        }
+      ],
+      "id": "thornring",
+      "lifetime": 0.414,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.579,
+        "mode": "billboard",
+        "order": 5,
+        "texture": {
+          "file": "textures/procedural/pace_pressure.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.137,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.162
+        ],
+        [
+          0.227,
+          1
+        ],
+        [
+          1,
+          1.257
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "textureSheet": {
+        "cols": 4,
+        "cycles": 1,
+        "mode": "lifetime",
+        "rows": 4
+      }
+    }
+  ],
+  "fxir": "1.0",
+  "id": "status/thorns",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 2.614,
+      "name": "loop",
+      "start": 0
+    },
+    {
+      "end": 0.913,
+      "name": "proc",
+      "start": 0
+    }
+  ],
+  "seed": 84,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "unit"
+    ],
+    "intensity": "basic",
+    "lifecycle": "compound",
+    "perf": "pc",
+    "role": "status"
+  }
+}

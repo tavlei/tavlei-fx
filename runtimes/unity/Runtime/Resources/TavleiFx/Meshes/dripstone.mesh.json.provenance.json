@@ -1,0 +1,12 @@
+{
+  "asset": "dripstone.mesh.json",
+  "kind": "Tapered icicles hanging from a rough mineral roof",
+  "triangles": 446,
+  "generator": {
+    "script": "tools/meshes/springs.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

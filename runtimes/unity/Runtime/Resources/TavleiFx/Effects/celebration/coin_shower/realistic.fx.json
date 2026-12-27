@@ -1,0 +1,1403 @@
+{
+  "defaultElement": "neutral",
+  "duration": 2.686,
+  "elements": {
+    "neutral": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "star_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "star",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        7.2299999999999995,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fce98f",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fce98f",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#d88326",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#d88326",
+          "t": 1
+        }
+      ],
+      "id": "star",
+      "lifetime": 0.51,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/optic_lens.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.267,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "mint_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "mint_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.43,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0.382,
+        "dampen": 0.52,
+        "lifetimeLoss": 0.119,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0.773,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffebc7",
+          "t": 0.15
+        },
+        {
+          "a": 1,
+          "color": "#fff4d5",
+          "t": 0.86
+        },
+        {
+          "a": 0,
+          "color": "#f7b541",
+          "t": 1
+        }
+      ],
+      "gravity": 9.81,
+      "id": "mint_0",
+      "lifetime": [
+        1.519,
+        2.087
+      ],
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.193,
+        "mesh": {
+          "file": "meshes/crown_coin.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/treasure_brass.png"
+        }
+      },
+      "rotation3d": [
+        [
+          -63,
+          58
+        ],
+        [
+          -37,
+          38
+        ],
+        [
+          0,
+          359
+        ]
+      ],
+      "shape": {
+        "radius": 0.089,
+        "type": "sphere"
+      },
+      "size": [
+        0.257,
+        0.417
+      ],
+      "space": "world",
+      "speed": [
+        0.073,
+        0.79
+      ],
+      "sub": true,
+      "velocity": [
+        -0.87,
+        5.708,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.094
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "mint_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "mint_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.43,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0.382,
+        "dampen": 0.52,
+        "lifetimeLoss": 0.119,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0.773,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffebc7",
+          "t": 0.15
+        },
+        {
+          "a": 1,
+          "color": "#fff4d5",
+          "t": 0.86
+        },
+        {
+          "a": 0,
+          "color": "#f7b541",
+          "t": 1
+        }
+      ],
+      "gravity": 9.81,
+      "id": "mint_1",
+      "lifetime": [
+        1.519,
+        2.087
+      ],
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.193,
+        "mesh": {
+          "file": "meshes/crown_coin.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/treasure_brass.png"
+        }
+      },
+      "rotation3d": [
+        [
+          -63,
+          58
+        ],
+        [
+          -37,
+          38
+        ],
+        [
+          0,
+          359
+        ]
+      ],
+      "shape": {
+        "radius": 0.089,
+        "type": "sphere"
+      },
+      "size": [
+        0.257,
+        0.417
+      ],
+      "space": "world",
+      "speed": [
+        0.073,
+        0.79
+      ],
+      "sub": true,
+      "velocity": [
+        -0.52,
+        4.98831134590162,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.188
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "mint_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "mint_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.43,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0.382,
+        "dampen": 0.52,
+        "lifetimeLoss": 0.119,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0.773,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffebc7",
+          "t": 0.15
+        },
+        {
+          "a": 1,
+          "color": "#fff4d5",
+          "t": 0.86
+        },
+        {
+          "a": 0,
+          "color": "#f7b541",
+          "t": 1
+        }
+      ],
+      "gravity": 9.81,
+      "id": "mint_2",
+      "lifetime": [
+        1.519,
+        2.087
+      ],
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.193,
+        "mesh": {
+          "file": "meshes/crown_coin.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/treasure_brass.png"
+        }
+      },
+      "rotation3d": [
+        [
+          -63,
+          58
+        ],
+        [
+          -37,
+          38
+        ],
+        [
+          0,
+          359
+        ]
+      ],
+      "shape": {
+        "radius": 0.089,
+        "type": "sphere"
+      },
+      "size": [
+        0.257,
+        0.417
+      ],
+      "space": "world",
+      "speed": [
+        0.073,
+        0.79
+      ],
+      "sub": true,
+      "velocity": [
+        -0.17000000000000004,
+        5.706755154928358,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.28200000000000003
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "mint_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "mint_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.43,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0.382,
+        "dampen": 0.52,
+        "lifetimeLoss": 0.119,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0.773,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffebc7",
+          "t": 0.15
+        },
+        {
+          "a": 1,
+          "color": "#fff4d5",
+          "t": 0.86
+        },
+        {
+          "a": 0,
+          "color": "#f7b541",
+          "t": 1
+        }
+      ],
+      "gravity": 9.81,
+      "id": "mint_3",
+      "lifetime": [
+        1.519,
+        2.087
+      ],
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.193,
+        "mesh": {
+          "file": "meshes/crown_coin.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/treasure_brass.png"
+        }
+      },
+      "rotation3d": [
+        [
+          -63,
+          58
+        ],
+        [
+          -37,
+          38
+        ],
+        [
+          0,
+          359
+        ]
+      ],
+      "shape": {
+        "radius": 0.089,
+        "type": "sphere"
+      },
+      "size": [
+        0.257,
+        0.417
+      ],
+      "space": "world",
+      "speed": [
+        0.073,
+        0.79
+      ],
+      "sub": true,
+      "velocity": [
+        0.17999999999999983,
+        4.990798882837063,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.376
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "mint_4_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "mint_4",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.43,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0.382,
+        "dampen": 0.52,
+        "lifetimeLoss": 0.119,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0.773,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffebc7",
+          "t": 0.15
+        },
+        {
+          "a": 1,
+          "color": "#fff4d5",
+          "t": 0.86
+        },
+        {
+          "a": 0,
+          "color": "#f7b541",
+          "t": 1
+        }
+      ],
+      "gravity": 9.81,
+      "id": "mint_4",
+      "lifetime": [
+        1.519,
+        2.087
+      ],
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.193,
+        "mesh": {
+          "file": "meshes/crown_coin.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/treasure_brass.png"
+        }
+      },
+      "rotation3d": [
+        [
+          -63,
+          58
+        ],
+        [
+          -37,
+          38
+        ],
+        [
+          0,
+          359
+        ]
+      ],
+      "shape": {
+        "radius": 0.089,
+        "type": "sphere"
+      },
+      "size": [
+        0.257,
+        0.417
+      ],
+      "space": "world",
+      "speed": [
+        0.073,
+        0.79
+      ],
+      "sub": true,
+      "velocity": [
+        0.5299999999999999,
+        5.703029228820391,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.47
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "mint_5_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "mint_5",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        2.43,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 4,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0.382,
+        "dampen": 0.52,
+        "lifetimeLoss": 0.119,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 0.773,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffebc7",
+          "t": 0.15
+        },
+        {
+          "a": 1,
+          "color": "#fff4d5",
+          "t": 0.86
+        },
+        {
+          "a": 0,
+          "color": "#f7b541",
+          "t": 1
+        }
+      ],
+      "gravity": 9.81,
+      "id": "mint_5",
+      "lifetime": [
+        1.519,
+        2.087
+      ],
+      "loop": false,
+      "maxParticles": 6,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.193,
+        "mesh": {
+          "file": "meshes/crown_coin.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/treasure_brass.png"
+        }
+      },
+      "rotation3d": [
+        [
+          -63,
+          58
+        ],
+        [
+          -37,
+          38
+        ],
+        [
+          0,
+          359
+        ]
+      ],
+      "shape": {
+        "radius": 0.089,
+        "type": "sphere"
+      },
+      "size": [
+        0.257,
+        0.417
+      ],
+      "space": "world",
+      "speed": [
+        0.073,
+        0.79
+      ],
+      "sub": true,
+      "velocity": [
+        0.88,
+        4.995756753385201,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.038
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "dust_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "dust",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        15.9,
+        -4.2
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#693c39",
+          "t": 0
+        },
+        {
+          "a": 0.68,
+          "color": "#693c39",
+          "t": 0.137
+        },
+        {
+          "a": 0.6596000000000001,
+          "color": "#693c39",
+          "t": 0.732
+        },
+        {
+          "a": 0,
+          "color": "#693c39",
+          "t": 1
+        }
+      ],
+      "id": "dust",
+      "lifetime": 1.581,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/scribe_halo.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.244,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.62
+        ],
+        [
+          0.23,
+          0.97
+        ],
+        [
+          0.72,
+          1
+        ],
+        [
+          1,
+          1.14
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 68,
+          "time": 0
+        }
+      ],
+      "collision": {
+        "bounce": 0.32,
+        "dampen": 0.52,
+        "lifetimeLoss": 0.28,
+        "plane": "ground"
+      },
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fce98f",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fce98f",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#d88326",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#d88326",
+          "t": 1
+        }
+      ],
+      "gravity": 9.81,
+      "id": "gold",
+      "lifetime": [
+        0.472,
+        1.351
+      ],
+      "loop": false,
+      "maxParticles": 70,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.603,
+        "mode": "stretched",
+        "order": 4,
+        "stretch": 0.033,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.104,
+        "type": "circle"
+      },
+      "size": [
+        0.014,
+        0.044
+      ],
+      "space": "world",
+      "speed": [
+        0.41,
+        1.463
+      ],
+      "velocity": [
+        0,
+        4.476,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.328
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "reflections_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "reflections",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        0,
+        43.830000000000005,
+        3.66
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 38,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#fce98f",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#fce98f",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#d88326",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#d88326",
+          "t": 1
+        }
+      ],
+      "gravity": 1.17,
+      "id": "reflections",
+      "lifetime": [
+        0.69542,
+        1.199
+      ],
+      "loop": false,
+      "maxParticles": 40,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.43,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "rotation": [
+        -33,
+        45
+      ],
+      "shape": {
+        "radius": 0.816,
+        "type": "sphere"
+      },
+      "size": [
+        0.04760000000000001,
+        0.14
+      ],
+      "space": "world",
+      "speed": [
+        0.041,
+        0.481
+      ],
+      "sub": true,
+      "velocity": [
+        0.014,
+        0.21,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 8,
+          "time": 0.416
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#d7af7b",
+          "t": 0
+        },
+        {
+          "a": 0.68,
+          "color": "#d7af7b",
+          "t": 0.18
+        },
+        {
+          "a": 0.5780000000000001,
+          "color": "#b87647",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#b87647",
+          "t": 1
+        }
+      ],
+      "id": "impact",
+      "lifetime": [
+        0.369,
+        0.826
+      ],
+      "loop": false,
+      "maxParticles": 10,
+      "phase": "dissipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/smoke_wisp.png"
+        }
+      },
+      "rotation": [
+        -12,
+        47
+      ],
+      "shape": {
+        "radius": 0.271,
+        "type": "sphere"
+      },
+      "size": [
+        0.341,
+        0.868
+      ],
+      "space": "world",
+      "speed": [
+        0.065,
+        0.431
+      ],
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        0,
+        0.22,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "celebration/coin_shower",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.178,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 0.947,
+      "name": "release",
+      "start": 0.178
+    },
+    {
+      "end": 2.686,
+      "name": "dissipation",
+      "start": 0.947
+    }
+  ],
+  "seed": 80,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "point"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "celebration"
+  }
+}

@@ -1,0 +1,5657 @@
+{
+  "defaultElement": "poison",
+  "duration": 3.479,
+  "elements": {
+    "poison": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.839,
+          "color": "#729530",
+          "t": 0
+        },
+        {
+          "a": 0.922,
+          "color": "#b2bc39",
+          "t": 0.168
+        },
+        {
+          "a": 0.839,
+          "color": "#729530",
+          "t": 0.413
+        },
+        {
+          "a": 0.922,
+          "color": "#b2bc39",
+          "t": 0.718
+        },
+        {
+          "a": 0.839,
+          "color": "#729530",
+          "t": 1
+        }
+      ],
+      "id": "sick",
+      "lifetime": 3.479,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.046,
+        "material": "cloud",
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/lens_toxin.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 4.19,
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 4.599022707674619,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.827,
+          "color": "#2b3b19",
+          "t": 0
+        },
+        {
+          "a": 0.976,
+          "color": "#405f25",
+          "t": 0.168
+        },
+        {
+          "a": 0.827,
+          "color": "#2b3b19",
+          "t": 0.413
+        },
+        {
+          "a": 0.976,
+          "color": "#405f25",
+          "t": 0.718
+        },
+        {
+          "a": 0.827,
+          "color": "#2b3b19",
+          "t": 1
+        }
+      ],
+      "id": "dark",
+      "lifetime": 3.479,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.046,
+        "material": "cloud",
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/lens_toxin.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 4.262,
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 4.599022707674619,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 5
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.678,
+          "color": "#d5eb96",
+          "t": 0
+        },
+        {
+          "a": 0.678,
+          "color": "#d5eb96",
+          "t": 1
+        }
+      ],
+      "id": "shift",
+      "lifetime": 3.479,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.046,
+        "material": "sour",
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/lens_toxin.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 4.19,
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 4.599022707674619,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 13
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_0_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_0_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        44.16,
+        0,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_0_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.7395
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_0_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_0_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        44.16,
+        0,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_0_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.158
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_1_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_1_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        42.3712097148162,
+        12.652609127748608,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_1_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.8975
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_1_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_1_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        42.3712097148162,
+        12.652609127748608,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_1_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.316
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_2_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_2_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        37.14975600982496,
+        24.280179111930888,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_2_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.0555
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_2_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_2_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        37.14975600982496,
+        24.280179111930888,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_2_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.474
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_3_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_3_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        28.91865001102379,
+        33.94071338424974,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_3_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.2135
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_3_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_3_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        28.91865001102379,
+        33.94071338424974,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_3_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.632
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_4_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_4_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        18.344726974163304,
+        40.85157291137142,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_4_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.3715
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_4_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_4_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        18.344726974163304,
+        40.85157291137142,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_4_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.79
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_5_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_5_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.28462325814828,
+        44.45288095487269,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_5_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.5295
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_5_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_5_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.28462325814828,
+        44.45288095487269,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_5_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.948
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_6_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_6_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -6.284623258148266,
+        44.4528809548727,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_6_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.6875
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_6_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_6_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -6.284623258148266,
+        44.4528809548727,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_6_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.106
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_7_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_7_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.3447269741633,
+        40.85157291137143,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_7_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.8455
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_7_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_7_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.3447269741633,
+        40.85157291137143,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_7_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.264
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_8_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_8_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -28.918650011023786,
+        33.94071338424975,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_8_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.0035
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_8_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_8_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -28.918650011023786,
+        33.94071338424975,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_8_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.422
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_9_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_9_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -37.14975600982497,
+        24.280179111930885,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_9_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.1615
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_9_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_9_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -37.14975600982497,
+        24.280179111930885,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_9_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.58
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_10_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_10_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -42.371209714816196,
+        12.652609127748624,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_10_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.3195
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_10_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_10_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -42.371209714816196,
+        12.652609127748624,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_10_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.738
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_11_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_11_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -44.16,
+        5.499888774970764e-15,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_11_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.4775
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_11_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_11_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -44.16,
+        5.499888774970764e-15,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_11_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.896
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_12_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_12_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -42.37120971481621,
+        -12.652609127748596,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_12_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.1565
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_12_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_12_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -42.37120971481621,
+        -12.652609127748596,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_12_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.054
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_13_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_13_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -37.14975600982496,
+        -24.280179111930888,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_13_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.3145
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_13_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_13_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -37.14975600982496,
+        -24.280179111930888,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_13_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.212
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_14_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_14_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -28.918650011023797,
+        -33.94071338424974,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_14_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.4725
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_14_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_14_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -28.918650011023797,
+        -33.94071338424974,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_14_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.37
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_15_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_15_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.344726974163336,
+        -40.851572911371406,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_15_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.6305
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_15_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_15_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -18.344726974163336,
+        -40.851572911371406,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_15_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.528
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_16_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_16_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -6.284623258148275,
+        -44.45288095487269,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_16_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.7885
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_16_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_16_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -6.284623258148275,
+        -44.45288095487269,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_16_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.686
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_17_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_17_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.28462325814826,
+        -44.4528809548727,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_17_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.9465
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_17_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_17_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        6.28462325814826,
+        -44.4528809548727,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_17_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 2.844
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_18_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_18_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        18.344726974163322,
+        -40.85157291137141,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_18_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.1045
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_18_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_18_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        18.344726974163322,
+        -40.85157291137141,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_18_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.002
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_19_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_19_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        28.9186500110238,
+        -33.94071338424974,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_19_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.2625
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_19_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_19_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        28.9186500110238,
+        -33.94071338424974,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_19_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.16
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_20_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_20_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        37.14975600982494,
+        -24.280179111930916,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_20_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.4205
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_20_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_20_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        37.14975600982494,
+        -24.280179111930916,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_20_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 3.318
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_21_0_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_21_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        42.3712097148162,
+        -12.652609127748613,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_21_0",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 1.5785
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "blister_21_1_place",
+      "lifetime": 0.05,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "blister_21_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        42.3712097148162,
+        -12.652609127748613,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#eafa71",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#eafa71",
+          "t": 0.18
+        },
+        {
+          "a": 0.85,
+          "color": "#aca820",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#aca820",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "blister_21_1",
+      "lifetime": 0.941,
+      "loop": false,
+      "maxParticles": 4,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.052
+      },
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.291,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "rotation": [
+        -21,
+        21
+      ],
+      "shape": {
+        "radius": 0.137,
+        "type": "sphere"
+      },
+      "size": [
+        0.099,
+        0.266
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.054,
+        0.158,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "screen/poison_haze",
+  "materials": {
+    "cloud": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        }
+      ]
+    },
+    "sour": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "node": "refraction",
+          "scale": 3.527,
+          "scroll": [
+            0.167,
+            0.288
+          ],
+          "source": "noise",
+          "strength": 0.021
+        }
+      ]
+    }
+  },
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 3.479,
+      "name": "loop",
+      "start": 0
+    }
+  ],
+  "seed": 88,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "screen"
+    ],
+    "intensity": "basic",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "screen"
+  }
+}

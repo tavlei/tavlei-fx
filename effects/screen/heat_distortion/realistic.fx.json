@@ -1,0 +1,303 @@
+{
+  "defaultElement": "fire",
+  "duration": 3.817,
+  "elements": {
+    "fire": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.588,
+          "color": "#ac4b1c",
+          "t": 0
+        },
+        {
+          "a": 0.782,
+          "color": "#d8782b",
+          "t": 0.168
+        },
+        {
+          "a": 0.588,
+          "color": "#ac4b1c",
+          "t": 0.413
+        },
+        {
+          "a": 0.782,
+          "color": "#d8782b",
+          "t": 0.718
+        },
+        {
+          "a": 0.588,
+          "color": "#ac4b1c",
+          "t": 1
+        }
+      ],
+      "id": "warm",
+      "lifetime": 3.817,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.046,
+        "material": "mist",
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/lens_heat.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 4.19,
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 8.383547288446424,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 0
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.172,
+          "color": "#ffe795",
+          "t": 0
+        },
+        {
+          "a": 0.398,
+          "color": "#e05813",
+          "t": 0.168
+        },
+        {
+          "a": 0.172,
+          "color": "#ffe795",
+          "t": 0.413
+        },
+        {
+          "a": 0.398,
+          "color": "#e05813",
+          "t": 0.718
+        },
+        {
+          "a": 0.172,
+          "color": "#ffe795",
+          "t": 1
+        }
+      ],
+      "id": "rise",
+      "lifetime": 3.817,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.046,
+        "material": "mist",
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/lens_heat.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 4.021,
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 4.191773644223212,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 9
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.777,
+          "color": "#fffaed",
+          "t": 0
+        },
+        {
+          "a": 0.777,
+          "color": "#fffaed",
+          "t": 1
+        }
+      ],
+      "id": "bent",
+      "lifetime": 3.817,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.011,
+        "material": "warp",
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/lens_heat.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 4.19,
+      "space": "local",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 4,
+        "fps": 8.383547288446424,
+        "mode": "fps",
+        "rows": 4,
+        "startFrame": 4
+      }
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.417,
+          "color": "#641e1d",
+          "t": 0
+        },
+        {
+          "a": 0.613,
+          "color": "#955123",
+          "t": 0.168
+        },
+        {
+          "a": 0.417,
+          "color": "#641e1d",
+          "t": 0.413
+        },
+        {
+          "a": 0.613,
+          "color": "#955123",
+          "t": 0.718
+        },
+        {
+          "a": 0.417,
+          "color": "#641e1d",
+          "t": 1
+        }
+      ],
+      "id": "corner",
+      "lifetime": 3.817,
+      "loop": true,
+      "maxParticles": 4,
+      "phase": "loop",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.046,
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/lens_pulse.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 4.19,
+      "space": "local",
+      "speed": 0
+    }
+  ],
+  "fxir": "1.0",
+  "id": "screen/heat_distortion",
+  "materials": {
+    "mist": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        }
+      ]
+    },
+    "warp": {
+      "nodes": [
+        {
+          "blend": true,
+          "node": "flipbook"
+        },
+        {
+          "node": "refraction",
+          "scale": 4.7,
+          "scroll": [
+            0.079,
+            0.913
+          ],
+          "source": "noise",
+          "strength": 0.041
+        }
+      ]
+    }
+  },
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 3.817,
+      "name": "loop",
+      "start": 0
+    }
+  ],
+  "seed": 88,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "screen"
+    ],
+    "intensity": "basic",
+    "lifecycle": "loop",
+    "perf": "pc",
+    "role": "screen"
+  }
+}

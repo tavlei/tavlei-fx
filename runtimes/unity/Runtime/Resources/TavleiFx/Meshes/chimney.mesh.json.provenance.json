@@ -1,0 +1,12 @@
+{
+  "asset": "chimney.mesh.json",
+  "kind": "Copper chimney pot over a short stack of split bricks with an open flue",
+  "triangles": 888,
+  "generator": {
+    "script": "tools/meshes/springs.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

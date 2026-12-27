@@ -1,0 +1,12 @@
+{
+  "asset": "thorn_tip.mesh.json",
+  "kind": "A forward hook with two swept side branches and plump buds",
+  "triangles": 324,
+  "generator": {
+    "script": "tools/meshes/currents.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

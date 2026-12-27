@@ -1,0 +1,11 @@
+{
+  "asset": "shear_pan.png",
+  "kind": "Sixteen looping frames of granular shearing around a sinking centre",
+  "generator": {
+    "script": "tools/textures/procedural/waves.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

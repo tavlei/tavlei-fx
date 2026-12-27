@@ -1,0 +1,11 @@
+{
+  "asset": "pace_tread.png",
+  "kind": "Interrupted grip pattern with offset heel, arch and two compressed edges",
+  "generator": {
+    "script": "tools/textures/procedural/momentum.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "ward_stone.mesh.json",
+  "kind": "One carved flying ice talisman with a suspended gold cusp",
+  "triangles": 182,
+  "generator": {
+    "script": "tools/meshes/apothecary.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

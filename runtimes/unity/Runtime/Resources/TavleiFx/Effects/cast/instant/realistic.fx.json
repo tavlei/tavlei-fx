@@ -1,0 +1,1764 @@
+{
+  "defaultElement": "fire",
+  "duration": 0.587,
+  "elements": {
+    "fire": {
+      "gradients": {}
+    },
+    "lightning": {
+      "gradients": {
+        "ember_0": [
+          {
+            "a": 1,
+            "color": "#ebfaff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ebfaff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#7887ff",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#7887ff",
+            "t": 1
+          }
+        ],
+        "ember_1": [
+          {
+            "a": 1,
+            "color": "#ebfaff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ebfaff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#7887ff",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#7887ff",
+            "t": 1
+          }
+        ],
+        "ember_2": [
+          {
+            "a": 1,
+            "color": "#ebfaff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ebfaff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#7887ff",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#7887ff",
+            "t": 1
+          }
+        ],
+        "ember_3": [
+          {
+            "a": 1,
+            "color": "#ebfaff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ebfaff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#7887ff",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#7887ff",
+            "t": 1
+          }
+        ],
+        "knife_0": [
+          {
+            "a": 1,
+            "color": "#e2ffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e2ffff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#168cf7",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#168cf7",
+            "t": 1
+          }
+        ],
+        "knife_1": [
+          {
+            "a": 1,
+            "color": "#e2ffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e2ffff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#168cf7",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#168cf7",
+            "t": 1
+          }
+        ],
+        "knife_2": [
+          {
+            "a": 1,
+            "color": "#e2ffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e2ffff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#168cf7",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#168cf7",
+            "t": 1
+          }
+        ],
+        "knife_3": [
+          {
+            "a": 1,
+            "color": "#e2ffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#e2ffff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#168cf7",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#168cf7",
+            "t": 1
+          }
+        ],
+        "pool": [
+          {
+            "a": 0.81,
+            "color": "#3378fc",
+            "t": 0
+          },
+          {
+            "a": 0.81,
+            "color": "#3378fc",
+            "t": 0.16
+          },
+          {
+            "a": 0.6480000000000001,
+            "color": "#540cca",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#540cca",
+            "t": 1
+          }
+        ],
+        "snap": [
+          {
+            "a": 1,
+            "color": "#f9f2ff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f9f2ff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#6971ff",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#6971ff",
+            "t": 1
+          }
+        ],
+        "spark": [
+          {
+            "a": 1,
+            "color": "#fff8fc",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#fff8fc",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#40e7ff",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#40e7ff",
+            "t": 1
+          }
+        ],
+        "trail": [
+          {
+            "a": 1,
+            "color": "#86fdff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#86fdff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#6655ed",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#6655ed",
+            "t": 1
+          }
+        ]
+      }
+    }
+  },
+  "emitters": [
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.032
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ash_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ash",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        13.440000000000001,
+        33.300000000000004,
+        -2.76
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#532838",
+          "t": 0
+        },
+        {
+          "a": 0.84,
+          "color": "#532838",
+          "t": 0.137
+        },
+        {
+          "a": 0.8148,
+          "color": "#532838",
+          "t": 0.732
+        },
+        {
+          "a": 0,
+          "color": "#532838",
+          "t": 1
+        }
+      ],
+      "id": "ash",
+      "lifetime": 0.44,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -3,
+        "texture": {
+          "file": "textures/procedural/scribe_halo.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.93,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.62
+        ],
+        [
+          0.23,
+          0.97
+        ],
+        [
+          0.72,
+          1
+        ],
+        [
+          1,
+          1.14
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "knife_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "knife_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -12.963420985444596,
+        35.75512051965645,
+        3.1459731889538753
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#ff9010",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff9010",
+          "t": 1
+        }
+      ],
+      "id": "knife_0",
+      "lifetime": 0.181,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.72,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 25.843957828668582,
+        "texture": {
+          "file": "textures/procedural/scribe_fiber.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.179,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.008203077926587133,
+        0.013736286150652985,
+        0.0001547750552186248
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0246477
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "knife_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "knife_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -0.6942538352759458,
+        39.5730912277608,
+        2.28026177447852
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#ff9010",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff9010",
+          "t": 1
+        }
+      ],
+      "id": "knife_1",
+      "lifetime": 0.181,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.72,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 26.75854127657186,
+        "texture": {
+          "file": "textures/procedural/scribe_fiber.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.1424009,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.014574785522462694,
+        0.006539967862643518,
+        -0.0008969098783053963
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0501678
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "knife_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "knife_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        11.692166099398058,
+        35.9206313405373,
+        -1.2835006330228653
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#ff9010",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff9010",
+          "t": 1
+        }
+      ],
+      "id": "knife_2",
+      "lifetime": 0.181,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.72,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 28.102282491819064,
+        "texture": {
+          "file": "textures/procedural/scribe_fiber.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.1045066,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.015230079625190457,
+        -0.0029534967497448768,
+        -0.003914272800866706
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0769693
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "knife_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "knife_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        15.310538207769607,
+        32.29779488922465,
+        0.1573527326419877
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#ff9010",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff9010",
+          "t": 1
+        }
+      ],
+      "id": "knife_3",
+      "lifetime": 0.181,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.72,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 11.566046753320686,
+        "texture": {
+          "file": "textures/procedural/scribe_fiber.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.0647093,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.012536694956586575,
+        -0.009597056139180068,
+        0.002593798956535154
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ember_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ember_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -14.116978818870912,
+        33.823455279720875,
+        3.124207946813756
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#ff9010",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff9010",
+          "t": 1
+        }
+      ],
+      "id": "ember_0",
+      "lifetime": 0.213,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.78,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 25.84395782866858,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.029,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.008203077926587133,
+        0.013736286150652985,
+        0.0001547750552186248
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0246477
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ember_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ember_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -2.2437480186080454,
+        38.87780537626562,
+        2.375615262683572
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#ff9010",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff9010",
+          "t": 1
+        }
+      ],
+      "id": "ember_1",
+      "lifetime": 0.213,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.78,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 26.75854127657186,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.029,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.014574785522462694,
+        0.006539967862643518,
+        -0.0008969098783053963
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0501678
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ember_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ember_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        10.614067789809866,
+        36.12970180711631,
+        -1.0064192917735635
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#ff9010",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff9010",
+          "t": 1
+        }
+      ],
+      "id": "ember_2",
+      "lifetime": 0.213,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.78,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 28.102282491819064,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.029,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.015230079625190457,
+        -0.0029534967497448768,
+        -0.003914272800866706
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.0769693
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "ember_3_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "ember_3",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        14.890841394132197,
+        32.61908003621605,
+        0.0705189091307995
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#ff9010",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff9010",
+          "t": 1
+        }
+      ],
+      "id": "ember_3",
+      "lifetime": 0.213,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.78,
+        "mode": "stretched",
+        "order": 2,
+        "stretch": 11.566046753320686,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.029,
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.012536694956586575,
+        -0.009597056139180068,
+        0.002593798956535154
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "spark_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "spark",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        14.37,
+        33.9,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#ff9010",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff9010",
+          "t": 1
+        }
+      ],
+      "id": "spark",
+      "lifetime": 0.227,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.5,
+        "mode": "billboard",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/pit_star.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.49,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "pool_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "pool",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        14.61,
+        33.39,
+        0
+      ]
+    },
+    {
+      "aim": false,
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.78,
+          "color": "#ff6425",
+          "t": 0
+        },
+        {
+          "a": 0.78,
+          "color": "#ff6425",
+          "t": 0.16
+        },
+        {
+          "a": 0.6240000000000001,
+          "color": "#ff3809",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff3809",
+          "t": 1
+        }
+      ],
+      "id": "pool",
+      "lifetime": 0.36,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 0.97,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.3,
+      "space": "world",
+      "speed": 0,
+      "sub": true
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "snap_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "release",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "snap",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        12.36,
+        35.1,
+        1.59
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 29,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#ff9010",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff9010",
+          "t": 1
+        }
+      ],
+      "gravity": 4.162,
+      "id": "snap",
+      "lifetime": [
+        0.128,
+        0.345
+      ],
+      "loop": false,
+      "maxParticles": 31,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 2.02,
+        "mode": "stretched",
+        "order": 4,
+        "stretch": 0.093,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.076,
+        "type": "sphere"
+      },
+      "size": [
+        0.017,
+        0.042
+      ],
+      "space": "world",
+      "speed": [
+        0.561,
+        2.81
+      ],
+      "sub": true,
+      "velocity": [
+        1.26,
+        0.14,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.054
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "trail_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "trail",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -5.7,
+        35.519999999999996,
+        0
+      ]
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 19,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffefe1",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#ff9010",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#ff9010",
+          "t": 1
+        }
+      ],
+      "id": "trail",
+      "lifetime": [
+        0.177,
+        0.346
+      ],
+      "loop": false,
+      "maxParticles": 21,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.22
+      },
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.41,
+        "mode": "billboard",
+        "order": 3,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "radius": 0.294,
+        "type": "circle"
+      },
+      "size": [
+        0.012,
+        0.044
+      ],
+      "space": "world",
+      "speed": [
+        0.41,
+        1.28
+      ],
+      "sub": true,
+      "velocity": [
+        0.895,
+        0.486,
+        0.08
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "cast/instant",
+  "motion": {
+    "kind": "none"
+  },
+  "phases": [
+    {
+      "end": 0.118,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 0.214,
+      "name": "release",
+      "start": 0.118
+    },
+    {
+      "end": 0.587,
+      "name": "dissipation",
+      "start": 0.214
+    }
+  ],
+  "seed": 79,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "caster"
+    ],
+    "intensity": "basic",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "cast"
+  }
+}

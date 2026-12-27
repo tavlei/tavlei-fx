@@ -1,0 +1,12 @@
+{
+  "asset": "surf.mesh.json",
+  "kind": "Rolling surf with a thick curling lip, open throat and fringe of white caps",
+  "triangles": 1818,
+  "generator": {
+    "script": "tools/meshes/currents.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

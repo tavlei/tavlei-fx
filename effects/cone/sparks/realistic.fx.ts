@@ -1,0 +1,126 @@
+// Grinding jets of hot metal spring outward. The hottest sparks split away while heavy grains strike the floor and bounce.
+import { inks } from '../../../spec/src/channel';
+import { pulseTone } from '../../../spec/src/conditions';
+import { jet } from '../../../spec/src/currents';
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter } from '../../../spec/src/fxir';
+import {
+  sprite,
+  sheet,
+  chips,
+  fade,
+  swell,
+  paint,
+  glow,
+  streak,
+  phases,
+  part,
+  colors,
+} from '../../../spec/src/layers';
+
+const emitters: Emitter[] = [
+  jet(
+    'iron',
+    36,
+    [1.646, -0.03, 0],
+    0.701,
+    [0.269, 0.516],
+    13,
+    swell('#692b23', '#3f2526', 0.789),
+    paint(sprite('scribe_halo'), -3),
+    { gravity: 0.718, curl: 0.123 },
+  ),
+  jet(
+    'white',
+    107,
+    [2.991, 0.354, 0],
+    0.458,
+    [0.036, 0.064],
+    19,
+    fade('#fff8cb', '#ffad3b'),
+    { ...streak(0.083, 3, 2.146), blend: 'additive' },
+    { gravity: 3.186, aperture: 0.047 },
+  ),
+  jet(
+    'ember',
+    71,
+    [1.642, 0.716, 0],
+    0.859,
+    [0.039, 0.112],
+    18,
+    fade('#ffda72', '#c32612'),
+    streak(0.046, 1, 1.748),
+    { gravity: 5.181, fall: true },
+  ),
+  jet(
+    'glow',
+    24,
+    [1.629, 0.214, 0],
+    0.714,
+    [0.164, 0.371],
+    17,
+    swell('#ff8616', '#c31c09', 0.559),
+    glow(1.59, 2),
+    { gravity: 2.558 },
+  ),
+  jet(
+    'metal',
+    21,
+    [1.47, 0.786, 0],
+    0.866,
+    [0.058, 0.112],
+    16,
+    fade('#ffe399', '#8b4034'),
+    paint(sprite('facet_chips'), 1, 1.463),
+    { sheet: chips, turn: [-150, 154], gravity: 5.496, fall: true },
+  ),
+  jet(
+    'soot',
+    17,
+    [1.114, 0.106, 0],
+    1.012,
+    [0.596, 1.026],
+    15,
+    swell('#99533c', '#403849', 0.756),
+    paint(sprite('smoke_wisp'), -2),
+    {
+      sheet,
+      curl: 0.163,
+      scale: [
+        [0, 0.12],
+        [0.65, 1],
+        [1, 1.138],
+      ],
+    },
+  ),
+  part({
+    id: 'nozzle',
+    phase: 'loop',
+    lifetime: 2.423,
+    size: 0.661,
+    color: pulseTone('#eba52c', '#ffda96'),
+    render: glow(1.526, 4, sprite('spring_glint')),
+  }),
+];
+export default defineEffect({
+  id: 'cone/sparks',
+  style: 'realistic',
+  taxonomy: { role: 'cone', attach: ['caster', 'direction'], lifecycle: 'loop', intensity: 'damage', perf: 'pc' },
+  seed: 86,
+  duration: 2.423,
+  phases: phases(['loop', 2.423]),
+  motion: { kind: 'none' },
+  defaultElement: 'fire',
+  elements: colors('fire', {
+    lightning: inks(emitters, {
+      iron: swell('#2d356a', '#382044', 0.891),
+      white: fade('#efffff', '#74c1ff'),
+      ember: fade('#b4eefa', '#6c3feb'),
+      glow: swell('#725ce5', '#3f2c8c', 0.613),
+      metal: fade('#79ddff', '#615cba'),
+      soot: swell('#4c4772', '#221943', 0.726),
+      nozzle: pulseTone('#4f8aff', '#bbffff'),
+    }),
+  }),
+  emitters,
+});

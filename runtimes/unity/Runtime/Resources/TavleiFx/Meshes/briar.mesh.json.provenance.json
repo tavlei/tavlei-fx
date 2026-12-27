@@ -1,0 +1,12 @@
+{
+  "asset": "briar.mesh.json",
+  "kind": "A climbing woody vine with alternating thorns, leaves and berry clusters",
+  "triangles": 1702,
+  "generator": {
+    "script": "tools/meshes/battlewear.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

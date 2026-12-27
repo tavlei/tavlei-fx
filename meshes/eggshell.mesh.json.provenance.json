@@ -1,0 +1,12 @@
+{
+  "asset": "eggshell.mesh.json",
+  "kind": "Hollow shell with a broken zigzag rim",
+  "triangles": 182,
+  "generator": {
+    "script": "tools/meshes/menagerie.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

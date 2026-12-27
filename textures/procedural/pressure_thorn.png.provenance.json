@@ -1,0 +1,11 @@
+{
+  "asset": "pressure_thorn.png",
+  "kind": "A woody climbing shoot with hooked side thorns and striated bark",
+  "generator": {
+    "script": "tools/textures/procedural/waves.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

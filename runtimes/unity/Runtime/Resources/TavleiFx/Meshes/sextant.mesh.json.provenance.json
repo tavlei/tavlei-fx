@@ -1,0 +1,12 @@
+{
+  "asset": "sextant.mesh.json",
+  "kind": "A downward-pointing gold arrowhead with one curved brass fin on either side",
+  "triangles": 216,
+  "generator": {
+    "script": "tools/meshes/beacons.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

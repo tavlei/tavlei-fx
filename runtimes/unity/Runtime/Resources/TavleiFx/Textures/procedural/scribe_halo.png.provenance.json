@@ -1,0 +1,11 @@
+{
+  "asset": "scribe_halo.png",
+  "kind": "Scattering through fine dust around the source, with curled edges and a warm centre",
+  "generator": {
+    "script": "tools/textures/procedural/scribe.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

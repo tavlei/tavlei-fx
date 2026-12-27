@@ -1,0 +1,100 @@
+// A climbing bead of heat spits fans of gold. Smaller embers break off the tips and trail downward.
+import { nib, inscription, haze } from '../../../spec/src/channel';
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter } from '../../../spec/src/fxir';
+import {
+  sphere,
+  sprite,
+  gradient,
+  fade,
+  solid,
+  glow,
+  streak,
+  phases,
+  part,
+  ring,
+  colors,
+} from '../../../spec/src/layers';
+const spark = fade('#fffcda', '#f68113');
+const emitters: Emitter[] = [
+  ...inscription(
+    'wire',
+    [
+      [-0.256, -0.954, 0],
+      [0, 0, 0],
+    ],
+    0.033,
+    0,
+    1.84,
+    solid('#706061'),
+    { phase: 'loop', intensity: 0.789 },
+  ),
+  ...haze('smoke', [0, 0.057, -0.117], 1.892, 1.928, { phase: 'loop', tint: '#5b3636', gain: 0.86 }),
+  part({
+    id: 'core',
+    phase: 'loop',
+    lifetime: 1.818,
+    size: 0.819,
+    color: gradient([0, '#ff7828', 0.627], [0.52, '#ffc449', 1], [1, '#f98317', 0.686]),
+    render: glow(1.46, 2),
+  }),
+  part({
+    id: 'ember',
+    phase: 'loop',
+    count: 42,
+    rate: 71,
+    lifetime: [0.156, 0.381],
+    speed: [0.682, 3.37],
+    gravity: 3.819,
+    shape: sphere(0.041),
+    size: [0.012, 0.033],
+    color: spark,
+    render: streak(0.091, 3, 1.6),
+  }),
+  part({
+    id: 'ash',
+    phase: 'loop',
+    count: 36,
+    rate: 42,
+    lifetime: [0.43, 0.669],
+    shape: sphere(0.131),
+    speed: [0.479, 1.864],
+    velocity: [0.151, 0.274, 0],
+    gravity: 3.197,
+    size: [0.011, 0.027],
+    color: fade('#fcde79', '#dc5714'),
+    render: streak(0.021, 2, 1.427),
+  }),
+  ...ring(8, (a, i) =>
+    nib('spit_' + i, [0, 0, 0], 0.789 + 0.192 * Math.cos(a * 3), 0.341, spark, {
+      phase: 'loop',
+      time: 0.223 * i,
+      texture: sprite('pit_star'),
+    }),
+  ),
+  part({
+    id: 'cool',
+    phase: 'outro',
+    anchor: 'source',
+    count: 23,
+    size: [0.018, 0.063],
+    gravity: 4.79,
+    speed: [0.341, 1.183],
+    lifetime: [0.271, 0.57],
+    shape: sphere(0.044),
+    color: spark,
+    render: glow(1.199, 2),
+  }),
+];
+export default defineEffect({
+  id: 'celebration/sparkler',
+  style: 'realistic',
+  taxonomy: { role: 'celebration', attach: ['point'], lifecycle: 'loop', intensity: 'damage', perf: 'pc' },
+  seed: 80,
+  duration: 2.425,
+  phases: phases(['loop', 1.8], ['outro', 2.425]),
+  motion: { kind: 'none' },
+  defaultElement: 'fire',
+  elements: colors('fire'),
+  emitters,
+});
