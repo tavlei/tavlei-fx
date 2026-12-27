@@ -20678,14 +20678,14 @@
       "start": 0
     },
     {
-      "end": 1.513,
+      "end": 1.735,
       "name": "impact",
       "start": 0.316
     },
     {
       "end": 2.492,
       "name": "dissipation",
-      "start": 1.513
+      "start": 1.735
     }
   ],
   "seed": 90,

@@ -92,7 +92,7 @@ export default defineEffect({
   taxonomy: { role: 'shield', attach: ['unit'], lifecycle: 'one_shot', intensity: 'defensive', perf: 'pc' },
   seed: 83,
   duration: 2.056,
-  phases: phases(['anticipation', 1.259], ['impact', 1.593], ['dissipation', 2.056]),
+  phases: phases(['anticipation', 1.38], ['impact', 1.593], ['dissipation', 2.056]),
   motion: { kind: 'none' },
   defaultElement: 'water',
   elements: colors('water'),

@@ -62,7 +62,7 @@ export default defineEffect({
   taxonomy: { role: 'celebration', attach: ['point'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
   seed: 90,
   duration: 2.391,
-  phases: phases(['anticipation', 0.42], ['impact', 1.513], ['dissipation', 2.391]),
+  phases: phases(['anticipation', 0.42], ['impact', 1.723], ['dissipation', 2.391]),
   motion: { kind: 'none' },
   defaultElement: 'arcane',
   elements: colors('arcane'),

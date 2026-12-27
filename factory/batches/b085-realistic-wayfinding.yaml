@@ -343,7 +343,7 @@ jobs:
     key:
       id: telegraph/cross
       style: realistic
-    renderedHash: b71d5368c39931ff68c45af97ddfff24ff9d3bd22c5dd19fb19993a3de312f1e
+    renderedHash: c844da9c2fe66f7c19be16ab06e1f0ae4792530e8bbd26ebab4a0e49b9a73630
     rounds: 0
     state: critic
   - cells:

@@ -103,7 +103,7 @@ export default defineEffect({
   taxonomy: { role: 'heal', attach: ['unit'], lifecycle: 'one_shot', intensity: 'game_changer', perf: 'pc' },
   seed: 83,
   duration: 2.632,
-  phases: phases(['anticipation', 0.802], ['release', 1.871], ['impact', 2.226], ['dissipation', 2.632]),
+  phases: phases(['anticipation', 0.802], ['release', 2.056], ['impact', 2.226], ['dissipation', 2.632]),
   motion: { kind: 'none' },
   defaultElement: 'nature',
   elements: colors('nature'),

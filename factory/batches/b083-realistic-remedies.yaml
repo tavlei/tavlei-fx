@@ -63,7 +63,7 @@ jobs:
     key:
       id: shield/absorb
       style: realistic
-    renderedHash: 89fb55315f632f37900d9dbe6c98a57ae64f43b46036fcce733b2c9247a73ec6
+    renderedHash: e322ef195d058579d5dc87d4d17150fb45d6db4b80a39416d1c4e9769a7748cd
     rounds: 0
     state: critic
   - cells:
@@ -126,7 +126,7 @@ jobs:
     key:
       id: heal/revive
       style: realistic
-    renderedHash: 248c465832d9cc97c0333c95cb39441d929df170e02f3f0fbfe3b968426b5f0b
+    renderedHash: 3e5f8598ef844240c86bddd47d616a88613e7a10b0417c9de00cf39ed3384eb3
     rounds: 0
     state: critic
   - cells:
@@ -157,7 +157,7 @@ jobs:
     key:
       id: heal/mana_restore
       style: realistic
-    renderedHash: 90896929c90c822845b48827ef6c3d0424daf5a0d1ff8f4266cd84895793ce4f
+    renderedHash: e220772b1611a54f364bf230f9593779e460f5f55325922bf5f7aff6fab51df3
     rounds: 0
     state: critic
   - cells:
@@ -253,7 +253,7 @@ jobs:
     key:
       id: heal/rain
       style: realistic
-    renderedHash: a51f27d888f763711b3f4d632231ba24d9ce93d15bcb79af9c1fe9d1f354536f
+    renderedHash: bc4d723eee41b1d1c7900477cd0080ca07797b5e952d65a963f611236fe4812c
     rounds: 0
     state: critic
   - cells:

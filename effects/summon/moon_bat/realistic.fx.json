@@ -17256,14 +17256,14 @@
       "start": 0
     },
     {
-      "end": 1.993,
+      "end": 2.314,
       "name": "release",
       "start": 0.61
     },
     {
       "end": 2.536,
       "name": "dissipation",
-      "start": 1.993
+      "start": 2.314
     }
   ],
   "seed": 92,

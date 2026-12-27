@@ -24,14 +24,14 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_08.png: coverage 19.71% on light vs 11.22% on dark (need >=
+      - detail: "peak frame_09.png: coverage 21.41% on light vs 13.19% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: celebration/gold_willow
       style: realistic
-    renderedHash: 60e203e3a1bd6c4dc34854be26135968979523e4e5a5ddc4a2beb85c6b494d7c
+    renderedHash: 74214890741f308660162e30aef81fa0e384432b7a91dea5ad67780d27c14558
     rounds: 0
     state: critic
   - cells:
@@ -124,7 +124,7 @@ jobs:
     key:
       id: celebration/sun_wheel
       style: realistic
-    renderedHash: 1bc3545b386ecd4d0dcdcc87fa96887774245761f357656ac527eefb58bf4a18
+    renderedHash: 3406f6f96c1f3de3ba48be0618ce68f9e6063ca23ac4d33f0bb6ab19c513efd7
     rounds: 0
     state: critic
   - cells:
@@ -155,7 +155,7 @@ jobs:
     key:
       id: celebration/whistling_bees
       style: realistic
-    renderedHash: 90893459152393a2c122093638f2f09added7dfefcab0ab25cfde4335110d5c3
+    renderedHash: 436fef7367b66307b01b9b57ee4357714162b277b9ea7223af5592dded54ba1a
     rounds: 0
     state: critic
   - cells:
@@ -217,7 +217,7 @@ jobs:
     key:
       id: celebration/peony_shell
       style: realistic
-    renderedHash: 053f0e546a955e5738d49cc90a3656a2b77834be1307b42f7c0bf5815ba9af02
+    renderedHash: 63c72c9d0d3f13d9a6e00713fe7a85272c7229104dab5fb5e52be290c40fc302
     rounds: 0
     state: critic
   - cells:
@@ -272,14 +272,14 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_08.png: coverage 20.45% on light vs 14.02% on dark (need >=
+      - detail: "peak frame_08.png: coverage 20.42% on light vs 14.21% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: celebration/meteor_curtain
       style: realistic
-    renderedHash: e9470ca9339b269fe6b819c1304bf8d99dfbd1a1e04c62d23d5be420c04212e1
+    renderedHash: 0747e9fc81060a798c4fc63c7d6f7c97f3e2ef2a2173db9fff348c20ee409c54
     rounds: 0
     state: critic
   - cells:
@@ -341,7 +341,7 @@ jobs:
     key:
       id: celebration/lucky_cat
       style: realistic
-    renderedHash: efe97ddeda56f68134e3895c9a820bd3cf49c7d186da8876104ac305d1e3d4e3
+    renderedHash: ada0d506d619403e7026aa71bbac5f04a106bfd8377d5ba8aef7e33ceb96eec5
     rounds: 0
     state: critic
   - cells:
@@ -372,7 +372,7 @@ jobs:
     key:
       id: celebration/lotus_firework
       style: realistic
-    renderedHash: 874e92015f742b60e4ef3123eb8635f3683173e0728f90379e7f7850ef80f2da
+    renderedHash: 76b1748ab42f2e3c02f730f98fc9298dd48da08ce20102b963354445f671d7f0
     rounds: 0
     state: critic
   - cells:
@@ -434,7 +434,7 @@ jobs:
     key:
       id: celebration/ringed_planet
       style: realistic
-    renderedHash: 6f93ea0cc5835956057a8772ed55055a845dc1b77c0ac9b627d4267d142f82d6
+    renderedHash: ebc77fa5de6cdbf7e9ca819e1581f625beabc24887b643d09f2f04f8917c4d17
     rounds: 0
     state: critic
 localFilter: off

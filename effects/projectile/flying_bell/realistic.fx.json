@@ -1970,6 +1970,219 @@
       ],
       "colorOverLifetime": [
         {
+          "a": 0.986,
+          "color": "#174775",
+          "t": 0
+        },
+        {
+          "a": 0.986,
+          "color": "#174775",
+          "t": 0.16
+        },
+        {
+          "a": 0.7888000000000001,
+          "color": "#232864",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#232864",
+          "t": 1
+        }
+      ],
+      "id": "body_0",
+      "lifetime": 0.766,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.138,
+        "mode": "billboard",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/pressure_lip.png"
+        }
+      },
+      "rotation": 0,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.618,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.037
+        ],
+        [
+          0.26,
+          0.662
+        ],
+        [
+          0.631,
+          0.93
+        ],
+        [
+          1,
+          1.12
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.217
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.986,
+          "color": "#174775",
+          "t": 0
+        },
+        {
+          "a": 0.986,
+          "color": "#174775",
+          "t": 0.16
+        },
+        {
+          "a": 0.7888000000000001,
+          "color": "#232864",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#232864",
+          "t": 1
+        }
+      ],
+      "id": "body_1",
+      "lifetime": 0.766,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.138,
+        "mode": "billboard",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/pressure_lip.png"
+        }
+      },
+      "rotation": 57,
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.8490000000000002,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.037
+        ],
+        [
+          0.26,
+          0.662
+        ],
+        [
+          0.631,
+          0.93
+        ],
+        [
+          1,
+          1.12
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.434
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.986,
+          "color": "#174775",
+          "t": 0
+        },
+        {
+          "a": 0.986,
+          "color": "#174775",
+          "t": 0.16
+        },
+        {
+          "a": 0.7888000000000001,
+          "color": "#232864",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#232864",
+          "t": 1
+        }
+      ],
+      "id": "body_2",
+      "lifetime": 0.766,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.138,
+        "mode": "billboard",
+        "order": -2,
+        "texture": {
+          "file": "textures/procedural/pressure_lip.png"
+        }
+      },
+      "rotation": 114,
+      "shape": {
+        "type": "point"
+      },
+      "size": 2.08,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.037
+        ],
+        [
+          0.26,
+          0.662
+        ],
+        [
+          0.631,
+          0.93
+        ],
+        [
+          1,
+          1.12
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
           "a": 0.838,
           "color": "#fff2aa",
           "t": 0
@@ -2009,7 +2222,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.62,
+      "size": 1.478,
       "sizeOverLifetime": [
         [
           0,
@@ -2080,7 +2293,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 1.9400000000000002,
+      "size": 1.688,
       "sizeOverLifetime": [
         [
           0,
@@ -2151,7 +2364,7 @@
       "shape": {
         "type": "point"
       },
-      "size": 2.2600000000000002,
+      "size": 1.898,
       "sizeOverLifetime": [
         [
           0,
@@ -3010,22 +3223,22 @@
       "colorOverLifetime": [
         {
           "a": 0,
-          "color": "#fff2aa",
+          "color": "#477ca8",
           "t": 0
         },
         {
-          "a": 0.416,
-          "color": "#fff2aa",
+          "a": 0.79,
+          "color": "#477ca8",
           "t": 0.18
         },
         {
-          "a": 0.35359999999999997,
-          "color": "#6feafb",
+          "a": 0.6715,
+          "color": "#194771",
           "t": 0.62
         },
         {
           "a": 0,
-          "color": "#6feafb",
+          "color": "#194771",
           "t": 1
         }
       ],
@@ -3090,14 +3303,14 @@
       "start": 0.332
     },
     {
-      "end": 1.748,
+      "end": 1.912,
       "name": "impact",
       "start": 1.432
     },
     {
       "end": 2.712,
       "name": "dissipation",
-      "start": 1.748
+      "start": 1.912
     }
   ],
   "seed": 96,
