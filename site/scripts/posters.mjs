@@ -19,7 +19,9 @@ for (const path of globSync([
   'spec/render-rig.json',
   'package-lock.json',
 ]).sort()) {
-  if (!path.includes('/generated/effects.ts')) settings.update(readFileSync(path));
+  // Each poster already includes its own FXIR in the fingerprint.
+  const name = path.replaceAll('\\', '/');
+  if (!name.includes('/generated/effects.ts') && !name.includes('/generated/by-role/')) settings.update(readFileSync(path));
 }
 const base = settings.digest('hex'),
   hashes = new Map();
