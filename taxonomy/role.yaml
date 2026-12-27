@@ -1240,8 +1240,23 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, windmill, watermill, lighthouse, observatory, clocktower, portcullis, bell_pavilion, smithy, wishing_well, hot_air_balloon, airship, lantern_fleet, steam_train, fair_wheel, carousel, floating_cottage, orrery, swing_boat, steam_organ, festival_tent, cable_car, cargo_crane, drawbridge, signal_box, sawmill, mine_lift, tide_pump, dyer_shop, bakery, relay_station, glasshouse, pouring_furnace, water_shrine, ferry_crossing, night_bazaar, mail_plane]
     variant_specs:
+      mail_plane: [realistic, wind, idle]
+      night_bazaar: [realistic, fire, idle]
+      ferry_crossing: [realistic, water, idle]
+      water_shrine: [realistic, water, idle]
+      pouring_furnace: [realistic, lava, idle]
+      glasshouse: [realistic, nature, idle]
+      relay_station: [realistic, tech, idle]
+      bakery: [realistic, fire, idle]
+      dyer_shop: [realistic, water, idle]
+      tide_pump: [realistic, water, idle]
+      mine_lift: [realistic, crystal, idle]
+      sawmill: [realistic, physical, idle]
+      signal_box: [realistic, physical, idle]
+      drawbridge: [realistic, water, idle]
+      cargo_crane: [realistic, physical, idle]
       cable_car: [realistic, tech, idle]
       festival_tent: [realistic, fire, idle]
       steam_organ: [realistic, sound, idle]
@@ -1264,6 +1279,21 @@ values:
       watermill: [realistic, water, idle]
       windmill: [realistic, wind, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      mail_plane: "A high-wing mail plane bobs on an updraft. Its airscrew spins while two pale streaks peel away astern."
+      night_bazaar: "A chain of five lanterns ripples from amber to coral over a quay. Moths follow a figure eight above the fruit crates."
+      ferry_crossing: "A covered ferry glides from one quay to the other, leaving short sparkling wakes between the lamp posts."
+      water_shrine: "Two ribbons descend from blue eaves into stone bowls as the windows of a three-storey shrine light up."
+      pouring_furnace: "A foundry ladle tips forward. A thin orange stream hits the cooling basin and throws sparks into the air."
+      glasshouse: "A sprout vane follows the wind above five panes of warm glass. Fresh pollen drifts across the roof."
+      relay_station: "A ceramic dish searches the sky, sending short blue pulses over a hilltop station."
+      bakery: "Steam curls over a striped awning. A knotted pastry sign swings from a beam above the fresh bread."
+      dyer_shop: "A dipping rack lifts two bright spools out of a pair of dye baths, dripping blue and pink."
+      tide_pump: "A green walking beam rocks over the tide pipes, sending alternating splashes into the harbor."
+      mine_lift: "An ore lift rises to its headgear with three blue crystals in the cage. The cable shortens until the ore reaches the chute."
+      sawmill: "A hooked blade spins over split logs while a moving fan of sawdust builds up below the feed table."
+      signal_box: "A striped semaphore lifts over a tiled signal house as steam escapes along a narrow track."
+      drawbridge: "A timber drawbridge pauses upright to let boats pass. Blue ripples run across the lock between the gatehouses."
+      cargo_crane: "A wooden dock crane lowers a lashed crate. The cable pays out at the speed of the sling and an amber lamp marks the hoist."
       cable_car: "A glass carriage follows the sag of a cable between two towers. The windows shine at dusk as a gust blows snow through the pass."
       festival_tent: "A striped tent sends a spiral of paper stars around its pennant. Lanterns flicker over the open curtains and warm confetti escapes the door."
       steam_organ: "A fairground organ exhales a sequence of coloured vapours. Each pipe gives a distinct flash, followed by a shower of motes above its mouth."

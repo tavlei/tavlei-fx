@@ -1,0 +1,12 @@
+{
+  "asset": "bakery_corner.mesh.json",
+  "kind": "A small bakery with a timber awning, ovens and a sign post",
+  "triangles": 1146,
+  "generator": {
+    "script": "tools/meshes/docklands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

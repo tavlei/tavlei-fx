@@ -766,3 +766,93 @@ aliases:
     variant: projectile/flying_bell
     element: sound
     unverified: true
+  - terms:
+      en: ["cargo crane"]
+      ru: ["портовый кран"]
+    variant: environment_loop/cargo_crane
+    element: physical
+    unverified: true
+  - terms:
+      en: ["drawbridge"]
+      ru: ["разводной мост"]
+    variant: environment_loop/drawbridge
+    element: water
+    unverified: true
+  - terms:
+      en: ["signal box"]
+      ru: ["железнодорожный семафор"]
+    variant: environment_loop/signal_box
+    element: physical
+    unverified: true
+  - terms:
+      en: ["sawmill"]
+      ru: ["лесопилка"]
+    variant: environment_loop/sawmill
+    element: physical
+    unverified: true
+  - terms:
+      en: ["mine lift"]
+      ru: ["шахтная клеть"]
+    variant: environment_loop/mine_lift
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["tide pump"]
+      ru: ["насосная станция"]
+    variant: environment_loop/tide_pump
+    element: water
+    unverified: true
+  - terms:
+      en: ["dyer shop"]
+      ru: ["красильня"]
+    variant: environment_loop/dyer_shop
+    element: water
+    unverified: true
+  - terms:
+      en: ["bakery"]
+      ru: ["булочная"]
+    variant: environment_loop/bakery
+    element: fire
+    unverified: true
+  - terms:
+      en: ["relay station"]
+      ru: ["радиостанция"]
+    variant: environment_loop/relay_station
+    element: tech
+    unverified: true
+  - terms:
+      en: ["glasshouse"]
+      ru: ["оранжерея"]
+    variant: environment_loop/glasshouse
+    element: nature
+    unverified: true
+  - terms:
+      en: ["pouring furnace"]
+      ru: ["разливочная печь"]
+    variant: environment_loop/pouring_furnace
+    element: lava
+    unverified: true
+  - terms:
+      en: ["water shrine"]
+      ru: ["водяная пагода"]
+    variant: environment_loop/water_shrine
+    element: water
+    unverified: true
+  - terms:
+      en: ["ferry crossing"]
+      ru: ["паромная переправа"]
+    variant: environment_loop/ferry_crossing
+    element: water
+    unverified: true
+  - terms:
+      en: ["night bazaar"]
+      ru: ["ночной базар"]
+    variant: environment_loop/night_bazaar
+    element: fire
+    unverified: true
+  - terms:
+      en: ["mail plane"]
+      ru: ["почтовый самолёт"]
+    variant: environment_loop/mail_plane
+    element: wind
+    unverified: true

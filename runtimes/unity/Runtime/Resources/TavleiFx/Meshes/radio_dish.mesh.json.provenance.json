@@ -1,0 +1,12 @@
+{
+  "asset": "radio_dish.mesh.json",
+  "kind": "A dished antenna with a three-legged pickup and blue ceramic strips",
+  "triangles": 264,
+  "generator": {
+    "script": "tools/meshes/docklands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

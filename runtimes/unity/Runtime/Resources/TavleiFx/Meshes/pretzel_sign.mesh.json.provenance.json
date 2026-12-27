@@ -1,0 +1,12 @@
+{
+  "asset": "pretzel_sign.mesh.json",
+  "kind": "Knotted pastry hanging from the shop beam",
+  "triangles": 400,
+  "generator": {
+    "script": "tools/meshes/docklands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

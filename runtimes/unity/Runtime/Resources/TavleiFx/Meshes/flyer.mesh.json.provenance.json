@@ -1,0 +1,12 @@
+{
+  "asset": "flyer.mesh.json",
+  "kind": "A little sailplane with a high wing, a red nose, wheels and a glass cockpit",
+  "triangles": 472,
+  "generator": {
+    "script": "tools/meshes/docklands.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
