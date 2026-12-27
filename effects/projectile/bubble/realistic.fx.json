@@ -1,0 +1,723 @@
+{
+  "defaultElement": "poison",
+  "duration": 2.15,
+  "elements": {
+    "poison": {
+      "gradients": {}
+    },
+    "water": {
+      "gradients": {
+        "blisters": [
+          {
+            "a": 1,
+            "color": "#d7fbff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#d7fbff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#46aeec",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#46aeec",
+            "t": 1
+          }
+        ],
+        "film": [
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.72,
+            "color": "#ffffff",
+            "t": 0.18
+          },
+          {
+            "a": 0.612,
+            "color": "#79deff",
+            "t": 0.62
+          },
+          {
+            "a": 0,
+            "color": "#79deff",
+            "t": 1
+          }
+        ],
+        "form": [
+          {
+            "a": 1,
+            "color": "#82d4ff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#82d4ff",
+            "t": 1
+          }
+        ],
+        "membrane": [
+          {
+            "a": 1,
+            "color": "#85caff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#85caff",
+            "t": 1
+          }
+        ],
+        "pop": [
+          {
+            "a": 1,
+            "color": "#f4ffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#f4ffff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#5aa4c9",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#5aa4c9",
+            "t": 1
+          }
+        ],
+        "reflex": [
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 1,
+            "color": "#ffffff",
+            "t": 0.16
+          },
+          {
+            "a": 0.8,
+            "color": "#9edfff",
+            "t": 0.65
+          },
+          {
+            "a": 0,
+            "color": "#9edfff",
+            "t": 1
+          }
+        ],
+        "rim": [
+          {
+            "a": 0.56,
+            "color": "#dcfcff",
+            "t": 0
+          },
+          {
+            "a": 0.56,
+            "color": "#dcfcff",
+            "t": 1
+          }
+        ],
+        "vapor": [
+          {
+            "a": 0,
+            "color": "#c7faff",
+            "t": 0
+          },
+          {
+            "a": 0.56,
+            "color": "#c7faff",
+            "t": 0.18
+          },
+          {
+            "a": 0.47600000000000003,
+            "color": "#6391c4",
+            "t": 0.62
+          },
+          {
+            "a": 0,
+            "color": "#6391c4",
+            "t": 1
+          }
+        ]
+      }
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#bdd563",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#bdd563",
+          "t": 1
+        }
+      ],
+      "id": "form",
+      "lifetime": 0.26,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.61,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.1
+        ],
+        [
+          1,
+          0.82
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#c9ef63",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#c9ef63",
+          "t": 1
+        }
+      ],
+      "id": "membrane",
+      "lifetime": 1.19,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.64,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.79
+        ],
+        [
+          0.09,
+          1.02
+        ],
+        [
+          0.26,
+          0.91
+        ],
+        [
+          0.45,
+          1.08
+        ],
+        [
+          0.63,
+          0.95
+        ],
+        [
+          0.84,
+          1.03
+        ],
+        [
+          1,
+          0.96
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.38,
+          "color": "#f7ffbc",
+          "t": 0
+        },
+        {
+          "a": 0.38,
+          "color": "#f7ffbc",
+          "t": 1
+        }
+      ],
+      "id": "rim",
+      "lifetime": 1.19,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 0.85,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/zone_bubble.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.67,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.79
+        ],
+        [
+          0.09,
+          1.02
+        ],
+        [
+          0.26,
+          0.91
+        ],
+        [
+          0.45,
+          1.08
+        ],
+        [
+          0.63,
+          0.95
+        ],
+        [
+          0.84,
+          1.03
+        ],
+        [
+          1,
+          0.96
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#fff389",
+          "t": 0
+        },
+        {
+          "a": 0.56,
+          "color": "#fff389",
+          "t": 0.18
+        },
+        {
+          "a": 0.47600000000000003,
+          "color": "#6ec682",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#6ec682",
+          "t": 1
+        }
+      ],
+      "id": "film",
+      "lifetime": [
+        0.32,
+        0.44
+      ],
+      "loop": false,
+      "maxParticles": 7,
+      "phase": "travel",
+      "rate": 7,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 2,
+        "texture": {
+          "file": "textures/procedural/zone_bubble.png"
+        }
+      },
+      "rotation": [
+        -26,
+        26
+      ],
+      "shape": {
+        "radius": 0.08,
+        "type": "sphere"
+      },
+      "size": [
+        0.18,
+        0.32
+      ],
+      "space": "local",
+      "speed": 0,
+      "velocity": [
+        0.035,
+        0.09,
+        0
+      ]
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 2,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#e1f765",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#e1f765",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#63ae52",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#63ae52",
+          "t": 1
+        }
+      ],
+      "id": "blisters",
+      "lifetime": [
+        0.35,
+        0.7
+      ],
+      "loop": false,
+      "maxParticles": 14,
+      "noise": {
+        "frequency": 1.45,
+        "octaves": 2,
+        "scrollSpeed": 0.68,
+        "strength": 0.09
+      },
+      "phase": "travel",
+      "rate": 13,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/poison_bubble.png"
+        }
+      },
+      "shape": {
+        "radius": 0.13,
+        "type": "sphere"
+      },
+      "size": [
+        0.036,
+        0.14
+      ],
+      "space": "world",
+      "speed": [
+        0.04,
+        0.2
+      ],
+      "velocity": [
+        0,
+        0.28,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 32,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#d4fa66",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#d4fa66",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#476439",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#476439",
+          "t": 1
+        }
+      ],
+      "gravity": 3.1,
+      "id": "pop",
+      "lifetime": [
+        0.25,
+        0.57
+      ],
+      "loop": false,
+      "maxParticles": 34,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": {
+          "file": "textures/procedural/zone_bubble.png"
+        }
+      },
+      "shape": {
+        "radius": 0.17,
+        "type": "sphere"
+      },
+      "size": [
+        0.04,
+        0.13
+      ],
+      "space": "world",
+      "speed": [
+        0.56,
+        1.44
+      ],
+      "velocity": [
+        0,
+        0.34,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 3,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#caf461",
+          "t": 0
+        },
+        {
+          "a": 0.71,
+          "color": "#caf461",
+          "t": 0.18
+        },
+        {
+          "a": 0.6034999999999999,
+          "color": "#537551",
+          "t": 0.62
+        },
+        {
+          "a": 0,
+          "color": "#537551",
+          "t": 1
+        }
+      ],
+      "id": "vapor",
+      "lifetime": 0.69,
+      "loop": false,
+      "maxParticles": 5,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -1,
+        "texture": {
+          "file": "textures/procedural/smoke_billow.png"
+        }
+      },
+      "rotation": [
+        -60,
+        60
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.36,
+      "space": "world",
+      "speed": 0,
+      "textureSheet": {
+        "cols": 8,
+        "mode": "lifetime",
+        "rows": 8
+      },
+      "velocity": [
+        -0.02,
+        0.38,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#efffbe",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#efffbe",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#78dc5a",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#78dc5a",
+          "t": 1
+        }
+      ],
+      "id": "reflex",
+      "lifetime": 0.14,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.2,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/contact_burst.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.59,
+      "space": "world",
+      "speed": 0
+    }
+  ],
+  "fxir": "1.0",
+  "id": "projectile/bubble",
+  "motion": {
+    "height": 0.31,
+    "kind": "arc"
+  },
+  "phases": [
+    {
+      "end": 0.25,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 1.43,
+      "name": "travel",
+      "start": 0.25
+    },
+    {
+      "end": 1.62,
+      "name": "impact",
+      "start": 1.43
+    },
+    {
+      "end": 2.15,
+      "name": "dissipation",
+      "start": 1.62
+    }
+  ],
+  "seed": 67,
+  "style": "realistic",
+  "taxonomy": {
+    "attach": [
+      "from_to"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "projectile"
+  }
+}

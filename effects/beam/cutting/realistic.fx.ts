@@ -1,0 +1,133 @@
+// A thin, steady welding jet with a bright moving contact and three asymmetric fans of hot metal. Authored span 2 m along +X.
+import { defineEffect } from '../../../spec/src/dsl';
+import type { Emitter, Vec3 } from '../../../spec/src/fxir';
+import {
+  sphere,
+  sprite,
+  sheet,
+  bounce,
+  drift,
+  gradient,
+  fade,
+  swell,
+  paint,
+  streak,
+  phases,
+  part,
+  stroke,
+  colors,
+} from '../../../spec/src/layers';
+const brass = gradient([0, '#fff6cd', 1], [0.17, '#ffc047', 1], [0.54, '#ed5e16', 1], [1, '#731f0a', 0]);
+const span: Vec3 = [2, 0, 0];
+const bands = (['heat', 'cladding', 'filament'] as const).flatMap((name, i) =>
+  stroke(
+    name,
+    'release',
+    [0, 0, 0],
+    span,
+    [0.196, 0.092, 0.027][i]!,
+    1.01,
+    gradient(
+      [0, ['#9d3513', '#ff591c', '#fffedf'][i]!, i === 0 ? 0.91 : 1],
+      [0.83, ['#7e220d', '#ff6315', '#fff9c6'][i]!, i === 0 ? 0.85 : 1],
+      [1, '#bd3909', 0],
+    ),
+    { order: i, anchor: 'source', aim: true, intensity: i === 2 ? 2 : 1 },
+  ),
+);
+const jets = ([-1, 0.23, 1.46] as const).map((vy, i) =>
+  part({
+    id: 'metal_' + i,
+    phase: 'hold',
+    anchor: 'target',
+    lifetime: [0.12, 0.47],
+    size: [0.025, 0.058],
+    count: 4,
+    rate: [57, 23, 39][i]!,
+    shape: sphere(0.04),
+    speed: [0.5, 1.58],
+    velocity: [-1.16, vy, 0.09],
+    gravity: 5.2,
+    collision: bounce,
+    color: brass,
+    render: streak(0.072, 1, 1.08),
+  }),
+);
+const emitters: Emitter[] = [
+  part({
+    id: 'pilot',
+    phase: 'anticipation',
+    lifetime: 0.3,
+    size: 0.25,
+    color: swell('#fff2ca', '#fc671b'),
+    render: paint(sprite('contact_burst'), 1, 1.55),
+  }),
+  ...bands,
+  ...jets,
+  part({
+    id: 'seam',
+    phase: 'hold',
+    anchor: 'target',
+    lifetime: 1.66,
+    size: 0.089,
+    velocity: [0, 0.042, 0],
+    color: gradient([0, '#fff4c9', 1], [0.52, '#ffd48a', 1], [0.69, '#f0691e', 1], [1, '#300d0d', 0]),
+    render: streak(6.1, 0, 1.35),
+  }),
+  part({
+    id: 'torch',
+    phase: 'hold',
+    anchor: 'target',
+    lifetime: [0.092, 0.17],
+    rate: 27,
+    count: 1,
+    rotation: [0, 360],
+    size: [0.28, 0.41],
+    color: fade('#fffade', '#ff6b19'),
+    render: paint(sprite('contact_burst'), 2, 1.6),
+  }),
+  part({
+    id: 'haze',
+    phase: 'hold',
+    anchor: 'target',
+    lifetime: 0.83,
+    count: 1,
+    rate: 7,
+    rotation: [-40, 40],
+    size: [0.64, 0.92],
+    velocity: [-0.17, 0.89, 0.05],
+    noise: drift(0.16),
+    textureSheet: sheet,
+    color: swell('#685755', '#6d6764', 0.78),
+    render: paint(sprite('smoke_wisp'), -1),
+  }),
+];
+export default defineEffect({
+  id: 'beam/cutting',
+  style: 'realistic',
+  taxonomy: { role: 'beam', attach: ['from_to'], lifecycle: 'one_shot', intensity: 'damage', perf: 'pc' },
+  seed: 67,
+  duration: 2.15,
+  phases: phases(['anticipation', 0.24], ['release', 0.34], ['hold', 1.28], ['dissipation', 2.15]),
+  motion: { kind: 'none' },
+  defaultElement: 'fire',
+  elements: colors('fire'),
+  emitters,
+  lights: [
+    {
+      id: 'weld',
+      phase: 'hold',
+      anchor: 'target',
+      color: '#ffad51',
+      range: 1.5,
+      intensity: [
+        [0, 0.8],
+        [0.23, 0.52],
+        [0.32, 1],
+        [0.76, 0.74],
+        [0.9, 1],
+        [1, 0.12],
+      ],
+    },
+  ],
+});
