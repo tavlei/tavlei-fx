@@ -1432,3 +1432,147 @@ aliases:
     variant: vortex/spokes
     element: wind
     unverified: true
+  - terms:
+      en: ["trader"]
+      ru: ["лавка торговца"]
+    variant: world_ui/trader
+    element: fire
+    unverified: true
+  - terms:
+      en: ["unlock"]
+      ru: ["открытие замка"]
+    variant: world_ui/unlock
+    element: holy
+    unverified: true
+  - terms:
+      en: ["blacksmith"]
+      ru: ["кузнец"]
+    variant: world_ui/blacksmith
+    element: fire
+    unverified: true
+  - terms:
+      en: ["rest"]
+      ru: ["ночлег"]
+    variant: world_ui/rest
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["conversation"]
+      ru: ["начать разговор"]
+    variant: world_ui/conversation
+    element: tech
+    unverified: true
+  - terms:
+      en: ["ore vein"]
+      ru: ["рудная жила"]
+    variant: world_ui/ore_vein
+    element: tech
+    unverified: true
+  - terms:
+      en: ["ripe crop"]
+      ru: ["созревший урожай"]
+    variant: world_ui/ripe_crop
+    element: nature
+    unverified: true
+  - terms:
+      en: ["fishing spot"]
+      ru: ["место для рыбалки"]
+    variant: world_ui/fishing_spot
+    element: tech
+    unverified: true
+  - terms:
+      en: ["gift ready"]
+      ru: ["подарок готов"]
+    variant: world_ui/gift_ready
+    element: physical
+    unverified: true
+  - terms:
+      en: ["new letter"]
+      ru: ["новое письмо"]
+    variant: world_ui/new_letter
+    element: holy
+    unverified: true
+  - terms:
+      en: ["trail"]
+      ru: ["следы зверя"]
+    variant: world_ui/trail
+    element: nature
+    unverified: true
+  - terms:
+      en: ["awareness"]
+      ru: ["наблюдение"]
+    variant: world_ui/awareness
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["revive"]
+      ru: ["поднять союзника"]
+    variant: world_ui/revive
+    element: nature
+    unverified: true
+  - terms:
+      en: ["boss lair"]
+      ru: ["логово босса"]
+    variant: world_ui/boss_lair
+    element: physical
+    unverified: true
+  - terms:
+      en: ["challenge"]
+      ru: ["вызов на поединок"]
+    variant: world_ui/challenge
+    element: physical
+    unverified: true
+  - terms:
+      en: ["bomb fuse"]
+      ru: ["горящий фитиль"]
+    variant: world_ui/bomb_fuse
+    element: physical
+    unverified: true
+  - terms:
+      en: ["next floor"]
+      ru: ["на следующий этаж"]
+    variant: world_ui/next_floor
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["safe area"]
+      ru: ["безопасная зона"]
+    variant: world_ui/safe_area
+    element: tech
+    unverified: true
+  - terms:
+      en: ["elevator"]
+      ru: ["подъёмник"]
+    variant: world_ui/elevator
+    element: holy
+    unverified: true
+  - terms:
+      en: ["smelter"]
+      ru: ["плавильня"]
+    variant: world_ui/smelter
+    element: fire
+    unverified: true
+  - terms:
+      en: ["upgrade"]
+      ru: ["улучшение снаряжения"]
+    variant: world_ui/upgrade
+    element: tech
+    unverified: true
+  - terms:
+      en: ["party join"]
+      ru: ["присоединиться к отряду"]
+    variant: world_ui/party_join
+    element: nature
+    unverified: true
+  - terms:
+      en: ["supply cart"]
+      ru: ["грузовая тележка"]
+    variant: world_ui/supply_cart
+    element: holy
+    unverified: true
+  - terms:
+      en: ["map pin"]
+      ru: ["точка на карте"]
+    variant: world_ui/map_pin
+    element: nature
+    unverified: true

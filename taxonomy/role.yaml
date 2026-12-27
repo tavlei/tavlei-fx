@@ -1406,8 +1406,57 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [decal, ring, glow, fresnel_rim]
-    variants: [selection_ring, waypoint, quest_marker, highlight, ping, damage_number, capture_point, interact_glint, target_lock, move_order, range_ring, alert, checkpoint, spawn_point, guide_path, hit_marker, cooldown_ring]
+    variants: [selection_ring, waypoint, quest_marker, highlight, ping, damage_number, capture_point, interact_glint, target_lock, move_order, range_ring, alert, checkpoint, spawn_point, guide_path, hit_marker, cooldown_ring, trader, unlock, blacksmith, rest, conversation, ore_vein, ripe_crop, fishing_spot, gift_ready, new_letter, trail, awareness, revive, boss_lair, challenge, bomb_fuse, next_floor, safe_area, elevator, smelter, upgrade, party_join, supply_cart, map_pin]
+    variant_specs:
+      map_pin: [realistic, nature, idle]
+      supply_cart: [realistic, holy, idle]
+      party_join: [realistic, nature, idle]
+      upgrade: [realistic, tech, idle]
+      smelter: [realistic, fire, idle]
+      elevator: [realistic, holy, idle]
+      safe_area: [realistic, tech, idle]
+      next_floor: [realistic, arcane, idle]
+      bomb_fuse: [realistic, physical, idle]
+      challenge: [realistic, physical, idle]
+      boss_lair: [realistic, physical, idle]
+      revive: [realistic, nature, idle]
+      awareness: [realistic, arcane, idle]
+      trail: [realistic, nature, idle]
+      new_letter: [realistic, holy, idle]
+      gift_ready: [realistic, physical, idle]
+      fishing_spot: [realistic, tech, idle]
+      ripe_crop: [realistic, nature, idle]
+      ore_vein: [realistic, tech, idle]
+      conversation: [realistic, tech, idle]
+      rest: [realistic, arcane, idle]
+      blacksmith: [realistic, fire, idle]
+      unlock: [realistic, holy, idle]
+      trader: [realistic, fire, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      map_pin: "A folded map, a dotted route and a pulsing destination pin."
+      supply_cart: "A mine cart rolling over uneven rails with two bouncing ore chunks."
+      party_join: "A leader steps forward in front of two companions."
+      upgrade: "A pair of gears rolling into alignment over the upgrade wedge."
+      smelter: "Heat waves above a glowing smelting pot."
+      elevator: "Counter-moving car and weight on two lift cables."
+      safe_area: "A pair of plated chevrons slide up the face of a shield."
+      next_floor: "A stepping light ascends four stairs toward a stone doorway."
+      bomb_fuse: "The last spark moves along a coiled fuse above a round bomb."
+      challenge: "Two swords crossing and glinting at their intersection."
+      boss_lair: "A skull with a horned crown and narrowing eyes."
+      revive: "A green heart expanding around a steady cross."
+      awareness: "An iris turning left then blinking behind its eyelids."
+      trail: "Alternating paw prints across a ranger marker."
+      new_letter: "A folded letter lifting out of an envelope with a wax seal."
+      gift_ready: "A tied package with a springy lid and two loops of ribbon."
+      fishing_spot: "A red bobber dips twice into a pair of concentric ripples."
+      ripe_crop: "A ripening ear of grain bending back and forth."
+      ore_vein: "Steel pick swinging over three exposed ore crystals."
+      conversation: "Two dialogue balloons with an animated typing indicator."
+      rest: "A silver moon with three twinkling stars over a bed."
+      blacksmith: "A hammer falls on an anvil and throws three bright chips."
+      unlock: "The shackle rises, rotates to one side and clicks shut again."
+      trader: "A striped awning with a shop bell that swings above a counter."
       capture_point: "ring on the ground that fills with team colour as the point is captured"
       interact_glint: "small periodic glint on an object the player can use"
       target_lock: "corner brackets close in on the target and lock with a click flash"
