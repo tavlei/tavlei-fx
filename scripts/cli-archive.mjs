@@ -3,7 +3,8 @@
 // belong here. No studio files, media, installation hooks or build tools.
 import { execFileSync } from 'node:child_process';
 import { buildSync } from 'esbuild';
-import { globSync, readFileSync, mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { addCatalog } from './cli-data.mjs';
+import { readFileSync, mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join, relative, resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -86,17 +87,7 @@ try {
       2,
     ) + '\n',
   );
-  for (const name of ['catalog.yaml', 'spec/render-rig.json', ...globSync('taxonomy/*.yaml').sort()])
-    add(name, read(name));
-  const definitions = globSync('effects/*/*/*.fx.json').sort();
-  if (!definitions.length) throw Error('No definitions');
-  for (const f of definitions) {
-    const fx = json(f),
-      canonical = 'effects/' + fx.id + '/' + fx.style + '.fx.json';
-    if (canonical !== f.replaceAll('\\', '/') || !Object.hasOwn(fx.elements, fx.defaultElement))
-      throw Error('Inconsistent definition ' + f);
-    add(canonical, JSON.stringify(fx) + '\n');
-  }
+  const definitions = addCatalog(add);
   const packed = JSON.parse(
     command(['pack', '--json', '--ignore-scripts', '--pack-destination', dir], {
       cwd: stage,
@@ -105,7 +96,7 @@ try {
     }),
   );
   const result = packed[0];
-  console.log(result.filename, result.size, 'bytes,', definitions.length, 'definitions,', result.integrity);
+  console.log(result.filename, result.size, 'bytes,', definitions, 'definitions,', result.integrity);
 } finally {
   rmSync(stage, { recursive: true, force: true });
 }

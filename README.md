@@ -169,6 +169,8 @@ public class Fireball : MonoBehaviour
 
 ## CLI and MCP
 
+[Download the desktop MCP Bundle](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/tavlei-fx-0.1.0-preview.1.mcpb) for clients that open `.mcpb` files. This unsigned preview includes the local catalog, five read-only tools and their dependencies. [Setup and example prompt](tools/cli#desktop-bundle).
+
 To try one effect without a checkout, use the [tools archive](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/tavlei-fx-tools-0.1.0-preview.1.tgz) with Node.js 22.23 or later and npm.
 
 ```sh

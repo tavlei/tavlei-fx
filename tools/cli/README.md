@@ -2,6 +2,16 @@
 
 Find a game effect by describing it, preview the result and copy a working three.js call. Search works in English, Russian, Chinese and Japanese. The CLI and MCP server use the same catalog as the [web gallery](https://tavlei.github.io/tavlei-fx/catalog/).
 
+## Desktop bundle
+
+[Download the MCP Bundle](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/tavlei-fx-0.1.0-preview.1.mcpb) and open the `.mcpb` file in a compatible client with a Node.js 22.23 or later runtime. The preview bundle is unsigned. It includes the server, JavaScript dependencies, license notices and a snapshot of the main catalog. No npm install or checkout is needed. The client can search offline. Following a link to a preview or a project download needs a connection.
+
+After enabling the extension, try this request.
+
+> Find a cold projectile in Tavlei FX. Show me its browser preview and the TypeScript call. Then give me a two-layer ice nova for a three.js game.
+
+The five tools below are also available through the stdio setup. Install one copy in a given client to keep the tool names unambiguous.
+
 ## Try an example
 
 Run with Node.js 22.23 or later and npm. The first invocation installs the [tools package](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/tavlei-fx-tools-0.1.0-preview.1.tgz) and its dependencies.
@@ -55,12 +65,14 @@ Try asking an agent to find an ice spell for a moving target and show the exact 
 
 ## Rebuild and verify
 
-Run from the repository root. The packaging script stages a fixed set of files for `npm pack`. It does not publish to a registry.
+Run from the repository root after installing dependencies. Both formats use the same catalog allowlist. The desktop build uses Playwright Chromium to render the icon. These commands write local archives without publishing them.
 
 ```sh
 npm ci
 npm run cli:archive -- 0.1.0-preview.1
 node scripts/check-cli-archive.mjs out/tavlei-fx-tools-0.1.0-preview.1.tgz
+npm run cli:bundle -- 0.1.0-preview.1
+node scripts/check-desktop-bundle.mjs 0.1.0-preview.1
 ```
 
 The last command installs the tarball in a temporary directory and compares its definitions with the checkout. It runs the actual stdio server from another directory, checks all five tools and fetches every combo from the server.
