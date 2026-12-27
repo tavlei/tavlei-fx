@@ -554,8 +554,37 @@ values:
     lifecycle: loop
     phases: [intro, loop, outro]
     anatomy: [decal, core, smoke, sparks, linger]
-    variants: [puddle, surface, trap, mine, wall, caltrops, web, oil, sanctuary, slow_field]
+    variants: [puddle, surface, trap, mine, wall, caltrops, web, oil, sanctuary, slow_field, spike_plate, rail_saw, crescent_rotor, spiked_pendulum, stamp_press, spine_roller, serpent_darts, scanner_cross, arc_fence, fume_grate, ice_prison, iron_jaw, flame_scanner, magnetic_well]
+    variant_specs:
+      magnetic_well: [realistic, tech, defensive]
+      flame_scanner: [realistic, fire, defensive]
+      iron_jaw: [realistic, physical, defensive]
+      ice_prison: [realistic, ice, defensive]
+      fume_grate: [realistic, poison, defensive]
+      arc_fence: [realistic, lightning, defensive]
+      scanner_cross: [realistic, tech, defensive]
+      serpent_darts: [realistic, poison, defensive]
+      spine_roller: [realistic, physical, defensive]
+      stamp_press: [realistic, physical, defensive]
+      spiked_pendulum: [realistic, physical, defensive]
+      crescent_rotor: [realistic, physical, defensive]
+      rail_saw: [realistic, physical, defensive]
+      spike_plate: [realistic, physical, defensive]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      magnetic_well: "Iron filings stream toward a horseshoe coil. A heavy stone floats above its poles and drops with an electrical kick when the field releases."
+      flame_scanner: "A furnace head sweeps a moving tongue of fire over a half circle. Embers break away from the plume as it changes direction."
+      iron_jaw: "Twin rows of iron teeth snap together on a bronze trigger. The moving jaw shudders before it opens and releases steam."
+      ice_prison: "Crystal teeth seal a ring in a clockwise wave. The last spire catches the first and a blue pulse flashes across the floor."
+      fume_grate: "A pressure grate leaks yellow gas in uneven plumes. Iridescent droplets burst over the centre as the warning ring brightens."
+      arc_fence: "Induction towers exchange a wandering electrical arc. It forks to the floor on alternate discharges and spits white sparks from the tips."
+      scanner_cross: "Four narrow laser lines scan the floor in a rotating cross. Short sparks appear just where the beams meet the perimeter."
+      serpent_darts: "The two stone serpents blink, then fire opposing volleys of darts. Green streaks mark each crossing before the impacts spark at the mouths."
+      spine_roller: "A metal drum rolls back and forth over the floor. Offset studs strike the stone in rows and kick hot grains out to either side."
+      stamp_press: "The crusher creeps up its rails and holds over the block. Its drop releases two banks of dust and a ring of fire."
+      spiked_pendulum: "A spiked weight swings under a red gantry. A shower of hot flecks grazes the floor as the ball passes the midpoint."
+      crescent_rotor: "Twin crescent blades sweep a low circle around a capstan. Glints move along the cutting edge and leave short copper streaks."
+      rail_saw: "A toothed disk traverses an iron track, scraping sparks from the runners and reversing its spin at the two end stops."
+      spike_plate: "Two signals precede a bed of iron spikes. The points burst through nine recessed sockets, pause at full height, then slide back."
       caltrops: "small spikes scattered on the ground, glinting so the area reads"
       web: "sticky web stretched on the ground with strands catching the light"
       # launch batch 3 (07.12.2026)

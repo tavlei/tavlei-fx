@@ -1,0 +1,12 @@
+{
+  "asset": "spiked_drum.mesh.json",
+  "kind": "A revolving barrel studded with alternating rows of iron studs",
+  "triangles": 1016,
+  "generator": {
+    "script": "tools/meshes/dungeon.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

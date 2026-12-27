@@ -1,0 +1,12 @@
+{
+  "asset": "trap_slab.mesh.json",
+  "kind": "A stone pressure slab with bronze trim and nine recessed sockets",
+  "triangles": 664,
+  "generator": {
+    "script": "tools/meshes/dungeon.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

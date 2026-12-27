@@ -424,3 +424,87 @@ aliases:
     variant: summon/forest_hedgehog
     element: earth
     unverified: true
+  - terms:
+      en: ["spike plate"]
+      ru: ["плита с шипами"]
+    variant: zone/spike_plate
+    element: physical
+    unverified: true
+  - terms:
+      en: ["rail saw"]
+      ru: ["пила на рельсах"]
+    variant: zone/rail_saw
+    element: physical
+    unverified: true
+  - terms:
+      en: ["crescent rotor"]
+      ru: ["вращающиеся лезвия"]
+    variant: zone/crescent_rotor
+    element: physical
+    unverified: true
+  - terms:
+      en: ["spiked pendulum"]
+      ru: ["маятник с шипами"]
+    variant: zone/spiked_pendulum
+    element: physical
+    unverified: true
+  - terms:
+      en: ["stamp press"]
+      ru: ["каменный пресс"]
+    variant: zone/stamp_press
+    element: physical
+    unverified: true
+  - terms:
+      en: ["spine roller"]
+      ru: ["вал с шипами"]
+    variant: zone/spine_roller
+    element: physical
+    unverified: true
+  - terms:
+      en: ["serpent darts"]
+      ru: ["ловушка со стрелами"]
+    variant: zone/serpent_darts
+    element: poison
+    unverified: true
+  - terms:
+      en: ["scanner cross"]
+      ru: ["лазерная крестовина"]
+    variant: zone/scanner_cross
+    element: tech
+    unverified: true
+  - terms:
+      en: ["arc fence"]
+      ru: ["электрическая ограда"]
+    variant: zone/arc_fence
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["fume grate"]
+      ru: ["ядовитая решётка"]
+    variant: zone/fume_grate
+    element: poison
+    unverified: true
+  - terms:
+      en: ["ice prison"]
+      ru: ["ледяная темница"]
+    variant: zone/ice_prison
+    element: ice
+    unverified: true
+  - terms:
+      en: ["iron jaw"]
+      ru: ["стальные челюсти"]
+    variant: zone/iron_jaw
+    element: physical
+    unverified: true
+  - terms:
+      en: ["flame scanner"]
+      ru: ["огненный дозор"]
+    variant: zone/flame_scanner
+    element: fire
+    unverified: true
+  - terms:
+      en: ["magnetic well"]
+      ru: ["магнитная ловушка"]
+    variant: zone/magnetic_well
+    element: tech
+    unverified: true

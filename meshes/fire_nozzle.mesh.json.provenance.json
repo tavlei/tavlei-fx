@@ -1,0 +1,12 @@
+{
+  "asset": "fire_nozzle.mesh.json",
+  "kind": "Rotary flame head with a two-stage horn and riveted tank",
+  "triangles": 238,
+  "generator": {
+    "script": "tools/meshes/dungeon.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
