@@ -1,0 +1,11 @@
+{
+  "asset": "cut_rift.png",
+  "kind": "A diagonal rupture opens into a row of broken spears",
+  "generator": {
+    "script": "tools/textures/procedural/fencing.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
