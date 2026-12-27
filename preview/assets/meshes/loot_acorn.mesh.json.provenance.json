@@ -1,0 +1,12 @@
+{
+  "asset": "loot_acorn.mesh.json",
+  "kind": "An acorn with crossed cap grooves and two curved leaves",
+  "triangles": 586,
+  "generator": {
+    "script": "tools/meshes/keepsakes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

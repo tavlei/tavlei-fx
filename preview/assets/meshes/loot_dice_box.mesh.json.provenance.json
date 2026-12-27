@@ -1,0 +1,12 @@
+{
+  "asset": "loot_dice_box.mesh.json",
+  "kind": "A lacquered ruby gift with a raised gold band and curled bow",
+  "triangles": 464,
+  "generator": {
+    "script": "tools/meshes/keepsakes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

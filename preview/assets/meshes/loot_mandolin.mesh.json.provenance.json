@@ -1,0 +1,12 @@
+{
+  "asset": "loot_mandolin.mesh.json",
+  "kind": "A small round string instrument with a hollow rim and five tuning knots",
+  "triangles": 736,
+  "generator": {
+    "script": "tools/meshes/keepsakes.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
