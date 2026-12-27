@@ -89,7 +89,7 @@ const emitters: Emitter[] = [
       lifetime: 1.93,
       velocity: [0, 0.44, 0],
       textureSheet: sheet,
-      color: swell('#f4ffff', '#66d9ff'),
+      color: swell('#ffffff'),
       render: flat(clip('ring_glow_r5_s702'), 2, 1.29),
     }),
     0.14,

@@ -3819,12 +3819,12 @@
         },
         {
           "a": 0.85,
-          "color": "#b9d4ff",
+          "color": "#ffffff",
           "t": 0.62
         },
         {
           "a": 0,
-          "color": "#b9d4ff",
+          "color": "#ffffff",
           "t": 1
         }
       ],

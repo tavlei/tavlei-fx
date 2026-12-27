@@ -70,7 +70,7 @@ const emitters: Emitter[] = [
       lifetime: 0.61,
       size: 1.79,
       textureSheet: sheet,
-      color: fade('#d8f5ff', '#368af4'),
+      color: fade('#ffffff'),
       render: paint(clip('ring_ripple_r5_s702'), 3, 1.4),
     }),
   ),

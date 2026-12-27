@@ -60,7 +60,7 @@ const emitters: Emitter[] = [
       lifetime: 0.84,
       size: 1.18,
       textureSheet: sheet,
-      color: swell('#c1e5fe', '#6db4d2', 0.76),
+      color: swell('#ffffff', '#ffffff', 0.69),
       render: paint(clip('heal_sparkle_r5_s705'), 1, 0.78),
     }),
     0.44,

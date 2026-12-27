@@ -31,7 +31,7 @@ jobs:
     key:
       id: muzzle/plasma
       style: realistic
-    renderedHash: a4c238a868f110150e0b7152d78c7a4e7349f52cb2fea7b7d5bdf6ecb66fb818
+    renderedHash: 881d8e3c0bdc5fe79d812192944d753f66eae90e4c91ae4ede70dd68561b0ff3
     rounds: 0
     state: critic
   - cells:
@@ -93,7 +93,7 @@ jobs:
     key:
       id: death/electrocute
       style: realistic
-    renderedHash: dc6e2fe5fa04b792debfbb03711aa5f93e034a5823e1868171d73b83c26b206f
+    renderedHash: 86dc353cb67f48ee512a5de93831968667816a0a3b151cad526ce733574742f6
     rounds: 0
     state: critic
   - cells:
@@ -156,7 +156,7 @@ jobs:
     key:
       id: shield/handheld
       style: realistic
-    renderedHash: 59fd0f7813cefece58a6ffbed7fda8158891db683bb3bc77b88a5de7fa96f8d1
+    renderedHash: 04f4d23e6fc79fddf61f4aa7ee3617298f27fa8bf7e620cf20080ecfd525d359
     rounds: 0
     state: critic
   - cells:
@@ -181,14 +181,14 @@ jobs:
       - detail: 12 frames clear of the 2 px edge margin (guess)
         name: bounds
         status: pass
-      - detail: "peak frame_05.png: coverage 4.51% on light vs 5.42% on dark (need >=
+      - detail: "peak frame_05.png: coverage 3.91% on light vs 5.47% on dark (need >=
           0.5 x, guess)"
         name: silhouette
         status: pass
     key:
       id: heal/stamina
       style: realistic
-    renderedHash: 29f7272db46d9d1953264221d7d9d7da3f1ff98828300d5175109c12c5f639bf
+    renderedHash: 7bc53552d8eca6fdccee8fba70b782fcd82510b22c9e8cd30896d568229c3593
     rounds: 0
     state: critic
   - cells:
@@ -220,7 +220,7 @@ jobs:
     key:
       id: spawn/assemble
       style: realistic
-    renderedHash: 03f31ac6d94c86fb2baa58132f89514d291f5184be84d50d5b6e6695049fa109
+    renderedHash: a64be371705e173b2e472d716465a32ea659e6c3b646761d78137c713ab3b2bb
     rounds: 0
     state: critic
   - cells:
@@ -347,7 +347,7 @@ jobs:
     key:
       id: pickup/powerup
       style: realistic
-    renderedHash: 81aa6b8577cdeaa14a1d2852249213f7da07dcd17bc03b15c3ee5de6762bb949
+    renderedHash: d9eeb6f69e888a03ba6d09c75176dfd185f8549c7134f7e10380a00a5324b807
     rounds: 0
     state: critic
   - cells:
@@ -379,7 +379,7 @@ jobs:
     key:
       id: beam/prism
       style: realistic
-    renderedHash: ef18fb08e9ddc292910c01babd62a47a932b19f339715f7130aaf6916450480b
+    renderedHash: ba506d2793dc7663e5ebb449fd0a72d2f5512d87f9aa0e8247a8ccbb7fd92d82
     rounds: 0
     state: critic
 localFilter: off

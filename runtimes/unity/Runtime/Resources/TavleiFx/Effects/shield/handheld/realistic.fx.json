@@ -560,22 +560,22 @@
       "colorOverLifetime": [
         {
           "a": 1,
-          "color": "#d8f5ff",
+          "color": "#ffffff",
           "t": 0
         },
         {
           "a": 1,
-          "color": "#d8f5ff",
+          "color": "#ffffff",
           "t": 0.16
         },
         {
           "a": 0.8,
-          "color": "#368af4",
+          "color": "#ffffff",
           "t": 0.65
         },
         {
           "a": 0,
-          "color": "#368af4",
+          "color": "#ffffff",
           "t": 1
         }
       ],

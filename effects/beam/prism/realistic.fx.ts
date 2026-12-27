@@ -97,7 +97,7 @@ const emitters: Emitter[] = [
       lifetime: 1.39,
       size: 0.68,
       textureSheet: sheet,
-      color: swell('#ffffff', '#aec4fa'),
+      color: swell('#ffffff'),
       render: paint(clip('plasma_ball_s571'), 3, 1.28),
     }),
   ),

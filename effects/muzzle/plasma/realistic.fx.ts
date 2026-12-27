@@ -33,7 +33,7 @@ const emitters: Emitter[] = [
     lifetime: 0.23,
     size: 1.32,
     rotation: 14,
-    color: fade('#ffffff', '#859cd4'),
+    color: fade('#ffffff'),
     textureSheet: sheet,
     render: paint(clip('electric_arc_c_s702'), 0, 1.32),
   }),

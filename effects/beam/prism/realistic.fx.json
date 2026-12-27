@@ -575,12 +575,12 @@
         },
         {
           "a": 0.85,
-          "color": "#aec4fa",
+          "color": "#ffffff",
           "t": 0.62
         },
         {
           "a": 0,
-          "color": "#aec4fa",
+          "color": "#ffffff",
           "t": 1
         }
       ],
