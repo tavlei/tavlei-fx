@@ -1,0 +1,12 @@
+{
+  "asset": "march_rune_gate.mesh.json",
+  "kind": "A stone doorway with a floating cut gem at the keystone",
+  "triangles": 454,
+  "generator": {
+    "script": "tools/meshes/procession.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

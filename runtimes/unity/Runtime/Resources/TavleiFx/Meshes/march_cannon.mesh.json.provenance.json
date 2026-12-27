@@ -1,0 +1,12 @@
+{
+  "asset": "march_cannon.mesh.json",
+  "kind": "A short siege tube set into a riveted mount with two brass cheeks",
+  "triangles": 232,
+  "generator": {
+    "script": "tools/meshes/procession.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

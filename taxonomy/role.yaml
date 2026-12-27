@@ -633,8 +633,57 @@ values:
     lifecycle: one_shot
     phases: [travel, dissipation]
     anatomy: [mesh_shape, core, debris, smoke]
-    variants: [wave, fissure, wall, burning_trail, frost_path, thorn_line, tidal, geysers, crystal_spine]
+    variants: [wave, fissure, wall, burning_trail, frost_path, thorn_line, tidal, geysers, crystal_spine, shark_run, rise_rampart, rune_arcade, spear_bed, pearl_bank, paper_wall, battle_fans, crystal_tunnel, lantern_path, angel_wake, thorn_stitch, barrage, iron_fault, chord, boost_strip, desert_eyes, pawn_march, gold_field, volcanic_vents, metal_maw, green_vault, spiked_wheels, tentacle_rush, sail_line]
+    variant_specs:
+      sail_line: [realistic, wind, damage]
+      tentacle_rush: [realistic, void, damage]
+      spiked_wheels: [realistic, tech, damage]
+      green_vault: [realistic, nature, damage]
+      metal_maw: [realistic, physical, damage]
+      volcanic_vents: [realistic, lava, damage]
+      gold_field: [realistic, nature, damage]
+      pawn_march: [realistic, physical, damage]
+      desert_eyes: [realistic, dark, damage]
+      boost_strip: [realistic, tech, damage]
+      chord: [realistic, sound, damage]
+      iron_fault: [realistic, tech, damage]
+      barrage: [realistic, fire, damage]
+      thorn_stitch: [realistic, nature, damage]
+      angel_wake: [realistic, holy, damage]
+      lantern_path: [realistic, fire, damage]
+      crystal_tunnel: [realistic, ice, damage]
+      battle_fans: [realistic, wind, damage]
+      paper_wall: [realistic, arcane, damage]
+      pearl_bank: [realistic, water, damage]
+      spear_bed: [realistic, physical, damage]
+      rune_arcade: [realistic, arcane, damage]
+      rise_rampart: [realistic, earth, damage]
+      shark_run: [realistic, water, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      sail_line: "A row of tall split sails caught on two leaning spars."
+      tentacle_rush: "A curling hooked tentacle with a line of white suction cups."
+      spiked_wheels: "A rising spiked wheel with a hollow hub and radial bolts."
+      green_vault: "A pair of emerald trunks with clustered leaves meeting in a short arch."
+      metal_maw: "Twin rows of teeth mounted on a metal jaw with two large outer tusks."
+      volcanic_vents: "A volcanic chimney with fractured flanks and a bright lava dome."
+      gold_field: "A pair of crossing wheat stems and two long blade leaves."
+      pawn_march: "A chess pawn with a pearl neck and a wide scalloped plinth."
+      desert_eyes: "A painted sun eye on a square salt pillar flanked by two horn tips."
+      boost_strip: "A blue road light and two stacked chevrons above an iron pad."
+      chord: "A row of three brass organ pipes capped in blue steel."
+      iron_fault: "An industrial die breaks from a serrated track with a bright orange edge."
+      barrage: "A short siege tube set into a riveted mount with two brass cheeks."
+      thorn_stitch: "A gnarled stem bearing bent thorns and two swollen red buds."
+      angel_wake: "Two ranks of silver wings opening above a broken boulder."
+      lantern_path: "A beaded way lamp on a crooked bracket."
+      crystal_tunnel: "Two irregular icicles leaning inward beneath three suspended crystals."
+      battle_fans: "An ivory war fan with alternating copper leaves and a central rivet."
+      paper_wall: "A folded parchment rising from a book spine with illuminated lettering."
+      pearl_bank: "An opening clam above three smaller sand-worn shells."
+      spear_bed: "Three gilded spearheads staggered across a low crossbar."
+      rune_arcade: "A stone doorway with a floating cut gem at the keystone."
+      rise_rampart: "Two masonry courses with projecting crenellations and a polished guard rail."
+      shark_run: "A backswept fin with pale tips and two wake ridges."
       crystal_spine: "a staggered ridge of rising facets advances along the ground and splinters at the crest"
       burning_trail: "a line of flames left on the ground along a path, burning down from the start"
       frost_path: "a strip of ice and frost crystals spreads along the ground in a line"

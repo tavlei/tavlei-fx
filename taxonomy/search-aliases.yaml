@@ -2008,3 +2008,147 @@ aliases:
     variant: weather/coin_rain
     element: physical
     unverified: true
+  - terms:
+      en: ["shark run"]
+      ru: ["акулий след"]
+    variant: line_wave/shark_run
+    element: water
+    unverified: true
+  - terms:
+      en: ["rise rampart"]
+      ru: ["крепостной вал"]
+    variant: line_wave/rise_rampart
+    element: earth
+    unverified: true
+  - terms:
+      en: ["rune arcade"]
+      ru: ["галерея рун"]
+    variant: line_wave/rune_arcade
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["spear bed"]
+      ru: ["лес копий"]
+    variant: line_wave/spear_bed
+    element: physical
+    unverified: true
+  - terms:
+      en: ["pearl bank"]
+      ru: ["жемчужный ряд"]
+    variant: line_wave/pearl_bank
+    element: water
+    unverified: true
+  - terms:
+      en: ["paper wall"]
+      ru: ["стена страниц"]
+    variant: line_wave/paper_wall
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["battle fans"]
+      ru: ["взмах боевых вееров"]
+    variant: line_wave/battle_fans
+    element: wind
+    unverified: true
+  - terms:
+      en: ["crystal tunnel"]
+      ru: ["хрустальный тоннель"]
+    variant: line_wave/crystal_tunnel
+    element: ice
+    unverified: true
+  - terms:
+      en: ["lantern path"]
+      ru: ["фонарный путь"]
+    variant: line_wave/lantern_path
+    element: fire
+    unverified: true
+  - terms:
+      en: ["angel wake"]
+      ru: ["след ангельских крыльев"]
+    variant: line_wave/angel_wake
+    element: holy
+    unverified: true
+  - terms:
+      en: ["thorn stitch"]
+      ru: ["терновый шов"]
+    variant: line_wave/thorn_stitch
+    element: nature
+    unverified: true
+  - terms:
+      en: ["barrage"]
+      ru: ["пушечная батарея"]
+    variant: line_wave/barrage
+    element: fire
+    unverified: true
+  - terms:
+      en: ["iron fault"]
+      ru: ["железный разлом"]
+    variant: line_wave/iron_fault
+    element: tech
+    unverified: true
+  - terms:
+      en: ["chord"]
+      ru: ["волна аккорда"]
+    variant: line_wave/chord
+    element: sound
+    unverified: true
+  - terms:
+      en: ["boost strip"]
+      ru: ["полоса ускорения"]
+    variant: line_wave/boost_strip
+    element: tech
+    unverified: true
+  - terms:
+      en: ["desert eyes"]
+      ru: ["глаза пустыни"]
+    variant: line_wave/desert_eyes
+    element: dark
+    unverified: true
+  - terms:
+      en: ["pawn march"]
+      ru: ["поход пешек"]
+    variant: line_wave/pawn_march
+    element: physical
+    unverified: true
+  - terms:
+      en: ["gold field"]
+      ru: ["волна колосьев"]
+    variant: line_wave/gold_field
+    element: nature
+    unverified: true
+  - terms:
+      en: ["volcanic vents"]
+      ru: ["цепь вулканов"]
+    variant: line_wave/volcanic_vents
+    element: lava
+    unverified: true
+  - terms:
+      en: ["metal maw"]
+      ru: ["металлические челюсти"]
+    variant: line_wave/metal_maw
+    element: physical
+    unverified: true
+  - terms:
+      en: ["green vault"]
+      ru: ["зелёный свод"]
+    variant: line_wave/green_vault
+    element: nature
+    unverified: true
+  - terms:
+      en: ["spiked wheels"]
+      ru: ["ряд шипованных колёс"]
+    variant: line_wave/spiked_wheels
+    element: tech
+    unverified: true
+  - terms:
+      en: ["tentacle rush"]
+      ru: ["подводная хватка"]
+    variant: line_wave/tentacle_rush
+    element: void
+    unverified: true
+  - terms:
+      en: ["sail line"]
+      ru: ["гонка парусов"]
+    variant: line_wave/sail_line
+    element: wind
+    unverified: true
