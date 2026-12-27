@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { stage, apothecary, coats, solidify, figure, vortexTrail } from '../src/summoning';
+import { stage, battlewear, apothecary, coats, solidify, figure, vortexTrail } from '../src/summoning';
 import { fade } from '../src/layers';
 import { carried } from '../src/bands';
 
@@ -13,7 +13,11 @@ it('keeps source and material information next to each shape', () => {
     const path = 'meshes/' + name + '.mesh.json',
       source = read(path + '.provenance.json');
     expect(source.generator.script).toBe(
-      name in apothecary ? 'tools/meshes/apothecary.mjs' : 'tools/meshes/menagerie.mjs',
+      name in battlewear
+        ? 'tools/meshes/battlewear.mjs'
+        : name in apothecary
+          ? 'tools/meshes/apothecary.mjs'
+          : 'tools/meshes/menagerie.mjs',
     );
     expect(source.output_licence).toBe('CC0-1.0');
     const geometry = read(path);

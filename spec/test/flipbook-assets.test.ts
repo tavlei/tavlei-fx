@@ -66,3 +66,22 @@ describe('generated flipbook atlases', () => {
       }
     });
 });
+
+describe('procedural particle atlases', () => {
+  it('uses a consistent grid for every reference to the same procedural file', () => {
+    // A missing textureSheet can draw an entire contact sheet as one particle.
+    // Check grid dimensions only. Frames, speed and entry frame can differ.
+    const grids = new Map<string, string>();
+    for (const fx of effects) {
+      for (const emitter of fx.emitters) {
+        const path = fileOf(emitter);
+        if (!path?.startsWith('textures/procedural/')) continue;
+        const grid = emitter.textureSheet;
+        const shape = grid ? grid.cols + 'x' + grid.rows : '1x1';
+        if (!grids.has(path)) grids.set(path, shape);
+        const where = [fx.id, fx.style, emitter.id, path].join(' / ');
+        expect(shape, where).toBe(grids.get(path));
+      }
+    }
+  });
+});

@@ -1,0 +1,12 @@
+{
+  "asset": "pressure_vent.mesh.json",
+  "kind": "Twin stacks surrounded by glowing ceramic grilles",
+  "triangles": 664,
+  "generator": {
+    "script": "tools/meshes/battlewear.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -11,7 +11,16 @@ export const apothecary = {
   wind_chime: 'mint_glass',
   ward_stone: 'rain_glass',
 } as const;
+export const battlewear = {
+  briar: 'thorn_bark',
+  slag: 'cliff_coat',
+  riven_plate: 'cliff_coat',
+  pressure_vent: 'kiln_coat',
+  war_horns: 'kiln_coat',
+  greenbottle: 'thorn_bark',
+} as const;
 export const coats = {
+  ...battlewear,
   ...apothecary,
   emberkit: 'amber_coat',
   mole: 'burrow_coat',
