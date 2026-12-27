@@ -55,6 +55,19 @@ try {
   };
   await ready();
   const count = await p.locator('#cards button').count();
+  // A large offline library should only parse the selected definition and
+  // its dependencies. The nested Vite project loads on demand.
+  const status = () =>
+    p.evaluate(() => {
+      const entries = Object.entries(globalThis.TavleiCollection);
+      const loaded = entries.filter(([k, v]) => k.startsWith('data/') && typeof v === 'string');
+      return {
+        definitions: loaded.length,
+        kitReady: entries.some(([k, v]) => k.startsWith('kit/') && typeof v === 'string'),
+      };
+    });
+  assert.deepEqual(await status(), { definitions: 1, kitReady: false });
+  assert.ok(entries[prefix + 'assets/collection.js'].length < 2 * 1024 * 1024);
   assert.equal(count, rows.length);
   const focus = async (row) => {
     await p.locator('button:has(img[src="thumbs/' + row.slug + '.png"])').click();
@@ -62,6 +75,17 @@ try {
     assert.equal(await p.getAttribute('#source', 'href'), row.source);
     assert.equal(await p.inputValue('#palette'), row.element);
   };
+  if (rows.length >= 4) {
+    await p.evaluate(
+      (keys) => {
+        for (const slug of keys)
+          document.querySelector('button:has(img[src="thumbs/' + slug + '.png"])').click();
+      },
+      [rows[1].slug, rows[2].slug, rows[1].slug, rows[3].slug],
+    );
+    await ready();
+    assert.equal(await p.getAttribute('#source', 'href'), rows[3].source);
+  }
   if (process.argv.includes('--all')) {
     for (const row of rows) {
       await focus(row);
@@ -96,6 +120,7 @@ try {
   }
   if (process.env.CAPTURE_PREVIEW) await p.screenshot({ path: 'out/offline.jpg', type: 'jpeg', quality: 85 });
   const [download] = await Promise.all([p.waitForEvent('download'), p.click('#download')]);
+  assert.ok((await status()).kitReady);
   const files = unzipSync(readFileSync(await download.path()));
   const folder = download.suggestedFilename().slice(0, -4) + '/';
   const html = files[folder + 'Play.html'];

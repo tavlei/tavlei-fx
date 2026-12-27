@@ -1,4 +1,4 @@
-import { resource } from './files.js';
+import { resource, prepareResource, local } from './files.js';
 import { assetMime, assetsFor } from '../../scripts/fx-assets.mjs';
 import { zipSync, strToU8, strFromU8 } from 'three/addons/libs/fflate.module.js';
 
@@ -21,6 +21,8 @@ const allowed = /^[a-z0-9_]+\/[a-z0-9_]+\/[a-z0-9_]+$/;
 const projectName = (slug) => 'tavlei-' + slug.replaceAll('/', '-').replaceAll('_', '-');
 
 async function file(url, signal) {
+  if (local) await prepareResource(url);
+  signal.throwIfAborted();
   const response = await fetch(resource(url), { signal });
   if (!response.ok) throw Error('Missing ' + url);
   return new Uint8Array(await response.arrayBuffer());
