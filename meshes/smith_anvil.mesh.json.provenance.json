@@ -1,0 +1,12 @@
+{
+  "asset": "smith_anvil.mesh.json",
+  "kind": "Blacksmith anvil with a tapered horn, recessed waist and bevelled feet",
+  "triangles": 448,
+  "generator": {
+    "script": "tools/meshes/forge.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

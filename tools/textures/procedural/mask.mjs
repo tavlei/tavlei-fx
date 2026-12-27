@@ -58,7 +58,7 @@ export function generator(moduleUrl) {
       if (!readFileSync(dest).equals(Buffer.from(data))) throw Error('Rebuild ' + name + ' with ' + script);
     } else writeFileSync(dest, data);
   };
-  return function mask(name, description, shade, { side = 256, cols = 1, rows = 1, samples = 2 } = {}) {
+  return function mask(name, description, shade, { side = 256, cols = 1, rows = 1, samples = 2, palette } = {}) {
     const width = cols * side,
       height = rows * side,
       im = new PNG({ width, height });
@@ -80,7 +80,11 @@ export function generator(moduleUrl) {
           }
         const at = (y * width + x) * 4;
         const lum = a ? Math.round((255 * light) / a) : 255;
-        im.data[at] = im.data[at + 1] = im.data[at + 2] = lum;
+        if (palette) {
+          const channels = palette(lum / 255, ((x % side) + 0.5) / side, 1 - ((y % side) + 0.5) / side);
+          if (channels.length !== 3 || !channels.every(Number.isFinite)) throw Error('Invalid pigment in ' + name);
+          for (let c = 0; c < 3; c++) im.data[at + c] = Math.round(255 * clamp(channels[c]));
+        } else im.data[at] = im.data[at + 1] = im.data[at + 2] = lum;
         im.data[at + 3] = Math.round((255 * a) / (samples * samples));
         if (im.data[at + 3] > 20) visible++;
       }
