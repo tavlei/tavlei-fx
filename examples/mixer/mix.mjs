@@ -4,7 +4,7 @@ export const MAX = 6;
 export const settings = ['studio', 'harbor', 'mage', 'duel'];
 export const label = (s) => s.replaceAll('_', ' ').replace(/^./, (x) => x.toUpperCase());
 export const source = (row) => (row.pr ? '../preview/' : '../catalog/');
-export const endTime = (list) => Math.max(1, ...list.map((l) => l.at + l.duration));
+export const endTime = (list) => list.length ? Math.max(...list.map((l) => l.at + l.duration)) : 1;
 export const accents = ['#ffca80', '#90dfcf', '#ccabff', '#ff939e', '#87ccff', '#c7df82'];
 const bounded = (n, start, end) => Number.isFinite(n) && n >= start && n <= end;
 export const clamp = (n, start, end) => Math.min(end, Math.max(n, start));
