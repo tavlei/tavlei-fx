@@ -55,10 +55,22 @@
         <noscript><p>Use the <a href="catalog/">catalog</a> for calls and installation details.</p></noscript>
       </div>
       <figure id="preview" class="viewer">
-        <figcaption><strong id="selection" aria-live="polite">Black hole</strong><span id="style-name">Realistic</span></figcaption>
+        <figcaption>
+          <strong id="selection" aria-live="polite">Black hole</strong>
+          <span id="style-name">Realistic</span>
+          <select id="variant" aria-label="Style and element" hidden></select>
+        </figcaption>
         <div id="viewport"><img src="catalog/thumbs/vortex/black_hole/realistic.png" alt="Black hole in three.js"></div>
         <div class="readout">
-          <code id="selected-id">vortex/black_hole:void</code>
+          <div class="effect-ref">
+            <code id="selected-id">vortex/black_hole:void</code>
+            <button type="button" id="take-link" hidden aria-label="Copy effect link" title="Copy effect link">
+              <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path class="chain" d="M10 13.8a4.8 4.8 0 0 0 6.8 0l3.1-3.1a4.8 4.8 0 1 0-6.8-6.8L11 6M14 10.2a4.8 4.8 0 0 0-6.8 0l-3.1 3.1a4.8 4.8 0 1 0 6.8 6.8L13 18"/>
+                <path class="check" d="m5 12.5 4 4 10-10"/>
+              </svg>
+            </button>
+          </div>
           <a id="detail" href="catalog/en/effects/vortex/black_hole/?style=realistic&amp;element=void">Open in catalog</a>
         </div>
       </figure>
