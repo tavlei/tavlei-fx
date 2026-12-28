@@ -1,0 +1,11 @@
+{
+  "asset": "ww_bead.png",
+  "kind": "A water bead with a dark rim, reflected sky and two tiny hot spots",
+  "generator": {
+    "script": "tools/textures/procedural/waterworks.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "ww_pollen.mesh.json",
+  "kind": "Gold stamens and seed pod at the centre of a lotus",
+  "triangles": 612,
+  "generator": {
+    "script": "tools/meshes/waterworks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "ww_lion.mesh.json",
+  "kind": "Pale voussoirs and inlaid columns around an open-mouthed bronze lion",
+  "triangles": 3088,
+  "generator": {
+    "script": "tools/meshes/waterworks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

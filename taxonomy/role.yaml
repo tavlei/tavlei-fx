@@ -1066,8 +1066,19 @@ values:
     lifecycle: loop
     phases: [loop]
     anatomy: [core, glow, sparks, smoke, light]
-    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs]
+    variants: [campfire, torch, candle, brazier, steam_vent, fireflies, crystals, waterfall, fountain, chimney_smoke, broken_wire, burning_wreck, cauldron, geyser, dust_motes, embers, lava_flow, lantern, sparks, bubbles, pollen, drips, light_shafts, hologram, force_field, power_core, glyphs, stone_lion_spout, bamboo_clapper, canal_noria, umbrella_jet, valve_leak]
+    variant_specs:
+      valve_leak: [realistic, water, idle]
+      umbrella_jet: [realistic, water, idle]
+      canal_noria: [realistic, water, idle]
+      bamboo_clapper: [realistic, water, idle]
+      stone_lion_spout: [realistic, water, idle]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      valve_leak: "A red handwheel turns on a ruptured pipe. A sideways pressure jet breaks into mist and patters against the paving."
+      umbrella_jet: "A copper stem fans water into a rippling umbrella. A broken skirt of bright drops draws a circle on the pool."
+      canal_noria: "A wooden water wheel lifts full buckets around a canal arch. Water falls from the top bucket into a narrow trough."
+      bamboo_clapper: "A green bamboo tube fills under a stone spout, tips over its axle and pours into a shallow basin before snapping back."
+      stone_lion_spout: "A carved lion on an arched wall pours a ribbon of water onto a stone basin. The jet breaks into whitewater at the lip."
       fountain: "looping water jet falling into a basin with spray and ripples"
       chimney_smoke: "slow thin smoke column rising and bending with the wind"
       broken_wire: "dangling cable spitting sparks in irregular bursts with a flicker of light"
@@ -1161,8 +1172,19 @@ values:
     lifecycle: one_shot
     phases: [impact, linger, dissipation]
     anatomy: [core, sparks, decal]
-    variants: [splash, splatter, drip, ripple, wake, slime, mud, foam_crash, paint, dive]
+    variants: [splash, splatter, drip, ripple, wake, slime, mud, foam_crash, paint, dive, koi_breach, drop_coronet, anchor_plunge, oar_pull, lotus_open]
+    variant_specs:
+      lotus_open: [realistic, water, basic]
+      oar_pull: [realistic, water, basic]
+      anchor_plunge: [realistic, water, basic]
+      drop_coronet: [realistic, water, basic]
+      koi_breach: [realistic, water, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      lotus_open: "A pink lotus rises from a rosette of pads. Its petals spread in two waves and send dewdrops over the pond."
+      oar_pull: "A wooden paddle cuts a curved path through still water, leaving paired eddies and a short trail of beads as the blade lifts."
+      anchor_plunge: "A bronze anchor plunges into deep water, throwing two curtains of foam around the last visible chain links."
+      drop_coronet: "A falling droplet pushes up a fluted crown. The cavity closes and a thin rebound jet throws one bead back into the air."
+      koi_breach: "An orange and ivory koi springs from the pool and dives back nose first. Two separate fans of spray mark takeoff and reentry."
       wake: "V-shaped wake with foam behind a moving boat or swimmer"
       slime: "thick gooey splat with stretching strands and a slow drip"
       mud: "heavy brown splat with chunky drops and a wet stain"

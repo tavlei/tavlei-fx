@@ -1,0 +1,12 @@
+{
+  "asset": "ww_tail.mesh.json",
+  "kind": "Lobed orange caudal fin and a white tail joint",
+  "triangles": 160,
+  "generator": {
+    "script": "tools/meshes/waterworks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

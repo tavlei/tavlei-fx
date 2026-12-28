@@ -1,0 +1,12 @@
+{
+  "asset": "ww_pipeline.mesh.json",
+  "kind": "Flanged pipe on a cast base with a cracked brass outlet and pressure dial",
+  "triangles": 2022,
+  "generator": {
+    "script": "tools/meshes/waterworks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

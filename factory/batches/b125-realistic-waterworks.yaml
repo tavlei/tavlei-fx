@@ -1,0 +1,317 @@
+v: 1
+batch: b125-realistic-waterworks
+branch: fx/b125-realistic-waterworks
+created: 2026-12-27T11:39:31.502Z
+jobs:
+  - cells:
+      - environment_loop/bamboo_clapper:water:realistic:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.001
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_08.png: coverage 18.93% on light vs 19.17% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: environment_loop/bamboo_clapper
+      style: realistic
+    renderedHash: 893bd3374fab103610356f3f90584c182c99017e5a0c6a5f1b630e91b8e241d2
+    rounds: 0
+    state: critic
+  - cells:
+      - environment_loop/canal_noria:water:realistic:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.993, coverageRatio 0.997, histDistance 0.011
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_04.png: coverage 25.58% on light vs 25.82% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: environment_loop/canal_noria
+      style: realistic
+    renderedHash: fb8cd75af330d3f2f350cb6a76182a639abca3d4647fa37f0731e2274ddeaaf2
+    rounds: 0
+    state: critic
+  - cells:
+      - environment_loop/stone_lion_spout:water:realistic:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 1.000, coverageRatio 1.000, histDistance 0.005
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_00.png: coverage 33.53% on light vs 34.04% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: environment_loop/stone_lion_spout
+      style: realistic
+    renderedHash: 90d6901b69ffda194d192bc19f60999946ad30e66c1f032e740ba57d3f50e918
+    rounds: 0
+    state: critic
+  - cells:
+      - environment_loop/umbrella_jet:water:realistic:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.995, coverageRatio 1.000, histDistance 0.010
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 25.90% on light vs 27.67% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: environment_loop/umbrella_jet
+      style: realistic
+    renderedHash: d7ff66009ea49221f3a7b482d2d5d7851e1126b96cfd221745148ab2946fa1c8
+    rounds: 0
+    state: critic
+  - cells:
+      - environment_loop/valve_leak:water:realistic:idle
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; hit n/a (loop)
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: gridIou 0.985, coverageRatio 0.992, histDistance 0.015
+        name: seam
+        status: pass
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 15.48% on light vs 18.68% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: environment_loop/valve_leak
+      style: realistic
+    renderedHash: 567b6a6216ab334e2c680acbbe4cfc82f0067180ae9adb450811ea0d348b5550
+    rounds: 0
+    state: critic
+  - cells:
+      - splash/anchor_plunge:water:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 17.26% on light vs 20.06% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: splash/anchor_plunge
+      style: realistic
+    renderedHash: 46befdfb09b60ecaf1e706a3803ab7cb49ea56f05747c42b13b0a82cffd0f874
+    rounds: 0
+    state: critic
+  - cells:
+      - splash/drop_coronet:water:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 21.23% on light vs 24.29% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: splash/drop_coronet
+      style: realistic
+    renderedHash: cbdb15e53f2ac26f353474953437987c4b876cb9b4f17590aca89bd686e2ef1b
+    rounds: 0
+    state: critic
+  - cells:
+      - splash/koi_breach:water:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_03.png: coverage 16.90% on light vs 19.51% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: splash/koi_breach
+      style: realistic
+    renderedHash: ecaa8c7a45205e12494af463980b8a85558c0cffa9ac3307e9ff453ad9ecdc76
+    rounds: 0
+    state: critic
+  - cells:
+      - splash/lotus_open:water:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 25.39% on light vs 32.60% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: splash/lotus_open
+      style: realistic
+    renderedHash: 203f9285a12f386840a3fa24db26d3fd6f320a50b391caef41ef5b02c9556c93
+    rounds: 0
+    state: critic
+  - cells:
+      - splash/oar_pull:water:realistic:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_09.png: coverage 25.04% on light vs 28.63% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: splash/oar_pull
+      style: realistic
+    renderedHash: a401adf6cea0898024fadf15a43382c0dd74f8e1f0cd8e200defbac764570401
+    rounds: 0
+    state: critic
+localFilter: off
+style: realistic

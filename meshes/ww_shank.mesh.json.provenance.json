@@ -1,0 +1,12 @@
+{
+  "asset": "ww_shank.mesh.json",
+  "kind": "Forged anchor and shackle visible above the waterline at 0.052 m",
+  "triangles": 960,
+  "generator": {
+    "script": "tools/meshes/waterworks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
