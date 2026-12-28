@@ -1,12 +1,16 @@
 # Rune Break
 
-Cast Ember, Frost or Volt to match the ward. Use the buttons or press 1, 2 or 3. The first shot starts the clock. Each matching hit breaks one of nine runes. A miss costs time and leaves the same target in place. Your best time stays in this browser.
+**Sprint** · Cast Ember, Frost or Volt to match the ward. Use the buttons or press 1, 2 or 3. The first shot starts the clock. Each matching hit breaks one of nine runes. A miss costs time and leaves the same target in place. Your best time stays in this browser.
+
+**[Twelve seals](https://tavlei.github.io/tavlei-fx/fiber/?seal=1)** · Clear the rows from left to right. A spell removes one leading rune from every row that starts with it. Try to match the minimum cast count shown under **Perfect**. Use **Undo** to take back a move or **Hint** for the next move on a shortest path from here. Select the seal number to open the map, revisit a level or copy its link. There is no timer in this mode.
 
 [Play online](https://tavlei.github.io/tavlei-fx/fiber/) · [Tavlei FX on GitHub](https://github.com/tavlei/tavlei-fx)
 
 ## Take a spell into a game
 
 Choose **View spell code** (**Spell code** in a short iframe) before the first shot or **Use these spells** after the round. Pick Ember, Frost or Volt and select three.js or Unity C#. Copy a call or give your coding agent the paired projectile and impact task.
+
+For a volley select **Hit multiple targets**. In [seal five](https://tavlei.github.io/tavlei-fx/fiber/?seal=5), try Volt first. Frost then hits three targets in one cast. The snippet starts a separate impact at each point and calls `onAllHits` once after the final arrival. Validate the target list before casting. If your game can cancel shots, clear the pending action on cancellation.
 
 Both examples use the hit position supplied by the projectile. Keep collision and damage in the game. Check a second cast with a moving target. The browser demo uses three.js. The Unity 6 URP examples need the [Unity preview runtime](https://github.com/tavlei/tavlei-fx#unity).
 
@@ -33,8 +37,9 @@ Run `npm test` to check the round logic. Use `npm run build` and `npm run previe
 
 ## Reuse the effects
 
-- In `main.jsx`, the Effects component gets the existing scene, camera and renderer from React Three Fiber. It steps one FX instance in `useFrame`, disposes it on unmount and uses the projectile's `onHit` for hit detection. The round clock measures real elapsed time between casts and hits, including time in a background tab.
+- In `main.jsx`, the Effects component gets the existing scene, camera and renderer from React Three Fiber. It steps one FX instance in `useFrame`, disposes it on unmount and uses the projectile's `onHit` to start the impact when the visual reaches its target. The round clock measures real elapsed time between casts and hits, including time in a background tab.
 - `Stage.jsx` creates the islands, mage, target and background. The rune on the 3D target and the button use the same SVG path.
+- `puzzles.mjs` contains the twelve layouts, the move and hint logic and the volley function. The game never assumes that the first projectile launched is the first to land.
 - `spells.mjs` pairs each shot with an impact. The starter contains only eight effect definitions. Edit the selection in the full checkout, then regenerate into another folder to include new assets.
 - Keep the generated `effects.json`, `fx-textures.mjs` Vite plugin and compact runtime together. The single frost texture lives inside the package with its source record.
 - In reduced motion mode the scene rests between casts. A shot invalidates frames through the last particle's fade.

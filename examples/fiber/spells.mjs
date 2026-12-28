@@ -58,14 +58,14 @@ export function land(round, now, random = Math.random) {
 }
 
 // Only named spells from this game can supply references for copied code.
-export function spellExample(index, engine) {
+export function spellExample(index, engine, many = false) {
   const spell = spells[index];
   if (!spell || !Number.isInteger(index) || !['three', 'unity'].includes(engine))
     throw Error('Unknown spell or engine');
   const unity = engine === 'unity';
   const [shot, element] = spell.shot.split(':');
   const [impact, tint] = spell.impact.split(':');
-  const source = unity
+  const single = unity
     ? `Fx.Play("${shot}", from: wand, to: target,
     element: "${element}", style: "toon")
   .OnHit(hit => Fx.Play("${impact}", hit.Position,
@@ -74,17 +74,45 @@ export function spellExample(index, engine) {
   .onHit(({ position }) => {
     fx.play('${spell.impact}', { at: position, style: 'toon' })
   })`;
-  const setup = unity
-    ? 'Import Tavlei.Fx. Use a Transform for wand and target. The browser shows the three.js version. Check the result in Unity 6 URP.'
-    : 'Use the existing fx instance with two scene objects for wand and target. Update fx once per frame in seconds.';
+  const source = !many
+    ? single
+    : unity
+      ? `int remaining = targets.Length;
+foreach (Transform target in targets) {
+  Fx.Play("${shot}", from: wand, to: target,
+      element: "${element}", style: "toon")
+    .OnHit(hit => {
+      Fx.Play("${impact}", hit.Position,
+        element: "${tint}", style: "toon");
+      if (--remaining == 0) onAllHits();
+    });
+}`
+      : `let remaining = targets.length
+for (const target of targets) {
+  fx.play('${spell.shot}', { from: wand, to: target, style: 'toon' })
+    .onHit(({ position }) => {
+      fx.play('${spell.impact}', { at: position, style: 'toon' })
+      if (--remaining === 0) onAllHits()
+    })
+}`;
+  const setup = many
+    ? (unity
+        ? 'Use Tavlei.Fx, a wand Transform and a nonempty Transform[] targets in Unity 6 URP.'
+        : 'Use your fx instance, the wand object and a nonempty targets array of scene objects. Update fx once per frame.') +
+      ' Supply onAllHits to finish the volley. Handle cancellation separately if a projectile can stop before impact.'
+    : unity
+      ? 'Import Tavlei.Fx. Use a Transform for wand and target. The browser shows the three.js version. Check the result in Unity 6 URP.'
+      : 'Use the existing fx instance with two scene objects for wand and target. Update fx once per frame in seconds.';
   const instructions = [
     'Add the ' +
       spell.name +
-      ' shot from Rune Break to my ' +
+      (many ? ' volley from Rune Break to my ' : ' shot from Rune Break to my ') +
       (unity ? 'Unity 6 URP' : 'three.js') +
       ' game.',
     'Read https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx before integrating the effects.',
-    'Start the projectile on the cast event. Play the impact once at the hit position. Preserve the game’s own collision, health and damage rules.',
+    many
+      ? 'Launch one shot per target. Start one impact at each reported position. Signal completion once after all hits. Preserve the game’s own collision, health and damage rules.'
+      : 'Start the projectile on the cast event. Play the impact once at the hit position. Preserve the game’s own collision, health and damage rules.',
     setup,
     source,
     'Use the toon style for both effects. Verify the assets and cast twice, including once with a moving target.',
