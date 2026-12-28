@@ -21,7 +21,7 @@ The game doubles as an example for developers. Open View spell code to see how p
 - Public studio contact — hello@tavlei.com
 - Free, single-player, WebGL 2. No registration or download required.
 - Interface — English, Japanese, Simplified Chinese and Russian.
-- Controls — tap a spell or press 1, 2 or 3.
+- Controls — tap a spell, press 1, 2 or 3, or use Z, X and C.
 - Built with AI assistance. The game source is distributed under MIT.
 
 ## Media

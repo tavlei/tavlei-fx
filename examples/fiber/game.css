@@ -213,11 +213,18 @@ kbd {
   right: 10px;
   border: 1px solid var(--tone);
   color: var(--tone);
-  width: 21px;
+  min-width: 21px;
+  padding-inline: 5px;
+  white-space: nowrap;
   height: 21px;
   line-height: 19px;
   background: #0c223b;
   border-radius: 5px;
+}
+@media (hover: none) and (pointer: coarse) {
+  .key-alternative {
+    display: none;
+  }
 }
 @media (hover: hover) {
   .spells button:hover {
