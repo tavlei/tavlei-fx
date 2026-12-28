@@ -1,7 +1,7 @@
 // One self-contained GLB per authored flight. Takeoff follows every
 // authored transform. Fly extracts one wingbeat in the leader's local frame.
 import { Quaternion, Vector3 } from 'three';
-import { animatedPart, animatedModel } from './animated.mjs';
+import { animatedPart, animatedModel, stablePose } from './animated.mjs';
 
 export const wildlife = [
   ['swallow', 'swallow_flush', 3],
@@ -117,18 +117,6 @@ function flightLoop({ lead, insect }) {
       if (i < 0) return { translation: zero, rotation: new Quaternion(), scale: zero };
       return stablePose(frame(i, t === 1 ? 0 : t));
     },
-  };
-}
-
-// Node and browser trigonometry can disagree on the last few bits of a
-// quaternion. Canonicalise below float32 precision, including signed zero,
-// so downloading in the player yields the same bytes as the offline file.
-function stablePose({ translation, rotation, scale }) {
-  const stable = (n) => Number(n.toFixed(10)) + 0;
-  return {
-    translation: translation.map(stable),
-    rotation: new Quaternion().fromArray(rotation.toArray().map(stable)),
-    scale: scale.map(stable),
   };
 }
 

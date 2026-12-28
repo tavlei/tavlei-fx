@@ -1,4 +1,5 @@
 import { pairFor, landmarkRig, makeLandmark } from './landmarks.mjs';
+import { treeFor, treeRig, makeTree } from './woodcut.mjs';
 import { wildlifeFor, wildlifeRig, makeWildlife } from './wildlife.mjs';
 import { dioramaRig, makeDiorama } from './diorama.mjs';
 import { resource, prepareResource, local } from './files.js';
@@ -116,16 +117,17 @@ export async function prepareDiorama(row, signal) {
   const data = await file('data/' + row.slug + '.json', signal);
   const fx = JSON.parse(strFromU8(data));
   const animal = wildlifeFor(row);
-  const rig = animal ? wildlifeRig(animal, fx) : dioramaRig(row, fx);
+  const tree = treeFor(row);
+  const rig = tree ? treeRig(tree, fx) : animal ? wildlifeRig(animal, fx) : dioramaRig(row, fx);
   const { files } = rig;
   const assets = new Map(
     await Promise.all(files.map(async (path) => [path, await file('assets/' + path, signal)])),
   );
   signal.throwIfAborted();
   return {
-    filename: 'tavlei-' + (animal?.name ?? row.variant.replaceAll('_', '-')) + '.glb',
+    filename: 'tavlei-' + (tree?.name ?? animal?.name ?? row.variant.replaceAll('_', '-')) + '.glb',
     mime: 'model/gltf-binary',
-    bytes: animal ? makeWildlife(animal, rig, assets) : makeDiorama(row, fx, assets),
+    bytes: tree ? makeTree(tree, rig, assets) : animal ? makeWildlife(animal, rig, assets) : makeDiorama(row, fx, assets),
   };
 }
 

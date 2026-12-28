@@ -19,6 +19,8 @@
 
 [Browse GLB models](https://tavlei.github.io/tavlei-fx/preview/?set=Models) · [Collect a relic](https://tavlei.github.io/tavlei-fx/preview/?set=Treasury) · [Try a shield](https://tavlei.github.io/tavlei-fx/preview/?set=Bastions) · [Summon a companion](https://tavlei.github.io/tavlei-fx/preview/?set=Familiars) · [Ride a tram](https://tavlei.github.io/tavlei-fx/preview/?set=Crossings&fx=environment_loop%2Fhill_tram%2Frealistic) · [Cast a spell](https://tavlei.github.io/tavlei-fx/preview/?set=Invocations) · [Browse in Russian](https://tavlei.github.io/tavlei-fx/preview/?lang=ru)
 
+[Cut down a tree](https://tavlei.github.io/tavlei-fx/preview/?set=Woodcut&fx=death%2Fapple_fall%2Ftoon) or [download Woodcut](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Woodcut.zip). Four animated GLBs include separate timings for the cut, the first branch touching down and the crown landing.
+
 [Draw a trail of footprints](https://tavlei.github.io/tavlei-fx/guides/footfalls/) on four surfaces. The [Footfalls archive](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Footfalls.zip) includes the review effects and an offline player.
 
 [Startle a flock of swallows](https://tavlei.github.io/tavlei-fx/preview/?set=Wildflight&fx=spawn%2Fswallow_flush%2Ftoon) or [download Wildflight](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Wildflight.zip). Each animated GLB offers a group takeoff and a looping wingbeat for a single animal. The browser player adds ripples, feathers and pollen.

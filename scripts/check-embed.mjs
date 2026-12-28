@@ -194,6 +194,10 @@ try {
       'movement/mud_print/toon',
       'movement/fox_print/toon',
       'movement/hoof_print/toon',
+      'death/apple_fall/toon',
+      'death/spruce_fall/toon',
+      'death/birch_fall/toon',
+      'death/cherry_fall/toon',
     ]) {
       const row = entries.find((r) => r.slug === slug);
       if (!row) continue;

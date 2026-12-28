@@ -308,7 +308,7 @@ try {
   console.log('Offline four-layer ZIP passed', Object.keys(bytes).length, 'files');
   if (validReview && !live) {
     const index = JSON.parse(readFileSync(join(dist, 'preview/index.json'), 'utf8'));
-    for (const item of index.filter(row => ['Wildflight', 'Footfalls'].includes(row.collection))) {
+    for (const item of index.filter(row => ['Wildflight', 'Footfalls', 'Woodcut'].includes(row.collection))) {
       await p.goto(root + 'preview/?fx=' + encodeURIComponent(item.slug));
       await p.locator('#play').waitFor();
       await p.locator('#mixer').click();
@@ -321,7 +321,8 @@ try {
       const { fx } = exported.layers[0];
       assert.equal(fx.id + '/' + fx.style, item.slug);
       const paths = [...assetsFor(fx)];
-      assert.equal(paths.filter(file => file.endsWith('.mesh.json')).length, item.collection === 'Wildflight' ? 5 : 2);
+      const counts = { Wildflight: 5, Footfalls: 2, Woodcut: item.variant === 'apple_fall' ? 4 : 3 };
+      assert.equal(paths.filter(file => file.endsWith('.mesh.json')).length, counts[item.collection]);
       for (const file of paths) {
         const path = 'tavlei-mix/public/assets/' + file;
         assert.ok(pack[path]?.length && pack[path + '.provenance.json']?.length);

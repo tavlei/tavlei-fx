@@ -4,6 +4,7 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
+import { treeFor } from './woodcut.mjs';
 import { wildlifeFor } from './wildlife.mjs';
 import { hasModel, pairFor } from './landmarks.mjs';
 import { prepareDiorama, prepareDownload, saveDownload } from './download.js';
@@ -98,7 +99,11 @@ function fit() {
 function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
-  if (active?.collection === 'Footfalls' && !el('setting').value) {
+  if (active && treeFor(active) && !el('setting').value) {
+    const { from } = placementFor(fx, rig);
+    controls.target.set(from[0] + 0.35, from[1] + 0.78, from[2]);
+    camera.position.set(-0.58, 1.29, 3.56).add(controls.target);
+  } else if (active?.collection === 'Footfalls' && !el('setting').value) {
     const { to } = placementFor(fx, rig);
     controls.target.set(to[0] - 0.06, to[1] + 0.08, to[2]);
     camera.position.set(-0.35, 1.86, 0.83).add(controls.target);
@@ -188,7 +193,9 @@ function select(row, element) {
   fx = null;
   active = row;
   el('model').hidden = !hasModel(row);
-  el('model').title = wildlifeFor(row)
+  el('model').title = treeFor(row)
+    ? 'Play Fell once. The tree starts upright and lands along its local +X axis.'
+    : wildlifeFor(row)
     ? 'Takeoff plays the group. Fly loops one animal. Download ZIP includes the particles.'
     : 'Animated meshes and textures. For particle layers, use Download ZIP.';
   el('model').disabled = false;
@@ -385,6 +392,10 @@ el('model').onclick = async () => {
     const payload = await prepareDiorama(active, signal);
     if (signal.aborted) return;
     saveDownload(payload);
+    if (treeFor(active)) {
+      status.textContent = 'Play Fell once. Cut, brush and landing times are stored in the clip. Use Download ZIP for particles.';
+      return;
+    }
     if (wildlifeFor(active)) {
       status.textContent = 'Play Takeoff once for the group or loop Fly for one animal. Download ZIP includes the particles.';
       return;
@@ -525,6 +536,7 @@ async function start() {
   const highlights = [
     'cloud_keep',
     'lantern_mouse',
+    'apple_fall',
     'solar_scar',
     'copper_drake',
     'hill_tram',
@@ -570,7 +582,7 @@ async function start() {
       controls.minDistance = 2;
       controls.maxDistance = 15;
       pose = bindHarbor(scene, controls, el, () => {
-        if (active?.collection === 'Footfalls') resetCamera();
+        if (active?.collection === 'Footfalls' || (active && treeFor(active))) resetCamera();
         draw = true;
         if (active) editLink();
         if (active && !local) history.replaceState(null, '', shareUrl());
