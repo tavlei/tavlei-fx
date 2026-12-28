@@ -123,17 +123,24 @@ namespace Tavlei.Fx.Core
             restartProc = true;
         }
 
-        /// <summary>Local XYZ degrees at the start of this step. Hold boundary
-        /// angles outside the phase and sample proc on its independent clock.</summary>
-        public (double x, double y, double z) MeshRotation(int emitter)
+        /// <summary>Local mesh angles in FXIR XYZ degrees before applying the aim heading.</summary>
+        public (double x, double y, double z) MeshRotation(int emitter) =>
+            SampleTrack(emitter, Fx.Emitters[emitter].Rotation3dOverPhase);
+
+        /// <summary>Origin relative to the anchor in FXIR axes, before applying the aim heading.</summary>
+        public (double x, double y, double z) EmitterOffset(int emitter) =>
+            SampleTrack(emitter, Fx.Emitters[emitter].OffsetOverPhase);
+
+        // Sample at the start of this step. Hold boundary values outside the phase
+        // and use the independent proc clock when a compound effect is retriggered.
+        (double x, double y, double z) SampleTrack(int emitter, List<FxCurveKey>[] axes)
         {
-            var angles = Fx.Emitters[emitter].Rotation3dOverPhase;
             var p = emitterPhases[emitter];
-            if (angles == null || p == null) return (0, 0, 0);
+            if (axes == null || p == null) return (0, 0, 0);
             var len = p.End - p.Start;
             var elapsed = p.Name == "proc" ? (State.Proc ?? len) : State.T - p.Start;
             var t = len > 0 ? Math.Min(1.0, Math.Max(0.0, elapsed / len)) : 0;
-            return (Curves.Evaluate(angles[0], t), Curves.Evaluate(angles[1], t), Curves.Evaluate(angles[2], t));
+            return (Curves.Evaluate(axes[0], t), Curves.Evaluate(axes[1], t), Curves.Evaluate(axes[2], t));
         }
 
         /// <summary>The light's intensity now: its curve over its phase (0..1), 0 while the phase is not active.</summary>

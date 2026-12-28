@@ -396,6 +396,29 @@ describe('homing and targets', () => {
     expect(inst.object.getObjectByName('anchor:target')!.position.toArray()).toEqual([2, 1, 2]);
   });
 
+  it('keeps the launch point when both actors move during a homing shot', () => {
+    const scene = new THREE.Scene();
+    const from = new THREE.Object3D(), to = new THREE.Object3D();
+    from.position.set(-2, 1, 0);
+    to.position.set(2, 1, 0);
+    scene.add(from, to);
+    const fx = homing();
+    const inst = playFx(fx, { from, to });
+    scene.add(inst.object);
+    from.position.set(12, 4, -8);
+    to.position.set(4, 1, 2);
+    const travel = fx.phases.find((p) => p.name === 'travel')!;
+    const mid = (travel.start + travel.end) / 2;
+    run(inst, Math.floor(mid * 60));
+    if (mid > inst.time) inst.step(mid - inst.time);
+    inst.step(1 / 60);
+    expect(inst.object.getObjectByName('anchor:source')!.position.toArray()).toEqual([-2, 1, 0]);
+    const projectile = inst.object.getObjectByName('anchor:projectile')!;
+    expect(projectile.position.x).toBeCloseTo(1, 6);
+    expect(projectile.position.z).toBeCloseTo(1, 6);
+    inst.dispose();
+  });
+
   it('homing height lifts the projectile mid-flight like arc', () => {
     const fx = orb();
     fx.motion = { kind: 'homing', height: 1 };

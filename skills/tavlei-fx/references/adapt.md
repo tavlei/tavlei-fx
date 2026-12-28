@@ -8,7 +8,21 @@ For a cold projectile, try `projectile/orb:ice` with `style: "toon"`. A runtime 
 
 ## Time a follow-up burst
 
-For a visual sequence, chain `.onHit(({ position }) => …)` or `.OnHit(hit => …)` and start the burst at `position` or `hit.Position`. Straight and arc projectiles use the original aim point. Homing projectiles keep reading a moving target. Pass a live object or Transform to follow one. Check the burst’s own anticipation phase. For an authoritative collision use the game’s hit point, and avoid playing the same burst from both events. [Compare all three paths](https://tavlei.github.io/tavlei-fx/guides/projectile-impact/).
+For a visual sequence, chain `.onHit(({ position }) => …)` or `.OnHit(hit => …)` and start the burst at `position` or `hit.Position`. Straight and arc projectiles use the original aim point. Homing projectiles keep their launch position and keep reading a moving target. Pass a live object or Transform to follow one. Check the burst’s own anticipation phase. For an authoritative collision use the game’s hit point, and avoid playing the same burst from both events. [Compare all three paths](https://tavlei.github.io/tavlei-fx/guides/projectile-impact/).
+
+## Move an emitter in a source checkout
+
+In an authored `.fx.ts`, use `offsetOverPhase` for the emitter origin relative to its anchor. Given an `Emitter` named `roof`, this example lowers it from three units above the anchor, settles just below its resting height and comes back up to one unit.
+
+```ts
+roof.offsetOverPhase = [
+  [[0, 0]],
+  [[0, 3], [0.8, 0.94], [1, 1]],
+  [[0, 0]],
+];
+```
+
+Each axis is a curve of normalized phase time and distance in scene units. A single key holds its value. The emitter must have its own phase. Set `space: 'local'` for pieces that travel with the emitter. Set `space: 'world'` for dust left behind at each point. An aimed emitter turns the offset toward the target before spinning the mesh about its own pivot.
 
 ## Animate a mesh in a source checkout
 

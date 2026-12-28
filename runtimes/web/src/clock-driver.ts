@@ -44,7 +44,7 @@ export class ClockDriver {
     return Math.min(1, Math.max(0, (t - p.start) / (p.end - p.start)));
   }
 
-  /** Mesh poses hold their end angles for particles that outlive the phase. */
+  /** Emitter poses hold their final offset and angles when particles outlive the phase. */
   poseTime(name: PhaseName): number {
     const phase = this.fx.phases.find((p) => p.name === name);
     if (!phase || phase.end <= phase.start) return 0;

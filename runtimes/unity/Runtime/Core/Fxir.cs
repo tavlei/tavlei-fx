@@ -194,6 +194,7 @@ namespace Tavlei.Fx.Core
         public FxRange Rotation; // null when absent
         public FxRange[] Rotation3d; // null when absent; mesh mode only
         public List<FxCurveKey>[] Rotation3dOverPhase; // optional local mesh emitter angles, XYZ degrees
+        public List<FxCurveKey>[] OffsetOverPhase; // optional emitter origin in FXIR units relative to its anchor
         public double Rate;
         public List<FxirBurst> Bursts = new List<FxirBurst>();
         public FxirShape Shape;

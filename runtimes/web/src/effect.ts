@@ -148,7 +148,7 @@ class Instance implements FxInstance {
   /** One system per FXIR emitter, same order. */
   readonly systems: ParticleSystem[] = [];
   private entered: boolean[] = [];
-  private readonly oriented: number[] = [];
+  private readonly posed: number[] = [];
 
   constructor(
     private fx: Fxir,
@@ -196,11 +196,11 @@ class Instance implements FxInstance {
       this.lane.addSystem(sys);
       this.systems.push(sys);
       this.entered.push(false);
-      if (em.aim || em.rotation3dOverPhase) this.oriented.push(i);
+      if (em.aim || em.rotation3dOverPhase || em.offsetOverPhase) this.posed.push(i);
     });
     this.localDeaths = wireSubEmitters(fx, this.systems);
     this.fxLights = createLights(fx, this.anchors, ramp);
-    this.aim();
+    this.placeEmitters();
     this.batch.patch();
   }
 
@@ -252,7 +252,7 @@ class Instance implements FxInstance {
     });
     updateLights(this.fxLights, () => null);
     this.placeAnchors(this.clock.t);
-    this.aim();
+    this.placeEmitters();
   }
 
   dispose(): void {
@@ -275,19 +275,20 @@ class Instance implements FxInstance {
     for (const a of ANCHORS) this.anchors[a].position.fromArray(anchorPosition(this.fx, a, from, to, t));
   }
 
-  /** `aim`: yaw the emitter so its local +X points along (to − from) in the ground plane. */
-  private aim(): void {
-    if (!this.oriented.length) return;
+  /** Apply the offset and spin in the frame where +X points along the optional aim heading. */
+  private placeEmitters(): void {
+    if (!this.posed.length) return;
     const from = this.from.read();
     const to = this.to.read();
     const dx = to[0] - from[0];
     const dz = to[2] - from[2];
     const horizontalSq = dx * dx + dz * dz;
     const yaw = horizontalSq >= 1e-18 ? Math.atan2(-dz, dx) : 0;
-    for (const i of this.oriented) {
+    for (const i of this.posed) {
       const em = this.fx.emitters[i]!;
       const angles = em.rotation3dOverPhase;
-      if (!angles) {
+      const offset = em.offsetOverPhase;
+      if (!angles && !offset) {
         // Legacy aim holds the last bearing below a microunit.
         if (horizontalSq >= 1e-12) this.systems[i]!.emitter.rotation.y = yaw;
         continue;
@@ -296,16 +297,24 @@ class Instance implements FxInstance {
       // frame deltas would make a reset or a slow frame change the result.
       const u = this.clock.poseTime(em.phase!);
       const emitter = this.systems[i]!.emitter;
-      emitter.rotation.set(
-        evalCurve(angles[0], u) * DEG, evalCurve(angles[1], u) * DEG, evalCurve(angles[2], u) * DEG, 'XYZ',
-      );
+      if (offset) {
+        emitter.position.set(evalCurve(offset[0], u), evalCurve(offset[1], u), evalCurve(offset[2], u));
+        if (em.aim) emitter.position.applyAxisAngle(UP, yaw);
+      }
+      if (angles) {
+        emitter.rotation.set(
+          evalCurve(angles[0], u) * DEG, evalCurve(angles[1], u) * DEG, evalCurve(angles[2], u) * DEG, 'XYZ',
+        );
+      } else {
+        emitter.rotation.set(0, 0, 0);
+      }
       if (em.aim) emitter.rotateOnWorldAxis(UP, yaw);
     }
   }
 
   step(dt: number): FxEvent[] {
     this.placeAnchors(this.clock.t);
-    this.aim();
+    this.placeEmitters();
     this.object.updateMatrixWorld(true);
     this.localDeaths?.update();
     this.fx.emitters.forEach((em, i) => {

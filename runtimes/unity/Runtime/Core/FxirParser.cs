@@ -424,27 +424,42 @@ namespace Tavlei.Fx.Core
                 var track = path + ".rotation3dOverPhase";
                 if (em.Render.Mode != "mesh" || em.Space != "local" || em.Sub || em.Phase == null)
                     throw new FxirException(track, "expected a local mesh emitter with its own phase");
-                var axes = ArrTok(e["rotation3dOverPhase"], track);
-                if (axes.Count != 3) throw new FxirException(track, "expected three angle curves [x, y, z]");
-                em.Rotation3dOverPhase = new List<FxCurveKey>[3];
-                for (var i = 0; i < 3; i++)
-                {
-                    var axis = track + "[" + i + "]";
-                    var curve = ParseCurve(axes[i], axis);
-                    if (curve.Count == 0) throw new FxirException(axis, "expected one or more angle keys");
-                    var previous = 0.0;
-                    foreach (var key in curve)
-                    {
-                        if (key.T < previous || key.T > 1)
-                            throw new FxirException(axis, "expected ascending times in [0, 1]");
-                        previous = key.T;
-                    }
-                    em.Rotation3dOverPhase[i] = curve;
-                }
+                em.Rotation3dOverPhase = ParsePhaseTrack(e["rotation3dOverPhase"], track);
+            }
+            if (e["offsetOverPhase"] != null)
+            {
+                var track = path + ".offsetOverPhase";
+                if (em.Sub || em.Phase == null)
+                    throw new FxirException(track, "expected an emitter with its own phase");
+                em.OffsetOverPhase = ParsePhaseTrack(e["offsetOverPhase"], track);
             }
             if (r["cull"] != null && em.Render.Mode != "mesh")
                 throw new FxirException(rp + ".cull", "render.cull works only with render.mode \"mesh\"; remove it from sprite emitters");
             return em;
+        }
+
+        private static List<FxCurveKey>[] ParsePhaseTrack(JToken token, string path)
+        {
+            var axes = ArrTok(token, path);
+            if (axes.Count != 3) throw new FxirException(path, "expected three curves [x, y, z]");
+            var result = new List<FxCurveKey>[3];
+            for (var i = 0; i < result.Length; i++)
+            {
+                var axis = path + "[" + i + "]";
+                var curve = ParseCurve(axes[i], axis);
+                if (curve.Count == 0) throw new FxirException(axis, "expected one or more keys");
+                var previous = 0.0;
+                foreach (var key in curve)
+                {
+                    if (double.IsNaN(key.Value) || double.IsInfinity(key.Value))
+                        throw new FxirException(axis, "expected finite track values");
+                    if (double.IsNaN(key.T) || key.T < previous || key.T > 1)
+                        throw new FxirException(axis, "expected ascending times in [0, 1]");
+                    previous = key.T;
+                }
+                result[i] = curve;
+            }
+            return result;
         }
 
         private static FxGradient ParseGradient(JToken tok, string path)
