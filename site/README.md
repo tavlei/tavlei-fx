@@ -35,7 +35,9 @@ npm run catalog:pages
 npm run test:catalog:pages
 ```
 
-The first build renders twelve WebGL frames per style and chooses a still. Later runs reuse unchanged images in `out/catalog-posters/`. The result in `out/catalog/` targets the path `/tavlei-fx/catalog/`. To preview it locally on a fixed port, run the following from the repository root.
+The first build renders twelve WebGL frames per style and element, then chooses a still for each pair. The directory, detail page and embedded player use the selected palette even when motion is reduced or WebGL is unavailable. The default still keeps its existing path, such as [orb in fire](https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/orb/toon.png). For other supported elements, append the element before the extension, such as [orb in ice](https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/orb/toon.ice.png).
+
+Later runs reuse unchanged images in `out/catalog-posters/`. The result in `out/catalog/` targets the path `/tavlei-fx/catalog/`. To preview it locally on a fixed port, run the following from the repository root.
 
 ```sh
 mkdir -p out/serve/tavlei-fx

@@ -137,10 +137,10 @@ aliases:
     element: fire
     unverified: true
   - terms:
-      en: [wings of fire, fire wings, flaming wings]
-      ru: [огненные крылья, крылья огня, крылья из огня]
-      zh: [火焰翅膀, 火翼]
-      ja: [炎の翼, 火の翼]
+      en: [wings of fire, fire wings, flaming wings, burning wings]
+      ru: [огненные крылья, крылья огня, крылья из огня, горящие крылья]
+      zh: [火焰翅膀, 火翼, 燃烧的翅膀]
+      ja: [炎の翼, 火の翼, 燃える翼]
     variant: aura/wings
     element: fire
     unverified: true
@@ -232,5 +232,167 @@ aliases:
       zh: [冰墙]
       ja: [氷の壁]
     variant: line_wave/wall
+    element: ice
+    unverified: true
+  - terms:
+      en: [ball of fire]
+      ru: [шар огня, шарик огня]
+    role: projectile
+    variant: projectile/orb
+    element: fire
+    unverified: true
+  - terms:
+      en: [muzzle flash, gun flash, flash at the gun barrel, gun barrel flash]
+      ru: [вспышка выстрела, вспышка из дула, дульная вспышка]
+      zh: [枪口火焰, 枪口闪光]
+      ja: [マズルフラッシュ, 銃口の閃光]
+    role: muzzle
+    variant: muzzle/gun
+    element: physical
+    unverified: true
+  - terms:
+      en: [rifle muzzle flash, rifle flash]
+      ru: [вспышка выстрела из винтовки, вспышка винтовки]
+      zh: [步枪枪口火焰, 步枪枪口闪光]
+      ja: [ライフルの発射炎]
+    role: muzzle
+    variant: muzzle/rifle
+    element: physical
+    unverified: true
+  - terms:
+      en: [lightning from the sky, lightning from above, bolt from the sky, bolt of lightning from the sky]
+      ru: [удар молнии, молния с неба, молния сверху]
+      zh: [闪电从天而降, 天降雷电]
+      ja: [落雷攻撃, 空からの雷]
+    role: sky_strike
+    variant: sky_strike/lightning_strike
+    element: lightning
+    unverified: true
+  - terms:
+      en: [chain lightning, bolt of chain lightning, chain lightning bolt]
+      ru: [цепная молния]
+      zh: [连锁闪电]
+      ja: [チェーンライトニング, 連鎖する雷]
+    role: chain
+    variant: chain/lightning
+    element: lightning
+    unverified: true
+  - terms:
+      en: [freeze the enemy, freeze the target]
+      ru: [заморозь, заморозить, замораживание, сковать льдом, сковываем врага льдом]
+      zh: [冻结敌人, 冰冻敌人, 冻结目标]
+      ja: [敵を凍らせる, 氷漬け]
+    role: status
+    variant: status/freeze
+    element: ice
+    unverified: true
+  - terms:
+      en: [snowstorm, snow storm, falling snow, snowflakes]
+      ru: [снежная буря, метель, вьюга, снежинки]
+      zh: [暴风雪]
+      ja: [吹雪]
+    role: weather
+    variant: weather/snow
+    element: ice
+    unverified: true
+  - terms:
+      en: [dive into water, dives into water, diving splash, water entry]
+      ru: [падение в воду, прыжок в воду, нырок]
+      zh: [跳进水里, 入水飞溅]
+      ja: [水に飛び込む, 飛び込みの水しぶき]
+    role: splash
+    variant: splash/dive
+    element: water
+    unverified: true
+  - terms:
+      en: [splash of water, water splash]
+      ru: [всплеск воды, брызги воды, водяные брызги]
+      zh: [水花飞溅]
+      ja: [水しぶき]
+    role: splash
+    variant: splash/splash
+    element: water
+    unverified: true
+  - terms:
+      en: [sword trail, blade trail, weapon ribbon]
+      ru: [след за мечом, шлейф меча, след клинка]
+      zh: [剑拖尾, 刀光拖尾]
+      ja: [剣の軌跡, 剣の残像]
+    role: weapon_trail
+    variant: weapon_trail/ribbon
+    unverified: true
+  - terms:
+      en: [stone debris, stone chips, rock impact]
+      ru: [осколки камня, попадание по камню, каменная крошка]
+      zh: [碎石飞溅]
+      ja: [石の破片]
+    role: impact_surface
+    variant: impact_surface/stone
+    element: physical
+    unverified: true
+  - terms:
+      en: [shower of sparks, hit sparks, impact sparks]
+      ru: [искры от удара, сноп искр]
+      zh: [火星四溅]
+      ja: [火花が散る]
+    role: impact
+    variant: impact/spark
+    element: physical
+    unverified: true
+  - terms:
+      en: [blood hit, blood splatter, blood spray]
+      ru: [брызги крови, кровавые брызги]
+      zh: [血液飞溅, 鲜血飞溅]
+      ja: [血しぶき, 血飛沫]
+    role: splash
+    variant: splash/splatter
+    element: blood
+    unverified: true
+  - terms:
+      en: [magic shield, magic bubble]
+      ru: [магический щит, магический купол]
+      zh: [魔法护盾, 魔法盾]
+      ja: [魔法の盾, 魔法のバリア]
+    role: shield
+    variant: shield/bubble
+    element: arcane
+    unverified: true
+  - terms:
+      en: [healing aura, healing ring]
+      ru: [аура лечения, лечащая аура, кольцо исцеления]
+      zh: [治疗光环]
+      ja: [回復のオーラ, 回復の輪]
+    role: heal
+    variant: heal/ring
+    unverified: true
+  - terms:
+      ru: [священный, священная, святое]
+    element: holy
+    unverified: true
+  - terms:
+      en: [pistol muzzle flash, pistol shot, pistol flash]
+      ru: [выстрел из пистолета, пистолетная вспышка]
+      zh: [手枪枪口火焰, 手枪枪口闪光]
+      ja: [ピストルの発射炎]
+    role: muzzle
+    variant: muzzle/pistol
+    element: physical
+    unverified: true
+  - terms:
+      en: [blizzard spell, cast blizzard]
+      ru: [заклинание метели, ледяная буря по области]
+      zh: [暴风雪术]
+      ja: [吹雪の魔法]
+    role: aoe
+    variant: aoe/blizzard
+    element: ice
+    unverified: true
+  - terms:
+      en: [ice trail on the ground, icy path, ice path]
+      ru: [ледяная дорожка, ледяная тропа]
+      zh: [冰霜路径, 冰霜小径]
+      ja: [氷の道]
+    role: line_wave
+    variant: line_wave/frost_path
     element: ice
     unverified: true

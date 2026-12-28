@@ -8,6 +8,8 @@ const phrase = by('phrase');
 const matches = by('matches');
 const stage = by('viewport');
 const shell = by('preview');
+const variant = by('variant');
+const share = by('take-link');
 const engineButtons = [...document.querySelectorAll('[data-engine]')];
 const samples = [...document.querySelectorAll('[data-phrase]')];
 const initial = new URLSearchParams(location.search);
@@ -20,6 +22,7 @@ let active,
 const name = (s) => s.replaceAll('_', ' ').replace(/^./, (s) => s.toUpperCase());
 const clearNotice = () => {
   revision++;
+  share.classList.remove('copied');
   by('manual-copy').hidden = true;
   by('copy-state').textContent = '';
 };
@@ -43,18 +46,40 @@ function recipe() {
     b.setAttribute('aria-pressed', String(engine === b.dataset.engine));
   }
 }
-function address() {
-  if (!active) return;
-  const url = new URL(location.href);
+function selectionUrl() {
   const { row, element } = active;
-  url.searchParams.delete('show');
-  url.hash = '';
+  const url = new URL('./', location.href);
   url.searchParams.set('fx', row.id + ':' + element);
   url.searchParams.set('style', row.style);
   if (engine === 'unity') url.searchParams.set('engine', 'unity');
-  else url.searchParams.delete('engine');
-  history.replaceState(null, '', url);
+  return url;
 }
+function address() {
+  history.replaceState(null, '', selectionUrl());
+}
+
+function showVariants(row, element) {
+  // Offer only the pairs suggested by the shipped catalog. An explicit
+  // direct link can also select a definition's neutral fallback.
+  const key = row.style + ':' + element;
+  const choices = new Set(data.cells.filter((c) => c.id === row.id).map((c) => c.style + ':' + c.element));
+  choices.add(key);
+  const options = [...choices]
+    .sort()
+    .map((choice) => new Option(choice.split(':').map(name).join(' · '), choice, false, choice === key));
+  variant.replaceChildren(...options);
+  variant.hidden = options.length < 2;
+  by('style-name').hidden = !variant.hidden;
+}
+variant.onchange = () => {
+  const [style, element] = variant.value.split(':');
+  const { id } = active.row;
+  phrase.value = id + ':' + element;
+  for (const b of samples) b.setAttribute('aria-pressed', 'false');
+  matches.replaceChildren();
+  by('result-message').hidden = true;
+  apply(variants.get(id + '/' + style), element);
+};
 function apply(row, element, update = true) {
   if (!row || !row.elements.includes(element)) return;
   active = { row, element };
@@ -63,6 +88,8 @@ function apply(row, element, update = true) {
   by('selection').textContent = name(row.id.split('/')[1]);
   by('selected-id').textContent = row.id + ':' + element;
   by('style-name').textContent = name(row.style);
+  showVariants(row, element);
+  share.hidden = false;
   if (current !== String(args)) {
     current = String(args);
     // Replace the frame rather than navigating it. Previous searches
@@ -133,22 +160,29 @@ for (const button of engineButtons)
     address();
   };
 for (const [source, button] of [
+  ['link', 'take-link'],
   ['call', 'take-code'],
   ['instructions', 'take-task'],
   ['install', 'take-install'],
 ]) {
   by(button).onclick = async () => {
-    const content = by(source).textContent;
+    const content = source === 'link' ? selectionUrl().href : by(source).textContent;
     clearNotice();
     const token = revision;
     const note = source === 'install' ? by('installed') : by('copy-state');
     try {
       await navigator.clipboard.writeText(content);
       if (token !== revision) return;
-      note.textContent =
-        source === 'instructions' ? 'Task copied' : source === 'call' ? 'Code copied' : 'Command copied';
+      note.textContent = {
+        link: 'Link copied',
+        instructions: 'Task copied',
+        call: 'Code copied',
+        install: 'Command copied',
+      }[source];
+      if (source === 'link') share.classList.add('copied');
       setTimeout(() => {
         if (note === by('installed') || token === revision) note.textContent = '';
+        if (token === revision) share.classList.remove('copied');
       }, 2200);
     } catch {
       if (token !== revision) return;

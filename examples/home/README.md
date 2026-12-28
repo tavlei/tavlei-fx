@@ -15,6 +15,8 @@ The check opens a local build under a URL prefix and verifies motion preferences
 
 Serve `out/arena-pages/` as the root with `out/embed/` at `/embed/` and `out/catalog/` at `/catalog/`. Copy `out/catalog/llms.txt` to the root for agent discovery. Keep the JSON index, schemas and individual responses under `catalog/`. Copy the built `out/guides/projectile-impact/` into `guides/projectile-impact/`. Keep the separately published draft gallery and React demo in place. Use `PREVIEWS=/path/to/preview node scripts/check-home.mjs` to test the gallery thumbnails against a real build. The default test substitutes the local mark for those six external images. For layout screenshots set `VISUAL=1`.
 
+The selector in the preview lists the available style and element pairs for that effect. Changing one updates the player, both code examples and the agent task. **Copy effect link** preserves the effect, style, element and engine. Search text, incoming campaign parameters and fragments stay out of the copied URL.
+
 ## Media
 
 The silent clips and stills come from the same arena as the playable scenes. To update the media, build the offline arena first. The recorder uses Playwright Chromium and FFmpeg with libx264 and libwebp.

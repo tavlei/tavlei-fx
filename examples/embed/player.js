@@ -1,3 +1,4 @@
+import { stillName } from '../../scripts/still-name.mjs';
 import { publicText } from '../../site/public/labels.mjs';
 import { parseSelection } from './links.mjs';
 
@@ -127,7 +128,10 @@ if (chosen) {
   still.onload = () => {
     if (!failed) status.textContent = '';
   };
-  still.src = chosen.directory + 'thumbs/' + chosen.slug + '.png';
+  const hasAlternate = !chosen.review && chosen.palette &&
+    __TAVLEI_ALTERNATE_STILLS__.includes(chosen.slug + ':' + chosen.palette);
+  const stem = hasAlternate ? stillName(chosen.slug, null, chosen.palette) : chosen.slug;
+  still.src = chosen.directory + 'thumbs/' + stem + '.png';
   showPoster();
   play.hidden = false;
   play.onclick = () => {

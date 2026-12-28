@@ -3,6 +3,7 @@ import { copyFileSync, readFileSync, mkdirSync, globSync, existsSync } from 'nod
 import { dirname, join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { buildSync } from 'esbuild';
+import { stillName } from '../../scripts/still-name.mjs';
 import { framing } from './framing.mjs';
 import { writeProjectKit } from '../../scripts/study-kit.ts';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
@@ -34,9 +35,16 @@ for (const path of paths) {
     slug = fx.id + '/' + fx.style;
   if (!/^[a-z0-9_]+\/[a-z0-9_]+\/[a-z0-9_]+$/.test(slug) || registry.has(slug))
     throw Error('Unexpected definition ' + slug);
-  const still = read(join(cache, slug + '.json'));
-  if (still.slug !== slug || still.element !== fx.defaultElement || !still.pixels)
-    throw Error('Rerun the poster build for ' + slug);
+  const crops = {}, frames = {};
+  for (const element of Object.keys(fx.elements)) {
+    const stem = stillName(slug, fx.defaultElement, element);
+    const still = read(join(cache, stem + '.json'));
+    if (still.slug !== slug || still.element !== element || !still.pixels ||
+        !Number.isInteger(still.index) || still.index < 0 || still.index >= rig.frames)
+      throw Error('Rerun the poster build for ' + stem);
+    crops[element] = framing(join(cache, stem + '.png'), rig.background);
+    frames[element] = (fx.duration * (still.index + 0.5)) / rig.frames;
+  }
   const files = assetsFor(fx);
   for (const file of files) assets.add(file);
   const url = project + '/blob/' + revision + '/' + path.split('\\').join('/');
@@ -59,8 +67,9 @@ for (const path of paths) {
     count: fx.emitters.length,
     phases: fx.phases.map((p) => p.name),
     files,
-    crop: framing(join(cache, slug + '.png'), rig.background),
-    frame: (fx.duration * (still.index + 0.5)) / rig.frames,
+    crop: crops[fx.defaultElement],
+    frame: frames[fx.defaultElement],
+    crops, frames,
     single: isSingleAnchor(fx),
     ...pos,
     fov: rig.fovDegrees,
@@ -89,7 +98,11 @@ function copy(src, relative) {
 }
 for (const [slug, path] of inputs) {
   copy(path, 'data/' + slug + '.json');
-  copy(join(cache, slug + '.png'), 'thumbs/' + slug + '.png');
+  const row = registry.get(slug);
+  for (const element of row.elements) {
+    const stem = stillName(slug, row.element, element);
+    copy(join(cache, stem + '.png'), 'thumbs/' + stem + '.png');
+  }
 }
 for (const file of assets)
   for (const suffix of ['', '.provenance.json']) copy(file + suffix, 'assets/' + file + suffix);

@@ -123,7 +123,10 @@ async function check({
   if (stage) assert.equal(new URL(await open.getAttribute('href'), root).searchParams.get('stage'), stage);
   const poster = element.locator('img');
   await poster.waitFor();
-  assert.equal(await poster.evaluate((i) => i.complete && i.naturalWidth > 0), true);
+  await poster.evaluate((i) => i.decode());
+  assert.ok(await poster.evaluate((i) => i.naturalWidth > 0));
+  if (slug === 'projectile/orb/toon' && palette === 'ice')
+    assert.match(await poster.getAttribute('src'), /catalog\/thumbs\/projectile\/orb\/toon\.ice\.png$/);
   assert.ok(
     !requests.some((file) => file.endsWith('scene.js') || file.includes('data/')),
     'Motion reduction should start with a still',

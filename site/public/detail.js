@@ -1,3 +1,4 @@
+import { stillName } from '../../scripts/still-name.mjs';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { playFx } from '../../runtimes/web/src/effect';
@@ -149,7 +150,7 @@ async function select(next, selected) {
       return a;
     }),
   );
-  el('poster').src = 'thumbs/' + row.slug + '.png';
+  el('poster').src = 'thumbs/' + stillName(row.slug, row.element, element) + '.png';
   el('zip').disabled = false;
   el('help').textContent = t.starter;
   el('hit').hidden = row.lifecycle !== 'compound';
@@ -182,7 +183,7 @@ async function select(next, selected) {
     resize();
     ready = true;
     time = stepIndex = 0;
-    advance(reduced.matches ? row.frame : 0.02);
+    advance(reduced.matches ? (row.frames?.[element] ?? row.frame) : 0.02);
     playing(!reduced.matches);
   } catch (e) {
     if (signal.aborted) return;
