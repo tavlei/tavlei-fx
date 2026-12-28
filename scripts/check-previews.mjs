@@ -64,6 +64,13 @@ try {
     assert.equal(await page.locator('#source').getAttribute('href'), row.source);
     assert.equal(await page.locator('#gif').getAttribute('href'), 'motion/' + row.slug + '.gif');
     const mix = new URL(await page.locator('#mixer').getAttribute('href'));
+    const trail = page.locator('#footfalls');
+    assert.equal(await trail.isVisible(), row.collection === 'Footfalls');
+    if (row.collection === 'Footfalls') {
+      const url = new URL(await trail.getAttribute('href'));
+      assert.equal(url.pathname, '/tavlei-fx/guides/footfalls/');
+      assert.equal(url.searchParams.get('ground'), row.variant.replace(/_print$/, ''));
+    }
     assert.equal(mix.pathname, '/tavlei-fx/mix/');
     assert.equal(mix.searchParams.get('fx'), [row.slug, row.element, 0, 0, 0, 0].join(','));
     assert.equal(

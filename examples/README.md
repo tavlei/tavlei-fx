@@ -19,6 +19,8 @@
 
 [Browse GLB models](https://tavlei.github.io/tavlei-fx/preview/?set=Models) · [Collect a relic](https://tavlei.github.io/tavlei-fx/preview/?set=Treasury) · [Try a shield](https://tavlei.github.io/tavlei-fx/preview/?set=Bastions) · [Summon a companion](https://tavlei.github.io/tavlei-fx/preview/?set=Familiars) · [Ride a tram](https://tavlei.github.io/tavlei-fx/preview/?set=Crossings&fx=environment_loop%2Fhill_tram%2Frealistic) · [Cast a spell](https://tavlei.github.io/tavlei-fx/preview/?set=Invocations) · [Browse in Russian](https://tavlei.github.io/tavlei-fx/preview/?lang=ru)
 
+[Draw a trail of footprints](https://tavlei.github.io/tavlei-fx/guides/footfalls/) on four surfaces. The [Footfalls archive](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Footfalls.zip) includes the review effects and an offline player.
+
 [Startle a flock of swallows](https://tavlei.github.io/tavlei-fx/preview/?set=Wildflight&fx=spawn%2Fswallow_flush%2Ftoon) or [download Wildflight](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Wildflight.zip). Each animated GLB offers a group takeoff and a looping wingbeat for a single animal. The browser player adds ripples, feathers and pollen.
 
 [Build a windmill](https://tavlei.github.io/tavlei-fx/preview/?set=Landmarks&fx=spawn%2Fraise_windmill%2Ftoon) or [break through the gate](https://tavlei.github.io/tavlei-fx/preview/?set=Landmarks&fx=explosion%2Fgatehouse_breach%2Ftoon). [Compare two ways to break the moving model](https://tavlei.github.io/tavlei-fx/guides/model-break/?model=windmill&at=1.50&frame=hit) in three.js. [Download Landmarks](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Landmarks.zip) for four GLBs with Build, Idle and Break clips, plus eight playable particle effects.

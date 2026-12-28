@@ -7,6 +7,7 @@ import { buildSync } from 'esbuild';
 import { wildlife, wildlifeRig, makeWildlife } from '../examples/previews/wildlife.mjs';
 import { landmarks, landmarkRig, makeLandmark } from '../examples/previews/landmarks.mjs';
 import { assetMime, assetsFor } from './fx-assets.mjs';
+import { hasWalk, buildWalk } from './build-footfalls.mjs';
 
 const source = process.argv[2] ?? 'out/preview',
   name = 'Tavlei-FX-Studies',
@@ -90,6 +91,8 @@ for (const row of rows) {
   }
   for (const file of ['thumbs/' + s + '.png', 'motion/' + s + '.gif']) include(file, read(file), true);
 }
+const trail = hasWalk(used);
+if (trail) buildWalk(include, true);
 let buildings = 0;
 for (const pair of landmarks) {
   if (!used.has(pair.build) && !used.has(pair.break)) continue;
@@ -150,6 +153,7 @@ include(
     'Download ZIP saves one project locally. Extract it and double-click Play.html,',
     'or read the included project README to edit the three.js example.',
     '',
+    ...(trail ? ['Open Walk.html to draw tracks in 3D. Trail/Source includes the two integration examples.', ''] : []),
     ...(buildings
       ? [
           'Models/ contains ' + buildings + ' buildings with Build, Idle and Break animations.',

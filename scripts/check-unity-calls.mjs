@@ -2,7 +2,7 @@
 // Requires .NET 10 and the managed Unity 6 assemblies. This checks signatures,
 // not rendering. Usage: node --import tsx scripts/check-unity-calls.mjs <dir>
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadCore, showEffect } from '../tools/cli/src/core.ts';
 import { shots, snippet } from '../examples/impact/story.mjs';
@@ -51,6 +51,7 @@ for (const [i, look] of looks.entries()) {
   const source = wings(look, 'unity').replace(/^using [^;]+;\s*/gm, '');
   methods.push(source.replace('class FlightWings', 'class FlightWings' + i));
 }
+methods.push(readFileSync('examples/footfalls/FootContact.cs', 'utf8').replace(/^using [^;]+;\s*/gm, ''));
 mkdirSync('out', { recursive: true });
 const tmp = mkdtempSync(resolve('out', 'unity-api-'));
 try {

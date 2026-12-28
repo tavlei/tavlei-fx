@@ -12,6 +12,12 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
 
+## Footfalls
+
+[Draw a trail](https://tavlei.github.io/tavlei-fx/guides/footfalls/) with a boot, paw or horseshoe. Compare powder, clay, moss and gravel. Place each print at a fixed contact point. Aim from behind the foot towards that point to align the toe with the direction of travel.
+
+[Inspect one print](https://tavlei.github.io/tavlei-fx/preview/?set=Footfalls&fx=movement%2Fsnow_print%2Ftoon) or [download all four](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Footfalls.zip) for offline playback.
+
 ## Animated models
 
 [Walk the town](https://tavlei.github.io/tavlei-fx/town/) or download [96 animated GLBs](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-96-Dioramas.zip). Choose [GLB models](https://tavlei.github.io/tavlei-fx/preview/?set=Models) from the set menu for all downloadable 3D models. **Download GLB** is available for the Guilds, Wonders, Outpost, Crossings and Highlands sets. The town map and 96-model ZIP include the original four districts. Each file contains a base, a moving mesh and one looping animation. Smoke, lights and other particle layers are part of **Download ZIP**. [Model details](../town).

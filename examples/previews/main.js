@@ -98,8 +98,14 @@ function fit() {
 function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
-  camera.position.set(...position);
-  controls.target.set(...lookAt);
+  if (active?.collection === 'Footfalls' && !el('setting').value) {
+    const { to } = placementFor(fx, rig);
+    controls.target.set(to[0] - 0.06, to[1] + 0.08, to[2]);
+    camera.position.set(-0.35, 1.86, 0.83).add(controls.target);
+  } else {
+    camera.position.set(...position);
+    controls.target.set(...lookAt);
+  }
   controls.update();
   draw = true;
 }
@@ -192,6 +198,13 @@ function select(row, element) {
   el('name').textContent = title(row);
   document.title = title(row) + ' · Tavlei FX';
   el('summary').textContent = row.description;
+  const guide = el('footfalls');
+  guide.hidden = row.collection !== 'Footfalls';
+  if (!guide.hidden) {
+    const url = new URL('https://tavlei.github.io/tavlei-fx/guides/footfalls/');
+    url.searchParams.set('ground', row.variant.replace(/_print$/, ''));
+    guide.href = url.href;
+  }
   el('source').href = row.source;
   el('gif').href = 'motion/' + row.slug + '.gif';
   el('gif').download = 'tavlei-' + row.slug.replaceAll('/', '-') + '.gif';
@@ -557,6 +570,7 @@ async function start() {
       controls.minDistance = 2;
       controls.maxDistance = 15;
       pose = bindHarbor(scene, controls, el, () => {
+        if (active?.collection === 'Footfalls') resetCamera();
         draw = true;
         if (active) editLink();
         if (active && !local) history.replaceState(null, '', shareUrl());

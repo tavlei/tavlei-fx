@@ -190,6 +190,10 @@ try {
       'spawn/crane_pair/toon',
       'spawn/roost_bats/toon',
       'spawn/meadow_wake/toon',
+      'movement/snow_print/toon',
+      'movement/mud_print/toon',
+      'movement/fox_print/toon',
+      'movement/hoof_print/toon',
     ]) {
       const row = entries.find((r) => r.slug === slug);
       if (!row) continue;
