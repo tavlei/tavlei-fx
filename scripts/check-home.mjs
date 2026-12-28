@@ -115,7 +115,46 @@ try {
     assert.equal(await page.textContent('#selected-id'), id);
     assert.equal(new URL(page.url()).searchParams.get('fx'), id);
   }
+  // A link shared with a teammate carries the resolved choice and engine only.
+  const custom = await visit('?fx=projectile%2Forb%3Afire&style=toon&engine=unity&private=do-not-copy#draft');
+  assert.deepEqual((await custom.locator('#variant option').allTextContents()).sort(), [
+    'Realistic · Lightning',
+    'Toon · Fire',
+    'Toon · Ice',
+  ]);
+  await custom.selectOption('#variant', 'toon:ice');
+  assert.equal(await custom.textContent('#selected-id'), 'projectile/orb:ice');
+  assert.match(await custom.textContent('#call'), /Fx.Play.*element: "ice".*style: "toon"/);
+  assert.match(await custom.getAttribute('#viewport iframe', 'src'), /element=ice/);
+  const iceStill = custom.frameLocator('#viewport iframe').locator('#still');
+  await iceStill.waitFor({ state: 'visible' });
+  await iceStill.evaluate((img) => img.decode());
+  assert.ok(await iceStill.evaluate((img) => img.naturalWidth === 320 && img.src.endsWith('toon.ice.png')));
+  assert.match(await custom.getAttribute('#detail', 'href'), /style=toon&element=ice&engine=unity/);
+  const taskForIce = await custom.textContent('#instructions');
+  await custom.click('#take-link');
+  const iceUrl = await custom.evaluate(() => window.copied);
+  assert.equal(iceUrl, home + '?fx=projectile%2Forb%3Aice&style=toon&engine=unity');
+  await custom.selectOption('#variant', 'realistic:lightning');
+  assert.equal(await custom.textContent('#style-name'), 'Realistic');
+  await custom.evaluate(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error('denied'));
+  });
+  await custom.click('#take-link');
+  assert.equal(
+    await custom.inputValue('#manual-copy'),
+    home + '?fx=projectile%2Forb%3Alightning&style=realistic&engine=unity',
+  );
+  await custom.close();
+  const reopened = await visit(new URL(iceUrl).search);
+  assert.equal(await reopened.textContent('#instructions'), taskForIce);
+  assert.equal(await reopened.inputValue('#variant'), 'toon:ice');
+  await reopened.close();
   for (const [q, id] of [
+    ['вспышка выстрела', 'muzzle/gun:physical'],
+    ['шар огня', 'projectile/orb:fire'],
+    ['水花飞溅', 'splash/splash:water'],
+    ['敵を凍らせる', 'status/freeze:ice'],
     ['氷の輪', 'nova/ring:ice'],
     ['冰盾', 'shield/bubble:ice'],
     ['status/burn:fire', 'status/burn:fire'],

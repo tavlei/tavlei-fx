@@ -45,6 +45,14 @@ for (const page of htmls) {
       /^https:\/\/github\.com\/tavlei\/tavlei-fx\/blob\/[0-9a-f]{40}\/effects\/.+\.fx\.ts$/,
     );
     for (const element of row.elements) {
+      const path = row.slug + (element === fx.defaultElement ? '' : '.' + element);
+      assert.ok(existsSync(join(root, 'thumbs/' + path + '.png')), path);
+      assert.ok(row.frames[element] > 0 && row.frames[element] < fx.duration, path);
+      assert.equal(row.crops[element].length, 3);
+      if (element === fx.defaultElement) {
+        assert.deepEqual(row.crops[element], row.crop);
+        assert.equal(row.frames[element], row.frame);
+      }
       ts.push('{', callFor(row, element), ...(endCall(row) ? [endCall(row)] : []), '}');
       calls++;
     }
@@ -125,8 +133,13 @@ try {
   await p.click('#reset');
   await p.selectOption('#role', 'projectile');
   await p.fill('#search', 'orb');
+  await p.selectOption('#style', 'toon');
+  await p.selectOption('#element', 'ice');
+  const orbImage = p.locator('.card:visible img').first();
+  assert.match(await orbImage.getAttribute('src'), /thumbs\/projectile\/orb\/toon\.ice\.png$/);
   await p.selectOption('#style', 'realistic');
   await p.selectOption('#element', 'lightning');
+  assert.match(await orbImage.getAttribute('src'), /thumbs\/projectile\/orb\/realistic\.png$/);
   await p.locator('.card:visible').first().click();
   await p.locator('#play').waitFor();
   assert.equal(await p.inputValue('#style'), 'realistic');
@@ -212,8 +225,14 @@ try {
       return type === 'webgl2' ? null : orig.call(this, type, ...args);
     };
   });
-  await go('en/effects/projectile/orb/');
+  await go('en/effects/projectile/orb/?style=toon&element=ice');
   await p.locator('#poster').waitFor();
+  await p.waitForFunction(() => {
+    const poster = document.querySelector('#poster');
+    return poster.src.endsWith('/projectile/orb/toon.ice.png') && poster.complete && poster.naturalWidth === 320;
+  });
+  await p.selectOption('#element', 'fire');
+  await p.waitForFunction(() => document.querySelector('#poster').src.endsWith('/projectile/orb/toon.png'));
   assert.match(await p.textContent('#status'), /WebGL 2/);
   assert.deepEqual(errors, []);
   console.log(

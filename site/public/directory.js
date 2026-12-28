@@ -1,3 +1,4 @@
+import { stillName } from '../../scripts/still-name.mjs';
 import { byId as el, address } from './navigation.js';
 
 const normalize = (s) =>
@@ -36,8 +37,11 @@ function filter() {
     if (element) ref.searchParams.set('element', element);
     if (a.href !== ref.href) a.href = ref;
     const image = a.querySelector('img');
-    const src = 'thumbs/' + a.dataset.role + '/' + ref.pathname.split('/').at(-2) + '/' + valid[0] + '.png';
-    const [zoom, x, y] = valid[2];
+    const [variantStyle, , crop, defaultElement, crops] = valid;
+    const slug = [a.dataset.role, ref.pathname.split('/').at(-2), variantStyle].join('/');
+    const key = element || defaultElement;
+    const src = 'thumbs/' + (crops ? stillName(slug, defaultElement, key) : slug) + '.png';
+    const [zoom, x, y] = crops?.[key] ?? crop;
     if (!image.getAttribute('src').endsWith(src)) {
       image.src = src;
       image.style.transform = 'scale(' + zoom + ') translate(' + x + '%,' + y + '%)';

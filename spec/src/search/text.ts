@@ -6,7 +6,7 @@ const STOP_RU = new Set(['во', 'на', 'в', 'с', 'со', 'и', 'от', 'к',
 const RU_ENDINGS = [
   'ого', 'его', 'ому', 'ему', 'ыми', 'ими', 'ами', 'ями',
   'ый', 'ий', 'ой', 'ая', 'яя', 'ое', 'ее', 'ые', 'ие', 'ых', 'их', 'ым', 'им', 'ом', 'ем', 'ую', 'юю',
-  'ов', 'ев', 'ей', 'ам', 'ям', 'ах', 'ях', 'ию', 'ия', 'ие',
+  'ов', 'ев', 'ей', 'ам', 'ям', 'ах', 'ях', 'ию', 'ия', 'ии',
   'а', 'я', 'у', 'ю', 'ы', 'и', 'е', 'о', 'ь', 'й',
 ].sort((a, b) => b.length - a.length);
 
@@ -30,6 +30,8 @@ export function stem(word: string): string {
     return word;
   }
   if (/^[a-z]+$/.test(word) && word.length > 3) {
+    // Keep the noun apart from the verb in "leave a trail".
+    if (word === 'leaves') return 'leaf';
     if (word.endsWith('ies')) return word.slice(0, -3) + 'y';
     if (/(ss|us|is)$/.test(word)) return word;
     if (/(sh|ch|x|s|z)es$/.test(word)) return word.slice(0, -2);

@@ -1,4 +1,4 @@
-// Capture one still from each authored style. No review drafts or planned
+// Capture one still per authored style and palette. No review drafts or planned
 // cells are included. Run with node --import tsx from the project root.
 import { createRequire } from 'node:module';
 import { existsSync, globSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { createRunner } from '../../tools/render/src/render.ts';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
+import { stillName } from '../../scripts/still-name.mjs';
 const { PNG } = createRequire(new URL('../../tools/render/package.json', import.meta.url))('pngjs');
 const rig = JSON.parse(readFileSync('spec/render-rig.json'));
 const bg = [1, 3, 5].map((i) => parseInt(rig.background.slice(i, i + 2), 16));
@@ -57,37 +58,40 @@ let failed = 0,
 try {
   for (const file of photos) {
     const fx = JSON.parse(readFileSync(file));
-    const key = fx.id + '/' + fx.style,
-      stem = join(root, key);
+    const key = fx.id + '/' + fx.style;
     const fingerprintNow = fingerprint(file, fx);
-    if (
-      existsSync(stem + '.json') &&
-      existsSync(stem + '.png') &&
-      JSON.parse(readFileSync(stem + '.json')).hash === fingerprintNow
-    ) {
-      reused++;
-      continue;
-    }
-    try {
-      const { frames } = await runner.run({
-        fxPath: file,
-        seed: fx.seed,
-        element: fx.defaultElement,
-        size: [320, 320],
-      });
-      const pick = frames.map(rank).sort((a, b) => b.score - a.score || a.index - b.index)[0];
-      if (!pick.pixels) throw Error('All frames are empty');
-      mkdirSync(dirname(stem), { recursive: true });
-      writeFileSync(stem + '.png', frames[pick.index]);
-      writeFileSync(
-        stem + '.json',
-        JSON.stringify({ ...pick, slug: key, element: fx.defaultElement, hash: fingerprintNow }),
-      );
-      done++;
-      if (done % 10 === 0 || done === 1) console.log(new Date().toISOString(), done + reused, photos.length, key);
-    } catch (error) {
-      console.error(key, error.message.slice(0, 280));
-      failed++;
+    for (const element of Object.keys(fx.elements)) {
+      const stem = join(root, stillName(key, fx.defaultElement, element));
+      const hash = fingerprintNow + ':' + element;
+      if (
+        existsSync(stem + '.json') &&
+        existsSync(stem + '.png') &&
+        JSON.parse(readFileSync(stem + '.json')).hash === hash
+      ) {
+        reused++;
+        continue;
+      }
+      try {
+        const { frames } = await runner.run({
+          fxPath: file,
+          seed: fx.seed,
+          element,
+          size: [320, 320],
+        });
+        const pick = frames.map(rank).sort((a, b) => b.score - a.score || a.index - b.index)[0];
+        if (!pick.pixels) throw Error('All frames are empty');
+        mkdirSync(dirname(stem), { recursive: true });
+        writeFileSync(stem + '.png', frames[pick.index]);
+        writeFileSync(
+          stem + '.json',
+          JSON.stringify({ ...pick, slug: key, element, hash }),
+        );
+        done++;
+        if (done % 10 === 0 || done === 1) console.log(new Date().toISOString(), done + reused, file, element);
+      } catch (error) {
+        console.error(key, element, error.message.slice(0, 280));
+        failed++;
+      }
     }
   }
 } finally {

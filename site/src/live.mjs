@@ -1,5 +1,6 @@
 // Build real effect pages from the same authored availability as the CLI.
 // The default documentation build remains independent of local GPU captures.
+import { stillName } from '../../scripts/still-name.mjs';
 import { HREFLANG, LANGS, DEFAULT_CONFIG } from './config.ts';
 import { LANG_NAMES, alternates, buildPages, effectPath, elementPath, rolePath } from './pages.ts';
 import { esc, jsonLd, renderSitemap } from './render.ts';
@@ -47,7 +48,7 @@ const rank = (id) => {
   const i = featured.indexOf(id);
   return i < 0 ? Infinity : i;
 };
-const poster = (row) => url('thumbs/' + row.slug + '.png');
+const poster = (row, element = row.element) => url('thumbs/' + stillName(row.slug, row.element, element) + '.png');
 const perLang = (alts, lang) => alts.find((a) => a.hreflang === HREFLANG[lang]).url;
 
 function navigation(ctx) {
@@ -75,9 +76,14 @@ function footer(ctx) {
 function card(group, ctx, priority = false) {
   const { effect: e, rows } = group;
   const { l, roles } = ctx;
-  const preview = rows[0],
-    urlTo = url(effectPath(l, e));
-  const [zoom, x, y] = preview.crop;
+  const fixedElement = ctx.page.kind === 'element' ? ctx.page.groupKey.split(':')[1] : undefined;
+  const preview = rows.find((r) => r.elements.includes(fixedElement)) ?? rows[0];
+  const element = fixedElement ?? preview.element;
+  const href = url(effectPath(l, e));
+  const urlTo = fixedElement
+    ? href + '?style=' + preview.style + '&amp;element=' + fixedElement
+    : href;
+  const [zoom, x, y] = preview.crops?.[element] ?? preview.crop;
   const words = [
     e.id,
     pretty(e.variant),
@@ -86,8 +92,8 @@ function card(group, ctx, priority = false) {
     ...e.elements,
     ...rows.map((r) => r.style),
   ].join(' ');
-  return `<a class="card" href="${urlTo}" data-key="${esc(words)}" data-role="${e.role}" data-palettes="${esc(json(rows.map((r) => [r.style, r.elements, r.crop])))}">
-  <div class="picture"><img alt="" style="transform:scale(${zoom}) translate(${x}%,${y}%)" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" src="${poster(preview)}" width="320" height="320"><span aria-hidden="true">↗</span></div>
+  return `<a class="card" href="${urlTo}" data-key="${esc(words)}" data-role="${e.role}" data-palettes="${esc(json(rows.map((r) => [r.style, r.elements, r.crop, r.element, r.crops])))}">
+  <div class="picture"><img alt="" style="transform:scale(${zoom}) translate(${x}%,${y}%)" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" src="${poster(preview, element)}" width="320" height="320"><span aria-hidden="true">↗</span></div>
   <div class="caption"><strong>${esc(pretty(e.variant))}</strong><span>${esc(roles[e.role].name)}</span></div>
  </a>`;
 }
