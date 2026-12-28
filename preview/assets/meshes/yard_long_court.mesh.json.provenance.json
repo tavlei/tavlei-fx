@@ -1,0 +1,12 @@
+{
+  "asset": "yard_long_court.mesh.json",
+  "kind": "Raised flagstone path with two shoulders of grass",
+  "triangles": 624,
+  "generator": {
+    "script": "tools/meshes/landmarks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

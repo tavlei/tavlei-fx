@@ -1,0 +1,12 @@
+{
+  "asset": "yard_tea_pinnacle.mesh.json",
+  "kind": "Gilt temple spire with three collars",
+  "triangles": 212,
+  "generator": {
+    "script": "tools/meshes/landmarks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}
