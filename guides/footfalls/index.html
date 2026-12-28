@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One print per step · Footprints in three.js and Unity · Tavlei FX</title>
+  <meta name="description" content="Draw tracks on snow, clay, moss and gravel. Place a footprint at each step using a ground hit or distance travelled. Includes a three.js example and a Unity 6 animation event.">
+  <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/guides/footfalls/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One print per step · Tavlei FX">
+  <meta property="og:description" content="Drag across the snow to make tracks. Try the same step on three other surfaces, then take the code into your game.">
+  <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/guides/footfalls/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="trail.css">
+  <script defer src="trail.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../../" class="brand"><img width="29" height="27" alt="" src="mark.svg">Tavlei FX</a>
+    <nav aria-label="Library">
+      <a href="../../preview/?set=Footfalls" id="set">All four effects</a>
+      <a href="https://github.com/tavlei/tavlei-fx" class="git"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5L22 9l-5 5 1.4 7-6.4-3.4L5.6 21 7 14 2 9l7-.5Z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/></svg>Star on GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <h1>One print per step</h1>
+    <p class="intro">Drag a path across the ground. Change the pace and see what happens to the spacing.</p>
+    <section class="demo" aria-label="Footprint player">
+      <figure>
+        <div class="field">
+          <canvas aria-label="3D trail. Draw with a finger or mouse, or use Step to place a print." aria-describedby="instruction"></canvas>
+          <img id="still" src="cover.jpg" alt="Boot prints across a bank of snow" hidden>
+          <div id="waiting" role="status">Preparing the ground…</div>
+          <div id="measure" hidden>50 cm</div>
+        </div>
+        <figcaption>
+          <div class="buttons">
+            <button id="pause" type="button" disabled>Pause</button>
+            <button id="step" type="button" disabled>Step</button>
+          </div>
+          <span id="instruction">Tap to stamp or drag to draw</span>
+        </figcaption>
+      </figure>
+      <div class="settings">
+        <fieldset disabled>
+          <legend>Tracks</legend>
+          <div id="surfaces">
+            <button data-ground="snow" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 28q1-4 2-6l11 5q-1 6-5 7-8 0-8-6Zm4-10q1-5 4-9 4-6 11-3 8 5 2 13l-5 5Z"/><path class="cut" d="m14 13 5 4 10 1M18 8l5 4 9 1M10 26l10 5"/></svg>Boot in snow</button>
+            <button data-ground="mud" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m16 25 11-4q5 8 0 12-9 4-11-8ZM12 18Q4 8 15 4q8-3 12 13l-13 5Z"/><path class="cut" d="M10 14l13-5m-8 13-5-14m10 12L15 5m7 29-4-11m9 9-3-10m-8 8 14-5"/></svg>Boot in mud</button>
+            <button data-ground="fox" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="8" cy="17" rx="3.9" ry="5.6" transform="rotate(-23 8 17)"/><ellipse cx="32" cy="17" rx="3.9" ry="5.6" transform="rotate(23 32 17)"/><ellipse cx="16" cy="10" rx="3.7" ry="5.8"/><ellipse cx="25" cy="10" rx="3.7" ry="5.8"/><path d="M10 27q9-16 19-1 7 9-4 7l-5-1-5 1q-12 2-5-6Z"/></svg>Fox on moss</button>
+            <button data-ground="hoof" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 34C-14-4 54-7 31 34l-7-3c16-32-25-29-8 0Z"/><path d="m15 19 5 5 5-5-5 12Z"/><path class="cut" d="m5 19 6-1m-4 7 5-1m16-7 7 1m-7 6 5 2M10 7l3 4m16-4-3 4"/></svg>Hoof on gravel</button>
+          </div>
+          <div class="label"><label for="length">Step length</label><output id="cm" for="length">52 cm</output></div>
+          <input id="length" type="range" min="36" max="90" value="52" step="1">
+          <div class="label"><span id="pace">Pace</span><div role="group" aria-labelledby="pace" class="toggle"><button id="walk" aria-pressed="true">Walk</button><button id="run" aria-pressed="false">Run</button></div></div>
+        </fieldset>
+        <p id="detail">Packed snow catches the light between the lugs. Loose powder sprays off the heel.</p>
+        <div class="exports">
+          <a id="offline" href="../../preview/Tavlei-FX-Footfalls.zip" download>Download kit ↓</a>
+          <button id="share">Copy link</button>
+        </div>
+        <input id="link" aria-label="Copy the link manually" readonly hidden>
+        <small id="shared" role="status"></small>
+      </div>
+    </section>
+    <section class="lesson">
+      <h2>Keep the mark on the ground</h2>
+      <div class="copy">
+        <p>When a sole lands, cast a short ray down from the foot. Copy the hit point. Aim from just behind it, along the character’s facing direction. The toe points forward and the print stays where the foot landed.</p>
+        <p>For a character without animation events, keep a running distance along its path. A 52 cm step and 64 cm of travel give you one print and 12 cm towards the next. Reset the distance when the character teleports.</p>
+      </div>
+      <div class="sourcehead">
+        <div class="toggle" role="group" aria-label="Engine"><button id="three" aria-pressed="true">three.js</button><button id="unity" aria-pressed="false">Unity 6</button></div>
+        <button id="copy">Copy code</button>
+      </div>
+      <div id="web-note">
+        <p>Open <a id="study" href="../../preview/?set=Footfalls&amp;fx=movement%2Fsnow_print%2Ftoon">the snow study</a> and choose <b>Download ZIP</b>. In its Vite example use <code>playFx</code> from <code>runtime.js</code> and the supplied <code>effect.json</code>. Keep the asset loader in <code>scene.js</code>.</p>
+      </div>
+      <p id="unity-note" hidden>This component uses the earth footstep included in the <a href="https://github.com/tavlei/tavlei-fx#unity">Unity 6 URP preview</a>. The four detailed prints above are still in review. Save as <code>FootContact.cs</code>, attach it to the Animator and assign the sole transforms and a ground layer that excludes the character.</p>
+      <pre id="block" tabindex="0"><code id="code">// Pass the world-space hit point and the foot's horizontal heading.
+// Keep a separate instance for every visible mark.
+export function land(playFx, scene, effect, hit, forward) {
+  const { x, y, z } = hit;
+  const from = [x - forward.x, y, z - forward.z];
+  const to = [x, y, z];
+  const mark = playFx(effect, { from, to });
+  scene.add(mark.object);
+  return mark;
+}</code><code id="csharp" hidden>using Tavlei.Fx;
+using UnityEngine;
+
+public sealed class FootContact : MonoBehaviour
+{
+    public Transform leftSole = null;
+    public Transform rightSole = null;
+    public LayerMask ground = 0;
+
+    // Add one Animation Event at each plant, with 0 for left or 1 for right.
+    public void Step(int side)
+    {
+        var sole = side == 0 ? leftSole : rightSole;
+        if (sole == null) return;
+
+        var start = sole.position + Vector3.up * 0.12f;
+        if (Physics.Raycast(start, Vector3.down, out var hit, 0.2f,
+                            ground, QueryTriggerInteraction.Ignore))
+        {
+            Fx.Play(FxIds.Movement.Footstep, hit.point, element: "earth");
+        }
+    }
+}</code></pre>
+      <p id="tick">Call <code>land(playFx, scene, effect, hit.point, forward)</code> once per step. Advance each mark with <code>mark.step(dt)</code> in seconds. When <code>mark.done</code> is true, call <code>mark.dispose()</code> or reuse it with <code>mark.reset(from, to)</code>.</p>
+      <p id="events" hidden>Place a <b>Step</b> animation event where each foot touches down. Set its integer argument to 0 for the left sole and 1 for the right. The runtime advances the particles for you.</p>
+      <details id="brief"><summary>Give this task to a coding agent</summary>
+        <p id="task"></p>
+        <button id="copy-task">Copy task</button>
+      </details>
+      <details><summary>The distance sampler used in the demo</summary>
+        <p>Feed it ground positions in metres. Set the spacing in metres per step. Each contact includes a horizontal unit direction and a side. A single long frame can emit several contacts.</p>
+        <pre tabindex="0"><code>// Work in ground metres. Carry the unfinished step across frames and turns.
+// A discontinuity or a new stroke starts a new walk.
+export function walker(stepLength, halfWidth = 0.07, teleport = 3) {
+  if (
+    !(
+      Number.isFinite(stepLength) &amp;&amp;
+      stepLength &gt;= 0.01 &amp;&amp;
+      Number.isFinite(halfWidth) &amp;&amp;
+      halfWidth &gt;= 0 &amp;&amp;
+      Number.isFinite(teleport) &amp;&amp;
+      teleport &gt;= stepLength
+    )
+  )
+    throw RangeError('Invalid stride');
+  let last;
+  let remaining = stepLength;
+  let foot = -1;
+  function reset(point) {
+    last = point &amp;&amp; { x: point.x, z: point.z };
+    remaining = stepLength;
+    foot = -1;
+  }
+  function move({ x, z }) {
+    if (!Number.isFinite(x) || !Number.isFinite(z)) {
+      reset();
+      return [];
+    }
+    if (!last) {
+      reset({ x, z });
+      return [];
+    }
+    const dx = x - last.x,
+      dz = z - last.z;
+    const distance = Math.hypot(dx, dz);
+    if (distance &gt; teleport) {
+      reset({ x, z });
+      return [];
+    }
+    if (distance &lt; 1e-10) return [];
+    const ux = dx / distance,
+      uz = dz / distance;
+    const contacts = [];
+    while (remaining &lt;= distance + 1e-9) {
+      const along = Math.min(remaining, distance);
+      contacts.push({
+        x: last.x + ux * along - uz * foot * halfWidth,
+        z: last.z + uz * along + ux * foot * halfWidth,
+        ux,
+        uz,
+        foot,
+        fraction: along / distance,
+      });
+      remaining += stepLength;
+      foot = -foot;
+    }
+    remaining -= distance;
+    last = { x, z };
+    return contacts;
+  }
+  return { move, reset };
+}</code></pre>
+      </details>
+    </section>
+    <footer><a href="../../">Tavlei FX library</a><a href="../moving-wings/">Next guide · Wings in motion →</a></footer>
+  </main>
+</body>
+</html>
