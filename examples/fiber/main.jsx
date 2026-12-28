@@ -4,11 +4,11 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { createFxWithRegistry, createRegistry, texturesReady } from 'tavlei-fx/game';
 import definitions from './effects.json';
 import { Stage, wand, center } from './Stage.jsx';
-import { spells, blocked, finish, targets, aim, land, startRound } from './spells.mjs';
+import { spells, blocked, finish, targets, aim, land, startRound, spellExample } from './spells.mjs';
 import './game.css';
 
 const project = 'https://github.com/tavlei/tavlei-fx';
-const download = project + '/releases/download/v0.1.0-preview.1/Tavlei-FX-React.zip';
+const download = project + '/releases/download/v0.1.0-preview.2/Tavlei-FX-Rune-Break.zip';
 const registry = createRegistry(definitions);
 const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -95,6 +95,121 @@ function Icon({ spell }) {
     </svg>
   );
 }
+// On a portal the game lives in a third-party iframe. Open source links
+// in their own tab so the README remains usable without losing the round.
+const external = { target: '_blank', rel: 'noopener noreferrer' };
+
+function SpellGuide({ dialog, initial }) {
+  const [index, setIndex] = useState(initial);
+  const [engine, setEngine] = useState('three');
+  const [notice, setNotice] = useState('');
+  const [manual, setManual] = useState('');
+  const fallback = useRef(null);
+  const nonce = useRef(0);
+  const example = spellExample(index, engine);
+  const clear = () => {
+    nonce.current++;
+    setNotice('');
+    setManual('');
+  };
+  useEffect(() => {
+    if (!manual || !fallback.current) return;
+    fallback.current.focus();
+    fallback.current.select();
+  }, [manual]);
+  const copy = async (value, done) => {
+    clear();
+    const token = nonce.current;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (nonce.current === token) setNotice(done);
+    } catch {
+      if (nonce.current !== token) return;
+      setManual(value);
+      setNotice('Select and copy the text below.');
+    }
+  };
+  const chosen = spells[index];
+  return (
+    <dialog ref={dialog} aria-labelledby="example-heading" onClose={clear} className="guide">
+      <div className="line">
+        <h2 id="example-heading">Use a spell in your game</h2>
+        <button
+          type="button"
+          aria-label="Close spell guide"
+          className="close"
+          onClick={() => dialog.current.close()}
+        >
+          ×
+        </button>
+      </div>
+      <p>
+        Let the projectile report where it arrived. Start the impact there, even when the target moved during
+        flight.
+      </p>
+      <div role="group" aria-label="Spell" className="choices">
+        {spells.map((s, i) => (
+          <button
+            key={s.name}
+            style={{ '--tone': s.color }}
+            aria-pressed={i === index}
+            onClick={() => {
+              clear();
+              setIndex(i);
+            }}
+          >
+            <Icon spell={s} />
+            {s.name}
+          </button>
+        ))}
+      </div>
+      <div className="refs">
+        <a {...external} href={example.flight}>
+          {chosen.shot}
+        </a>
+        <span aria-hidden="true"> → </span>
+        <a {...external} href={example.impact}>
+          {chosen.impact}
+        </a>
+      </div>
+      <div role="group" aria-label="Engine" className="engines">
+        {['three', 'unity'].map((k) => (
+          <button
+            key={k}
+            aria-pressed={engine === k}
+            onClick={() => {
+              clear();
+              setEngine(k);
+            }}
+          >
+            {k === 'three' ? 'three.js' : 'Unity C#'}
+          </button>
+        ))}
+      </div>
+      <pre>
+        <code>{example.source}</code>
+      </pre>
+      <p>{example.setup} The visual hit callback does not apply damage.</p>
+      <div className="copy-row">
+        <button onClick={() => copy(example.source, 'Code copied')}>Copy code</button>
+        <button onClick={() => copy(example.instructions, 'Task copied')}>Copy task for agent</button>
+      </div>
+      <div aria-live="polite" className="notice">
+        {notice}
+      </div>
+      {manual && <textarea ref={fallback} readOnly value={manual} aria-label="Selected text" rows={5} />}
+      <div className="line">
+        <a {...external} href={project + (engine === 'three' ? '#threejs' : '#unity')}>
+          Install the runtime
+        </a>
+        <a {...external} href={project}>
+          Tavlei FX on GitHub ↗
+        </a>
+      </div>
+    </dialog>
+  );
+}
+
 function App() {
   const [round, setRound] = useState(() => startRound());
   const [ready, setReady] = useState(false);
@@ -104,6 +219,8 @@ function App() {
   const controller = useRef(null);
   const state = useRef(round);
   const replay = useRef(null);
+  const guide = useRef(null);
+  const openGuide = () => guide.current?.showModal();
   const first = useRef(null);
   const onReady = useCallback(() => setReady(true), []);
   const onFailure = useCallback(() => setFailed(true), []);
@@ -139,7 +256,7 @@ function App() {
     const update = () => setStill(preference.matches);
     preference.addEventListener('change', update);
     const keydown = (e) => {
-      if (e.defaultPrevented || e.metaKey || e.altKey || e.ctrlKey || e.repeat) return;
+      if (guide.current?.open || e.defaultPrevented || e.metaKey || e.altKey || e.ctrlKey || e.repeat) return;
       if (['1', '2', '3'].includes(e.key)) shoot(Number(e.key) - 1);
     };
     window.addEventListener('keydown', keydown);
@@ -160,17 +277,17 @@ function App() {
   return (
     <main>
       <header>
-        <a className="mark" href={project} aria-label="Tavlei FX on GitHub">
+        <a {...external} className="mark" href={project} aria-label="Tavlei FX on GitHub">
           <svg viewBox="0 0 40 40" aria-hidden="true">
             <path d="M20 1L26 14L20 36L14 14ZM2 10L11 14L16 32L3 19ZM38 10L37 19L24 32L29 14Z" />
           </svg>
           Tavlei FX
         </a>
         <nav>
-          <a href={project} className="source">
+          <a {...external} href={project} className="source">
             <span aria-hidden="true">☆</span> GitHub
           </a>
-          <a href={download} className="get">
+          <a {...external} href={download} className="get">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2V16M6 10L12 16L18 10M3 16V21H21V16" />
             </svg>{' '}
@@ -220,7 +337,9 @@ function App() {
         <section className="unavailable" role="alert">
           <h2>The game needs WebGL 2</h2>
           <p>Enable graphics acceleration and reload. If a texture failed to load, check your connection.</p>
-          <a href={project + '/tree/main/examples/fiber'}>Read the React Three Fiber example</a>
+          <a {...external} href={project + '/tree/main/examples/fiber'}>
+            Read the React Three Fiber example
+          </a>
         </section>
       ) : (
         <section className="controls" aria-label="Spell controls">
@@ -244,9 +363,14 @@ function App() {
             )}
           </p>
           {over ? (
-            <button className="again" ref={replay} onClick={again}>
-              Play again
-            </button>
+            <div className="won">
+              <button className="again" ref={replay} onClick={again}>
+                Play again
+              </button>
+              <button type="button" className="again learn" onClick={openGuide}>
+                Use these spells
+              </button>
+            </div>
           ) : (
             <div className="spells">
               {spells.map((spell, i) => (
@@ -271,10 +395,21 @@ function App() {
         </section>
       )}
       <footer>
-        <a href={project + '/tree/main/examples/fiber'}>React Three Fiber example</a>
+        {round.started === null && ready ? (
+          <button type="button" onClick={openGuide}>
+            View spell code
+          </button>
+        ) : (
+          <a {...external} href={project + '/tree/main/examples/fiber'}>
+            React Three Fiber example
+          </a>
+        )}
         <span>·</span>
-        <a href="https://tavlei.github.io/tavlei-fx/">All effects</a>
+        <a {...external} href="https://tavlei.github.io/tavlei-fx/">
+          All effects
+        </a>
       </footer>
+      <SpellGuide key={over ? 'over' : 'playing'} dialog={guide} initial={over ? round.ward : 0} />
     </main>
   );
 }
