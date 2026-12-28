@@ -6,17 +6,29 @@ Black hole · Vortex / tornado · Realistic / Toon · Dark · Void · three.js W
 
 ID  vortex/black_hole
 
-请先配置 fx 实例。每帧调用一次 fx.update(dt)，时间单位为秒。
+先配置 fx，再每帧调用一次 fx.update(dt)，时间单位为秒。状态特效的 target 是 THREE.Object3D。
+
+Unity 6 URP 预览版。在 MonoBehaviour 中引入 Tavlei.Fx。target 的类型是 Transform。浏览器使用 three.js 渲染。
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Realistic
 
 void
 
+three.js
+
 ```js
 const handle = fx.loop('vortex/black_hole:void', [0,1,0], { style: 'realistic' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("vortex/black_hole", transform, element: "void", style: "realistic");
+// On teardown, call handle.Stop();
+```
 
 [源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/black_hole/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/black_hole/realistic.fx.json)
 
@@ -31,11 +43,19 @@ const handle = fx.loop('vortex/black_hole:void', [0,1,0], { style: 'realistic' }
 
 dark, void
 
+three.js
+
 ```js
 const handle = fx.loop('vortex/black_hole:dark', [0,1,0], { style: 'toon' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("vortex/black_hole", transform, element: "dark", style: "toon");
+// On teardown, call handle.Stop();
+```
 
 [源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/black_hole/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/black_hole/toon.fx.json)
 

@@ -6,14 +6,26 @@ Puff · Smoke / dust cloud · Toon / Realistic · Neutral · Three.js WebGL prev
 
 ID  smoke_cloud/puff
 
-Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.
+
+Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 neutral
 
+three.js
+
 ```js
 fx.play('smoke_cloud/puff:neutral', { at: [0,0,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("smoke_cloud/puff", transform.position, element: "neutral", style: "toon");
 ```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/puff/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/puff/toon.fx.json)
@@ -25,8 +37,16 @@ Phases  impact → linger → dissipation
 
 neutral
 
+three.js
+
 ```js
 fx.play('smoke_cloud/puff:neutral', { at: [0,0,0], style: 'realistic' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("smoke_cloud/puff", transform.position, element: "neutral", style: "realistic");
 ```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/puff/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/puff/realistic.fx.json)

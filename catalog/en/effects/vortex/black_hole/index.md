@@ -6,17 +6,29 @@ Black hole · Vortex / tornado · Realistic / Toon · Dark · Void · Three.js W
 
 ID  vortex/black_hole
 
-Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.
+
+Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Realistic
 
 void
 
+three.js
+
 ```js
 const handle = fx.loop('vortex/black_hole:void', [0,1,0], { style: 'realistic' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("vortex/black_hole", transform, element: "void", style: "realistic");
+// On teardown, call handle.Stop();
+```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/black_hole/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/black_hole/realistic.fx.json)
 
@@ -31,11 +43,19 @@ Phases  intro → loop → outro
 
 dark, void
 
+three.js
+
 ```js
 const handle = fx.loop('vortex/black_hole:dark', [0,1,0], { style: 'toon' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("vortex/black_hole", transform, element: "dark", style: "toon");
+// On teardown, call handle.Stop();
+```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/black_hole/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/black_hole/toon.fx.json)
 

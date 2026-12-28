@@ -6,14 +6,26 @@ Orb · Projectile · Toon / Realistic · Fire · Ice · Lightning · Three.js We
 
 ID  projectile/orb
 
-Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.
+
+Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 fire, ice
 
+three.js
+
 ```js
 fx.play('projectile/orb:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("projectile/orb", from: transform, to: target, element: "fire", style: "toon");
 ```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orb/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orb/toon.fx.json)
@@ -25,8 +37,16 @@ Phases  anticipation → travel → impact → linger
 
 lightning
 
+three.js
+
 ```js
 fx.play('projectile/orb:lightning', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("projectile/orb", from: transform, to: target, element: "lightning", style: "realistic");
 ```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orb/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orb/realistic.fx.json)

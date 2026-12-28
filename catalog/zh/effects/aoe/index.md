@@ -1,6 +1,6 @@
 # Area burst at a point | Tavlei FX
 
-Area burst at a point · 10 个特效. 选择特效，在浏览器里查看 3D 动画并下载可运行的 three.js 项目。
+Area burst at a point · 10 个特效. 向编程助手描述特效，或在此预览。每个特效都有 Unity 和 three.js 的调用示例。
 
 [打开交互预览](https://tavlei.github.io/tavlei-fx/catalog/zh/effects/aoe/) · [安装指南](https://github.com/tavlei/tavlei-fx#threejs)
 

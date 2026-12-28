@@ -6,14 +6,26 @@ Ring · Nova / shockwave ring · Toon / Realistic · Arcane · Dark · Fire · H
 
 ID  nova/ring
 
-Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+Настройте fx и вызывайте fx.update(dt) один раз за кадр. Время указывайте в секундах. Для статусов target — объект THREE.Object3D.
+
+Unity 6 URP в режиме превью. Подключите Tavlei.Fx в MonoBehaviour. Для target нужен Transform. В браузере используется three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning
 
+three.js
+
 ```js
 fx.play('nova/ring:ice', { at: [0,0,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("nova/ring", transform.position, element: "ice", style: "toon");
 ```
 
 [Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/ring/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/ring/toon.fx.json)
@@ -25,8 +37,16 @@ fx.play('nova/ring:ice', { at: [0,0,0], style: 'toon' })
 
 ice
 
+three.js
+
 ```js
 fx.play('nova/ring:ice', { at: [0,0,0], style: 'realistic' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("nova/ring", transform.position, element: "ice", style: "realistic");
 ```
 
 [Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/ring/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/ring/realistic.fx.json)

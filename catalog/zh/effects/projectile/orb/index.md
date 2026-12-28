@@ -6,14 +6,26 @@ Orb · Projectile · Toon / Realistic · Fire · Ice · Lightning · three.js We
 
 ID  projectile/orb
 
-请先配置 fx 实例。每帧调用一次 fx.update(dt)，时间单位为秒。
+先配置 fx，再每帧调用一次 fx.update(dt)，时间单位为秒。状态特效的 target 是 THREE.Object3D。
+
+Unity 6 URP 预览版。在 MonoBehaviour 中引入 Tavlei.Fx。target 的类型是 Transform。浏览器使用 three.js 渲染。
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 fire, ice
 
+three.js
+
 ```js
 fx.play('projectile/orb:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("projectile/orb", from: transform, to: target, element: "fire", style: "toon");
 ```
 
 [源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orb/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orb/toon.fx.json)
@@ -25,8 +37,16 @@ fx.play('projectile/orb:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 
 lightning
 
+three.js
+
 ```js
 fx.play('projectile/orb:lightning', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("projectile/orb", from: transform, to: target, element: "lightning", style: "realistic");
 ```
 
 [源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orb/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orb/realistic.fx.json)

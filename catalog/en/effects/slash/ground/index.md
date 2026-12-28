@@ -6,14 +6,26 @@ Ground · Slash / melee swing · Toon / Realistic · Dark · Fire · Holy · Ice
 
 ID  slash/ground
 
-Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.
+
+Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 dark, fire, holy, ice, lightning, neutral, physical
 
+three.js
+
 ```js
 fx.play('slash/ground:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("slash/ground", from: transform, to: target, element: "physical", style: "toon");
 ```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/ground/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/ground/toon.fx.json)
@@ -25,8 +37,16 @@ Phases  anticipation → impact → dissipation
 
 fire, ice, lightning, physical
 
+three.js
+
 ```js
 fx.play('slash/ground:physical', { at: [0,0,0], style: 'realistic' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("slash/ground", transform.position, element: "physical", style: "realistic");
 ```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/ground/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/ground/realistic.fx.json)

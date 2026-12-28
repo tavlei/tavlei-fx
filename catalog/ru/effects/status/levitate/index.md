@@ -6,17 +6,29 @@ Levitate · Status effect · Toon · Wind · Просмотр в WebGL на thre
 
 ID  status/levitate
 
-Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+Настройте fx и вызывайте fx.update(dt) один раз за кадр. Время указывайте в секундах. Для статусов target — объект THREE.Object3D.
+
+Unity 6 URP в режиме превью. Подключите Tavlei.Fx в MonoBehaviour. Для target нужен Transform. В браузере используется three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 wind
 
+three.js
+
 ```js
-const handle = fx.loop('status/levitate:wind', [0,1,0], { style: 'toon' })
+const handle = fx.status(target, 'status/levitate:wind', { seconds: 3, style: 'toon' })
+// On teardown, call handle.remove()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Status(transform, "status/levitate", seconds: 3f, element: "wind", style: "toon");
+// On teardown, call handle.Remove();
+```
 
 [Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/levitate/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/levitate/toon.fx.json)
 

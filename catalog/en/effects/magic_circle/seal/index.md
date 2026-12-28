@@ -6,14 +6,26 @@ Seal · Magic circle / rune · Toon / Realistic · Fire · Ice · Three.js WebGL
 
 ID  magic_circle/seal
 
-Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.
+
+Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 fire, ice
 
+three.js
+
 ```js
 fx.play('magic_circle/seal:fire', { at: [0,0,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("magic_circle/seal", transform.position, element: "fire", style: "toon");
 ```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/seal/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/seal/toon.fx.json)
@@ -34,8 +46,16 @@ Phases  anticipation → impact → hold → dissipation
 
 fire, ice
 
+three.js
+
 ```js
 fx.play('magic_circle/seal:fire', { at: [0,0,0], style: 'realistic' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("magic_circle/seal", transform.position, element: "fire", style: "realistic");
 ```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/seal/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/seal/realistic.fx.json)

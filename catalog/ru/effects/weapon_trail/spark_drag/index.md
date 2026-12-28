@@ -6,14 +6,26 @@ Spark drag · Weapon trail / enchant · Toon · Fire · Physical · Просмо
 
 ID  weapon_trail/spark_drag
 
-Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+Настройте fx и вызывайте fx.update(dt) один раз за кадр. Время указывайте в секундах. Для статусов target — объект THREE.Object3D.
+
+Unity 6 URP в режиме превью. Подключите Tavlei.Fx в MonoBehaviour. Для target нужен Transform. В браузере используется three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 fire, neutral, physical
 
+three.js
+
 ```js
 fx.play('weapon_trail/spark_drag:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("weapon_trail/spark_drag", from: transform, to: target, element: "fire", style: "toon");
 ```
 
 [Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weapon_trail/spark_drag/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weapon_trail/spark_drag/toon.fx.json)

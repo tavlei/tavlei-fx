@@ -1,6 +1,6 @@
 # Movement polish | Tavlei FX
 
-Movement polish · 13 эфф.. Выберите эффект, покрутите его в 3D и скачайте рабочий проект на three.js.
+Movement polish · 13 эфф.. Опишите эффект агенту или выберите его здесь. У каждого эффекта есть код для Unity и three.js.
 
 [Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/movement/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
 

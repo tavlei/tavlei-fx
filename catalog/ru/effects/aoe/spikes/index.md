@@ -6,14 +6,26 @@ Spikes · Area burst at a point · Toon / Realistic · Arcane · Dark · Fire ·
 
 ID  aoe/spikes
 
-Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+Настройте fx и вызывайте fx.update(dt) один раз за кадр. Время указывайте в секундах. Для статусов target — объект THREE.Object3D.
+
+Unity 6 URP в режиме превью. Подключите Tavlei.Fx в MonoBehaviour. Для target нужен Transform. В браузере используется three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning, nature, poison
 
+three.js
+
 ```js
 fx.play('aoe/spikes:fire', { at: [0,0,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("aoe/spikes", transform.position, element: "fire", style: "toon");
 ```
 
 [Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aoe/spikes/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aoe/spikes/toon.fx.json)
@@ -29,8 +41,16 @@ fx.play('aoe/spikes:fire', { at: [0,0,0], style: 'toon' })
 
 fire, ice, lightning, nature, poison
 
+three.js
+
 ```js
 fx.play('aoe/spikes:fire', { at: [0,0,0], style: 'realistic' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("aoe/spikes", transform.position, element: "fire", style: "realistic");
 ```
 
 [Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aoe/spikes/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aoe/spikes/realistic.fx.json)

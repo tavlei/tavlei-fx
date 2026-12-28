@@ -6,14 +6,26 @@ Overhead · Slash / melee swing · Toon / Realistic · Fire · Physical · Three
 
 ID  slash/overhead
 
-Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.
+
+Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 fire, physical
 
+three.js
+
 ```js
 fx.play('slash/overhead:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("slash/overhead", from: transform, to: target, element: "fire", style: "toon");
 ```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/overhead/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/overhead/toon.fx.json)
@@ -25,8 +37,16 @@ Phases  anticipation → impact → dissipation
 
 fire, physical
 
+three.js
+
 ```js
 fx.play('slash/overhead:physical', { at: [0,0,0], style: 'realistic' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("slash/overhead", transform.position, element: "physical", style: "realistic");
 ```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/overhead/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/overhead/realistic.fx.json)

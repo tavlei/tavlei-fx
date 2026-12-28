@@ -1,6 +1,6 @@
 # Area burst at a point | Tavlei FX
 
-Area burst at a point · 10 эфф.. Выберите эффект, покрутите его в 3D и скачайте рабочий проект на three.js.
+Area burst at a point · 10 эфф.. Опишите эффект агенту или выберите его здесь. У каждого эффекта есть код для Unity и three.js.
 
 [Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/aoe/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
 

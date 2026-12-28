@@ -6,17 +6,29 @@ Charge · Cast / charge-up · Toon / Realistic · Arcane · Dark · Earth · Fir
 
 ID  cast/charge
 
-Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.
+
+Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 arcane, dark, earth, fire, holy, ice, lightning, nature, poison, water, wind
 
+three.js
+
 ```js
 const handle = fx.loop('cast/charge:fire', [0,1,0], { style: 'toon' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("cast/charge", transform, element: "fire", style: "toon");
+// On teardown, call handle.Stop();
+```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/charge/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/charge/toon.fx.json)
 
@@ -27,11 +39,19 @@ Phases  intro → loop → outro
 
 lightning
 
+three.js
+
 ```js
 const handle = fx.loop('cast/charge:lightning', [0,1,0], { style: 'realistic' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("cast/charge", transform, element: "lightning", style: "realistic");
+// On teardown, call handle.Stop();
+```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/charge/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/charge/realistic.fx.json)
 

@@ -1,6 +1,6 @@
 # 3D game effects | Tavlei FX
 
-3D game effects · 461 effects. Choose a spell, play it in 3D and download a working three.js project.
+3D game effects · 461 effects. Describe an effect to your coding agent or try it here. Each entry includes Unity and three.js calls.
 
 [Open interactive preview](https://tavlei.github.io/tavlei-fx/catalog/) · [Setup guide](https://github.com/tavlei/tavlei-fx#threejs)
 

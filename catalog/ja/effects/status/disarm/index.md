@@ -6,17 +6,29 @@ Disarm · Status effect · Toon · Physical · three.js WebGL プレビュー
 
 ID  status/disarm
 
-設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+設定済みの fx で、毎フレーム fx.update(dt) に経過時間を秒単位で渡してください。ステータスの target は THREE.Object3D です。
+
+Unity 6 URP プレビュー版。MonoBehaviour に Tavlei.Fx をインポートし、target には Transform を指定します。ブラウザーでの描画には three.js を使用します。
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 physical
 
+three.js
+
 ```js
-const handle = fx.loop('status/disarm:physical', [0,1,0], { style: 'toon' })
+const handle = fx.status(target, 'status/disarm:physical', { seconds: 3, style: 'toon' })
+// On teardown, call handle.remove()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Status(transform, "status/disarm", seconds: 3f, element: "physical", style: "toon");
+// On teardown, call handle.Remove();
+```
 
 [ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/disarm/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/disarm/toon.fx.json)
 

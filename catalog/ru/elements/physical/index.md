@@ -1,6 +1,6 @@
 # Physical | Tavlei FX
 
-Physical · 91 эфф.. Выберите эффект, покрутите его в 3D и скачайте рабочий проект на three.js.
+Physical · 91 эфф.. Опишите эффект агенту или выберите его здесь. У каждого эффекта есть код для Unity и three.js.
 
 [Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/elements/physical/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
 

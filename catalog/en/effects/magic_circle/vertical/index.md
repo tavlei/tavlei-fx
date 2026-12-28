@@ -6,17 +6,29 @@ Vertical · Magic circle / rune · Toon · Arcane · Dark · Fire · Holy · Ice
 
 ID  magic_circle/vertical
 
-Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.
+
+Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 arcane, dark, fire, holy, ice, nature
 
+three.js
+
 ```js
 const handle = fx.loop('magic_circle/vertical:arcane', [0,1,0], { style: 'toon' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("magic_circle/vertical", transform, element: "arcane", style: "toon");
+// On teardown, call handle.Stop();
+```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/vertical/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/vertical/toon.fx.json)
 

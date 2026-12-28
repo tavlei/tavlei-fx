@@ -1,6 +1,6 @@
 # Screen effect | Tavlei FX
 
-Screen effect · 13 эфф.. Выберите эффект, покрутите его в 3D и скачайте рабочий проект на three.js.
+Screen effect · 13 эфф.. Опишите эффект агенту или выберите его здесь. У каждого эффекта есть код для Unity и three.js.
 
 [Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/screen/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
 

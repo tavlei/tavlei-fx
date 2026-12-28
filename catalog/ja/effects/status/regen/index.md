@@ -6,17 +6,29 @@ Regen · Status effect · Toon / Realistic · Nature · three.js WebGL プレビ
 
 ID  status/regen
 
-設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+設定済みの fx で、毎フレーム fx.update(dt) に経過時間を秒単位で渡してください。ステータスの target は THREE.Object3D です。
+
+Unity 6 URP プレビュー版。MonoBehaviour に Tavlei.Fx をインポートし、target には Transform を指定します。ブラウザーでの描画には three.js を使用します。
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 nature
 
+three.js
+
 ```js
-const handle = fx.loop('status/regen:nature', [0,1,0], { style: 'toon' })
+const handle = fx.status(target, 'status/regen:nature', { seconds: 3, style: 'toon' })
+// On teardown, call handle.remove()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Status(transform, "status/regen", seconds: 3f, element: "nature", style: "toon");
+// On teardown, call handle.Remove();
+```
 
 [ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/regen/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/regen/toon.fx.json)
 
@@ -27,11 +39,19 @@ const handle = fx.loop('status/regen:nature', [0,1,0], { style: 'toon' })
 
 nature
 
+three.js
+
 ```js
-const handle = fx.loop('status/regen:nature', [0,1,0], { style: 'realistic' })
+const handle = fx.status(target, 'status/regen:nature', { seconds: 3, style: 'realistic' })
+// On teardown, call handle.remove()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Status(transform, "status/regen", seconds: 3f, element: "nature", style: "realistic");
+// On teardown, call handle.Remove();
+```
 
 [ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/regen/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/regen/realistic.fx.json)
 

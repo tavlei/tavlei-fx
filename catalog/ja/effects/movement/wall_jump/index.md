@@ -6,14 +6,26 @@ Wall jump · Movement polish · Toon · Earth · Neutral · three.js WebGL プ�
 
 ID  movement/wall_jump
 
-設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+設定済みの fx で、毎フレーム fx.update(dt) に経過時間を秒単位で渡してください。ステータスの target は THREE.Object3D です。
+
+Unity 6 URP プレビュー版。MonoBehaviour に Tavlei.Fx をインポートし、target には Transform を指定します。ブラウザーでの描画には three.js を使用します。
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 earth, neutral
 
+three.js
+
 ```js
 fx.play('movement/wall_jump:earth', { at: [0,0,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("movement/wall_jump", transform.position, element: "earth", style: "toon");
 ```
 
 [ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/wall_jump/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/wall_jump/toon.fx.json)

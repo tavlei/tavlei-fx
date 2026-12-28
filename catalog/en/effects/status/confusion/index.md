@@ -6,17 +6,29 @@ Confusion · Status effect · Toon · Arcane · Three.js WebGL preview
 
 ID  status/confusion
 
-Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.
+
+Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 arcane
 
+three.js
+
 ```js
-const handle = fx.loop('status/confusion:arcane', [0,1,0], { style: 'toon' })
+const handle = fx.status(target, 'status/confusion:arcane', { seconds: 3, style: 'toon' })
+// On teardown, call handle.remove()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Status(transform, "status/confusion", seconds: 3f, element: "arcane", style: "toon");
+// On teardown, call handle.Remove();
+```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/confusion/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/confusion/toon.fx.json)
 

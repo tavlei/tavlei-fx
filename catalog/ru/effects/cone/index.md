@@ -1,6 +1,6 @@
 # Cone / breath | Tavlei FX
 
-Cone / breath · 7 эфф.. Выберите эффект, покрутите его в 3D и скачайте рабочий проект на three.js.
+Cone / breath · 7 эфф.. Опишите эффект агенту или выберите его здесь. У каждого эффекта есть код для Unity и three.js.
 
 [Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/cone/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
 

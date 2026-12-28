@@ -1,6 +1,6 @@
 # Liquid splash | Tavlei FX
 
-Liquid splash · 10 effects. Choose a spell, play it in 3D and download a working three.js project.
+Liquid splash · 10 effects. Describe an effect to your coding agent or try it here. Each entry includes Unity and three.js calls.
 
 [Open interactive preview](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/) · [Setup guide](https://github.com/tavlei/tavlei-fx#threejs)
 

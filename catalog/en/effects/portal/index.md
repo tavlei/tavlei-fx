@@ -1,6 +1,6 @@
 # Portal | Tavlei FX
 
-Portal · 4 effects. Choose a spell, play it in 3D and download a working three.js project.
+Portal · 4 effects. Describe an effect to your coding agent or try it here. Each entry includes Unity and three.js calls.
 
 [Open interactive preview](https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/) · [Setup guide](https://github.com/tavlei/tavlei-fx#threejs)
 

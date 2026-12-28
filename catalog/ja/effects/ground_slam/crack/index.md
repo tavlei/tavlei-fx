@@ -6,14 +6,26 @@ Crack · Ground slam / cracks · Toon / Realistic · Earth · Fire · Ice · Lig
 
 ID  ground_slam/crack
 
-設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+設定済みの fx で、毎フレーム fx.update(dt) に経過時間を秒単位で渡してください。ステータスの target は THREE.Object3D です。
+
+Unity 6 URP プレビュー版。MonoBehaviour に Tavlei.Fx をインポートし、target には Transform を指定します。ブラウザーでの描画には three.js を使用します。
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 earth, fire, ice, lightning
 
+three.js
+
 ```js
 fx.play('ground_slam/crack:earth', { at: [0,0,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("ground_slam/crack", transform.position, element: "earth", style: "toon");
 ```
 
 [ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/crack/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/crack/toon.fx.json)
@@ -37,8 +49,16 @@ fx.play('ground_slam/crack:earth', { at: [0,0,0], style: 'toon' })
 
 earth, fire, ice, lightning
 
+three.js
+
 ```js
 fx.play('ground_slam/crack:earth', { at: [0,0,0], style: 'realistic' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("ground_slam/crack", transform.position, element: "earth", style: "realistic");
 ```
 
 [ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/crack/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/crack/realistic.fx.json)

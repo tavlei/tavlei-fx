@@ -1,6 +1,6 @@
 # Sky strike / meteor | Tavlei FX
 
-Sky strike / meteor · 10 эфф.. Выберите эффект, покрутите его в 3D и скачайте рабочий проект на three.js.
+Sky strike / meteor · 10 эфф.. Опишите эффект агенту или выберите его здесь. У каждого эффекта есть код для Unity и three.js.
 
 [Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/sky_strike/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
 

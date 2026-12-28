@@ -6,14 +6,26 @@ Meteor · Sky strike / meteor · Toon / Realistic · Fire · Ice · three.js Web
 
 ID  sky_strike/meteor
 
-请先配置 fx 实例。每帧调用一次 fx.update(dt)，时间单位为秒。
+先配置 fx，再每帧调用一次 fx.update(dt)，时间单位为秒。状态特效的 target 是 THREE.Object3D。
+
+Unity 6 URP 预览版。在 MonoBehaviour 中引入 Tavlei.Fx。target 的类型是 Transform。浏览器使用 three.js 渲染。
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 fire, ice
 
+three.js
+
 ```js
 fx.play('sky_strike/meteor:fire', { at: [0,0,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("sky_strike/meteor", transform.position, element: "fire", style: "toon");
 ```
 
 [源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/meteor/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/meteor/toon.fx.json)
@@ -25,8 +37,16 @@ fx.play('sky_strike/meteor:fire', { at: [0,0,0], style: 'toon' })
 
 fire, ice
 
+three.js
+
 ```js
 fx.play('sky_strike/meteor:fire', { at: [0,0,0], style: 'realistic' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("sky_strike/meteor", transform.position, element: "fire", style: "realistic");
 ```
 
 [源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/meteor/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/meteor/realistic.fx.json)

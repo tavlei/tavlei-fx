@@ -1,6 +1,6 @@
 # Smoke / dust cloud | Tavlei FX
 
-Smoke / dust cloud · 10 件. 3D で動きを確認して、実行できる three.js プロジェクトをダウンロードできます。
+Smoke / dust cloud · 10 件. コーディングエージェントにエフェクトを伝えるか、ここで試してください。各項目に Unity と three.js のコード例があります。
 
 [プレビューを開く](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/smoke_cloud/) · [導入ガイド](https://github.com/tavlei/tavlei-fx#threejs)
 

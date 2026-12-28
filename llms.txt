@@ -1,8 +1,11 @@
 # Tavlei FX
 
-> MIT-licensed game effects for three.js with an interactive preview and downloadable example for each style.
+> 3D game effects for coding agents. Use one effect ID in Unity 6 URP or three.js. WebGL previews run in three.js. Unity visual parity is under review.
 
-- [Installation and Vite setup](https://github.com/tavlei/tavlei-fx#threejs)
+- [Agent instructions](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+- [Find an effect with CLI or MCP](https://github.com/tavlei/tavlei-fx/tree/main/tools/cli)
+- [Unity installation and C# examples](https://github.com/tavlei/tavlei-fx#unity)
+- [three.js installation and Vite setup](https://github.com/tavlei/tavlei-fx#threejs)
 - [All 461 effects](https://tavlei.github.io/tavlei-fx/catalog/en/effects/index.md)
 - [All example calls](https://tavlei.github.io/tavlei-fx/catalog/llms-full.txt)
 - [Additional studies in review](https://tavlei.github.io/tavlei-fx/preview/)

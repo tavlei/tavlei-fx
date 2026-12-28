@@ -6,17 +6,29 @@ Whirlwind · Vortex / tornado · Toon / Realistic · Fire · Wind · Просм�
 
 ID  vortex/whirlwind
 
-Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+Настройте fx и вызывайте fx.update(dt) один раз за кадр. Время указывайте в секундах. Для статусов target — объект THREE.Object3D.
+
+Unity 6 URP в режиме превью. Подключите Tavlei.Fx в MonoBehaviour. Для target нужен Transform. В браузере используется three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 fire, wind
 
+three.js
+
 ```js
 const handle = fx.loop('vortex/whirlwind:wind', [0,1,0], { style: 'toon' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("vortex/whirlwind", transform, element: "wind", style: "toon");
+// On teardown, call handle.Stop();
+```
 
 [Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlwind/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlwind/toon.fx.json)
 
@@ -32,11 +44,19 @@ const handle = fx.loop('vortex/whirlwind:wind', [0,1,0], { style: 'toon' })
 
 fire, wind
 
+three.js
+
 ```js
 const handle = fx.loop('vortex/whirlwind:wind', [0,1,0], { style: 'realistic' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("vortex/whirlwind", transform, element: "wind", style: "realistic");
+// On teardown, call handle.Stop();
+```
 
 [Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlwind/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlwind/realistic.fx.json)
 

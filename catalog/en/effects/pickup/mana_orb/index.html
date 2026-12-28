@@ -19,9 +19,9 @@
 <script defer type="module" src="/tavlei-fx/catalog/assets/detail.js"></script>
 </head><body data-lang="en" data-count="effects">
 <header><nav class="wrap nav">
- <a class="brand" href="/tavlei-fx/catalog/en/"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 1L26 14L20 36L14 14ZM2 10L11 14L16 32L3 19ZM38 10L37 19L24 32L29 14Z"/></svg>Tavlei FX</a>
+ <a class="brand" href="https://tavlei.github.io/tavlei-fx/"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 1L26 14L20 36L14 14ZM2 10L11 14L16 32L3 19ZM38 10L37 19L24 32L29 14Z"/></svg>Tavlei FX</a>
  <a href="/tavlei-fx/catalog/en/effects/" class="nav-catalog">Library</a>
- <a href="https://tavlei.github.io/tavlei-fx/" class="nav-across">Arena</a>
+ <a href="https://tavlei.github.io/tavlei-fx/#examples" class="nav-across">Arena</a>
  <a href="https://tavlei.github.io/tavlei-fx/preview/" class="nav-across">In review</a>
  <div class="spacer"></div>
  <select id="language" aria-label="Language"><option value="/tavlei-fx/catalog/en/effects/pickup/mana_orb/" selected>English</option><option value="/tavlei-fx/catalog/ru/effects/pickup/mana_orb/">Русский</option><option value="/tavlei-fx/catalog/zh/effects/pickup/mana_orb/">简体中文</option><option value="/tavlei-fx/catalog/ja/effects/pickup/mana_orb/">日本語</option></select>
@@ -51,15 +51,29 @@
  <label><span>Style</span><select id="style" disabled><option value="toon">Toon</option></select></label>
  <label><span>Element</span><select id="element"><option value="arcane" selected>Arcane</option><option value="water">Water</option></select></label>
  </div>
- <div class="cta"><button type="button" class="primary" id="zip">↓ &nbsp;Download ZIP</button>
+ <div class="snippet">
+ <div><select id="engine" aria-label="Engine"><option value="three">three.js</option><option value="unity">Unity 6 URP</option></select>
+ <button id="copy" class="text" type="button">Copy call</button></div>
+ <pre><code id="snippet">const handle = fx.loop('pickup/mana_orb:arcane', [0,1,0], { style: 'toon' })
+// On teardown, call handle.stop()</code></pre></div>
+ <p class="small" id="setup">Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.</p>
+ <div class="agentRow">
+ <button id="copy-task" class="primary" type="button">Copy for agent</button>
+ <details><summary>Read agent instructions</summary><pre id="task">Add pickup/mana_orb:arcane (toon) to my three.js game using Tavlei FX.
+Read https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx for installation and API details.
+Connect the effect to the existing gameplay event. Leave damage and collision logic unchanged.
+Reuse the current scene, renderer and frame loop. Call fx.update(dt) once per frame in seconds. Keep existing registry entries and serve the selected assets.
+Adapt the anchors to the game:
+const handle = fx.loop('pickup/mana_orb:arcane', [0,1,0], { style: 'toon' })
+When the effect ends, clean up with handle.stop()
+Test the event twice. Check for missing assets and lingering effects.</pre></details>
+ </div>
+ <textarea id="manual" readonly hidden aria-label="Copy call"></textarea>
+ <div class="cta"><button type="button" class="text" id="zip">Download three.js ZIP</button>
  <button type="button" class="text" id="share">Copy link</button>
  <button type="button" class="text" id="embed">Copy embed</button></div>
- <p class="small" id="help" role="status">Includes an offline player, editable project and the assets for this style.</p>
- <div class="snippet"><div><h2>Use in three.js</h2><button id="copy" class="text" type="button">Copy call</button></div>
- <pre><code id="snippet">const handle = fx.loop('pickup/mana_orb:arcane', [0,1,0], { style: 'toon' })</code></pre></div>
- <textarea id="manual" readonly hidden aria-label="Copy call"></textarea>
- <p class="small">Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.</p>
- <nav class="out"><a href="https://github.com/tavlei/tavlei-fx#threejs">Setup guide</a><a id="source" href="https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/mana_orb/toon.fx.ts">Source</a><a href="/tavlei-fx/catalog/en/effects/pickup/mana_orb/index.md">Markdown</a></nav>
+ <p class="small" id="help" role="status">The ZIP includes an offline player, an editable three.js project and the assets for this style.</p>
+ <nav class="out"><a href="https://github.com/tavlei/tavlei-fx#threejs" id="setup-guide">Setup guide</a><a id="source" href="https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/mana_orb/toon.fx.ts">Source</a><a href="/tavlei-fx/catalog/en/effects/pickup/mana_orb/index.md">Markdown</a></nav>
  <details class="spec"><summary>Details</summary>
  <dl><dt>Emitters</dt><dd id="count">31</dd>
  <dt>Phases</dt><dd id="phases">loop → proc</dd></dl><a id="fxir" href="https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/mana_orb/toon.fx.json">Original FXIR</a>
@@ -78,8 +92,8 @@
   <div class="picture"><img alt="" style="transform:scale(2.259) translate(0%,9.844%)" loading="lazy" decoding="async" src="/tavlei-fx/catalog/thumbs/pickup/chest_open/toon.png" width="320" height="320"><span aria-hidden="true">↗</span></div>
   <div class="caption"><strong>Chest open</strong><span>Pickup / collectible</span></div>
  </a></div></section>
- <script id="study" type="application/json">{"rows":[{"id":"pickup/mana_orb","slug":"pickup/mana_orb/toon","role":"pickup","variant":"mana_orb","style":"toon","brief":"floating blue orb bobbing with motes; on pickup it zips into the player","elements":["arcane","water"],"element":"arcane","source":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/mana_orb/toon.fx.ts","definition":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/mana_orb/toon.fx.json","duration":2,"lifecycle":"compound","count":31,"phases":["loop","proc"],"files":[],"crop":[2.35,0,0],"frame":0.08333333333333333,"single":false,"from":[0,1,0],"to":[0,1,0],"fov":40,"camera":{"position":[0,1.5,6],"lookAt":[0,1,0]}}],"t":{"title":"3D game effects","claim":"Choose a spell, play it in 3D and download a working three.js project.","arena":"Arena","review":"In review","collection":"Library","github":"Star on GitHub","browse":"Browse all effects","guide":"Setup guide","source":"Source","download":"Download ZIP","starter":"Includes an offline player, editable project and the assets for this style.","zipReady":"Extract the ZIP and open Play.html.","working":"Preparing ZIP…","retry":"Check your connection and try again.","search":"Search by name, element or effect ID","choose":"All roles","allElements":"All elements","allStyles":"All styles","clear":"Clear filters","none":"No effects match these filters.","back":"All effects","next":"Next","prev":"Previous","replay":"Replay","pause":"Pause","play":"Play","hit":"Hit","scene":"Preview scene","settings":["Studio","Harbor","Mage","Duel"],"light":"Light background","dark":"Dark background","orbit":"Drag to orbit","offline":"Static preview. WebGL 2 is required for live playback.","code":"Use in three.js","copy":"Copy call","copied":"Copied","copyLink":"Copy link","embed":"Copy embed","speed":"Playback speed","style":"Style","element":"Element","timeline":"Timeline","duration":"Duration","details":"Details","emitters":"Emitters","phase":"Phases","related":"More in this family","setup":"Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.","filename":"Original FXIR","license":"MIT code · Asset credits in each download","full":"Full catalog","render":"Open interactive preview","agent":"For agents","playing":"Loading the effect…","tags":"Browse by role or element","provenance":"Asset provenance","total":"effects","language":"Language","show":"View","previews":"Three.js WebGL preview","view":"Camera reset"}}</script></main>
+ <script id="study" type="application/json">{"rows":[{"id":"pickup/mana_orb","slug":"pickup/mana_orb/toon","role":"pickup","variant":"mana_orb","style":"toon","brief":"floating blue orb bobbing with motes; on pickup it zips into the player","elements":["arcane","water"],"element":"arcane","source":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/mana_orb/toon.fx.ts","definition":"https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/mana_orb/toon.fx.json","duration":2,"lifecycle":"compound","count":31,"phases":["loop","proc"],"files":[],"crop":[2.35,0,0],"frame":0.08333333333333333,"single":false,"from":[0,1,0],"to":[0,1,0],"fov":40,"camera":{"position":[0,1.5,6],"lookAt":[0,1,0]}}],"t":{"title":"3D game effects","claim":"Describe an effect to your coding agent or try it here. Each entry includes Unity and three.js calls.","arena":"Arena","review":"In review","collection":"Library","github":"Star on GitHub","browse":"Browse all effects","guide":"Setup guide","source":"Source","download":"Download three.js ZIP","starter":"The ZIP includes an offline player, an editable three.js project and the assets for this style.","zipReady":"Extract the ZIP and open Play.html.","working":"Preparing ZIP…","retry":"Check your connection and try again.","search":"Search by name, element or effect ID","choose":"All roles","allElements":"All elements","allStyles":"All styles","clear":"Clear filters","none":"No effects match these filters.","back":"All effects","next":"Next","prev":"Previous","replay":"Replay","pause":"Pause","play":"Play","hit":"Hit","scene":"Preview scene","settings":["Studio","Harbor","Mage","Duel"],"light":"Light background","dark":"Dark background","orbit":"Drag to orbit","offline":"Static preview. WebGL 2 is required for live playback.","code":"Use in three.js","copy":"Copy call","copied":"Copied","copyLink":"Copy link","embed":"Copy embed","speed":"Playback speed","style":"Style","element":"Element","timeline":"Timeline","duration":"Duration","details":"Details","emitters":"Emitters","phase":"Phases","related":"More in this family","setup":"Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.","filename":"Original FXIR","license":"MIT code · Asset credits in each download","full":"Full catalog","render":"Open interactive preview","agent":"For agents","playing":"Loading the effect…","tags":"Browse by role or element","provenance":"Asset provenance","total":"effects","language":"Language","show":"View","previews":"Three.js WebGL preview","view":"Camera reset","engine":"Engine","agentCopy":"Copy for agent","agentRead":"Read agent instructions","unitySetup":"Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js."}}</script></main>
 <footer class="wrap"><div><strong>Tavlei FX</strong><span>MIT code · Asset credits in each download</span></div>
- <nav><a href="/tavlei-fx/catalog/en/effects/">Full catalog</a><a href="https://tavlei.github.io/tavlei-fx/">Arena</a><a href="https://tavlei.github.io/tavlei-fx/preview/">In review</a>
+ <nav><a href="/tavlei-fx/catalog/en/effects/">Full catalog</a><a href="https://tavlei.github.io/tavlei-fx/#examples">Arena</a><a href="https://tavlei.github.io/tavlei-fx/preview/">In review</a>
  <a href="/tavlei-fx/catalog/llms.txt">For agents</a><a href="https://github.com/tavlei/tavlei-fx">GitHub</a></nav><nav><a href="/tavlei-fx/catalog/en/effects/pickup/mana_orb/">English</a><a href="/tavlei-fx/catalog/ru/effects/pickup/mana_orb/">Русский</a><a href="/tavlei-fx/catalog/zh/effects/pickup/mana_orb/">简体中文</a><a href="/tavlei-fx/catalog/ja/effects/pickup/mana_orb/">日本語</a></nav></footer>
 </body></html>

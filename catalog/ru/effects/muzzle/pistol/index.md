@@ -6,14 +6,26 @@ Pistol · Muzzle flash · Toon / Realistic · Physical · Просмотр в We
 
 ID  muzzle/pistol
 
-Вызовите метод у настроенного объекта fx. Передавайте в fx.update(dt) время в секундах один раз за кадр.
+Настройте fx и вызывайте fx.update(dt) один раз за кадр. Время указывайте в секундах. Для статусов target — объект THREE.Object3D.
+
+Unity 6 URP в режиме превью. Подключите Tavlei.Fx в MonoBehaviour. Для target нужен Transform. В браузере используется three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 neutral, physical
 
+three.js
+
 ```js
 fx.play('muzzle/pistol:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("muzzle/pistol", from: transform, to: target, element: "physical", style: "toon");
 ```
 
 [Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/pistol/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/pistol/toon.fx.json)
@@ -25,8 +37,16 @@ fx.play('muzzle/pistol:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' }
 
 physical
 
+three.js
+
 ```js
 fx.play('muzzle/pistol:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })
+```
+
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+Fx.Play("muzzle/pistol", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
 [Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/pistol/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/pistol/realistic.fx.json)

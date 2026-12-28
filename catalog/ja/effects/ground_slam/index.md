@@ -1,6 +1,6 @@
 # Ground slam / cracks | Tavlei FX
 
-Ground slam / cracks · 5 件. 3D で動きを確認して、実行できる three.js プロジェクトをダウンロードできます。
+Ground slam / cracks · 5 件. コーディングエージェントにエフェクトを伝えるか、ここで試してください。各項目に Unity と three.js のコード例があります。
 
 [プレビューを開く](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/ground_slam/) · [導入ガイド](https://github.com/tavlei/tavlei-fx#threejs)
 

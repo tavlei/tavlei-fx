@@ -588,12 +588,20 @@ label span {
 .snippet > div {
   justify-content: space-between;
 }
-.snippet h2 {
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.012em;
+.agentRow {
+  display: flex;
+  margin-top: 16px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 20px;
 }
+.agentRow details {
+  min-width: 0;
+  font-size: 14px;
+}
+.agentRow details[open] { flex-basis: 100%; }
+.agentRow summary { color: var(--soft); cursor: pointer; }
+#engine { font-weight: 600; }
 .snippet button {
   font-size: 14px;
 }

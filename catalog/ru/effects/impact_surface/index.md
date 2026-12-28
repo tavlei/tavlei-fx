@@ -1,6 +1,6 @@
 # Surface impact | Tavlei FX
 
-Surface impact · 16 эфф.. Выберите эффект, покрутите его в 3D и скачайте рабочий проект на three.js.
+Surface impact · 16 эфф.. Опишите эффект агенту или выберите его здесь. У каждого эффекта есть код для Unity и three.js.
 
 [Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/impact_surface/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
 

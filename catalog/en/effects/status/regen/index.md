@@ -6,17 +6,29 @@ Regen · Status effect · Toon / Realistic · Nature · Three.js WebGL preview
 
 ID  status/regen
 
-Use this call with a configured fx instance. Advance fx.update(dt) once per frame in seconds.
+Use a configured fx instance and update it once per frame in seconds. For status effects, target is a THREE.Object3D.
+
+Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Toon
 
 nature
 
+three.js
+
 ```js
-const handle = fx.loop('status/regen:nature', [0,1,0], { style: 'toon' })
+const handle = fx.status(target, 'status/regen:nature', { seconds: 3, style: 'toon' })
+// On teardown, call handle.remove()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Status(transform, "status/regen", seconds: 3f, element: "nature", style: "toon");
+// On teardown, call handle.Remove();
+```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/regen/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/regen/toon.fx.json)
 
@@ -27,11 +39,19 @@ Phases  loop → outro → proc
 
 nature
 
+three.js
+
 ```js
-const handle = fx.loop('status/regen:nature', [0,1,0], { style: 'realistic' })
+const handle = fx.status(target, 'status/regen:nature', { seconds: 3, style: 'realistic' })
+// On teardown, call handle.remove()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Status(transform, "status/regen", seconds: 3f, element: "nature", style: "realistic");
+// On teardown, call handle.Remove();
+```
 
 [Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/regen/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/regen/realistic.fx.json)
 

@@ -1,6 +1,6 @@
 # Nova / shockwave ring | Tavlei FX
 
-Nova / shockwave ring · 8 эфф.. Выберите эффект, покрутите его в 3D и скачайте рабочий проект на three.js.
+Nova / shockwave ring · 8 эфф.. Опишите эффект агенту или выберите его здесь. У каждого эффекта есть код для Unity и three.js.
 
 [Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/nova/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
 

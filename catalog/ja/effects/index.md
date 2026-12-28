@@ -1,6 +1,6 @@
 # 全カタログ | Tavlei FX
 
-全カタログ · 461 件. 3D で動きを確認して、実行できる three.js プロジェクトをダウンロードできます。
+全カタログ · 461 件. コーディングエージェントにエフェクトを伝えるか、ここで試してください。各項目に Unity と three.js のコード例があります。
 
 [プレビューを開く](https://tavlei.github.io/tavlei-fx/catalog/ja/effects/) · [導入ガイド](https://github.com/tavlei/tavlei-fx#threejs)
 

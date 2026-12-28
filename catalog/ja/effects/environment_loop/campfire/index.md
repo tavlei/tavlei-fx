@@ -6,17 +6,29 @@ Campfire · Environment loop · Stylized realistic / Realistic / Toon · Fire ·
 
 ID  environment_loop/campfire
 
-設定済みの fx で呼び出してください。毎フレーム fx.update(dt) に経過時間を秒単位で渡します。
+設定済みの fx で、毎フレーム fx.update(dt) に経過時間を秒単位で渡してください。ステータスの target は THREE.Object3D です。
+
+Unity 6 URP プレビュー版。MonoBehaviour に Tavlei.Fx をインポートし、target には Transform を指定します。ブラウザーでの描画には three.js を使用します。
+
+[Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
 ## Stylized realistic
 
 fire
 
+three.js
+
 ```js
 const handle = fx.loop('environment_loop/campfire:fire', [0,1,0], { style: 'stylized_realistic' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("environment_loop/campfire", transform, element: "fire", style: "stylized_realistic");
+// On teardown, call handle.Stop();
+```
 
 [ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/campfire/stylized_realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/campfire/stylized_realistic.fx.json)
 
@@ -31,11 +43,19 @@ const handle = fx.loop('environment_loop/campfire:fire', [0,1,0], { style: 'styl
 
 fire
 
+three.js
+
 ```js
 const handle = fx.loop('environment_loop/campfire:fire', [0,1,0], { style: 'realistic' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("environment_loop/campfire", transform, element: "fire", style: "realistic");
+// On teardown, call handle.Stop();
+```
 
 [ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/campfire/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/campfire/realistic.fx.json)
 
@@ -50,11 +70,19 @@ const handle = fx.loop('environment_loop/campfire:fire', [0,1,0], { style: 'real
 
 fire
 
+three.js
+
 ```js
 const handle = fx.loop('environment_loop/campfire:fire', [0,1,0], { style: 'toon' })
+// On teardown, call handle.stop()
 ```
 
-`handle.stop()`
+[Unity 6 URP](https://github.com/tavlei/tavlei-fx#unity)
+
+```csharp
+var handle = Fx.Loop("environment_loop/campfire", transform, element: "fire", style: "toon");
+// On teardown, call handle.Stop();
+```
 
 [ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/campfire/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/campfire/toon.fx.json)
 

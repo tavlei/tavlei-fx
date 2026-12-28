@@ -1,6 +1,6 @@
 # Spawn / appear | Tavlei FX
 
-Spawn / appear · 6 эфф.. Выберите эффект, покрутите его в 3D и скачайте рабочий проект на three.js.
+Spawn / appear · 6 эфф.. Опишите эффект агенту или выберите его здесь. У каждого эффекта есть код для Unity и three.js.
 
 [Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/spawn/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
 

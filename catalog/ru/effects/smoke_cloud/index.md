@@ -1,6 +1,6 @@
 # Smoke / dust cloud | Tavlei FX
 
-Smoke / dust cloud · 10 эфф.. Выберите эффект, покрутите его в 3D и скачайте рабочий проект на three.js.
+Smoke / dust cloud · 10 эфф.. Опишите эффект агенту или выберите его здесь. У каждого эффекта есть код для Unity и three.js.
 
 [Открыть в 3D](https://tavlei.github.io/tavlei-fx/catalog/ru/effects/smoke_cloud/) · [Подключение](https://github.com/tavlei/tavlei-fx#threejs)
 
