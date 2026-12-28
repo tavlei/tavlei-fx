@@ -43,7 +43,8 @@ function example() {
     ['burst', shot.burst],
   ]) {
     el(key).textContent = id;
-    el(key).href = '../../?' + new URLSearchParams({ fx: id, style: 'toon', engine });
+    const catalog = document.documentElement.hasAttribute('data-portable') ? '../../index.html' : '../../';
+    el(key).href = catalog + '?' + new URLSearchParams({ fx: id, style: 'toon', engine });
   }
   clear('copy-result');
 }

@@ -24,7 +24,7 @@ Inspect the game root, renderer, frame loop, world units and gameplay event. Reu
 With Node.js 22.23 or later and npm, run one lookup without a checkout.
 
 ```sh
-npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.3/tavlei-fx-tools-0.1.0-preview.3.tgz tavlei-fx find "ice nova" --json
+npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.4/tavlei-fx-tools-0.1.0-preview.4.tgz tavlei-fx find "ice nova" --json
 ```
 
 In a local Tavlei FX checkout with `catalog.json` and `effects/`, run `npm ci` at its root once. Use these commands there.
@@ -43,9 +43,12 @@ npx tavlei-fx list --role nova
 | Burst at a point | `fx.play('nova/ring:ice', { at })` | `Fx.Play("nova/ring", at, element: "ice")` |
 | Projectile | `fx.play('projectile/orb:fire', { from, to })` | `Fx.Play("projectile/orb", from: from, to: to, element: "fire")` |
 | Timed overlay | `fx.status(enemy, 'status/burn', { seconds: 3 })` | `Fx.Status(enemy, "status/burn", seconds: 3f)` |
+| Wings on a player | `fx.loop('aura/wings:fire', back)` | `Fx.Loop("aura/wings", back, element: "fire")` |
 | Persistent torch | `fx.loop('environment_loop/torch', at)` | `Fx.Loop("environment_loop/torch", at)` |
 
 Use world positions for ground effects and a hand or staff origin for projectiles. Trigger one-shots on game events. Retain loop handles and stop them on exit. Keep hit detection and damage in game logic. See [adaptation notes](references/adapt.md).
+
+For a loop on a moving player, pass a child Object3D or Transform at the attachment point as `back`. A position captures one moment. Keep one handle per player, stop it on landing or cancellation and check a second flight. [Compare both placements](https://tavlei.github.io/tavlei-fx/guides/moving-wings/).
 
 For a named three.js arena scene, a selective registry or a Vite starter, use the [layer export guide](references/combos.md).
 

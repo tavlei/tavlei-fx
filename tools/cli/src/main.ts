@@ -65,7 +65,7 @@ export async function main(argv: string[]): Promise<number> {
       const unity = values.code === 'unity';
       const ex = unity ? r.example.unity : r.example;
       if (unity) out('// Unity 6 URP. Import Tavlei.Fx in a MonoBehaviour. Any target is a Transform.');
-      else out('// Use a configured fx instance. Advance fx.update(dt) once per frame in seconds.');
+      else out('// Use a configured fx instance. Advance fx.update(dt) once per frame in seconds. Any target is an Object3D.');
       out(ex.source);
       if (ex.cleanup) out('// On teardown: ' + ex.cleanup);
       return 0;

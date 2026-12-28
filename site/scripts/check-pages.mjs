@@ -39,6 +39,7 @@ for (const page of htmls) {
     assert.equal(fx.id, row.id);
     assert.equal(fx.style, row.style);
     assert.deepEqual(row.elements, Object.keys(fx.elements));
+    assert.deepEqual(row.attach, fx.taxonomy.attach);
     assert.ok(existsSync(join(root, 'thumbs/' + row.slug + '.png')));
     assert.match(
       row.source,
@@ -211,6 +212,10 @@ try {
   assert.match(await p.textContent('#snippet'), /fx\.status\(target,/);
   assert.ok(!new URL(p.url()).searchParams.has('engine'));
   await fit();
+  await go('en/effects/aura/wings/?style=realistic&element=fire');
+  await p.locator('#play').waitFor();
+  assert.match(await p.textContent('#snippet'), /fx\.loop\('aura\/wings:fire', target,/);
+  assert.match(await p.textContent('#task'), /child Object3D/);
   await go('en/effects/vortex/black_hole/');
   await p.locator('#play').waitFor();
   assert.equal(await p.textContent('#play'), 'Play');

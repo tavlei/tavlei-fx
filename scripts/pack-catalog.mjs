@@ -8,6 +8,7 @@ import { strToU8, zipSync } from 'three/addons/libs/fflate.module.js';
 import { buildSearchData } from './home-search.ts';
 import { assetsFor, assetMime } from './fx-assets.mjs';
 import { stillName } from './still-name.mjs';
+import { buildGuide } from './game-guides.mjs';
 
 const catalog = process.argv[2] ?? 'out/catalog';
 const output = process.argv[3] ?? 'out/Tavlei-FX-Catalog.zip';
@@ -105,6 +106,7 @@ const hero = between('<section class="hero wrap"', '<section class="wrap example
   .replace('</form>', '</div>')
   .replace('type="submit"', 'type="button"')
   .replace('href="catalog/"', 'href="' + site + 'catalog/"')
+  .replace(/href="guides\/(moving-wings|projectile-impact)\/"/g, 'href="guides/$1/index.html"')
   .replaceAll('href="https://', 'target="_blank" rel="noopener noreferrer" href="https://');
 if (!hero.includes('id="library"') || hero.includes('{{count}}') || hero.includes('<form')) throw Error('Check the portable picker');
 const github = between('<a class="github"', '</header>').replace(
@@ -145,6 +147,7 @@ add('home/search.js', bundle('examples/portable/home.js'));
 add(
   'embed/index.html',
   read('examples/embed/index.html')
+    .replace('href="../catalog/"', 'href="../index.html"')
     .replace('<html lang="en">', '<html lang="en" data-portable>')
     .replace(
       '<script type="module" src="player.js"></script>',
@@ -153,6 +156,7 @@ add(
 );
 add('embed/files.js', 'globalThis.TavleiFiles=' + JSON.stringify(files) + ';\n');
 add('embed/frame.js', bundle('examples/portable/frame.js'));
+for (const name of ['impact', 'flight']) await buildGuide(name, { add, resource });
 add('licenses/assets.json', JSON.stringify(sources, null, 2));
 const licenses = [
   'LICENSE.txt',
@@ -176,7 +180,9 @@ add(
 Extract the entire archive first. Open index.html in your browser.
 Pick an effect by role or type a description. Change the style and element in the preview, then choose an engine. Copy code or a task for a coding agent.
 
-The catalog, stills and animation work offline. Use WebGL 2 for motion. The external links, installation and shared links need the internet. The ZIP contains a preview tool. Install the game runtime separately.
+Try both interactive lessons in the setup section. Compare impact timing on a moving target, or attach wings to a flying character.
+
+The catalog, stills, animation and lessons work offline. Use WebGL 2 for motion. The external links, installation and shared links need the internet. The ZIP contains a preview tool. Install the game runtime separately.
 
 WebGL previews run in three.js. Unity 6 URP is in preview.
 Source, installation and attribution: ${docs}

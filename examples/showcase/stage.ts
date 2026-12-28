@@ -104,7 +104,7 @@ export function buildStage(scene:T.Scene) {
       opacity:a,depthWrite:false,blending:shadow?T.NormalBlending:T.AdditiveBlending}));
     mesh.rotation.x=-Math.PI/2;mesh.position.set(x,.012,z);scene.add(mesh);return mesh;
   }
-  const contactPools: T.Mesh[][] = [];
+  const contactPools: ReturnType<typeof puddle>[][] = [];
   const sentinels: T.Group[] = [];
   const posts:T.Vector3[]=[];
   const torches:T.PointLight[]=[];
@@ -210,6 +210,18 @@ export function buildStage(scene:T.Scene) {
       contactPools[1]!.forEach(pool=>pool.position.x=right);
       moonGlow.position.x=left+.01;
       core.position.x=right;
+    },
+    // The paired flight example has two mages and no glowing enemy core.
+    // Soften ground contact as they rise without moving the shadows off the floor.
+    liftActors(height:number){
+      core.visible=moonGlow.visible=false;
+      const fade=1/(1+height*1.7);
+      for(const pool of contactPools){
+        pool[0]!.scale.setScalar(1+height*.32);
+        pool[0]!.material.opacity=fade;
+        pool[1]!.material.opacity=fade*fade;
+        pool[2]!.material.opacity=0;
+      }
     },
     castOrb(ice:boolean, from:number[], to:number[]){
       flight=0;

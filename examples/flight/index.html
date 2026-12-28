@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f8">
+  <title>Attach wings to a moving player in three.js and Unity · Tavlei FX</title>
+  <meta name="description" content="Move two mages in a WebGL scene. Compare a fixed position with a live attachment and copy a working takeoff and landing example for three.js or Unity 6 URP.">
+  <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/guides/moving-wings/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why did the wings stay on the ground?">
+  <meta property="og:description" content="Use the height control to move two players. See how a child object keeps an effect in place during flight and stop the loop on landing.">
+  <meta property="og:url" content="https://tavlei.github.io/tavlei-fx/guides/moving-wings/">
+  <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/guides/moving-wings/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two levitating mages. The wings on the left linger near the floor. On the right they follow the player.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../../"><img src="mark.svg" alt="" width="30" height="28">Tavlei FX</a>
+    <nav aria-label="Library"><a href="../../catalog/">Effects</a><a href="https://github.com/tavlei/tavlei-fx">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <article>
+      <h1>Attach wings to a moving player</h1>
+      <p class="intro">Both mages cast the same spell. Change their height and watch where the wings go.</p>
+
+      <section class="lesson" aria-label="Compare a fixed point and a moving attachment">
+        <figure>
+          <div class="stage">
+            <canvas aria-label="Two mages in flight. Only the wings on the right follow the player."></canvas>
+            <img id="still" src="cover.jpg" width="1200" height="630" alt="The left mage flies above the wings. The right mage carries them.">
+            <p id="fallback" hidden>Live controls need WebGL 2. You can still explore the code below.</p>
+          </div>
+          <figcaption><span>Fixed point</span><span>Attached to player</span></figcaption>
+        </figure>
+        <div class="settings">
+          <div>
+            <div class="row">
+              <label for="height">Flight height</label>
+              <output for="height" id="metres">1.35 m</output>
+            </div>
+            <input type="range" min="0" max="1.8" value="1.35" step="0.05" id="height" disabled>
+            <div class="movement">
+              <button type="button" class="primary" id="land" disabled>Land both</button>
+              <button type="button" id="pause" disabled>Pause</button>
+            </div>
+          </div>
+          <div>
+            <h2 id="wing-label">Wings</h2>
+            <div class="switch" role="group" aria-labelledby="wing-label">
+              <button type="button" data-look="fire" aria-pressed="true">Fire</button>
+              <button type="button" data-look="holy" aria-pressed="false">Gold</button>
+              <button type="button" data-look="flame" aria-pressed="false">Realistic</button>
+            </div>
+          </div>
+          <div>
+            <p class="identifier" id="effect">aura/wings:fire · toon</p>
+            <p id="state" aria-live="polite">The right wing mount moves with the player.</p>
+            <button type="button" class="link" id="share" disabled>Copy example link</button>
+            <div role="status" id="link-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide" aria-label="Add the effect to a game">
+        <div class="steps">
+          <h2>Follow the player</h2>
+          <p>The left spell gets the position of the player’s back at takeoff. It keeps that point for the entire flight.</p>
+          <p id="attach">On the right, pass an Object3D named <code>back</code>. Make it a child of the player and place it between the shoulder blades. Tavlei FX reads its world position every frame.</p>
+          <p>Use local simulation for the parts that stay attached. Let loose embers drift in world space.</p>
+          <h2>Stop on landing</h2>
+          <p id="events">Keep one handle per player. Call <code>flight.takeOff()</code> when the player lifts off and <code>flight.land()</code> on landing, cancellation or despawn.</p>
+          <p id="tick">Call <code>fx.update(dt)</code> once per frame, with seconds as the time unit.</p>
+          <p class="test">Test two flights in a row. Cancel the second in midair and check for stray wings.</p>
+          <a id="setup" href="https://github.com/tavlei/tavlei-fx#threejs">Set up three.js ↗</a>
+        </div>
+        <div class="sample">
+          <div class="bar">
+            <div class="switch" role="group" aria-label="Engine">
+              <button type="button" data-engine="three" aria-pressed="true">three.js</button>
+              <button type="button" data-engine="unity" aria-pressed="false">Unity C#</button>
+            </div>
+            <button id="copy" class="link" type="button" disabled>Copy code</button>
+          </div>
+          <pre tabindex="0" aria-label="Wing attachment code"><code id="sample">{{snippet}}</code></pre>
+          <div class="act">
+            <button id="agent" class="primary" type="button" disabled>Copy task for agent</button>
+            <span role="status" id="copy-result"></span>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <p>MIT licensed. The demo uses three.js WebGL. Unity 6 URP visual parity is under review.</p>
+    <nav aria-label="Read more"><a href="../projectile-impact/">Time a projectile impact</a><a href="https://github.com/tavlei/tavlei-fx/tree/main/examples/flight">View source ↗</a></nav>
+  </footer>
+  <script type="module" src="js/guide.js"></script>
+</body>
+</html>

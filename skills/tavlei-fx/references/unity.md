@@ -4,7 +4,7 @@ Use a Unity 6 project with an active Universal Render Pipeline. Verify both the 
 
 ## Install the public preview
 
-[Download the Unity preview tarball](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.3/com.tavlei.fx-0.1.0-preview.3.tgz). Open Package Manager, use **Install package from tarball** and select the `.tgz` file. Keep it available to the project and confirm `com.tavlei.fx` resolves. Use a checkout instead if the project already references a local copy. Unity 6 URP visual parity is under review.
+[Download the Unity preview tarball](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.4/com.tavlei.fx-0.1.0-preview.4.tgz). Open Package Manager, use **Install package from tarball** and select the `.tgz` file. Keep it available to the project and confirm `com.tavlei.fx` resolves. Use a checkout instead if the project already references a local copy. Unity 6 URP visual parity is under review.
 
 ## Install from a checkout
 
@@ -91,6 +91,6 @@ Use `FxLoop.Stop()` for loops and `FxStatus.Remove()` for a status. Both allow t
 
 ## Verify the package
 
-From a source checkout after `npm ci`, run `npm run unity:archive -- 0.1.0-preview.3`. The packer validates asset GUIDs, checks every referenced file and its provenance, then extracts and compares the archive before returning. To regenerate missing metadata for new Resources files, run `npm run unity:meta`. Existing GUIDs are preserved.
+From a source checkout after `npm ci`, run `npm run unity:archive -- 0.1.0-preview.4`. The packer validates asset GUIDs, checks every referenced file and its provenance, then extracts and compares the archive before returning. To regenerate missing metadata for new Resources files, run `npm run unity:meta`. Existing GUIDs are preserved.
 
 To compile the sample calls with .NET 10 and local Unity 6 assemblies, run `node --import tsx scripts/check-unity-calls.mjs /path/to/Managed/UnityEngine`. Use the directory containing `UnityEngine.CoreModule.dll`. This verifies signatures. Run Unity's EditMode tests and check the images separately in a licensed Editor.

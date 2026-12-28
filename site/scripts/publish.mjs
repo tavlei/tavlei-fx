@@ -64,6 +64,7 @@ for (const path of paths) {
     definition: url,
     duration: fx.duration,
     lifecycle: fx.taxonomy.lifecycle,
+    attach: fx.taxonomy.attach,
     count: fx.emitters.length,
     phases: fx.phases.map((p) => p.name),
     files,
