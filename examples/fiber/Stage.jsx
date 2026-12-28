@@ -404,8 +404,9 @@ const lift = [0.98, -1.08, 0];
 export function castFrom(vertical) {
   return vertical ? wand.map((n, i) => n + lift[i]) : wand;
 }
-export function rowTarget(index, level, vertical) {
-  const rows = seals[level];
+// Space the platforms using the starting rows even after a hit or an undo.
+export function rowTarget(index, round, vertical) {
+  const rows = round.history[0] ?? round.rows;
   const width = Math.max(...rows.map((row) => row.length));
   const x = vertical ? 0.26 - 0.5 * (width - 1) * spacing : Math.min(1.65, 3.73 - (width - 1) * spacing);
   return [x, (vertical ? 3.03 : 1.35) + ((rows.length - 1) * 0.5 - index) * 0.95, 0.18];
@@ -453,9 +454,9 @@ function SlidingRunes({ count, still, children }) {
 
 function RuneRows({ round, vertical, still }) {
   return round.rows.map((row, i) => {
-    const [x, y, z] = rowTarget(i, round.level, vertical);
+    const [x, y, z] = rowTarget(i, round, vertical);
     const runes = readRow(row);
-    const length = seals[round.level][i].length;
+    const length = (round.history[0] ?? round.rows)[i].length;
     return (
       <group key={i} position={[x, y, z - 0.126]} rotation={[-0.22, 0, 0]}>
         <Cone
@@ -473,7 +474,7 @@ function RuneRows({ round, vertical, still }) {
             lit={!runes.length}
           />
         ))}
-        <SlidingRunes key={round.level} count={row.length} still={still}>
+        <SlidingRunes key={round.day ?? round.level} count={row.length} still={still}>
           {runes.map((spell, j) => (
             <group key={j} position={[j ? spacing * j + 0.138 : 0, 0, 0]}>
               <Tablet spell={spell} front={j === 0} lit={j === 0 && spells[round.casting] === spell} />
@@ -523,7 +524,7 @@ export function Stage({ round, still, children }) {
   }, [width, height, camera, puzzle, vertical, units]);
   return (
     <>
-      <Sky twilight={round.rows ? round.level / (seals.length - 1) : 0} />
+      <Sky twilight={round.day ? 0.78 : round.rows ? round.level / (seals.length - 1) : 0} />
       <hemisphereLight args={['#d5ecff', '#967196', 1.6]} />
       <directionalLight position={[-1, 4, -5]} color="#ffd0a1" intensity={3.83} />
       <directionalLight position={[4, 3, 4]} color="#ffdda7" intensity={1.75} />

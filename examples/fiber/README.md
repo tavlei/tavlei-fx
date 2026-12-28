@@ -1,5 +1,7 @@
 # Rune Break
 
+**[Daily puzzle](https://tavlei.github.io/tavlei-fx/fiber/daily/)** · Everyone plays the same three rows. The board changes at 00:00 UTC. A round in progress keeps its date. Finish it to copy a result with a link to that date, without the solution. The game stores up to 31 best scores locally and also works without storage. Players choose when to copy and where to share. There is no account or scoreboard service.
+
 **Sprint** · Cast Ember, Frost or Volt to match the ward. Use the buttons or press 1, 2 or 3. The first shot starts the clock. Each matching hit breaks one of nine runes. A miss costs time and leaves the same target in place. Your best time stays in this browser.
 
 **[Twelve seals](https://tavlei.github.io/tavlei-fx/fiber/?seal=1)** · Clear the rows from left to right. A spell removes one leading rune from every row that starts with it. Try to match the minimum cast count shown under **Perfect**. Use **Undo** to take back a move or **Hint** for the next move on a shortest path from here. Select the seal number to open the map, revisit a level or copy its link. There is no timer in this mode.
@@ -49,6 +51,7 @@ Run `npm test` to check the round logic. Use `npm run build` and `npm run previe
 
 - In `main.jsx`, the Effects component gets the existing scene, camera and renderer from React Three Fiber. It steps one FX instance in `useFrame`, disposes it on unmount and uses the projectile's `onHit` to start the impact when the visual reaches its target. The round clock measures real elapsed time between casts and hits, including time in a background tab.
 - `Stage.jsx` creates the islands, mage, target and background. The rune on the 3D target and the button use the same SVG path.
+- `daily.mjs` derives the board from the UTC date. The shared link includes a date and language. It contains no score, player identifier or solution. Use `/daily/` in the development server to start directly in this mode.
 - `puzzles.mjs` contains the twelve layouts, the move and hint logic and the volley function. The game never assumes that the first projectile launched is the first to land.
 - `spells.mjs` pairs each shot with an impact. The starter contains only eight effect definitions. Edit the selection in the full checkout, then regenerate into another folder to include new assets.
 - Keep the generated `effects.json`, `fx-textures.mjs` Vite plugin and compact runtime together. The single frost texture lives inside the package with its source record.

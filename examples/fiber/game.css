@@ -919,7 +919,7 @@ footer button:hover {
     padding-block: 5px;
   }
   .score.lock {
-    top: 38px;
+    top: 46px;
     display: grid;
     grid-template-columns: auto auto;
     column-gap: 12px;
@@ -937,5 +937,89 @@ footer button:hover {
   .tools {
     grid-column: span 2;
     margin-top: 3px;
+  }
+}
+
+.day-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  background: transparent;
+  color: #ffdf9e;
+  font-weight: 600;
+  border: 0;
+  padding: 5px 3px;
+  min-height: 34px;
+  border-radius: 6px;
+}
+@media (max-height: 475px) {
+  .day-open {
+    min-height: 28px;
+    padding-block: 3px;
+  }
+}
+.day-open:hover {
+  background: #213d61;
+}
+.day-open:disabled {
+  opacity: 0.6;
+}
+.lock .guide .daily-pick {
+  width: 100%;
+  background: #203e5f;
+  border: 1px solid #557497;
+  border-radius: 6px;
+}
+.guide .daily-rule {
+  font-size: 13px;
+  margin: 6px 0 13px;
+}
+.day-result {
+  text-align: left;
+  white-space: normal;
+  width: min(420px, calc(100vw - 24px));
+}
+.day-result textarea {
+  width: 100%;
+  margin: 16px 0;
+  resize: vertical;
+}
+.day-result [role='status'] {
+  display: block;
+  margin: 8px 0 0;
+  color: #ffd693;
+}
+.controls .day-result p {
+  font: inherit;
+  margin: 10px 0 0;
+  color: #d6e4ef;
+}
+.day-result .line {
+  justify-content: space-between;
+}
+@media (max-width: 1120px), (max-height: 610px) {
+  .day-open span {
+    display: none;
+  }
+}
+@media (max-width: 525px) {
+  .mark span {
+    display: none;
+  }
+  nav {
+    gap: 6px;
+  }
+  .day-open {
+    min-width: 30px;
+    justify-content: center;
+  }
+}
+@media (max-width: 390px) {
+  .day-open {
+    min-width: 23px;
+    padding-inline: 0;
+  }
+  .day-open svg {
+    width: 19px;
   }
 }
