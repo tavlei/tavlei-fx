@@ -1,0 +1,12 @@
+{
+  "asset": "flight_bat.mesh.json",
+  "kind": "Long-eared bat with a plum ruff, amber eyes and folded feet",
+  "triangles": 798,
+  "generator": {
+    "script": "tools/meshes/wildflight.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}
