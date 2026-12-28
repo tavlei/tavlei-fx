@@ -4,7 +4,8 @@ import { HREFLANG, LANGS, DEFAULT_CONFIG } from './config.ts';
 import { LANG_NAMES, alternates, buildPages, effectPath, elementPath, rolePath } from './pages.ts';
 import { esc, jsonLd, renderSitemap } from './render.ts';
 import { validate } from './validate.ts';
-import { publicText, callFor, pretty } from '../public/labels.mjs';
+import { publicText, pretty } from '../public/labels.mjs';
+import { exampleText, agentTask } from '../../scripts/effect-call.mjs';
 
 export const project = 'https://github.com/tavlei/tavlei-fx';
 export const arena = 'https://tavlei.github.io/tavlei-fx';
@@ -55,9 +56,9 @@ function navigation(ctx) {
     option(new URL(perLang(alts, k)).pathname, LANG_NAMES[k], new URL(perLang(alts, l)).pathname),
   ).join('');
   return `<header><nav class="wrap nav">
- <a class="brand" href="${home(l)}">${mark}Tavlei FX</a>
+ <a class="brand" href="${arena}/">${mark}Tavlei FX</a>
  <a href="${browse(l)}" class="nav-catalog">${t.collection}</a>
- <a href="${arena}/" class="nav-across">${t.arena}</a>
+ <a href="${arena}/#examples" class="nav-across">${t.arena}</a>
  <a href="${arena}/preview/" class="nav-across">${t.review}</a>
  <div class="spacer"></div>
  <select id="language" aria-label="${t.language}">${languages}</select>
@@ -68,7 +69,7 @@ function footer(ctx) {
   const { t, l, alts } = ctx;
   const languages = LANGS.map((k) => link(new URL(perLang(alts, k)).pathname, LANG_NAMES[k])).join('');
   return `<footer class="wrap"><div><strong>Tavlei FX</strong><span>${t.license}</span></div>
- <nav>${link(browse(l), t.full)}${link(arena + '/', t.arena)}${link(arena + '/preview/', t.review)}
+ <nav>${link(browse(l), t.full)}${link(arena + '/#examples', t.arena)}${link(arena + '/preview/', t.review)}
  ${link(url('llms.txt'), t.agent)}${link(project, 'GitHub')}</nav><nav>${languages}</nav></footer>`;
 }
 function card(group, ctx, priority = false) {
@@ -95,11 +96,11 @@ function headerFor(ctx) {
   const homePage = page.kind === 'root' || page.kind === 'home';
   if (homePage)
     return `<section class="hero">
-  <div><p class="kicker">TAVLEI FX <i>·</i> MIT <i>·</i> THREE.JS</p>
+  <div><p class="kicker">Tavlei FX <i>·</i> Unity 6 URP <i>·</i> three.js</p>
    <h1>${t.title}</h1><p class="lede">${t.claim}</p>
-   <div class="cta"><a class="primary" href="${browse(l)}">${t.browse} <span>↗</span></a>${link(project + '#threejs', t.guide)}</div>
+   <div class="cta"><a class="primary" href="${browse(l)}">${t.browse} <span>↗</span></a>${link(project + '#ask-a-coding-agent', t.guide)}</div>
   </div>
-  <a class="hero-art" href="${arena}/" aria-label="${t.arena}"><img alt="" width="1450" height="410" src="${url('arena.webp')}" fetchpriority="high"><span>▷ &nbsp; ${t.arena}</span></a>
+  <a class="hero-art" href="${arena}/#examples" aria-label="${t.arena}"><img alt="" width="1450" height="410" src="${url('arena.webp')}" fetchpriority="high"><span>▷ &nbsp; ${t.arena}</span></a>
  </section>`;
   const id = page.groupKey.split(':')[1];
   const name = page.kind === 'role' ? roles[id].name : page.kind === 'element' ? els[id].name : t.full;
@@ -142,7 +143,7 @@ function effectView(ctx) {
     url(effectPath(l, siblings[(index + step + siblings.length) % siblings.length].effect));
   const opts = rows.map((s) => option(s.style, pretty(s.style))).join('');
   const palettes = row.elements.map((x) => option(x, pretty(x), row.element)).join('');
-  const text = callFor(row, row.element);
+  const text = exampleText(row, row.element, 'three');
   const entry = { rows, t };
   return `<div class="crumb trail">${link(browse(l), t.back)} / ${roleLink}<span class="spacer"></span>
  ${siblings.length > 1 ? `<a class="round" aria-label="${t.prev}" href="${neighbor(-1)}">←</a><a class="round" aria-label="${t.next}" href="${neighbor(1)}">→</a>` : ''}</div>
@@ -168,15 +169,21 @@ function effectView(ctx) {
  ${label(t.style, `<select id="style"${rows.length === 1 ? ' disabled' : ''}>${opts}</select>`)}
  ${label(t.element, `<select id="element"${row.elements.length === 1 ? ' disabled' : ''}>${palettes}</select>`)}
  </div>
- <div class="cta"><button type="button" class="primary" id="zip">↓ &nbsp;${t.download}</button>
+ <div class="snippet">
+ <div><select id="engine" aria-label="${t.engine}"><option value="three">three.js</option><option value="unity">Unity 6 URP</option></select>
+ <button id="copy" class="text" type="button">${t.copy}</button></div>
+ <pre><code id="snippet">${esc(text)}</code></pre></div>
+ <p class="small" id="setup">${t.setup}</p>
+ <div class="agentRow">
+ <button id="copy-task" class="primary" type="button">${t.agentCopy}</button>
+ <details><summary>${t.agentRead}</summary><pre id="task">${esc(agentTask(row, row.element, 'three'))}</pre></details>
+ </div>
+ <textarea id="manual" readonly hidden aria-label="${t.copy}"></textarea>
+ <div class="cta"><button type="button" class="text" id="zip">${t.download}</button>
  <button type="button" class="text" id="share">${t.copyLink}</button>
  <button type="button" class="text" id="embed">${t.embed}</button></div>
  <p class="small" id="help" role="status">${t.starter}</p>
- <div class="snippet"><div><h2>${t.code}</h2><button id="copy" class="text" type="button">${t.copy}</button></div>
- <pre><code id="snippet">${esc(text)}</code></pre></div>
- <textarea id="manual" readonly hidden aria-label="${t.copy}"></textarea>
- <p class="small">${t.setup}</p>
- <nav class="out">${link(project + '#threejs', t.guide)}<a id="source" href="${row.source}">${t.source}</a>${link(url(page.path + 'index.md'), 'Markdown')}</nav>
+ <nav class="out"><a href="${project}#threejs" id="setup-guide">${t.guide}</a><a id="source" href="${row.source}">${t.source}</a>${link(url(page.path + 'index.md'), 'Markdown')}</nav>
  <details class="spec"><summary>${t.details}</summary>
  <dl><dt>${t.emitters}</dt><dd id="count">${row.count}</dd>
  <dt>${t.phase}</dt><dd id="phases">${row.phases.join(' → ')}</dd></dl><a id="fxir" href="${row.definition}">${t.filename}</a>
@@ -234,19 +241,26 @@ function markdown(ctx) {
   const code = String.fromCharCode(96).repeat(3);
   if (page.effect) {
     const { effect, rows } = groups[0];
-    lines.push('ID  ' + effect.id, '', t.setup, '');
+    lines.push('ID  ' + effect.id, '', t.setup, '', t.unitySetup, '', '[Agent skill](' + project + '/tree/main/skills/tavlei-fx)', '');
     for (const r of rows) {
       lines.push(
         '## ' + pretty(r.style),
         '',
         r.elements.join(', '),
         '',
+        'three.js',
+        '',
         code + 'js',
-        callFor(r, r.element),
+        exampleText(r, r.element, 'three'),
+        code,
+        '',
+        '[Unity 6 URP](' + project + '#unity)',
+        '',
+        code + 'csharp',
+        exampleText(r, r.element, 'unity'),
         code,
         '',
       );
-      if (r.lifecycle !== 'one_shot') lines.push('`handle.stop()`', '');
       lines.push(
         '[' + t.source + '](' + r.source + ') · [' + t.filename + '](' + r.definition + ')',
         '',
@@ -363,9 +377,12 @@ export function buildPublic(data, registry) {
   const mdIndex = [
     '# Tavlei FX',
     '',
-    '> MIT-licensed game effects for three.js with an interactive preview and downloadable example for each style.',
+    '> 3D game effects for coding agents. Use one effect ID in Unity 6 URP or three.js. WebGL previews run in three.js. Unity visual parity is under review.',
     '',
-    '- [Installation and Vite setup](' + project + '#threejs)',
+    '- [Agent instructions](' + project + '/tree/main/skills/tavlei-fx)',
+    '- [Find an effect with CLI or MCP](' + project + '/tree/main/tools/cli)',
+    '- [Unity installation and C# examples](' + project + '#unity)',
+    '- [three.js installation and Vite setup](' + project + '#threejs)',
     '- [All ' + all.length + ' effects](' + base + 'en/effects/index.md)',
     '- [All example calls](' + base + 'llms-full.txt)',
     '- [Additional studies in review](' + arena + '/preview/)',

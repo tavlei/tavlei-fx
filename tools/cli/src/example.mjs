@@ -1,5 +1,5 @@
 import { assetsFor } from '../../../scripts/fx-assets.mjs';
-import { callFor } from '../../../scripts/effect-call.mjs';
+import { callFor, endCall, unityExample } from '../../../scripts/effect-call.mjs';
 import { isSingleAnchor, placementFor } from '../../../tools/render/src/view.ts';
 import { readFileSync } from 'node:fs';
 const rig = JSON.parse(readFileSync(new URL('../../../spec/render-rig.json', import.meta.url), 'utf8'));
@@ -12,7 +12,7 @@ export function makeExample(fx, element) {
   if (!/^[a-z0-9_]+\/[a-z0-9_]+$/.test(id) || ![style, element].every((v) => /^[a-z0-9_]+$/.test(v))) return;
   const lifecycle = fx.taxonomy.lifecycle;
   const row = { id, style, lifecycle, single: isSingleAnchor(fx), ...placementFor(fx, rig) };
-  const template = callFor(row, element);
+  const cleanup = endCall(row);
   const url = new URL('https://tavlei.github.io/tavlei-fx/catalog/en/effects/' + id + '/');
   url.searchParams.set('style', style);
   url.searchParams.set('element', element);
@@ -20,8 +20,10 @@ export function makeExample(fx, element) {
     style,
     element,
     lifecycle,
-    source: template,
-    ...(lifecycle === 'one_shot' ? {} : { cleanup: 'handle.stop()' }),
+    registryKey: id + '/' + style,
+    source: callFor(row, element),
+    ...(cleanup ? { cleanup } : {}),
+    unity: unityExample(row, element),
     assets: assetsFor(fx)
       .sort()
       .map((p) => 'assets/' + p),

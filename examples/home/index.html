@@ -3,85 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101014">
-  <title>Tavlei FX · {{count}} free 3D game effects for three.js</title>
-  <meta name="description" content="Try {{count}} MIT-licensed game effects and 1,000+ previews. Mix spells in a WebGL arena and download editable three.js projects. Unity 6 URP preview.">
+  <meta name="theme-color" content="#f4f5f6">
+  <title>Tavlei FX — {{count}} 3D game effects for coding agents, Unity and three.js</title>
+  <meta name="description" content="Describe a game effect. Get the matching Unity C# and three.js calls, a live preview and instructions for your coding agent. MIT licensed.">
   <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tavlei FX">
-  <meta property="og:title" content="Tavlei FX · {{count}} open-source game effects">
-  <meta property="og:description" content="Explore 1,000+ previews from the collection in review. Download an editable three.js scene from any card.">
+  <meta property="og:title" content="Tavlei FX — 3D game effects for coding agents">
+  <meta property="og:description" content="Search {{count}} effects by phrase. Use the same effect ID in Unity 6 URP and three.js. Includes a skill and a local MCP server.">
   <meta property="og:url" content="https://tavlei.github.io/tavlei-fx/">
   <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/home/cover.jpg">
-  <meta property="og:image:alt" content="A mage with fiery wings in the Tavlei FX arena">
+  <meta property="og:image:alt" content="A black hole rendered from a Tavlei FX effect definition">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="home/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="home/page.css">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Tavlei FX index for agents">
+  <link rel="preload" href="home/effects.json" as="fetch" crossorigin>
 </head>
 <body>
-  <a class="jump" href="#main">Skip to the effects</a>
+  <a class="jump" href="#main">Skip to search</a>
   <header class="wrap">
-    <a class="brand" href="./"><img src="home/mark.svg" width="33" height="36" alt=""> Tavlei FX</a>
+    <a class="brand" href="./"><img src="home/mark.svg" width="34" height="32" alt="">Tavlei FX</a>
     <nav aria-label="Main">
-      <a href="catalog/">Catalog</a>
-      <a href="mix/">Mixer</a>
-      <a href="preview/">1,000+ previews</a>
-      <a href="town/">3D town</a>
-      <a href="sprites/">2D sprites</a>
+      <a href="catalog/">Effects</a>
+      <a href="#setup">Setup</a>
+      <a href="#examples">Examples</a>
+      <a href="https://github.com/tavlei/tavlei-fx#readme">Docs</a>
     </nav>
-    <a class="github" href="https://github.com/tavlei/tavlei-fx"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.8 9 21.5 9.5 16.5 14 17.9 20.6 12 17.2 6.1 20.6 7.5 14 2.5 9.5 9.2 9Z"/></svg><span>Star on&nbsp;</span>GitHub</a>
+    <a class="github" href="https://github.com/tavlei/tavlei-fx"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M12 2.8 14.8 9 21.5 9.5 16.5 14 17.9 20.6 12 17.2 6.1 20.6 7.5 14 2.5 9.5 9.2 9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg><span>Star on GitHub</span></a>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="heading">
-      <div class="lead">
-        <p class="kicker"><i></i> Open-source 3D effects</p>
-        <h1 id="heading">Cast a spell.<br><em>Take the code.</em></h1>
-        <p class="intro">Choose from <a href="preview/">1,000+ playable previews</a> or <a href="mix/">mix your own spell</a>. Download the result as an editable three.js project.</p>
-        <div class="heroLinks">
-          <a class="primary" href="catalog/">Browse {{count}} effects <span>→</span></a>
-          <a class="arena" href="Tavlei-Arena.html?show=wings" id="open">Play in 3D <span>↗</span></a>
+      <div class="query">
+        <h1 id="heading">3D game effects<br>for coding agents</h1>
+        <p class="intro">Describe an effect for Unity or three.js. Preview it here, then give your agent the exact call to add it to your game.</p>
+        <form role="search" id="find" action="catalog/">
+          <input id="phrase" type="search" placeholder="Describe an effect" maxlength="140" aria-label="Find an effect by phrase or ID" autocomplete="off" required>
+          <button type="submit" disabled>Find effect</button>
+        </form>
+        <div class="suggestions" aria-label="Example searches">
+          <button type="button" data-phrase="Realistic black hole" disabled>Black hole</button>
+          <button type="button" data-phrase="Realistic fire wings" disabled>Fire wings</button>
+          <button type="button" data-phrase="Ice nova around the player" disabled>Ice nova</button>
+          <button type="button" data-phrase="Fireball" disabled>Fireball</button>
         </div>
-        <p class="fine">MIT license <b>·</b> three.js <b>·</b> React Three Fiber <b>·</b> <a href="https://github.com/tavlei/tavlei-fx#unity">Unity 6 preview</a></p>
+        <p id="result-message" role="status" hidden></p>
+        <div id="matches" aria-label="Closest matches" role="group"></div>
+        <noscript><p>Use the <a href="catalog/">catalog</a> for calls and installation details.</p></noscript>
       </div>
-      <div class="projection">
-        <a href="Tavlei-Arena.html?show=wings" aria-label="Play Phoenix in the 3D arena" id="enter">
-          <video id="film" aria-hidden="true" loop muted playsinline preload="none" poster="home/wings.webp"></video>
-        </a>
-        <div class="caption">
-          <button class="round" id="motion" hidden aria-label="Play preview"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class="play" d="M6 3L21 12L6 21Z"/><path class="pause" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg></button>
-          <span id="now" aria-live="polite">Phoenix</span>
-          <a class="layers" href="#recipe" id="layers">4 layers</a>
+      <figure id="preview" class="viewer">
+        <figcaption><strong id="selection" aria-live="polite">Black hole</strong><span id="style-name">Realistic</span></figcaption>
+        <div id="viewport"><img src="catalog/thumbs/vortex/black_hole/realistic.png" alt="Black hole in three.js"></div>
+        <div class="readout">
+          <code id="selected-id">vortex/black_hole:void</code>
+          <a id="detail" href="catalog/en/effects/vortex/black_hole/?style=realistic&amp;element=void">Open in catalog</a>
         </div>
+      </figure>
+      <div class="use">
+        <div class="engine-bar">
+          <div role="group" aria-label="Engine"><button disabled data-engine="three" aria-pressed="true">three.js</button><button disabled data-engine="unity" aria-pressed="false">Unity C#</button></div>
+          <button id="take-code" type="button">Copy code</button>
+        </div>
+        <pre><code id="call">const handle = fx.loop('vortex/black_hole:void', [0,1,0], { style: 'realistic' })
+// On teardown, call handle.stop()</code></pre>
+        <p id="engine-note">Use your existing scene. Call fx.update(dt) once per frame, in seconds.</p>
+        <div class="actions">
+          <button class="primary" type="button" id="take-task" disabled>Copy task for agent</button>
+          <a href="catalog/">Browse {{count}} effects</a>
+        </div>
+        <div id="copy-state" role="status"></div>
+        <textarea id="manual-copy" aria-label="Copy the selected text" rows="4" hidden readonly></textarea>
+        <details id="task-text" hidden><summary>Read the task</summary><pre id="instructions"></pre></details>
       </div>
     </section>
-    <section class="wrap picks" aria-labelledby="scenes">
-      <div class="rule">
-        <h2 id="scenes" class="small">Choose a scene</h2>
-        <hr>
+    <section id="setup" class="section wrap">
+      <div>
+        <h2>Give your agent the skill</h2>
+        <p>Run this in the game project. The skill explains how to find effects, connect them to gameplay and check that they stop on time.</p>
+        <a href="https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx">Read the skill</a>
+      </div>
+      <div class="install-box">
+        <div class="command"><code id="install">npx skills add tavlei/tavlei-fx --skill tavlei-fx</code><button type="button" id="take-install">Copy</button></div>
+        <small role="status" id="installed"></small>
+        <p>Already using MCP? <a href="https://github.com/tavlei/tavlei-fx/tree/main/tools/cli">Connect the local server</a> to search in English, Russian, Japanese or Chinese. No API key required.</p>
+        <nav aria-label="Engine setup"><a href="https://github.com/tavlei/tavlei-fx#unity">Unity 6 URP preview</a><a href="https://github.com/tavlei/tavlei-fx#threejs">three.js setup</a></nav>
+      </div>
+    </section>
+    <section class="wrap examples" aria-labelledby="examples" id="recipe">
+      <div class="rule"><h2 id="examples">Layered examples</h2>
         <div class="arrows"><button aria-label="Previous scene" id="previous">←</button><span id="index">01 / 08</span><button aria-label="Next scene" id="next">→</button></div>
       </div>
       <div id="rail" aria-label="Arena previews" role="group"></div>
-      <noscript><p>Open <a href="Tavlei-Arena.html?show=void">Singularity</a>, <a href="Tavlei-Arena.html?show=frost">Ice Nova</a> or the <a href="catalog/">full catalog</a>. The interactive scenes require JavaScript and WebGL 2.</p></noscript>
-    </section>
-
-    <section class="lookup wrap">
-      <div>
-        <h2>Find an effect</h2>
-        <p>Try <a href="catalog/?search=shield">shield</a>, <a href="catalog/?search=lightning">lightning</a> or <a href="catalog/?search=water">water</a>.</p>
+      <div class="work">
+        <div class="projection">
+          <a href="Tavlei-Arena.html?show=wings" aria-label="Play Phoenix in the 3D arena" id="enter">
+            <video id="film" aria-hidden="true" loop muted playsinline preload="none" poster="home/wings.webp"></video>
+          </a>
+          <div class="caption">
+            <button class="round" id="motion" hidden aria-label="Play preview"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path class="play" d="M6 3L21 12L6 21Z"/><path class="pause" d="M5 4H10V20H5ZM14 4H19V20H14Z"/></svg></button>
+            <span id="now" aria-live="polite">Phoenix</span>
+            <a href="#parts" id="layers">4 layers</a>
+          </div>
+        </div>
+        <div class="parts">
+          <label for="combo">Arena scene</label>
+          <select id="combo"></select>
+          <ul id="parts"></ul>
+          <div class="actions"><a href="Tavlei-Arena.html?show=wings" id="open">Play in 3D</a><button data-copy="prompt">Copy three.js task</button></div>
+          <small role="status" id="prompt-status"></small>
+          <details><summary>View the task and run locally</summary>
+            <pre id="prompt"></pre>
+            <p>Run <code>npm ci</code> in the <a href="https://github.com/tavlei/tavlei-fx">checkout</a>, then use this command.</p>
+            <div class="command"><code id="command"></code><button data-copy="command">Copy</button></div><small role="status" id="command-status"></small>
+            <a href="Tavlei-Arena.html?show=wings" id="test">Open scene in the arena</a>
+          </details>
+        </div>
       </div>
-      <form method="get" action="catalog/" role="search">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input name="search" type="search" aria-label="Find an effect by name, role or element" placeholder="Search {{count}} effects…">
-        <button>Search</button>
-      </form>
     </section>
-
-    <section class="wrap pack" aria-labelledby="latest">
-      <div class="titleLine"><div><p class="small">In review</p><h2 id="latest">1,000+ playable previews</h2></div>
-      <a href="preview/">See all previews <span>→</span></a></div>
+    <section class="section wrap" aria-labelledby="latest">
+      <div><h2 id="latest">In review</h2><p>Explore <a href="preview/">1,100 additional previews</a>. These designs are available as separate downloads while art and engine review continues.</p></div>
       <div class="strip">
         <a href="preview/?set=Familiars&amp;fx=summon%2Flantern_mouse%2Frealistic"><img width="240" height="240" alt="" loading="lazy" src="preview/thumbs/summon/lantern_mouse/realistic.png">Familiars</a>
         <a href="preview/?set=Regalia&amp;fx=aura%2Fseraph_fan%2Frealistic"><img width="240" height="240" alt="" loading="lazy" src="preview/thumbs/aura/seraph_fan/realistic.png">Regalia</a>
@@ -90,40 +132,12 @@
         <a href="preview/?set=Wonders&amp;fx=environment_loop%2Fcloud_keep%2Frealistic"><img width="240" height="240" alt="" loading="lazy" src="preview/thumbs/environment_loop/cloud_keep/realistic.png">Wonders</a>
         <a href="preview/?set=Gateways&amp;fx=portal%2Fsunset_strait%2Frealistic"><img width="240" height="240" alt="" loading="lazy" src="preview/thumbs/portal/sunset_strait/realistic.png">Gateways</a>
       </div>
-      <p>Get a GIF or an editable project from each preview. For animated GLBs, <a href="town/">explore the 3D town</a>. Art and engine review is ongoing.</p>
-    </section>
-
-    <section id="recipe" class="wrap recipe" aria-labelledby="build">
-      <div class="text">
-        <p class="small">Quick start</p>
-        <h2 id="build">Use this spell</h2>
-        <label for="combo">Arena scene</label> <select id="combo"></select>
-        <ul id="parts"></ul>
-        <a href="Tavlei-Arena.html?show=wings" id="test">Try in the arena ↗</a>
-      </div>
-      <div class="choices">
-        <div><h3>Start a three.js demo</h3><p>With Node.js 22.23 or later, run <code>npm ci</code> in the <a href="https://github.com/tavlei/tavlei-fx">checkout</a>. Then run this command from the same folder.</p>
-          <div class="command"><pre id="command"></pre><button data-copy="command">Copy command</button></div><small role="status" id="command-status"></small></div>
-        <div><h3>Give your agent the recipe</h3><p>Use the <a href="https://github.com/tavlei/tavlei-fx/tree/main/tools/cli">MCP tools</a> or the <a href="https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx">Tavlei FX skill</a> to integrate the selected layers.</p>
-          <details><summary>Read the prompt</summary><p id="prompt"></p></details>
-          <button data-copy="prompt">Copy prompt</button> <small role="status" id="prompt-status"></small></div>
-      </div>
     </section>
   </main>
   <footer class="wrap">
-    <a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-Arena.zip">Offline arena</a>
-    <a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-8-Starters.zip">8 Vite projects</a>
-    <a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-1000-Studies.zip">1,000 offline previews</a>
-    <a href="town/">96 animated models</a>
-    <a href="fiber/">React game</a>
-    <a href="steps/">Vue game</a>
-    <a href="preview/?lang=ru" lang="ru">Превью</a>
-    <a href="https://github.com/tavlei/tavlei-fx#readme">Docs</a>
-    <a href="https://github.com/tavlei/tavlei-fx">GitHub</a>
-    <nav aria-label="Catalog languages">
-      <a lang="en" href="catalog/en/">English</a><a lang="ru" href="catalog/ru/">Русский</a>
-      <a lang="zh" href="catalog/zh/">中文</a><a lang="ja" href="catalog/ja/">日本語</a>
-    </nav>
+    <div><strong>Tavlei FX</strong><p>MIT licensed. The browser uses WebGL. Visual parity in Unity is under review.</p></div>
+    <nav aria-label="Library"><a href="mix/">Mixer</a><a href="town/">3D town</a><a href="sprites/">Sprites</a><a href="fiber/">React</a><a href="steps/">Vue</a><a href="https://github.com/tavlei/tavlei-fx/releases">Downloads</a></nav>
+    <nav aria-label="Catalog languages"><a lang="en" href="catalog/en/">English</a><a lang="ru" href="catalog/ru/">Русский</a><a lang="zh" href="catalog/zh/">中文</a><a lang="ja" href="catalog/ja/">日本語</a></nav>
   </footer>
   <script type="module" src="home/player.js"></script>
 </body>

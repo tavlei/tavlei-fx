@@ -2,7 +2,7 @@
 
 Open-source (MIT) library of 3D game VFX for **Unity and three.js** at launch, **Godot** in the second release, built
 for AI agents.
-Repo `tavlei/tavlei-fx` (private until launch), board https://github.com/orgs/tavlei/projects/4.
+Repo `tavlei/tavlei-fx` (public preview), board https://github.com/orgs/tavlei/projects/4.
 Design: `docs/superpowers/specs/2026-12-04-tavlei-fx-design.md`. Studio rules (`../AGENTS.md`) apply; this file wins
 where they differ.
 
@@ -11,8 +11,8 @@ where they differ.
   generated or built at runtime from it. Never hand-edit generated files; fix the compiler or the effect.
 - **Parity.** An effect ships for an engine only after its deterministic render there matches the reference.
 - **Visual bar.** Effects must look truly good. Fewer, better effects beat many weak ones. A human picks what ships.
-- **Public repo later.** Everything here will be public: no secrets, no private studio data, no game assets from our
-  games, clean licences only (MIT/CC0 inputs). AI-made textures carry a `.provenance.json`.
+- **Public repo.** Keep secrets, private studio data and assets from our games out of this repository.
+  Use only MIT/CC0 inputs. AI-made textures carry a `.provenance.json`.
 - **Agent-first API.** Short names, one meaning per name, examples that run. The skills in `skills/` are product code.
 
 ## Engines

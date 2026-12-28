@@ -96,6 +96,25 @@ describe('MCP server', () => {
       expect(Object.hasOwn(fx.elements, element)).toBe(true);
     }
   });
+  it('returns the same game calls as show_effect on a single natural-language request', async () => {
+    const c = await connect();
+    try {
+      for (const phrase of ['крылья огня', 'ice nova', 'fireball', 'status/burn:fire', 'ブラックホール']) {
+        const response = await c.callTool({ name: 'find_effect', arguments: { phrase, limit: 1 } });
+        const { example, hits } = json(response);
+        expect(response.structuredContent).toEqual(json(response));
+        const [hit] = hits;
+        expect(example.registryKey).toBe(hit.id + '/' + hit.style);
+        const show = json(await c.callTool({ name: 'show_effect', arguments: { id: hit.id + ':' + hit.element } }));
+        expect(show.examples).toContainEqual(example);
+        expect(example.unity.source).toContain(hit.id);
+        expect(example.source).toContain(hit.id);
+      }
+      const missed = await c.callTool({ name: 'find_effect', arguments: { phrase: 'typo/no_such_effect' } });
+      expect(missed.isError).toBe(true);
+      expect(json(missed).example).toBeUndefined();
+    } finally { await c.close(); }
+  });
   it('show_effect and its error', async () => {
     const c = await connect();
     const ok = json(await c.callTool({ name: 'show_effect', arguments: { id: 'projectile/orb:fire' } }));

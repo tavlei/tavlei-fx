@@ -7,7 +7,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { unzipSync, strFromU8 } from 'three/addons/libs/fflate.module.js';
 import assert from 'node:assert/strict';
-import { callFor } from '../public/labels.mjs';
+import { callFor, endCall } from '../../scripts/effect-call.mjs';
 
 const root = 'out/catalog',
   prefix = '/tavlei-fx/catalog/',
@@ -16,7 +16,7 @@ const text = (path) => readFileSync(join(root, path), 'utf8');
 const styles = globSync('data/*/*/*.json', { cwd: root });
 const ids = new Set(styles.map((k) => k.split('/').slice(1, 3).join('/')));
 assert.ok(ids.size > 0);
-const ts = ["import type {Fx} from '../runtimes/web/src/api';", 'declare const fx: Fx;'];
+const ts = ["import type {Fx} from '../runtimes/web/src/api';", 'declare const fx: Fx;', 'declare const target: Parameters<Fx["status"]>[0];'];
 const htmls = globSync('**/index.html', { cwd: root });
 const sitemap = text('sitemap.xml');
 let calls = 0;
@@ -43,7 +43,7 @@ for (const page of htmls) {
       /^https:\/\/github\.com\/tavlei\/tavlei-fx\/blob\/[0-9a-f]{40}\/effects\/.+\.fx\.ts$/,
     );
     for (const element of row.elements) {
-      ts.push('{', callFor(row, element), ...(row.lifecycle === 'one_shot' ? [] : ['handle.stop()']), '}');
+      ts.push('{', callFor(row, element), ...(endCall(row) ? [endCall(row)] : []), '}');
       calls++;
     }
   }
@@ -147,6 +147,14 @@ try {
   await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }));
   await p.click('#copy');
   assert.equal(await p.inputValue('#manual'), await p.textContent('#snippet'));
+  await p.selectOption('#engine', 'unity');
+  assert.equal(await p.textContent('#time'), '0.13 s');
+  assert.equal(new URL(p.url()).searchParams.get('engine'), 'unity');
+  assert.match(await p.textContent('#snippet'), /Fx\.Play\("projectile\/orb", from: transform, to: target, element: "ice"/);
+  await p.click('#copy-task');
+  assert.match(await p.inputValue('#manual'), /Unity 6 URP/);
+  assert.match(await p.inputValue('#manual'), /projectile\/orb:ice/);
+  assert.ok((await p.getAttribute('#setup-guide', 'href')).endsWith('#unity'));
   await p.click('#share');
   assert.equal(await p.inputValue('#manual'), p.url());
   const [download] = await Promise.all([p.waitForEvent('download'), p.click('#zip')]);
@@ -179,6 +187,15 @@ try {
   await p.locator('.card:visible').first().click();
   await p.locator('#play').waitFor();
   assert.equal(await p.inputValue('#element'), 'ice');
+  await go('ru/effects/status/burn/?engine=unity&style=realistic');
+  await p.locator('#play').waitFor();
+  assert.equal(await p.inputValue('#engine'), 'unity');
+  assert.match(await p.textContent('#snippet'), /Fx\.Status\(transform, "status\/burn".*style: "realistic"/);
+  assert.match(await p.textContent('#snippet'), /handle\.Remove\(\);/);
+  await p.selectOption('#engine', 'three');
+  assert.match(await p.textContent('#snippet'), /fx\.status\(target,/);
+  assert.ok(!new URL(p.url()).searchParams.has('engine'));
+  await fit();
   await go('en/effects/vortex/black_hole/');
   await p.locator('#play').waitFor();
   assert.equal(await p.textContent('#play'), 'Play');

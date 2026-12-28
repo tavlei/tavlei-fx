@@ -1,5 +1,6 @@
 // The local opener owns recipe generation, command copying and the #open link.
 import '../showcase/start.ts';
+import './lookup.js';
 import { combos, recipes } from '../showcase/recipes.ts';
 
 const el = (id) => document.getElementById(id);
@@ -11,7 +12,7 @@ const movie = el('film');
 const control = el('motion');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let requested = !reducedMotion.matches && !navigator.connection?.saveData;
-let inFrame = true;
+let inFrame = false;
 let selected;
 
 function reflect() {
@@ -124,3 +125,4 @@ combo.addEventListener('change', () => {
 
 const start = new URLSearchParams(location.search).get('show');
 choose(order.includes(start) ? start : order[0]);
+if (order.includes(start) && !location.hash) el('examples').scrollIntoView();

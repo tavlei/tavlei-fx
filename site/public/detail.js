@@ -7,7 +7,8 @@ import { prepareDownload, saveDownload } from '../../examples/previews/download'
 import { byId as el, address } from './navigation';
 import { bindHarbor } from '../../examples/previews/harbor.js';
 import { embedTag } from '../../examples/embed/links.mjs';
-import { callFor, pretty } from './labels.mjs';
+import { pretty } from './labels.mjs';
+import { exampleText, agentTask } from '../../scripts/effect-call.mjs';
 
 const { rows, t } = JSON.parse(el('study').textContent);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -103,6 +104,20 @@ function staticView(message) {
   el('status').textContent = message;
   el('status').hidden = false;
 }
+const engine = el('engine');
+engine.value = initial.get('engine') === 'unity' ? 'unity' : 'three';
+function showCode() {
+  const unity = engine.value === 'unity';
+  el('snippet').textContent = exampleText(row, element, engine.value);
+  el('task').textContent = agentTask(row, element, engine.value);
+  el('setup').textContent = unity ? t.unitySetup : t.setup;
+  el('setup-guide').href = 'https://github.com/tavlei/tavlei-fx#' + (unity ? 'unity' : 'threejs');
+  el('manual').hidden = true;
+}
+engine.onchange = () => {
+  showCode();
+  address({ engine: engine.value === 'unity' ? 'unity' : '' });
+};
 async function select(next, selected) {
   controller?.abort();
   controller = new AbortController();
@@ -120,7 +135,7 @@ async function select(next, selected) {
   el('element').disabled = row.elements.length < 2;
   el('source').href = row.source;
   el('fxir').href = row.definition;
-  el('snippet').textContent = callFor(row, element);
+  showCode();
   el('duration').textContent = row.duration + ' s';
   el('phases').textContent = row.phases.join(' → ');
   el('count').textContent = String(row.count);
@@ -233,6 +248,7 @@ el('zip').onclick = async () => {
 };
 for (const [id, get] of [
   ['copy', () => el('snippet').textContent],
+  ['copy-task', () => el('task').textContent],
   ['share', () => location.href],
   [
     'embed',

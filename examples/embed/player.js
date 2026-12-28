@@ -6,6 +6,12 @@ const chosen = parseSelection(query);
 const t = publicText[chosen?.locale || 'en'];
 const canvas = document.querySelector('canvas');
 const el = (id) => document.getElementById(id);
+// The first-party search page already links to the catalog next to the player.
+const inSearch = !!window.frameElement && query.get('source') === 'home';
+if (inSearch) {
+  el('open').hidden = true;
+  el('links').classList.add('search');
+}
 const motion = matchMedia('(prefers-reduced-motion:reduce)');
 const still = el('still'),
   status = el('status'),
@@ -84,7 +90,11 @@ async function open() {
     active = scene;
     canvas.hidden = false;
     scene.fit();
-    scene.advance(1 / 60);
+    // Start continuous previews at the loop boundary so the first frame
+    // is readable. Replay still runs the full intro from time zero.
+    const start = inSearch && fx.taxonomy.lifecycle === 'loop'
+      ? Math.min(0.8, fx.phases.find(p => p.name === 'loop')?.start ?? 0) : 0;
+    scene.advance(start + 1 / 60);
     replay.hidden = false;
     hit.hidden = fx.taxonomy.lifecycle !== 'compound';
     still.hidden = true;

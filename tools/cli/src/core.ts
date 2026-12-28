@@ -105,6 +105,20 @@ export function findEffects(core: Core, phrase: string, opts: { style?: string; 
   return { query: phrase, hits, didYouMean: didYouMean(core, phrase.split(/\s+/).filter(Boolean)) };
 }
 
+/** Return a playable example for the first match without reading files for
+ * every suggestion. Keep findEffects available to callers that only need ranks. */
+export function lookup(core: Core, phrase: string, opts: { style?: string; limit?: number } = {}):
+  FindResult & { example?: EffectExample } {
+  const result = findEffects(core, phrase, opts);
+  const hit = result.hits[0];
+  if (!hit || !core.files.get(hit.id)?.get(hit.style)?.includes(hit.element)) return result;
+  const file = join(core.root, 'effects', hit.id, hit.style + '.fx.json');
+  const fx = JSON.parse(readFileSync(file, 'utf8')) as Fxir;
+  if (fx.id !== hit.id || fx.style !== hit.style) throw Error('Catalog and source differ for ' + hit.key);
+  const example = makeExample(fx, hit.element);
+  return example ? { ...result, example } : result;
+}
+
 export type CellInfo = { key: string; element: string; style: string; intensity: string; status?: string };
 export type ShowResult =
   | { ok: true; id: string; cells: CellInfo[]; authored: string[]; examples: EffectExample[]; variants: { style: string; element: string }[] }

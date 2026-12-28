@@ -5,19 +5,20 @@ Search game effects from the shell or connect an MCP client. The package contain
 ## Try it immediately
 
 ```sh
-npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v{{version}}/tavlei-fx-tools-{{version}}.tgz tavlei-fx find "fireball" --limit 1
+npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v{{version}}/tavlei-fx-tools-{{version}}.tgz tavlei-fx find "fireball" --code three
 ```
 
 ## Install once in a project
 
 ```sh
 npm install -D https://github.com/tavlei/tavlei-fx/releases/download/v{{version}}/tavlei-fx-tools-{{version}}.tgz
+npx tavlei-fx find "fire wings" --code unity
 npx tavlei-fx find "ice nova" --limit 3 --json
 npx tavlei-fx show projectile/orb:fire --json
 npx tavlei-fx list --role beam
 ```
 
-The `show` command prints one example per available style. Each example has a three.js call, a link to play that combination, and the package-relative paths of assets used by the game runtime. The `authored` paths resolve from the root of this package. For game integration, use the [three.js runtime and Vite plugin](https://github.com/tavlei/tavlei-fx#threejs). The tools package contains no media.
+The `show` command prints one example per available style. The first match in `find --json` includes `example.source` for three.js, `example.unity.source` for Unity 6 URP and optional cleanup for each. Check the linked WebGL preview and asset list. Unity visual parity is under review. See [Unity setup](https://github.com/tavlei/tavlei-fx#unity) for C#. The `authored` paths resolve from the root of this package. For game integration, use the [three.js runtime and Vite plugin](https://github.com/tavlei/tavlei-fx#threejs). The tools package contains no media.
 
 ## Local MCP over stdio
 
