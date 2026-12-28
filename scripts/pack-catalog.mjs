@@ -178,7 +178,7 @@ add(
   'README.txt',
   `Tavlei FX
 Extract the entire archive first. Open index.html in your browser.
-Pick an effect by role or type a description. Change the style and element in the preview, then choose an engine. Copy code or a task for a coding agent.
+Pick an effect by role or type a description. Change the style and element in the preview, then choose an engine. Try "ice nova on landing" to use the ground contact in your game. Choose No event to restore the sample code. Copy code or a task for a coding agent.
 
 Try both interactive lessons in the setup section. Compare impact timing on a moving target, or attach wings to a flying character.
 

@@ -6,15 +6,16 @@
 
 > When the wizard lands, send an ice ring out from her feet. Keep the landing and damage logic as it is. Check a second jump.
 
-[**Ice nova**](https://tavlei.github.io/tavlei-fx/?fx=nova%2Fring%3Aice&style=toon) resolves to `nova/ring` with element `ice`. Run one call from the landing event.
+[**Ice nova on landing**](https://tavlei.github.io/tavlei-fx/?fx=nova%2Fring%3Aice&style=toon&event=landing) resolves to `nova/ring` with element `ice`. Run one call from the landing event.
 
 ```js
-const { x, y, z } = player.getWorldPosition(new THREE.Vector3())
-fx.play('nova/ring:ice', { at: [x, y, z], style: 'toon' })
+// landingPoint is the world-space ground contact [x, y, z].
+fx.play('nova/ring:ice', { at: landingPoint, style: 'toon' })
 ```
 
 ```csharp
-Fx.Play("nova/ring", transform.position, element: "ice", style: "toon");
+// landingPoint is the world-space ground contact (Vector3).
+Fx.Play("nova/ring", landingPoint, element: "ice", style: "toon");
 ```
 
 <a href="https://tavlei.github.io/tavlei-fx/?fx=projectile%2Forb%3Afire&amp;style=toon"><img width="32%" src="docs/media/fireball.gif" alt="Fireball in the three.js arena"></a> <a href="https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/bubble/"><img width="32%" src="docs/media/shield.gif" alt="Shield in the three.js arena"></a> <a href="https://tavlei.github.io/tavlei-fx/?fx=nova%2Fring%3Aice&amp;style=toon"><img width="32%" src="docs/media/frost.gif" alt="Frost in the three.js arena"></a>
@@ -31,7 +32,7 @@ In your game directory, install the [Tavlei FX skill](skills/tavlei-fx/SKILL.md)
 npx skills add tavlei/tavlei-fx --skill tavlei-fx
 ```
 
-Try the landing request above or [choose an effect](https://tavlei.github.io/tavlei-fx/), select the engine and use **Copy task for agent**. The task includes the ID, style, call and cleanup. Give the agent the gameplay event where it should run.
+Try the landing request above or [choose an effect](https://tavlei.github.io/tavlei-fx/). Select an engine and check the event beside it. **Copy task for agent** includes the call, where to place it, when to stop it and how to test it. For example, [fire wings in flight](https://tavlei.github.io/tavlei-fx/?fx=aura%2Fwings%3Afire&style=realistic&event=flight) start on takeoff and stop on landing or cancellation.
 
 The skill covers runtime setup, asset delivery and tests. Search runs locally in English, Russian, Chinese and Japanese. You can also [read the catalog as Markdown](https://tavlei.github.io/tavlei-fx/llms.txt).
 
