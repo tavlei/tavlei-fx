@@ -168,13 +168,19 @@ try {
       assert.match(await page.textContent('#call'), /fx.status[\s\S]+handle.remove/);
     assert.ok(!page.url().includes(encodeURIComponent(q)) || q === id);
   }
-  assert.deepEqual(await page.locator('#matches button').allTextContents(), [
-    'Wings · Fire · Toon',
-    'Wings · Fire · Realistic',
-  ]);
+  assert.equal(await page.locator('#matches button').count(), 0);
   assert.ok(!new URL(page.url()).searchParams.has('show'));
-  assert.equal(await page.locator('#matches button[aria-pressed=true]').count(), 1);
+  await page.fill('#phrase', 'explosion');
+  await page.press('#phrase', 'Enter');
+  const effects = await page.locator('#matches button').allTextContents();
+  assert.ok(effects.length > 1);
+  assert.equal(new Set(effects.map((s) => s.split(' · ')[0])).size, effects.length);
   await page.locator('#matches button').nth(1).click();
+  assert.equal(await page.locator('#matches button[aria-pressed=true]').count(), 1);
+  assert.ok(effects[1].startsWith(await page.textContent('#selection')));
+  await page.fill('#phrase', 'огненные крылья');
+  await page.press('#phrase', 'Enter');
+  await page.selectOption('#variant', 'realistic:fire');
   assert.equal(await page.textContent('#style-name'), 'Realistic');
   await page.locator('#viewport iframe').evaluate((node) => (node.dataset.unchanged = 'yes'));
   await page.click('[data-engine=unity]');

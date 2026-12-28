@@ -1,0 +1,39 @@
+#library {
+  color: var(--link);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  max-width: 100%;
+  width: 13em;
+  min-height: 46px;
+  font: inherit;
+}
+#library option, #library optgroup { background: var(--paper); color: var(--ink) }
+#library optgroup { font-weight: bold }
+.hero { padding-block: clamp(20px, 3.2vw, 50px) }
+header .offline-name { color: var(--slate); font-size: .9rem }
+header .github { margin-left: auto }
+@media(max-width: 610px) {
+  header .offline-name { display: none }
+}
+@media (min-width: 760px) and (max-width: 959px) {
+  .wrap { width: calc(100% - 48px) }
+  .hero { grid-template-areas: "query viewer" "use viewer"; grid-template-columns: 1fr 1fr; gap: 12px 24px }
+  .viewer { width: 100%; height: 100%; min-height: 480px }
+  h1 { font-size: 36px }
+  .intro { font-size: 15px }
+  .actions { gap: 0 8px }
+}
+@media (max-height: 760px) and (min-width: 760px) {
+  header.wrap { min-height: 58px }
+  .hero { padding-block: 18px }
+  h1 { font-size: clamp(28px,3.65vw,44px) }
+  .intro { margin: 10px 0 14px }
+  .viewer { min-height: 425px }
+  .use { margin-top: 0 }
+  .actions { margin-top: 8px }
+}
+@media (max-width: 959px) {
+  #setup.section { display: block }
+  #setup .install-box { margin-top: 25px }
+}
