@@ -1,0 +1,11 @@
+{
+  "asset": "yard_petals.png",
+  "kind": "Falling fruit blossom with a notched tip and side vein",
+  "generator": {
+    "script": "tools/textures/procedural/landmarks.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

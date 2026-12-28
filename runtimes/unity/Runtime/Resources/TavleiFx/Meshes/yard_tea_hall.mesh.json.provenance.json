@@ -1,0 +1,12 @@
+{
+  "asset": "yard_tea_hall.mesh.json",
+  "kind": "Paper screens with narrow transoms, red gateposts and copper shoes",
+  "triangles": 816,
+  "generator": {
+    "script": "tools/meshes/landmarks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}
