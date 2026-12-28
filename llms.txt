@@ -11,6 +11,14 @@
 - [All example calls](https://tavlei.github.io/tavlei-fx/catalog/llms-full.txt)
 - [Additional studies in review](https://tavlei.github.io/tavlei-fx/preview/)
 
+## Inspect a match
+
+- [Compare motion offline with MCP](https://github.com/tavlei/tavlei-fx/tree/main/tools/cli#desktop-bundle)
+- [Time an impact on a moving target](https://tavlei.github.io/tavlei-fx/guides/projectile-impact/)
+- [Attach wings to an actor](https://tavlei.github.io/tavlei-fx/guides/moving-wings/)
+- [Place a print at each step](https://tavlei.github.io/tavlei-fx/guides/footfalls/)
+- [Interrupt an animated model at the current pose](https://tavlei.github.io/tavlei-fx/guides/model-break/)
+
 ## Roles
 
 - [Area burst at a point](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/index.md)
