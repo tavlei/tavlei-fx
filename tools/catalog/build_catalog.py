@@ -635,6 +635,13 @@ def generated_specs(tax: dict) -> list[tuple[str, str, str, str, str]]:
                         specs.append((role, sid, s["element"], style, ROLE_INTENSITY["status"]))
             continue
         for v in variants_of(tax, role):
+            # Some variants are composed for a single style, element and intensity.
+            # Keep these opt-ins next to their art briefs in role.yaml.
+            spec = tax["roles"][role].get("variant_specs", {}).get(v)
+            if spec is not None:
+                style, element, intensity = spec
+                specs.append((role, v, element, style, intensity))
+                continue
             if (role, v) in SPELL_STUDIES:
                 specs.append((role, v, SPELL_STUDIES[role, v], "toon", "damage"))
                 continue

@@ -1,0 +1,12 @@
+{
+  "asset": "step_mud.mesh.json",
+  "kind": "Wet terracotta, ridged heel and recessed studs",
+  "triangles": 5240,
+  "generator": {
+    "script": "tools/meshes/footfalls.mjs",
+    "tool": "Original procedural relief from analytic distance fields in Node.js"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

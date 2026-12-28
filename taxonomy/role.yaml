@@ -705,8 +705,17 @@ values:
     lifecycle: one_shot
     phases: [impact, dissipation]
     anatomy: [dust, debris, smoke]
-    variants: [footstep, land, jump, slide, swim, wading, skid, double_jump, wall_jump, wall_run, glide, jetpack, hover, sprint]
+    variants: [footstep, land, jump, slide, swim, wading, skid, double_jump, wall_jump, wall_run, glide, jetpack, hover, sprint, snow_print, mud_print, fox_print, hoof_print]
+    variant_specs:
+      snow_print: [toon, ice, basic]
+      mud_print: [toon, earth, basic]
+      fox_print: [toon, nature, basic]
+      hoof_print: [toon, earth, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      snow_print: "A winter boot compresses the snow. Ridges of blue ice between the lugs catch the light as two sprays of loose powder settle."
+      mud_print: "A heavy sole lands in wet clay. Mud spatters outward and a thin film of water creeps into the grooves behind the toe."
+      fox_print: "Four toe pads, a heel pad and four claw marks press into the moss. A handful of torn leaves flicks up from the ground."
+      hoof_print: "A shod hoof kicks up gravel and a curl of dust. Nail heads and the V-shaped frog leave a clear horseshoe impression."
       wading: "wake and small splashes around the legs while moving through shallow water"
       skid: "stop skid: a dust spray in front of the feet and two scrape lines"
       double_jump: "a small ring of air under the feet in mid-air and a short puff"

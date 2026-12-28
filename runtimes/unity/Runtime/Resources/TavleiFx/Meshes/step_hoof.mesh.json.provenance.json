@@ -1,0 +1,12 @@
+{
+  "asset": "step_hoof.mesh.json",
+  "kind": "Horseshoe wall, nail seats and frog in dry soil",
+  "triangles": 7498,
+  "generator": {
+    "script": "tools/meshes/footfalls.mjs",
+    "tool": "Original procedural relief from analytic distance fields in Node.js"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}
