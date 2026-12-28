@@ -1,0 +1,221 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "nova/ring",
+  "role": "nova",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/ring/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/ring/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "arcane",
+      "blast wave",
+      "blaze",
+      "burning",
+      "cold",
+      "cryo",
+      "curse",
+      "dark",
+      "divine",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "force",
+      "freeze",
+      "frost",
+      "heat",
+      "holy",
+      "ice",
+      "inferno",
+      "light",
+      "lightning",
+      "magic",
+      "mana",
+      "mystic",
+      "necro",
+      "necrotic",
+      "nova",
+      "psychic",
+      "pulse",
+      "pyro",
+      "radiant",
+      "ring",
+      "ripple",
+      "sacred",
+      "shadow",
+      "shards",
+      "shock",
+      "shockwave",
+      "smite",
+      "snow",
+      "spark",
+      "spell",
+      "storm",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "лёд",
+      "молния",
+      "мороз",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "ударная волна",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "光明",
+      "冰霜",
+      "冰霜新星",
+      "冲击波",
+      "圣光",
+      "技能特效",
+      "暗黑",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "ファイアボール",
+      "リング",
+      "光",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "衝撃波",
+      "雷",
+      "電撃",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "fire",
+        "holy",
+        "ice",
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/ring/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/nova/ring/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/nova/ring/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/ring/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('nova/ring:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/ring\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/ring/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('nova/ring:dark', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/ring\", transform.position, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/ring/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('nova/ring:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/ring\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/ring/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('nova/ring:holy', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/ring\", transform.position, element: \"holy\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/ring/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('nova/ring:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/ring\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/ring/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('nova/ring:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/ring\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/ring/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/nova/ring/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/nova/ring/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/ring_glow_r5_s702.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/ring_glow_r5_s702.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/ring_glow_r5_s702.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/ring/?style=realistic&element=ice",
+          "three": {
+            "source": "fx.play('nova/ring:ice', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/ring\", transform.position, element: \"ice\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

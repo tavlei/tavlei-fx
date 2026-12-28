@@ -1,0 +1,116 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "smoke_cloud/steam",
+  "role": "smoke_cloud",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/steam/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/steam/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "dust",
+      "fog",
+      "hydro",
+      "mist",
+      "poof",
+      "smoke",
+      "splash",
+      "steam",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "дым",
+      "пыль",
+      "туман"
+    ],
+    "zh": [
+      "水球",
+      "水花",
+      "烟尘",
+      "烟雾"
+    ],
+    "ja": [
+      "土煙",
+      "水",
+      "水しぶき",
+      "湯気",
+      "煙",
+      "霧"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/steam/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/smoke_cloud/steam/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/smoke_cloud/steam/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/steam/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('smoke_cloud/steam:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"smoke_cloud/steam\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/steam/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/smoke_cloud/steam/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/smoke_cloud/steam/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/smoke_puff_s21.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_s21.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_s21.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/flipbooks/k6lite/smoke_puff_s22.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_s22.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_s22.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/steam/?style=realistic&element=water",
+          "three": {
+            "source": "fx.play('smoke_cloud/steam:water', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"smoke_cloud/steam\", transform.position, element: \"water\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

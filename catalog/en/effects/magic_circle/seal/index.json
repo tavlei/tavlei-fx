@@ -1,0 +1,209 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "magic_circle/seal",
+  "role": "magic_circle",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/seal/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/seal/index.md",
+  "synonyms": {
+    "en": [
+      "blaze",
+      "burning",
+      "cold",
+      "cryo",
+      "fire",
+      "flame",
+      "freeze",
+      "frost",
+      "glyph",
+      "heat",
+      "ice",
+      "inferno",
+      "magic circle",
+      "pyro",
+      "rune circle",
+      "shards",
+      "sigil",
+      "snow",
+      "spell circle",
+      "summoning circle"
+    ],
+    "ru": [
+      "лёд",
+      "магический круг",
+      "мороз",
+      "огонь",
+      "пламя",
+      "руна",
+      "фаербол"
+    ],
+    "zh": [
+      "冰霜",
+      "法阵",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "ファイアボール",
+      "氷",
+      "火",
+      "炎",
+      "魔法陣"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/seal/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/magic_circle/seal/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/magic_circle/seal/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/rune_dagaz_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_dagaz_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_dagaz_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/rune_dagaz_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_dagaz_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_dagaz_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/rune_jera_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_jera_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_jera_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/rune_jera_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_jera_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_jera_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/rune_thurs_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_thurs_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_thurs_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/rune_thurs_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_thurs_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_thurs_out.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/seal/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('magic_circle/seal:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"magic_circle/seal\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/seal/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('magic_circle/seal:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"magic_circle/seal\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/seal/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/magic_circle/seal/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/magic_circle/seal/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_column_a.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_a.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_a.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_column_b.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_b.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_b.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/rune_dagaz_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_dagaz_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_dagaz_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/rune_dagaz_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_dagaz_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_dagaz_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/rune_othala_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_othala_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_othala_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/rune_othala_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_othala_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/rune_othala_out.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/seal/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('magic_circle/seal:fire', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"magic_circle/seal\", transform.position, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/seal/?style=realistic&element=ice",
+          "three": {
+            "source": "fx.play('magic_circle/seal:ice', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"magic_circle/seal\", transform.position, element: \"ice\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

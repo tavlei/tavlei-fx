@@ -1,0 +1,156 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "slash/cleave",
+  "role": "slash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/cleave/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/cleave/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blaze",
+      "blunt",
+      "burning",
+      "crescent",
+      "cut",
+      "fire",
+      "flame",
+      "heat",
+      "inferno",
+      "kinetic",
+      "metal",
+      "physical",
+      "pierce",
+      "pyro",
+      "slash",
+      "swipe",
+      "swoosh",
+      "sword slash",
+      "sword trail"
+    ],
+    "ru": [
+      "огонь",
+      "пламя",
+      "росчерк",
+      "удар мечом",
+      "фаербол"
+    ],
+    "zh": [
+      "刀光",
+      "刀光拖尾",
+      "剑光",
+      "剑气",
+      "挥砍轨迹",
+      "斩击",
+      "残影",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "スラッシュ",
+      "ファイアボール",
+      "剣戟",
+      "剣残像",
+      "剣線",
+      "斬撃",
+      "残像",
+      "火",
+      "炎",
+      "軌跡"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/cleave/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/cleave/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/cleave/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/cleave/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('slash/cleave:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/cleave\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/cleave/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('slash/cleave:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/cleave\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/cleave/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/cleave/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/cleave/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/cleave/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('slash/cleave:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/cleave\", from: transform, to: target, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/cleave/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('slash/cleave:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/cleave\", from: transform, to: target, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

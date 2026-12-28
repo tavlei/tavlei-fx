@@ -1,0 +1,75 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/thorns",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/thorns/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/thorns/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "buff",
+      "condition",
+      "debuff",
+      "dendro",
+      "dot",
+      "druid",
+      "grass",
+      "leaf",
+      "nature",
+      "plant",
+      "root",
+      "status effect",
+      "thorns",
+      "vine"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф"
+    ],
+    "zh": [
+      "减益",
+      "增益",
+      "状态特效"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "nature"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "nature",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/thorns/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/thorns/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/thorns/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/thorns/?style=toon&element=nature",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/thorns:nature', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/thorns\", seconds: 3f, element: \"nature\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

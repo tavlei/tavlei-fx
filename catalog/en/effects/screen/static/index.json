@@ -1,0 +1,142 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "screen/static",
+  "role": "screen",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/static/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/static/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "camera shake",
+      "damage flash",
+      "electric",
+      "electro",
+      "emp",
+      "energy",
+      "hextech",
+      "hit stop",
+      "hologram",
+      "laser",
+      "lightning",
+      "plasma",
+      "sci-fi",
+      "screen effect",
+      "shock",
+      "spark",
+      "speed lines",
+      "storm",
+      "tech",
+      "thunder",
+      "vignette",
+      "zap"
+    ],
+    "ru": [
+      "hit stop",
+      "молния",
+      "тряска камеры",
+      "электричество"
+    ],
+    "zh": [
+      "受击闪白",
+      "电弧",
+      "闪电",
+      "雷电",
+      "震屏",
+      "顿帧"
+    ],
+    "ja": [
+      "カメラシェイク",
+      "ダメージフラッシュ",
+      "ヒットストップ",
+      "画面効果",
+      "画面揺れ",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning",
+        "tech"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/static/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/screen/static/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/screen/static/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/bolt_a_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_a_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_a_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/pillar_solid.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/pillar_solid.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/pillar_solid.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/static/?style=toon&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('screen/static:lightning', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"screen/static\", transform, element: \"lightning\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "tech",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/static/?style=toon&element=tech",
+          "three": {
+            "source": "const handle = fx.loop('screen/static:tech', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"screen/static\", transform, element: \"tech\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

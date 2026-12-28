@@ -1,0 +1,91 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "zone/sanctuary",
+  "role": "zone",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/sanctuary/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/sanctuary/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "dendro",
+      "druid",
+      "grass",
+      "ground effect",
+      "hazard",
+      "hydro",
+      "leaf",
+      "nature",
+      "plant",
+      "puddle",
+      "root",
+      "splash",
+      "surface",
+      "trap",
+      "vine",
+      "water",
+      "wave",
+      "zone"
+    ],
+    "ru": [
+      "брызги",
+      "вода"
+    ],
+    "zh": [
+      "水球",
+      "水花"
+    ],
+    "ja": [
+      "水",
+      "水しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "nature",
+        "water"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "nature",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/zone/sanctuary/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/zone/sanctuary/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/zone/sanctuary/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/sanctuary/?style=toon&element=nature",
+          "three": {
+            "source": "const handle = fx.loop('zone/sanctuary:nature', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/sanctuary\", transform, element: \"nature\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/sanctuary/?style=toon&element=water",
+          "three": {
+            "source": "const handle = fx.loop('zone/sanctuary:water', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/sanctuary\", transform, element: \"water\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

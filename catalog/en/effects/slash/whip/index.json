@@ -1,0 +1,166 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "slash/whip",
+  "role": "slash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/whip/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/whip/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blaze",
+      "blunt",
+      "burning",
+      "crescent",
+      "cut",
+      "fire",
+      "flame",
+      "heat",
+      "inferno",
+      "kinetic",
+      "metal",
+      "physical",
+      "pierce",
+      "pyro",
+      "slash",
+      "swipe",
+      "swoosh",
+      "sword slash",
+      "sword trail"
+    ],
+    "ru": [
+      "огонь",
+      "пламя",
+      "росчерк",
+      "удар мечом",
+      "фаербол"
+    ],
+    "zh": [
+      "刀光",
+      "刀光拖尾",
+      "剑光",
+      "剑气",
+      "挥砍轨迹",
+      "斩击",
+      "残影",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "スラッシュ",
+      "ファイアボール",
+      "剣戟",
+      "剣残像",
+      "剣線",
+      "斬撃",
+      "残像",
+      "火",
+      "炎",
+      "軌跡"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/whip/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/whip/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/whip/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/whip/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('slash/whip:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/whip\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/whip/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('slash/whip:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/whip\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/whip/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/whip/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/whip/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/contact_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/contact_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/contact_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/whip_both.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whip_both.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whip_both.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/whip_handle.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whip_handle.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whip_handle.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/whip_tip.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whip_tip.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whip_tip.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/whip/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('slash/whip:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/whip\", from: transform, to: target, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/whip/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('slash/whip:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/whip\", from: transform, to: target, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

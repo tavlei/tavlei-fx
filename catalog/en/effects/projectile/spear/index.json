@@ -1,0 +1,168 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "projectile/spear",
+  "role": "projectile",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spear/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spear/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "arrow",
+      "blunt",
+      "bolt",
+      "bullet",
+      "electric",
+      "electro",
+      "fireball",
+      "kinetic",
+      "lightning",
+      "metal",
+      "missile",
+      "orb",
+      "physical",
+      "pierce",
+      "projectile",
+      "shock",
+      "shot",
+      "slash",
+      "spark",
+      "storm",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "молния",
+      "проджектайл",
+      "пуля",
+      "ракета",
+      "снаряд",
+      "стрела",
+      "электричество"
+    ],
+    "zh": [
+      "子弹",
+      "弹道",
+      "抛射物",
+      "火球",
+      "电弧",
+      "闪电",
+      "雷电",
+      "飞弹",
+      "飞行道具"
+    ],
+    "ja": [
+      "バレット",
+      "弾",
+      "弾丸",
+      "落雷",
+      "雷",
+      "電撃",
+      "飛び道具",
+      "魔法の矢"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/spear/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/spear/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/spear/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spear/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('projectile/spear:lightning', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/spear\", from: transform, to: target, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spear/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('projectile/spear:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/spear\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "lightning",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/spear/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/spear/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/spear/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt_rim.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt_rim.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt_rim.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spear/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('projectile/spear:lightning', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/spear\", from: transform, to: target, element: \"lightning\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spear/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('projectile/spear:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/spear\", from: transform, to: target, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

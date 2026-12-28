@@ -1,0 +1,172 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "slash/chop",
+  "role": "slash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/chop/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/chop/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blunt",
+      "crescent",
+      "cut",
+      "earth",
+      "geo",
+      "ground",
+      "kinetic",
+      "metal",
+      "physical",
+      "pierce",
+      "rock",
+      "sand",
+      "slash",
+      "stone",
+      "swipe",
+      "swoosh",
+      "sword slash",
+      "sword trail"
+    ],
+    "ru": [
+      "камень",
+      "росчерк",
+      "удар мечом"
+    ],
+    "zh": [
+      "刀光",
+      "刀光拖尾",
+      "剑光",
+      "剑气",
+      "挥砍轨迹",
+      "斩击",
+      "残影"
+    ],
+    "ja": [
+      "スラッシュ",
+      "剣戟",
+      "剣残像",
+      "剣線",
+      "斬撃",
+      "残像",
+      "軌跡"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/chop/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/chop/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/chop/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/chop/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('slash/chop:earth', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/chop\", from: transform, to: target, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/chop/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('slash/chop:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/chop\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "earth",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/chop/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/chop/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/chop/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/contact_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/contact_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/contact_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/lash_band.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/lash_band.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/lash_band.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/slash_band.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_band.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_band.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/slash_taper.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_taper.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_taper.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/slash_taper_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_taper_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_taper_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/chop/?style=realistic&element=earth",
+          "three": {
+            "source": "fx.play('slash/chop:earth', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/chop\", transform.position, element: \"earth\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/chop/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('slash/chop:physical', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/chop\", transform.position, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

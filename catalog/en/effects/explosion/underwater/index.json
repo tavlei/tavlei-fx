@@ -1,0 +1,71 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "explosion/underwater",
+  "role": "explosion",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/underwater/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/underwater/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "blast",
+      "bomb",
+      "boom",
+      "bubble",
+      "detonation",
+      "explosion",
+      "hydro",
+      "nuke",
+      "splash",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "взрыв",
+      "вода"
+    ],
+    "zh": [
+      "水球",
+      "水花",
+      "爆炸"
+    ],
+    "ja": [
+      "水",
+      "水しぶき",
+      "爆発"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/underwater/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/underwater/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/underwater/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/underwater/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('explosion/underwater:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/underwater\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

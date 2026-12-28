@@ -1,0 +1,78 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "movement/wall_jump",
+  "role": "movement",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/wall_jump/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/wall_jump/index.md",
+  "synonyms": {
+    "en": [
+      "earth",
+      "footstep dust",
+      "generic",
+      "geo",
+      "ground",
+      "jump dust",
+      "landing dust",
+      "neutral",
+      "plain",
+      "pure",
+      "rock",
+      "sand",
+      "slide",
+      "stone",
+      "true damage",
+      "untyped"
+    ],
+    "ru": [
+      "камень",
+      "пыль"
+    ],
+    "zh": [],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/wall_jump/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/movement/wall_jump/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/movement/wall_jump/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/wall_jump/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('movement/wall_jump:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"movement/wall_jump\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/wall_jump/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('movement/wall_jump:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"movement/wall_jump\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

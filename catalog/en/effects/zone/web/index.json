@@ -1,0 +1,86 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "zone/web",
+  "role": "zone",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/web/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/web/index.md",
+  "synonyms": {
+    "en": [
+      "dendro",
+      "druid",
+      "gas",
+      "grass",
+      "ground effect",
+      "hazard",
+      "leaf",
+      "miasma",
+      "nature",
+      "plant",
+      "poison",
+      "puddle",
+      "root",
+      "surface",
+      "toxic",
+      "trap",
+      "venom",
+      "vine",
+      "zone"
+    ],
+    "ru": [],
+    "zh": [
+      "中毒",
+      "毒"
+    ],
+    "ja": [
+      "毒"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "nature",
+        "poison"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "nature",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/zone/web/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/zone/web/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/zone/web/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/web/?style=toon&element=nature",
+          "three": {
+            "source": "const handle = fx.loop('zone/web:nature', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/web\", transform, element: \"nature\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/web/?style=toon&element=poison",
+          "three": {
+            "source": "const handle = fx.loop('zone/web:poison', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/web\", transform, element: \"poison\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "screen/low_health",
+  "role": "screen",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/low_health/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/low_health/index.md",
+  "synonyms": {
+    "en": [
+      "blaze",
+      "burning",
+      "camera shake",
+      "damage flash",
+      "fire",
+      "flame",
+      "generic",
+      "heat",
+      "hit stop",
+      "inferno",
+      "neutral",
+      "plain",
+      "pure",
+      "pyro",
+      "screen effect",
+      "speed lines",
+      "true damage",
+      "untyped",
+      "vignette"
+    ],
+    "ru": [
+      "hit stop",
+      "огонь",
+      "пламя",
+      "тряска камеры",
+      "фаербол"
+    ],
+    "zh": [
+      "受击闪白",
+      "火焰",
+      "火球",
+      "火球术",
+      "震屏",
+      "顿帧"
+    ],
+    "ja": [
+      "カメラシェイク",
+      "ダメージフラッシュ",
+      "ヒットストップ",
+      "ファイアボール",
+      "火",
+      "炎",
+      "画面効果",
+      "画面揺れ"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "neutral"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/low_health/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/screen/low_health/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/screen/low_health/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/low_health/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('screen/low_health:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"screen/low_health\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/low_health/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('screen/low_health:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"screen/low_health\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/burn",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/burn/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/burn/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "blaze",
+      "buff",
+      "burn",
+      "burning",
+      "condition",
+      "debuff",
+      "dot",
+      "fire",
+      "flame",
+      "heat",
+      "ignite",
+      "inferno",
+      "on fire",
+      "pyro",
+      "status effect"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф",
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "减益",
+      "增益",
+      "火焰",
+      "火球",
+      "火球术",
+      "燃烧",
+      "状态特效"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "ファイアボール",
+      "火",
+      "炎",
+      "炎上",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/burn/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/burn/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/burn/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/burn/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/burn:fire', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/burn\", seconds: 3f, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/burn/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/burn/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/burn/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/burn/?style=realistic&element=fire",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/burn:fire', { seconds: 3, style: 'realistic' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/burn\", seconds: 3f, element: \"fire\", style: \"realistic\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "stylized_realistic",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/burn/stylized_realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/burn/stylized_realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/burn/stylized_realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/toon_fire_a_s702.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/toon_fire_a_s702.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/toon_fire_a_s702.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/burn/?style=stylized_realistic&element=fire",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/burn:fire', { seconds: 3, style: 'stylized_realistic' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/burn\", seconds: 3f, element: \"fire\", style: \"stylized_realistic\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

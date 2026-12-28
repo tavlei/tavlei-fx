@@ -1,0 +1,61 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "loot_beam/epic",
+  "role": "loot_beam",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/loot_beam/epic/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/loot_beam/epic/index.md",
+  "synonyms": {
+    "en": [
+      "drop highlight",
+      "generic",
+      "loot beam",
+      "loot drop",
+      "neutral",
+      "plain",
+      "pure",
+      "rarity beam",
+      "true damage",
+      "untyped"
+    ],
+    "ru": [],
+    "zh": [
+      "光柱"
+    ],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/loot_beam/epic/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/loot_beam/epic/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/loot_beam/epic/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/loot_beam/epic/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('loot_beam/epic:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"loot_beam/epic\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

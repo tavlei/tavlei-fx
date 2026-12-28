@@ -1,0 +1,90 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "beam/drain",
+  "role": "beam",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/drain/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/drain/index.md",
+  "synonyms": {
+    "en": [
+      "beam",
+      "curse",
+      "dark",
+      "gas",
+      "lance",
+      "laser",
+      "miasma",
+      "necro",
+      "necrotic",
+      "poison",
+      "ray",
+      "shadow",
+      "tether",
+      "toxic",
+      "venom"
+    ],
+    "ru": [
+      "лазер",
+      "луч",
+      "некромантия"
+    ],
+    "zh": [
+      "中毒",
+      "光束",
+      "光柱",
+      "射线",
+      "暗黑",
+      "毒",
+      "激光"
+    ],
+    "ja": [
+      "ビーム",
+      "レーザー",
+      "光線",
+      "毒"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "dark",
+        "poison"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "dark",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/drain/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/beam/drain/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/beam/drain/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/drain/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('beam/drain:dark', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/drain\", from: transform, to: target, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/drain/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('beam/drain:poison', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/drain\", from: transform, to: target, element: \"poison\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

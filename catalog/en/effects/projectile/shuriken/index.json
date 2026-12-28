@@ -1,0 +1,152 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "projectile/shuriken",
+  "role": "projectile",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/shuriken/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/shuriken/index.md",
+  "synonyms": {
+    "en": [
+      "arrow",
+      "blunt",
+      "bolt",
+      "bullet",
+      "cold",
+      "cryo",
+      "fireball",
+      "freeze",
+      "frost",
+      "ice",
+      "kinetic",
+      "metal",
+      "missile",
+      "orb",
+      "physical",
+      "pierce",
+      "projectile",
+      "shards",
+      "shot",
+      "slash",
+      "snow"
+    ],
+    "ru": [
+      "лёд",
+      "мороз",
+      "проджектайл",
+      "пуля",
+      "ракета",
+      "снаряд",
+      "стрела"
+    ],
+    "zh": [
+      "冰霜",
+      "子弹",
+      "弹道",
+      "抛射物",
+      "火球",
+      "飞弹",
+      "飞行道具"
+    ],
+    "ja": [
+      "バレット",
+      "弾",
+      "弾丸",
+      "氷",
+      "飛び道具",
+      "魔法の矢"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "ice",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/shuriken/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/shuriken/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/shuriken/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/shuriken/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('projectile/shuriken:ice', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/shuriken\", from: transform, to: target, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/shuriken/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('projectile/shuriken:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/shuriken\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "ice",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/shuriken/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/shuriken/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/shuriken/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/shuriken/?style=realistic&element=ice",
+          "three": {
+            "source": "fx.play('projectile/shuriken:ice', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/shuriken\", from: transform, to: target, element: \"ice\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/shuriken/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('projectile/shuriken:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/shuriken\", from: transform, to: target, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

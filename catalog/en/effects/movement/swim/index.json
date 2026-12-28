@@ -1,0 +1,103 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "movement/swim",
+  "role": "movement",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/swim/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/swim/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "footstep dust",
+      "hydro",
+      "jump dust",
+      "landing dust",
+      "slide",
+      "splash",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "пыль"
+    ],
+    "zh": [
+      "水球",
+      "水花"
+    ],
+    "ja": [
+      "水",
+      "水しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/swim/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/movement/swim/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/movement/swim/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/swim/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('movement/swim:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"movement/swim\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/swim/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/movement/swim/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/movement/swim/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/water_splash_r5_s702.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/water_splash_r5_s702.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/water_splash_r5_s702.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/swim/?style=realistic&element=water",
+          "three": {
+            "source": "fx.play('movement/swim:water', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"movement/swim\", transform.position, element: \"water\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

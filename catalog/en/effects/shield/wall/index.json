@@ -1,0 +1,137 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "shield/wall",
+  "role": "shield",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/wall/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/wall/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "barrier",
+      "blaze",
+      "bubble",
+      "burning",
+      "cold",
+      "cryo",
+      "dome",
+      "fire",
+      "flame",
+      "force",
+      "force field",
+      "freeze",
+      "frost",
+      "heat",
+      "ice",
+      "inferno",
+      "magic",
+      "mana",
+      "mystic",
+      "psychic",
+      "pyro",
+      "shards",
+      "shield",
+      "snow",
+      "spell",
+      "ward"
+    ],
+    "ru": [
+      "купол",
+      "лёд",
+      "мороз",
+      "огонь",
+      "пламя",
+      "силовое поле",
+      "фаербол",
+      "щит"
+    ],
+    "zh": [
+      "冰霜",
+      "技能特效",
+      "护盾",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "シールド",
+      "バリア",
+      "ファイアボール",
+      "氷",
+      "火",
+      "炎",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "fire",
+        "ice"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/wall/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/shield/wall/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/shield/wall/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/crack_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_rim.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_rim.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_rim.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/wall/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.loop('shield/wall:arcane', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"shield/wall\", transform, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/wall/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('shield/wall:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"shield/wall\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/wall/?style=toon&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('shield/wall:ice', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"shield/wall\", transform, element: \"ice\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

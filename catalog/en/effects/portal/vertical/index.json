@@ -1,0 +1,188 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "portal/vertical",
+  "role": "portal",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/vertical/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/vertical/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "astral",
+      "celestial",
+      "chaos",
+      "cosmic",
+      "curse",
+      "dark",
+      "divine",
+      "emp",
+      "energy",
+      "fel",
+      "force",
+      "gate",
+      "gateway",
+      "hextech",
+      "hologram",
+      "holy",
+      "laser",
+      "light",
+      "magic",
+      "mana",
+      "mystic",
+      "necro",
+      "necrotic",
+      "plasma",
+      "portal",
+      "psychic",
+      "radiant",
+      "rift",
+      "sacred",
+      "sci-fi",
+      "shadow",
+      "smite",
+      "space",
+      "spell",
+      "star",
+      "tech",
+      "void"
+    ],
+    "ru": [
+      "некромантия",
+      "портал"
+    ],
+    "zh": [
+      "传送门",
+      "光明",
+      "圣光",
+      "技能特效",
+      "暗黑"
+    ],
+    "ja": [
+      "ポータル",
+      "光",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "holy",
+        "tech",
+        "void"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/portal/vertical/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/portal/vertical/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/portal/vertical/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/vertical/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.loop('portal/vertical:arcane', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"portal/vertical\", transform, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/vertical/?style=toon&element=dark",
+          "three": {
+            "source": "const handle = fx.loop('portal/vertical:dark', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"portal/vertical\", transform, element: \"dark\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/vertical/?style=toon&element=holy",
+          "three": {
+            "source": "const handle = fx.loop('portal/vertical:holy', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"portal/vertical\", transform, element: \"holy\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "tech",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/vertical/?style=toon&element=tech",
+          "three": {
+            "source": "const handle = fx.loop('portal/vertical:tech', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"portal/vertical\", transform, element: \"tech\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "void",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/vertical/?style=toon&element=void",
+          "three": {
+            "source": "const handle = fx.loop('portal/vertical:void', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"portal/vertical\", transform, element: \"void\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "tech"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "tech",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/portal/vertical/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/portal/vertical/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/portal/vertical/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/portal_swirl_s621.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/portal_swirl_s621.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/portal_swirl_s621.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "tech",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/vertical/?style=realistic&element=tech",
+          "three": {
+            "source": "const handle = fx.loop('portal/vertical:tech', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"portal/vertical\", transform, element: \"tech\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

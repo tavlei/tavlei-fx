@@ -1,0 +1,98 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "shield/recharge",
+  "role": "shield",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/recharge/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/recharge/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "barrier",
+      "bubble",
+      "dome",
+      "electric",
+      "electro",
+      "emp",
+      "energy",
+      "force field",
+      "hextech",
+      "hologram",
+      "laser",
+      "lightning",
+      "plasma",
+      "sci-fi",
+      "shield",
+      "shock",
+      "spark",
+      "storm",
+      "tech",
+      "thunder",
+      "ward",
+      "zap"
+    ],
+    "ru": [
+      "купол",
+      "молния",
+      "силовое поле",
+      "щит",
+      "электричество"
+    ],
+    "zh": [
+      "护盾",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "シールド",
+      "バリア",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning",
+        "tech"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/recharge/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/shield/recharge/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/shield/recharge/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/recharge/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('shield/recharge:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"shield/recharge\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "tech",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/recharge/?style=toon&element=tech",
+          "three": {
+            "source": "fx.play('shield/recharge:tech', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"shield/recharge\", transform.position, element: \"tech\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

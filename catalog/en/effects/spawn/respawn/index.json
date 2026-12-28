@@ -1,0 +1,65 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "spawn/respawn",
+  "role": "spawn",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/respawn/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/respawn/index.md",
+  "synonyms": {
+    "en": [
+      "appear",
+      "dissolve in",
+      "divine",
+      "holy",
+      "light",
+      "materialize",
+      "radiant",
+      "respawn",
+      "sacred",
+      "smite",
+      "spawn"
+    ],
+    "ru": [],
+    "zh": [
+      "光明",
+      "圣光"
+    ],
+    "ja": [
+      "光",
+      "出現と消失"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "holy"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "holy",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/spawn/respawn/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/spawn/respawn/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/spawn/respawn/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/respawn/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('spawn/respawn:holy', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"spawn/respawn\", transform.position, element: \"holy\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

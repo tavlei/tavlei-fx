@@ -1,0 +1,147 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "explosion/nuke",
+  "role": "explosion",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/nuke/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/nuke/index.md",
+  "synonyms": {
+    "en": [
+      "blast",
+      "blaze",
+      "blunt",
+      "bomb",
+      "boom",
+      "burning",
+      "detonation",
+      "explosion",
+      "fire",
+      "flame",
+      "heat",
+      "inferno",
+      "kinetic",
+      "metal",
+      "nuke",
+      "physical",
+      "pierce",
+      "pyro",
+      "slash"
+    ],
+    "ru": [
+      "взрыв",
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "火焰",
+      "火球",
+      "火球术",
+      "爆炸"
+    ],
+    "ja": [
+      "ファイアボール",
+      "火",
+      "炎",
+      "爆発"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "neutral",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/nuke/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/nuke/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/nuke/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/nuke/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('explosion/nuke:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/nuke\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/nuke/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('explosion/nuke:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/nuke\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/nuke/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('explosion/nuke:physical', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/nuke\", transform.position, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/nuke/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/nuke/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/nuke/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/fire_explosion_s13.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_explosion_s13.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_explosion_s13.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/flipbooks/k6lite/smoke_puff_s21.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_s21.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_s21.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/flipbooks/k6lite/smoke_puff_s22.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_s22.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_s22.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/nuke/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('explosion/nuke:fire', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/nuke\", transform.position, element: \"fire\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

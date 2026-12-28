@@ -1,0 +1,139 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "cast/invoke",
+  "role": "cast",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/invoke/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/invoke/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "cast",
+      "channeling",
+      "charge",
+      "charge-up",
+      "dendro",
+      "druid",
+      "electric",
+      "electro",
+      "gather",
+      "grass",
+      "leaf",
+      "lightning",
+      "nature",
+      "plant",
+      "precast",
+      "root",
+      "shock",
+      "spark",
+      "storm",
+      "thunder",
+      "vine",
+      "wind-up",
+      "zap"
+    ],
+    "ru": [
+      "зарядка",
+      "молния",
+      "электричество"
+    ],
+    "zh": [
+      "前摇",
+      "电弧",
+      "聚气",
+      "蓄力",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "チャージ",
+      "溜め",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning",
+        "nature"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/invoke/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/cast/invoke/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/cast/invoke/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/bolt_a_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_a_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_a_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/leaf.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/invoke/?style=toon&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('cast/invoke:lightning', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/invoke\", transform, element: \"lightning\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/invoke/?style=toon&element=nature",
+          "three": {
+            "source": "const handle = fx.loop('cast/invoke:nature', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/invoke\", transform, element: \"nature\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

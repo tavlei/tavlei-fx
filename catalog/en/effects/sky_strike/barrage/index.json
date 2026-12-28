@@ -1,0 +1,179 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "sky_strike/barrage",
+  "role": "sky_strike",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/barrage/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/barrage/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "barrage",
+      "blaze",
+      "burning",
+      "cold",
+      "comet",
+      "cryo",
+      "fire",
+      "flame",
+      "force",
+      "freeze",
+      "frost",
+      "heat",
+      "ice",
+      "inferno",
+      "lightning strike",
+      "magic",
+      "mana",
+      "meteor",
+      "meteor rain",
+      "mystic",
+      "orbital strike",
+      "psychic",
+      "pyro",
+      "rain of arrows",
+      "shards",
+      "snow",
+      "spell"
+    ],
+    "ru": [
+      "лёд",
+      "метеорит",
+      "мороз",
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "冰霜",
+      "技能特效",
+      "流星",
+      "火焰",
+      "火球",
+      "火球术",
+      "落雷",
+      "陨石",
+      "雷击"
+    ],
+    "ja": [
+      "ファイアボール",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "隕石",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "fire",
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/barrage/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/sky_strike/barrage/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/sky_strike/barrage/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/barrage/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('sky_strike/barrage:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/barrage\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/barrage/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('sky_strike/barrage:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/barrage\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/barrage/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('sky_strike/barrage:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/barrage\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/barrage/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/sky_strike/barrage/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/sky_strike/barrage/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/debris_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/debris_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/debris_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/fireball_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/fireball_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/fireball_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/barrage/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('sky_strike/barrage:fire', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/barrage\", transform.position, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/barrage/?style=realistic&element=ice",
+          "three": {
+            "source": "fx.play('sky_strike/barrage:ice', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/barrage\", transform.position, element: \"ice\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

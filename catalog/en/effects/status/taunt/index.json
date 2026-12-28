@@ -1,0 +1,73 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/taunt",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/taunt/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/taunt/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "buff",
+      "condition",
+      "debuff",
+      "dot",
+      "generic",
+      "neutral",
+      "plain",
+      "pure",
+      "status effect",
+      "taunt",
+      "true damage",
+      "untyped"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф"
+    ],
+    "zh": [
+      "减益",
+      "增益",
+      "状态特效"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/taunt/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/taunt/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/taunt/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/taunt/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/taunt:neutral', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/taunt\", seconds: 3f, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

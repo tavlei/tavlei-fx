@@ -1,0 +1,69 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "death/pop",
+  "role": "death",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/pop/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/pop/index.md",
+  "synonyms": {
+    "en": [
+      "burn away",
+      "death",
+      "die",
+      "disintegrate",
+      "dissolve",
+      "generic",
+      "neutral",
+      "plain",
+      "pure",
+      "soul",
+      "true damage",
+      "untyped"
+    ],
+    "ru": [
+      "смерть"
+    ],
+    "zh": [
+      "死亡特效",
+      "消散",
+      "溶解",
+      "灰飞烟灭"
+    ],
+    "ja": [
+      "ディゾルブ",
+      "消滅エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "mobile",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/pop/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/death/pop/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/death/pop/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/pop/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('death/pop:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/pop\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

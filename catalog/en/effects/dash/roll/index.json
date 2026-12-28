@@ -1,0 +1,84 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "dash/roll",
+  "role": "dash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/roll/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/roll/index.md",
+  "synonyms": {
+    "en": [
+      "afterimage",
+      "blink",
+      "charge",
+      "dash",
+      "earth",
+      "generic",
+      "geo",
+      "ground",
+      "leap",
+      "neutral",
+      "plain",
+      "pure",
+      "rock",
+      "sand",
+      "speed lines",
+      "stone",
+      "true damage",
+      "untyped"
+    ],
+    "ru": [
+      "камень"
+    ],
+    "zh": [
+      "残影",
+      "移动拖尾"
+    ],
+    "ja": [
+      "残像"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "from_to"
+      ],
+      "perf": "mobile",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/dash/roll/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/dash/roll/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/dash/roll/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/roll/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('dash/roll:earth', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"dash/roll\", from: transform, to: target, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/roll/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('dash/roll:neutral', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"dash/roll\", from: transform, to: target, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

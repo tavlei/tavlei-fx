@@ -1,0 +1,65 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "telegraph/cross",
+  "role": "telegraph",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/cross/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/cross/index.md",
+  "synonyms": {
+    "en": [
+      "aoe indicator",
+      "aoe marker",
+      "danger zone",
+      "generic",
+      "neutral",
+      "plain",
+      "pure",
+      "telegraph",
+      "track marker",
+      "true damage",
+      "untyped",
+      "warning"
+    ],
+    "ru": [
+      "декаль",
+      "предупреждающий круг"
+    ],
+    "zh": [
+      "范围指示器",
+      "预警圈"
+    ],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/telegraph/cross/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/telegraph/cross/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/telegraph/cross/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/cross/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('telegraph/cross:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"telegraph/cross\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

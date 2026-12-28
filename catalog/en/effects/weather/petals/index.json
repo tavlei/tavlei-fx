@@ -1,0 +1,96 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "weather/petals",
+  "role": "weather",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/petals/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/petals/index.md",
+  "synonyms": {
+    "en": [
+      "dendro",
+      "druid",
+      "embers",
+      "fireflies",
+      "fog",
+      "grass",
+      "leaf",
+      "leaves",
+      "nature",
+      "plant",
+      "rain",
+      "root",
+      "snow",
+      "vine",
+      "weather"
+    ],
+    "ru": [
+      "дождь",
+      "снег",
+      "туман"
+    ],
+    "zh": [
+      "落叶",
+      "雨雪",
+      "飘雪"
+    ],
+    "ja": [
+      "雨",
+      "雪",
+      "霧"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "nature",
+        "neutral"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area",
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "nature",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weather/petals/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/weather/petals/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/weather/petals/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/leaf.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/petals/?style=toon&element=nature",
+          "three": {
+            "source": "const handle = fx.loop('weather/petals:nature', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"weather/petals\", transform, element: \"nature\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/petals/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('weather/petals:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"weather/petals\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

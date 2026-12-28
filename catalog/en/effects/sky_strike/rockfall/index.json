@@ -1,0 +1,78 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "sky_strike/rockfall",
+  "role": "sky_strike",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/rockfall/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/rockfall/index.md",
+  "synonyms": {
+    "en": [
+      "barrage",
+      "comet",
+      "earth",
+      "geo",
+      "ground",
+      "lightning strike",
+      "meteor",
+      "meteor rain",
+      "orbital strike",
+      "rain of arrows",
+      "rock",
+      "sand",
+      "stone"
+    ],
+    "ru": [
+      "камень",
+      "метеорит"
+    ],
+    "zh": [
+      "流星",
+      "落雷",
+      "陨石",
+      "雷击"
+    ],
+    "ja": [
+      "落雷",
+      "隕石"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/rockfall/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/sky_strike/rockfall/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/sky_strike/rockfall/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/rockfall/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('sky_strike/rockfall:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/rockfall\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "splash/splash",
+  "role": "splash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splash/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splash/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bleed",
+      "blood",
+      "blood splatter",
+      "bubble",
+      "crimson",
+      "drip",
+      "gas",
+      "gore",
+      "hydro",
+      "miasma",
+      "poison",
+      "ripple",
+      "splash",
+      "splatter",
+      "toxic",
+      "venom",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "gore",
+      "брызги",
+      "вода"
+    ],
+    "zh": [
+      "中毒",
+      "毒",
+      "水球",
+      "水花",
+      "血",
+      "飙血"
+    ],
+    "ja": [
+      "毒",
+      "水",
+      "水しぶき",
+      "血しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "blood",
+        "poison",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "unit"
+      ],
+      "perf": "mobile",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splash/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/splash/splash/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/splash/splash/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "blood",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splash/?style=toon&element=blood",
+          "three": {
+            "source": "fx.play('splash/splash:blood', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/splash\", transform.position, element: \"blood\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splash/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('splash/splash:poison', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/splash\", transform.position, element: \"poison\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splash/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('splash/splash:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/splash\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splash/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/splash/splash/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/splash/splash/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/water_splash_s404.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/water_splash_s404.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/water_splash_s404.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splash/?style=realistic&element=water",
+          "three": {
+            "source": "fx.play('splash/splash:water', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/splash\", transform.position, element: \"water\", style: \"realistic\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "stylized_realistic",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splash/stylized_realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/splash/splash/stylized_realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/splash/splash/stylized_realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/toon_water_splash_s713.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/toon_water_splash_s713.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/toon_water_splash_s713.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splash/?style=stylized_realistic&element=water",
+          "three": {
+            "source": "fx.play('splash/splash:water', { at: [0,0,0], style: 'stylized_realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/splash\", transform.position, element: \"water\", style: \"stylized_realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

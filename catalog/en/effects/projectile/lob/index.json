@@ -1,0 +1,181 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "projectile/lob",
+  "role": "projectile",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lob/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lob/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "arrow",
+      "blaze",
+      "bolt",
+      "bubble",
+      "bullet",
+      "burning",
+      "fire",
+      "fireball",
+      "flame",
+      "gas",
+      "heat",
+      "hydro",
+      "inferno",
+      "miasma",
+      "missile",
+      "orb",
+      "poison",
+      "projectile",
+      "pyro",
+      "shot",
+      "splash",
+      "toxic",
+      "venom",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "огонь",
+      "пламя",
+      "проджектайл",
+      "пуля",
+      "ракета",
+      "снаряд",
+      "стрела",
+      "фаербол"
+    ],
+    "zh": [
+      "中毒",
+      "子弹",
+      "弹道",
+      "抛射物",
+      "毒",
+      "水球",
+      "水花",
+      "火焰",
+      "火球",
+      "火球术",
+      "飞弹",
+      "飞行道具"
+    ],
+    "ja": [
+      "バレット",
+      "ファイアボール",
+      "弾",
+      "弾丸",
+      "毒",
+      "水",
+      "水しぶき",
+      "火",
+      "炎",
+      "飛び道具",
+      "魔法の矢"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "poison",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/lob/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/lob/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/lob/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lob/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('projectile/lob:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lob\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lob/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('projectile/lob:poison', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lob\", from: transform, to: target, element: \"poison\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lob/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('projectile/lob:water', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lob\", from: transform, to: target, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "poison",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/lob/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/lob/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/lob/realistic.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lob/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('projectile/lob:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lob\", from: transform, to: target, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lob/?style=realistic&element=poison",
+          "three": {
+            "source": "fx.play('projectile/lob:poison', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lob\", from: transform, to: target, element: \"poison\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lob/?style=realistic&element=water",
+          "three": {
+            "source": "fx.play('projectile/lob:water', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lob\", from: transform, to: target, element: \"water\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

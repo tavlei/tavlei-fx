@@ -1,0 +1,101 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "beam/heal",
+  "role": "beam",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/heal/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/heal/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "beam",
+      "bubble",
+      "dendro",
+      "druid",
+      "grass",
+      "hydro",
+      "lance",
+      "laser",
+      "leaf",
+      "nature",
+      "plant",
+      "ray",
+      "root",
+      "splash",
+      "tether",
+      "vine",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "лазер",
+      "луч"
+    ],
+    "zh": [
+      "光束",
+      "光柱",
+      "射线",
+      "水球",
+      "水花",
+      "激光"
+    ],
+    "ja": [
+      "ビーム",
+      "レーザー",
+      "光線",
+      "水",
+      "水しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "nature",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "nature",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/heal/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/beam/heal/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/beam/heal/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/leaf.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/heal/?style=toon&element=nature",
+          "three": {
+            "source": "fx.play('beam/heal:nature', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/heal\", from: transform, to: target, element: \"nature\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/heal/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('beam/heal:water', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/heal\", from: transform, to: target, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

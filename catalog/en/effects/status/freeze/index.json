@@ -1,0 +1,123 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/freeze",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/freeze/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/freeze/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "buff",
+      "cold",
+      "condition",
+      "cryo",
+      "debuff",
+      "dot",
+      "encase",
+      "freeze",
+      "frost",
+      "frozen",
+      "ice",
+      "ice block",
+      "shards",
+      "snow",
+      "status effect"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф",
+      "лёд",
+      "мороз"
+    ],
+    "zh": [
+      "冰冻",
+      "冰霜",
+      "减益",
+      "增益",
+      "状态特效"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "凍結",
+      "氷",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "ice"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/freeze/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/freeze/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/freeze/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/freeze/?style=toon&element=ice",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/freeze:ice', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/freeze\", seconds: 3f, element: \"ice\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "ice"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/freeze/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/freeze/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/freeze/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/freeze_chip.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/freeze_chip.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/freeze_chip.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/solid.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/solid.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/solid.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/freeze/?style=realistic&element=ice",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/freeze:ice', { seconds: 3, style: 'realistic' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/freeze\", seconds: 3f, element: \"ice\", style: \"realistic\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

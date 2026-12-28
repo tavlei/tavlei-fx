@@ -1,0 +1,93 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "shield/break",
+  "role": "shield",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/break/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/break/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "barrier",
+      "bubble",
+      "cold",
+      "cryo",
+      "dome",
+      "force",
+      "force field",
+      "freeze",
+      "frost",
+      "ice",
+      "magic",
+      "mana",
+      "mystic",
+      "psychic",
+      "shards",
+      "shield",
+      "snow",
+      "spell",
+      "ward"
+    ],
+    "ru": [
+      "купол",
+      "лёд",
+      "мороз",
+      "силовое поле",
+      "щит"
+    ],
+    "zh": [
+      "冰霜",
+      "技能特效",
+      "护盾"
+    ],
+    "ja": [
+      "シールド",
+      "バリア",
+      "氷",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "mobile",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/break/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/shield/break/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/shield/break/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/break/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('shield/break:arcane', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"shield/break\", from: transform, to: target, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/break/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('shield/break:ice', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"shield/break\", from: transform, to: target, element: \"ice\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

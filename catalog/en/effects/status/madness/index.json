@@ -1,0 +1,87 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/madness",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/madness/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/madness/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "berserk",
+      "blaze",
+      "buff",
+      "burning",
+      "condition",
+      "debuff",
+      "dot",
+      "enrage",
+      "fire",
+      "flame",
+      "frenzy",
+      "heat",
+      "inferno",
+      "madness",
+      "pyro",
+      "rage",
+      "status effect"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф",
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "减益",
+      "增益",
+      "火焰",
+      "火球",
+      "火球术",
+      "状态特效"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "ファイアボール",
+      "火",
+      "炎",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/madness/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/madness/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/madness/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/madness/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/madness:fire', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/madness\", seconds: 3f, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

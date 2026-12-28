@@ -1,0 +1,94 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "movement/hover",
+  "role": "movement",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/hover/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/hover/index.md",
+  "synonyms": {
+    "en": [
+      "air",
+      "anemo",
+      "arc",
+      "cyclone",
+      "electric",
+      "electro",
+      "footstep dust",
+      "gust",
+      "jump dust",
+      "landing dust",
+      "lightning",
+      "shock",
+      "slide",
+      "spark",
+      "storm",
+      "swirl",
+      "thunder",
+      "wind",
+      "zap"
+    ],
+    "ru": [
+      "молния",
+      "пыль",
+      "электричество"
+    ],
+    "zh": [
+      "电弧",
+      "闪电",
+      "雷电",
+      "龙卷风"
+    ],
+    "ja": [
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning",
+        "wind"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/hover/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/movement/hover/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/movement/hover/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/hover/?style=toon&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('movement/hover:lightning', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"movement/hover\", transform, element: \"lightning\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/hover/?style=toon&element=wind",
+          "three": {
+            "source": "const handle = fx.loop('movement/hover:wind', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"movement/hover\", transform, element: \"wind\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

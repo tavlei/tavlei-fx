@@ -1,0 +1,67 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "explosion/gas",
+  "role": "explosion",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/gas/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/gas/index.md",
+  "synonyms": {
+    "en": [
+      "blast",
+      "bomb",
+      "boom",
+      "detonation",
+      "explosion",
+      "gas",
+      "miasma",
+      "nuke",
+      "poison",
+      "toxic",
+      "venom"
+    ],
+    "ru": [
+      "взрыв"
+    ],
+    "zh": [
+      "中毒",
+      "毒",
+      "爆炸"
+    ],
+    "ja": [
+      "毒",
+      "爆発"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "poison"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "poison",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/gas/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/gas/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/gas/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/gas/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('explosion/gas:poison', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/gas\", transform.position, element: \"poison\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

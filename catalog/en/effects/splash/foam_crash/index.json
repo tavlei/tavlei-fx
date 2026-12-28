@@ -1,0 +1,68 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "splash/foam_crash",
+  "role": "splash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/foam_crash/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/foam_crash/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "blood splatter",
+      "bubble",
+      "drip",
+      "hydro",
+      "ripple",
+      "splash",
+      "splatter",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода"
+    ],
+    "zh": [
+      "水球",
+      "水花",
+      "飙血"
+    ],
+    "ja": [
+      "水",
+      "水しぶき",
+      "血しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "mobile",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/foam_crash/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/splash/foam_crash/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/splash/foam_crash/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/foam_crash/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('splash/foam_crash:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/foam_crash\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

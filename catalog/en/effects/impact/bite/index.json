@@ -1,0 +1,177 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "impact/bite",
+  "role": "impact",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/bite/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/bite/index.md",
+  "synonyms": {
+    "en": [
+      "blunt",
+      "burst",
+      "gas",
+      "hit",
+      "hit effect",
+      "hit flash",
+      "hit spark",
+      "impact",
+      "kinetic",
+      "metal",
+      "miasma",
+      "physical",
+      "pierce",
+      "poison",
+      "slash",
+      "strike",
+      "toxic",
+      "venom"
+    ],
+    "ru": [
+      "искры",
+      "попадание",
+      "удар",
+      "эффект попадания"
+    ],
+    "zh": [
+      "中毒",
+      "受击爆点",
+      "受击特效",
+      "受击闪白",
+      "命中特效",
+      "打击火花",
+      "毒",
+      "火花"
+    ],
+    "ja": [
+      "インパクト",
+      "スパーク",
+      "ヒットエフェクト",
+      "ヒット演出",
+      "毒",
+      "火花",
+      "着弾",
+      "被弾エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "physical",
+        "poison"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "unit"
+      ],
+      "perf": "mobile",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/bite/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact/bite/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact/bite/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/bite_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bite_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bite_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bite_drop.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bite_drop.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bite_drop.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bite_jaw.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bite_jaw.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bite_jaw.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/bite/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('impact/bite:physical', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/bite\", transform.position, element: \"physical\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/bite/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('impact/bite:poison', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/bite\", transform.position, element: \"poison\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "physical",
+        "poison"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/bite/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact/bite/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact/bite/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/contact_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/contact_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/contact_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/poison_bubble.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/poison_bubble.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/poison_bubble.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/bite/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('impact/bite:physical', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/bite\", transform.position, element: \"physical\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/bite/?style=realistic&element=poison",
+          "three": {
+            "source": "fx.play('impact/bite:poison', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/bite\", transform.position, element: \"poison\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

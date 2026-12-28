@@ -1,0 +1,80 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "movement/sprint",
+  "role": "movement",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/sprint/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/sprint/index.md",
+  "synonyms": {
+    "en": [
+      "air",
+      "anemo",
+      "cyclone",
+      "earth",
+      "footstep dust",
+      "geo",
+      "ground",
+      "gust",
+      "jump dust",
+      "landing dust",
+      "rock",
+      "sand",
+      "slide",
+      "stone",
+      "swirl",
+      "wind"
+    ],
+    "ru": [
+      "камень",
+      "пыль"
+    ],
+    "zh": [
+      "龙卷风"
+    ],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "wind"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/sprint/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/movement/sprint/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/movement/sprint/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/sprint/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('movement/sprint:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"movement/sprint\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/sprint/?style=toon&element=wind",
+          "three": {
+            "source": "fx.play('movement/sprint:wind', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"movement/sprint\", transform.position, element: \"wind\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

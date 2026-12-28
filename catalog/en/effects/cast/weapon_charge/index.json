@@ -1,0 +1,135 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "cast/weapon_charge",
+  "role": "cast",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/weapon_charge/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/weapon_charge/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blaze",
+      "blunt",
+      "burning",
+      "cast",
+      "channeling",
+      "charge",
+      "charge-up",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "gather",
+      "heat",
+      "inferno",
+      "kinetic",
+      "lightning",
+      "metal",
+      "physical",
+      "pierce",
+      "precast",
+      "pyro",
+      "shock",
+      "slash",
+      "spark",
+      "storm",
+      "thunder",
+      "wind-up",
+      "zap"
+    ],
+    "ru": [
+      "зарядка",
+      "молния",
+      "огонь",
+      "пламя",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "前摇",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "聚气",
+      "蓄力",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "チャージ",
+      "ファイアボール",
+      "溜め",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "lightning",
+        "neutral",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster"
+      ],
+      "perf": "mobile",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/weapon_charge/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/cast/weapon_charge/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/cast/weapon_charge/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/weapon_charge/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('cast/weapon_charge:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"cast/weapon_charge\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/weapon_charge/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('cast/weapon_charge:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"cast/weapon_charge\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/weapon_charge/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('cast/weapon_charge:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"cast/weapon_charge\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/weapon_charge/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('cast/weapon_charge:physical', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"cast/weapon_charge\", transform.position, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

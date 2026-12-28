@@ -1,0 +1,224 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "ground_slam/spikes",
+  "role": "ground_slam",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/spikes/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/spikes/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blaze",
+      "burning",
+      "cold",
+      "cryo",
+      "earth",
+      "electric",
+      "electro",
+      "eruption",
+      "fire",
+      "flame",
+      "freeze",
+      "frost",
+      "geo",
+      "ground",
+      "ground crack",
+      "ground slam",
+      "ground spike",
+      "heat",
+      "ice",
+      "inferno",
+      "lightning",
+      "pyro",
+      "quake",
+      "rock",
+      "sand",
+      "shards",
+      "shock",
+      "snow",
+      "spark",
+      "stone",
+      "storm",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "камень",
+      "лёд",
+      "молния",
+      "мороз",
+      "огонь",
+      "пламя",
+      "удар по земле",
+      "фаербол",
+      "шипы из земли",
+      "электричество"
+    ],
+    "zh": [
+      "冰霜",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "ファイアボール",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "fire",
+        "ice",
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/spikes/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/ground_slam/spikes/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/ground_slam/spikes/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/spike_band_edge.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/spike_band_edge.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/spike_band_edge.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/spikes/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('ground_slam/spikes:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/spikes\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/spikes/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('ground_slam/spikes:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/spikes\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/spikes/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('ground_slam/spikes:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/spikes\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/spikes/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('ground_slam/spikes:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/spikes\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "earth",
+        "fire",
+        "ice",
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/spikes/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/ground_slam/spikes/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/ground_slam/spikes/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/fire_burst_r6_s801.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_burst_r6_s801.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_burst_r6_s801.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/ground_flash_a.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_flash_a.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_flash_a.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_facets.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_facets.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_facets.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/spikes/?style=realistic&element=earth",
+          "three": {
+            "source": "fx.play('ground_slam/spikes:earth', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/spikes\", transform.position, element: \"earth\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/spikes/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('ground_slam/spikes:fire', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/spikes\", transform.position, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/spikes/?style=realistic&element=ice",
+          "three": {
+            "source": "fx.play('ground_slam/spikes:ice', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/spikes\", transform.position, element: \"ice\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/spikes/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('ground_slam/spikes:lightning', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/spikes\", transform.position, element: \"lightning\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

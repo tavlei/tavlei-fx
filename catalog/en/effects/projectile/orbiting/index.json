@@ -1,0 +1,317 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "projectile/orbiting",
+  "role": "projectile",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "arc",
+      "arcane",
+      "arrow",
+      "blaze",
+      "bolt",
+      "bubble",
+      "bullet",
+      "burning",
+      "cold",
+      "cryo",
+      "curse",
+      "dark",
+      "divine",
+      "electric",
+      "electro",
+      "fire",
+      "fireball",
+      "flame",
+      "force",
+      "freeze",
+      "frost",
+      "gas",
+      "heat",
+      "holy",
+      "hydro",
+      "ice",
+      "inferno",
+      "light",
+      "lightning",
+      "magic",
+      "mana",
+      "miasma",
+      "missile",
+      "mystic",
+      "necro",
+      "necrotic",
+      "orb",
+      "poison",
+      "projectile",
+      "psychic",
+      "pyro",
+      "radiant",
+      "sacred",
+      "shadow",
+      "shards",
+      "shock",
+      "shot",
+      "smite",
+      "snow",
+      "spark",
+      "spell",
+      "splash",
+      "storm",
+      "thunder",
+      "toxic",
+      "venom",
+      "water",
+      "wave",
+      "zap"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "лёд",
+      "молния",
+      "мороз",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "проджектайл",
+      "пуля",
+      "ракета",
+      "снаряд",
+      "стрела",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "中毒",
+      "光明",
+      "冰霜",
+      "圣光",
+      "子弹",
+      "弹道",
+      "技能特效",
+      "抛射物",
+      "暗黑",
+      "毒",
+      "水球",
+      "水花",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电",
+      "飞弹",
+      "飞行道具"
+    ],
+    "ja": [
+      "バレット",
+      "ファイアボール",
+      "光",
+      "弾",
+      "弾丸",
+      "毒",
+      "水",
+      "水しぶき",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃",
+      "飛び道具",
+      "魔法の矢",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "fire",
+        "holy",
+        "ice",
+        "lightning",
+        "poison",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orbiting/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/orbiting/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/orbiting/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('projectile/orbiting:arcane', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('projectile/orbiting:dark', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('projectile/orbiting:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('projectile/orbiting:holy', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"holy\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('projectile/orbiting:ice', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('projectile/orbiting:lightning', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('projectile/orbiting:poison', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"poison\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('projectile/orbiting:water', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "ice",
+        "lightning",
+        "poison",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orbiting/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/orbiting/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/orbiting/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/electric_arc_s562.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/electric_arc_s562.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/electric_arc_s562.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('projectile/orbiting:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=realistic&element=ice",
+          "three": {
+            "source": "fx.play('projectile/orbiting:ice', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"ice\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('projectile/orbiting:lightning', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"lightning\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=realistic&element=poison",
+          "three": {
+            "source": "fx.play('projectile/orbiting:poison', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"poison\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/?style=realistic&element=water",
+          "three": {
+            "source": "fx.play('projectile/orbiting:water', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orbiting\", from: transform, to: target, element: \"water\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

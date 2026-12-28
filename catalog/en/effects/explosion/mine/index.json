@@ -1,0 +1,153 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "explosion/mine",
+  "role": "explosion",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/mine/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/mine/index.md",
+  "synonyms": {
+    "en": [
+      "blast",
+      "blaze",
+      "bomb",
+      "boom",
+      "burning",
+      "detonation",
+      "earth",
+      "explosion",
+      "fire",
+      "flame",
+      "geo",
+      "ground",
+      "heat",
+      "inferno",
+      "nuke",
+      "pyro",
+      "rock",
+      "sand",
+      "stone"
+    ],
+    "ru": [
+      "взрыв",
+      "камень",
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "火焰",
+      "火球",
+      "火球术",
+      "爆炸"
+    ],
+    "ja": [
+      "ファイアボール",
+      "火",
+      "炎",
+      "爆発"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "fire"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/mine/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/mine/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/mine/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/mine/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('explosion/mine:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/mine\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/mine/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('explosion/mine:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/mine\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "earth",
+        "fire"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/mine/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/mine/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/mine/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/ground_crack_b.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_crack_b.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_crack_b.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/ground_flash_a.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_flash_a.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_flash_a.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_grit.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_grit.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_grit.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/mine/?style=realistic&element=earth",
+          "three": {
+            "source": "fx.play('explosion/mine:earth', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/mine\", transform.position, element: \"earth\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/mine/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('explosion/mine:fire', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/mine\", transform.position, element: \"fire\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "vortex/whirlwind",
+  "role": "vortex",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlwind/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlwind/index.md",
+  "synonyms": {
+    "en": [
+      "air",
+      "anemo",
+      "blaze",
+      "burning",
+      "cyclone",
+      "fire",
+      "flame",
+      "gust",
+      "heat",
+      "inferno",
+      "pyro",
+      "swirl",
+      "tornado",
+      "vortex",
+      "whirlwind",
+      "wind"
+    ],
+    "ru": [
+      "вихрь",
+      "огонь",
+      "пламя",
+      "торнадо",
+      "фаербол"
+    ],
+    "zh": [
+      "火焰",
+      "火球",
+      "火球术",
+      "龙卷风"
+    ],
+    "ja": [
+      "ファイアボール",
+      "火",
+      "炎",
+      "竜巻"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "wind"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point",
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "wind",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlwind/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/vortex/whirlwind/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/vortex/whirlwind/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/whirl_thin_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_thin_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_thin_up.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/whirl_wide_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlwind/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('vortex/whirlwind:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/whirlwind\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlwind/?style=toon&element=wind",
+          "three": {
+            "source": "const handle = fx.loop('vortex/whirlwind:wind', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/whirlwind\", transform, element: \"wind\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "wind"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point",
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "wind",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlwind/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/vortex/whirlwind/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/vortex/whirlwind/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/vortex_dust_streaks.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_dust_streaks.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_dust_streaks.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/vortex_tornado_wisps_down.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_tornado_wisps_down.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_tornado_wisps_down.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/vortex_tornado_wisps_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_tornado_wisps_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_tornado_wisps_up.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlwind/?style=realistic&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('vortex/whirlwind:fire', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/whirlwind\", transform, element: \"fire\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlwind/?style=realistic&element=wind",
+          "three": {
+            "source": "const handle = fx.loop('vortex/whirlwind:wind', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/whirlwind\", transform, element: \"wind\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

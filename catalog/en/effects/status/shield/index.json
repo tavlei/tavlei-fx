@@ -1,0 +1,79 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/shield",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/shield/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/shield/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "barrier",
+      "buff",
+      "condition",
+      "debuff",
+      "dot",
+      "generic",
+      "neutral",
+      "plain",
+      "protected",
+      "pure",
+      "shielded",
+      "status effect",
+      "true damage",
+      "untyped",
+      "ward"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф",
+      "щит"
+    ],
+    "zh": [
+      "减益",
+      "增益",
+      "护盾",
+      "状态特效"
+    ],
+    "ja": [
+      "シールド",
+      "デバフ",
+      "バフ",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/shield/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/shield/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/shield/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/shield/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/shield:neutral', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/shield\", seconds: 3f, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

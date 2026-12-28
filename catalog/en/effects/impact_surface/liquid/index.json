@@ -1,0 +1,69 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "impact_surface/liquid",
+  "role": "impact_surface",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/liquid/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/liquid/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "bullet hole",
+      "bullet impact",
+      "hydro",
+      "impact decal",
+      "splash",
+      "surface impact",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "попадание пули"
+    ],
+    "zh": [
+      "弹孔",
+      "水球",
+      "水花"
+    ],
+    "ja": [
+      "水",
+      "水しぶき",
+      "着弾"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "mobile",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact_surface/liquid/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact_surface/liquid/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact_surface/liquid/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/liquid/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('impact_surface/liquid:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact_surface/liquid\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

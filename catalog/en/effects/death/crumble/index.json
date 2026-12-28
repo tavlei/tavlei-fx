@@ -1,0 +1,87 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "death/crumble",
+  "role": "death",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/crumble/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/crumble/index.md",
+  "synonyms": {
+    "en": [
+      "burn away",
+      "death",
+      "die",
+      "disintegrate",
+      "dissolve",
+      "earth",
+      "generic",
+      "geo",
+      "ground",
+      "neutral",
+      "plain",
+      "pure",
+      "rock",
+      "sand",
+      "soul",
+      "stone",
+      "true damage",
+      "untyped"
+    ],
+    "ru": [
+      "камень",
+      "смерть"
+    ],
+    "zh": [
+      "死亡特效",
+      "消散",
+      "溶解",
+      "灰飞烟灭"
+    ],
+    "ja": [
+      "ディゾルブ",
+      "消滅エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/crumble/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/death/crumble/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/death/crumble/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/crumble/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('death/crumble:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/crumble\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/crumble/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('death/crumble:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/crumble\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

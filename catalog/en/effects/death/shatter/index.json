@@ -1,0 +1,89 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "death/shatter",
+  "role": "death",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/shatter/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/shatter/index.md",
+  "synonyms": {
+    "en": [
+      "burn away",
+      "cold",
+      "cryo",
+      "crystal",
+      "crystallize",
+      "death",
+      "die",
+      "disintegrate",
+      "dissolve",
+      "freeze",
+      "frost",
+      "gem",
+      "geo",
+      "ice",
+      "shards",
+      "snow",
+      "soul"
+    ],
+    "ru": [
+      "лёд",
+      "мороз",
+      "смерть"
+    ],
+    "zh": [
+      "冰霜",
+      "死亡特效",
+      "消散",
+      "溶解",
+      "灰飞烟灭"
+    ],
+    "ja": [
+      "ディゾルブ",
+      "氷",
+      "消滅エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "crystal",
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "mobile",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/shatter/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/death/shatter/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/death/shatter/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "crystal",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/shatter/?style=toon&element=crystal",
+          "three": {
+            "source": "fx.play('death/shatter:crystal', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/shatter\", transform.position, element: \"crystal\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/shatter/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('death/shatter:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/shatter\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

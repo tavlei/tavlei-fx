@@ -1,0 +1,97 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "ground_slam/stomp",
+  "role": "ground_slam",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/stomp/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/stomp/index.md",
+  "synonyms": {
+    "en": [
+      "cold",
+      "cryo",
+      "earth",
+      "eruption",
+      "freeze",
+      "frost",
+      "geo",
+      "ground",
+      "ground crack",
+      "ground slam",
+      "ground spike",
+      "ice",
+      "quake",
+      "rock",
+      "sand",
+      "shards",
+      "snow",
+      "stone"
+    ],
+    "ru": [
+      "камень",
+      "лёд",
+      "мороз",
+      "удар по земле",
+      "шипы из земли"
+    ],
+    "zh": [
+      "冰霜"
+    ],
+    "ja": [
+      "氷"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "mobile",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/stomp/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/ground_slam/stomp/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/ground_slam/stomp/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/crack_sharp_lip_s2.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_lip_s2.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_lip_s2.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_sharp_rim_s2.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_rim_s2.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_rim_s2.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/stomp/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('ground_slam/stomp:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/stomp\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/stomp/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('ground_slam/stomp:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/stomp\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

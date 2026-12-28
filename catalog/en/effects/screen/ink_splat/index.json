@@ -1,0 +1,97 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "screen/ink_splat",
+  "role": "screen",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/ink_splat/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/ink_splat/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "camera shake",
+      "damage flash",
+      "gas",
+      "hit stop",
+      "hydro",
+      "miasma",
+      "poison",
+      "screen effect",
+      "speed lines",
+      "splash",
+      "toxic",
+      "venom",
+      "vignette",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "hit stop",
+      "брызги",
+      "вода",
+      "тряска камеры"
+    ],
+    "zh": [
+      "中毒",
+      "受击闪白",
+      "毒",
+      "水球",
+      "水花",
+      "震屏",
+      "顿帧"
+    ],
+    "ja": [
+      "カメラシェイク",
+      "ダメージフラッシュ",
+      "ヒットストップ",
+      "毒",
+      "水",
+      "水しぶき",
+      "画面効果",
+      "画面揺れ"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "poison",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "poison",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/ink_splat/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/screen/ink_splat/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/screen/ink_splat/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/ink_splat/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('screen/ink_splat:poison', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"screen/ink_splat\", transform.position, element: \"poison\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/ink_splat/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('screen/ink_splat:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"screen/ink_splat\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

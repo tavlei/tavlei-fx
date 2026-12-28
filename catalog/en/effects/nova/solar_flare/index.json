@@ -1,0 +1,84 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "nova/solar_flare",
+  "role": "nova",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/solar_flare/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/solar_flare/index.md",
+  "synonyms": {
+    "en": [
+      "blast wave",
+      "blaze",
+      "burning",
+      "fire",
+      "flame",
+      "heat",
+      "inferno",
+      "nova",
+      "pulse",
+      "pyro",
+      "ring",
+      "ripple",
+      "shockwave"
+    ],
+    "ru": [
+      "огонь",
+      "пламя",
+      "ударная волна",
+      "фаербол"
+    ],
+    "zh": [
+      "冰霜新星",
+      "冲击波",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "ファイアボール",
+      "リング",
+      "火",
+      "炎",
+      "衝撃波"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/solar_flare/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/nova/solar_flare/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/nova/solar_flare/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/corona.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/corona.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/corona.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/solar_flare/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('nova/solar_flare:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/solar_flare\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

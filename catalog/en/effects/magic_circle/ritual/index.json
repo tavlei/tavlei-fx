@@ -1,0 +1,170 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "magic_circle/ritual",
+  "role": "magic_circle",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/ritual/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/ritual/index.md",
+  "synonyms": {
+    "en": [
+      "blaze",
+      "burning",
+      "dendro",
+      "druid",
+      "fire",
+      "flame",
+      "glyph",
+      "grass",
+      "heat",
+      "inferno",
+      "leaf",
+      "magic circle",
+      "nature",
+      "plant",
+      "pyro",
+      "root",
+      "rune circle",
+      "sigil",
+      "spell circle",
+      "summoning circle",
+      "vine"
+    ],
+    "ru": [
+      "магический круг",
+      "огонь",
+      "пламя",
+      "руна",
+      "фаербол"
+    ],
+    "zh": [
+      "法阵",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "ファイアボール",
+      "火",
+      "炎",
+      "魔法陣"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "nature"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/ritual/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/magic_circle/ritual/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/magic_circle/ritual/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/ritual/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('magic_circle/ritual:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"magic_circle/ritual\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/ritual/?style=toon&element=nature",
+          "three": {
+            "source": "fx.play('magic_circle/ritual:nature', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"magic_circle/ritual\", transform.position, element: \"nature\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "nature"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/ritual/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/magic_circle/ritual/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/magic_circle/ritual/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/flipbooks/k6lite/magic_rune_a_s701.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/magic_rune_a_s701.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/magic_rune_a_s701.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/leaf_tumble_a.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/leaf_tumble_a.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/leaf_tumble_a.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_column_a.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_a.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_a.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_column_b.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_b.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_b.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/zone_surface_veins.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/zone_surface_veins.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/zone_surface_veins.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/ritual/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('magic_circle/ritual:fire', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"magic_circle/ritual\", transform.position, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/ritual/?style=realistic&element=nature",
+          "three": {
+            "source": "fx.play('magic_circle/ritual:nature', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"magic_circle/ritual\", transform.position, element: \"nature\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "weather/shooting_stars",
+  "role": "weather",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/shooting_stars/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/shooting_stars/index.md",
+  "synonyms": {
+    "en": [
+      "embers",
+      "fireflies",
+      "fog",
+      "generic",
+      "leaves",
+      "neutral",
+      "plain",
+      "pure",
+      "rain",
+      "snow",
+      "true damage",
+      "untyped",
+      "weather"
+    ],
+    "ru": [
+      "дождь",
+      "снег",
+      "туман"
+    ],
+    "zh": [
+      "落叶",
+      "雨雪",
+      "飘雪"
+    ],
+    "ja": [
+      "雨",
+      "雪",
+      "霧"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area",
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weather/shooting_stars/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/weather/shooting_stars/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/weather/shooting_stars/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/shooting_stars/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('weather/shooting_stars:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"weather/shooting_stars\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

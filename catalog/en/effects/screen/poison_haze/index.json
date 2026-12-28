@@ -1,0 +1,76 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "screen/poison_haze",
+  "role": "screen",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/poison_haze/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/poison_haze/index.md",
+  "synonyms": {
+    "en": [
+      "camera shake",
+      "damage flash",
+      "gas",
+      "hit stop",
+      "miasma",
+      "poison",
+      "screen effect",
+      "speed lines",
+      "toxic",
+      "venom",
+      "vignette"
+    ],
+    "ru": [
+      "hit stop",
+      "тряска камеры"
+    ],
+    "zh": [
+      "中毒",
+      "受击闪白",
+      "毒",
+      "震屏",
+      "顿帧"
+    ],
+    "ja": [
+      "カメラシェイク",
+      "ダメージフラッシュ",
+      "ヒットストップ",
+      "毒",
+      "画面効果",
+      "画面揺れ"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "poison"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "poison",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/poison_haze/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/screen/poison_haze/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/screen/poison_haze/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/poison_haze/?style=toon&element=poison",
+          "three": {
+            "source": "const handle = fx.loop('screen/poison_haze:poison', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"screen/poison_haze\", transform, element: \"poison\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

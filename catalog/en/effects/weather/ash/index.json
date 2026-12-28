@@ -1,0 +1,127 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "weather/ash",
+  "role": "weather",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/ash/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/ash/index.md",
+  "synonyms": {
+    "en": [
+      "blaze",
+      "burning",
+      "embers",
+      "fire",
+      "fireflies",
+      "flame",
+      "fog",
+      "heat",
+      "inferno",
+      "leaves",
+      "pyro",
+      "rain",
+      "snow",
+      "weather"
+    ],
+    "ru": [
+      "дождь",
+      "огонь",
+      "пламя",
+      "снег",
+      "туман",
+      "фаербол"
+    ],
+    "zh": [
+      "火焰",
+      "火球",
+      "火球术",
+      "落叶",
+      "雨雪",
+      "飘雪"
+    ],
+    "ja": [
+      "ファイアボール",
+      "火",
+      "炎",
+      "雨",
+      "雪",
+      "霧"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area",
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weather/ash/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/weather/ash/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/weather/ash/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/ash/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('weather/ash:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"weather/ash\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area",
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weather/ash/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/weather/ash/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/weather/ash/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/weather_ash_flakes.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/weather_ash_flakes.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/weather_ash_flakes.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/weather_ash_flakes_soft.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/weather_ash_flakes_soft.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/weather_ash_flakes_soft.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/ash/?style=realistic&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('weather/ash:fire', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"weather/ash\", transform, element: \"fire\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

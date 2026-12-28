@@ -1,0 +1,127 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "muzzle/cannon",
+  "role": "muzzle",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/cannon/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/cannon/index.md",
+  "synonyms": {
+    "en": [
+      "blaze",
+      "blunt",
+      "burning",
+      "fire",
+      "flame",
+      "gun fire",
+      "heat",
+      "inferno",
+      "kinetic",
+      "metal",
+      "muzzle",
+      "muzzle flash",
+      "physical",
+      "pierce",
+      "pyro",
+      "slash"
+    ],
+    "ru": [
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "枪口火焰",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "ファイアボール",
+      "マズルフラッシュ",
+      "火",
+      "炎"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/cannon/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/muzzle/cannon/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/muzzle/cannon/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/cannon/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('muzzle/cannon:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/cannon\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/cannon/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('muzzle/cannon:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/cannon\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/cannon/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/muzzle/cannon/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/muzzle/cannon/realistic.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/cannon/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('muzzle/cannon:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/cannon\", from: transform, to: target, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/cannon/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('muzzle/cannon:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/cannon\", from: transform, to: target, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

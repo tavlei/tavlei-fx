@@ -1,0 +1,69 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "movement/glide",
+  "role": "movement",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/glide/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/glide/index.md",
+  "synonyms": {
+    "en": [
+      "air",
+      "anemo",
+      "cyclone",
+      "footstep dust",
+      "gust",
+      "jump dust",
+      "landing dust",
+      "slide",
+      "swirl",
+      "wind"
+    ],
+    "ru": [
+      "пыль"
+    ],
+    "zh": [
+      "龙卷风"
+    ],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "wind"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "wind",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/glide/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/movement/glide/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/movement/glide/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/leaf.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/glide/?style=toon&element=wind",
+          "three": {
+            "source": "const handle = fx.loop('movement/glide:wind', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"movement/glide\", transform, element: \"wind\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

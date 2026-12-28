@@ -1,0 +1,85 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "explosion/implosion",
+  "role": "explosion",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/implosion/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/implosion/index.md",
+  "synonyms": {
+    "en": [
+      "astral",
+      "blast",
+      "bomb",
+      "boom",
+      "celestial",
+      "chaos",
+      "cosmic",
+      "curse",
+      "dark",
+      "detonation",
+      "explosion",
+      "fel",
+      "necro",
+      "necrotic",
+      "nuke",
+      "shadow",
+      "space",
+      "star",
+      "void"
+    ],
+    "ru": [
+      "взрыв",
+      "некромантия"
+    ],
+    "zh": [
+      "暗黑",
+      "爆炸"
+    ],
+    "ja": [
+      "爆発"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "dark",
+        "void"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "dark",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/implosion/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/implosion/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/implosion/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/implosion/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('explosion/implosion:dark', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/implosion\", transform.position, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "void",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/implosion/?style=toon&element=void",
+          "three": {
+            "source": "fx.play('explosion/implosion:void', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/implosion\", transform.position, element: \"void\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

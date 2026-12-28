@@ -1,0 +1,97 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "nova/shard",
+  "role": "nova",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/shard/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/shard/index.md",
+  "synonyms": {
+    "en": [
+      "blast wave",
+      "cold",
+      "cryo",
+      "earth",
+      "freeze",
+      "frost",
+      "geo",
+      "ground",
+      "ice",
+      "nova",
+      "pulse",
+      "ring",
+      "ripple",
+      "rock",
+      "sand",
+      "shards",
+      "shockwave",
+      "snow",
+      "stone"
+    ],
+    "ru": [
+      "камень",
+      "лёд",
+      "мороз",
+      "ударная волна"
+    ],
+    "zh": [
+      "冰霜",
+      "冰霜新星",
+      "冲击波"
+    ],
+    "ja": [
+      "リング",
+      "氷",
+      "衝撃波"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/shard/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/nova/shard/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/nova/shard/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/frost_flake.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/frost_flake.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/frost_flake.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/shard/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('nova/shard:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/shard\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/shard/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('nova/shard:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/shard\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

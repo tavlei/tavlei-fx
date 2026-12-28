@@ -1,0 +1,87 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/dissolve",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/dissolve/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/dissolve/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "blaze",
+      "buff",
+      "burn away",
+      "burning",
+      "condition",
+      "debuff",
+      "disintegrate",
+      "dissolve",
+      "dot",
+      "fire",
+      "flame",
+      "heat",
+      "inferno",
+      "pyro",
+      "status effect"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф",
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "减益",
+      "增益",
+      "溶解",
+      "火焰",
+      "火球",
+      "火球术",
+      "状态特效"
+    ],
+    "ja": [
+      "ディゾルブ",
+      "デバフ",
+      "バフ",
+      "ファイアボール",
+      "火",
+      "炎",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/dissolve/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/dissolve/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/dissolve/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/dissolve/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/dissolve:fire', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/dissolve\", seconds: 3f, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

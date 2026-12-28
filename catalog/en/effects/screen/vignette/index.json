@@ -1,0 +1,96 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "screen/vignette",
+  "role": "screen",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/vignette/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/vignette/index.md",
+  "synonyms": {
+    "en": [
+      "bleed",
+      "blood",
+      "camera shake",
+      "crimson",
+      "damage flash",
+      "generic",
+      "gore",
+      "hit stop",
+      "neutral",
+      "plain",
+      "pure",
+      "screen effect",
+      "speed lines",
+      "splatter",
+      "true damage",
+      "untyped",
+      "vignette"
+    ],
+    "ru": [
+      "gore",
+      "hit stop",
+      "тряска камеры"
+    ],
+    "zh": [
+      "受击闪白",
+      "血",
+      "震屏",
+      "顿帧",
+      "飙血"
+    ],
+    "ja": [
+      "カメラシェイク",
+      "ダメージフラッシュ",
+      "ヒットストップ",
+      "画面効果",
+      "画面揺れ",
+      "血しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "blood",
+        "neutral"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "blood",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/vignette/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/screen/vignette/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/screen/vignette/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "blood",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/vignette/?style=toon&element=blood",
+          "three": {
+            "source": "const handle = fx.loop('screen/vignette:blood', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"screen/vignette\", transform, element: \"blood\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/vignette/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('screen/vignette:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"screen/vignette\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "world_ui/selection_ring",
+  "role": "world_ui",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/selection_ring/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/selection_ring/index.md",
+  "synonyms": {
+    "en": [
+      "damage number",
+      "divine",
+      "generic",
+      "highlight",
+      "holy",
+      "light",
+      "neutral",
+      "ping",
+      "plain",
+      "pure",
+      "quest marker",
+      "radiant",
+      "sacred",
+      "selection ring",
+      "smite",
+      "target marker",
+      "true damage",
+      "untyped",
+      "waypoint"
+    ],
+    "ru": [],
+    "zh": [
+      "光明",
+      "圣光"
+    ],
+    "ja": [
+      "光"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "holy",
+        "neutral"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "holy",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/world_ui/selection_ring/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/world_ui/selection_ring/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/world_ui/selection_ring/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/selection_ring/?style=toon&element=holy",
+          "three": {
+            "source": "const handle = fx.loop('world_ui/selection_ring:holy', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"world_ui/selection_ring\", transform, element: \"holy\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/selection_ring/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('world_ui/selection_ring:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"world_ui/selection_ring\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

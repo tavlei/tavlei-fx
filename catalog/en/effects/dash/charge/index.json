@@ -1,0 +1,93 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "dash/charge",
+  "role": "dash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/charge/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/charge/index.md",
+  "synonyms": {
+    "en": [
+      "afterimage",
+      "blaze",
+      "blink",
+      "blunt",
+      "burning",
+      "charge",
+      "dash",
+      "fire",
+      "flame",
+      "heat",
+      "inferno",
+      "kinetic",
+      "leap",
+      "metal",
+      "physical",
+      "pierce",
+      "pyro",
+      "slash",
+      "speed lines"
+    ],
+    "ru": [
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "残影",
+      "火焰",
+      "火球",
+      "火球术",
+      "移动拖尾"
+    ],
+    "ja": [
+      "ファイアボール",
+      "残像",
+      "火",
+      "炎"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/dash/charge/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/dash/charge/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/dash/charge/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/charge/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('dash/charge:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"dash/charge\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/charge/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('dash/charge:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"dash/charge\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

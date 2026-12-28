@@ -1,0 +1,165 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "impact/multi_hit",
+  "role": "impact",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/multi_hit/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/multi_hit/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blunt",
+      "burst",
+      "electric",
+      "electro",
+      "hit",
+      "hit effect",
+      "hit flash",
+      "hit spark",
+      "impact",
+      "kinetic",
+      "lightning",
+      "metal",
+      "physical",
+      "pierce",
+      "shock",
+      "slash",
+      "spark",
+      "storm",
+      "strike",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "искры",
+      "молния",
+      "попадание",
+      "удар",
+      "электричество",
+      "эффект попадания"
+    ],
+    "zh": [
+      "受击爆点",
+      "受击特效",
+      "受击闪白",
+      "命中特效",
+      "打击火花",
+      "火花",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "インパクト",
+      "スパーク",
+      "ヒットエフェクト",
+      "ヒット演出",
+      "火花",
+      "着弾",
+      "落雷",
+      "被弾エフェクト",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "unit"
+      ],
+      "perf": "mobile",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/multi_hit/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact/multi_hit/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact/multi_hit/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/multi_hit/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('impact/multi_hit:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/multi_hit\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/multi_hit/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('impact/multi_hit:physical', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/multi_hit\", transform.position, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "lightning",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/multi_hit/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact/multi_hit/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact/multi_hit/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/multi_hit/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('impact/multi_hit:lightning', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/multi_hit\", transform.position, element: \"lightning\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/multi_hit/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('impact/multi_hit:physical', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/multi_hit\", transform.position, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

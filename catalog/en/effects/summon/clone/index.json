@@ -1,0 +1,83 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "summon/clone",
+  "role": "summon",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/clone/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/clone/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "call",
+      "conjure",
+      "generic",
+      "hydro",
+      "neutral",
+      "plain",
+      "pure",
+      "splash",
+      "summon",
+      "true damage",
+      "untyped",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода"
+    ],
+    "zh": [
+      "召唤",
+      "水球",
+      "水花"
+    ],
+    "ja": [
+      "水",
+      "水しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/summon/clone/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/summon/clone/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/summon/clone/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/clone/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('summon/clone:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"summon/clone\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/clone/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('summon/clone:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"summon/clone\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

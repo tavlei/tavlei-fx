@@ -1,0 +1,253 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "aoe/circle",
+  "role": "aoe",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/index.md",
+  "synonyms": {
+    "en": [
+      "aoe",
+      "arc",
+      "arcane",
+      "area of effect",
+      "area spell",
+      "blaze",
+      "burning",
+      "cold",
+      "cryo",
+      "curse",
+      "dark",
+      "dendro",
+      "divine",
+      "druid",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "force",
+      "freeze",
+      "frost",
+      "gas",
+      "grass",
+      "ground burst",
+      "heat",
+      "holy",
+      "ice",
+      "inferno",
+      "leaf",
+      "light",
+      "lightning",
+      "magic",
+      "mana",
+      "miasma",
+      "mystic",
+      "nature",
+      "necro",
+      "necrotic",
+      "plant",
+      "poison",
+      "psychic",
+      "pyro",
+      "radiant",
+      "root",
+      "sacred",
+      "shadow",
+      "shards",
+      "shock",
+      "smite",
+      "snow",
+      "spark",
+      "spell",
+      "storm",
+      "thunder",
+      "toxic",
+      "venom",
+      "vine",
+      "zap"
+    ],
+    "ru": [
+      "АОЕ-эффект",
+      "лёд",
+      "молния",
+      "мороз",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "中毒",
+      "光明",
+      "冰霜",
+      "圣光",
+      "技能特效",
+      "暗黑",
+      "毒",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "ファイアボール",
+      "光",
+      "毒",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "fire",
+        "holy",
+        "ice",
+        "lightning",
+        "nature",
+        "poison"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "area",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aoe/circle/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aoe/circle/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aoe/circle/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('aoe/circle:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/circle\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('aoe/circle:dark', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/circle\", transform.position, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('aoe/circle:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/circle\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('aoe/circle:holy', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/circle\", transform.position, element: \"holy\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('aoe/circle:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/circle\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('aoe/circle:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/circle\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/?style=toon&element=nature",
+          "three": {
+            "source": "fx.play('aoe/circle:nature', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/circle\", transform.position, element: \"nature\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('aoe/circle:poison', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/circle\", transform.position, element: \"poison\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "area",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aoe/circle/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aoe/circle/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aoe/circle/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/magic_rune_a_s701.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/magic_rune_a_s701.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/magic_rune_a_s701.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/?style=realistic&element=ice",
+          "three": {
+            "source": "fx.play('aoe/circle:ice', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/circle\", transform.position, element: \"ice\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

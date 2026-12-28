@@ -1,0 +1,268 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "vortex/tornado",
+  "role": "vortex",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/index.md",
+  "synonyms": {
+    "en": [
+      "air",
+      "anemo",
+      "arc",
+      "blaze",
+      "burning",
+      "cold",
+      "cryo",
+      "cyclone",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "freeze",
+      "frost",
+      "gust",
+      "heat",
+      "ice",
+      "inferno",
+      "lightning",
+      "pyro",
+      "shards",
+      "shock",
+      "snow",
+      "spark",
+      "storm",
+      "swirl",
+      "thunder",
+      "tornado",
+      "vortex",
+      "whirlwind",
+      "wind",
+      "zap"
+    ],
+    "ru": [
+      "вихрь",
+      "лёд",
+      "молния",
+      "мороз",
+      "огонь",
+      "пламя",
+      "торнадо",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "冰霜",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电",
+      "龙卷风"
+    ],
+    "ja": [
+      "ファイアボール",
+      "氷",
+      "火",
+      "炎",
+      "竜巻",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "ice",
+        "lightning",
+        "neutral",
+        "wind"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point",
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "wind",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/tornado/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/vortex/tornado/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/vortex/tornado/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/whirl_thin_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_thin_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_thin_up.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/whirl_wide_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('vortex/tornado:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/tornado\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/?style=toon&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('vortex/tornado:ice', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/tornado\", transform, element: \"ice\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/?style=toon&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('vortex/tornado:lightning', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/tornado\", transform, element: \"lightning\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('vortex/tornado:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/tornado\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/?style=toon&element=wind",
+          "three": {
+            "source": "const handle = fx.loop('vortex/tornado:wind', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/tornado\", transform, element: \"wind\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "ice",
+        "lightning",
+        "wind"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "wind",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/tornado/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/vortex/tornado/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/vortex/tornado/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/vortex_dust_streaks.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_dust_streaks.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_dust_streaks.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/vortex_tornado_wisps_down.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_tornado_wisps_down.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_tornado_wisps_down.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/vortex_tornado_wisps_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_tornado_wisps_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_tornado_wisps_up.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/?style=realistic&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('vortex/tornado:fire', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/tornado\", transform, element: \"fire\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/?style=realistic&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('vortex/tornado:ice', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/tornado\", transform, element: \"ice\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/?style=realistic&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('vortex/tornado:lightning', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/tornado\", transform, element: \"lightning\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/?style=realistic&element=wind",
+          "three": {
+            "source": "const handle = fx.loop('vortex/tornado:wind', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/tornado\", transform, element: \"wind\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

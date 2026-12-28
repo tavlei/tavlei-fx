@@ -1,0 +1,61 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "movement/slide",
+  "role": "movement",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/slide/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/slide/index.md",
+  "synonyms": {
+    "en": [
+      "earth",
+      "footstep dust",
+      "geo",
+      "ground",
+      "jump dust",
+      "landing dust",
+      "rock",
+      "sand",
+      "slide",
+      "stone"
+    ],
+    "ru": [
+      "камень",
+      "пыль"
+    ],
+    "zh": [],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "mobile",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/slide/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/movement/slide/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/movement/slide/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/slide/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('movement/slide:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"movement/slide\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

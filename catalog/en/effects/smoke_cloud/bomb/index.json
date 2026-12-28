@@ -1,0 +1,125 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "smoke_cloud/bomb",
+  "role": "smoke_cloud",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/bomb/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/bomb/index.md",
+  "synonyms": {
+    "en": [
+      "dust",
+      "fog",
+      "gas",
+      "generic",
+      "miasma",
+      "mist",
+      "neutral",
+      "plain",
+      "poison",
+      "poof",
+      "pure",
+      "smoke",
+      "steam",
+      "toxic",
+      "true damage",
+      "untyped",
+      "venom"
+    ],
+    "ru": [
+      "дым",
+      "пыль",
+      "туман"
+    ],
+    "zh": [
+      "中毒",
+      "毒",
+      "烟尘",
+      "烟雾"
+    ],
+    "ja": [
+      "土煙",
+      "毒",
+      "湯気",
+      "煙",
+      "霧"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral",
+        "poison"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "poison",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/bomb/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/smoke_cloud/bomb/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/smoke_cloud/bomb/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/bomb/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('smoke_cloud/bomb:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"smoke_cloud/bomb\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/bomb/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('smoke_cloud/bomb:poison', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"smoke_cloud/bomb\", transform.position, element: \"poison\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/bomb/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/smoke_cloud/bomb/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/smoke_cloud/bomb/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/smoke_puff_s22.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_s22.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_s22.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/bomb/?style=realistic&element=neutral",
+          "three": {
+            "source": "fx.play('smoke_cloud/bomb:neutral', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"smoke_cloud/bomb\", transform.position, element: \"neutral\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "environment_loop/crystals",
+  "role": "environment_loop",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/crystals/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/crystals/index.md",
+  "synonyms": {
+    "en": [
+      "ambient",
+      "arcane",
+      "brazier",
+      "campfire",
+      "candle",
+      "cold",
+      "cryo",
+      "fireflies",
+      "force",
+      "freeze",
+      "frost",
+      "ice",
+      "magic",
+      "mana",
+      "mystic",
+      "psychic",
+      "shards",
+      "snow",
+      "spell",
+      "torch"
+    ],
+    "ru": [
+      "костёр",
+      "лёд",
+      "мороз",
+      "факел"
+    ],
+    "zh": [
+      "冰霜",
+      "技能特效",
+      "环境氛围特效",
+      "萤火虫"
+    ],
+    "ja": [
+      "たいまつ",
+      "氷",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "ice"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/crystals/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/environment_loop/crystals/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/environment_loop/crystals/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/crystals/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.loop('environment_loop/crystals:arcane', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"environment_loop/crystals\", transform, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/crystals/?style=toon&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('environment_loop/crystals:ice', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"environment_loop/crystals\", transform, element: \"ice\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "ice"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/crystals/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/environment_loop/crystals/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/environment_loop/crystals/realistic.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/crystals/?style=realistic&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('environment_loop/crystals:ice', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"environment_loop/crystals\", transform, element: \"ice\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

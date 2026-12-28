@@ -1,0 +1,149 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "explosion/emp",
+  "role": "explosion",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/emp/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/emp/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blast",
+      "bomb",
+      "boom",
+      "detonation",
+      "electric",
+      "electro",
+      "emp",
+      "energy",
+      "explosion",
+      "hextech",
+      "hologram",
+      "laser",
+      "lightning",
+      "nuke",
+      "plasma",
+      "sci-fi",
+      "shock",
+      "spark",
+      "storm",
+      "tech",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "взрыв",
+      "молния",
+      "электричество"
+    ],
+    "zh": [
+      "爆炸",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "爆発",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning",
+        "tech"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/emp/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/emp/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/emp/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/emp/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('explosion/emp:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/emp\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "tech",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/emp/?style=toon&element=tech",
+          "three": {
+            "source": "fx.play('explosion/emp:tech', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/emp\", transform.position, element: \"tech\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/emp/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/emp/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/emp/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/lightning_impact_s62.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/lightning_impact_s62.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/lightning_impact_s62.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt_rim.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt_rim.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt_rim.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/emp/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('explosion/emp:lightning', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/emp\", transform.position, element: \"lightning\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

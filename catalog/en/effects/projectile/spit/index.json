@@ -1,0 +1,105 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "projectile/spit",
+  "role": "projectile",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spit/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spit/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "arrow",
+      "bolt",
+      "bubble",
+      "bullet",
+      "fireball",
+      "gas",
+      "hydro",
+      "miasma",
+      "missile",
+      "orb",
+      "poison",
+      "projectile",
+      "shot",
+      "splash",
+      "toxic",
+      "venom",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "проджектайл",
+      "пуля",
+      "ракета",
+      "снаряд",
+      "стрела"
+    ],
+    "zh": [
+      "中毒",
+      "子弹",
+      "弹道",
+      "抛射物",
+      "毒",
+      "水球",
+      "水花",
+      "火球",
+      "飞弹",
+      "飞行道具"
+    ],
+    "ja": [
+      "バレット",
+      "弾",
+      "弾丸",
+      "毒",
+      "水",
+      "水しぶき",
+      "飛び道具",
+      "魔法の矢"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "poison",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "poison",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/spit/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/spit/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/spit/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spit/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('projectile/spit:poison', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/spit\", from: transform, to: target, element: \"poison\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spit/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('projectile/spit:water', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/spit\", from: transform, to: target, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

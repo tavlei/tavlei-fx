@@ -1,0 +1,65 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "telegraph/cone",
+  "role": "telegraph",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/cone/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/cone/index.md",
+  "synonyms": {
+    "en": [
+      "aoe indicator",
+      "aoe marker",
+      "danger zone",
+      "generic",
+      "neutral",
+      "plain",
+      "pure",
+      "telegraph",
+      "track marker",
+      "true damage",
+      "untyped",
+      "warning"
+    ],
+    "ru": [
+      "декаль",
+      "предупреждающий круг"
+    ],
+    "zh": [
+      "范围指示器",
+      "预警圈"
+    ],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/telegraph/cone/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/telegraph/cone/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/telegraph/cone/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/cone/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('telegraph/cone:neutral', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"telegraph/cone\", from: transform, to: target, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

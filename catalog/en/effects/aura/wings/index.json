@@ -1,0 +1,155 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "aura/wings",
+  "role": "aura",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/wings/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/wings/index.md",
+  "synonyms": {
+    "en": [
+      "aura",
+      "blaze",
+      "burning",
+      "charge aura",
+      "divine",
+      "fire",
+      "flame",
+      "glow",
+      "halo",
+      "heat",
+      "holy",
+      "inferno",
+      "light",
+      "power-up",
+      "pyro",
+      "radiant",
+      "sacred",
+      "smite"
+    ],
+    "ru": [
+      "аура",
+      "глоу",
+      "огонь",
+      "пламя",
+      "свечение",
+      "фаербол"
+    ],
+    "zh": [
+      "光明",
+      "光环",
+      "圣光",
+      "增益光环",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "オーラ",
+      "ファイアボール",
+      "光",
+      "火",
+      "炎"
+    ]
+  },
+  "variants": [
+    {
+      "style": "realistic",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/wings/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aura/wings/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aura/wings/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/wings/?style=realistic&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('aura/wings:fire', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/wings\", transform, element: \"fire\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "holy",
+        "neutral"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "holy",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/wings/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aura/wings/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aura/wings/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/wings/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('aura/wings:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/wings\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/wings/?style=toon&element=holy",
+          "three": {
+            "source": "const handle = fx.loop('aura/wings:holy', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/wings\", transform, element: \"holy\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/wings/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('aura/wings:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/wings\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

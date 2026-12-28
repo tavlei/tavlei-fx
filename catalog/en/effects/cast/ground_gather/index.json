@@ -1,0 +1,108 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "cast/ground_gather",
+  "role": "cast",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/ground_gather/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/ground_gather/index.md",
+  "synonyms": {
+    "en": [
+      "blaze",
+      "burning",
+      "cast",
+      "channeling",
+      "charge",
+      "charge-up",
+      "earth",
+      "fire",
+      "flame",
+      "gather",
+      "geo",
+      "ground",
+      "heat",
+      "inferno",
+      "precast",
+      "pyro",
+      "rock",
+      "sand",
+      "stone",
+      "wind-up"
+    ],
+    "ru": [
+      "зарядка",
+      "камень",
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "前摇",
+      "火焰",
+      "火球",
+      "火球术",
+      "聚气",
+      "蓄力"
+    ],
+    "ja": [
+      "チャージ",
+      "ファイアボール",
+      "溜め",
+      "火",
+      "炎"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "fire",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/ground_gather/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/cast/ground_gather/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/cast/ground_gather/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/ground_gather/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('cast/ground_gather:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"cast/ground_gather\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/ground_gather/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('cast/ground_gather:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"cast/ground_gather\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/ground_gather/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('cast/ground_gather:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"cast/ground_gather\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

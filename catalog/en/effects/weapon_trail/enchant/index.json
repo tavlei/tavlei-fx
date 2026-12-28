@@ -1,0 +1,142 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "weapon_trail/enchant",
+  "role": "weapon_trail",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/enchant/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/enchant/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blaze",
+      "blunt",
+      "burning",
+      "cold",
+      "cryo",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "freeze",
+      "frost",
+      "heat",
+      "ice",
+      "inferno",
+      "kinetic",
+      "lightning",
+      "metal",
+      "physical",
+      "pierce",
+      "pyro",
+      "ribbon",
+      "shards",
+      "shock",
+      "slash",
+      "snow",
+      "spark",
+      "storm",
+      "sword trail",
+      "thunder",
+      "weapon enchant",
+      "weapon trail",
+      "zap"
+    ],
+    "ru": [
+      "лёд",
+      "молния",
+      "мороз",
+      "огонь",
+      "пламя",
+      "след",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "冰霜",
+      "刀光拖尾",
+      "拖尾",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "トレイル",
+      "ファイアボール",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "軌跡",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "ice",
+        "lightning",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "weapon"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weapon_trail/enchant/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/weapon_trail/enchant/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/weapon_trail/enchant/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/enchant/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('weapon_trail/enchant:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"weapon_trail/enchant\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/enchant/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('weapon_trail/enchant:ice', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"weapon_trail/enchant\", from: transform, to: target, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/enchant/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('weapon_trail/enchant:lightning', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"weapon_trail/enchant\", from: transform, to: target, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/enchant/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('weapon_trail/enchant:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"weapon_trail/enchant\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

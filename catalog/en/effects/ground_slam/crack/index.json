@@ -1,0 +1,274 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "ground_slam/crack",
+  "role": "ground_slam",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/crack/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/crack/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blaze",
+      "burning",
+      "cold",
+      "cryo",
+      "earth",
+      "electric",
+      "electro",
+      "eruption",
+      "fire",
+      "flame",
+      "freeze",
+      "frost",
+      "geo",
+      "ground",
+      "ground crack",
+      "ground slam",
+      "ground spike",
+      "heat",
+      "ice",
+      "inferno",
+      "lightning",
+      "pyro",
+      "quake",
+      "rock",
+      "sand",
+      "shards",
+      "shock",
+      "snow",
+      "spark",
+      "stone",
+      "storm",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "камень",
+      "лёд",
+      "молния",
+      "мороз",
+      "огонь",
+      "пламя",
+      "удар по земле",
+      "фаербол",
+      "шипы из земли",
+      "электричество"
+    ],
+    "zh": [
+      "冰霜",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "ファイアボール",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "fire",
+        "ice",
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/crack/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/ground_slam/crack/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/ground_slam/crack/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/crack_sharp_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_sharp_core_s1.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_core_s1.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_core_s1.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_sharp_core_s2.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_core_s2.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_core_s2.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_sharp_lip.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_lip.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_lip.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_sharp_lip_s1.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_lip_s1.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_lip_s1.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_sharp_lip_s2.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_lip_s2.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_lip_s2.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_sharp_rim.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_rim.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_rim.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_sharp_rim_s1.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_rim_s1.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_rim_s1.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_sharp_rim_s2.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_rim_s2.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_sharp_rim_s2.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/crack/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('ground_slam/crack:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/crack\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/crack/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('ground_slam/crack:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/crack\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/crack/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('ground_slam/crack:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/crack\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/crack/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('ground_slam/crack:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/crack\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "earth",
+        "fire",
+        "ice",
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/crack/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/ground_slam/crack/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/ground_slam/crack/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/ground_crack_b.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_crack_b.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_crack_b.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/ground_fissure_tile_depth.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_fissure_tile_depth.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_fissure_tile_depth.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/ground_fissure_tile_lip.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_fissure_tile_lip.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_fissure_tile_lip.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/ground_flash_a.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_flash_a.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_flash_a.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/ground_flash_b.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_flash_b.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/ground_flash_b.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/crack/?style=realistic&element=earth",
+          "three": {
+            "source": "fx.play('ground_slam/crack:earth', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/crack\", transform.position, element: \"earth\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/crack/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('ground_slam/crack:fire', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/crack\", transform.position, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/crack/?style=realistic&element=ice",
+          "three": {
+            "source": "fx.play('ground_slam/crack:ice', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/crack\", transform.position, element: \"ice\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/crack/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('ground_slam/crack:lightning', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"ground_slam/crack\", transform.position, element: \"lightning\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

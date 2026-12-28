@@ -1,0 +1,136 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "vortex/black_hole",
+  "role": "vortex",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/black_hole/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/black_hole/index.md",
+  "synonyms": {
+    "en": [
+      "astral",
+      "celestial",
+      "chaos",
+      "cosmic",
+      "curse",
+      "cyclone",
+      "dark",
+      "fel",
+      "necro",
+      "necrotic",
+      "shadow",
+      "space",
+      "star",
+      "swirl",
+      "tornado",
+      "void",
+      "vortex",
+      "whirlwind"
+    ],
+    "ru": [
+      "вихрь",
+      "некромантия",
+      "торнадо"
+    ],
+    "zh": [
+      "暗黑",
+      "龙卷风"
+    ],
+    "ja": [
+      "竜巻"
+    ]
+  },
+  "variants": [
+    {
+      "style": "realistic",
+      "elements": [
+        "void"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "void",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/black_hole/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/vortex/black_hole/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/vortex/black_hole/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/void_tendrils_r5_s705.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/void_tendrils_r5_s705.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/void_tendrils_r5_s705.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "void",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/black_hole/?style=realistic&element=void",
+          "three": {
+            "source": "const handle = fx.loop('vortex/black_hole:void', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/black_hole\", transform, element: \"void\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "toon",
+      "elements": [
+        "dark",
+        "void"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "dark",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/black_hole/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/vortex/black_hole/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/vortex/black_hole/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/whirl_thin_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_thin_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_thin_up.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/whirl_wide_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/black_hole/?style=toon&element=dark",
+          "three": {
+            "source": "const handle = fx.loop('vortex/black_hole:dark', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/black_hole\", transform, element: \"dark\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "void",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/black_hole/?style=toon&element=void",
+          "three": {
+            "source": "const handle = fx.loop('vortex/black_hole:void', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/black_hole\", transform, element: \"void\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

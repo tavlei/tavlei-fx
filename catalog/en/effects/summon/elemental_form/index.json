@@ -1,0 +1,112 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "summon/elemental_form",
+  "role": "summon",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/elemental_form/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/elemental_form/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "blaze",
+      "bubble",
+      "burning",
+      "call",
+      "conjure",
+      "earth",
+      "fire",
+      "flame",
+      "geo",
+      "ground",
+      "heat",
+      "hydro",
+      "inferno",
+      "pyro",
+      "rock",
+      "sand",
+      "splash",
+      "stone",
+      "summon",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "камень",
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "召唤",
+      "水球",
+      "水花",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "ファイアボール",
+      "水",
+      "水しぶき",
+      "火",
+      "炎"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "fire",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/summon/elemental_form/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/summon/elemental_form/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/summon/elemental_form/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/elemental_form/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('summon/elemental_form:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"summon/elemental_form\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/elemental_form/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('summon/elemental_form:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"summon/elemental_form\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/elemental_form/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('summon/elemental_form:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"summon/elemental_form\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

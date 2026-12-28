@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "dash/zigzag",
+  "role": "dash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/zigzag/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/zigzag/index.md",
+  "synonyms": {
+    "en": [
+      "afterimage",
+      "air",
+      "anemo",
+      "arc",
+      "blink",
+      "charge",
+      "cyclone",
+      "dash",
+      "electric",
+      "electro",
+      "gust",
+      "leap",
+      "lightning",
+      "shock",
+      "spark",
+      "speed lines",
+      "storm",
+      "swirl",
+      "thunder",
+      "wind",
+      "zap"
+    ],
+    "ru": [
+      "молния",
+      "электричество"
+    ],
+    "zh": [
+      "残影",
+      "电弧",
+      "移动拖尾",
+      "闪电",
+      "雷电",
+      "龙卷风"
+    ],
+    "ja": [
+      "残像",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning",
+        "wind"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/dash/zigzag/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/dash/zigzag/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/dash/zigzag/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/zigzag/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('dash/zigzag:lightning', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"dash/zigzag\", from: transform, to: target, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/zigzag/?style=toon&element=wind",
+          "three": {
+            "source": "fx.play('dash/zigzag:wind', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"dash/zigzag\", from: transform, to: target, element: \"wind\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

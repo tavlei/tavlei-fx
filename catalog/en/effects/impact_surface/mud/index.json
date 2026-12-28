@@ -1,0 +1,93 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "impact_surface/mud",
+  "role": "impact_surface",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/mud/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/mud/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "bullet hole",
+      "bullet impact",
+      "earth",
+      "geo",
+      "ground",
+      "hydro",
+      "impact decal",
+      "rock",
+      "sand",
+      "splash",
+      "stone",
+      "surface impact",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "камень",
+      "попадание пули"
+    ],
+    "zh": [
+      "弹孔",
+      "水球",
+      "水花"
+    ],
+    "ja": [
+      "水",
+      "水しぶき",
+      "着弾"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "mobile",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact_surface/mud/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact_surface/mud/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact_surface/mud/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/frost_puff.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/frost_puff.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/frost_puff.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/mud/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('impact_surface/mud:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact_surface/mud\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/mud/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('impact_surface/mud:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact_surface/mud\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

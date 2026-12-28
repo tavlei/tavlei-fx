@@ -1,0 +1,179 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "line_wave/wave",
+  "role": "line_wave",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/wave/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/wave/index.md",
+  "synonyms": {
+    "en": [
+      "air",
+      "anemo",
+      "aqua",
+      "arc",
+      "blaze",
+      "bubble",
+      "burning",
+      "cold",
+      "cryo",
+      "cyclone",
+      "earth",
+      "electric",
+      "electro",
+      "fire",
+      "fissure",
+      "flame",
+      "freeze",
+      "frost",
+      "geo",
+      "ground",
+      "gust",
+      "heat",
+      "hydro",
+      "ice",
+      "inferno",
+      "lightning",
+      "line",
+      "pyro",
+      "rock",
+      "sand",
+      "shards",
+      "shock",
+      "snow",
+      "spark",
+      "splash",
+      "stone",
+      "storm",
+      "swirl",
+      "thunder",
+      "wall",
+      "water",
+      "wave",
+      "wind",
+      "zap"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "камень",
+      "лёд",
+      "молния",
+      "мороз",
+      "огонь",
+      "пламя",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "冰霜",
+      "水球",
+      "水花",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电",
+      "龙卷风"
+    ],
+    "ja": [
+      "ファイアボール",
+      "水",
+      "水しぶき",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "fire",
+        "ice",
+        "lightning",
+        "water",
+        "wind"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster",
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/line_wave/wave/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/line_wave/wave/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/line_wave/wave/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/wave/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('line_wave/wave:earth', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"line_wave/wave\", from: transform, to: target, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/wave/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('line_wave/wave:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"line_wave/wave\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/wave/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('line_wave/wave:ice', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"line_wave/wave\", from: transform, to: target, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/wave/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('line_wave/wave:lightning', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"line_wave/wave\", from: transform, to: target, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/wave/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('line_wave/wave:water', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"line_wave/wave\", from: transform, to: target, element: \"water\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/wave/?style=toon&element=wind",
+          "three": {
+            "source": "fx.play('line_wave/wave:wind', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"line_wave/wave\", from: transform, to: target, element: \"wind\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

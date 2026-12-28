@@ -1,0 +1,94 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "screen/cracks",
+  "role": "screen",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/cracks/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/cracks/index.md",
+  "synonyms": {
+    "en": [
+      "blunt",
+      "camera shake",
+      "cold",
+      "cryo",
+      "damage flash",
+      "freeze",
+      "frost",
+      "hit stop",
+      "ice",
+      "kinetic",
+      "metal",
+      "physical",
+      "pierce",
+      "screen effect",
+      "shards",
+      "slash",
+      "snow",
+      "speed lines",
+      "vignette"
+    ],
+    "ru": [
+      "hit stop",
+      "лёд",
+      "мороз",
+      "тряска камеры"
+    ],
+    "zh": [
+      "冰霜",
+      "受击闪白",
+      "震屏",
+      "顿帧"
+    ],
+    "ja": [
+      "カメラシェイク",
+      "ダメージフラッシュ",
+      "ヒットストップ",
+      "氷",
+      "画面効果",
+      "画面揺れ"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "ice",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/cracks/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/screen/cracks/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/screen/cracks/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/cracks/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('screen/cracks:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"screen/cracks\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/cracks/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('screen/cracks:physical', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"screen/cracks\", transform.position, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

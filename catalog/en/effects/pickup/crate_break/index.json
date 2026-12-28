@@ -1,0 +1,64 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "pickup/crate_break",
+  "role": "pickup",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/crate_break/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/crate_break/index.md",
+  "synonyms": {
+    "en": [
+      "blunt",
+      "coin sparkle",
+      "collect",
+      "collectible",
+      "kinetic",
+      "metal",
+      "physical",
+      "pickup",
+      "pierce",
+      "power-up",
+      "slash"
+    ],
+    "ru": [
+      "монеты",
+      "подбор предметов"
+    ],
+    "zh": [
+      "拾取",
+      "掉落"
+    ],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/crate_break/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/pickup/crate_break/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/pickup/crate_break/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/crate_break/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('pickup/crate_break:physical', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"pickup/crate_break\", transform.position, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

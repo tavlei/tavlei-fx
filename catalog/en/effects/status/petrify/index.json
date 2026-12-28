@@ -1,0 +1,77 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/petrify",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/petrify/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/petrify/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "buff",
+      "condition",
+      "debuff",
+      "dot",
+      "earth",
+      "geo",
+      "ground",
+      "petrified",
+      "petrify",
+      "rock",
+      "sand",
+      "status effect",
+      "stone",
+      "turn to stone"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф",
+      "камень"
+    ],
+    "zh": [
+      "减益",
+      "增益",
+      "状态特效"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "状態異常",
+      "石化"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/petrify/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/petrify/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/petrify/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/petrify/?style=toon&element=earth",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/petrify:earth', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/petrify\", seconds: 3f, element: \"earth\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "muzzle/shotgun",
+  "role": "muzzle",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/shotgun/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/shotgun/index.md",
+  "synonyms": {
+    "en": [
+      "blunt",
+      "gun fire",
+      "kinetic",
+      "metal",
+      "muzzle",
+      "muzzle flash",
+      "physical",
+      "pierce",
+      "slash"
+    ],
+    "ru": [],
+    "zh": [
+      "枪口火焰"
+    ],
+    "ja": [
+      "マズルフラッシュ"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/shotgun/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/muzzle/shotgun/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/muzzle/shotgun/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/shotgun/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('muzzle/shotgun:neutral', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/shotgun\", from: transform, to: target, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/shotgun/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('muzzle/shotgun:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/shotgun\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/shotgun/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/muzzle/shotgun/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/muzzle/shotgun/realistic.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/shotgun/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('muzzle/shotgun:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/shotgun\", from: transform, to: target, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

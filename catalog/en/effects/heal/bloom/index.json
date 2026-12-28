@@ -1,0 +1,94 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "heal/bloom",
+  "role": "heal",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/bloom/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/bloom/index.md",
+  "synonyms": {
+    "en": [
+      "cure",
+      "dendro",
+      "divine",
+      "druid",
+      "grass",
+      "heal",
+      "healing",
+      "holy",
+      "leaf",
+      "light",
+      "nature",
+      "plant",
+      "radiant",
+      "regenerate",
+      "restoration",
+      "root",
+      "sacred",
+      "smite",
+      "vine"
+    ],
+    "ru": [
+      "исцеление",
+      "лечение",
+      "регенерация",
+      "хил",
+      "хилка"
+    ],
+    "zh": [
+      "光明",
+      "圣光",
+      "治愈",
+      "治疗",
+      "治疗特效"
+    ],
+    "ja": [
+      "ヒール",
+      "光",
+      "回復",
+      "回復エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "holy",
+        "nature"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "mobile",
+      "defaultElement": "holy",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/heal/bloom/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/heal/bloom/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/heal/bloom/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/bloom/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('heal/bloom:holy', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"heal/bloom\", transform.position, element: \"holy\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/bloom/?style=toon&element=nature",
+          "three": {
+            "source": "fx.play('heal/bloom:nature', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"heal/bloom\", transform.position, element: \"nature\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

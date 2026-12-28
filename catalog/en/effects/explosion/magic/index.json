@@ -1,0 +1,131 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "explosion/magic",
+  "role": "explosion",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/magic/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/magic/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "blast",
+      "bomb",
+      "boom",
+      "curse",
+      "dark",
+      "detonation",
+      "explosion",
+      "force",
+      "magic",
+      "mana",
+      "mystic",
+      "necro",
+      "necrotic",
+      "nuke",
+      "psychic",
+      "shadow",
+      "spell"
+    ],
+    "ru": [
+      "взрыв",
+      "некромантия"
+    ],
+    "zh": [
+      "技能特效",
+      "暗黑",
+      "爆炸"
+    ],
+    "ja": [
+      "爆発",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/magic/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/magic/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/magic/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/magic/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('explosion/magic:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/magic\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/magic/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('explosion/magic:dark', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/magic\", transform.position, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/magic/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('explosion/magic:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/magic\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "stylized_realistic",
+      "elements": [
+        "arcane"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/magic/stylized_realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/magic/stylized_realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/magic/stylized_realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/wan22/arcane_burst_s141.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/wan22/arcane_burst_s141.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/wan22/arcane_burst_s141.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/magic/?style=stylized_realistic&element=arcane",
+          "three": {
+            "source": "fx.play('explosion/magic:arcane', { at: [0,0,0], style: 'stylized_realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/magic\", transform.position, element: \"arcane\", style: \"stylized_realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

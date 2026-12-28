@@ -1,0 +1,163 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "projectile/boomerang",
+  "role": "projectile",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/boomerang/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/boomerang/index.md",
+  "synonyms": {
+    "en": [
+      "air",
+      "anemo",
+      "arrow",
+      "blunt",
+      "bolt",
+      "bullet",
+      "cyclone",
+      "fireball",
+      "gust",
+      "kinetic",
+      "metal",
+      "missile",
+      "orb",
+      "physical",
+      "pierce",
+      "projectile",
+      "shot",
+      "slash",
+      "swirl",
+      "wind"
+    ],
+    "ru": [
+      "проджектайл",
+      "пуля",
+      "ракета",
+      "снаряд",
+      "стрела"
+    ],
+    "zh": [
+      "子弹",
+      "弹道",
+      "抛射物",
+      "火球",
+      "飞弹",
+      "飞行道具",
+      "龙卷风"
+    ],
+    "ja": [
+      "バレット",
+      "弾",
+      "弾丸",
+      "飛び道具",
+      "魔法の矢"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "physical",
+        "wind"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/boomerang/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/boomerang/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/boomerang/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/boomerang/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('projectile/boomerang:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/boomerang\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/boomerang/?style=toon&element=wind",
+          "three": {
+            "source": "fx.play('projectile/boomerang:wind', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/boomerang\", from: transform, to: target, element: \"wind\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "physical",
+        "wind"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/boomerang/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/boomerang/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/boomerang/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/debris_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/debris_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/debris_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/leaf_torn.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/leaf_torn.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/leaf_torn.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/vortex_dust_streaks.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_dust_streaks.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/vortex_dust_streaks.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/boomerang/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('projectile/boomerang:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/boomerang\", from: transform, to: target, element: \"physical\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/boomerang/?style=realistic&element=wind",
+          "three": {
+            "source": "fx.play('projectile/boomerang:wind', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/boomerang\", from: transform, to: target, element: \"wind\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

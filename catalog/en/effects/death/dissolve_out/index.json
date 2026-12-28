@@ -1,0 +1,116 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "death/dissolve_out",
+  "role": "death",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/dissolve_out/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/dissolve_out/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "blaze",
+      "burn away",
+      "burning",
+      "death",
+      "die",
+      "disintegrate",
+      "dissolve",
+      "fire",
+      "flame",
+      "force",
+      "generic",
+      "heat",
+      "inferno",
+      "magic",
+      "mana",
+      "mystic",
+      "neutral",
+      "plain",
+      "psychic",
+      "pure",
+      "pyro",
+      "soul",
+      "spell",
+      "true damage",
+      "untyped"
+    ],
+    "ru": [
+      "огонь",
+      "пламя",
+      "смерть",
+      "фаербол"
+    ],
+    "zh": [
+      "技能特效",
+      "死亡特效",
+      "消散",
+      "溶解",
+      "火焰",
+      "火球",
+      "火球术",
+      "灰飞烟灭"
+    ],
+    "ja": [
+      "ディゾルブ",
+      "ファイアボール",
+      "消滅エフェクト",
+      "火",
+      "炎",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "fire",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/dissolve_out/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/death/dissolve_out/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/death/dissolve_out/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/dissolve_out/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('death/dissolve_out:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/dissolve_out\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/dissolve_out/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('death/dissolve_out:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/dissolve_out\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/dissolve_out/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('death/dissolve_out:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/dissolve_out\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

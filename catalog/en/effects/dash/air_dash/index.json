@@ -1,0 +1,66 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "dash/air_dash",
+  "role": "dash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/air_dash/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/air_dash/index.md",
+  "synonyms": {
+    "en": [
+      "afterimage",
+      "air",
+      "anemo",
+      "blink",
+      "charge",
+      "cyclone",
+      "dash",
+      "gust",
+      "leap",
+      "speed lines",
+      "swirl",
+      "wind"
+    ],
+    "ru": [],
+    "zh": [
+      "残影",
+      "移动拖尾",
+      "龙卷风"
+    ],
+    "ja": [
+      "残像"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "wind"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "wind",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/dash/air_dash/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/dash/air_dash/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/dash/air_dash/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/air_dash/?style=toon&element=wind",
+          "three": {
+            "source": "fx.play('dash/air_dash:wind', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"dash/air_dash\", from: transform, to: target, element: \"wind\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

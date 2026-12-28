@@ -1,0 +1,221 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "nova/pulse",
+  "role": "nova",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/pulse/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/pulse/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "arcane",
+      "blast wave",
+      "blaze",
+      "burning",
+      "cold",
+      "cryo",
+      "curse",
+      "dark",
+      "divine",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "force",
+      "freeze",
+      "frost",
+      "heat",
+      "holy",
+      "ice",
+      "inferno",
+      "light",
+      "lightning",
+      "magic",
+      "mana",
+      "mystic",
+      "necro",
+      "necrotic",
+      "nova",
+      "psychic",
+      "pulse",
+      "pyro",
+      "radiant",
+      "ring",
+      "ripple",
+      "sacred",
+      "shadow",
+      "shards",
+      "shock",
+      "shockwave",
+      "smite",
+      "snow",
+      "spark",
+      "spell",
+      "storm",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "лёд",
+      "молния",
+      "мороз",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "ударная волна",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "光明",
+      "冰霜",
+      "冰霜新星",
+      "冲击波",
+      "圣光",
+      "技能特效",
+      "暗黑",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "ファイアボール",
+      "リング",
+      "光",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "衝撃波",
+      "雷",
+      "電撃",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "fire",
+        "holy",
+        "ice",
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/pulse/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/nova/pulse/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/nova/pulse/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/pulse/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('nova/pulse:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/pulse\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/pulse/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('nova/pulse:dark', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/pulse\", transform.position, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/pulse/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('nova/pulse:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/pulse\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/pulse/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('nova/pulse:holy', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/pulse\", transform.position, element: \"holy\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/pulse/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('nova/pulse:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/pulse\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/pulse/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('nova/pulse:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/pulse\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/pulse/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/nova/pulse/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/nova/pulse/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/frost_bloom_s502.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/frost_bloom_s502.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/frost_bloom_s502.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/pulse/?style=realistic&element=ice",
+          "three": {
+            "source": "fx.play('nova/pulse:ice', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"nova/pulse\", transform.position, element: \"ice\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

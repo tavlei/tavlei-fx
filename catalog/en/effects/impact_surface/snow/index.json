@@ -1,0 +1,68 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "impact_surface/snow",
+  "role": "impact_surface",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/snow/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/snow/index.md",
+  "synonyms": {
+    "en": [
+      "bullet hole",
+      "bullet impact",
+      "cold",
+      "cryo",
+      "freeze",
+      "frost",
+      "ice",
+      "impact decal",
+      "shards",
+      "snow",
+      "surface impact"
+    ],
+    "ru": [
+      "лёд",
+      "мороз",
+      "попадание пули"
+    ],
+    "zh": [
+      "冰霜",
+      "弹孔"
+    ],
+    "ja": [
+      "氷",
+      "着弾"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact_surface/snow/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact_surface/snow/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact_surface/snow/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/snow/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('impact_surface/snow:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact_surface/snow\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

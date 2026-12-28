@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "pickup/mana_orb",
+  "role": "pickup",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/mana_orb/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/mana_orb/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "arcane",
+      "bubble",
+      "coin sparkle",
+      "collect",
+      "collectible",
+      "force",
+      "hydro",
+      "magic",
+      "mana",
+      "mystic",
+      "pickup",
+      "power-up",
+      "psychic",
+      "spell",
+      "splash",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "монеты",
+      "подбор предметов"
+    ],
+    "zh": [
+      "技能特效",
+      "拾取",
+      "掉落",
+      "水球",
+      "水花"
+    ],
+    "ja": [
+      "水",
+      "水しぶき",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "water"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/mana_orb/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/pickup/mana_orb/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/pickup/mana_orb/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/mana_orb/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.loop('pickup/mana_orb:arcane', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"pickup/mana_orb\", transform, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/mana_orb/?style=toon&element=water",
+          "three": {
+            "source": "const handle = fx.loop('pickup/mana_orb:water', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"pickup/mana_orb\", transform, element: \"water\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

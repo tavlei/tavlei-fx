@@ -1,0 +1,104 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "shield/absorb",
+  "role": "shield",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/absorb/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/absorb/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "arcane",
+      "barrier",
+      "bubble",
+      "dome",
+      "force",
+      "force field",
+      "hydro",
+      "magic",
+      "mana",
+      "mystic",
+      "psychic",
+      "shield",
+      "spell",
+      "splash",
+      "ward",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "купол",
+      "силовое поле",
+      "щит"
+    ],
+    "zh": [
+      "技能特效",
+      "护盾",
+      "水球",
+      "水花"
+    ],
+    "ja": [
+      "シールド",
+      "バリア",
+      "水",
+      "水しぶき",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "neutral",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/absorb/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/shield/absorb/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/shield/absorb/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/absorb/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('shield/absorb:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"shield/absorb\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/absorb/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('shield/absorb:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"shield/absorb\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/absorb/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('shield/absorb:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"shield/absorb\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

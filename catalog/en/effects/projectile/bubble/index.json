@@ -1,0 +1,105 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "projectile/bubble",
+  "role": "projectile",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/bubble/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/bubble/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "arrow",
+      "bolt",
+      "bubble",
+      "bullet",
+      "fireball",
+      "gas",
+      "hydro",
+      "miasma",
+      "missile",
+      "orb",
+      "poison",
+      "projectile",
+      "shot",
+      "splash",
+      "toxic",
+      "venom",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "проджектайл",
+      "пуля",
+      "ракета",
+      "снаряд",
+      "стрела"
+    ],
+    "zh": [
+      "中毒",
+      "子弹",
+      "弹道",
+      "抛射物",
+      "毒",
+      "水球",
+      "水花",
+      "火球",
+      "飞弹",
+      "飞行道具"
+    ],
+    "ja": [
+      "バレット",
+      "弾",
+      "弾丸",
+      "毒",
+      "水",
+      "水しぶき",
+      "飛び道具",
+      "魔法の矢"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "poison",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "poison",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/bubble/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/bubble/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/bubble/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/bubble/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('projectile/bubble:poison', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/bubble\", from: transform, to: target, element: \"poison\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/bubble/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('projectile/bubble:water', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/bubble\", from: transform, to: target, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

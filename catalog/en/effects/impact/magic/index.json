@@ -1,0 +1,245 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "impact/magic",
+  "role": "impact",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/magic/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/magic/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "arcane",
+      "blaze",
+      "burning",
+      "burst",
+      "cold",
+      "cryo",
+      "curse",
+      "dark",
+      "divine",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "force",
+      "freeze",
+      "frost",
+      "heat",
+      "hit",
+      "hit effect",
+      "hit flash",
+      "hit spark",
+      "holy",
+      "ice",
+      "impact",
+      "inferno",
+      "light",
+      "lightning",
+      "magic",
+      "mana",
+      "mystic",
+      "necro",
+      "necrotic",
+      "psychic",
+      "pyro",
+      "radiant",
+      "sacred",
+      "shadow",
+      "shards",
+      "shock",
+      "smite",
+      "snow",
+      "spark",
+      "spell",
+      "storm",
+      "strike",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "искры",
+      "лёд",
+      "молния",
+      "мороз",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "попадание",
+      "удар",
+      "фаербол",
+      "электричество",
+      "эффект попадания"
+    ],
+    "zh": [
+      "光明",
+      "冰霜",
+      "受击爆点",
+      "受击特效",
+      "受击闪白",
+      "命中特效",
+      "圣光",
+      "打击火花",
+      "技能特效",
+      "暗黑",
+      "火焰",
+      "火球",
+      "火球术",
+      "火花",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "インパクト",
+      "スパーク",
+      "ヒットエフェクト",
+      "ヒット演出",
+      "ファイアボール",
+      "光",
+      "氷",
+      "火",
+      "火花",
+      "炎",
+      "着弾",
+      "落雷",
+      "被弾エフェクト",
+      "雷",
+      "電撃",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "fire",
+        "holy",
+        "ice",
+        "lightning",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/magic/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact/magic/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact/magic/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/magic/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('impact/magic:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/magic\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/magic/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('impact/magic:dark', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/magic\", transform.position, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/magic/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('impact/magic:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/magic\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/magic/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('impact/magic:holy', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/magic\", transform.position, element: \"holy\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/magic/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('impact/magic:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/magic\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/magic/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('impact/magic:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/magic\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/magic/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('impact/magic:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/magic\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/magic/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact/magic/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact/magic/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/ice_shard_burst_s502.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/ice_shard_burst_s502.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/ice_shard_burst_s502.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/magic/?style=realistic&element=ice",
+          "three": {
+            "source": "fx.play('impact/magic:ice', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/magic\", transform.position, element: \"ice\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

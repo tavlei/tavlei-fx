@@ -1,0 +1,132 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "environment_loop/waterfall",
+  "role": "environment_loop",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/waterfall/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/waterfall/index.md",
+  "synonyms": {
+    "en": [
+      "ambient",
+      "aqua",
+      "brazier",
+      "bubble",
+      "campfire",
+      "candle",
+      "fireflies",
+      "hydro",
+      "splash",
+      "torch",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "костёр",
+      "факел"
+    ],
+    "zh": [
+      "水球",
+      "水花",
+      "环境氛围特效",
+      "萤火虫"
+    ],
+    "ja": [
+      "たいまつ",
+      "水",
+      "水しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/waterfall/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/environment_loop/waterfall/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/environment_loop/waterfall/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/solid.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/solid.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/solid.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/stripes.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/stripes.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/stripes.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/waterfall/?style=toon&element=water",
+          "three": {
+            "source": "const handle = fx.loop('environment_loop/waterfall:water', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"environment_loop/waterfall\", transform, element: \"water\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/waterfall/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/environment_loop/waterfall/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/environment_loop/waterfall/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/smoke_puff_r6_s802.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_r6_s802.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_r6_s802.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/waterfall_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/waterfall_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/waterfall_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/waterfall_ribbon.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/waterfall_ribbon.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/waterfall_ribbon.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/waterfall/?style=realistic&element=water",
+          "three": {
+            "source": "const handle = fx.loop('environment_loop/waterfall:water', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"environment_loop/waterfall\", transform, element: \"water\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

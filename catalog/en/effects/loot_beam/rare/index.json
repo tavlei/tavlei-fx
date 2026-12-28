@@ -1,0 +1,61 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "loot_beam/rare",
+  "role": "loot_beam",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/loot_beam/rare/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/loot_beam/rare/index.md",
+  "synonyms": {
+    "en": [
+      "drop highlight",
+      "generic",
+      "loot beam",
+      "loot drop",
+      "neutral",
+      "plain",
+      "pure",
+      "rarity beam",
+      "true damage",
+      "untyped"
+    ],
+    "ru": [],
+    "zh": [
+      "光柱"
+    ],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "mobile",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/loot_beam/rare/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/loot_beam/rare/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/loot_beam/rare/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/loot_beam/rare/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('loot_beam/rare:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"loot_beam/rare\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

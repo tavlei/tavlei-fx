@@ -1,0 +1,66 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "line_wave/tidal",
+  "role": "line_wave",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/tidal/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/tidal/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "fissure",
+      "hydro",
+      "line",
+      "splash",
+      "wall",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода"
+    ],
+    "zh": [
+      "水球",
+      "水花"
+    ],
+    "ja": [
+      "水",
+      "水しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster",
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/line_wave/tidal/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/line_wave/tidal/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/line_wave/tidal/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/tidal/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('line_wave/tidal:water', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"line_wave/tidal\", from: transform, to: target, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

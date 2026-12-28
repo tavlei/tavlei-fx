@@ -1,0 +1,166 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "sky_strike/lightning_strike",
+  "role": "sky_strike",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/lightning_strike/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/lightning_strike/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "barrage",
+      "comet",
+      "electric",
+      "electro",
+      "lightning",
+      "lightning strike",
+      "meteor",
+      "meteor rain",
+      "orbital strike",
+      "rain of arrows",
+      "shock",
+      "spark",
+      "storm",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "метеорит",
+      "молния",
+      "электричество"
+    ],
+    "zh": [
+      "流星",
+      "电弧",
+      "落雷",
+      "闪电",
+      "陨石",
+      "雷击",
+      "雷电"
+    ],
+    "ja": [
+      "落雷",
+      "隕石",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/lightning_strike/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/sky_strike/lightning_strike/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/sky_strike/lightning_strike/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/bolt_a_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_a_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_a_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_out.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/lightning_strike/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('sky_strike/lightning_strike:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/lightning_strike\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/lightning_strike/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('sky_strike/lightning_strike:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/lightning_strike\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/lightning_strike/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/sky_strike/lightning_strike/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/sky_strike/lightning_strike/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/lightning_impact_s62.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/lightning_impact_s62.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/lightning_impact_s62.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt_rim.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt_rim.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt_rim.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/lightning_strike/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('sky_strike/lightning_strike:lightning', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/lightning_strike\", transform.position, element: \"lightning\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

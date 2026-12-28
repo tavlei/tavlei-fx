@@ -1,0 +1,163 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "aura/halo",
+  "role": "aura",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "aura",
+      "blaze",
+      "burning",
+      "charge aura",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "glow",
+      "halo",
+      "heat",
+      "inferno",
+      "lightning",
+      "power-up",
+      "pyro",
+      "shock",
+      "spark",
+      "storm",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "аура",
+      "глоу",
+      "молния",
+      "огонь",
+      "пламя",
+      "свечение",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "光环",
+      "增益光环",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "オーラ",
+      "ファイアボール",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "lightning"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/halo/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aura/halo/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aura/halo/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('aura/halo:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/halo\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/?style=toon&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('aura/halo:lightning', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/halo\", transform, element: \"lightning\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "lightning"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/halo/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aura/halo/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aura/halo/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/?style=realistic&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('aura/halo:fire', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/halo\", transform, element: \"fire\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/?style=realistic&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('aura/halo:lightning', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/halo\", transform, element: \"lightning\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "level_up/skill_unlock",
+  "role": "level_up",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/skill_unlock/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/skill_unlock/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "force",
+      "generic",
+      "level up",
+      "magic",
+      "mana",
+      "mystic",
+      "neutral",
+      "plain",
+      "psychic",
+      "pure",
+      "rank up",
+      "spell",
+      "true damage",
+      "untyped",
+      "upgrade"
+    ],
+    "ru": [
+      "повышение уровня"
+    ],
+    "zh": [
+      "升级金光",
+      "技能特效"
+    ],
+    "ja": [
+      "レベルアップ",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/level_up/skill_unlock/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/level_up/skill_unlock/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/level_up/skill_unlock/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/skill_unlock/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('level_up/skill_unlock:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"level_up/skill_unlock\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/skill_unlock/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('level_up/skill_unlock:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"level_up/skill_unlock\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

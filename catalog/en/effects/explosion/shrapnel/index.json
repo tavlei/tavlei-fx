@@ -1,0 +1,104 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "explosion/shrapnel",
+  "role": "explosion",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/shrapnel/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/shrapnel/index.md",
+  "synonyms": {
+    "en": [
+      "blast",
+      "blunt",
+      "bomb",
+      "boom",
+      "detonation",
+      "explosion",
+      "kinetic",
+      "metal",
+      "nuke",
+      "physical",
+      "pierce",
+      "slash"
+    ],
+    "ru": [
+      "взрыв"
+    ],
+    "zh": [
+      "爆炸"
+    ],
+    "ja": [
+      "爆発"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/shrapnel/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/shrapnel/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/shrapnel/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/shrapnel/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('explosion/shrapnel:physical', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/shrapnel\", transform.position, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/shrapnel/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/shrapnel/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/shrapnel/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/fireball_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/fireball_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/fireball_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/shrapnel/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('explosion/shrapnel:physical', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/shrapnel\", transform.position, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "explosion/airburst",
+  "role": "explosion",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/airburst/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/airburst/index.md",
+  "synonyms": {
+    "en": [
+      "blast",
+      "blaze",
+      "blunt",
+      "bomb",
+      "boom",
+      "burning",
+      "detonation",
+      "explosion",
+      "fire",
+      "flame",
+      "heat",
+      "inferno",
+      "kinetic",
+      "metal",
+      "nuke",
+      "physical",
+      "pierce",
+      "pyro",
+      "slash"
+    ],
+    "ru": [
+      "взрыв",
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "火焰",
+      "火球",
+      "火球术",
+      "爆炸"
+    ],
+    "ja": [
+      "ファイアボール",
+      "火",
+      "炎",
+      "爆発"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/airburst/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/airburst/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/airburst/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/airburst/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('explosion/airburst:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/airburst\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/airburst/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('explosion/airburst:physical', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/airburst\", transform.position, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/airburst/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/airburst/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/airburst/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/airburst/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('explosion/airburst:fire', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/airburst\", transform.position, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/airburst/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('explosion/airburst:physical', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/airburst\", transform.position, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

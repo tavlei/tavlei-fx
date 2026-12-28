@@ -1,0 +1,187 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "magic_circle/vertical",
+  "role": "magic_circle",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/vertical/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/vertical/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "blaze",
+      "burning",
+      "cold",
+      "cryo",
+      "curse",
+      "dark",
+      "dendro",
+      "divine",
+      "druid",
+      "fire",
+      "flame",
+      "force",
+      "freeze",
+      "frost",
+      "glyph",
+      "grass",
+      "heat",
+      "holy",
+      "ice",
+      "inferno",
+      "leaf",
+      "light",
+      "magic",
+      "magic circle",
+      "mana",
+      "mystic",
+      "nature",
+      "necro",
+      "necrotic",
+      "plant",
+      "psychic",
+      "pyro",
+      "radiant",
+      "root",
+      "rune circle",
+      "sacred",
+      "shadow",
+      "shards",
+      "sigil",
+      "smite",
+      "snow",
+      "spell",
+      "spell circle",
+      "summoning circle",
+      "vine"
+    ],
+    "ru": [
+      "лёд",
+      "магический круг",
+      "мороз",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "руна",
+      "фаербол"
+    ],
+    "zh": [
+      "光明",
+      "冰霜",
+      "圣光",
+      "技能特效",
+      "暗黑",
+      "法阵",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "ファイアボール",
+      "光",
+      "氷",
+      "火",
+      "炎",
+      "魔法エフェクト",
+      "魔法陣"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "fire",
+        "holy",
+        "ice",
+        "nature"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/vertical/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/magic_circle/vertical/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/magic_circle/vertical/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/vertical/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.loop('magic_circle/vertical:arcane', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"magic_circle/vertical\", transform, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/vertical/?style=toon&element=dark",
+          "three": {
+            "source": "const handle = fx.loop('magic_circle/vertical:dark', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"magic_circle/vertical\", transform, element: \"dark\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/vertical/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('magic_circle/vertical:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"magic_circle/vertical\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/vertical/?style=toon&element=holy",
+          "three": {
+            "source": "const handle = fx.loop('magic_circle/vertical:holy', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"magic_circle/vertical\", transform, element: \"holy\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/vertical/?style=toon&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('magic_circle/vertical:ice', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"magic_circle/vertical\", transform, element: \"ice\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/vertical/?style=toon&element=nature",
+          "three": {
+            "source": "const handle = fx.loop('magic_circle/vertical:nature', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"magic_circle/vertical\", transform, element: \"nature\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

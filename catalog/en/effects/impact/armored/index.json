@@ -1,0 +1,132 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "impact/armored",
+  "role": "impact",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/armored/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/armored/index.md",
+  "synonyms": {
+    "en": [
+      "blunt",
+      "burst",
+      "hit",
+      "hit effect",
+      "hit flash",
+      "hit spark",
+      "impact",
+      "kinetic",
+      "metal",
+      "physical",
+      "pierce",
+      "slash",
+      "strike"
+    ],
+    "ru": [
+      "искры",
+      "попадание",
+      "удар",
+      "эффект попадания"
+    ],
+    "zh": [
+      "受击爆点",
+      "受击特效",
+      "受击闪白",
+      "命中特效",
+      "打击火花",
+      "火花"
+    ],
+    "ja": [
+      "インパクト",
+      "スパーク",
+      "ヒットエフェクト",
+      "ヒット演出",
+      "火花",
+      "着弾",
+      "被弾エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "unit"
+      ],
+      "perf": "mobile",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/armored/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact/armored/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact/armored/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/frost_puff.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/frost_puff.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/frost_puff.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/metal_chip.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/metal_chip.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/metal_chip.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/armored/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('impact/armored:physical', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/armored\", transform.position, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/armored/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact/armored/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact/armored/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/smoke_puff_r6_s802.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_r6_s802.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/smoke_puff_r6_s802.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/armored/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('impact/armored:physical', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/armored\", transform.position, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

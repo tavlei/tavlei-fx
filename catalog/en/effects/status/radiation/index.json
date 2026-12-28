@@ -1,0 +1,75 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/radiation",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/radiation/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/radiation/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "buff",
+      "condition",
+      "debuff",
+      "dot",
+      "gas",
+      "miasma",
+      "poison",
+      "radiation",
+      "status effect",
+      "toxic",
+      "venom"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф"
+    ],
+    "zh": [
+      "中毒",
+      "减益",
+      "增益",
+      "毒",
+      "状态特效"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "毒",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "poison"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "poison",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/radiation/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/radiation/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/radiation/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/radiation/?style=toon&element=poison",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/radiation:poison', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/radiation\", seconds: 3f, element: \"poison\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

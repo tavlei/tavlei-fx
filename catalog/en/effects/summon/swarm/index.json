@@ -1,0 +1,81 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "summon/swarm",
+  "role": "summon",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/swarm/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/swarm/index.md",
+  "synonyms": {
+    "en": [
+      "call",
+      "conjure",
+      "dendro",
+      "druid",
+      "gas",
+      "grass",
+      "leaf",
+      "miasma",
+      "nature",
+      "plant",
+      "poison",
+      "root",
+      "summon",
+      "toxic",
+      "venom",
+      "vine"
+    ],
+    "ru": [],
+    "zh": [
+      "中毒",
+      "召唤",
+      "毒"
+    ],
+    "ja": [
+      "毒"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "nature",
+        "poison"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "nature",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/summon/swarm/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/summon/swarm/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/summon/swarm/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/swarm/?style=toon&element=nature",
+          "three": {
+            "source": "fx.play('summon/swarm:nature', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"summon/swarm\", transform.position, element: \"nature\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/swarm/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('summon/swarm:poison', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"summon/swarm\", transform.position, element: \"poison\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

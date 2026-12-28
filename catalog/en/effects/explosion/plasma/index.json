@@ -1,0 +1,67 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "explosion/plasma",
+  "role": "explosion",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/plasma/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/plasma/index.md",
+  "synonyms": {
+    "en": [
+      "blast",
+      "bomb",
+      "boom",
+      "detonation",
+      "emp",
+      "energy",
+      "explosion",
+      "hextech",
+      "hologram",
+      "laser",
+      "nuke",
+      "plasma",
+      "sci-fi",
+      "tech"
+    ],
+    "ru": [
+      "взрыв"
+    ],
+    "zh": [
+      "爆炸"
+    ],
+    "ja": [
+      "爆発"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "tech"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "tech",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/plasma/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/plasma/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/plasma/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "tech",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/plasma/?style=toon&element=tech",
+          "three": {
+            "source": "fx.play('explosion/plasma:tech', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/plasma\", transform.position, element: \"tech\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "portal/mirror",
+  "role": "portal",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/mirror/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/mirror/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "cold",
+      "cryo",
+      "freeze",
+      "frost",
+      "gate",
+      "gateway",
+      "hydro",
+      "ice",
+      "portal",
+      "rift",
+      "shards",
+      "snow",
+      "splash",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "лёд",
+      "мороз",
+      "портал"
+    ],
+    "zh": [
+      "传送门",
+      "冰霜",
+      "水球",
+      "水花"
+    ],
+    "ja": [
+      "ポータル",
+      "水",
+      "水しぶき",
+      "氷"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "ice",
+        "water"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/portal/mirror/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/portal/mirror/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/portal/mirror/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/mirror/?style=toon&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('portal/mirror:ice', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"portal/mirror\", transform, element: \"ice\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/mirror/?style=toon&element=water",
+          "three": {
+            "source": "const handle = fx.loop('portal/mirror:water', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"portal/mirror\", transform, element: \"water\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

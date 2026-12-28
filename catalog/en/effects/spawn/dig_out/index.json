@@ -1,0 +1,79 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "spawn/dig_out",
+  "role": "spawn",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/dig_out/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/dig_out/index.md",
+  "synonyms": {
+    "en": [
+      "appear",
+      "dissolve in",
+      "earth",
+      "geo",
+      "ground",
+      "materialize",
+      "respawn",
+      "rock",
+      "sand",
+      "spawn",
+      "stone"
+    ],
+    "ru": [
+      "камень"
+    ],
+    "zh": [],
+    "ja": [
+      "出現と消失"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/spawn/dig_out/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/spawn/dig_out/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/spawn/dig_out/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/crack_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_lip.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_lip.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_lip.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/crack_rim.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_rim.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/crack_rim.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/dig_out/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('spawn/dig_out:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"spawn/dig_out\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

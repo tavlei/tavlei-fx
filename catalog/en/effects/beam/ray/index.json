@@ -1,0 +1,223 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "beam/ray",
+  "role": "beam",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "arcane",
+      "beam",
+      "blaze",
+      "burning",
+      "curse",
+      "dark",
+      "divine",
+      "electric",
+      "electro",
+      "emp",
+      "energy",
+      "fire",
+      "flame",
+      "force",
+      "heat",
+      "hextech",
+      "hologram",
+      "holy",
+      "inferno",
+      "lance",
+      "laser",
+      "light",
+      "lightning",
+      "magic",
+      "mana",
+      "mystic",
+      "necro",
+      "necrotic",
+      "plasma",
+      "psychic",
+      "pyro",
+      "radiant",
+      "ray",
+      "sacred",
+      "sci-fi",
+      "shadow",
+      "shock",
+      "smite",
+      "spark",
+      "spell",
+      "storm",
+      "tech",
+      "tether",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "лазер",
+      "луч",
+      "молния",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "光明",
+      "光束",
+      "光柱",
+      "圣光",
+      "射线",
+      "技能特效",
+      "暗黑",
+      "激光",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "ビーム",
+      "ファイアボール",
+      "レーザー",
+      "光",
+      "光線",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "fire",
+        "holy",
+        "lightning",
+        "tech"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/ray/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/beam/ray/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/beam/ray/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('beam/ray:arcane', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/ray\", from: transform, to: target, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('beam/ray:dark', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/ray\", from: transform, to: target, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('beam/ray:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/ray\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('beam/ray:holy', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/ray\", from: transform, to: target, element: \"holy\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('beam/ray:lightning', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/ray\", from: transform, to: target, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "tech",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/?style=toon&element=tech",
+          "three": {
+            "source": "fx.play('beam/ray:tech', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/ray\", from: transform, to: target, element: \"tech\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/ray/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/beam/ray/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/beam/ray/realistic.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('beam/ray:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/ray\", from: transform, to: target, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('beam/ray:lightning', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/ray\", from: transform, to: target, element: \"lightning\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

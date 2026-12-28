@@ -1,0 +1,162 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "projectile/orb",
+  "role": "projectile",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "arrow",
+      "blaze",
+      "bolt",
+      "bullet",
+      "burning",
+      "cold",
+      "cryo",
+      "electric",
+      "electro",
+      "fire",
+      "fireball",
+      "flame",
+      "freeze",
+      "frost",
+      "heat",
+      "ice",
+      "inferno",
+      "lightning",
+      "missile",
+      "orb",
+      "projectile",
+      "pyro",
+      "shards",
+      "shock",
+      "shot",
+      "snow",
+      "spark",
+      "storm",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "лёд",
+      "молния",
+      "мороз",
+      "огонь",
+      "пламя",
+      "проджектайл",
+      "пуля",
+      "ракета",
+      "снаряд",
+      "стрела",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "冰霜",
+      "子弹",
+      "弹道",
+      "抛射物",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电",
+      "飞弹",
+      "飞行道具"
+    ],
+    "ja": [
+      "バレット",
+      "ファイアボール",
+      "弾",
+      "弾丸",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃",
+      "飛び道具",
+      "魔法の矢"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orb/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/orb/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/orb/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('projectile/orb:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orb\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('projectile/orb:ice', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orb\", from: transform, to: target, element: \"ice\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/orb/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/orb/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/orb/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/plasma_ball_s571.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/plasma_ball_s571.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/plasma_ball_s571.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('projectile/orb:lightning', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/orb\", from: transform, to: target, element: \"lightning\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

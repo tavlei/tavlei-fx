@@ -1,0 +1,72 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "screen/flash",
+  "role": "screen",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/flash/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/flash/index.md",
+  "synonyms": {
+    "en": [
+      "camera shake",
+      "damage flash",
+      "generic",
+      "hit stop",
+      "neutral",
+      "plain",
+      "pure",
+      "screen effect",
+      "speed lines",
+      "true damage",
+      "untyped",
+      "vignette"
+    ],
+    "ru": [
+      "hit stop",
+      "тряска камеры"
+    ],
+    "zh": [
+      "受击闪白",
+      "震屏",
+      "顿帧"
+    ],
+    "ja": [
+      "カメラシェイク",
+      "ダメージフラッシュ",
+      "ヒットストップ",
+      "画面効果",
+      "画面揺れ"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/flash/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/screen/flash/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/screen/flash/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/flash/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('screen/flash:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"screen/flash\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

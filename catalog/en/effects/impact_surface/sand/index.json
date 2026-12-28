@@ -1,0 +1,70 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "impact_surface/sand",
+  "role": "impact_surface",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/sand/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/sand/index.md",
+  "synonyms": {
+    "en": [
+      "bullet hole",
+      "bullet impact",
+      "earth",
+      "geo",
+      "ground",
+      "impact decal",
+      "rock",
+      "sand",
+      "stone",
+      "surface impact"
+    ],
+    "ru": [
+      "камень",
+      "попадание пули"
+    ],
+    "zh": [
+      "弹孔"
+    ],
+    "ja": [
+      "着弾"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "mobile",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact_surface/sand/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact_surface/sand/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact_surface/sand/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/frost_puff.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/frost_puff.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/frost_puff.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/sand/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('impact_surface/sand:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact_surface/sand\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "slash/scythe",
+  "role": "slash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/scythe/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/scythe/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blunt",
+      "crescent",
+      "curse",
+      "cut",
+      "dark",
+      "kinetic",
+      "metal",
+      "necro",
+      "necrotic",
+      "physical",
+      "pierce",
+      "shadow",
+      "slash",
+      "swipe",
+      "swoosh",
+      "sword slash",
+      "sword trail"
+    ],
+    "ru": [
+      "некромантия",
+      "росчерк",
+      "удар мечом"
+    ],
+    "zh": [
+      "刀光",
+      "刀光拖尾",
+      "剑光",
+      "剑气",
+      "挥砍轨迹",
+      "斩击",
+      "暗黑",
+      "残影"
+    ],
+    "ja": [
+      "スラッシュ",
+      "剣戟",
+      "剣残像",
+      "剣線",
+      "斬撃",
+      "残像",
+      "軌跡"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "dark",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/scythe/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/scythe/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/scythe/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/scythe/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('slash/scythe:dark', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/scythe\", from: transform, to: target, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/scythe/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('slash/scythe:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/scythe\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/scythe/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/scythe/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/scythe/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/scythe/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('slash/scythe:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/scythe\", from: transform, to: target, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

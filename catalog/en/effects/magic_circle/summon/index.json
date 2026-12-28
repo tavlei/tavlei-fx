@@ -1,0 +1,115 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "magic_circle/summon",
+  "role": "magic_circle",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/summon/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/summon/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "emp",
+      "energy",
+      "force",
+      "glyph",
+      "hextech",
+      "hologram",
+      "laser",
+      "magic",
+      "magic circle",
+      "mana",
+      "mystic",
+      "plasma",
+      "psychic",
+      "rune circle",
+      "sci-fi",
+      "sigil",
+      "spell",
+      "spell circle",
+      "summoning circle",
+      "tech"
+    ],
+    "ru": [
+      "магический круг",
+      "руна"
+    ],
+    "zh": [
+      "技能特效",
+      "法阵"
+    ],
+    "ja": [
+      "魔法エフェクト",
+      "魔法陣"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/summon/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/magic_circle/summon/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/magic_circle/summon/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/summon/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.loop('magic_circle/summon:arcane', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"magic_circle/summon\", transform, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "stylized_realistic",
+      "elements": [
+        "tech"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "tech",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/summon/stylized_realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/magic_circle/summon/stylized_realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/magic_circle/summon/stylized_realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/toon_magic_s703.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/toon_magic_s703.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/toon_magic_s703.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "tech",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/summon/?style=stylized_realistic&element=tech",
+          "three": {
+            "source": "const handle = fx.loop('magic_circle/summon:tech', [0,1,0], { style: 'stylized_realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"magic_circle/summon\", transform, element: \"tech\", style: \"stylized_realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

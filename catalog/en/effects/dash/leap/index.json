@@ -1,0 +1,139 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "dash/leap",
+  "role": "dash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/leap/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/leap/index.md",
+  "synonyms": {
+    "en": [
+      "afterimage",
+      "air",
+      "anemo",
+      "arc",
+      "blaze",
+      "blink",
+      "burning",
+      "charge",
+      "cyclone",
+      "dash",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "generic",
+      "gust",
+      "heat",
+      "inferno",
+      "leap",
+      "lightning",
+      "neutral",
+      "plain",
+      "pure",
+      "pyro",
+      "shock",
+      "spark",
+      "speed lines",
+      "storm",
+      "swirl",
+      "thunder",
+      "true damage",
+      "untyped",
+      "wind",
+      "zap"
+    ],
+    "ru": [
+      "молния",
+      "огонь",
+      "пламя",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "残影",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "移动拖尾",
+      "闪电",
+      "雷电",
+      "龙卷风"
+    ],
+    "ja": [
+      "ファイアボール",
+      "残像",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "lightning",
+        "neutral",
+        "wind"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "from_to"
+      ],
+      "perf": "mobile",
+      "defaultElement": "wind",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/dash/leap/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/dash/leap/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/dash/leap/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/leap/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('dash/leap:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"dash/leap\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/leap/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('dash/leap:lightning', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"dash/leap\", from: transform, to: target, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/leap/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('dash/leap:neutral', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"dash/leap\", from: transform, to: target, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/leap/?style=toon&element=wind",
+          "three": {
+            "source": "fx.play('dash/leap:wind', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"dash/leap\", from: transform, to: target, element: \"wind\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

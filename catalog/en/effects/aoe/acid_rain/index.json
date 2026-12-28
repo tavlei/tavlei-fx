@@ -1,0 +1,64 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "aoe/acid_rain",
+  "role": "aoe",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/acid_rain/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/acid_rain/index.md",
+  "synonyms": {
+    "en": [
+      "aoe",
+      "area of effect",
+      "area spell",
+      "gas",
+      "ground burst",
+      "miasma",
+      "poison",
+      "toxic",
+      "venom"
+    ],
+    "ru": [
+      "АОЕ-эффект"
+    ],
+    "zh": [
+      "中毒",
+      "毒"
+    ],
+    "ja": [
+      "毒"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "poison"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "area",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "poison",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aoe/acid_rain/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aoe/acid_rain/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aoe/acid_rain/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/acid_rain/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('aoe/acid_rain:poison', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/acid_rain\", transform.position, element: \"poison\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/fear",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/fear/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/fear/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "buff",
+      "condition",
+      "curse",
+      "dark",
+      "debuff",
+      "dot",
+      "fear",
+      "feared",
+      "flee",
+      "necro",
+      "necrotic",
+      "shadow",
+      "status effect",
+      "taunt",
+      "terrify"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф",
+      "некромантия"
+    ],
+    "zh": [
+      "减益",
+      "增益",
+      "暗黑",
+      "状态特效"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "恐怖",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "dark"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "mobile",
+      "defaultElement": "dark",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/fear/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/fear/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/fear/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/fear/?style=toon&element=dark",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/fear:dark', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/fear\", seconds: 3f, element: \"dark\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

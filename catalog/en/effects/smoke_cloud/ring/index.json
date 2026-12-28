@@ -1,0 +1,98 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "smoke_cloud/ring",
+  "role": "smoke_cloud",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/index.md",
+  "synonyms": {
+    "en": [
+      "blaze",
+      "burning",
+      "dust",
+      "fire",
+      "flame",
+      "fog",
+      "generic",
+      "heat",
+      "inferno",
+      "mist",
+      "neutral",
+      "plain",
+      "poof",
+      "pure",
+      "pyro",
+      "smoke",
+      "steam",
+      "true damage",
+      "untyped"
+    ],
+    "ru": [
+      "дым",
+      "огонь",
+      "пламя",
+      "пыль",
+      "туман",
+      "фаербол"
+    ],
+    "zh": [
+      "火焰",
+      "火球",
+      "火球术",
+      "烟尘",
+      "烟雾"
+    ],
+    "ja": [
+      "ファイアボール",
+      "土煙",
+      "湯気",
+      "火",
+      "炎",
+      "煙",
+      "霧"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/ring/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/smoke_cloud/ring/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/smoke_cloud/ring/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('smoke_cloud/ring:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"smoke_cloud/ring\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('smoke_cloud/ring:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"smoke_cloud/ring\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

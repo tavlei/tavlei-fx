@@ -1,0 +1,151 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "environment_loop/campfire",
+  "role": "environment_loop",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/campfire/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/campfire/index.md",
+  "synonyms": {
+    "en": [
+      "ambient",
+      "blaze",
+      "brazier",
+      "burning",
+      "campfire",
+      "candle",
+      "fire",
+      "fireflies",
+      "flame",
+      "heat",
+      "inferno",
+      "pyro",
+      "torch"
+    ],
+    "ru": [
+      "костёр",
+      "огонь",
+      "пламя",
+      "фаербол",
+      "факел"
+    ],
+    "zh": [
+      "火焰",
+      "火球",
+      "火球术",
+      "环境氛围特效",
+      "萤火虫"
+    ],
+    "ja": [
+      "たいまつ",
+      "ファイアボール",
+      "火",
+      "炎"
+    ]
+  },
+  "variants": [
+    {
+      "style": "stylized_realistic",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/campfire/stylized_realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/environment_loop/campfire/stylized_realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/environment_loop/campfire/stylized_realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/toon_fire_loop_s71.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/toon_fire_loop_s71.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/toon_fire_loop_s71.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/campfire/?style=stylized_realistic&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('environment_loop/campfire:fire', [0,1,0], { style: 'stylized_realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"environment_loop/campfire\", transform, element: \"fire\", style: \"stylized_realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/campfire/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/environment_loop/campfire/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/environment_loop/campfire/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/campfire/?style=realistic&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('environment_loop/campfire:fire', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"environment_loop/campfire\", transform, element: \"fire\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "toon",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/campfire/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/environment_loop/campfire/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/environment_loop/campfire/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/campfire/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('environment_loop/campfire:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"environment_loop/campfire\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

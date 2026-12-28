@@ -1,0 +1,93 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "telegraph/circle",
+  "role": "telegraph",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/circle/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/circle/index.md",
+  "synonyms": {
+    "en": [
+      "aoe indicator",
+      "aoe marker",
+      "blaze",
+      "burning",
+      "danger zone",
+      "fire",
+      "flame",
+      "generic",
+      "heat",
+      "inferno",
+      "neutral",
+      "plain",
+      "pure",
+      "pyro",
+      "telegraph",
+      "track marker",
+      "true damage",
+      "untyped",
+      "warning"
+    ],
+    "ru": [
+      "декаль",
+      "огонь",
+      "пламя",
+      "предупреждающий круг",
+      "фаербол"
+    ],
+    "zh": [
+      "火焰",
+      "火球",
+      "火球术",
+      "范围指示器",
+      "预警圈"
+    ],
+    "ja": [
+      "ファイアボール",
+      "火",
+      "炎"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "area"
+      ],
+      "perf": "mobile",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/telegraph/circle/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/telegraph/circle/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/telegraph/circle/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/circle/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('telegraph/circle:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"telegraph/circle\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/circle/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('telegraph/circle:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"telegraph/circle\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

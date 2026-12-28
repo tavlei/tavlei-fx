@@ -1,0 +1,76 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "impact_surface/foliage",
+  "role": "impact_surface",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/foliage/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/foliage/index.md",
+  "synonyms": {
+    "en": [
+      "bullet hole",
+      "bullet impact",
+      "dendro",
+      "druid",
+      "grass",
+      "impact decal",
+      "leaf",
+      "nature",
+      "plant",
+      "root",
+      "surface impact",
+      "vine"
+    ],
+    "ru": [
+      "попадание пули"
+    ],
+    "zh": [
+      "弹孔"
+    ],
+    "ja": [
+      "着弾"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "nature"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "mobile",
+      "defaultElement": "nature",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact_surface/foliage/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact_surface/foliage/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact_surface/foliage/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/frost_puff.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/frost_puff.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/frost_puff.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/leaf.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/foliage/?style=toon&element=nature",
+          "three": {
+            "source": "fx.play('impact_surface/foliage:nature', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact_surface/foliage\", transform.position, element: \"nature\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

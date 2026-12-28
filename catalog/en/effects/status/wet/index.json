@@ -1,0 +1,110 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/wet",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/wet/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/wet/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "aqua",
+      "bubble",
+      "buff",
+      "condition",
+      "debuff",
+      "dot",
+      "hydro",
+      "soaked",
+      "splash",
+      "status effect",
+      "water",
+      "wave",
+      "wet"
+    ],
+    "ru": [
+      "бафф",
+      "брызги",
+      "вода",
+      "дебафф"
+    ],
+    "zh": [
+      "减益",
+      "增益",
+      "水球",
+      "水花",
+      "状态特效"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "水",
+      "水しぶき",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/wet/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/wet/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/wet/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/wet/?style=toon&element=water",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/wet:water', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/wet\", seconds: 3f, element: \"water\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/wet/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/wet/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/wet/realistic.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/wet/?style=realistic&element=water",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/wet:water', { seconds: 3, style: 'realistic' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/wet\", seconds: 3f, element: \"water\", style: \"realistic\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

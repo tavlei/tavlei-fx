@@ -1,0 +1,83 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "sky_strike/eclipse",
+  "role": "sky_strike",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/eclipse/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/eclipse/index.md",
+  "synonyms": {
+    "en": [
+      "barrage",
+      "comet",
+      "curse",
+      "dark",
+      "lightning strike",
+      "meteor",
+      "meteor rain",
+      "necro",
+      "necrotic",
+      "orbital strike",
+      "rain of arrows",
+      "shadow"
+    ],
+    "ru": [
+      "метеорит",
+      "некромантия"
+    ],
+    "zh": [
+      "暗黑",
+      "流星",
+      "落雷",
+      "陨石",
+      "雷击"
+    ],
+    "ja": [
+      "落雷",
+      "隕石"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "dark"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "dark",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/eclipse/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/sky_strike/eclipse/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/sky_strike/eclipse/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/shadow.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shadow.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shadow.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/umbra.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/umbra.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/umbra.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/eclipse/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('sky_strike/eclipse:dark', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/eclipse\", transform.position, element: \"dark\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

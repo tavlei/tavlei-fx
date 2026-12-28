@@ -1,0 +1,124 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "splash/splatter",
+  "role": "splash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splatter/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splatter/index.md",
+  "synonyms": {
+    "en": [
+      "bleed",
+      "blood",
+      "blood splatter",
+      "crimson",
+      "drip",
+      "gas",
+      "gore",
+      "miasma",
+      "poison",
+      "ripple",
+      "splash",
+      "splatter",
+      "toxic",
+      "venom"
+    ],
+    "ru": [
+      "gore",
+      "брызги"
+    ],
+    "zh": [
+      "中毒",
+      "毒",
+      "水花",
+      "血",
+      "飙血"
+    ],
+    "ja": [
+      "毒",
+      "水しぶき",
+      "血しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "blood",
+        "neutral",
+        "poison"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "blood",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splatter/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/splash/splatter/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/splash/splatter/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "blood",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splatter/?style=toon&element=blood",
+          "three": {
+            "source": "fx.play('splash/splatter:blood', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/splatter\", transform.position, element: \"blood\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splatter/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('splash/splatter:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/splatter\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splatter/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('splash/splatter:poison', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/splatter\", transform.position, element: \"poison\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "poison"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "poison",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splatter/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/splash/splatter/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/splash/splatter/realistic.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splatter/?style=realistic&element=poison",
+          "three": {
+            "source": "fx.play('splash/splatter:poison', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/splatter\", transform.position, element: \"poison\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

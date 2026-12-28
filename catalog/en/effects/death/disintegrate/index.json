@@ -1,0 +1,223 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "death/disintegrate",
+  "role": "death",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/disintegrate/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/disintegrate/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blaze",
+      "burn away",
+      "burning",
+      "death",
+      "die",
+      "disintegrate",
+      "dissolve",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "heat",
+      "inferno",
+      "lightning",
+      "pyro",
+      "shock",
+      "soul",
+      "spark",
+      "storm",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "молния",
+      "огонь",
+      "пламя",
+      "смерть",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "死亡特效",
+      "消散",
+      "溶解",
+      "火焰",
+      "火球",
+      "火球术",
+      "灰飞烟灭",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "ディゾルブ",
+      "ファイアボール",
+      "消滅エフェクト",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/disintegrate/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/death/disintegrate/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/death/disintegrate/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/shard_a_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_a_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_a_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/shard_a_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_a_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_a_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/shard_a_rim.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_a_rim.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_a_rim.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/shard_b_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_b_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_b_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/shard_b_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_b_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_b_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/shard_b_rim.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_b_rim.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_b_rim.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/shard_c_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_c_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_c_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/shard_c_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_c_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_c_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/shard_c_rim.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_c_rim.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_c_rim.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/disintegrate/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('death/disintegrate:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/disintegrate\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/disintegrate/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('death/disintegrate:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/disintegrate\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/disintegrate/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/death/disintegrate/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/death/disintegrate/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_column_a.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_a.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_a.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_column_b.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_b.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_column_b.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/weather_ash_flakes.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/weather_ash_flakes.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/weather_ash_flakes.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/disintegrate/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('death/disintegrate:fire', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/disintegrate\", transform.position, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/disintegrate/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('death/disintegrate:lightning', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/disintegrate\", transform.position, element: \"lightning\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

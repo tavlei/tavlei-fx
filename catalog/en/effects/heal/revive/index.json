@@ -1,0 +1,94 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "heal/revive",
+  "role": "heal",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/revive/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/revive/index.md",
+  "synonyms": {
+    "en": [
+      "cure",
+      "dendro",
+      "divine",
+      "druid",
+      "grass",
+      "heal",
+      "healing",
+      "holy",
+      "leaf",
+      "light",
+      "nature",
+      "plant",
+      "radiant",
+      "regenerate",
+      "restoration",
+      "root",
+      "sacred",
+      "smite",
+      "vine"
+    ],
+    "ru": [
+      "исцеление",
+      "лечение",
+      "регенерация",
+      "хил",
+      "хилка"
+    ],
+    "zh": [
+      "光明",
+      "圣光",
+      "治愈",
+      "治疗",
+      "治疗特效"
+    ],
+    "ja": [
+      "ヒール",
+      "光",
+      "回復",
+      "回復エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "holy",
+        "nature"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "holy",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/heal/revive/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/heal/revive/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/heal/revive/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/revive/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('heal/revive:holy', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"heal/revive\", transform.position, element: \"holy\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/revive/?style=toon&element=nature",
+          "three": {
+            "source": "fx.play('heal/revive:nature', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"heal/revive\", transform.position, element: \"nature\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "aura/ring",
+  "role": "aura",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/ring/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/ring/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "arcane",
+      "aura",
+      "blaze",
+      "burning",
+      "charge aura",
+      "cold",
+      "cryo",
+      "curse",
+      "dark",
+      "dendro",
+      "divine",
+      "druid",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "force",
+      "freeze",
+      "frost",
+      "glow",
+      "grass",
+      "halo",
+      "heat",
+      "holy",
+      "ice",
+      "inferno",
+      "leaf",
+      "light",
+      "lightning",
+      "magic",
+      "mana",
+      "mystic",
+      "nature",
+      "necro",
+      "necrotic",
+      "plant",
+      "power-up",
+      "psychic",
+      "pyro",
+      "radiant",
+      "root",
+      "sacred",
+      "shadow",
+      "shards",
+      "shock",
+      "smite",
+      "snow",
+      "spark",
+      "spell",
+      "storm",
+      "thunder",
+      "vine",
+      "zap"
+    ],
+    "ru": [
+      "аура",
+      "глоу",
+      "лёд",
+      "молния",
+      "мороз",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "свечение",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "光明",
+      "光环",
+      "冰霜",
+      "圣光",
+      "增益光环",
+      "技能特效",
+      "暗黑",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "オーラ",
+      "ファイアボール",
+      "光",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "fire",
+        "holy",
+        "ice",
+        "lightning",
+        "nature"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/ring/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aura/ring/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aura/ring/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/ring/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.loop('aura/ring:arcane', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/ring\", transform, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/ring/?style=toon&element=dark",
+          "three": {
+            "source": "const handle = fx.loop('aura/ring:dark', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/ring\", transform, element: \"dark\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/ring/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('aura/ring:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/ring\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/ring/?style=toon&element=holy",
+          "three": {
+            "source": "const handle = fx.loop('aura/ring:holy', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/ring\", transform, element: \"holy\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/ring/?style=toon&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('aura/ring:ice', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/ring\", transform, element: \"ice\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/ring/?style=toon&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('aura/ring:lightning', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/ring\", transform, element: \"lightning\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/ring/?style=toon&element=nature",
+          "three": {
+            "source": "const handle = fx.loop('aura/ring:nature', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/ring\", transform, element: \"nature\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "slash/spin",
+  "role": "slash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blaze",
+      "blunt",
+      "burning",
+      "cold",
+      "crescent",
+      "cryo",
+      "curse",
+      "cut",
+      "dark",
+      "divine",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "freeze",
+      "frost",
+      "heat",
+      "holy",
+      "ice",
+      "inferno",
+      "kinetic",
+      "light",
+      "lightning",
+      "metal",
+      "necro",
+      "necrotic",
+      "physical",
+      "pierce",
+      "pyro",
+      "radiant",
+      "sacred",
+      "shadow",
+      "shards",
+      "shock",
+      "slash",
+      "smite",
+      "snow",
+      "spark",
+      "storm",
+      "swipe",
+      "swoosh",
+      "sword slash",
+      "sword trail",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "лёд",
+      "молния",
+      "мороз",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "росчерк",
+      "удар мечом",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "光明",
+      "冰霜",
+      "刀光",
+      "刀光拖尾",
+      "剑光",
+      "剑气",
+      "圣光",
+      "挥砍轨迹",
+      "斩击",
+      "暗黑",
+      "残影",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "スラッシュ",
+      "ファイアボール",
+      "光",
+      "剣戟",
+      "剣残像",
+      "剣線",
+      "斬撃",
+      "残像",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "軌跡",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "dark",
+        "fire",
+        "holy",
+        "ice",
+        "lightning",
+        "neutral",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/spin/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/spin/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/spin/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('slash/spin:dark', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/spin\", from: transform, to: target, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('slash/spin:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/spin\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('slash/spin:holy', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/spin\", from: transform, to: target, element: \"holy\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('slash/spin:ice', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/spin\", from: transform, to: target, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('slash/spin:lightning', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/spin\", from: transform, to: target, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('slash/spin:neutral', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/spin\", from: transform, to: target, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('slash/spin:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/spin\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "ice",
+        "lightning",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/spin/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/spin/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/spin/realistic.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('slash/spin:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/spin\", from: transform, to: target, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/?style=realistic&element=ice",
+          "three": {
+            "source": "fx.play('slash/spin:ice', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/spin\", from: transform, to: target, element: \"ice\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('slash/spin:lightning', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/spin\", from: transform, to: target, element: \"lightning\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('slash/spin:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/spin\", from: transform, to: target, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

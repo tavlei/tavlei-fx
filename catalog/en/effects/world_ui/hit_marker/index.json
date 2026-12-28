@@ -1,0 +1,61 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "world_ui/hit_marker",
+  "role": "world_ui",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/hit_marker/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/hit_marker/index.md",
+  "synonyms": {
+    "en": [
+      "damage number",
+      "generic",
+      "highlight",
+      "neutral",
+      "ping",
+      "plain",
+      "pure",
+      "quest marker",
+      "selection ring",
+      "target marker",
+      "true damage",
+      "untyped",
+      "waypoint"
+    ],
+    "ru": [],
+    "zh": [],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/world_ui/hit_marker/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/world_ui/hit_marker/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/world_ui/hit_marker/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/hit_marker/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('world_ui/hit_marker:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"world_ui/hit_marker\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/root",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/root/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/root/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "buff",
+      "condition",
+      "debuff",
+      "dendro",
+      "dot",
+      "druid",
+      "entangle",
+      "grass",
+      "immobilize",
+      "leaf",
+      "nature",
+      "plant",
+      "root",
+      "rooted",
+      "snare",
+      "status effect",
+      "vine"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф"
+    ],
+    "zh": [
+      "减益",
+      "增益",
+      "定身",
+      "状态特效",
+      "禁锢"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "nature"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "nature",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/root/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/root/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/root/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/root/?style=toon&element=nature",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/root:nature', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/root\", seconds: 3f, element: \"nature\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

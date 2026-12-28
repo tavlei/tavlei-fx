@@ -1,0 +1,144 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "muzzle/rocket",
+  "role": "muzzle",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/rocket/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/rocket/index.md",
+  "synonyms": {
+    "en": [
+      "blaze",
+      "blunt",
+      "burning",
+      "fire",
+      "flame",
+      "gun fire",
+      "heat",
+      "inferno",
+      "kinetic",
+      "metal",
+      "muzzle",
+      "muzzle flash",
+      "physical",
+      "pierce",
+      "pyro",
+      "slash"
+    ],
+    "ru": [
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "枪口火焰",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "ファイアボール",
+      "マズルフラッシュ",
+      "火",
+      "炎"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "neutral",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/rocket/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/muzzle/rocket/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/muzzle/rocket/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/rocket/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('muzzle/rocket:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/rocket\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/rocket/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('muzzle/rocket:neutral', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/rocket\", from: transform, to: target, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/rocket/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('muzzle/rocket:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/rocket\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/rocket/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/muzzle/rocket/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/muzzle/rocket/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/rocket/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('muzzle/rocket:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/rocket\", from: transform, to: target, element: \"fire\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/rocket/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('muzzle/rocket:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"muzzle/rocket\", from: transform, to: target, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

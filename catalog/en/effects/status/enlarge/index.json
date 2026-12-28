@@ -1,0 +1,76 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/enlarge",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/enlarge/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/enlarge/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "arcane",
+      "buff",
+      "condition",
+      "debuff",
+      "dot",
+      "enlarge",
+      "force",
+      "magic",
+      "mana",
+      "mystic",
+      "psychic",
+      "spell",
+      "status effect"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф"
+    ],
+    "zh": [
+      "减益",
+      "增益",
+      "技能特效",
+      "状态特效"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "状態異常",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/enlarge/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/enlarge/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/enlarge/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/enlarge/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/enlarge:arcane', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/enlarge\", seconds: 3f, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

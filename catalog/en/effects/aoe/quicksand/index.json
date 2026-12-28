@@ -1,0 +1,67 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "aoe/quicksand",
+  "role": "aoe",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/quicksand/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/quicksand/index.md",
+  "synonyms": {
+    "en": [
+      "aoe",
+      "area of effect",
+      "area spell",
+      "earth",
+      "geo",
+      "ground",
+      "ground burst",
+      "rock",
+      "sand",
+      "stone"
+    ],
+    "ru": [
+      "АОЕ-эффект",
+      "камень"
+    ],
+    "zh": [],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "area",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aoe/quicksand/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aoe/quicksand/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aoe/quicksand/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/whirl_wide_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/quicksand/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('aoe/quicksand:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/quicksand\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

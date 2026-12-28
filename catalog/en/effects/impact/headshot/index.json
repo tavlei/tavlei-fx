@@ -1,0 +1,127 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "impact/headshot",
+  "role": "impact",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/headshot/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/headshot/index.md",
+  "synonyms": {
+    "en": [
+      "blunt",
+      "burst",
+      "hit",
+      "hit effect",
+      "hit flash",
+      "hit spark",
+      "impact",
+      "kinetic",
+      "metal",
+      "physical",
+      "pierce",
+      "slash",
+      "strike"
+    ],
+    "ru": [
+      "искры",
+      "попадание",
+      "удар",
+      "эффект попадания"
+    ],
+    "zh": [
+      "受击爆点",
+      "受击特效",
+      "受击闪白",
+      "命中特效",
+      "打击火花",
+      "火花"
+    ],
+    "ja": [
+      "インパクト",
+      "スパーク",
+      "ヒットエフェクト",
+      "ヒット演出",
+      "火花",
+      "着弾",
+      "被弾エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/headshot/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact/headshot/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact/headshot/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/headshot/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('impact/headshot:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/headshot\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "neutral",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/headshot/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/impact/headshot/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/impact/headshot/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/headshot/?style=realistic&element=neutral",
+          "three": {
+            "source": "fx.play('impact/headshot:neutral', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/headshot\", from: transform, to: target, element: \"neutral\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/headshot/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('impact/headshot:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"impact/headshot\", from: transform, to: target, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

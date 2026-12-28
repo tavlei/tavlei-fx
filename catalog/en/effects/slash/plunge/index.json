@@ -1,0 +1,227 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "slash/plunge",
+  "role": "slash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/plunge/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/plunge/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "blunt",
+      "crescent",
+      "cut",
+      "electric",
+      "electro",
+      "kinetic",
+      "lightning",
+      "metal",
+      "physical",
+      "pierce",
+      "shock",
+      "slash",
+      "spark",
+      "storm",
+      "swipe",
+      "swoosh",
+      "sword slash",
+      "sword trail",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "молния",
+      "росчерк",
+      "удар мечом",
+      "электричество"
+    ],
+    "zh": [
+      "刀光",
+      "刀光拖尾",
+      "剑光",
+      "剑气",
+      "挥砍轨迹",
+      "斩击",
+      "残影",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "スラッシュ",
+      "剣戟",
+      "剣残像",
+      "剣線",
+      "斬撃",
+      "残像",
+      "落雷",
+      "軌跡",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/plunge/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/plunge/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/plunge/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/bolt_a_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_a_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_a_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_out.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/plunge/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('slash/plunge:lightning', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/plunge\", from: transform, to: target, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/plunge/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('slash/plunge:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/plunge\", from: transform, to: target, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "lightning",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/plunge/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/slash/plunge/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/slash/plunge/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/contact_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/contact_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/contact_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/debris_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/debris_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/debris_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/lash_band.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/lash_band.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/lash_band.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/slash_band.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_band.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_band.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/slash_taper.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_taper.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_taper.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/slash_taper_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_taper_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/slash_taper_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt_rim.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt_rim.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt_rim.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/plunge/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('slash/plunge:lightning', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/plunge\", transform.position, element: \"lightning\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/plunge/?style=realistic&element=physical",
+          "three": {
+            "source": "fx.play('slash/plunge:physical', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"slash/plunge\", transform.position, element: \"physical\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "weather/aurora",
+  "role": "weather",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/aurora/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/aurora/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "cold",
+      "cryo",
+      "embers",
+      "fireflies",
+      "fog",
+      "force",
+      "freeze",
+      "frost",
+      "ice",
+      "leaves",
+      "magic",
+      "mana",
+      "mystic",
+      "psychic",
+      "rain",
+      "shards",
+      "snow",
+      "spell",
+      "weather"
+    ],
+    "ru": [
+      "дождь",
+      "лёд",
+      "мороз",
+      "снег",
+      "туман"
+    ],
+    "zh": [
+      "冰霜",
+      "技能特效",
+      "落叶",
+      "雨雪",
+      "飘雪"
+    ],
+    "ja": [
+      "氷",
+      "雨",
+      "雪",
+      "霧",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "ice"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area",
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weather/aurora/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/weather/aurora/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/weather/aurora/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/pillar_solid.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/pillar_solid.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/pillar_solid.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/aurora/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.loop('weather/aurora:arcane', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"weather/aurora\", transform, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/aurora/?style=toon&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('weather/aurora:ice', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"weather/aurora\", transform, element: \"ice\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

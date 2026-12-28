@@ -1,0 +1,86 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "movement/footstep",
+  "role": "movement",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/footstep/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/footstep/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "earth",
+      "footstep dust",
+      "geo",
+      "ground",
+      "hydro",
+      "jump dust",
+      "landing dust",
+      "rock",
+      "sand",
+      "slide",
+      "splash",
+      "stone",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "камень",
+      "пыль"
+    ],
+    "zh": [
+      "水球",
+      "水花"
+    ],
+    "ja": [
+      "水",
+      "水しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "mobile",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/footstep/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/movement/footstep/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/movement/footstep/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/footstep/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('movement/footstep:earth', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"movement/footstep\", transform.position, element: \"earth\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/footstep/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('movement/footstep:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"movement/footstep\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

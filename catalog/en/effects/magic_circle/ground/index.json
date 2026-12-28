@@ -1,0 +1,71 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "magic_circle/ground",
+  "role": "magic_circle",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/ground/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/ground/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "force",
+      "glyph",
+      "magic",
+      "magic circle",
+      "mana",
+      "mystic",
+      "psychic",
+      "rune circle",
+      "sigil",
+      "spell",
+      "spell circle",
+      "summoning circle"
+    ],
+    "ru": [
+      "магический круг",
+      "руна"
+    ],
+    "zh": [
+      "技能特效",
+      "法阵"
+    ],
+    "ja": [
+      "魔法エフェクト",
+      "魔法陣"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/ground/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/magic_circle/ground/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/magic_circle/ground/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/ground/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.loop('magic_circle/ground:arcane', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"magic_circle/ground\", transform, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

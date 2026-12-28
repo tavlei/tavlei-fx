@@ -1,0 +1,73 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "smoke_cloud/dust_trail",
+  "role": "smoke_cloud",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/dust_trail/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/dust_trail/index.md",
+  "synonyms": {
+    "en": [
+      "dust",
+      "earth",
+      "fog",
+      "geo",
+      "ground",
+      "mist",
+      "poof",
+      "rock",
+      "sand",
+      "smoke",
+      "steam",
+      "stone"
+    ],
+    "ru": [
+      "дым",
+      "камень",
+      "пыль",
+      "туман"
+    ],
+    "zh": [
+      "烟尘",
+      "烟雾"
+    ],
+    "ja": [
+      "土煙",
+      "湯気",
+      "煙",
+      "霧"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "earth"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "earth",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/dust_trail/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/smoke_cloud/dust_trail/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/smoke_cloud/dust_trail/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/dust_trail/?style=toon&element=earth",
+          "three": {
+            "source": "fx.play('smoke_cloud/dust_trail:earth', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"smoke_cloud/dust_trail\", from: transform, to: target, element: \"earth\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "spawn/beam_in",
+  "role": "spawn",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/beam_in/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/beam_in/index.md",
+  "synonyms": {
+    "en": [
+      "appear",
+      "dissolve in",
+      "emp",
+      "energy",
+      "hextech",
+      "hologram",
+      "laser",
+      "materialize",
+      "plasma",
+      "respawn",
+      "sci-fi",
+      "spawn",
+      "tech"
+    ],
+    "ru": [],
+    "zh": [],
+    "ja": [
+      "出現と消失"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "tech"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "tech",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/spawn/beam_in/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/spawn/beam_in/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/spawn/beam_in/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "tech",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/beam_in/?style=toon&element=tech",
+          "three": {
+            "source": "fx.play('spawn/beam_in:tech', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"spawn/beam_in\", transform.position, element: \"tech\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "status/invulnerable",
+  "role": "status",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/invulnerable/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/invulnerable/index.md",
+  "synonyms": {
+    "en": [
+      "ailment",
+      "buff",
+      "condition",
+      "debuff",
+      "divine",
+      "dot",
+      "holy",
+      "immune",
+      "invincible",
+      "invulnerable",
+      "light",
+      "radiant",
+      "sacred",
+      "smite",
+      "stasis",
+      "status effect"
+    ],
+    "ru": [
+      "бафф",
+      "дебафф"
+    ],
+    "zh": [
+      "光明",
+      "减益",
+      "圣光",
+      "增益",
+      "状态特效"
+    ],
+    "ja": [
+      "デバフ",
+      "バフ",
+      "光",
+      "状態異常"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "holy"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "unit"
+      ],
+      "perf": "mobile",
+      "defaultElement": "holy",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/invulnerable/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/status/invulnerable/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/status/invulnerable/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/invulnerable/?style=toon&element=holy",
+          "three": {
+            "source": "const handle = fx.status(target, 'status/invulnerable:holy', { seconds: 3, style: 'toon' })",
+            "cleanup": "handle.remove()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Status(transform, \"status/invulnerable\", seconds: 3f, element: \"holy\", style: \"toon\");",
+            "cleanup": "handle.Remove();"
+          }
+        }
+      ]
+    }
+  ]
+}

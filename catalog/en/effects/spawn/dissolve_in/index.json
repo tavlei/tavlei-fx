@@ -1,0 +1,76 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "spawn/dissolve_in",
+  "role": "spawn",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/dissolve_in/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/dissolve_in/index.md",
+  "synonyms": {
+    "en": [
+      "appear",
+      "arcane",
+      "dissolve in",
+      "force",
+      "magic",
+      "mana",
+      "materialize",
+      "mystic",
+      "psychic",
+      "respawn",
+      "spawn",
+      "spell"
+    ],
+    "ru": [],
+    "zh": [
+      "技能特效"
+    ],
+    "ja": [
+      "出現と消失",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "neutral"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/spawn/dissolve_in/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/spawn/dissolve_in/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/spawn/dissolve_in/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/dissolve_in/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('spawn/dissolve_in:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"spawn/dissolve_in\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/dissolve_in/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('spawn/dissolve_in:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"spawn/dissolve_in\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

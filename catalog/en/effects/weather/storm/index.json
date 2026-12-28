@@ -1,0 +1,128 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "weather/storm",
+  "role": "weather",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/storm/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/storm/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "electric",
+      "electro",
+      "embers",
+      "fireflies",
+      "fog",
+      "leaves",
+      "lightning",
+      "rain",
+      "shock",
+      "snow",
+      "spark",
+      "storm",
+      "thunder",
+      "weather",
+      "zap"
+    ],
+    "ru": [
+      "дождь",
+      "молния",
+      "снег",
+      "туман",
+      "электричество"
+    ],
+    "zh": [
+      "电弧",
+      "落叶",
+      "闪电",
+      "雨雪",
+      "雷电",
+      "飘雪"
+    ],
+    "ja": [
+      "落雷",
+      "雨",
+      "雪",
+      "雷",
+      "電撃",
+      "霧"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area",
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weather/storm/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/weather/storm/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/weather/storm/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/storm/?style=toon&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('weather/storm:lightning', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"weather/storm\", transform, element: \"lightning\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "lightning"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area",
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weather/storm/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/weather/storm/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/weather/storm/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/storm_bolt.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/storm_bolt_rim.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt_rim.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/storm_bolt_rim.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/storm/?style=realistic&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('weather/storm:lightning', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"weather/storm\", transform, element: \"lightning\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

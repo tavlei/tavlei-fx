@@ -1,0 +1,90 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "smoke_cloud/fumes",
+  "role": "smoke_cloud",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/fumes/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/fumes/index.md",
+  "synonyms": {
+    "en": [
+      "dust",
+      "fog",
+      "gas",
+      "generic",
+      "miasma",
+      "mist",
+      "neutral",
+      "plain",
+      "poison",
+      "poof",
+      "pure",
+      "smoke",
+      "steam",
+      "toxic",
+      "true damage",
+      "untyped",
+      "venom"
+    ],
+    "ru": [
+      "дым",
+      "пыль",
+      "туман"
+    ],
+    "zh": [
+      "中毒",
+      "毒",
+      "烟尘",
+      "烟雾"
+    ],
+    "ja": [
+      "土煙",
+      "毒",
+      "湯気",
+      "煙",
+      "霧"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral",
+        "poison"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "poison",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/fumes/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/smoke_cloud/fumes/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/smoke_cloud/fumes/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/fumes/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('smoke_cloud/fumes:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"smoke_cloud/fumes\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/fumes/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('smoke_cloud/fumes:poison', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"smoke_cloud/fumes\", transform.position, element: \"poison\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

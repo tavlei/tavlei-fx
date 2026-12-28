@@ -1,0 +1,125 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "environment_loop/power_core",
+  "role": "environment_loop",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/power_core/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/power_core/index.md",
+  "synonyms": {
+    "en": [
+      "ambient",
+      "arc",
+      "blaze",
+      "brazier",
+      "burning",
+      "campfire",
+      "candle",
+      "electric",
+      "electro",
+      "fire",
+      "fireflies",
+      "flame",
+      "heat",
+      "inferno",
+      "lightning",
+      "pyro",
+      "shock",
+      "spark",
+      "storm",
+      "thunder",
+      "torch",
+      "zap"
+    ],
+    "ru": [
+      "костёр",
+      "молния",
+      "огонь",
+      "пламя",
+      "фаербол",
+      "факел",
+      "электричество"
+    ],
+    "zh": [
+      "火焰",
+      "火球",
+      "火球术",
+      "环境氛围特效",
+      "电弧",
+      "萤火虫",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "たいまつ",
+      "ファイアボール",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "lightning"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/power_core/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/environment_loop/power_core/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/environment_loop/power_core/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/bolt_b_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_b_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_b_out.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/power_core/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('environment_loop/power_core:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"environment_loop/power_core\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/power_core/?style=toon&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('environment_loop/power_core:lightning', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"environment_loop/power_core\", transform, element: \"lightning\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "cast/precast",
+  "role": "cast",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/index.md",
+  "synonyms": {
+    "en": [
+      "air",
+      "anemo",
+      "aqua",
+      "arc",
+      "arcane",
+      "blaze",
+      "bubble",
+      "burning",
+      "cast",
+      "channeling",
+      "charge",
+      "charge-up",
+      "cold",
+      "cryo",
+      "curse",
+      "cyclone",
+      "dark",
+      "dendro",
+      "divine",
+      "druid",
+      "earth",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "force",
+      "freeze",
+      "frost",
+      "gas",
+      "gather",
+      "geo",
+      "grass",
+      "ground",
+      "gust",
+      "heat",
+      "holy",
+      "hydro",
+      "ice",
+      "inferno",
+      "leaf",
+      "light",
+      "lightning",
+      "magic",
+      "mana",
+      "miasma",
+      "mystic",
+      "nature",
+      "necro",
+      "necrotic",
+      "plant",
+      "poison",
+      "precast",
+      "psychic",
+      "pyro",
+      "radiant",
+      "rock",
+      "root",
+      "sacred",
+      "sand",
+      "shadow",
+      "shards",
+      "shock",
+      "smite",
+      "snow",
+      "spark",
+      "spell",
+      "splash",
+      "stone",
+      "storm",
+      "swirl",
+      "thunder",
+      "toxic",
+      "venom",
+      "vine",
+      "water",
+      "wave",
+      "wind",
+      "wind-up",
+      "zap"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "зарядка",
+      "камень",
+      "лёд",
+      "молния",
+      "мороз",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "中毒",
+      "光明",
+      "冰霜",
+      "前摇",
+      "圣光",
+      "技能特效",
+      "暗黑",
+      "毒",
+      "水球",
+      "水花",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "聚气",
+      "蓄力",
+      "闪电",
+      "雷电",
+      "龙卷风"
+    ],
+    "ja": [
+      "チャージ",
+      "ファイアボール",
+      "光",
+      "毒",
+      "水",
+      "水しぶき",
+      "氷",
+      "溜め",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "earth",
+        "fire",
+        "holy",
+        "ice",
+        "lightning",
+        "nature",
+        "poison",
+        "water",
+        "wind"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/precast/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/cast/precast/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/cast/precast/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.loop('cast/precast:arcane', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/precast\", transform, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/?style=toon&element=dark",
+          "three": {
+            "source": "const handle = fx.loop('cast/precast:dark', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/precast\", transform, element: \"dark\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "earth",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/?style=toon&element=earth",
+          "three": {
+            "source": "const handle = fx.loop('cast/precast:earth', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/precast\", transform, element: \"earth\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('cast/precast:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/precast\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/?style=toon&element=holy",
+          "three": {
+            "source": "const handle = fx.loop('cast/precast:holy', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/precast\", transform, element: \"holy\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/?style=toon&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('cast/precast:ice', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/precast\", transform, element: \"ice\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/?style=toon&element=lightning",
+          "three": {
+            "source": "const handle = fx.loop('cast/precast:lightning', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/precast\", transform, element: \"lightning\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/?style=toon&element=nature",
+          "three": {
+            "source": "const handle = fx.loop('cast/precast:nature', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/precast\", transform, element: \"nature\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/?style=toon&element=poison",
+          "three": {
+            "source": "const handle = fx.loop('cast/precast:poison', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/precast\", transform, element: \"poison\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/?style=toon&element=water",
+          "three": {
+            "source": "const handle = fx.loop('cast/precast:water', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/precast\", transform, element: \"water\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/?style=toon&element=wind",
+          "three": {
+            "source": "const handle = fx.loop('cast/precast:wind', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cast/precast\", transform, element: \"wind\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

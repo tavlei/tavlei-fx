@@ -1,0 +1,143 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "splash/drip",
+  "role": "splash",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/drip/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/drip/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "blood splatter",
+      "bubble",
+      "drip",
+      "gas",
+      "hydro",
+      "miasma",
+      "poison",
+      "ripple",
+      "splash",
+      "splatter",
+      "toxic",
+      "venom",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода"
+    ],
+    "zh": [
+      "中毒",
+      "毒",
+      "水球",
+      "水花",
+      "飙血"
+    ],
+    "ja": [
+      "毒",
+      "水",
+      "水しぶき",
+      "血しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral",
+        "poison",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "mobile",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/drip/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/splash/drip/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/splash/drip/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/drip/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('splash/drip:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/drip\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/drip/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('splash/drip:poison', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/drip\", transform.position, element: \"poison\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/drip/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('splash/drip:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/drip\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "poison",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/drip/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/splash/drip/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/splash/drip/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/water_splash_r6_s802.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/water_splash_r6_s802.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/water_splash_r6_s802.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/drip/?style=realistic&element=poison",
+          "three": {
+            "source": "fx.play('splash/drip:poison', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/drip\", transform.position, element: \"poison\", style: \"realistic\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/drip/?style=realistic&element=water",
+          "three": {
+            "source": "fx.play('splash/drip:water', { at: [0,0,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"splash/drip\", transform.position, element: \"water\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

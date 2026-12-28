@@ -1,0 +1,97 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "heal/potion",
+  "role": "heal",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/potion/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/potion/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "cure",
+      "dendro",
+      "druid",
+      "grass",
+      "heal",
+      "healing",
+      "hydro",
+      "leaf",
+      "nature",
+      "plant",
+      "regenerate",
+      "restoration",
+      "root",
+      "splash",
+      "vine",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "исцеление",
+      "лечение",
+      "регенерация",
+      "хил",
+      "хилка"
+    ],
+    "zh": [
+      "水球",
+      "水花",
+      "治愈",
+      "治疗",
+      "治疗特效"
+    ],
+    "ja": [
+      "ヒール",
+      "回復",
+      "回復エフェクト",
+      "水",
+      "水しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "nature",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "nature",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/heal/potion/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/heal/potion/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/heal/potion/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/potion/?style=toon&element=nature",
+          "three": {
+            "source": "fx.play('heal/potion:nature', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"heal/potion\", transform.position, element: \"nature\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/potion/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('heal/potion:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"heal/potion\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

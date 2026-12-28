@@ -1,0 +1,315 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "zone/mine",
+  "role": "zone",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "blaze",
+      "bubble",
+      "burning",
+      "cold",
+      "cryo",
+      "curse",
+      "dark",
+      "dendro",
+      "divine",
+      "druid",
+      "fire",
+      "flame",
+      "freeze",
+      "frost",
+      "gas",
+      "grass",
+      "ground effect",
+      "hazard",
+      "heat",
+      "holy",
+      "hydro",
+      "ice",
+      "inferno",
+      "leaf",
+      "light",
+      "miasma",
+      "nature",
+      "necro",
+      "necrotic",
+      "plant",
+      "poison",
+      "puddle",
+      "pyro",
+      "radiant",
+      "root",
+      "sacred",
+      "shadow",
+      "shards",
+      "smite",
+      "snow",
+      "splash",
+      "surface",
+      "toxic",
+      "trap",
+      "venom",
+      "vine",
+      "water",
+      "wave",
+      "zone"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "лёд",
+      "мороз",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "中毒",
+      "光明",
+      "冰霜",
+      "圣光",
+      "暗黑",
+      "毒",
+      "水球",
+      "水花",
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "ファイアボール",
+      "光",
+      "毒",
+      "水",
+      "水しぶき",
+      "氷",
+      "火",
+      "炎"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "dark",
+        "fire",
+        "holy",
+        "ice",
+        "nature",
+        "poison",
+        "water"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/zone/mine/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/zone/mine/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/zone/mine/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=toon&element=dark",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:dark', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"dark\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=toon&element=holy",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:holy', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"holy\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=toon&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:ice', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"ice\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=toon&element=nature",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:nature', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"nature\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=toon&element=poison",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:poison', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"poison\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=toon&element=water",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:water', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"water\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire",
+        "ice",
+        "nature",
+        "poison",
+        "water"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/zone/mine/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/zone/mine/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/zone/mine/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/debris_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/debris_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/debris_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/zone_mine_casing.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/zone_mine_casing.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/zone_mine_casing.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/zone_mine_cracks.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/zone_mine_cracks.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/zone_mine_cracks.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/zone_mine_scorch.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/zone_mine_scorch.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/zone_mine_scorch.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=realistic&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:fire', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"fire\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=realistic&element=ice",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:ice', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"ice\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=realistic&element=nature",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:nature', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"nature\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=realistic&element=poison",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:poison', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"poison\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/?style=realistic&element=water",
+          "three": {
+            "source": "const handle = fx.loop('zone/mine:water', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/mine\", transform, element: \"water\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

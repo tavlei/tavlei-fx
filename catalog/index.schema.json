@@ -1,0 +1,106 @@
+{
+  "$id": "https://tavlei.github.io/tavlei-fx/catalog/index.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "license": {
+      "type": "string",
+      "const": "MIT"
+    },
+    "sourceRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "effects": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+\\/[a-z0-9_]+$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "variants": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "style": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "elements": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$"
+                  }
+                },
+                "lifecycle": {
+                  "type": "string",
+                  "enum": [
+                    "one_shot",
+                    "loop",
+                    "compound"
+                  ]
+                },
+                "attach": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9_]+$"
+                  }
+                },
+                "perf": {
+                  "type": "string",
+                  "enum": [
+                    "mobile",
+                    "pc"
+                  ]
+                }
+              },
+              "required": [
+                "style",
+                "elements",
+                "lifecycle",
+                "attach",
+                "perf"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "variants"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "$schema",
+    "version",
+    "license",
+    "sourceRevision",
+    "effects"
+  ],
+  "additionalProperties": false
+}

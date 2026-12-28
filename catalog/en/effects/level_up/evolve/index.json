@@ -1,0 +1,118 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "level_up/evolve",
+  "role": "level_up",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/evolve/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/evolve/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "dendro",
+      "druid",
+      "electric",
+      "electro",
+      "grass",
+      "leaf",
+      "level up",
+      "lightning",
+      "nature",
+      "plant",
+      "rank up",
+      "root",
+      "shock",
+      "spark",
+      "storm",
+      "thunder",
+      "upgrade",
+      "vine",
+      "zap"
+    ],
+    "ru": [
+      "молния",
+      "повышение уровня",
+      "электричество"
+    ],
+    "zh": [
+      "升级金光",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "レベルアップ",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "lightning",
+        "nature"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/level_up/evolve/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/level_up/evolve/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/level_up/evolve/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/bolt_a_body.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_body.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_body.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_a_core.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_core.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_core.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/bolt_a_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/bolt_a_out.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/leaf.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/leaf.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/toon/shard_a_out.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_a_out.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/shard_a_out.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/evolve/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('level_up/evolve:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"level_up/evolve\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/evolve/?style=toon&element=nature",
+          "three": {
+            "source": "fx.play('level_up/evolve:nature', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"level_up/evolve\", transform.position, element: \"nature\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

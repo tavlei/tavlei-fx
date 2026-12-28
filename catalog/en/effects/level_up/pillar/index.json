@@ -1,0 +1,85 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "level_up/pillar",
+  "role": "level_up",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/pillar/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/pillar/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "divine",
+      "force",
+      "holy",
+      "level up",
+      "light",
+      "magic",
+      "mana",
+      "mystic",
+      "psychic",
+      "radiant",
+      "rank up",
+      "sacred",
+      "smite",
+      "spell",
+      "upgrade"
+    ],
+    "ru": [
+      "повышение уровня"
+    ],
+    "zh": [
+      "光明",
+      "升级金光",
+      "圣光",
+      "技能特效"
+    ],
+    "ja": [
+      "レベルアップ",
+      "光",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "holy"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "holy",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/level_up/pillar/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/level_up/pillar/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/level_up/pillar/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/pillar/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('level_up/pillar:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"level_up/pillar\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/pillar/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('level_up/pillar:holy', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"level_up/pillar\", transform.position, element: \"holy\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

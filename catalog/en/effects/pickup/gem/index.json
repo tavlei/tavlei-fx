@@ -1,0 +1,70 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "pickup/gem",
+  "role": "pickup",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/gem/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/gem/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "coin sparkle",
+      "collect",
+      "collectible",
+      "force",
+      "magic",
+      "mana",
+      "mystic",
+      "pickup",
+      "power-up",
+      "psychic",
+      "spell"
+    ],
+    "ru": [
+      "монеты",
+      "подбор предметов"
+    ],
+    "zh": [
+      "技能特效",
+      "拾取",
+      "掉落"
+    ],
+    "ja": [
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/gem/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/pickup/gem/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/pickup/gem/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/gem/?style=toon&element=arcane",
+          "three": {
+            "source": "const handle = fx.loop('pickup/gem:arcane', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"pickup/gem\", transform, element: \"arcane\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

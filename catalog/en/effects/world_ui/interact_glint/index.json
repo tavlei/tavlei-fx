@@ -1,0 +1,62 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "world_ui/interact_glint",
+  "role": "world_ui",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/interact_glint/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/interact_glint/index.md",
+  "synonyms": {
+    "en": [
+      "damage number",
+      "generic",
+      "highlight",
+      "neutral",
+      "ping",
+      "plain",
+      "pure",
+      "quest marker",
+      "selection ring",
+      "target marker",
+      "true damage",
+      "untyped",
+      "waypoint"
+    ],
+    "ru": [],
+    "zh": [],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/world_ui/interact_glint/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/world_ui/interact_glint/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/world_ui/interact_glint/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/interact_glint/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('world_ui/interact_glint:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"world_ui/interact_glint\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

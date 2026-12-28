@@ -1,0 +1,148 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "projectile/homing_swarm",
+  "role": "projectile",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/homing_swarm/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/homing_swarm/index.md",
+  "synonyms": {
+    "en": [
+      "arcane",
+      "arrow",
+      "blaze",
+      "bolt",
+      "bullet",
+      "burning",
+      "fire",
+      "fireball",
+      "flame",
+      "force",
+      "heat",
+      "inferno",
+      "magic",
+      "mana",
+      "missile",
+      "mystic",
+      "orb",
+      "projectile",
+      "psychic",
+      "pyro",
+      "shot",
+      "spell"
+    ],
+    "ru": [
+      "огонь",
+      "пламя",
+      "проджектайл",
+      "пуля",
+      "ракета",
+      "снаряд",
+      "стрела",
+      "фаербол"
+    ],
+    "zh": [
+      "子弹",
+      "弹道",
+      "技能特效",
+      "抛射物",
+      "火焰",
+      "火球",
+      "火球术",
+      "飞弹",
+      "飞行道具"
+    ],
+    "ja": [
+      "バレット",
+      "ファイアボール",
+      "弾",
+      "弾丸",
+      "火",
+      "炎",
+      "飛び道具",
+      "魔法の矢",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "fire"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/homing_swarm/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/homing_swarm/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/homing_swarm/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('projectile/homing_swarm:arcane', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/homing_swarm\", from: transform, to: target, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/homing_swarm/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('projectile/homing_swarm:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/homing_swarm\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/homing_swarm/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/homing_swarm/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/fireball_burst.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/fireball_burst.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/fireball_burst.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/rock_chips.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/rock_chips.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/homing_swarm/?style=realistic&element=fire",
+          "three": {
+            "source": "fx.play('projectile/homing_swarm:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/homing_swarm\", from: transform, to: target, element: \"fire\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "sky_strike/hail",
+  "role": "sky_strike",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/hail/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/hail/index.md",
+  "synonyms": {
+    "en": [
+      "barrage",
+      "cold",
+      "comet",
+      "cryo",
+      "freeze",
+      "frost",
+      "ice",
+      "lightning strike",
+      "meteor",
+      "meteor rain",
+      "orbital strike",
+      "rain of arrows",
+      "shards",
+      "snow"
+    ],
+    "ru": [
+      "лёд",
+      "метеорит",
+      "мороз"
+    ],
+    "zh": [
+      "冰霜",
+      "流星",
+      "落雷",
+      "陨石",
+      "雷击"
+    ],
+    "ja": [
+      "氷",
+      "落雷",
+      "隕石"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "ice"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "ice",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/hail/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/sky_strike/hail/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/sky_strike/hail/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/hail/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('sky_strike/hail:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/hail\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

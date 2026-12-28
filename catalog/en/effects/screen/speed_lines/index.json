@@ -1,0 +1,74 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "screen/speed_lines",
+  "role": "screen",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/speed_lines/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/speed_lines/index.md",
+  "synonyms": {
+    "en": [
+      "camera shake",
+      "damage flash",
+      "generic",
+      "hit stop",
+      "neutral",
+      "plain",
+      "pure",
+      "screen effect",
+      "speed lines",
+      "true damage",
+      "untyped",
+      "vignette"
+    ],
+    "ru": [
+      "hit stop",
+      "тряска камеры"
+    ],
+    "zh": [
+      "受击闪白",
+      "震屏",
+      "顿帧"
+    ],
+    "ja": [
+      "カメラシェイク",
+      "ダメージフラッシュ",
+      "ヒットストップ",
+      "画面効果",
+      "画面揺れ"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "screen"
+      ],
+      "perf": "pc",
+      "defaultElement": "neutral",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/speed_lines/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/screen/speed_lines/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/screen/speed_lines/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/speed_lines/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('screen/speed_lines:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"screen/speed_lines\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

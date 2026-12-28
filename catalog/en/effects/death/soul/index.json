@@ -1,0 +1,90 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "death/soul",
+  "role": "death",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/soul/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/soul/index.md",
+  "synonyms": {
+    "en": [
+      "burn away",
+      "curse",
+      "dark",
+      "death",
+      "die",
+      "disintegrate",
+      "dissolve",
+      "divine",
+      "holy",
+      "light",
+      "necro",
+      "necrotic",
+      "radiant",
+      "sacred",
+      "shadow",
+      "smite",
+      "soul"
+    ],
+    "ru": [
+      "некромантия",
+      "смерть"
+    ],
+    "zh": [
+      "光明",
+      "圣光",
+      "暗黑",
+      "死亡特效",
+      "消散",
+      "溶解",
+      "灰飞烟灭"
+    ],
+    "ja": [
+      "ディゾルブ",
+      "光",
+      "消滅エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "dark",
+        "holy"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "dark",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/soul/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/death/soul/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/death/soul/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/soul/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('death/soul:dark', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/soul\", transform.position, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/soul/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('death/soul:holy', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"death/soul\", transform.position, element: \"holy\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "teleport/in",
+  "role": "teleport",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/teleport/in/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/teleport/in/index.md",
+  "synonyms": {
+    "en": [
+      "arc",
+      "arcane",
+      "astral",
+      "blink",
+      "celestial",
+      "chaos",
+      "cosmic",
+      "curse",
+      "dark",
+      "electric",
+      "electro",
+      "fel",
+      "force",
+      "lightning",
+      "magic",
+      "mana",
+      "mystic",
+      "necro",
+      "necrotic",
+      "psychic",
+      "shadow",
+      "shock",
+      "space",
+      "spark",
+      "spell",
+      "star",
+      "storm",
+      "teleport",
+      "thunder",
+      "void",
+      "warp",
+      "warp in",
+      "warp out",
+      "zap"
+    ],
+    "ru": [
+      "молния",
+      "некромантия",
+      "телепорт",
+      "электричество"
+    ],
+    "zh": [
+      "传送",
+      "技能特效",
+      "暗黑",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "テレポート",
+      "落雷",
+      "雷",
+      "電撃",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "lightning",
+        "void"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "unit",
+        "point"
+      ],
+      "perf": "mobile",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/teleport/in/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/teleport/in/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/teleport/in/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/teleport/in/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('teleport/in:arcane', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"teleport/in\", transform.position, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/teleport/in/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('teleport/in:dark', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"teleport/in\", transform.position, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/teleport/in/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('teleport/in:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"teleport/in\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "void",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/teleport/in/?style=toon&element=void",
+          "three": {
+            "source": "fx.play('teleport/in:void', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"teleport/in\", transform.position, element: \"void\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

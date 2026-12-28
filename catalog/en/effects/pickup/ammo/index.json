@@ -1,0 +1,66 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "pickup/ammo",
+  "role": "pickup",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/ammo/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/ammo/index.md",
+  "synonyms": {
+    "en": [
+      "blunt",
+      "coin sparkle",
+      "collect",
+      "collectible",
+      "kinetic",
+      "metal",
+      "physical",
+      "pickup",
+      "pierce",
+      "power-up",
+      "slash"
+    ],
+    "ru": [
+      "монеты",
+      "подбор предметов"
+    ],
+    "zh": [
+      "拾取",
+      "掉落"
+    ],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "physical"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/ammo/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/pickup/ammo/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/pickup/ammo/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/ammo/?style=toon&element=physical",
+          "three": {
+            "source": "const handle = fx.loop('pickup/ammo:physical', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"pickup/ammo\", transform, element: \"physical\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

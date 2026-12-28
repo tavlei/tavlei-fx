@@ -1,0 +1,61 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "zone/caltrops",
+  "role": "zone",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/caltrops/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/caltrops/index.md",
+  "synonyms": {
+    "en": [
+      "blunt",
+      "ground effect",
+      "hazard",
+      "kinetic",
+      "metal",
+      "physical",
+      "pierce",
+      "puddle",
+      "slash",
+      "surface",
+      "trap",
+      "zone"
+    ],
+    "ru": [],
+    "zh": [],
+    "ja": []
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "physical"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "physical",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/zone/caltrops/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/zone/caltrops/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/zone/caltrops/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/caltrops/?style=toon&element=physical",
+          "three": {
+            "source": "const handle = fx.loop('zone/caltrops:physical', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"zone/caltrops\", transform, element: \"physical\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

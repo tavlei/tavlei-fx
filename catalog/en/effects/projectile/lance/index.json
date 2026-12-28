@@ -1,0 +1,273 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "projectile/lance",
+  "role": "projectile",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "arc",
+      "arcane",
+      "arrow",
+      "blaze",
+      "bolt",
+      "bubble",
+      "bullet",
+      "burning",
+      "cold",
+      "cryo",
+      "curse",
+      "dark",
+      "divine",
+      "electric",
+      "electro",
+      "fire",
+      "fireball",
+      "flame",
+      "force",
+      "freeze",
+      "frost",
+      "gas",
+      "heat",
+      "holy",
+      "hydro",
+      "ice",
+      "inferno",
+      "light",
+      "lightning",
+      "magic",
+      "mana",
+      "miasma",
+      "missile",
+      "mystic",
+      "necro",
+      "necrotic",
+      "orb",
+      "poison",
+      "projectile",
+      "psychic",
+      "pyro",
+      "radiant",
+      "sacred",
+      "shadow",
+      "shards",
+      "shock",
+      "shot",
+      "smite",
+      "snow",
+      "spark",
+      "spell",
+      "splash",
+      "storm",
+      "thunder",
+      "toxic",
+      "venom",
+      "water",
+      "wave",
+      "zap"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "лёд",
+      "молния",
+      "мороз",
+      "некромантия",
+      "огонь",
+      "пламя",
+      "проджектайл",
+      "пуля",
+      "ракета",
+      "снаряд",
+      "стрела",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "中毒",
+      "光明",
+      "冰霜",
+      "圣光",
+      "子弹",
+      "弹道",
+      "技能特效",
+      "抛射物",
+      "暗黑",
+      "毒",
+      "水球",
+      "水花",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电",
+      "飞弹",
+      "飞行道具"
+    ],
+    "ja": [
+      "バレット",
+      "ファイアボール",
+      "光",
+      "弾",
+      "弾丸",
+      "毒",
+      "水",
+      "水しぶき",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃",
+      "飛び道具",
+      "魔法の矢",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "dark",
+        "fire",
+        "holy",
+        "ice",
+        "lightning",
+        "poison",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/lance/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/lance/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/lance/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('projectile/lance:arcane', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lance\", from: transform, to: target, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "dark",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/?style=toon&element=dark",
+          "three": {
+            "source": "fx.play('projectile/lance:dark', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lance\", from: transform, to: target, element: \"dark\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('projectile/lance:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lance\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/?style=toon&element=holy",
+          "three": {
+            "source": "fx.play('projectile/lance:holy', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lance\", from: transform, to: target, element: \"holy\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('projectile/lance:ice', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lance\", from: transform, to: target, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('projectile/lance:lightning', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lance\", from: transform, to: target, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/?style=toon&element=poison",
+          "three": {
+            "source": "fx.play('projectile/lance:poison', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lance\", from: transform, to: target, element: \"poison\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('projectile/lance:water', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lance\", from: transform, to: target, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "lightning",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/lance/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/projectile/lance/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/lance/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/magic_trail_r5_s704.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/magic_trail_r5_s704.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/magic_trail_r5_s704.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/?style=realistic&element=lightning",
+          "three": {
+            "source": "fx.play('projectile/lance:lightning', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"projectile/lance\", from: transform, to: target, element: \"lightning\", style: \"realistic\");"
+          }
+        }
+      ]
+    }
+  ]
+}

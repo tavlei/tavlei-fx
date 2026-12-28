@@ -1,0 +1,107 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "beam/spiral",
+  "role": "beam",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/spiral/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/spiral/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "arcane",
+      "beam",
+      "bubble",
+      "force",
+      "hydro",
+      "lance",
+      "laser",
+      "magic",
+      "mana",
+      "mystic",
+      "psychic",
+      "ray",
+      "spell",
+      "splash",
+      "tether",
+      "water",
+      "wave"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "лазер",
+      "луч"
+    ],
+    "zh": [
+      "光束",
+      "光柱",
+      "射线",
+      "技能特效",
+      "水球",
+      "水花",
+      "激光"
+    ],
+    "ja": [
+      "ビーム",
+      "レーザー",
+      "光線",
+      "水",
+      "水しぶき",
+      "魔法エフェクト"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "arcane",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "from_to"
+      ],
+      "perf": "pc",
+      "defaultElement": "arcane",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/spiral/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/beam/spiral/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/beam/spiral/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/whirl_thin_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_thin_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_thin_up.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/whirl_wide_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "arcane",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/spiral/?style=toon&element=arcane",
+          "three": {
+            "source": "fx.play('beam/spiral:arcane', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/spiral\", from: transform, to: target, element: \"arcane\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/spiral/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('beam/spiral:water', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"beam/spiral\", from: transform, to: target, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "cone/spore",
+  "role": "cone",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cone/spore/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cone/spore/index.md",
+  "synonyms": {
+    "en": [
+      "breath",
+      "cone",
+      "dendro",
+      "druid",
+      "flamethrower",
+      "gas",
+      "grass",
+      "leaf",
+      "miasma",
+      "nature",
+      "plant",
+      "poison",
+      "root",
+      "spray",
+      "toxic",
+      "venom",
+      "vine"
+    ],
+    "ru": [
+      "огнемёт"
+    ],
+    "zh": [
+      "中毒",
+      "毒"
+    ],
+    "ja": [
+      "毒"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "nature",
+        "poison"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "caster",
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "nature",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cone/spore/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/cone/spore/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/cone/spore/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "nature",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cone/spore/?style=toon&element=nature",
+          "three": {
+            "source": "const handle = fx.loop('cone/spore:nature', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cone/spore\", transform, element: \"nature\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "poison",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cone/spore/?style=toon&element=poison",
+          "three": {
+            "source": "const handle = fx.loop('cone/spore:poison', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"cone/spore\", transform, element: \"poison\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

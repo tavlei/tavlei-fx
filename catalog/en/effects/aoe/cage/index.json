@@ -1,0 +1,122 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "aoe/cage",
+  "role": "aoe",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/cage/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/cage/index.md",
+  "synonyms": {
+    "en": [
+      "aoe",
+      "arc",
+      "area of effect",
+      "area spell",
+      "blaze",
+      "burning",
+      "cold",
+      "cryo",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "freeze",
+      "frost",
+      "ground burst",
+      "heat",
+      "ice",
+      "inferno",
+      "lightning",
+      "pyro",
+      "shards",
+      "shock",
+      "snow",
+      "spark",
+      "storm",
+      "thunder",
+      "zap"
+    ],
+    "ru": [
+      "АОЕ-эффект",
+      "лёд",
+      "молния",
+      "мороз",
+      "огонь",
+      "пламя",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "冰霜",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "ファイアボール",
+      "氷",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "ice",
+        "lightning"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aoe/cage/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aoe/cage/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aoe/cage/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/cage/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('aoe/cage:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/cage\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "ice",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/cage/?style=toon&element=ice",
+          "three": {
+            "source": "fx.play('aoe/cage:ice', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/cage\", transform.position, element: \"ice\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/cage/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('aoe/cage:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"aoe/cage\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

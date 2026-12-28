@@ -1,0 +1,83 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "explosion/concussion",
+  "role": "explosion",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/concussion/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/concussion/index.md",
+  "synonyms": {
+    "en": [
+      "air",
+      "anemo",
+      "blast",
+      "bomb",
+      "boom",
+      "cyclone",
+      "detonation",
+      "explosion",
+      "generic",
+      "gust",
+      "neutral",
+      "nuke",
+      "plain",
+      "pure",
+      "swirl",
+      "true damage",
+      "untyped",
+      "wind"
+    ],
+    "ru": [
+      "взрыв"
+    ],
+    "zh": [
+      "爆炸",
+      "龙卷风"
+    ],
+    "ja": [
+      "爆発"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "neutral",
+        "wind"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "wind",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/concussion/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/explosion/concussion/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/explosion/concussion/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/concussion/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('explosion/concussion:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/concussion\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "wind",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/concussion/?style=toon&element=wind",
+          "three": {
+            "source": "fx.play('explosion/concussion:wind', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"explosion/concussion\", transform.position, element: \"wind\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

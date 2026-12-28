@@ -1,0 +1,142 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "vortex/whirlpool",
+  "role": "vortex",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlpool/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlpool/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "bubble",
+      "cyclone",
+      "hydro",
+      "splash",
+      "swirl",
+      "tornado",
+      "vortex",
+      "water",
+      "wave",
+      "whirlwind"
+    ],
+    "ru": [
+      "брызги",
+      "вихрь",
+      "вода",
+      "торнадо"
+    ],
+    "zh": [
+      "水球",
+      "水花",
+      "龙卷风"
+    ],
+    "ja": [
+      "水",
+      "水しぶき",
+      "竜巻"
+    ]
+  },
+  "variants": [
+    {
+      "style": "realistic",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlpool/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/vortex/whirlpool/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/vortex/whirlpool/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/swirl_funnel_foam.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_funnel_foam.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_funnel_foam.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/swirl_funnel_water.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_funnel_water.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_funnel_water.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/swirl_rim_spray.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_rim_spray.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_rim_spray.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/swirl_surface_foam.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_surface_foam.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_surface_foam.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/swirl_surface_water.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_surface_water.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/swirl_surface_water.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlpool/?style=realistic&element=water",
+          "three": {
+            "source": "const handle = fx.loop('vortex/whirlpool:water', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/whirlpool\", transform, element: \"water\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "toon",
+      "elements": [
+        "water"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "water",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/whirlpool/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/vortex/whirlpool/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/vortex/whirlpool/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/procedural/whirl_thin_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_thin_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_thin_up.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/whirl_wide_up.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/whirl_wide_up.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlpool/?style=toon&element=water",
+          "three": {
+            "source": "const handle = fx.loop('vortex/whirlpool:water', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/whirlpool\", transform, element: \"water\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

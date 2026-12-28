@@ -1,0 +1,155 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "aura/rage",
+  "role": "aura",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/index.md",
+  "synonyms": {
+    "en": [
+      "aura",
+      "blaze",
+      "bleed",
+      "blood",
+      "burning",
+      "charge aura",
+      "crimson",
+      "fire",
+      "flame",
+      "glow",
+      "gore",
+      "halo",
+      "heat",
+      "inferno",
+      "power-up",
+      "pyro",
+      "splatter"
+    ],
+    "ru": [
+      "gore",
+      "аура",
+      "глоу",
+      "огонь",
+      "пламя",
+      "свечение",
+      "фаербол"
+    ],
+    "zh": [
+      "光环",
+      "增益光环",
+      "火焰",
+      "火球",
+      "火球术",
+      "血",
+      "飙血"
+    ],
+    "ja": [
+      "オーラ",
+      "ファイアボール",
+      "火",
+      "炎",
+      "血しぶき"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "blood",
+        "fire",
+        "neutral"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/rage/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aura/rage/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aura/rage/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "blood",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/?style=toon&element=blood",
+          "three": {
+            "source": "const handle = fx.loop('aura/rage:blood', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/rage\", transform, element: \"blood\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('aura/rage:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/rage\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('aura/rage:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/rage\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    },
+    {
+      "style": "realistic",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "unit"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/rage/realistic.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aura/rage/realistic.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aura/rage/realistic.png",
+      "assets": [
+        {
+          "path": "assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/flipbooks/k6lite/fire_torch_a_s702.png.provenance.json"
+        },
+        {
+          "path": "assets/textures/procedural/smoke_plume.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/procedural/smoke_plume.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/?style=realistic&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('aura/rage:fire', [0,1,0], { style: 'realistic' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"aura/rage\", transform, element: \"fire\", style: \"realistic\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

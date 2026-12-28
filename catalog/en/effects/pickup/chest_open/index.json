@@ -1,0 +1,83 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "pickup/chest_open",
+  "role": "pickup",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/chest_open/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/chest_open/index.md",
+  "synonyms": {
+    "en": [
+      "coin sparkle",
+      "collect",
+      "collectible",
+      "divine",
+      "holy",
+      "light",
+      "pickup",
+      "power-up",
+      "radiant",
+      "sacred",
+      "smite"
+    ],
+    "ru": [
+      "монеты",
+      "подбор предметов"
+    ],
+    "zh": [
+      "光明",
+      "圣光",
+      "拾取",
+      "掉落"
+    ],
+    "ja": [
+      "光"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "holy",
+        "neutral"
+      ],
+      "lifecycle": "compound",
+      "attach": [
+        "point"
+      ],
+      "perf": "pc",
+      "defaultElement": "holy",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/chest_open/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/pickup/chest_open/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/pickup/chest_open/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "holy",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/chest_open/?style=toon&element=holy",
+          "three": {
+            "source": "const handle = fx.loop('pickup/chest_open:holy', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"pickup/chest_open\", transform, element: \"holy\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/chest_open/?style=toon&element=neutral",
+          "three": {
+            "source": "const handle = fx.loop('pickup/chest_open:neutral', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"pickup/chest_open\", transform, element: \"neutral\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

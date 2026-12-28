@@ -1,0 +1,84 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "vortex/fire_whirl",
+  "role": "vortex",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/fire_whirl/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/fire_whirl/index.md",
+  "synonyms": {
+    "en": [
+      "blaze",
+      "burning",
+      "cyclone",
+      "fire",
+      "flame",
+      "heat",
+      "inferno",
+      "pyro",
+      "swirl",
+      "tornado",
+      "vortex",
+      "whirlwind"
+    ],
+    "ru": [
+      "вихрь",
+      "огонь",
+      "пламя",
+      "торнадо",
+      "фаербол"
+    ],
+    "zh": [
+      "火焰",
+      "火球",
+      "火球术",
+      "龙卷风"
+    ],
+    "ja": [
+      "ファイアボール",
+      "火",
+      "炎",
+      "竜巻"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "loop",
+      "attach": [
+        "point",
+        "caster"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/fire_whirl/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/vortex/fire_whirl/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/vortex/fire_whirl/toon.png",
+      "assets": [
+        {
+          "path": "assets/textures/toon/braid.png",
+          "url": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/braid.png",
+          "provenance": "https://tavlei.github.io/tavlei-fx/catalog/assets/textures/toon/braid.png.provenance.json"
+        }
+      ],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/fire_whirl/?style=toon&element=fire",
+          "three": {
+            "source": "const handle = fx.loop('vortex/fire_whirl:fire', [0,1,0], { style: 'toon' })",
+            "cleanup": "handle.stop()"
+          },
+          "unity": {
+            "source": "var handle = Fx.Loop(\"vortex/fire_whirl\", transform, element: \"fire\", style: \"toon\");",
+            "cleanup": "handle.Stop();"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "line_wave/burning_trail",
+  "role": "line_wave",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/burning_trail/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/burning_trail/index.md",
+  "synonyms": {
+    "en": [
+      "blaze",
+      "burning",
+      "fire",
+      "fissure",
+      "flame",
+      "heat",
+      "inferno",
+      "line",
+      "pyro",
+      "wall",
+      "wave"
+    ],
+    "ru": [
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "火焰",
+      "火球",
+      "火球术"
+    ],
+    "ja": [
+      "ファイアボール",
+      "火",
+      "炎"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster",
+        "direction"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/line_wave/burning_trail/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/line_wave/burning_trail/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/line_wave/burning_trail/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/burning_trail/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('line_wave/burning_trail:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"line_wave/burning_trail\", from: transform, to: target, element: \"fire\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "cast/overhead_orb",
+  "role": "cast",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/overhead_orb/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/overhead_orb/index.md",
+  "synonyms": {
+    "en": [
+      "aqua",
+      "arc",
+      "blaze",
+      "bubble",
+      "burning",
+      "cast",
+      "channeling",
+      "charge",
+      "charge-up",
+      "electric",
+      "electro",
+      "fire",
+      "flame",
+      "gather",
+      "heat",
+      "hydro",
+      "inferno",
+      "lightning",
+      "precast",
+      "pyro",
+      "shock",
+      "spark",
+      "splash",
+      "storm",
+      "thunder",
+      "water",
+      "wave",
+      "wind-up",
+      "zap"
+    ],
+    "ru": [
+      "брызги",
+      "вода",
+      "зарядка",
+      "молния",
+      "огонь",
+      "пламя",
+      "фаербол",
+      "электричество"
+    ],
+    "zh": [
+      "前摇",
+      "水球",
+      "水花",
+      "火焰",
+      "火球",
+      "火球术",
+      "电弧",
+      "聚气",
+      "蓄力",
+      "闪电",
+      "雷电"
+    ],
+    "ja": [
+      "チャージ",
+      "ファイアボール",
+      "水",
+      "水しぶき",
+      "溜め",
+      "火",
+      "炎",
+      "落雷",
+      "雷",
+      "電撃"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "lightning",
+        "neutral",
+        "water"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "caster"
+      ],
+      "perf": "mobile",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/overhead_orb/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/cast/overhead_orb/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/cast/overhead_orb/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/overhead_orb/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('cast/overhead_orb:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"cast/overhead_orb\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "lightning",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/overhead_orb/?style=toon&element=lightning",
+          "three": {
+            "source": "fx.play('cast/overhead_orb:lightning', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"cast/overhead_orb\", transform.position, element: \"lightning\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/overhead_orb/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('cast/overhead_orb:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"cast/overhead_orb\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "water",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/overhead_orb/?style=toon&element=water",
+          "three": {
+            "source": "fx.play('cast/overhead_orb:water', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"cast/overhead_orb\", transform.position, element: \"water\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}

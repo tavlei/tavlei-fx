@@ -1,0 +1,109 @@
+{
+  "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
+  "version": 1,
+  "license": "MIT",
+  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "id": "sky_strike/arrow_rain",
+  "role": "sky_strike",
+  "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/arrow_rain/",
+  "markdown": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/arrow_rain/index.md",
+  "synonyms": {
+    "en": [
+      "barrage",
+      "blaze",
+      "blunt",
+      "burning",
+      "comet",
+      "fire",
+      "flame",
+      "heat",
+      "inferno",
+      "kinetic",
+      "lightning strike",
+      "metal",
+      "meteor",
+      "meteor rain",
+      "orbital strike",
+      "physical",
+      "pierce",
+      "pyro",
+      "rain of arrows",
+      "slash"
+    ],
+    "ru": [
+      "метеорит",
+      "огонь",
+      "пламя",
+      "фаербол"
+    ],
+    "zh": [
+      "流星",
+      "火焰",
+      "火球",
+      "火球术",
+      "落雷",
+      "陨石",
+      "雷击"
+    ],
+    "ja": [
+      "ファイアボール",
+      "火",
+      "炎",
+      "落雷",
+      "隕石"
+    ]
+  },
+  "variants": [
+    {
+      "style": "toon",
+      "elements": [
+        "fire",
+        "neutral",
+        "physical"
+      ],
+      "lifecycle": "one_shot",
+      "attach": [
+        "point",
+        "area"
+      ],
+      "perf": "pc",
+      "defaultElement": "fire",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/arrow_rain/toon.fx.ts",
+      "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/sky_strike/arrow_rain/toon.json",
+      "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/sky_strike/arrow_rain/toon.png",
+      "assets": [],
+      "examples": [
+        {
+          "element": "fire",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/arrow_rain/?style=toon&element=fire",
+          "three": {
+            "source": "fx.play('sky_strike/arrow_rain:fire', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/arrow_rain\", transform.position, element: \"fire\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "neutral",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/arrow_rain/?style=toon&element=neutral",
+          "three": {
+            "source": "fx.play('sky_strike/arrow_rain:neutral', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/arrow_rain\", transform.position, element: \"neutral\", style: \"toon\");"
+          }
+        },
+        {
+          "element": "physical",
+          "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/arrow_rain/?style=toon&element=physical",
+          "three": {
+            "source": "fx.play('sky_strike/arrow_rain:physical', { at: [0,0,0], style: 'toon' })"
+          },
+          "unity": {
+            "source": "Fx.Play(\"sky_strike/arrow_rain\", transform.position, element: \"physical\", style: \"toon\");"
+          }
+        }
+      ]
+    }
+  ]
+}
