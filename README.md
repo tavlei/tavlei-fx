@@ -2,7 +2,7 @@
 
 **3D game effects for coding agents.** Describe an effect, preview it and get the call for an existing Unity 6 URP or three.js game. Both engines read the same effect definition. MIT licensed.
 
-[Search effects](https://tavlei.github.io/tavlei-fx/) · [Install the skill](#ask-a-coding-agent) · [Unity](#unity) · [three.js](#threejs) · [CLI and MCP](#cli-and-mcp)
+[Search effects](https://tavlei.github.io/tavlei-fx/) · [Install the skill](#ask-a-coding-agent) · [Unity](#unity) · [three.js](#threejs) · [JSON](#get-a-call-over-http) · [CLI and MCP](#cli-and-mcp)
 
 > When the wizard lands, send an ice ring out from her feet. Keep the landing and damage logic as it is. Check a second jump.
 
@@ -32,6 +32,16 @@ npx skills add tavlei/tavlei-fx --skill tavlei-fx
 Try the landing request above or [choose an effect](https://tavlei.github.io/tavlei-fx/), select the engine and use **Copy task for agent**. The task includes the ID, style, call and cleanup. Give the agent the gameplay event where it should run.
 
 The skill covers runtime setup, asset delivery and tests. Search runs locally in English, Russian, Chinese and Japanese. You can also [read the catalog as Markdown](https://tavlei.github.io/tavlei-fx/llms.txt).
+
+## Get a call over HTTP
+
+[Browse the JSON index](https://tavlei.github.io/tavlei-fx/catalog/index.json) or fetch one ID directly. No install or API key is needed for lookup.
+
+```sh
+curl -fsSL https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/index.json
+```
+
+Choose a style in `variants`, then an element in its `examples`. The same entry contains `three.source`, `unity.source` and a link to preview the effect. Loops and statuses include cleanup calls. [Response format and examples](site/README.md#read-one-effect-as-json)
 
 ## CLI and MCP
 

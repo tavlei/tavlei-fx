@@ -1,5 +1,6 @@
 // Validate the generated catalog, including each game call and a downloaded
 // project in a fresh browser context. The test server is a Playwright route.
+import { checkAgents } from './check-agents.mjs';
 import { chromium } from 'playwright';
 import { globSync, existsSync, readFileSync, mkdirSync, rmSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -16,6 +17,7 @@ const text = (path) => readFileSync(join(root, path), 'utf8');
 const styles = globSync('data/*/*/*.json', { cwd: root });
 const ids = new Set(styles.map((k) => k.split('/').slice(1, 3).join('/')));
 assert.ok(ids.size > 0);
+checkAgents(root, text, ids);
 const ts = ["import type {Fx} from '../runtimes/web/src/api';", 'declare const fx: Fx;', 'declare const target: Parameters<Fx["status"]>[0];'];
 const htmls = globSync('**/index.html', { cwd: root });
 const sitemap = text('sitemap.xml');

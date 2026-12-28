@@ -9,7 +9,8 @@ import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { placementFor, viewFor, cameraFor, isSingleAnchor } from '../../tools/render/src/view.ts';
 import { loadSiteData } from '../src/data.ts';
 import { writeSite } from '../src/build.ts';
-import { buildPublic, project } from '../src/live.mjs';
+import { buildAgentFiles } from '../src/agent-data.mjs';
+import { base, buildPublic, project } from '../src/live.mjs';
 
 const root = 'out/catalog',
   cache = 'out/catalog-posters';
@@ -68,6 +69,8 @@ for (const path of paths) {
   inputs.set(slug, path);
 }
 const { files, pages, all } = buildPublic(data, registry);
+const responses = buildAgentFiles(all, base, revision, (slug) => read(inputs.get(slug)));
+for (const [path, text] of responses) files.set(path, text);
 const publicSlugs = new Set(all.flatMap((group) => group.rows.map((r) => r.slug)));
 if (publicSlugs.size !== registry.size) throw Error('CLI availability and FXIR style count differ');
 for (const [key, text] of files) {

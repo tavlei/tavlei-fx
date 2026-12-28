@@ -2,6 +2,28 @@
 
 [Open the catalog](https://tavlei.github.io/tavlei-fx/catalog/). Each effect has a link you can share, a WebGL viewer, and a downloadable project. To play a download offline, extract the ZIP and open `Play.html`. To edit it, follow the README in the ZIP. The page shows only the styles and elements supported by that effect.
 
+## Read one effect as JSON
+
+For a known ID, request `en/effects/{role}/{variant}/index.json` under the [catalog](https://tavlei.github.io/tavlei-fx/catalog/). A plain GET works without a project, API key or MCP server. For example, to preview a fire orb and inspect its Unity C# call, run this in a browser console or Node.js with `fetch`.
+
+```js
+const response = await fetch('https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/index.json')
+if (!response.ok) throw Error('Effect unavailable: ' + response.status)
+const effect = await response.json()
+if (effect.version !== 1) throw Error('Unsupported catalog version')
+const style = effect.variants.find(v => v.style === 'toon')
+const fire = style?.examples.find(e => e.element === 'fire')
+if (!fire) throw Error('No toon fire orb on this revision')
+console.log(fire.preview, fire.unity.source)
+```
+
+- The [effect index](https://tavlei.github.io/tavlei-fx/catalog/index.json) lists available IDs, their detail URLs and the palettes for each style. For a phrase search, the skill, CLI and MCP server support localized matches. The repository’s root `catalog.json` also tracks planned combinations. Use the hosted index to check availability.
+- Each detail response includes aliases in four languages, source links and variants. Each variant describes its lifecycle, attachment, authored performance target, default element, poster and FXIR. The poster shows the default element. A performance target is an authoring hint. Measure the cost in your game.
+- `variant.assets` lists texture and mesh paths, URLs and provenance records. The paths are relative to the catalog directory. A versioned runtime is still required in the game.
+- Each example has a preview link and calls under `three` and `unity`. `source` belongs on a game event, `cleanup` on exit if present. Adapt example coordinates, `transform` and `target` to the scene. Read the calls as source text and check them against the installed runtime. WebGL previews show three.js. Unity 6 URP is in preview.
+
+Both responses use version 1 and carry a `$schema` link. See the [index schema](https://tavlei.github.io/tavlei-fx/catalog/index.schema.json) and [effect schema](https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json). `sourceRevision` identifies the effect definitions and assets on GitHub. If the index and detail revisions differ during a deployment, refresh the index before combining them.
+
 ## Build locally
 
 Use Node 22.14 or newer and run these commands from the repository root with the effect definitions, textures and meshes committed. The build pins the source links to a Git revision.
@@ -21,7 +43,7 @@ ln -sfn ../../catalog out/serve/tavlei-fx/catalog
 python3 -m http.server 4173 --bind 127.0.0.1 --directory out/serve
 ```
 
-Open [the local catalog](http://127.0.0.1:4173/tavlei-fx/catalog/). The test suite checks the sitemap, Markdown companions, generated TypeScript calls and browser interactions. It also opens a downloaded project with network requests blocked.
+Open [the local catalog](http://127.0.0.1:4173/tavlei-fx/catalog/). The test suite checks the sitemap, Markdown companions, JSON links, both engine examples, generated TypeScript calls and browser interactions. It also opens a downloaded project with network requests blocked.
 
 ## Publishing
 

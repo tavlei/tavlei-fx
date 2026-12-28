@@ -196,6 +196,7 @@ function effectView(ctx) {
 function document(ctx) {
   const { page, l, t, alts, config, groups } = ctx;
   const canonical = base + page.path;
+  const response = page.effect ? 'en/effects/' + groups[0].effect.id + '/index.json' : 'index.json';
   const share = page.effect ? base + 'thumbs/' + groups[0].rows[0].slug + '.png' : base + 'arena.webp';
   const jsonGraph = jsonLd(page, config);
   for (const node of jsonGraph['@graph']) {
@@ -214,6 +215,7 @@ function document(ctx) {
 ${page.noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="${url('icon.svg')}" type="image/svg+xml">
 <link rel="canonical" href="${canonical}"><link rel="alternate" type="text/markdown" href="${canonical}index.md">
+<link rel="alternate" type="application/json" href="${base + response}">
 ${alts.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">`).join('\n')}
 <meta property="og:title" content="${esc(page.title)}"><meta property="og:type" content="website">
 <meta property="og:description" content="${esc(page.description)}"><meta property="og:url" content="${canonical}">
@@ -384,6 +386,7 @@ export function buildPublic(data, registry) {
     '- [Unity installation and C# examples](' + project + '#unity)',
     '- [three.js installation and Vite setup](' + project + '#threejs)',
     '- [All ' + all.length + ' effects](' + base + 'en/effects/index.md)',
+    '- [JSON index](' + base + 'index.json) · [Example response](' + base + 'en/effects/projectile/orb/index.json)',
     '- [All example calls](' + base + 'llms-full.txt)',
     '- [Additional studies in review](' + arena + '/preview/)',
     '',
