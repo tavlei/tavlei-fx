@@ -9,7 +9,7 @@ import { embedTag, parseSelection } from '../examples/embed/links.mjs';
 
 const root = 'https://tavlei.github.io/tavlei-fx/';
 const host = 'https://example.invalid/article';
-const dist = resolve('out');
+const dist = resolve(process.argv[2] ?? 'out');
 const failures = [];
 const browser = await chromium.launch({
   args: ['--mute-audio', '--enable-unsafe-swiftshader', '--use-angle=metal'],
@@ -186,6 +186,10 @@ try {
       'projectile/tide_ray/toon',
       'spawn/raise_windmill/toon',
       'explosion/gatehouse_breach/toon',
+      'spawn/swallow_flush/toon',
+      'spawn/crane_pair/toon',
+      'spawn/roost_bats/toon',
+      'spawn/meadow_wake/toon',
     ]) {
       const row = entries.find((r) => r.slug === slug);
       if (!row) continue;

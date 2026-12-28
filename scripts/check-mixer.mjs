@@ -306,6 +306,29 @@ try {
   assert.equal(await off.locator('p').count(), 0);
   assert.ok(await off.locator('canvas').evaluate((e) => e.width >= 310));
   console.log('Offline four-layer ZIP passed', Object.keys(bytes).length, 'files');
+  if (validReview && !live) {
+    const index = JSON.parse(readFileSync(join(dist, 'preview/index.json'), 'utf8'));
+    for (const item of index.filter(row => row.collection === 'Wildflight')) {
+      await p.goto(root + 'preview/?fx=' + encodeURIComponent(item.slug));
+      await p.locator('#play').waitFor();
+      await p.locator('#mixer').click();
+      await ready(p);
+      assert.equal(await tracks.count(), 1);
+      const [download] = await Promise.all([p.waitForEvent('download'), button('Download ZIP').click()]);
+      const pack = unzipSync(readFileSync(await download.path()));
+      const exported = JSON.parse(strFromU8(pack['tavlei-mix/score.json']));
+      assert.equal(exported.layers.length, 1);
+      const { fx } = exported.layers[0];
+      assert.equal(fx.id + '/' + fx.style, item.slug);
+      const paths = [...assetsFor(fx)];
+      assert.equal(paths.filter(file => file.endsWith('.mesh.json')).length, 5);
+      for (const file of paths) {
+        const path = 'tavlei-mix/public/assets/' + file;
+        assert.ok(pack[path]?.length && pack[path + '.provenance.json']?.length);
+      }
+      console.log('Verified the gallery link and mixer export for', item.slug);
+    }
+  }
   await p.close();
   await off.close();
   const fallback = await browser.newPage({ viewport: { width: 335, height: 875 } });
