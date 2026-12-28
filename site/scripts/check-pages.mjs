@@ -129,6 +129,29 @@ try {
   await go('');
   await fit();
   assert.equal(await p.locator('.card').count(), ids.size);
+  const order = () => p.locator('.card').evaluateAll((links) => links.map((a) => a.pathname));
+  const initialOrder = await order();
+  for (const [query, id, palette] of [
+    ['Smoke from a cottage chimney', 'environment_loop/chimney_smoke', 'neutral'],
+    ['Взорви деревянную бочку', 'explosion/barrel', 'fire'],
+    ['樽が爆発する', 'explosion/barrel', 'fire'],
+    ['金属撞击', 'impact_surface/metal', 'physical'],
+    ['зелёные плюсики при лечении', 'heal/bloom', 'nature'],
+    ['冰盾', 'shield/bubble', 'ice'],
+    ['aura/wings:fire', 'aura/wings', 'fire'],
+  ]) {
+    await p.fill('#search', query);
+    const first = p.locator('.card:visible').first();
+    const link = new URL(await first.getAttribute('href'),base);
+    assert.ok(link.pathname.endsWith('/' + id + '/'),query + ' → ' + link.pathname);
+    assert.equal(link.searchParams.get('element'),palette);
+    assert.ok(link.searchParams.get('style'));
+    assert.equal(new URL(p.url()).searchParams.get('search'),query);
+  }
+  await p.fill('#search','explosion/barrel:ice');
+  await p.locator('#empty').waitFor();
+  await p.click('#reset');
+  assert.deepEqual(await order(),initialOrder);
   await p.fill('#search', 'does not exist 999');
   await p.locator('#empty').waitFor();
   await p.click('#reset');

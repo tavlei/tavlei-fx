@@ -53,6 +53,12 @@ researcher's estimates from pack contents, favourites and tutorial views), or, f
 `round(count x 5 / 14)`. Fields `supply` (of 14 competitor catalogs, 01) and `games` (of 14 sampled games, 02) are
 counts copied from research. No demand field = no signal.
 
+## Searching for actions in a game
+
+Use `search-aliases.yaml` for a name or fixed phrase. An optional `context` on a variant can also describe an object and an action that occur near each other. Each language has two groups. For example, `[[barrel, keg], [blast, explod*]]` matches “the keg explodes”. Add the noun `explosion` to the second group to match “an explosion from a barrel”.
+
+Each group must match a separate span of text in the same sentence. Order does not matter. A trailing `*` accepts a word prefix of at least three Latin or Cyrillic letters. Chinese and Japanese use literal substrings. Keep the groups small, mark original translations as unverified and check the first playable result in `tools/cli/test/gameplay.test.ts`. These clues are local to search. Machine-readable catalog synonyms keep their separate verification rules.
+
 ## Verification marks
 - `sourced` - the value and its numbers are copied from a research table that cites sources.
 - `estimate` - my mapping or inference from research (e.g. a status count turned into demand, a demand given to a role

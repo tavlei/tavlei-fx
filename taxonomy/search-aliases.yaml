@@ -396,3 +396,460 @@ aliases:
     variant: line_wave/frost_path
     element: ice
     unverified: true
+
+  # Words used to describe game events, surfaces and object interactions.
+  # Keep descriptions of actions separate from the element palette.
+  - terms:
+      en: [barrel explosion, exploding barrel, barrel blast, blow up barrel]
+      ru: [взрыв бочки, взорвать бочку, взорви бочку, взрывающаяся бочка]
+      zh: [油桶爆炸, 炸药桶爆炸]
+      ja: [樽の爆発, ドラム缶が爆発]
+    context:
+      en: [[barrel*, cask*, powder keg, oil drum], [explod*, explosi*, detonat*, blast, blow up, burst, ignite]]
+      ru: [[бочк*, бочон*], [взорв*, взрыв*, подорв*, детон*]]
+      zh: [[油桶, 炸药桶, 火药桶], [引爆, 爆炸, 炸开, 点燃]]
+      ja: [[火薬樽, ドラム缶, タル, 樽], [爆破, 爆発, 破裂, 起爆]]
+    role: explosion
+    variant: explosion/barrel
+    element: fire
+    unverified: true
+  - terms:
+      en: [chimney, smoke from chimney, smoking chimney]
+      ru: [дым из трубы, печная труба, дым из дымохода, дымок из трубы, дымящаяся труба]
+      zh: [烟囱冒烟, 烟囱的烟]
+      ja: [煙突の煙, 煙突から煙]
+    context:
+      en: [[chimney*, smokestack*, flue], [smok*, fumes, soot, puff*]]
+      ru: [[труб*, дымоход*, печк*], [дым, дыма, дымок, дымит, дымиться, копоть, клубы дыма]]
+      zh: [[烟囱, 烟筒], [冒烟, 浓烟, 炊烟, 白烟, 黑烟, 烟雾, 烟气]]
+      ja: [[煙突], [煙, けむり, スモーク]]
+    role: environment_loop
+    variant: environment_loop/chimney_smoke
+    element: neutral
+    unverified: true
+  - terms:
+      en: [floating dust, dust motes, dust in sunbeams]
+      ru: [пылинки в воздухе, светящиеся пылинки, пыль в лучах]
+      zh: [漂浮的灰尘, 空气中的灰尘]
+      ja: [空気中のほこり, 舞う埃]
+    role: environment_loop
+    variant: environment_loop/dust_motes
+    element: neutral
+    unverified: true
+  - terms:
+      en: [camp fire, fire pit, cooking fire]
+      ru: [костёр, у костра, походный костёр]
+      zh: [篝火, 营火]
+      ja: [たき火, 焚き火]
+    role: environment_loop
+    variant: environment_loop/campfire
+    element: fire
+    unverified: true
+  - terms:
+      en: [falling leaves, autumn leaves, leaves blowing]
+      ru: [листопад, листья, падающие листья, опадающие листья, листва на ветру]
+      zh: [落叶, 秋叶飘落]
+      ja: [落ち葉, 木の葉が舞う]
+    role: weather
+    variant: weather/leaves
+    element: nature
+    unverified: true
+  - terms:
+      en: [petals, cherry blossom petals, falling blossoms]
+      ru: [лепестки, цветущая сакура, лепестки сакуры]
+      zh: [樱花飘落, 花瓣飘落, 花瓣]
+      ja: [桜吹雪, 桜の花びら, 花びら]
+    context:
+      en: [[petal*, blossom*], [drift*, fall*, floating, breeze, blowing, cherry, pink]]
+      ru: [[лепест*, сакур*], [дерев*, розов*, пада*, летят, осыпа*, ветр*]]
+      zh: [[樱花, 花瓣], [飘, 落下, 飞舞, 散落]]
+      ja: [[桜, 花びら], [舞う, 落ち, ひらひら, 散る, 吹雪]]
+    role: weather
+    variant: weather/petals
+    element: nature
+    unverified: true
+  - terms:
+      en: [footstep dust, dust while running, running dust, dust with each step]
+      ru: [пыль из-под ног, пыль под ногами, пыль при беге, пыль от шагов]
+      zh: [脚步扬尘, 跑步扬尘]
+      ja: [足元の砂煙, 走る時の土煙]
+    context:
+      en: [[step, steps, footstep*, running, footfall*], [dust*, dirt, footprint*]]
+      ru: [[при ходьбе, беге, бежит, шаг*, ступн*, следы ног], [пыл*, песк*, песоч*, земл*]]
+      zh: [[跑步, 走路, 脚步], [尘土, 扬尘, 灰尘]]
+      ja: [[足音, 歩く, 走る, 足元], [砂煙, 土煙, 土埃, ほこり]]
+    role: movement
+    variant: movement/footstep
+    element: earth
+    unverified: true
+  - terms:
+      en: [landing dust, dust on landing, land after jump, landing impact]
+      ru: [пыль при приземлении, пыль от приземления, удар при приземлении]
+      zh: [落地扬尘, 着陆冲击]
+      ja: [着地の砂煙, 着地の衝撃]
+    context:
+      en: [[land, lands, landing, landed, touchdown], [dust*, dirt, debris, puff*, ground impact]]
+      ru: [[приземл*], [пыл*, песок, земля, топот, топнул]]
+      zh: [[落地, 着陆, 落下], [扬尘, 尘土, 烟尘, 灰尘]]
+      ja: [[着地, 着陸], [砂煙, 土煙, 土ぼこり, 砂ぼこり, ほこり]]
+    role: movement
+    variant: movement/land
+    element: earth
+    unverified: true
+  - terms:
+      en: [wading, wade through water, through puddle, steps in water, walking through water, running through water]
+      ru: [бежит по воде, идёт по мелководью, бежит по лужам, брызги под ногами, шаги по воде]
+      zh: [涉水, 趟水, 踩水花]
+      ja: [水たまりを走る, 水辺を歩く]
+    context:
+      en: [[step*, walk*, run, runs, running, sprint*, footstep*, wade, wading], [puddle*, shallow water, stream, wet ground]]
+      ru: [[идёт, бежит, ходит, шаг*, бег], [луж*, мелковод*, река, реке, по воде]]
+      zh: [[跑步, 走路, 踩, 脚步], [水面, 水坑, 浅水, 水里]]
+      ja: [[歩く, 走る, 駆け], [浅瀬, 水たまり, 水面]]
+    role: movement
+    variant: movement/wading
+    element: water
+    unverified: true
+  - terms:
+      en: [second jump in air, air jump]
+      ru: [двойной прыжок, второй прыжок в воздухе]
+      zh: [二段跳, 空中二段跳]
+      ja: [二段ジャンプ, 空中ジャンプ]
+    role: movement
+    variant: movement/double_jump
+    unverified: true
+  - terms:
+      en: [running along walls, run along wall]
+      ru: [бег по стене, бежать по стене]
+      zh: [沿墙跑, 跑墙]
+      ja: [壁走り, 壁を走る]
+    role: movement
+    variant: movement/wall_run
+    unverified: true
+  - terms:
+      en: [afterimages, ghost trail, dash echoes, ghost copies, trailing silhouettes]
+      ru: [силуэты, остаточное изображение, шлейф силуэтов, призрачный след, фантомный след]
+      zh: [冲刺残影, 残像拖尾]
+      ja: [ダッシュの残像, 残像分身]
+    context:
+      en: [[dodge*, dash*, sprint*, roll*, trail*], [ghost*, copy, copies, afterimage*, echo*, silhouette*]]
+      ru: [[рыв*, кувыр*, уклон*, бежит, ускор*], [копи*, силуэт*, образ*, шлейф*, фантом*]]
+      zh: [[闪避, 冲刺, 瞬移, 翻滚], [残影, 分身, 幻影]]
+      ja: [[回避, ダッシュ, 移動], [残像, 分身]]
+    role: dash
+    variant: dash/afterimage
+    unverified: true
+  - terms:
+      en: [coin pickup, collect coins, pick up coins, gold coin]
+      ru: [монета, подбор монеты, сбор монет, взять монету]
+      zh: [拾取金币, 收集金币]
+      ja: [コイン獲得, コインを拾う]
+    context:
+      en: [[coin*, gold piece, gold pieces], [collect*, pick*, grab*, obtain*, gain*, loot*]]
+      ru: [[монет*, денежк*], [подбира*, подбор*, получ*, собир*, взять, сбор*, подня*]]
+      zh: [[金币, 硬币, 钱币], [拾取, 收集, 捡, 获得, 拿到]]
+      ja: [[コイン, 金貨, 硬貨], [取っ, 拾, 獲得, 入手, 集め]]
+    role: pickup
+    variant: pickup/coin
+    element: neutral
+    unverified: true
+  - terms:
+      en: [gem pickup, collect gem, collect crystal, crystal pickup, pick up crystal]
+      ru: [подбор кристалла, сбор кристалла, собирает кристалл, поднять самоцвет, подобрать кристалл]
+      zh: [拾取宝石, 收集水晶]
+      ja: [宝石を拾う, クリスタル取得]
+    context:
+      en: [[gem*, jewel*, crystal*], [collect*, pick*, grab*, obtain*, loot*]]
+      ru: [[кристалл*, самоцвет*, драгоценн*], [подоб*, подбира*, собир*, сбор*, получ*]]
+      zh: [[水晶, 宝石], [捡, 拾取, 收集, 获得, 拿到]]
+      ja: [[クリスタル, 水晶, 宝石], [拾, 回収, 集め, 獲得, 入手]]
+    role: pickup
+    variant: pickup/gem
+    element: arcane
+    unverified: true
+  - terms:
+      en: [chest opens, open treasure chest, opening chest]
+      ru: [открытие сундука, открыть сундук, сундук открывается]
+      zh: [打开宝箱, 开宝箱]
+      ja: [宝箱を開ける, 宝箱が開く]
+    context:
+      en: [[chest*, treasure box, treasure boxes], [open*, lift*, unlock*, lid, loot*]]
+      ru: [[сундук*, ларец, ларца], [откр*, крышк*, сокровищ*, вскры*]]
+      zh: [[宝箱, 宝盒, 箱子], [开启, 打开, 开锁, 掀开, 开盖]]
+      ja: [[宝箱, 宝物箱], [開け, 開く, 開い, 解除, フタ, ふた]]
+    role: pickup
+    variant: pickup/chest_open
+    unverified: true
+  - terms:
+      en: [beam over loot, dropped loot, loot pillar, common loot beam]
+      ru: [луч над добычей, луч лута, подсветка добычи]
+      zh: [掉落光柱, 战利品光柱]
+      ja: [ドロップ光柱, 戦利品の光]
+    role: loot_beam
+    variant: loot_beam/common
+    element: neutral
+    unverified: true
+  - terms:
+      en: [legendary loot, legendary drop, legendary loot beam]
+      ru: [легендарная добыча, легендарный лут, легендарный дроп]
+      zh: [传说掉落, 传说装备光柱]
+      ja: [伝説のドロップ, レジェンダリードロップ]
+    context:
+      en: [[legendary, legend], [loot*, drop*, item*, gear, equipment, pillar*]]
+      ru: [[легендарн*], [предмет*, вещ*, добыч*, лут*, дроп*, экипиров*]]
+      zh: [[传说, 传奇], [装备, 掉落, 战利品, 物品]]
+      ja: [[伝説, レジェンダリー], [戦利品, ドロップ, 装備, アイテム]]
+    role: loot_beam
+    variant: loot_beam/legendary
+    unverified: true
+  - terms:
+      en: [quest giver, quest icon, quest marker above head, quest indicator]
+      ru: [метка задания, маркер квеста, значок задания, восклицательный знак над головой]
+      zh: [任务标记, 任务图标]
+      ja: [クエストマーカー, クエストの目印]
+    context:
+      en: [[quest*, mission*], [mark, marker*, npc, giver, icon*, indicator*, available, exclamation]]
+      ru: [[над головой, значок, маркер*, над персонажем, метк*], [задан*, квест*, поручен*]]
+      zh: [[任务, 委托], [头上, 标志, 标记, 感叹号, 图标]]
+      ja: [[クエスト, 依頼], [頭上, 目印, マーク, マーカー, アイコン]]
+    role: world_ui
+    variant: world_ui/quest_marker
+    unverified: true
+  - terms:
+      en: [selected npc, selected unit, selection circle, unit selection]
+      ru: [кольцо выделения, выбранный юнит, выделение персонажа]
+      zh: [选中光圈, 单位选中]
+      ja: [選択リング, 選択中のユニット]
+    role: world_ui
+    variant: world_ui/selection_ring
+    unverified: true
+  - terms:
+      en: [lock on, target lock, lock onto enemy]
+      ru: [захват цели, захваченная цель, прицел на враге]
+      zh: [锁定目标, 锁定敌人]
+      ja: [ロックオン, ターゲット固定]
+    role: world_ui
+    variant: world_ui/target_lock
+    unverified: true
+  - terms:
+      en: [floating damage, damage text, damage popup]
+      ru: [цифры урона, число урона, всплывающий урон]
+      zh: [伤害数字, 飘字伤害]
+      ja: [ダメージ数字, ダメージ表示]
+    role: world_ui
+    variant: world_ui/damage_number
+    unverified: true
+  - terms:
+      en: [waypoint marker, destination marker]
+      ru: [путевая точка, метка пути, точка назначения]
+      zh: [路径点, 目的地标记]
+      ja: [ウェイポイント, 目的地マーカー]
+    role: world_ui
+    variant: world_ui/waypoint
+    unverified: true
+  - terms:
+      en: [incoming projectile marker, incoming hit marker, projectile landing marker, impact warning]
+      ru: [метка попадания, место падения снаряда, место удара снаряда, куда упадёт снаряд]
+      zh: [弹着点预警, 落点标记]
+      ja: [着弾マーカー, 着弾地点]
+    context:
+      en: [[projectile*, missile*, bomb*], [landing spot, impact point, hit location, landing point]]
+      ru: [[снаряд*, ракет*, бомб*], [точка падения, точку попадания, место падения, где упадёт, место попадания]]
+      zh: [[炮弹, 投射物, 导弹], [落点, 着弹点]]
+      ja: [[砲弾, ミサイル, 飛び道具], [着弾点, 着弾地点, 落下地点]]
+    role: telegraph
+    variant: telegraph/track_marker
+    element: neutral
+    unverified: true
+  - terms:
+      en: [danger circle, danger zone, boss warning, attack indicator, target ring, warning circle]
+      ru: [круг опасности, предупреждение атаки, зона удара, круг перед атакой, красный круг под ногами]
+      zh: [危险区域, 攻击预警, 预警圈]
+      ja: [攻撃予告, 危険範囲, 予兆円]
+    context:
+      en: [[circle*, ring*, circular, radius], [warn*, telegraph*, before, danger*, incoming, boss, anticipat*]]
+      ru: [[круг*, радиус*, кольц*], [предупр*, опасн*, перед атакой, куда ударит, до удара, перед ударом, перед взрывом]]
+      zh: [[圆圈, 圆形, 范围, 圆环], [预警, 攻击前, 提示, 危险]]
+      ja: [[円, 範囲, 丸い], [予告, 予兆, 攻撃前, 攻撃する前, 危険]]
+    role: telegraph
+    variant: telegraph/circle
+    unverified: true
+  - terms:
+      en: [protective sphere, personal barrier, bubble shield]
+      ru: [защитная сфера, защитный купол вокруг героя, силовое поле вокруг персонажа]
+      zh: [防护球, 护盾气泡]
+      ja: [防御バブル, 球状バリア]
+    context:
+      en: [[bubble*, spher*, round, personal], [shield*, protect*, barrier*, defen*]]
+      ru: [[сфер*, пузыр*, шаров*, вокруг героя], [защит*, барьер*, щит]]
+      zh: [[球形, 圆形, 球状, 气泡], [护盾, 防护, 屏障]]
+      ja: [[球体, 丸い, 球状, 球形], [バリア, シールド, 防御]]
+    role: shield
+    variant: shield/bubble
+    element: arcane
+    unverified: true
+  - terms:
+      en: [open portal, spawn portal, teleport portal, portal doorway]
+      ru: [открыть портал, вход в портал, портал телепортации]
+      zh: [开启传送门, 传送入口]
+      ja: [転移門, ゲートを開く]
+    context:
+      en: [[portal*, gateway*], [teleport*, door*, travel*, vertical, enter, next level]]
+      ru: [[портал*], [вертикальн*, следующ*, телепорт*, вход*, проход*]]
+      zh: [[传送, 时空], [门, 入口, 通道]]
+      ja: [[転送, 転移, ワープ, 次のステージ], [ゲート, 扉, 門, ポータル]]
+    role: portal
+    variant: portal/vertical
+    element: arcane
+    unverified: true
+  - terms:
+      en: [purple portal, void portal]
+      ru: [фиолетовый портал, портал пустоты]
+      zh: [紫色传送门, 虚空传送门]
+      ja: [紫のポータル, 虚空の門]
+    role: portal
+    variant: portal/vertical
+    element: void
+    unverified: true
+  - terms:
+      en: [healing circle, green healing circle]
+      ru: [круг исцеления, лечащий круг, кольцо лечения, зелёный круг лечения]
+      zh: [治疗光圈, 治疗法阵]
+      ja: [回復サークル]
+    role: heal
+    variant: heal/ring
+    element: nature
+    unverified: true
+  - terms:
+      en: [healing crosses, green plus signs, green healing burst]
+      ru: [зелёные плюсики, плюсы лечения, крестики лечения, плюсики здоровья]
+      zh: [治疗十字, 绿色加号]
+      ja: [回復の十字, 緑のプラス]
+    context:
+      en: [[plus, pluses, cross*], [heal*, green, restore hp, recovery]]
+      ru: [[плюс*, крестик*], [исцел*, лечен*, здоров*, зелён*, реген*, хил*]]
+      zh: [[十字, 加号], [治疗, 恢复, 回血, 绿色, 加血]]
+      ja: [[十字, プラス], [回復, 緑色, 体力]]
+    role: heal
+    variant: heal/bloom
+    element: nature
+    unverified: true
+  - terms:
+      en: [ice ring expands, expanding frost ring]
+      ru: [кольцо льда, кольцо холода, кольцо мороза, волна мороза]
+      zh: [冰霜环, 寒冰新星]
+      ja: [氷のリング, 氷の衝撃波]
+    role: nova
+    variant: nova/ring
+    element: ice
+    unverified: true
+  - terms:
+      en: [lightning jumps, jumping lightning, bouncing lightning, lightning between enemies]
+      ru: [молния между врагами, молния перескакивает, молния по цепи]
+      zh: [连锁雷电, 闪电链锁]
+      ja: [連鎖雷, 雷が連鎖]
+    context:
+      en: [[lightning, bolt*, thunder*, electric*], [bounc*, chain*, jump*, ricochet*, between enemies, arc between, leap*]]
+      ru: [[молни*, электр*, разряд*], [скачет, перескакив*, прыга*, по цепи, между врагами, цепн*, отскакив*]]
+      zh: [[闪电, 雷电, 电弧], [连锁, 链式, 跳跃, 弹跳, 传导, 多个敌人]]
+      ja: [[雷, 稲妻, 電撃], [連鎖, 伝播, 跳ね, 次々, 敵から敵]]
+    role: chain
+    variant: chain/lightning
+    element: lightning
+    unverified: true
+  - terms:
+      en: [enemy freezes, ice encasement, frozen solid]
+      ru: [замерзает, покрывается льдом, в ледяной глыбе, застывает во льду]
+      zh: [冻成冰块, 冰封敌人]
+      ja: [氷漬けになる, 凍り付く]
+    context:
+      en: [[enemy, enemies, target*, player*, monster*, mob*, unit*, victim*], [freeze, frozen, encase*, ice block, turn to ice]]
+      ru: [[противник*, враг*, геро*, персонаж*, монстр*, цель], [замораж*, замороз*, скова*, замёрз*, льдом]]
+      zh: [[怪物, 对手, 敌人, 目标, 角色], [冻结, 冻住, 冰封, 冻在, 冰冻, 冻成]]
+      ja: [[敵, 相手, モンスター, 対象], [凍結, 氷漬け, 凍ら, 凍る, 凍り]]
+    role: status
+    variant: status/freeze
+    element: ice
+    unverified: true
+  - terms:
+      en: [metal hit, hits metal, metal impact, spark off metal]
+      ru: [удар о металл, попадание в металл, искры от металла]
+      zh: [金属撞击, 击中金属]
+      ja: [金属に命中, 金属の火花]
+    context:
+      en: [[metal*, steel], [bullet*, hits, hit, shot*, spark*, ricochet*]]
+      ru: [[металл*, сталь, стали], [удар*, попадан*, искр*, пул*]]
+      zh: [[金属, 钢板], [命中, 撞击, 子弹, 火花]]
+      ja: [[金属, 鉄板], [火花, 命中, 衝突, 弾丸]]
+    role: impact_surface
+    variant: impact_surface/metal
+    element: physical
+    unverified: true
+  - terms:
+      en: [shards of glass, broken glass, glass fragments, shattering glass]
+      ru: [осколки стекла, разбитое стекло, разбить стекло, стекло разбивается]
+      zh: [碎玻璃, 玻璃破碎]
+      ja: [ガラスの破片, ガラスが割れる]
+    context:
+      en: [[window*, glass], [shard*, shatter*, smash*, break*, splinter*, fragment*, crack*]]
+      ru: [[оконн*, стекл*], [оскол*, разбит*, разбив*, трещ*, разлет*]]
+      zh: [[玻璃, 窗户], [碎, 裂开, 破裂, 打破]]
+      ja: [[ガラス, 硝子], [割れ, 砕け, 破片, 粉々]]
+    role: impact_surface
+    variant: impact_surface/glass
+    element: physical
+    unverified: true
+  - terms:
+      en: [hits stone, hits rock, sword hitting stone]
+      ru: [мечом по камню, удар по камню, попадание в скалу]
+      zh: [击中石头, 击中岩石]
+      ja: [岩に命中, 石を叩く]
+    context:
+      en: [[stone, rocks, rock], [bullet*, hits, hit, strik*, sword*, impact*]]
+      ru: [[камн*, камень, скал*], [удар*, попадан*, меч, меча, мечом, пул*, клинк*]]
+      zh: [[石头, 岩石], [撞击, 击中, 命中, 剑]]
+      ja: [[岩, 石], [命中, 当た, ぶつか, 剣の衝撃]]
+    role: impact_surface
+    variant: impact_surface/stone
+    element: physical
+    unverified: true
+  - terms:
+      en: [fire trail behind sword, fire sword trail, flaming blade trail, flaming sword trail]
+      ru: [огненный шлейф меча, шлейф за огненным мечом, огненный след клинка]
+      zh: [火焰剑拖尾, 火刀拖尾]
+      ja: [炎の剣の軌跡, 火の剣閃]
+    context:
+      en: [[sword*, blade*, weapon*], [flaming trail, fire trail, fiery trail, trail of fire, flame trail, burning trail]]
+      ru: [[меч*, клин*, оруж*], [огненный след, шлейф огня, пламенный след, след пламени]]
+      zh: [[剑, 刀], [火焰拖尾, 烈焰轨迹]]
+      ja: [[剣, 刀], [炎の軌跡, 炎の残像]]
+    role: weapon_trail
+    variant: weapon_trail/ribbon
+    element: fire
+    unverified: true
+  - terms:
+      en: [flame aura, fire around player, flames on back]
+      ru: [огненная аура, аура огня, пламя за спиной, пламя вокруг героя]
+      zh: [火焰光环, 周身火焰]
+      ja: [炎のオーラ, 炎をまとう]
+    role: aura
+    variant: aura/flame
+    element: fire
+    unverified: true
+  - terms:
+      en: [beam connecting, beam between, magic link, tether beam]
+      ru: [связать лучом, луч между, магическая связь]
+      zh: [连接光束, 连接射线]
+      ja: [つなぐ光線, リンクビーム]
+    role: beam
+    variant: beam/tether
+    unverified: true
+  - terms:
+      en: [red beam, beam of red light, red laser]
+      ru: [красный лазер, красный луч]
+      zh: [红色激光, 红色光束]
+      ja: [赤いレーザー, 赤い光線]
+    role: beam
+    variant: beam/laser
+    element: fire
+    unverified: true

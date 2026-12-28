@@ -4,6 +4,8 @@ import { dirname, join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { buildSync } from 'esbuild';
 import { stillName } from '../../scripts/still-name.mjs';
+import { publicIndex } from '../../spec/src/search/browser.ts';
+import { loadCore } from '../../tools/cli/src/core.ts';
 import { framing } from './framing.mjs';
 import { writeProjectKit } from '../../scripts/study-kit.ts';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
@@ -112,6 +114,7 @@ copy('site/public/catalog.css', 'catalog.css');
 writeProjectKit(root, copy);
 buildSync({
   entryPoints: ['site/public/detail.js', 'site/public/directory.js'],
+  define: { __SEARCH_DATA__: JSON.stringify(publicIndex(loadCore().index)) },
   outdir: join(root, 'assets'),
   bundle: true,
   target: 'es2022',
