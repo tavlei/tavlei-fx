@@ -17,6 +17,14 @@ Serve `out/arena-pages/` as the root with `out/embed/` at `/embed/` and `out/cat
 
 The selector in the preview lists the available style and element pairs for that effect. Changing one updates the player, both code examples and the agent task. **Copy effect link** preserves the effect, style, element and engine. Search text, incoming campaign parameters and fragments stay out of the copied URL.
 
+## Portable catalog
+
+After the hosted build, run `npm run catalog:archive`, then `npm run test:catalog:archive`. Extract `out/Tavlei-FX-Catalog.zip` and open `index.html`. This edition uses the same search, effect definitions, player and code templates as the homepage. It also has a local picker grouped by role. Use an external link only for online documentation, the full site or the repository.
+
+For an HTML5 portal, keep `index.html` at the ZIP root and allow scripts. A 1000 × 760 frame with fullscreen support works well. All local loads are relative to the entry point. The catalog uses neither form submissions nor a remote CDN. In a frame that blocks clipboard access, copy from the highlighted text instead. The share button always gives a public effect link.
+
+The build accepts a catalog path and a new ZIP path after `--`. The check accepts the ZIP path followed by the catalog path. It verifies the packaged files and plays the extracted project offline and inside a sandboxed iframe.
+
 ## Media
 
 The silent clips and stills come from the same arena as the playable scenes. To update the media, build the offline arena first. The recorder uses Playwright Chromium and FFmpeg with libx264 and libwebp.

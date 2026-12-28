@@ -8,7 +8,8 @@ const t = publicText[chosen?.locale || 'en'];
 const canvas = document.querySelector('canvas');
 const el = (id) => document.getElementById(id);
 // The first-party search page already links to the catalog next to the player.
-const inSearch = !!window.frameElement && query.get('source') === 'home';
+const localView = document.documentElement.hasAttribute('data-portable') && globalThis.TavleiView;
+const inSearch = !!localView || (!!window.frameElement && query.get('source') === 'home');
 if (inSearch) {
   el('open').hidden = true;
   el('links').classList.add('search');
@@ -65,6 +66,12 @@ function sync() {
   }
   request = requestAnimationFrame(frame);
 }
+async function content() {
+  if (localView) return localView.load();
+  const response = await fetch(chosen.directory + 'data/' + chosen.slug + '.json');
+  if (!response.ok) throw Error('Unknown effect');
+  return { fx: await response.json() };
+}
 async function open() {
   loading = true;
   try {
@@ -72,18 +79,13 @@ async function open() {
       unavailable(t.offline);
       return;
     }
-    const [response, { createScene }] = await Promise.all([
-      fetch(chosen.directory + 'data/' + chosen.slug + '.json'),
-      import('./scene.js'),
-    ]);
-    if (!response.ok) throw Error('Unknown effect');
-    const fx = await response.json();
+    const [{ fx, assets }, { createScene }] = await Promise.all([content(), import('./scene.js')]);
     if (
       fx.id + '/' + fx.style !== chosen.slug ||
       (chosen.palette && !Object.hasOwn(fx.elements, chosen.palette))
     )
       throw Error('Unexpected selection');
-    const scene = await createScene(canvas, fx, chosen);
+    const scene = await createScene(canvas, fx, chosen, assets);
     if (failed || disposed) {
       scene.destroy();
       return;
@@ -131,7 +133,7 @@ if (chosen) {
   const hasAlternate = !chosen.review && chosen.palette &&
     __TAVLEI_ALTERNATE_STILLS__.includes(chosen.slug + ':' + chosen.palette);
   const stem = hasAlternate ? stillName(chosen.slug, null, chosen.palette) : chosen.slug;
-  still.src = chosen.directory + 'thumbs/' + stem + '.png';
+  still.src = localView ? localView.poster : chosen.directory + 'thumbs/' + stem + '.png';
   showPoster();
   play.hidden = false;
   play.onclick = () => {

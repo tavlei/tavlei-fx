@@ -4,7 +4,7 @@ Find a game effect by describing it, preview the result and copy a three.js or U
 
 ## Desktop bundle
 
-[Download the MCP Bundle](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/tavlei-fx-0.1.0-preview.2.mcpb) and open the `.mcpb` file in a compatible client with a Node.js 22.23 or later runtime. The preview bundle is unsigned. It includes the server, JavaScript dependencies, license notices and a snapshot of the main catalog. No npm install or checkout is needed. The client can search offline. Following a link to a preview or a project download needs a connection.
+[Download the MCP Bundle](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.3/tavlei-fx-0.1.0-preview.3.mcpb) and open the `.mcpb` file in a compatible client with a Node.js 22.23 or later runtime. The preview bundle is unsigned. It includes the server, JavaScript dependencies, license notices and a snapshot of the main catalog. No npm install or checkout is needed. The client can search offline. Following a link to a preview or a project download needs a connection.
 
 After enabling the extension, try this request.
 
@@ -14,11 +14,11 @@ The five tools below are also available through the stdio setup. Install one cop
 
 ## Try an example
 
-Run with Node.js 22.23 or later and npm. The first invocation installs the [tools package](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/tavlei-fx-tools-0.1.0-preview.2.tgz) and its dependencies.
+Run with Node.js 22.23 or later and npm. The first invocation installs the [tools package](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.3/tavlei-fx-tools-0.1.0-preview.3.tgz) and its dependencies.
 
 ```sh
-npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/tavlei-fx-tools-0.1.0-preview.2.tgz tavlei-fx find "ice nova" --code unity
-npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/tavlei-fx-tools-0.1.0-preview.2.tgz tavlei-fx show projectile/orb:ice --json
+npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.3/tavlei-fx-tools-0.1.0-preview.3.tgz tavlei-fx find "ice nova" --code unity
+npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.3/tavlei-fx-tools-0.1.0-preview.3.tgz tavlei-fx show projectile/orb:ice --json
 ```
 
 Use `--code three` for JavaScript or `--code unity` for C#. With `--json`, the first match includes `example.source`, `example.unity.source`, `example.registryKey`, `example.preview` and `example.assets`. Keep the optional cleanup call for the corresponding engine until the effect ends. The browser uses three.js. Unity visual parity is under review.
@@ -42,7 +42,7 @@ For clients that accept an `mcpServers` map, add this entry alongside any existi
       "command": "npx",
       "args": [
         "--yes",
-        "--package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/tavlei-fx-tools-0.1.0-preview.2.tgz",
+        "--package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.3/tavlei-fx-tools-0.1.0-preview.3.tgz",
         "tavlei-fx",
         "mcp"
       ]
@@ -51,7 +51,7 @@ For clients that accept an `mcpServers` map, add this entry alongside any existi
 }
 ```
 
-For a fully local startup, install once with `npm install -D https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/tavlei-fx-tools-0.1.0-preview.2.tgz`. Use `node` as the command. Provide the absolute path to `node_modules/tavlei-fx-tools/tools/cli/bin/tavlei-fx.mjs` followed by `mcp` as two arguments. A repository checkout after `npm ci` also works with the absolute path to `tools/cli/bin/tavlei-fx.mjs`.
+For a fully local startup, install once with `npm install -D https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.3/tavlei-fx-tools-0.1.0-preview.3.tgz`. Use `node` as the command. Provide the absolute path to `node_modules/tavlei-fx-tools/tools/cli/bin/tavlei-fx.mjs` followed by `mcp` as two arguments. A repository checkout after `npm ci` also works with the absolute path to `tools/cli/bin/tavlei-fx.mjs`.
 
 All five tools read local data. They require no credentials, open no listener and write no files. Preview links are returned as text. Opening one in a browser is optional.
 
@@ -71,10 +71,10 @@ Run from the repository root after installing dependencies. Both formats use the
 
 ```sh
 npm ci
-npm run cli:archive -- 0.1.0-preview.2
-node scripts/check-cli-archive.mjs out/tavlei-fx-tools-0.1.0-preview.2.tgz
-npm run cli:bundle -- 0.1.0-preview.2
-node scripts/check-desktop-bundle.mjs 0.1.0-preview.2
+npm run cli:archive -- 0.1.0-preview.3
+node scripts/check-cli-archive.mjs out/tavlei-fx-tools-0.1.0-preview.3.tgz
+npm run cli:bundle -- 0.1.0-preview.3
+node scripts/check-desktop-bundle.mjs 0.1.0-preview.3
 ```
 
 The archive check installs the tarball in a temporary directory and compares its definitions with the checkout. The bundle check runs the packaged stdio server from another directory. Both checks exercise all five tools.

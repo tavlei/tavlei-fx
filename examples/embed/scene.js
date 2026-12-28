@@ -10,17 +10,17 @@ import rig from '../../spec/render-rig.json';
 
 // The frame loads a single FXIR and uses the stock three.js player. Meshes
 // must resolve before the first particle is constructed.
-export async function createScene(canvas, fx, selection) {
+export async function createScene(canvas, fx, selection, localAssets) {
   const routes = new Map(
     assetsFor(fx).map((file) => [
       assetUrl(file),
-      new URL(selection.directory + 'assets/' + file, location.href).href,
+      localAssets ? localAssets.get(file) : new URL(selection.directory + 'assets/' + file, location.href).href,
     ]),
   );
   const manager = THREE.DefaultLoadingManager;
   let missing = false;
   manager.setURLModifier((input) => {
-    if (!routes.has(input)) throw Error('Unlisted resource');
+    if (!routes.get(input)) throw Error('Unlisted resource');
     return routes.get(input);
   });
   manager.onError = () => {

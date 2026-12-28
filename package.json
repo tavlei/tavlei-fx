@@ -21,6 +21,8 @@
     "impact:pages": "node scripts/build-impact.mjs",
     "test:impact": "node scripts/check-impact.mjs",
     "test:catalog:pages": "node site/scripts/check-pages.mjs",
+    "catalog:archive": "node --import tsx scripts/pack-catalog.mjs",
+    "test:catalog:archive": "node scripts/check-portable.mjs",
     "catalog:pages": "node --import tsx site/scripts/posters.mjs && node --import tsx site/scripts/publish.mjs",
     "web:archive": "tsx scripts/web-archive.ts",
     "test:web-archive": "node scripts/check-web-archive.mjs",

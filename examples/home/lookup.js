@@ -12,7 +12,9 @@ const variant = by('variant');
 const share = by('take-link');
 const engineButtons = [...document.querySelectorAll('[data-engine]')];
 const samples = [...document.querySelectorAll('[data-phrase]')];
-const initial = new URLSearchParams(location.search);
+const portable = document.documentElement.hasAttribute('data-portable');
+const publicRoot = portable ? 'https://tavlei.github.io/tavlei-fx/' : new URL('./', location.href).href;
+const initial = new URLSearchParams(portable ? '' : location.search);
 let engine = initial.get('engine') === 'unity' ? 'unity' : 'three';
 let active,
   data,
@@ -40,7 +42,7 @@ function recipe() {
       : 'Use your existing scene. Call fx.update(dt) once per frame, in seconds.';
   const args = new URLSearchParams({ style: row.style, element });
   if (engine === 'unity') args.set('engine', 'unity');
-  by('detail').href = 'catalog/en/effects/' + row.id + '/?' + args;
+  by('detail').href = publicRoot + 'catalog/en/effects/' + row.id + '/?' + args;
   for (const b of engineButtons) {
     b.disabled = false;
     b.setAttribute('aria-pressed', String(engine === b.dataset.engine));
@@ -48,14 +50,14 @@ function recipe() {
 }
 function selectionUrl() {
   const { row, element } = active;
-  const url = new URL('./', location.href);
+  const url = new URL(publicRoot);
   url.searchParams.set('fx', row.id + ':' + element);
   url.searchParams.set('style', row.style);
   if (engine === 'unity') url.searchParams.set('engine', 'unity');
   return url;
 }
 function address() {
-  history.replaceState(null, '', selectionUrl());
+  if (!portable) history.replaceState(null, '', selectionUrl());
 }
 
 function showVariants(row, element) {
@@ -96,7 +98,7 @@ function apply(row, element, update = true) {
     // should not consume back-button history or keep a renderer alive.
     const frame = document.createElement('iframe');
     frame.title = 'Interactive preview of ' + row.id + ' in three.js';
-    frame.src = 'embed/?' + args;
+    frame.src = (portable ? 'embed/index.html?' : 'embed/?') + args;
     frame.referrerPolicy = 'no-referrer';
     stage.replaceChildren(frame);
   }
@@ -114,16 +116,14 @@ function resolve(text, update = true) {
   if (!words || !data) return;
   const seen = new Set();
   const ranked = searchEffects(data, words, { limit: 32 });
-  // Keep the strongest match identical to the CLI. An alternative may
-  // change the style, but should still match the requested action and
-  // element. For example "fire wings" should not offer a fire explosion.
+  // Keep the strongest match identical to the CLI. Use the selector
+  // for style changes. Show other IDs only for the same intent.
   const requested = ranked[0]?.matched.filter((key) => /^(variant|role|element):/.test(key)) ?? [];
   const hits = ranked
     .filter((h) => {
       if (!requested.every((key) => h.matched.includes(key))) return false;
-      const key = h.id + '/' + h.style;
-      if (seen.has(key)) return false;
-      seen.add(key);
+      if (seen.has(h.id)) return false;
+      seen.add(h.id);
       return true;
     })
     .slice(0, 4);
@@ -204,10 +204,14 @@ for (const [source, button] of [
     }
   };
 }
-async function start() {
+async function readIndex() {
+  if (portable) return globalThis.TavleiCatalog;
   const r = await fetch('home/effects.json');
   if (!r.ok) throw Error('Missing catalog');
-  const json = await r.json();
+  return r.json();
+}
+async function start() {
+  const json = await readIndex();
   variants = new Map(json.variants.map((row) => [row.id + '/' + row.style, row]));
   data = {
     ...json,
@@ -215,11 +219,19 @@ async function start() {
     cjkTerms: new Map(json.cjkTerms),
     roleAttach: new Map(json.roleAttach),
   };
-  form.querySelector('button').disabled = false;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    resolve(phrase.value);
-  });
+  const searchButton = form.querySelector('button');
+  searchButton.disabled = false;
+  if (portable) {
+    searchButton.onclick = () => resolve(phrase.value);
+    phrase.onkeydown = (event) => {
+      if (event.key === 'Enter' && !event.isComposing) searchButton.click();
+    };
+  } else {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      resolve(phrase.value);
+    });
+  }
   for (const b of samples) {
     b.disabled = false;
     b.onclick = () => {

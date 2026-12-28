@@ -24,7 +24,7 @@ Inspect the game root, renderer, frame loop, world units and gameplay event. Reu
 With Node.js 22.23 or later and npm, run one lookup without a checkout.
 
 ```sh
-npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/tavlei-fx-tools-0.1.0-preview.2.tgz tavlei-fx find "ice nova" --json
+npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.3/tavlei-fx-tools-0.1.0-preview.3.tgz tavlei-fx find "ice nova" --json
 ```
 
 In a local Tavlei FX checkout with `catalog.json` and `effects/`, run `npm ci` at its root once. Use these commands there.
