@@ -1,5 +1,7 @@
 // From repo root after npm run fiber:starter -- out/rune, then npm install and npm run build inside it.
 // Serve from a subdirectory like GitHub Pages, including the package texture.
+import { seals, shortestPlan } from '../examples/fiber/puzzles.mjs';
+import { spells } from '../examples/fiber/spells.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
@@ -16,7 +18,7 @@ try {
   });
   await page.route('**/*', async (route) => {
     const url = route.request().url();
-    const name = url.slice(base.length) || 'index.html';
+    const name = url.split('?')[0].slice(base.length) || 'index.html';
     if (!url.startsWith(base) || !/^([a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(html|css|js|png)$/.test(name)) {
       failed.push(url);
       return route.abort();
@@ -120,7 +122,11 @@ try {
     assert.equal(await page.getByRole('button', { name: 'View spell code' }).count(), 1);
     assert.ok(
       await page.evaluate(() => {
-        const boxes = [...document.querySelectorAll('header a, header button, .score, .spells button, footer a, footer button')]
+        const boxes = [
+          ...document.querySelectorAll(
+            'header a, header button, .score, .spells button, footer a, footer button',
+          ),
+        ]
           .map((el) => el.getBoundingClientRect())
           .filter((b) => b.width && b.height);
         return boxes.every(
@@ -144,6 +150,80 @@ try {
   assert.equal(count, 1);
   assert.ok(texture);
   assert.deepEqual(failed, []);
+  // One move can trigger three independent flights. The label must advance
+  // exactly once, and the shortest plan must also work through the UI.
+  const btn = (name) => page.getByRole('button', { name, exact: true });
+  const castCount = (n) =>
+    page.waitForFunction((want) => document.querySelector('.stats b')?.textContent === String(want), n);
+  const map = page.locator('dialog.map');
+  await btn('12 puzzles').click();
+  assert.equal(new URL(page.url()).searchParams.get('seal'), '1');
+  await btn('View spell code').click();
+  const multi = guide.getByRole('checkbox', { name: 'Hit multiple targets' });
+  assert.ok(await multi.isChecked());
+  assert.match(await guide.locator('code').textContent(), /for \(const target of targets\)/);
+  await btn('Unity C#').click();
+  assert.match(await guide.locator('code').textContent(), /foreach \(Transform target in targets\)/);
+  await multi.uncheck();
+  assert.doesNotMatch(await guide.locator('code').textContent(), /onAllHits/);
+  await btn('Close spell guide').click();
+  await btn('Hint').click();
+  assert.match(await page.getByRole('status').textContent(), /Try Ember/);
+  assert.ok(await btn('Cast Volt').isDisabled());
+  await btn('Cast Ember').click();
+  await castCount(1);
+  assert.match(await page.getByRole('status').textContent(), /Double hit/);
+  await btn('Undo').click();
+  await castCount(0);
+  await btn('Choose a seal').click();
+  await map.waitFor();
+  await page.keyboard.press('1');
+  await page.waitForTimeout(750);
+  await castCount(0);
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [480, 320],
+    [568, 320],
+    [820, 395],
+    [1366, 768],
+  ]) {
+    await page.setViewportSize({ width, height });
+    assert.ok(await map.evaluate((el) => el.scrollWidth <= el.clientWidth && el.offsetHeight <= innerHeight));
+  }
+  await map.locator('.levels button').nth(11).click();
+  assert.equal(new URL(page.url()).searchParams.get('seal'), '12');
+  await page.reload();
+  await btn('Choose a seal').waitFor();
+  assert.match(await btn('Choose a seal').textContent(), /Seal 12/);
+  await btn('Choose a seal').click();
+  await map.locator('.levels button').first().click();
+  for (const [level, rows] of seals.entries()) {
+    const solution = shortestPlan(rows);
+    if (level === 2 && !process.env.FULL_SEALS) break;
+    await page.setViewportSize(level % 2 ? { width: 390, height: 844 } : { width: 820, height: 440 });
+    assert.equal(new URL(page.url()).searchParams.get('seal'), String(level + 1));
+    for (const [move, index] of solution.entries()) {
+      if (move % 2) await page.keyboard.press(String(index + 1));
+      else await btn('Cast ' + spells[index].name).click();
+      await castCount(move + 1);
+    }
+    await page.getByText('Perfect!', { exact: true }).waitFor();
+    assert.equal(await page.locator('.stats b').last().textContent(), String(solution.length));
+    if (level === seals.length - 1) break;
+    await btn('Next seal').click();
+  }
+  await page.reload();
+  await btn('Choose a seal').click();
+  assert.equal(
+    await map.locator('button[data-gold=true]').count(),
+    process.env.FULL_SEALS ? seals.length : 2,
+  );
+  await btn('Close seal map').click();
+  await btn('Sprint').click();
+  assert.equal(new URL(page.url()).searchParams.has('seal'), false);
+  await page.getByText(/Best .* s/).waitFor();
+  assert.deepEqual(failed, []);
   await page.addInitScript(() => {
     const get = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
@@ -155,7 +235,7 @@ try {
   assert.equal(await page.locator('canvas').count(), 0);
   assert.equal(await page.locator('.get').count(), 1);
   console.log(
-    'Rune Break: paired JS and C# examples, clipboard fallback, blocked cast, nine hits, texture, replay, six sizes, reduced motion, storage and WebGL fallback passed.',
+    'Rune Break: paired JS and C# examples, clipboard fallback, blocked cast, nine hits, seal selection, puzzle solutions, undo, texture, replay, six sizes, reduced motion, storage and WebGL fallback passed.',
   );
 } finally {
   await browser.close();

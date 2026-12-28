@@ -3,6 +3,7 @@ import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { spells } from './spells.mjs';
+import { readRow, seals } from './puzzles.mjs';
 
 export const wand = [-1.84, 1.49, 0.25];
 export const center = [2.37, 1.35, 0.15];
@@ -13,6 +14,7 @@ const tau = 2 * Math.PI;
 const skyFragment = `
   varying vec2 v;
   uniform float aspect;
+  uniform float twilight;
   float hash(vec2 p) {
     vec3 q = fract(vec3(p.xyx) * vec3(.1031,.1030,.0973));
     q += dot(q, q.yzx + 33.33);
@@ -54,15 +56,29 @@ const skyFragment = `
       }
     }
     col=mix(col, vec3(.026,.088,.19),smoothstep(.0,.398,.36-uv.y));
+    if(twilight > 0.) {
+      // The last seals reach moonrise. Keep the horizon visible behind the glyphs.
+      vec3 night=col.bgr*vec3(.46,.53,.78) + vec3(.037,.021,.14);
+      night += vec3(.12,.36,.34)*exp(-d*6.);
+      float crescent = 1.-smoothstep(.095,.098,d);
+      float shadow = smoothstep(.089,.092,length(sun-vec2(.034,.027)));
+      night=mix(night,vec3(.153,.266,.421),crescent);
+      night=mix(night,vec3(.97,1.,.90),crescent*shadow);
+      night+=vec3(.31,.75,.79)*halo*(.5+.5*shadow);
+      col=mix(col,night,twilight);
+    }
     col *= 1.-.36*pow(abs(v.x-.5)*2.,2.);
     col += vec3(hash(gl_FragCoord.xy)-.5)*.011;
     gl_FragColor = vec4(col,1.);
   }
 `;
 
-function Sky() {
+function Sky({ twilight }) {
   const { width, height } = useThree((s) => s.size);
-  const uniforms = useMemo(() => ({ aspect: { value: width / height } }), [width, height]);
+  const uniforms = useMemo(
+    () => ({ aspect: { value: width / height }, twilight: { value: twilight } }),
+    [width, height, twilight],
+  );
   return (
     <mesh frustumCulled={false} renderOrder={-1000}>
       <planeGeometry args={[2, 2]} />
@@ -181,7 +197,7 @@ function Platform({ x }) {
   );
 }
 
-function Mage({ casting, still }) {
+function Mage({ casting, still, units }) {
   const scarf = useRef(),
     arm = useRef();
   useFrame(({ clock }) => {
@@ -289,8 +305,8 @@ function Mage({ casting, still }) {
       <pointLight
         position={[0.74, 1.46, 0.42]}
         color={spell.color}
-        intensity={casting !== null ? 3.4 : 0.48}
-        distance={2.42}
+        intensity={(casting !== null ? 3.4 : 0.48) * units * units}
+        distance={2.42 * units}
       />
     </group>
   );
@@ -298,19 +314,32 @@ function Mage({ casting, still }) {
 
 // The 3D target and the buttons use the same Paths. Shape is an extra cue for
 // players who have trouble distinguishing the three colours.
+const Textures = React.createContext(null);
+function GlyphTextures({ children }) {
+  // A full board reuses three textures, including after an undo or level change.
+  const maps = useMemo(
+    () =>
+      new Map(
+        spells.map((spell) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = 256;
+          const c = canvas.getContext('2d');
+          c.scale(256 / 24, 256 / 24);
+          c.fillStyle = spell.color;
+          c.fill(new Path2D(spell.icon), 'evenodd');
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          return [spell, tex];
+        }),
+      ),
+    [],
+  );
+  React.useEffect(() => () => maps.forEach((map) => map.dispose()), [maps]);
+  return <Textures.Provider value={maps}>{children}</Textures.Provider>;
+}
+
 function Glyph({ spell }) {
-  const map = useMemo(() => {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 256;
-    const c = canvas.getContext('2d');
-    c.scale(256 / 24, 256 / 24);
-    c.fillStyle = spell.color;
-    c.fill(new Path2D(spell.icon), 'evenodd');
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
-  }, [spell]);
-  React.useEffect(() => () => map.dispose(), [map]);
+  const map = React.useContext(Textures).get(spell);
   return (
     <mesh position={[0, 0, 0.227]}>
       <planeGeometry args={[0.98, 0.98]} />
@@ -362,6 +391,100 @@ function Ward({ round, still }) {
   );
 }
 
+// A row's first rune stays at a fixed position throughout a seal.
+// Use this same point for the mesh face and the projectile destination.
+const spacing = 0.62;
+// A wider world gives three simultaneous bursts room without shrinking
+// the buttons or changing any effect definition. Convert shot points once.
+export const puzzleScale = 1.8;
+export function stacked({ width, height }) {
+  return width < height * 0.705;
+}
+const lift = [0.98, -1.08, 0];
+export function castFrom(vertical) {
+  return vertical ? wand.map((n, i) => n + lift[i]) : wand;
+}
+export function rowTarget(index, level, vertical) {
+  const rows = seals[level];
+  const width = Math.max(...rows.map((row) => row.length));
+  const x = vertical ? 0.26 - 0.5 * (width - 1) * spacing : Math.min(1.65, 3.73 - (width - 1) * spacing);
+  return [x, (vertical ? 3.03 : 1.35) + ((rows.length - 1) * 0.5 - index) * 0.95, 0.18];
+}
+
+function Tablet({ spell, front, lit }) {
+  const rim = lit ? '#fffada' : front ? '#ffda8b' : '#a48a73';
+  return (
+    <group scale={front ? 0.435 : 0.303}>
+      <Cone radii={[0.98, 1.02, 0.37, 8]} rotation={[Math.PI / 2, Math.PI / 8, 0]} color="#19213c" />
+      <Torus
+        position={[0, 0, 0.146]}
+        radius={0.953}
+        sides={8}
+        rotation={[0, 0, Math.PI / 8]}
+        color={rim}
+        width={front ? 0.073 : 0.042}
+      />
+      {front && (
+        <>
+          <Torus position={[0, 0, 0.174]} radius={0.777} sides={8} color={spell.color} width={0.022} />
+          <Gem position={[-1.22, 0, 0]} scale={[0.18, 0.11, 0.13]} color={rim} lit />
+        </>
+      )}
+      <group scale={front ? 1.154 : 1.41}>
+        <Glyph spell={spell} />
+      </group>
+    </group>
+  );
+}
+
+function SlidingRunes({ count, still, children }) {
+  const track = useRef();
+  const previous = useRef(count);
+  useLayoutEffect(() => {
+    track.current.position.x = !still && count === previous.current - 1 ? spacing : 0;
+    previous.current = count;
+  }, [count, still]);
+  useFrame((_, dt) => {
+    const p = track.current.position;
+    if (p.x > 0) p.x = p.x < 0.001 ? 0 : p.x * Math.exp(-20 * dt);
+  });
+  return <group ref={track}>{children}</group>;
+}
+
+function RuneRows({ round, vertical, still }) {
+  return round.rows.map((row, i) => {
+    const [x, y, z] = rowTarget(i, round.level, vertical);
+    const runes = readRow(row);
+    const length = seals[round.level][i].length;
+    return (
+      <group key={i} position={[x, y, z - 0.126]} rotation={[-0.22, 0, 0]}>
+        <Cone
+          radii={[0.048, 0.048, spacing * (length - 1), 8]}
+          position={[((length - 1) * spacing) / 2, 0, -0.12]}
+          rotation={[0, 0, Math.PI / 2]}
+          color="#af693b"
+        />
+        {Array.from({ length }, (_, j) => (
+          <Gem
+            key={j}
+            position={[j ? spacing * j + 0.138 : 0, 0, -0.104]}
+            scale={j ? [0.13, 0.14, 0.08] : [0.23, 0.324, 0.15]}
+            color={runes.length ? '#926450' : '#ffdc84'}
+            lit={!runes.length}
+          />
+        ))}
+        <SlidingRunes key={round.level} count={row.length} still={still}>
+          {runes.map((spell, j) => (
+            <group key={j} position={[j ? spacing * j + 0.138 : 0, 0, 0]}>
+              <Tablet spell={spell} front={j === 0} lit={j === 0 && spells[round.casting] === spell} />
+            </group>
+          ))}
+        </SlidingRunes>
+      </group>
+    );
+  });
+}
+
 function Cliffs() {
   return [-1, 1].flatMap((s) =>
     Array.from({ length: 8 }, (_, i) => {
@@ -382,23 +505,43 @@ function Cliffs() {
 export function Stage({ round, still, children }) {
   const { width, height } = useThree((s) => s.size);
   const camera = useThree((s) => s.camera);
+  const puzzle = Boolean(round.rows);
+  const units = puzzle ? puzzleScale : 1;
+  const vertical = puzzle && stacked({ width, height });
   useLayoutEffect(() => {
-    camera.position.set(0, 3.76, 12);
-    camera.zoom = Math.min(width / 8.59, height / 6.44);
-    camera.lookAt(0, 1.03, 0);
+    const y = vertical ? 1.47 : 1.03;
+    const short = height < 412 && width <= 555;
+    camera.position.set(0, (y + 2.73) * units, 12 * units);
+    camera.zoom = vertical
+      ? Math.min(width / 6.46, height / 13.6)
+      : puzzle
+        ? Math.min(width / 8.96, height / (short ? 8.46 : 7.2))
+        : Math.min(width / 8.59, height / 6.44);
+    camera.zoom /= units;
+    camera.lookAt(0, y * units, 0);
     camera.updateProjectionMatrix();
-  }, [width, height, camera]);
+  }, [width, height, camera, puzzle, vertical, units]);
   return (
     <>
-      <Sky />
+      <Sky twilight={round.rows ? round.level / (seals.length - 1) : 0} />
       <hemisphereLight args={['#d5ecff', '#967196', 1.6]} />
       <directionalLight position={[-1, 4, -5]} color="#ffd0a1" intensity={3.83} />
       <directionalLight position={[4, 3, 4]} color="#ffdda7" intensity={1.75} />
-      <Cliffs />
-      <Platform x={-2.58} />
-      <Platform x={2.37} />
-      <Mage casting={round.casting} still={still} />
-      <Ward round={round} still={still} />
+      <group scale={units}>
+        <Cliffs />
+        <group position={vertical ? lift : [0, 0, 0]}>
+          <Platform x={-2.58} />
+          <Mage casting={round.casting} still={still} units={units} />
+        </group>
+        {!vertical && <Platform x={2.37} />}
+        <GlyphTextures>
+          {round.rows ? (
+            <RuneRows round={round} vertical={vertical} still={still} />
+          ) : (
+            <Ward round={round} still={still} />
+          )}
+        </GlyphTextures>
+      </group>
       {children}
     </>
   );
