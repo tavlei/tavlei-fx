@@ -137,8 +137,8 @@ namespace Tavlei.Fx
         /// <summary>Compound: restart the proc phase and its emitters at the next step. Otherwise a no-op.</summary>
         public void Proc() => play.Proc();
 
-        /// <summary>Live positions (Unity world). Homing reads them every step; straight / arc / none read them now and
-        /// keep them. A read that throws (destroyed target) keeps the last known position.</summary>
+        /// <summary>Set the two positions in Unity world coordinates. Only a homing destination
+        /// is read again. A destroyed target keeps its last known position.</summary>
         public FxHandle SetTargets(Func<Vector3> from, Func<Vector3> to)
         {
             targets = new Targets(fx, () => from().D(), () => to().D());
@@ -251,7 +251,7 @@ namespace Tavlei.Fx
                 if (em.Sub) continue; // rides on its parent
                 var t = systems[i].transform;
                 t.localPosition = Anchor(em.Anchor, at);
-                if (!em.Aim && em.Rotation3dOverPhase == null) continue;
+                if (!em.Aim && em.Rotation3dOverPhase == null && em.OffsetOverPhase == null) continue;
                 if (em.Aim && aim == null)
                 {
                     // Core yaw is in FXIR (three.js) axes; Unity flips z, which negates a Y rotation.
@@ -259,6 +259,9 @@ namespace Tavlei.Fx
                     aim = Quaternion.Euler(0f, -(float)(a * Mathf.Rad2Deg), 0f);
                 }
                 var rotation = em.Aim ? aim.Value : Quaternion.identity;
+                // The pivot follows the heading, independently of the mesh's own spin.
+                if (em.OffsetOverPhase != null)
+                    t.localPosition += rotation * Coords.ToUnity(play.EmitterOffset(i)).V();
                 if (em.Rotation3dOverPhase != null)
                 {
                     var v = play.MeshRotation(i);

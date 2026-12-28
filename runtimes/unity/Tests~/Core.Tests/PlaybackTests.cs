@@ -182,6 +182,27 @@ namespace Tavlei.Fx.Core.Tests
         }
 
         [Fact]
+        public void HomingRetainsLaunchPositionWhenBothActorsMove()
+        {
+            var fx = Orb();
+            fx.Motion.Kind = "homing";
+            var launch = (-2d, 1d, 0d);
+            var target = (2d, 1d, 0d);
+            var reads = 0;
+            var actors = new Targets(fx, () => { reads++; return launch; }, () => target);
+            launch = (12, 4, -8);
+            target = (4, 1, 2);
+            var at = actors.Read();
+            Assert.Equal((-2d, 1d, 0d), at.from);
+            Assert.Equal(target, at.to);
+            var travel = fx.Phases.Find(p => p.Name == "travel");
+            var mid = Motion.AnchorPosition(fx, "projectile", at.from, at.to, (travel.Start + travel.End) / 2);
+            Assert.Equal(1, mid.x, 7);
+            Assert.Equal(1, mid.z, 7);
+            Assert.Equal(1, reads);
+        }
+
+        [Fact]
         public void LostTargetKeepsItsLastKnownPosition()
         {
             var fx = Orb();

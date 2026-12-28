@@ -15,15 +15,15 @@ namespace Tavlei.Fx.Core
     }
 
     /// <summary>
-    /// Where an effect plays from and to. Homing reads both positions live every step; straight / arc / none freeze them
-    /// when the targets are set. A position whose read throws (the target was destroyed) keeps its last known value
+    /// Snapshot the launch point for a travelling shot. Only homing reads its destination
+    /// on each step. A position whose read throws (the target was destroyed) keeps its last known value
     /// and is never read again.
     /// </summary>
     public sealed class Targets
     {
-        private readonly bool live;
-        private readonly Func<(double, double, double)> fromRead, toRead;
-        private (double, double, double) from, to;
+        private readonly Func<(double, double, double)> toRead;
+        private readonly (double, double, double) from;
+        private (double, double, double) to;
         private bool fromLost, toLost;
 
         public bool FromLost => fromLost;
@@ -31,11 +31,9 @@ namespace Tavlei.Fx.Core
 
         public Targets(FxirEffect fx, Func<(double, double, double)> from, Func<(double, double, double)> to)
         {
-            live = fx.Motion != null && fx.Motion.Kind == "homing";
-            fromRead = from;
-            toRead = to;
-            this.from = Try(fromRead, default, ref fromLost);
-            this.to = Try(toRead, default, ref toLost);
+            toRead = fx.Motion?.Kind == "homing" ? to : null;
+            this.from = Try(from, default, ref fromLost);
+            this.to = Try(to, default, ref toLost);
         }
 
         private static (double, double, double) Try(Func<(double, double, double)> read, (double, double, double) last, ref bool lost)
@@ -47,11 +45,7 @@ namespace Tavlei.Fx.Core
 
         public ((double x, double y, double z) from, (double x, double y, double z) to) Read()
         {
-            if (live)
-            {
-                from = Try(fromRead, from, ref fromLost);
-                to = Try(toRead, to, ref toLost);
-            }
+            if (toRead != null) to = Try(toRead, to, ref toLost);
             return (from, to);
         }
     }
