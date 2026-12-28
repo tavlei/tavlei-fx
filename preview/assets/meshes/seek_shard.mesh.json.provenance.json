@@ -1,0 +1,12 @@
+{
+  "asset": "seek_shard.mesh.json",
+  "kind": "Detached dagger-shaped flake with a beveled tip",
+  "triangles": 48,
+  "generator": {
+    "script": "tools/meshes/seekers.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}
