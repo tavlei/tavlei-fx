@@ -899,8 +899,17 @@ values:
     lifecycle: one_shot
     phases: [impact, linger, dissipation]
     anatomy: [dissolve, sparks, smoke, debris, linger]
-    variants: [dissolve_out, burn_away, ash, soul, shatter, crumble, melt, electrocute, pop, disintegrate, splat]
+    variants: [dissolve_out, burn_away, ash, soul, shatter, crumble, melt, electrocute, pop, disintegrate, splat, apple_fall, spruce_fall, birch_fall, cherry_fall]
+    variant_specs:
+      apple_fall: [toon, nature, basic]
+      spruce_fall: [toon, ice, basic]
+      birch_fall: [toon, nature, basic]
+      cherry_fall: [toon, nature, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      apple_fall: "An apple tree tips from a fresh cut. Three red apples tumble from the crown and roll past the stump."
+      spruce_fall: "A cut spruce drops in a single sweep. Snow slips off its lower boughs and kicks up against the ground."
+      birch_fall: "An autumn birch bends at the cut. Golden leaves scatter from white branches and rock on the air."
+      cherry_fall: "A flowering cherry tips onto its long branch. Pink petals lift in the wake of the impact and spiral down."
       crumble: "the body cracks and falls into a heap of dust that blows away"
       melt: "the body sags and melts into a steaming puddle that shrinks"
       electrocute: "arcs crawl over the body, a final flash and rising smoke"

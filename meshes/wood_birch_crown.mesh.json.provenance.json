@@ -1,0 +1,12 @@
+{
+  "asset": "wood_birch_crown.mesh.json",
+  "kind": "Silver birch with tapered paper bark, dark scars and hanging autumn tassels",
+  "triangles": 2352,
+  "generator": {
+    "script": "tools/meshes/woodcut.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

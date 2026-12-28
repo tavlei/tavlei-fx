@@ -7,6 +7,21 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const timberCases: [string, string[]][] = [
+  ['death/apple_fall', ['Cut down the apple tree in the orchard', 'срубить яблоню', '砍苹果树', 'リンゴの木を切る']],
+  ['death/spruce_fall', ['Snow on a falling spruce', 'срубить ёлку', '砍云杉', 'トウヒの伐採']],
+  ['death/birch_fall', ['Make a birch fall', 'срубить берёзу', '砍白桦', '白樺を切る']],
+  ['death/cherry_fall', ['chop a blooming cherry tree', 'падает цветущая вишня', '砍樱花树', '桜の木を切る']],
+];
+
+describe('felling a tree', () => {
+  for (const [id, phrases] of timberCases) {
+    it.each(phrases)('%s selects ' + id, (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]?.id).toBe(id);
+    });
+  }
+});
+
 const trailCases: [string, string, string[]][] = [
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',

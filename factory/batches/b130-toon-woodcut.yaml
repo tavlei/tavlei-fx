@@ -1,0 +1,131 @@
+v: 1
+batch: b130-toon-woodcut
+branch: fx/b130-toon-woodcut
+created: 2026-12-28T22:25:28.759Z
+jobs:
+  - cells:
+      - death/spruce_fall:ice:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 3.89% on light vs 5.75% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: death/spruce_fall
+      style: toon
+    renderedHash: bb76a9ad77905604d45293f685e5fa62fd2d355dd8fa1c77323e745e184ea11c
+    rounds: 0
+    state: critic
+  - cells:
+      - death/apple_fall:nature:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_01.png: coverage 5.26% on light vs 5.28% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: death/apple_fall
+      style: toon
+    renderedHash: a12b2eea21dbb7ab7bf5ba1af068afeff76e1447df296ef68b02993e0da69688
+    rounds: 0
+    state: critic
+  - cells:
+      - death/birch_fall:nature:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_01.png: coverage 5.48% on light vs 5.50% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: death/birch_fall
+      style: toon
+    renderedHash: 92bbbbbf963f13b9967b1649e4082da6571c4b5ea2925ed8d35a67e68afea3f6
+    rounds: 0
+    state: critic
+  - cells:
+      - death/cherry_fall:nature:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_01.png: coverage 5.92% on light vs 6.56% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: death/cherry_fall
+      style: toon
+    renderedHash: 5ffbf1fd3a14c301cf3c597610f0b6dd08f38318479387b33c28e668b677968d
+    rounds: 0
+    state: critic
+localFilter: off
+style: toon
