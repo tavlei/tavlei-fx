@@ -6,7 +6,8 @@ import definitions from './effects.json';
 import { Stage, castFrom, center, rowTarget, stacked, puzzleScale } from './Stage.jsx';
 import { spells, blocked, finish, targets, aim, land, startRound, spellExample } from './spells.mjs';
 import { seals, startSeal, matchingRows, aimSeal, landSeal, cleared, volley } from './puzzles.mjs';
-import { readScores, recordSeal, SealScore, SealStatus } from './Seals.jsx';
+import { readScores, recordSeal, SealScore, SealStatus, SpellLine } from './Seals.jsx';
+import { languages, pickLanguage, labels, message } from './languages.mjs';
 import './game.css';
 
 const project = 'https://github.com/tavlei/tavlei-fx';
@@ -109,7 +110,8 @@ function Icon({ spell }) {
 // in their own tab so the README remains usable without losing the round.
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 
-function SpellGuide({ dialog, initial, puzzle }) {
+function SpellGuide({ dialog, initial, puzzle, language }) {
+  const t = labels[language];
   const [index, setIndex] = useState(initial);
   const [many, setMany] = useState(puzzle);
   const [engine, setEngine] = useState('three');
@@ -117,7 +119,7 @@ function SpellGuide({ dialog, initial, puzzle }) {
   const [manual, setManual] = useState('');
   const fallback = useRef(null);
   const nonce = useRef(0);
-  const example = spellExample(index, engine, many);
+  const example = spellExample(index, engine, many, language);
   const clear = () => {
     nonce.current++;
     setNotice('');
@@ -137,29 +139,20 @@ function SpellGuide({ dialog, initial, puzzle }) {
     } catch {
       if (nonce.current !== token) return;
       setManual(value);
-      setNotice('Select and copy the text below.');
+      setNotice(t.manual);
     }
   };
   const chosen = spells[index];
   return (
     <dialog ref={dialog} aria-labelledby="example-heading" onClose={clear} className="guide">
       <div className="line">
-        <h2 id="example-heading">Use a spell in your game</h2>
-        <button
-          type="button"
-          aria-label="Close spell guide"
-          className="close"
-          onClick={() => dialog.current.close()}
-        >
+        <h2 id="example-heading">{t.heading}</h2>
+        <button type="button" aria-label={t.close} className="close" onClick={() => dialog.current.close()}>
           ×
         </button>
       </div>
-      <p>
-        {many
-          ? 'Send a shot to each target. Play the impacts as they arrive, then finish the volley once.'
-          : 'Let the projectile report where it arrived. Start the impact there, even when the target moved during flight.'}
-      </p>
-      <div role="group" aria-label="Spell" className="choices">
+      <p>{many ? t.volley : t.single}</p>
+      <div role="group" aria-label={t.spell} className="choices">
         {spells.map((s, i) => (
           <button
             key={s.name}
@@ -171,7 +164,7 @@ function SpellGuide({ dialog, initial, puzzle }) {
             }}
           >
             <Icon spell={s} />
-            {s.name}
+            {t.spellNames[i]}
           </button>
         ))}
       </div>
@@ -184,7 +177,7 @@ function SpellGuide({ dialog, initial, puzzle }) {
           {chosen.impact}
         </a>
       </div>
-      <div role="group" aria-label="Engine" className="engines">
+      <div role="group" aria-label={t.engine} className="engines">
         {['three', 'unity'].map((k) => (
           <button
             key={k}
@@ -207,29 +200,31 @@ function SpellGuide({ dialog, initial, puzzle }) {
             setMany(e.target.checked);
           }}
         />
-        Hit multiple targets
+        {t.multi}
       </label>
       <pre>
         <code>{example.source}</code>
       </pre>
-      <p>{example.setup} The visual hit callback does not apply damage.</p>
+      <p>
+        {example.setup} {t.damage}
+      </p>
       <div className="copy-row">
-        <button onClick={() => copy(example.source, 'Code copied')}>Copy code</button>
-        <button onClick={() => copy(example.instructions, 'Task copied')}>Copy task for agent</button>
+        <button onClick={() => copy(example.source, t.codeCopied)}>{t.copyCode}</button>
+        <button onClick={() => copy(example.instructions, t.taskCopied)}>{t.copyTask}</button>
       </div>
       <div aria-live="polite" className="notice">
         {notice}
       </div>
-      {manual && <textarea ref={fallback} readOnly value={manual} aria-label="Selected text" rows={5} />}
+      {manual && <textarea ref={fallback} readOnly value={manual} aria-label={t.selection} rows={5} />}
       <div className="line">
         <a {...external} href={project + (engine === 'three' ? '#threejs' : '#unity')}>
-          Install the runtime
+          {t.runtime}
         </a>
         <a {...external} href={download}>
-          React starter ZIP
+          {t.starter}
         </a>
         <a {...external} href={project}>
-          Tavlei FX on GitHub ↗
+          {t.github} ↗
         </a>
       </div>
     </dialog>
@@ -241,7 +236,56 @@ function initialRound() {
   return Number.isInteger(level) && seals[level] ? startSeal(level) : startRound();
 }
 
+function Language({ language, choose }) {
+  return (
+    <label className="language" title={labels[language].language}>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+        <path d="M3 12h18" />
+      </svg>
+      <span aria-hidden="true">{language.toUpperCase()}</span>
+      <select
+        aria-label={labels[language].language}
+        value={language}
+        onChange={(event) => choose(event.target.value)}
+      >
+        {Object.entries(languages).map(([code, name]) => (
+          <option value={code} key={code} lang={code}>
+            {name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 function App() {
+  const [language, setLanguage] = useState(() =>
+    pickLanguage(new URLSearchParams(window.location.search).get('lang') || navigator.language),
+  );
+  const t = labels[language];
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+  function chooseLanguage(next) {
+    setLanguage(next);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', next);
+      window.history.replaceState(null, '', url);
+    } catch {
+      // A sandboxed frame may deny URL changes. Continue with the current board.
+    }
+  }
   const [round, setRound] = useState(initialRound);
   const [scores, setScores] = useState(readScores);
   const scoresRef = useRef(scores);
@@ -300,6 +344,7 @@ function App() {
     const keydown = (e) => {
       if (
         document.querySelector('dialog[open]') ||
+        e.target instanceof HTMLSelectElement ||
         e.defaultPrevented ||
         e.metaKey ||
         e.altKey ||
@@ -339,12 +384,15 @@ function App() {
   return (
     <main className={puzzle ? 'puzzles' : ''}>
       <header>
-        <a {...external} className="mark" href={project} aria-label="Tavlei FX on GitHub">
-          <svg viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M20 1L26 14L20 36L14 14ZM2 10L11 14L16 32L3 19ZM38 10L37 19L24 32L29 14Z" />
-          </svg>
-          Tavlei FX
-        </a>
+        <div className="identity">
+          <a {...external} className="mark" href={project} aria-label={t.github}>
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 1L26 14L20 36L14 14ZM2 10L11 14L16 32L3 19ZM38 10L37 19L24 32L29 14Z" />
+            </svg>
+            <span>Tavlei FX</span>
+          </a>
+          <Language language={language} choose={chooseLanguage} />
+        </div>
         <nav>
           {ready && !failed && (
             <button
@@ -353,27 +401,22 @@ function App() {
               disabled={round.casting !== null}
               onClick={() => select(puzzle ? null : Math.max(0, unsolved))}
             >
-              {puzzle ? 'Sprint' : '12 puzzles'}
+              {puzzle ? t.sprint : t.puzzles}
             </button>
           )}
           <a {...external} href={project} className="source">
             <span aria-hidden="true">☆</span> GitHub
           </a>
           {showGuide && (
-            <button
-              type="button"
-              aria-label="View spell code"
-              className="get short-guide"
-              onClick={openGuide}
-            >
-              Spell code
+            <button type="button" aria-label={t.view} className="get short-guide" onClick={openGuide}>
+              {t.short}
             </button>
           )}
           <a {...external} href={download} className="get">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2V16M6 10L12 16L18 10M3 16V21H21V16" />
             </svg>{' '}
-            Get the code
+            {t.code}
           </a>
         </nav>
       </header>
@@ -408,16 +451,17 @@ function App() {
           select={select}
           guide={openGuide}
           showHint={showHint}
+          language={language}
         />
       ) : (
         <section className="score">
-          <h1>{over ? 'Seal broken' : 'Rune Break'}</h1>
+          <h1>{over ? t.end : 'Rune Break'}</h1>
           {!failed && (
             <>
               <div
                 className="track"
                 role="progressbar"
-                aria-label="Runes broken"
+                aria-label={t.progress}
                 aria-valuemin="0"
                 aria-valuemax={targets}
                 aria-valuenow={round.hits}
@@ -426,49 +470,50 @@ function App() {
                   <i key={i} className={i < round.hits ? 'hit' : ''} />
                 ))}
               </div>
-              {best !== null && <small>Best {best.toFixed(2)} s</small>}
+              {best !== null && (
+                <small>
+                  {t.best} {best.toFixed(2)} {t.sec}
+                </small>
+              )}
             </>
           )}
         </section>
       )}
       {failed ? (
         <section className="unavailable" role="alert">
-          <h2>The game needs WebGL 2</h2>
-          <p>Enable graphics acceleration and reload. If a texture failed to load, check your connection.</p>
+          <h2>{t.need}</h2>
+          <p>{t.reload}</p>
           <a {...external} href={project + '/tree/main/examples/fiber'}>
-            Read the React Three Fiber example
+            {t.read}
           </a>
         </section>
       ) : (
-        <section className="controls" aria-label="Spell controls">
+        <section className="controls" aria-label={t.controls}>
           <p role="status" aria-live="polite">
             {!ready ? (
-              'Lighting the forge…'
+              t.loading
             ) : puzzle ? (
-              <SealStatus round={round} scores={scores} hint={hint} />
+              <SealStatus round={round} scores={scores} hint={hint} language={language} />
             ) : over ? (
-              'Nine runes in ' + round.seconds.toFixed(2) + ' s · ' + round.misses + ' blocked'
+              message(t.time, { time: round.seconds.toFixed(2), n: round.misses })
             ) : (
               <>
-                {round.last === 'blocked'
-                  ? 'Blocked. Try '
-                  : round.hits === 0
-                    ? 'Match the rune. Cast '
-                    : 'Cast '}
-                <strong style={{ color: target.color }}>{target.name}</strong>
-                <span className="sr">
-                  . {round.hits} of {targets} runes broken.
-                </span>
+                <SpellLine
+                  template={round.last === 'blocked' ? t.blocked : round.hits === 0 ? t.start : t.cast}
+                  spell={target}
+                  name={t.spellNames[round.ward]}
+                />
+                <span className="sr"> {message(t.hits, { n: round.hits, total: targets })}</span>
               </>
             )}
           </p>
           {over ? (
             <div className="won">
               <button className="again" ref={replay} onClick={() => select(puzzle ? nextSeal : null)}>
-                {puzzle ? (nextSeal === 0 ? 'First seal' : 'Next seal') : 'Play again'}
+                {puzzle ? (nextSeal === 0 ? t.one : t.next) : t.again}
               </button>
               <button type="button" className="again learn" onClick={openGuide}>
-                Use these spells
+                {t.use}
               </button>
             </div>
           ) : (
@@ -486,7 +531,7 @@ function App() {
                     disabled={!hits}
                     type="button"
                     className={round.casting === i ? 'casting' : ''}
-                    aria-label={'Cast ' + spell.name}
+                    aria-label={message(t.castButton, { spell: t.spellNames[i] })}
                     aria-keyshortcuts={String(i + 1)}
                     aria-disabled={!ready || !hits || round.casting !== null}
                     style={{ '--tone': spell.color }}
@@ -494,7 +539,7 @@ function App() {
                   >
                     <kbd>{i + 1}</kbd>
                     <Icon spell={spell} />
-                    <span>{spell.name}</span>
+                    <span>{t.spellNames[i]}</span>
                     {hits > 1 && (
                       <b className="multi" aria-hidden="true">
                         ×{hits}
@@ -510,16 +555,16 @@ function App() {
       <footer>
         {showGuide ? (
           <button type="button" onClick={openGuide}>
-            View spell code
+            {t.view}
           </button>
         ) : (
           <a {...external} href={project + '/tree/main/examples/fiber'}>
-            React Three Fiber example
+            {t.react}
           </a>
         )}
         <span>·</span>
         <a {...external} href="https://tavlei.github.io/tavlei-fx/">
-          All effects
+          {t.effects}
         </a>
       </footer>
       <SpellGuide
@@ -527,6 +572,7 @@ function App() {
         dialog={guide}
         initial={over ? round.ward : 0}
         puzzle={puzzle}
+        language={language}
       />
     </main>
   );

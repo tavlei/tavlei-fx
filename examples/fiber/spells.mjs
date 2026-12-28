@@ -1,3 +1,5 @@
+import { labels, message } from './languages.mjs';
+
 // Each shot plays once. The impact starts only when the projectile reaches the ward.
 export const spells = [
   {
@@ -58,7 +60,7 @@ export function land(round, now, random = Math.random) {
 }
 
 // Only named spells from this game can supply references for copied code.
-export function spellExample(index, engine, many = false) {
+export function spellExample(index, engine, many = false, language = 'en') {
   const spell = spells[index];
   if (!spell || !Number.isInteger(index) || !['three', 'unity'].includes(engine))
     throw Error('Unknown spell or engine');
@@ -95,27 +97,18 @@ for (const target of targets) {
       if (--remaining === 0) onAllHits()
     })
 }`;
-  const setup = many
-    ? (unity
-        ? 'Use Tavlei.Fx, a wand Transform and a nonempty Transform[] targets in Unity 6 URP.'
-        : 'Use your fx instance, the wand object and a nonempty targets array of scene objects. Update fx once per frame.') +
-      ' Supply onAllHits to finish the volley. Handle cancellation separately if a projectile can stop before impact.'
-    : unity
-      ? 'Import Tavlei.Fx. Use a Transform for wand and target. The browser shows the three.js version. Check the result in Unity 6 URP.'
-      : 'Use the existing fx instance with two scene objects for wand and target. Update fx once per frame in seconds.';
+  const t = labels[language] ?? labels.en;
+  const setup = many ? (unity ? t.csVolley : t.jsVolley) + ' ' + t.cancel : unity ? t.csShot : t.jsShot;
   const instructions = [
-    'Add the ' +
-      spell.name +
-      (many ? ' volley from Rune Break to my ' : ' shot from Rune Break to my ') +
-      (unity ? 'Unity 6 URP' : 'three.js') +
-      ' game.',
-    'Read https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx before integrating the effects.',
-    many
-      ? 'Launch one shot per target. Start one impact at each reported position. Signal completion once after all hits. Preserve the game’s own collision, health and damage rules.'
-      : 'Start the projectile on the cast event. Play the impact once at the hit position. Preserve the game’s own collision, health and damage rules.',
+    message(many ? t.taskVolley : t.taskShot, {
+      spell: t.spellNames[index],
+      engine: unity ? 'Unity 6 URP' : 'three.js',
+    }),
+    message(t.readSkill, { url: 'https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx' }),
+    many ? t.taskMany : t.taskOne,
     setup,
     source,
-    'Use the toon style for both effects. Verify the assets and cast twice, including once with a moving target.',
+    t.check,
   ].join('\n');
   const url = (ref) =>
     'https://tavlei.github.io/tavlei-fx/?' + new URLSearchParams({ fx: ref, style: 'toon', engine });

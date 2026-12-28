@@ -14,6 +14,12 @@ For a volley select **Hit multiple targets**. In [seal five](https://tavlei.gith
 
 Both examples use the hit position supplied by the projectile. Keep collision and damage in the game. Check a second cast with a moving target. The browser demo uses three.js. The Unity 6 URP examples need the [Unity preview runtime](https://github.com/tavlei/tavlei-fx#unity).
 
+## Play in your language
+
+Use the globe in the header to switch between [English](https://tavlei.github.io/tavlei-fx/fiber/?seal=1&lang=en), [日本語](https://tavlei.github.io/tavlei-fx/fiber/?seal=1&lang=ja), [简体中文](https://tavlei.github.io/tavlei-fx/fiber/?seal=1&lang=zh) and [Русский](https://tavlei.github.io/tavlei-fx/fiber/?seal=1&lang=ru). The current board and score stay in place. A shared puzzle link opens that seal from the beginning in the selected language.
+
+The interface follows the browser language by default. Set `?lang=en`, `?lang=ja`, `?lang=zh` or `?lang=ru` on an embedded game to choose the language. Spell identifiers and code stay the same across all four languages.
+
 ## Run the example
 
 Use Node.js 22.23 or newer and npm. In the downloaded starter, run these commands beside `tavlei-fx.tgz`.
@@ -34,6 +40,10 @@ npm run dev
 ```
 
 Run `npm test` to check the round logic. Use `npm run build` and `npm run preview` for a production build. The scene requires WebGL 2. There are no accounts, external assets or game services.
+
+## Screenshots and gameplay footage
+
+[Press kit](https://tavlei.github.io/tavlei-fx/fiber/press/) · [Japanese notes](https://tavlei.github.io/tavlei-fx/fiber/press/#ja)
 
 ## Reuse the effects
 
