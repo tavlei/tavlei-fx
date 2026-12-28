@@ -4,7 +4,7 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
-import { hasDiorama } from './diorama.mjs';
+import { hasModel, pairFor } from './landmarks.mjs';
 import { prepareDiorama, prepareDownload, saveDownload } from './download.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -73,7 +73,7 @@ let ready = false,
   draw = true;
 const label = (s) => s.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
 const modelSet = 'Models';
-const belongs = (row, set) => (set === modelSet ? hasDiorama(row) : row.collection === set);
+const belongs = (row, set) => (set === modelSet ? hasModel(row) : row.collection === set);
 let russian = new URL(location.href).searchParams.get('lang') === 'ru';
 const russianName = (row) => row.aliases?.find((name) => /[а-яё]/i.test(name));
 const title = (row) => {
@@ -180,7 +180,7 @@ function select(row, element) {
   instance = null;
   fx = null;
   active = row;
-  el('model').hidden = !hasDiorama(row);
+  el('model').hidden = !hasModel(row);
   el('model').disabled = false;
   for (const id of ['download', 'share', 'embed']) el(id).disabled = false;
   el('export-status').textContent = '';
@@ -276,7 +276,11 @@ function cycle(offset) {
   if (!visible.length) return;
   const current = visible.indexOf(active);
   const index =
-    current < 0 ? (offset < 0 ? visible.length - 1 : 0) : (current + offset + visible.length) % visible.length;
+    current < 0
+      ? offset < 0
+        ? visible.length - 1
+        : 0
+      : (current + offset + visible.length) % visible.length;
   select(visible[index]);
   if (!mobile.matches) names.get(active.slug).scrollIntoView({ block: 'nearest' });
 }
@@ -340,9 +344,9 @@ function buildCards() {
     el('cards').append(card);
   }
   const requested = new URL(location.href).searchParams.get('set')?.toLowerCase();
-  const models = list.filter(hasDiorama).length;
+  const models = list.filter(hasModel).length;
   if (models) {
-    el('collection').add(new Option('GLB models (' + models + ')', modelSet));
+    el('collection').add(new Option('Studies with GLB (' + models + ')', modelSet));
     if (requested === modelSet.toLowerCase()) el('collection').value = modelSet;
   }
   for (const set of [...groups].sort()) {
@@ -355,7 +359,7 @@ function buildCards() {
 
 el('model').onclick = async () => {
   const button = el('model');
-  if (!active || !hasDiorama(active) || button.disabled) return;
+  if (!active || !hasModel(active) || button.disabled) return;
   const signal = request.signal;
   const status = el('export-status');
   button.disabled = true;
@@ -364,10 +368,12 @@ el('model').onclick = async () => {
     const payload = await prepareDiorama(active, signal);
     if (signal.aborted) return;
     saveDownload(payload);
-    status.textContent =
-      'The GLB includes both meshes, textures and one looping animation. Use Download ZIP for particles.';
+    status.textContent = pairFor(active)
+      ? 'GLB includes Build, Idle and Break. Use Download ZIP for particles.'
+      : 'The GLB includes both meshes, textures and one looping animation. Use Download ZIP for particles.';
   } catch {
-    if (!signal.aborted) status.textContent = 'Could not build the GLB. Check the gallery files and try again.';
+    if (!signal.aborted)
+      status.textContent = 'Could not build the GLB. Check the gallery files and try again.';
   } finally {
     if (!signal.aborted) button.disabled = false;
   }

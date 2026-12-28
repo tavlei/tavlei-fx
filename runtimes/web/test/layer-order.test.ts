@@ -1,15 +1,23 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
-import type * as THREE from 'three';
+import { describe, expect, it, vi } from 'vitest';
+import * as THREE from 'three';
+import { preloadMeshes } from '../src/modules/mesh';
 import { drawSequence, type Emitter, type Fxir } from '@tavlei-fx/spec';
 import { playFx } from '../src/effect';
 import effect from '../../../spec/test-vectors/semantics-effect.json';
 import vector from '../../../spec/test-vectors/layer-order.json';
 
 type Case = (typeof vector.cases)[number];
-type Batch = THREE.Object3D & { systems: Set<unknown> };
+type Batch = THREE.Object3D & { systems: Set<unknown>; material: THREE.Material };
+
+// WebGLRenderer partitions by the actual batch material before sorting each
+// pass. A low-order transparent ring still draws after a high-order solid.
+function byPass(a: Batch, b: Batch): number {
+  return Number(a.material.transparent) - Number(b.material.transparent) ||
+    a.renderOrder - b.renderOrder || a.id - b.id;
+}
 
 /** The vector case as an effect: the semantics effect's emitter once per layer, with its texture, blend, mode and order. */
 function effectOf(c: Case): Fxir {
@@ -30,7 +38,7 @@ function effectOf(c: Case): Fxir {
 }
 
 /**
- * Emitter ids in the order WebGLRenderer draws the play's transparent batches: by `renderOrder`, then (one camera
+ * Emitter ids in render order within a pass. Sort by `renderOrder`, then (one camera
  * distance: all batches sit at the play's root) by object id, i.e. creation order (three.js `reversePainterSortStable`).
  * Systems inside one batch draw together, in the order they joined it.
  */
@@ -42,7 +50,7 @@ function webSequence(c: Case): string[] {
   inst.object.traverse((o) => {
     if ((o as Batch).systems instanceof Set) batches.push(o as Batch);
   });
-  batches.sort((a, b) => a.renderOrder - b.renderOrder || a.id - b.id);
+  batches.sort(byPass);
   // the play's systems, in emitter order (Instance keeps them privately)
   const systems = (inst as unknown as { systems: unknown[] }).systems;
   return batches.flatMap((b) => [...b.systems].map((s) => fx.emitters[systems.indexOf(s)]?.id ?? '?'));
@@ -61,8 +69,18 @@ describe('layer order of the library effects', () => {
   const root = fileURLToPath(new URL('../../../effects', import.meta.url));
   const files = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.fx.json')).sort();
   for (const f of files)
-    it(f.split('\\').join('/'), () => {
+    it(f.split('\\').join('/'), async () => {
       const fx = JSON.parse(readFileSync(join(root, f), 'utf8')) as Fxir;
+      if (fx.emitters.some(e => e.render.mesh && 'file' in e.render.mesh)) {
+        // Use the checked-in geometry even when the Node runner has no web server.
+        const resolve = vi.spyOn(THREE.DefaultLoadingManager, 'resolveURL').mockImplementation((url) => {
+          const file = new URL(url).pathname.split('/meshes/').at(-1)!;
+          if (!/^([\w-]+\/)*[\w-]+\.mesh\.json$/.test(file)) throw Error('Unexpected mesh ' + file);
+          return 'data:application/json;base64,' + readFileSync(join(root, '..', 'meshes', file)).toString('base64');
+        });
+        try { await preloadMeshes(fx); }
+        finally { resolve.mockRestore(); }
+      }
       const inst = playFx(fx, { from: [-1, 1, 0], to: [1, 1, 0] });
       const systems = (inst as unknown as { systems: unknown[] }).systems;
       const batches: Batch[] = [];
@@ -75,13 +93,14 @@ describe('layer order of the library effects', () => {
         });
         seen = new Set(batches.flatMap((b) => [...b.systems]));
       }
-      batches.sort((a, b) => a.renderOrder - b.renderOrder || a.id - b.id);
+      batches.sort(byPass);
       const refracts = new Set(fx.emitters.filter((e) => {
         const m = e.render.material ? fx.materials?.[e.render.material] : undefined;
         return m?.nodes.some((n) => n.node === 'refraction') ?? false;
       }).map((e) => e.id));
       const web = batches.flatMap((b) => [...b.systems].map((s) => fx.emitters[systems.indexOf(s)]?.id ?? '?')).filter((id) => !refracts.has(id));
       const want = drawSequence(fx.emitters).filter((id) => web.includes(id));
+      inst.dispose();
       expect(web).toEqual(want);
     });
 });

@@ -1,6 +1,7 @@
 // Run the actual archive in a browser that cannot reach any servers. Also
 // extract a textured effect as a nested project, preserving its chosen palette.
 import { hasDiorama } from '../examples/previews/diorama.mjs';
+import { hasModel, pairFor } from '../examples/previews/landmarks.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { unzipSync, strFromU8 } from 'three/addons/libs/fflate.module.js';
@@ -79,7 +80,8 @@ try {
   if (rows.length >= 4) {
     await p.evaluate(
       (keys) => {
-        for (const slug of keys) document.querySelector('button:has(img[src="thumbs/' + slug + '.png"])').click();
+        for (const slug of keys)
+          document.querySelector('button:has(img[src="thumbs/' + slug + '.png"])').click();
       },
       [rows[1].slug, rows[2].slug, rows[1].slug, rows[3].slug],
     );
@@ -97,11 +99,30 @@ try {
     assert.equal(doc.asset.extras.effect, diorama.slug);
     assert.equal(doc.animations[0].channels.length, 2);
     assert.ok(!(await status()).kitReady);
-    const other = rows.find((row) => !hasDiorama(row));
+    const other = rows.find((row) => !hasModel(row));
     if (other) {
       await focus(other);
       assert.ok(await p.locator('#model').isHidden());
     }
+  }
+  const models = new Map();
+  for (const row of rows.filter(pairFor)) {
+    const pair = pairFor(row);
+    await focus(row);
+    const [download] = await Promise.all([p.waitForEvent('download'), p.click('#model')]);
+    const file = readFileSync(await download.path());
+    assert.equal(file.toString('ascii', 0, 4), 'glTF');
+    assert.equal(file.readUInt32LE(8), file.length);
+    const doc = JSON.parse(file.toString('utf8', 20, 20 + file.readUInt32LE(12)));
+    assert.deepEqual(doc.asset.extras.effects, [pair.build, pair.break]);
+    assert.deepEqual(
+      doc.animations.map((clip) => clip.name),
+      ['Build', 'Idle', 'Break'],
+    );
+    assert.ok(doc.animations.every((clip) => clip.channels.length === doc.nodes.length * 3));
+    assert.ok(file.equals(entries[prefix + 'Models/' + pair.name + '.glb']));
+    if (models.has(pair.name)) assert.ok(file.equals(models.get(pair.name)));
+    else models.set(pair.name, file);
   }
   if (process.argv.includes('--all')) {
     for (const [index, row] of rows.entries()) {

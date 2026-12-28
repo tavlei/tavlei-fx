@@ -13,7 +13,11 @@ import { fxHash, variantPath } from '../tools/factory/src/repo';
 import type { Fxir } from '../spec/src/fxir';
 
 const yaml = createRequire(resolve('tools/factory/package.json'))('yaml');
-const root = 'out/preview';
+const args = process.argv.slice(2);
+const extend = args[0] === '--extend' ? args.splice(0, 2)[1] : undefined;
+// An incremental build emits a patch alongside the complete small gallery.
+// Do not rewrite the old gallery, its thumbnails or its authored source links.
+const root = extend ? 'out/preview-patch' : 'out/preview';
 const rig = JSON.parse(readFileSync('spec/render-rig.json', 'utf8'));
 // In these shots the widest silhouette is water after the prop has left.
 // Select an existing checked frame while the moving object is still visible.
@@ -34,7 +38,6 @@ function travelFrame(fx: Fxir): string | undefined {
   return 'frame_' + String(index).padStart(2, '0') + '.png';
 }
 
-const args = process.argv.slice(2);
 if (!args.length || args.length % 3)
   throw Error('Supply triples of collection name, PR number and path to the batch YAML.');
 const entries = [];
@@ -103,6 +106,19 @@ function revision(repo: string) {
   return revisions.get(repo)!;
 }
 
+const prior = extend ? JSON.parse(read(join(extend, 'index.json'))) : [];
+if (!Array.isArray(prior)) throw Error('Expected a preview index');
+for (const item of prior) {
+  if (
+    !item ||
+    typeof item.slug !== 'string' ||
+    !/^[a-z0-9_]+\/[a-z0-9_]+\/[a-z0-9_]+$/.test(item.slug) ||
+    seen.has(item.slug)
+  )
+    throw Error('Invalid or duplicate prior preview');
+  seen.add(item.slug);
+}
+
 for (let i = 0; i < args.length; i += 3) {
   const [collection, pr, manifest] = args.slice(i, i + 3);
   if (!/^[\w -]{1,32}$/.test(collection) || !/^\d+$/.test(pr))
@@ -139,7 +155,11 @@ for (let i = 0; i < args.length; i += 3) {
     )
       throw Error('Missing or stale render for ' + slug);
 
+    // A paired destruction study starts with the complete structure.
+    const landmark = fx.emitters.some((e) => e.id.startsWith('part_') && e.render.blend === 'opaque');
     const frame =
+      (landmark && key.id.startsWith('explosion/') ? 'frame_01.png' : undefined) ??
+      (landmark && key.id.startsWith('spawn/') ? 'frame_10.png' : undefined) ??
       actionFrames.get(slug) ??
       travelFrame(fx) ??
       report.results.find((r) => r.name === 'silhouette')?.detail.match(/frame_\d\d\.png/)?.[0] ??
@@ -156,6 +176,13 @@ for (let i = 0; i < args.length; i += 3) {
       if (assets.has(file)) {
         if (assets.get(file) !== fxHash(original)) throw Error('Asset collision: ' + file);
         continue;
+      }
+      if (extend) {
+        const priorAsset = join(extend, 'assets', file);
+        for (const suffix of ['', '.provenance.json']) {
+          if (existsSync(priorAsset + suffix) && fxHash(priorAsset + suffix) !== fxHash(original + suffix))
+            throw Error('Conflicting gallery asset: ' + file + suffix);
+        }
       }
       assets.set(file, fxHash(original));
       copy(original, 'assets/' + file);
@@ -188,7 +215,7 @@ for (let i = 0; i < args.length; i += 3) {
   }
 }
 if (!entries.length) throw Error('No preview entries');
-writeFileSync(join(root, 'index.json'), JSON.stringify(entries));
+writeFileSync(join(root, 'index.json'), JSON.stringify([...prior, ...entries]));
 for (const name of ['index.html', 'viewer.css']) copy('examples/previews/' + name, name);
 writeProjectKit(root, copy);
 buildSync({

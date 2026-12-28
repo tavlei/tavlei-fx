@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 import { buildSync } from 'esbuild';
+import { landmarks, landmarkRig, makeLandmark } from '../examples/previews/landmarks.mjs';
 import { assetMime, assetsFor } from './fx-assets.mjs';
 
 const source = process.argv[2] ?? 'out/preview',
@@ -88,6 +89,15 @@ for (const row of rows) {
   }
   for (const file of ['thumbs/' + s + '.png', 'motion/' + s + '.gif']) include(file, read(file), true);
 }
+let buildings = 0;
+for (const pair of landmarks) {
+  if (!used.has(pair.build) && !used.has(pair.break)) continue;
+  if (!used.has(pair.build) || !used.has(pair.break)) throw Error('Incomplete landmark pair ' + pair.name);
+  const rig = landmarkRig(pair, json('data/' + pair.build + '.json'), json('data/' + pair.break + '.json'));
+  const assets = new Map(rig.files.map((path) => [path, read('assets/' + path)]));
+  include('Models/' + pair.name + '.glb', makeLandmark(pair, rig, assets));
+  buildings++;
+}
 // Chrome and WebKit cannot fetch arbitrary file:// URLs. Images can stay
 // ordinary local files. This small index maps every other file to its
 // numbered script. The viewer shares repeated loads between selections.
@@ -133,6 +143,15 @@ include(
     'Download ZIP saves one project locally. Extract it and double-click Play.html,',
     'or read the included project README to edit the three.js example.',
     '',
+    ...(buildings
+      ? [
+          'Models/ contains ' + buildings + ' buildings with Build, Idle and Break animations.',
+          'Play Build once and keep its final pose. Loop Idle, then play Break once.',
+          'Each GLB includes its textures. Particle layers are in the effect player.',
+          'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
+          '',
+        ]
+      : []),
     'Copy link gives you a public URL with the selected effect and palette.',
     'Source and feedback links open GitHub and need a connection.',
     'Recorded previews show the default element when WebGL is unavailable.',
