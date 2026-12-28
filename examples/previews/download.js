@@ -1,3 +1,4 @@
+import { pairFor, landmarkRig, makeLandmark } from './landmarks.mjs';
 import { dioramaRig, makeDiorama } from './diorama.mjs';
 import { resource, prepareResource, local } from './files.js';
 import { assetMime, assetsFor } from '../../scripts/fx-assets.mjs';
@@ -93,6 +94,24 @@ function readme(row, fx) {
 }
 export async function prepareDiorama(row, signal) {
   if (!allowed.test(row.slug)) throw Error('Unexpected study name');
+  const pair = pairFor(row);
+  if (pair) {
+    const definitions = await Promise.all(
+      [pair.build, pair.break].map(async (slug) =>
+        JSON.parse(strFromU8(await file('data/' + slug + '.json', signal))),
+      ),
+    );
+    const rig = landmarkRig(pair, ...definitions);
+    const assets = new Map(
+      await Promise.all(rig.files.map(async (path) => [path, await file('assets/' + path, signal)])),
+    );
+    signal.throwIfAborted();
+    return {
+      filename: 'tavlei-' + pair.name + '.glb',
+      mime: 'model/gltf-binary',
+      bytes: makeLandmark(pair, rig, assets),
+    };
+  }
   const data = await file('data/' + row.slug + '.json', signal);
   const fx = JSON.parse(strFromU8(data));
   const { files } = dioramaRig(row, fx);
@@ -132,7 +151,10 @@ export async function prepareDownload(row, signal) {
   ]);
   signal.throwIfAborted();
   const embedded = Object.fromEntries(
-    paths.map((path) => [path, 'data:' + assetMime(path) + ';base64,' + binary(files['public/assets/' + path])]),
+    paths.map((path) => [
+      path,
+      'data:' + assetMime(path) + ';base64,' + binary(files['public/assets/' + path]),
+    ]),
   );
   const bootstrap = '<script type="module" src="./main.js"></script>';
   let html = strFromU8(files['index.html']);

@@ -1,6 +1,7 @@
 // Export the two-piece clockwork rig from a review effect. Both the web
 // button and the download pack use the same reader and binary writer.
 import { Euler, Quaternion } from 'three';
+import { glbBuffers } from './glb.mjs';
 export const townSets = ['Wonders', 'Crossings', 'Guilds', 'Outpost'];
 const collections = [...townSets, 'Highlands'];
 export function hasDiorama(row) {
@@ -56,28 +57,6 @@ export function dioramaRig(row, fx) {
   base.p = [0, 0, 0];
   return { base, poses, files: [base.path, joint.path, ...new Set([base.texture, joint.texture])] };
 }
-// Buffer views and chunks in GLB 2.0 are four-byte aligned. Accessors
-// describe the actual data and leave padding out of the element count.
-const pad = (n) => Math.ceil(n / 4) * 4;
-function finish(doc, chunks, length) {
-  doc.buffers = [{ byteLength: length }];
-  const json = new TextEncoder().encode(JSON.stringify(doc)),
-    end = 20 + pad(json.length);
-  const bytes = new Uint8Array(end + 8 + pad(length)),
-    view = new DataView(bytes.buffer);
-  const put = (offset, n) => view.setUint32(offset, n, true);
-  put(0, 0x46546c67);
-  put(4, 2);
-  put(8, bytes.length);
-  put(12, end - 20);
-  put(16, 0x4e4f534a);
-  bytes.set(json, 20);
-  bytes.fill(32, 20 + json.length, end);
-  put(end, pad(length));
-  put(end + 4, 0x004e4942);
-  chunks.forEach((chunk, i) => bytes.set(chunk, end + 8 + doc.bufferViews[i].byteOffset));
-  return bytes;
-}
 export function makeDiorama(row, fx, assets) {
   const { base, poses, files } = dioramaRig(row, fx);
   const bytes = files.map((f) => assets.get(f));
@@ -108,43 +87,7 @@ export function makeDiorama(row, fx, assets) {
       pbrMetallicRoughness: { baseColorTexture: { index: i }, metallicFactor: 0, roughnessFactor: 0.78 },
     })),
   };
-  let length = 0;
-  const chunks = [];
-  function buffer(array, target) {
-    length = pad(length);
-    const data = new Uint8Array(array.buffer, array.byteOffset, array.byteLength);
-    const id =
-      doc.bufferViews.push({
-        buffer: 0,
-        byteOffset: length,
-        byteLength: data.byteLength,
-        ...(target ? { target } : {}),
-      }) - 1;
-    length += data.byteLength;
-    chunks.push(data);
-    return id;
-  }
-  function accessor(data, dim, target, limits = false) {
-    check(data.length > 0 && data.length % dim === 0 && data.every(Number.isFinite), 'attribute');
-    const indices = target === 34963;
-    const values = indices ? new Uint16Array(data) : new Float32Array(data);
-    const item = {
-      bufferView: buffer(values, target),
-      componentType: indices ? 5123 : 5126,
-      type: dim === 1 ? 'SCALAR' : 'VEC' + dim,
-      count: values.length / dim,
-    };
-    if (limits) {
-      item.min = Array(dim).fill(Infinity);
-      item.max = Array(dim).fill(-Infinity);
-      values.forEach((v, i) => {
-        const j = i % dim;
-        item.min[j] = Math.min(v, item.min[j]);
-        item.max[j] = Math.max(v, item.max[j]);
-      });
-    }
-    return doc.accessors.push(item) - 1;
-  }
+  const { buffer, accessor, finish } = glbBuffers(doc);
   doc.images = bitmaps.map((tex) => ({ bufferView: buffer(tex), mimeType: 'image/png' }));
   for (const [i, node] of [base, poses[0]].entries()) {
     const mesh = decode(bytes[i]);
@@ -197,5 +140,5 @@ export function makeDiorama(row, fx, assets) {
     channels.push({ sampler, target: { node: 1, path } });
   }
   doc.animations = [{ name: 'Loop', samplers, channels }];
-  return finish(doc, chunks, length);
+  return finish();
 }

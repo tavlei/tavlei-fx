@@ -1,5 +1,5 @@
 // After npm run previews from the repository root. Visit every card under a subpath.
-import { hasDiorama } from '../examples/previews/diorama.mjs';
+import { hasModel } from '../examples/previews/landmarks.mjs';
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -144,11 +144,11 @@ try {
     await page.click('#language');
     assert.equal(new URL(page.url()).searchParams.get('lang'), 'ru');
   }
-  if (rows.some(hasDiorama)) {
+  if (rows.some(hasModel)) {
     await page.goto(base + '?lang=ru&set=models');
     await page.locator('#play').waitFor();
     assert.equal(await page.inputValue('#collection'), 'Models');
-    assert.equal(await page.locator('#cards button:visible').count(), rows.filter(hasDiorama).length);
+    assert.equal(await page.locator('#cards button:visible').count(), rows.filter(hasModel).length);
     assert.ok(await page.locator('#model').isVisible());
     await page.click('#next');
     await page.locator('#play').waitFor();
@@ -192,7 +192,9 @@ try {
   await page.locator('#next').click();
   assert.match(await page.locator('#recording').getAttribute('src'), /^motion\/.+\.gif$/);
   assert.deepEqual(issues, []);
-  console.log(rows.length + ' interactive previews, subdirectory, controls, 4 viewports and fallback passed.');
+  console.log(
+    rows.length + ' interactive previews, subdirectory, controls, 4 viewports and fallback passed.',
+  );
 } finally {
   await browser.close();
 }

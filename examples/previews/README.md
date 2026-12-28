@@ -16,6 +16,12 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Walk the town](https://tavlei.github.io/tavlei-fx/town/) or download [96 animated GLBs](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-96-Dioramas.zip). Choose [GLB models](https://tavlei.github.io/tavlei-fx/preview/?set=Models) from the set menu for all downloadable 3D models. **Download GLB** is available for the Guilds, Wonders, Outpost, Crossings and Highlands sets. The town map and 96-model ZIP include the original four districts. Each file contains a base, a moving mesh and one looping animation. Smoke, lights and other particle layers are part of **Download ZIP**. [Model details](../town).
 
+### Paired buildings
+
+Open [Landmarks](https://tavlei.github.io/tavlei-fx/preview/?set=Landmarks&fx=spawn%2Fraise_tea_house%2Ftoon) and choose **Download GLB** on either half of a pair. Each file has one node per moving part and three clips. Play **Build** once, repeat **Idle** and finish with **Break**. The four [downloadable buildings](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Landmarks.zip) include a flour mill, a gatehouse, an observatory and a tea house. Extract the archive and open `Open.html` for the particle versions. The GLBs live in `Models/`.
+
+The exporter reads the shared poses from the two FXIR definitions. The four-second idle animation is included in the GLB only. The full effects use the bundled web runtime with phase offsets and solid meshes. Earlier runtime packages may reject those fields. Unity Editor images still need review.
+
 ## Take the collection offline
 
 The [100-study supplement](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-100-Extras.zip) includes Treasury, Bastions, Filaments and Highlands. It works independently of the original archive. Extract the two archives to different directories so that their local players each keep their own index.
@@ -53,6 +59,8 @@ python3 -m http.server --directory out --bind 127.0.0.1 8197
 ```
 
 Open [the local preview](http://127.0.0.1:8197/preview/). The checks visit every card and download a sample of ZIPs in headless Chromium. Each extracted player must work from a local file without making a network request. Serve the files under `out/preview/` together. Each entry points to the specific source revision from its worktree. Push every input revision to the project before deploying a public preview.
+
+To add a single batch to an existing gallery, pass `--extend path/to/preview` before the collection triples. The command leaves the existing gallery in place. It writes only the new studies, a combined index and the current player to `out/preview-patch/`. Overlay that directory on a copy of the original gallery and test the combined result. Duplicate slugs and conflicting assets stop the build. Use a clean output directory for a new patch.
 
 The archive command creates a new file and refuses to overwrite an existing ZIP. To specify an output path, run `npm run previews:archive -- out/preview out/my-studies.zip`. The archive bundles only the effects named in the current index and their dependencies. The offline test extracts that ZIP into a temporary directory, opens it in a fresh browser with the network disabled, and exports and opens a project from inside the collection. The `--all` flag exercises all available palettes.
 
