@@ -7,6 +7,63 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const trailCases: [string, string, string[]][] = [
+  ['line_wave/burning_trail', 'fire', [
+    'When running, the hero leaves a trail of fire',
+    'A burning path opens under the player',
+    'the fox leaves behind a trail of embers',
+    'За героем остаётся огненный след',
+    '火焰轨迹',
+    '炎の足跡',
+  ]],
+  ['line_wave/frost_path', 'ice', [
+    'The mage leaves an icy trail',
+    'A trail of ice on the ground',
+    'За игроком тянется ледяной след',
+    '冰霜轨迹',
+    '氷の軌跡',
+  ]],
+  ['zone/puddle', 'poison', [
+    'The slime leaves a pool of poison when defeated',
+    'кислотная лужа',
+    '毒液池',
+    '毒だまり',
+  ]],
+  ['splash/wake', 'water', [
+    'The ship leaves a wake',
+  ]],
+  ['weapon_trail/ribbon', 'fire', [
+    'The sword leaves a trail of fire',
+    'Меч оставляет огненный след',
+  ]],
+  ['weapon_trail/ribbon', 'ice', [
+    'The blade leaves an ice trail',
+    'Ледяной след меча',
+    '冰剑拖尾',
+    '氷の剣の軌跡',
+  ]],
+  ['weather/leaves', 'nature', [
+    'leaves',
+    'autumn leaves',
+    'a gust of wind scatters the leaves',
+    'leaves on the ground',
+    'a trail of leaves',
+    'green leaves in the forest',
+    'show a trail of fallen leaves',
+    'опавшие листья',
+    'leaf particles',
+    'weather/leaves',
+  ]],
+];
+
+describe('trails in gameplay instructions', () => {
+  for (const [id, element, phrases] of trailCases) {
+    it.each(phrases)('finds the target of "%s"', (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]).toMatchObject({ id, element });
+    });
+  }
+});
+
 // phrase -> expected (id, element?) somewhere in the top 3 hits
 const fixtures: [string, string, string?][] = [
   // English

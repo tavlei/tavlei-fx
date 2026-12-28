@@ -168,6 +168,10 @@ function dropShadowed(entries: Entry[], key: string): Entry[] {
 const MODIFIER_ROLES = new Set(['aura']);
 const MODIFIER_FACTOR = 0.4;
 
+// Resolve the verb before dropping articles and stemming the plural noun.
+// Preserve "leaves in the wind", "a trail of leaves" and standalone "leaves".
+const departure = /\bleaves(?=\s+(?:(?:behind\s+)?(?:a|an)|the|its|their|footprints?|smoke|scorch\s+marks?|sparks?)\b)/giu;
+
 /**
  * Latin/Cyrillic: greedy longest match over stemmed tokens.
  * CJK: every dictionary substring is a match, then a shorter match inside a longer one drops the entries on axes
@@ -175,7 +179,7 @@ const MODIFIER_FACTOR = 0.4;
  */
 function matchTerms(index: SearchIndex, phrase: string): Match[] {
   const found: Match[] = [];
-  for (const seg of segment(phrase)) {
+  for (const seg of segment(phrase.replace(departure, 'leave'))) {
     if (seg.kind === 'words') {
       const t = seg.tokens;
       for (let i = 0; i < t.length; ) {
