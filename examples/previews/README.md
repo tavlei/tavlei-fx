@@ -16,6 +16,15 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Walk the town](https://tavlei.github.io/tavlei-fx/town/) or download [96 animated GLBs](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-96-Dioramas.zip). Choose [GLB models](https://tavlei.github.io/tavlei-fx/preview/?set=Models) from the set menu for all downloadable 3D models. **Download GLB** is available for the Guilds, Wonders, Outpost, Crossings and Highlands sets. The town map and 96-model ZIP include the original four districts. Each file contains a base, a moving mesh and one looping animation. Smoke, lights and other particle layers are part of **Download ZIP**. [Model details](../town).
 
+### A flock or a single animal
+
+Open [Wildflight](https://tavlei.github.io/tavlei-fx/preview/?set=Wildflight&fx=spawn%2Fmeadow_wake%2Ftoon) or [download the collection](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Wildflight.zip). Choose swallows, cranes, long-eared bats or monarch butterflies. Each **Download GLB** contains two animation clips and one embedded texture.
+
+* Play **Takeoff** once when a player crosses a trigger. The group appears, spreads out and vanishes. Stop or hide the model after playback.
+* Loop **Fly** on its own for a single animal facing +Z. Move the model root along a path in your game. The clip uses one complete wingbeat from the lead animal, with its body travel removed.
+
+The offline ZIP includes the four files under `Models/`. Open `Open.html` to see the effect with feathers, spray or pollen. **Download ZIP** in the viewer exports a single editable three.js example. These are review builds. The four IDs are not in the released runtime catalog.
+
 ### Paired buildings
 
 Open [Landmarks](https://tavlei.github.io/tavlei-fx/preview/?set=Landmarks&fx=spawn%2Fraise_tea_house%2Ftoon) and choose **Download GLB** on either half of a pair. Each file has one node per moving part and three clips. Play **Build** once, repeat **Idle** and finish with **Break**. The four [downloadable buildings](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Landmarks.zip) include a flour mill, a gatehouse, an observatory and a tea house. Extract the archive and open `Open.html` for the particle versions. The GLBs live in `Models/`.

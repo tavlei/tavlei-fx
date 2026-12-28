@@ -4,6 +4,7 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
+import { wildlifeFor } from './wildlife.mjs';
 import { hasModel, pairFor } from './landmarks.mjs';
 import { prepareDiorama, prepareDownload, saveDownload } from './download.js';
 import * as THREE from 'three';
@@ -181,6 +182,9 @@ function select(row, element) {
   fx = null;
   active = row;
   el('model').hidden = !hasModel(row);
+  el('model').title = wildlifeFor(row)
+    ? 'Takeoff plays the group. Fly loops one animal. Download ZIP includes the particles.'
+    : 'Animated meshes and textures. For particle layers, use Download ZIP.';
   el('model').disabled = false;
   for (const id of ['download', 'share', 'embed']) el(id).disabled = false;
   el('export-status').textContent = '';
@@ -368,6 +372,10 @@ el('model').onclick = async () => {
     const payload = await prepareDiorama(active, signal);
     if (signal.aborted) return;
     saveDownload(payload);
+    if (wildlifeFor(active)) {
+      status.textContent = 'Play Takeoff once for the group or loop Fly for one animal. Download ZIP includes the particles.';
+      return;
+    }
     status.textContent = pairFor(active)
       ? 'GLB includes Build, Idle and Break. Use Download ZIP for particles.'
       : 'The GLB includes both meshes, textures and one looping animation. Use Download ZIP for particles.';

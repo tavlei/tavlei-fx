@@ -2,6 +2,7 @@
 // extract a textured effect as a nested project, preserving its chosen palette.
 import { hasDiorama } from '../examples/previews/diorama.mjs';
 import { hasModel, pairFor } from '../examples/previews/landmarks.mjs';
+import { wildlifeFor } from '../examples/previews/wildlife.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { unzipSync, strFromU8 } from 'three/addons/libs/fflate.module.js';
@@ -123,6 +124,43 @@ try {
     assert.ok(file.equals(entries[prefix + 'Models/' + pair.name + '.glb']));
     if (models.has(pair.name)) assert.ok(file.equals(models.get(pair.name)));
     else models.set(pair.name, file);
+  }
+  for (const row of rows.filter(wildlifeFor)) {
+    const animal = wildlifeFor(row);
+    await focus(row);
+    const [download] = await Promise.all([p.waitForEvent('download'), p.click('#model')]);
+    const file = readFileSync(await download.path());
+    assert.equal(download.suggestedFilename(), 'tavlei-' + animal.name + '.glb');
+    assert.equal(file.toString('ascii', 0, 4), 'glTF');
+    assert.equal(file.readUInt32LE(8), file.length);
+    assert.ok(file.equals(entries[prefix + 'Models/' + animal.name + '.glb']));
+    const doc = JSON.parse(file.toString('utf8', 20, 20 + file.readUInt32LE(12)));
+    assert.deepEqual(doc.asset.extras.effects, [animal.slug]);
+    assert.equal(doc.nodes.length, 5 * animal.count);
+    assert.equal(doc.meshes.length, 5);
+    assert.equal(doc.images.length, 1);
+    assert.deepEqual(doc.animations.map((clip) => clip.name), ['Takeoff', 'Fly']);
+    assert.ok(doc.animations.every((clip) => clip.channels.length === doc.nodes.length * 3));
+    // Inspect actual sampler outputs in the downloaded GLB. Loop endpoints
+    // must coincide and Fly must leave exactly the leader visible.
+    const start = 28 + file.readUInt32LE(12);
+    const loop = doc.animations[1];
+    for (const { sampler, target } of loop.channels) {
+      const accessor = doc.accessors[loop.samplers[sampler].output];
+      const view = doc.bufferViews[accessor.bufferView];
+      assert.equal(accessor.componentType, 5126);
+      const offset = start + view.byteOffset + (accessor.byteOffset ?? 0);
+      const bytes = target.path === 'rotation' ? 16 : 12;
+      const first = file.subarray(offset, offset + bytes);
+      const end = offset + bytes * accessor.count;
+      assert.ok(accessor.count > 2 && end <= file.length);
+      assert.ok(first.equals(file.subarray(end - bytes, end)));
+      if (target.path === 'scale') {
+        const scale = doc.nodes[target.node].name.startsWith('flier_0_') ? 1 : 0;
+        for (let i = offset; i < end; i += 4) assert.equal(file.readFloatLE(i), scale);
+      }
+    }
+    assert.match(await p.innerText('#export-status'), /Takeoff.*Fly/);
   }
   if (process.argv.includes('--all')) {
     for (const [index, row] of rows.entries()) {
