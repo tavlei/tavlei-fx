@@ -419,6 +419,29 @@ namespace Tavlei.Fx.Core
                 Cull = r["cull"] != null ? Enum(r, "cull", rp, Culls) : "back",
                 Order = r["order"] != null ? LayerOrder.Parse(NumTok(r["order"], rp + ".order"), rp + ".order") : 0,
             };
+            if (e["rotation3dOverPhase"] != null)
+            {
+                var track = path + ".rotation3dOverPhase";
+                if (em.Render.Mode != "mesh" || em.Space != "local" || em.Sub || em.Phase == null)
+                    throw new FxirException(track, "expected a local mesh emitter with its own phase");
+                var axes = ArrTok(e["rotation3dOverPhase"], track);
+                if (axes.Count != 3) throw new FxirException(track, "expected three angle curves [x, y, z]");
+                em.Rotation3dOverPhase = new List<FxCurveKey>[3];
+                for (var i = 0; i < 3; i++)
+                {
+                    var axis = track + "[" + i + "]";
+                    var curve = ParseCurve(axes[i], axis);
+                    if (curve.Count == 0) throw new FxirException(axis, "expected one or more angle keys");
+                    var previous = 0.0;
+                    foreach (var key in curve)
+                    {
+                        if (key.T < previous || key.T > 1)
+                            throw new FxirException(axis, "expected ascending times in [0, 1]");
+                        previous = key.T;
+                    }
+                    em.Rotation3dOverPhase[i] = curve;
+                }
+            }
             if (r["cull"] != null && em.Render.Mode != "mesh")
                 throw new FxirException(rp + ".cull", "render.cull works only with render.mode \"mesh\"; remove it from sprite emitters");
             return em;

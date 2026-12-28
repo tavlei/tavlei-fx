@@ -85,6 +85,7 @@ const Emitter = z.strictObject({
   size: Range,
   rotation: Range.optional(),
   rotation3d: z.tuple([Range, Range, Range]).optional(),
+  rotation3dOverPhase: z.tuple([Curve, Curve, Curve]).optional(),
   rate: nonNeg,
   bursts: z.array(z.strictObject({ time: nonNeg, count: z.number().int().min(1) })),
   shape: Shape,
@@ -252,6 +253,8 @@ export const FxirSchema = z
         bad(at('render', 'mesh'), 'render.mode "mesh" needs render.mesh (procedural or { file })');
       if (e.render.cull !== undefined && e.render.mode !== 'mesh')
         bad(at('render', 'cull'), 'render.cull works only with render.mode "mesh"; remove it from sprite emitters');
+      if (e.rotation3dOverPhase && (e.render.mode !== 'mesh' || e.space !== 'local' || e.sub || !e.phase))
+        bad(at('rotation3dOverPhase'), 'rotation3dOverPhase needs a local mesh emitter with its own phase');
       if (e.rotation3d && e.render.mode !== 'mesh')
         bad(at('rotation3d'), 'rotation3d works only with render.mode "mesh"; use rotation for sprites');
 
@@ -336,6 +339,9 @@ export type Emitter = {
   rotation?: Range;
   /** Degrees per axis; mesh mode only. */
   rotation3d?: [Range, Range, Range];
+  /** Local mesh emitter Euler XYZ degrees over normalized phase time, relative to aim.
+   * Curves are absolute (unwrapped). The particle's start rotation stays relative to the emitter. */
+  rotation3dOverPhase?: [Curve, Curve, Curve];
   rate: number;
   bursts: { time: number; count: number }[];
   shape: Shape;
