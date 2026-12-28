@@ -39,15 +39,15 @@
     <section class="hero wrap" aria-labelledby="heading">
       <div class="query">
         <h1 id="heading">3D game effects<br>for coding agents</h1>
-        <p class="intro">Describe an effect for Unity or three.js. Preview it here, then give your agent the exact call to add it to your game.</p>
+        <p class="intro">Describe an effect and when it should play. Preview it, then copy the code or task for your Unity or three.js game.</p>
         <form role="search" id="find" action="catalog/">
-          <input id="phrase" type="search" placeholder="Describe an effect" maxlength="140" aria-label="Find an effect by phrase or ID" autocomplete="off" required>
+          <input id="phrase" type="search" placeholder="Try ice nova on landing" maxlength="140" aria-label="Find an effect by phrase or ID" autocomplete="off" required>
           <button type="submit" disabled>Find effect</button>
         </form>
         <div class="suggestions" aria-label="Example searches">
           <button type="button" data-phrase="Realistic black hole" disabled>Black hole</button>
           <button type="button" data-phrase="Realistic fire wings" disabled>Fire wings</button>
-          <button type="button" data-phrase="Ice nova around the player" disabled>Ice nova</button>
+          <button type="button" data-phrase="Ice nova on landing" disabled>Ice nova</button>
           <button type="button" data-phrase="Fireball" disabled>Fireball</button>
         </div>
         <p id="result-message" role="status" hidden></p>
@@ -77,6 +77,7 @@
       <div class="use">
         <div class="engine-bar">
           <div role="group" aria-label="Engine"><button disabled data-engine="three" aria-pressed="true">three.js</button><button disabled data-engine="unity" aria-pressed="false">Unity C#</button></div>
+          <select id="trigger" aria-label="Gameplay event for the code and task" title="Choose a gameplay event" hidden></select>
           <button id="take-code" type="button">Copy code</button>
         </div>
         <pre><code id="call">const handle = fx.loop('vortex/black_hole:void', [0,1,0], { style: 'realistic' })
