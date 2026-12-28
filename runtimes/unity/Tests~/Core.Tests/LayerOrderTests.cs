@@ -23,6 +23,33 @@ namespace Tavlei.Fx.Core.Tests
         });
 
         [Fact]
+        public void Only_matching_opaque_file_meshes_share_a_layer()
+        {
+            string Key(string id, string file = "wing.mesh.json", string blend = "opaque", string cull = "back") =>
+                LayerOrder.BatchKey(new FxirEmitter
+                {
+                    Id = id,
+                    Render = new FxirRender
+                    {
+                        Mode = "mesh", Blend = blend, Cull = cull, Mesh = new FxMeshRef { File = file },
+                        Texture = new FxTextureRef { Name = "disc" },
+                    },
+                });
+
+            Assert.Equal(Key("a"), Key("b"));
+            Assert.NotEqual(Key("a"), Key("b", file: "other.mesh.json"));
+            Assert.NotEqual(Key("a"), Key("b", cull: "front"));
+            Assert.NotEqual(Key("a", blend: "alpha"), Key("b", blend: "alpha"));
+            Assert.NotEqual(Key("a", file: null), Key("b", file: null));
+            var sequence = LayerOrder.Sequence(new[]
+            {
+                ("a", Key("a"), 0), ("other", Key("other", file: "body.mesh.json"), 0),
+                ("b", Key("b"), 0), ("c", Key("c"), 1)
+            });
+            Assert.Equal(new[] { "a", "b", "other", "c" }, sequence);
+        }
+
+        [Fact]
         public void MatchesTheVector()
         {
             foreach (var c in V["cases"])

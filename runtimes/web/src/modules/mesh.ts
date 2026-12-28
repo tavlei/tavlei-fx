@@ -67,11 +67,11 @@ export function loadMeshFile(file: string): Promise<MeshData> {
 
 const shared = new Map<string, THREE.BufferGeometry>();
 /**
- * The first geometry built for `key` (emitter id + mesh ref). Every call still builds its own (three draws a random
- * uuid per geometry, and pinned renders depend on the number of draws) and then takes the shared one: quarks batches
- * systems only when their geometry is the same object, so the same emitter of many plays draws in one batch. The
- * emitter id is in the key so that the emitters of one play keep their own batches, as before sharing (equal meshes
- * of two emitters in one batch would change the draw order of a single play).
+ * Quarks requires object identity to batch geometry. Always allocate in
+ * emitter order first, since Three's UUIDs consume seeded random numbers.
+ * Transparent layers keep their emitter keys and their established order.
+ * Opaque instances share a file key. Quarks still checks material, side,
+ * tile counts and layer order before combining their draw calls.
  */
 function canonical(key: string, g: THREE.BufferGeometry): THREE.BufferGeometry {
   const first = shared.get(key);
@@ -83,9 +83,11 @@ function canonical(key: string, g: THREE.BufferGeometry): THREE.BufferGeometry {
   return g;
 }
 
-/** Geometry for a mesh ref: procedural and preloaded files are immediate. An uncached file gives a quad and calls `onFile(geometry)` once fetched. With `emitter`, the
- * same emitter and ref give the same geometry object (shared batches across plays). */
-export function meshGeometry(ref: MeshRef, onFile?: (g: THREE.BufferGeometry) => void, emitter?: string): THREE.BufferGeometry {
+/** Resolve geometry synchronously if possible, otherwise replace a quad on load.
+ * An omitted identity returns uncached geometry. A null identity shares a
+ * depth-writing file across emitter IDs without colliding with any string ID.
+ */
+export function meshGeometry(ref: MeshRef, onFile?: (g: THREE.BufferGeometry) => void, emitter?: string | null): THREE.BufferGeometry {
   const one = (key: string, g: THREE.BufferGeometry) => (emitter === undefined ? g : canonical(JSON.stringify([emitter, key]), g));
   if ('procedural' in ref) return one(JSON.stringify(ref), meshFromData(proceduralMesh(ref)));
   const mesh = ready.get(ref.file);
@@ -98,7 +100,8 @@ export function meshGeometry(ref: MeshRef, onFile?: (g: THREE.BufferGeometry) =>
 export function applyMesh(params: QuarksSystemParams, em: Emitter, onFile?: (g: THREE.BufferGeometry) => void): void {
   if (em.render.mode !== 'mesh' || !em.render.mesh) return;
   params.renderMode = RenderMode.Mesh;
-  params.instancingGeometry = meshGeometry(em.render.mesh, onFile, em.id);
+  const share = em.render.blend === 'opaque' && 'file' in em.render.mesh;
+  params.instancingGeometry = meshGeometry(em.render.mesh, onFile, share ? null : em.id);
   const r = em.rotation3d;
   if (r) params.startRotation = new EulerGenerator(toValue(r[0], DEG), toValue(r[1], DEG), toValue(r[2], DEG), 'XYZ');
 }

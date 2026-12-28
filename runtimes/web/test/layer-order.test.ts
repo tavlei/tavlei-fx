@@ -63,6 +63,53 @@ describe('layer order vector (spec/test-vectors/layer-order.json)', () => {
     });
 });
 
+describe('repeated solid parts', () => {
+  for (const kind of ['glsl', 'tsl'] as const)
+    it('batches equal opaque file meshes and preserves transparent order in ' + kind, async () => {
+      const fx = effectOf(vector.cases[0]!);
+      const base = fx.emitters[0]!;
+      function piece(id: string, file: string, options: Partial<Emitter['render']> = {}): Emitter {
+        return {
+          ...structuredClone(base), id,
+          render: { ...base.render, mode: 'mesh', blend: 'opaque', mesh: { file }, ...options },
+        };
+      }
+      const wing = 'meshes/wing-' + kind + '.mesh.json';
+      fx.emitters = [
+        piece('left', wing),
+        piece('other', 'meshes/body-' + kind + '.mesh.json'),
+        piece('veil', wing, { blend: 'alpha' }),
+        piece('inside', wing, { cull: 'front' }),
+        piece('right', wing, { cull: 'back' }),
+        piece('mist', wing, { blend: 'alpha' }),
+        piece('ink', wing, { texture: 'ring' }),
+        piece('far', wing, { order: 1 }),
+      ];
+      const expected = ['left', 'right', 'other', 'inside', 'ink', 'far', 'veil', 'mist'];
+      expect(drawSequence(fx.emitters)).toEqual(expected);
+      const fetch = vi.fn(async () => Response.json({
+        positions: [0, 0, 0, 1, 0, 0, 0, 1, 0], indices: [0, 1, 2],
+        normals: [0, 0, 1, 0, 0, 1, 0, 0, 1], uvs: [0, 0, 1, 0, 0, 1],
+      }));
+      vi.stubGlobal('fetch', fetch);
+      try { await preloadMeshes(fx); }
+      finally { vi.unstubAllGlobals(); }
+      expect(fetch).toHaveBeenCalledTimes(2);
+      const inst = playFx(fx, { kind, from: [0, 1, 0], to: [0, 1, 0] });
+      try {
+        const systems = (inst as unknown as { systems: unknown[] }).systems;
+        for (let tick = 0; tick < 30; tick++) inst.step(1 / 60);
+        const batches: Batch[] = [];
+        inst.object.traverse(o => {
+          if ((o as Batch).systems instanceof Set && (o as Batch).systems.size) batches.push(o as Batch);
+        });
+        batches.sort(byPass);
+        expect(batches.map(b => b.systems.size)).toEqual([2, 1, 1, 1, 1, 1, 1]);
+        expect(batches.flatMap(b => [...b.systems].map(s => fx.emitters[systems.indexOf(s)]!.id))).toEqual(expected);
+      } finally { inst.dispose(); }
+    });
+});
+
 /** Every library effect (default element): drawSequence (what Unity sorts by) is the order quarks draws its batches in.
  * Refraction layers are left out: they draw after their order (renderOrder + 1, material-hook.ts). */
 describe('layer order of the library effects', () => {

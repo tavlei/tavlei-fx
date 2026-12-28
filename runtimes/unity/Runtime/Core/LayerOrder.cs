@@ -53,13 +53,18 @@ namespace Tavlei.Fx.Core
         }
 
         /// <summary>The web batch of an emitter (semantics/render.ts batchKey): render mode (a trail is its own mode),
-        /// texture, blend, material name and flipbook tiles; a mesh emitter is its own batch (quarks gets one geometry
-        /// per emitter).</summary>
+        /// texture, blend, material name and flipbook tiles. Only depth-writing file meshes with matching
+        /// culling share geometry across emitters.</summary>
         public static string BatchKey(FxirEmitter e)
         {
             var r = e.Render;
             var mode = e.Trail != null ? "trail" : (r.Mode ?? "billboard");
-            return string.Join("|", mode == "mesh" ? "mesh:" + e.Id : "", mode, (string)r.Texture ?? "", r.Blend ?? "",
+            string geometry = "";
+            if (mode == "mesh")
+                geometry = r.Blend == "opaque" && r.Mesh?.File != null
+                    ? "file:" + (r.Cull ?? "back") + ":" + r.Mesh.File
+                    : "mesh:" + e.Id;
+            return string.Join("|", geometry, mode, (string)r.Texture ?? "", r.Blend ?? "",
                 r.Material ?? "", e.TextureSheet != null ? e.TextureSheet.Cols + "x" + e.TextureSheet.Rows : "");
         }
 

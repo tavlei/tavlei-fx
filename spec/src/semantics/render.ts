@@ -54,7 +54,7 @@ export function blendPixel(
 /** The fields of an emitter that decide its draw layer (`drawSequence`). Absent render fields: billboard, no material. */
 export type DrawLayer = {
   id: string;
-  render: { order?: number; mode?: string; texture?: unknown; blend?: string; material?: string; cull?: string };
+  render: { order?: number; mode?: string; texture?: unknown; mesh?: { file: string } | { procedural: string }; blend?: string; material?: string; cull?: string };
   trail?: unknown;
   textureSheet?: { cols: number; rows: number };
 };
@@ -62,15 +62,17 @@ export type DrawLayer = {
 /**
  * Batch of a layer: emitters with equal keys (and equal order) draw as one batch on the web. three.quarks merges
  * systems whose material and renderer settings are equal: texture, blend, material plan, render mode (a trail is its
- * own mode), mesh cull, flipbook tiles and renderOrder; mesh emitters each get their own geometry, so they never
- * merge. The material plan is keyed by the material name (two names with the same plan would merge on the web; no
+ * own mode), mesh cull, flipbook tiles and renderOrder. Opaque file meshes share geometry by file.
+ * All other meshes retain separate emitter identities and their established order.
+ * The material plan is keyed by the material name (two names with the same plan would merge on the web; no
  * effect does that).
  */
 export function batchKey(e: DrawLayer): string {
   const r = e.render;
   const mode = e.trail ? 'trail' : (r.mode ?? 'billboard');
   return JSON.stringify([
-    mode === 'mesh' ? e.id : null,
+    mode !== 'mesh' ? null : r.blend === 'opaque' && r.mesh && 'file' in r.mesh
+      ? [r.mesh.file, r.cull ?? 'back'] : e.id,
     mode,
     r.texture ?? null,
     r.blend ?? null,
