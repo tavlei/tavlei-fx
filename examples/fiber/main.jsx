@@ -202,6 +202,9 @@ function SpellGuide({ dialog, initial }) {
         <a {...external} href={project + (engine === 'three' ? '#threejs' : '#unity')}>
           Install the runtime
         </a>
+        <a {...external} href={download}>
+          React starter ZIP
+        </a>
         <a {...external} href={project}>
           Tavlei FX on GitHub ↗
         </a>
@@ -273,6 +276,7 @@ function App() {
     requestAnimationFrame(() => first.current?.focus({ preventScroll: true }));
   };
   const target = spells[round.ward];
+  const showGuide = round.started === null && ready;
 
   return (
     <main>
@@ -287,6 +291,11 @@ function App() {
           <a {...external} href={project} className="source">
             <span aria-hidden="true">☆</span> GitHub
           </a>
+          {showGuide && (
+            <button type="button" aria-label="View spell code" className="get short-guide" onClick={openGuide}>
+              Spell code
+            </button>
+          )}
           <a {...external} href={download} className="get">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 2V16M6 10L12 16L18 10M3 16V21H21V16" />
@@ -395,7 +404,7 @@ function App() {
         </section>
       )}
       <footer>
-        {round.started === null && ready ? (
+        {showGuide ? (
           <button type="button" onClick={openGuide}>
             View spell code
           </button>

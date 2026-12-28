@@ -37,9 +37,12 @@ try {
   const score = page.getByRole('progressbar');
   await page.getByText(/Match the rune/).waitFor();
   assert.equal(await score.getAttribute('aria-valuenow'), '0');
+  await page.setViewportSize({ width: 944, height: 531 });
   await page.getByRole('button', { name: 'View spell code' }).click();
   const guide = page.getByRole('dialog');
   await guide.waitFor();
+  assert.ok(await guide.getByRole('link', { name: 'React starter ZIP' }).isVisible());
+  await page.setViewportSize({ width: 820, height: 626 });
   await page.keyboard.press('1');
   await page.waitForTimeout(640);
   assert.equal(await score.getAttribute('aria-valuenow'), '0');
@@ -92,6 +95,7 @@ try {
     [390, 844],
     [568, 320],
     [820, 395],
+    [944, 531],
     [1366, 768],
   ]) {
     await page.setViewportSize({ width, height });
@@ -109,12 +113,14 @@ try {
     [390, 844],
     [568, 320],
     [820, 395],
+    [944, 531],
     [1366, 768],
   ]) {
     await page.setViewportSize({ width, height });
+    assert.equal(await page.getByRole('button', { name: 'View spell code' }).count(), 1);
     assert.ok(
       await page.evaluate(() => {
-        const boxes = [...document.querySelectorAll('header a, .score, .spells button, footer a')]
+        const boxes = [...document.querySelectorAll('header a, header button, .score, .spells button, footer a, footer button')]
           .map((el) => el.getBoundingClientRect())
           .filter((b) => b.width && b.height);
         return boxes.every(
@@ -149,7 +155,7 @@ try {
   assert.equal(await page.locator('canvas').count(), 0);
   assert.equal(await page.locator('.get').count(), 1);
   console.log(
-    'Rune Break: paired JS and C# examples, clipboard fallback, blocked cast, nine hits, texture, replay, five sizes, reduced motion, storage and WebGL fallback passed.',
+    'Rune Break: paired JS and C# examples, clipboard fallback, blocked cast, nine hits, texture, replay, six sizes, reduced motion, storage and WebGL fallback passed.',
   );
 } finally {
   await browser.close();

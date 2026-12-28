@@ -24,6 +24,8 @@ The [100-study supplement](https://github.com/tavlei/tavlei-fx/releases/download
 
 New archives keep the initial page small. The gallery reads a study and its assets from `assets/parts/` when you select it. Leave this directory next to the rest of the extracted gallery, even if you only plan to use the individual ZIP exports.
 
+[Waterworks](https://tavlei.github.io/tavlei-fx/preview/?set=Waterworks&fx=splash%2Fkoi_breach%2Frealistic) adds five looping water features and five short events. Its [separate offline archive](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/Tavlei-FX-Waterworks.zip) includes all ten. Each gallery card frames an existing render for readability. The player, reference GIF and exported effect keep their original framing.
+
 ## Save or edit a recording
 
 **Reference GIF** downloads the short render from the review pass with its default palette and camera. To change the color, timing or angle, pick an element and open **Edit in mixer**. The mixer starts with the selected effect, palette and stage. Orbit the camera, then choose **Sprites + GIF** to make a square GIF or a transparent PNG atlas. These exports isolate your effect from the stage.

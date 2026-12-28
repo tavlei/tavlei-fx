@@ -43,6 +43,18 @@ try {
     assert.equal(await page.locator('#' + id).isEnabled(), true, id + ' after first selection');
   }
   assert.equal(await cards.count(), rows.length);
+  const framed = await cards.evaluateAll((cards) =>
+    cards.map((card) => {
+      const thumb = card.querySelector('picture img');
+      return thumb && getComputedStyle(thumb.parentElement).overflow === 'hidden' && !!thumb.style.transform;
+    }),
+  );
+  for (const [i, row] of rows.entries()) {
+    assert.ok(framed[i], 'No framing for ' + row.slug);
+    assert.equal(row.crop.length, 3);
+    const [zoom, x, y] = row.crop;
+    assert.ok(zoom >= 1 && zoom <= 3.25 && Math.abs(x) <= 50 && Math.abs(y) <= 50, row.slug);
+  }
   assert.equal(await page.locator('#play').textContent(), 'Play');
   for (const row of rows) {
     const button = page.locator('button:has(img[src="thumbs/' + row.slug + '.png"])');
