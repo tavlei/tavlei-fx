@@ -30,6 +30,7 @@ const write = (name: string, text: string) => writeFileSync(join(output, name), 
 for (const name of [
   'index.html',
   'spells.mjs',
+  'languages.mjs',
   'puzzles.mjs',
   'Seals.jsx',
   'spells.test.mjs',

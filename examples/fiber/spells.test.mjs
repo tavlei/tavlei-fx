@@ -11,8 +11,44 @@ import {
   readRow,
 } from './puzzles.mjs';
 import { test } from 'node:test';
+import { labels, languages, pickLanguage, message } from './languages.mjs';
 import assert from 'node:assert/strict';
 import { aim, land, nextWard, spells, startRound, targets, spellExample } from './spells.mjs';
+
+test('all game languages have the same placeholders and code', () => {
+  assert.equal(pickLanguage('zh-CN'), 'zh');
+  assert.equal(pickLanguage('JA-jp'), 'ja');
+  for (const unsupported of ['es', null, 'constructor', '__proto__', '<script>'])
+    assert.equal(pickLanguage(unsupported), 'en');
+  const holes = (value) =>
+    String(value)
+      .match(/\{[a-z]+\}/g)
+      ?.sort() ?? [];
+  for (const language of Object.keys(languages)) {
+    const words = labels[language];
+    assert.deepEqual(Object.keys(words), Object.keys(labels.en));
+    assert.equal(new Set(words.spellNames).size, spells.length);
+    for (const [id, text] of Object.entries(words)) {
+      assert.ok(text);
+      assert.deepEqual(holes(text), holes(labels.en[id]), id);
+    }
+    for (const engine of ['three', 'unity'])
+      for (const many of [false, true])
+        for (let i = 0; i < spells.length; i++) {
+          const example = spellExample(i, engine, many, language);
+          const english = spellExample(i, engine, many);
+          assert.equal(example.source, english.source);
+          assert.equal(example.flight, english.flight);
+          assert.equal(example.impact, english.impact);
+          assert.ok(example.instructions.includes(words.spellNames[i]));
+          assert.ok(example.instructions.includes(example.source));
+          assert.ok(example.instructions.includes(words.check));
+          assert.equal(example.instructions.includes(words.cancel), many);
+          assert.ok(!example.instructions.includes('undefined'));
+        }
+  }
+  assert.equal(message(labels.en.seal, { n: 2 }), 'Seal 2');
+});
 
 test('each spell can lead to either of the others', () => {
   for (let i = 0; i < spells.length; i++) {

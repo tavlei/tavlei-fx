@@ -1,6 +1,18 @@
 import React, { useRef } from 'react';
 import { seals, cleared, readRow, shortestPlan, undoCast } from './puzzles.mjs';
 import { spells } from './spells.mjs';
+import { labels, message } from './languages.mjs';
+
+export function SpellLine({ template, spell, name }) {
+  const [before, after] = template.split('{spell}');
+  return (
+    <>
+      {before}
+      <strong style={{ color: spell.color }}>{name}</strong>
+      {after}
+    </>
+  );
+}
 
 const storageKey = 'tavlei.runes.seals.v1';
 const minimums = seals.map((rows) => shortestPlan(rows).length);
@@ -32,7 +44,8 @@ export function recordSeal(scores, round) {
   return next;
 }
 
-export function SealScore({ round, scores, change, select, guide, showHint }) {
+export function SealScore({ round, scores, change, select, guide, showHint, language }) {
+  const t = labels[language];
   const picker = useRef(null);
   const over = cleared(round);
   const busy = round.casting !== null;
@@ -41,8 +54,8 @@ export function SealScore({ round, scores, change, select, guide, showHint }) {
   return (
     <section className="score lock">
       <h1>
-        <button aria-label="Choose a seal" disabled={busy} onClick={() => picker.current.showModal()}>
-          Seal {level + 1} <span>of {seals.length}</span>
+        <button aria-label={t.choose} disabled={busy} onClick={() => picker.current.showModal()}>
+          {message(t.seal, { n: level + 1 })} <span>{message(t.of, { n: seals.length })}</span>
           <svg width="15" height="9" viewBox="0 0 15 9" aria-hidden="true">
             <path d="M1 1L7.5 7.5L14 1" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
@@ -50,55 +63,51 @@ export function SealScore({ round, scores, change, select, guide, showHint }) {
       </h1>
       <div className="stats">
         <span>
-          Casts <b>{history.length}</b>
+          {t.casts} <b>{history.length}</b>
         </span>
         <span>
-          Perfect <b>{par}</b>
+          {t.perfect} <b>{par}</b>
         </span>
         {scores[level] !== null && (
           <span>
-            Best <b>{scores[level]}</b>
+            {t.best} <b>{scores[level]}</b>
           </span>
         )}
       </div>
       <div className="tools">
         <button disabled={!history.length || busy} onClick={() => change(undoCast(round))}>
-          Undo
+          {t.undo}
         </button>
         {over ? (
-          <button onClick={guide}>Spell code</button>
+          <button onClick={guide}>{t.short}</button>
         ) : (
           <button disabled={busy} onClick={() => showHint(shortestPlan(round.rows)[0])}>
-            Hint
+            {t.hint}
           </button>
         )}
         <button disabled={busy || !history.length} onClick={() => select(level)}>
-          Restart
+          {t.restart}
         </button>
       </div>
       <dialog className="guide map" ref={picker} aria-labelledby="map-title">
         <div className="line">
-          <h2 id="map-title">Twelve seals</h2>
-          <button className="close" aria-label="Close seal map" onClick={() => picker.current.close()}>
+          <h2 id="map-title">{t.map}</h2>
+          <button className="close" aria-label={t.closeMap} onClick={() => picker.current.close()}>
             ×
           </button>
         </div>
-        <p>
-          Clear every row from left to right. One cast breaks the first rune of every row that starts with
-          that spell. Line them up to save casts.
-        </p>
+        <p>{t.rules}</p>
         <div className="levels">
           {scores.map((best, i) => (
             <button
               key={i}
               aria-current={i === level ? 'step' : undefined}
               aria-label={
-                'Seal ' +
-                (i + 1) +
+                message(t.seal, { n: i + 1 }) +
                 ', ' +
-                (best === null ? 'unplayed' : best === minimums[i] ? 'perfect' : 'best ' + best) +
-                ' · target ' +
-                minimums[i]
+                (best === null ? t.unplayed : best === minimums[i] ? t.perfect : t.best + ' ' + best) +
+                ' · ' +
+                message(t.target, { n: minimums[i] })
               }
               data-gold={best === minimums[i]}
               onClick={() => {
@@ -108,17 +117,15 @@ export function SealScore({ round, scores, change, select, guide, showHint }) {
             >
               {i + 1}
               <small>
-                {best === minimums[i] ? 'Perfect' : best === null ? '—' : best + ' / ' + minimums[i]}
+                {best === minimums[i] ? t.perfect : best === null ? '—' : best + ' / ' + minimums[i]}
               </small>
             </button>
           ))}
         </div>
-        <p>
-          {scores.filter(Boolean).length} cleared · {gold} perfect
-        </p>
+        <p>{message(t.won, { done: scores.filter(Boolean).length, gold })}</p>
         <div className="line">
-          <a href={'?seal=' + (level + 1)} target="_blank" rel="noopener noreferrer">
-            Link to this puzzle ↗
+          <a href={'?seal=' + (level + 1) + '&lang=' + language} target="_blank" rel="noopener noreferrer">
+            {t.share} ↗
           </a>
           <button
             onClick={() => {
@@ -126,7 +133,7 @@ export function SealScore({ round, scores, change, select, guide, showHint }) {
               guide();
             }}
           >
-            Spell code
+            {t.short}
           </button>
         </div>
       </dialog>
@@ -134,16 +141,16 @@ export function SealScore({ round, scores, change, select, guide, showHint }) {
   );
 }
 
-export function SealStatus({ round, hint, scores }) {
+export function SealStatus({ round, hint, scores, language }) {
+  const t = labels[language];
   const { level, history, par, rows } = round;
   const done = cleared(round);
   const spent = history.length;
   if (done)
     return (
       <>
-        {spent === par ? <strong>Perfect!</strong> : 'Cleared!'} {spent} casts
-        {' · '}
-        {scores.filter(Boolean).length} of {seals.length} seals
+        {spent === par ? <strong>{t.perfectWin}</strong> : t.win}{' '}
+        {message(t.finish, { n: spent, count: scores.filter(Boolean).length, total: seals.length })}
       </>
     );
   const last = history.at(-1);
@@ -151,33 +158,28 @@ export function SealStatus({ round, hint, scores }) {
   return (
     <>
       {hint !== null ? (
-        <>
-          Try <strong style={{ color: spells[hint].color }}>{spells[hint].name}</strong> next.
-        </>
+        <SpellLine template={t.try} spell={spells[hint]} name={t.spellNames[hint]} />
       ) : level === 0 && !spent ? (
-        <>
-          Cast <strong style={{ color: spells[0].color }}>Ember</strong> to hit both front runes.
-        </>
+        <SpellLine template={t.first} spell={spells[0]} name={t.spellNames[0]} />
       ) : hits > 1 ? (
         <>
-          <strong>{hits === 3 ? 'Triple' : 'Double'} hit!</strong> Match the front runes.
+          <strong>{hits === 3 ? t.triple : t.double}</strong> {t.match}
         </>
       ) : (
-        'Hit matching runes on the left of each row.'
+        t.rule
       )}
       <span className="sr">
-        {' ' + spent + ' casts. '}
+        {' ' + message(t.moves, { n: spent }) + ' '}
         {rows
           .map(
             (row, i) =>
-              'Row ' +
-              (i + 1) +
+              message(t.row, { n: i + 1 }) +
               '. ' +
               (row
                 ? readRow(row)
-                    .map((s) => s.name)
+                    .map((s) => t.spellNames[spells.indexOf(s)])
                     .join(', ')
-                : 'cleared') +
+                : t.cleared) +
               '. ',
           )
           .join('')}
