@@ -72,8 +72,9 @@ const looked = (e: Emitter, look: Look): Emitter => {
 };
 const hidden: Gradient = [{ t: 0, color: '#000000', a: 0 }, { t: 1, color: '#000000', a: 0 }];
 
+// Carriers, feather blades and their glow travel with the unit. Loose sparks drift away in world space.
 const base = {
-  anchor: 'source', loop: true, speed: 0, rate: 0, bursts: [], shape: { type: 'point' }, space: 'world', colorOverLifetime: [],
+  anchor: 'source', loop: true, speed: 0, rate: 0, bursts: [], shape: { type: 'point' }, space: 'local', colorOverLifetime: [],
 } as const;
 const SEED_S = 0.06;
 const seedRender = { mode: 'billboard' as const, texture: 'disc' as const, blend: 'alpha' as const, intensity: 1 };
@@ -189,7 +190,7 @@ const moteLook: Look = (c) => bandsAt([[0, c.core, 1], [0.25, c.hi, 1], [0.6, c.
 const motes = (side: 1 | -1): Emitter[] => {
   const at: Vec3 = [0.6 * side, 0.6, -0.3];
   const m = looked({
-    ...base, id: `motes_${side > 0 ? 'r' : 'l'}`, sub: true, loop: false, maxParticles: 16, lifetime: [0.8, 1.0], size: [0.05, 0.07],
+    ...base, space: 'world', id: `motes_${side > 0 ? 'r' : 'l'}`, sub: true, loop: false, maxParticles: 16, lifetime: [0.8, 1.0], size: [0.05, 0.07],
     bursts: [{ time: 0, count: 1 }], shape: { type: 'sphere', radius: 0.3 }, velocity: [0.1 * side, 0.6, 0], rotation: [0, 360],
     noise: { strength: 0.2, frequency: 1.2, scrollSpeed: 0.7, octaves: 1 }, sizeOverLifetime: [[0, 0.3], [0.12, 1.3], [0.3, 1], [1, 0.4]],
     render: { mode: 'billboard', texture: 'star', blend: 'alpha', intensity: 1, order: 2 },

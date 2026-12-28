@@ -19192,7 +19192,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -19241,7 +19241,7 @@
         "type": "point"
       },
       "size": 1.5,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -19281,7 +19281,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -19335,7 +19335,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -19406,7 +19406,7 @@
         "type": "point"
       },
       "size": 0.5009666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -19467,7 +19467,7 @@
         "type": "point"
       },
       "size": 0.44333333333333336,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -19528,7 +19528,7 @@
         "type": "point"
       },
       "size": 0.24383333333333337,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -19568,7 +19568,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -19622,7 +19622,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -19693,7 +19693,7 @@
         "type": "point"
       },
       "size": 0.6591666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -19754,7 +19754,7 @@
         "type": "point"
       },
       "size": 0.5833333333333334,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -19815,7 +19815,7 @@
         "type": "point"
       },
       "size": 0.32083333333333336,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -19855,7 +19855,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -19909,7 +19909,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -19980,7 +19980,7 @@
         "type": "point"
       },
       "size": 0.8173666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -20041,7 +20041,7 @@
         "type": "point"
       },
       "size": 0.7233333333333334,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -20102,7 +20102,7 @@
         "type": "point"
       },
       "size": 0.39783333333333337,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -20142,7 +20142,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -20196,7 +20196,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -20267,7 +20267,7 @@
         "type": "point"
       },
       "size": 0.9491999999999998,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -20328,7 +20328,7 @@
         "type": "point"
       },
       "size": 0.84,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -20389,7 +20389,7 @@
         "type": "point"
       },
       "size": 0.462,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -20429,7 +20429,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -20483,7 +20483,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -20554,7 +20554,7 @@
         "type": "point"
       },
       "size": 1.0546666666666666,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -20615,7 +20615,7 @@
         "type": "point"
       },
       "size": 0.9333333333333333,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -20676,7 +20676,7 @@
         "type": "point"
       },
       "size": 0.5133333333333334,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -20716,7 +20716,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -20770,7 +20770,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -20841,7 +20841,7 @@
         "type": "point"
       },
       "size": 1.0810333333333333,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -20902,7 +20902,7 @@
         "type": "point"
       },
       "size": 0.9566666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -20963,7 +20963,7 @@
         "type": "point"
       },
       "size": 0.5261666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -21003,7 +21003,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -21057,7 +21057,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -21128,7 +21128,7 @@
         "type": "point"
       },
       "size": 0.4627977777777777,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -21189,7 +21189,7 @@
         "type": "point"
       },
       "size": 0.4095555555555555,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -21250,7 +21250,7 @@
         "type": "point"
       },
       "size": 0.22525555555555554,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -21290,7 +21290,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -21344,7 +21344,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -21415,7 +21415,7 @@
         "type": "point"
       },
       "size": 0.6089444444444444,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -21476,7 +21476,7 @@
         "type": "point"
       },
       "size": 0.5388888888888889,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -21537,7 +21537,7 @@
         "type": "point"
       },
       "size": 0.2963888888888889,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -21577,7 +21577,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -21631,7 +21631,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -21702,7 +21702,7 @@
         "type": "point"
       },
       "size": 0.7550911111111109,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -21763,7 +21763,7 @@
         "type": "point"
       },
       "size": 0.6682222222222222,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -21824,7 +21824,7 @@
         "type": "point"
       },
       "size": 0.3675222222222222,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -21864,7 +21864,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -21918,7 +21918,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -21989,7 +21989,7 @@
         "type": "point"
       },
       "size": 0.8768799999999998,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -22050,7 +22050,7 @@
         "type": "point"
       },
       "size": 0.7759999999999999,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -22111,7 +22111,7 @@
         "type": "point"
       },
       "size": 0.4268,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -22151,7 +22151,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -22205,7 +22205,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -22276,7 +22276,7 @@
         "type": "point"
       },
       "size": 0.974311111111111,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -22337,7 +22337,7 @@
         "type": "point"
       },
       "size": 0.8622222222222222,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -22398,7 +22398,7 @@
         "type": "point"
       },
       "size": 0.47422222222222227,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -22438,7 +22438,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -22492,7 +22492,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -22563,7 +22563,7 @@
         "type": "point"
       },
       "size": 0.9986688888888887,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -22624,7 +22624,7 @@
         "type": "point"
       },
       "size": 0.8837777777777777,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -22685,7 +22685,7 @@
         "type": "point"
       },
       "size": 0.4860777777777778,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -22725,7 +22725,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -22779,7 +22779,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -22850,7 +22850,7 @@
         "type": "point"
       },
       "size": 0.4198577777777778,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -22911,7 +22911,7 @@
         "type": "point"
       },
       "size": 0.3715555555555556,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -22972,7 +22972,7 @@
         "type": "point"
       },
       "size": 0.2043555555555556,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -23012,7 +23012,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -23066,7 +23066,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -23137,7 +23137,7 @@
         "type": "point"
       },
       "size": 0.5524444444444444,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -23198,7 +23198,7 @@
         "type": "point"
       },
       "size": 0.4888888888888889,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -23259,7 +23259,7 @@
         "type": "point"
       },
       "size": 0.2688888888888889,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -23299,7 +23299,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -23353,7 +23353,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -23424,7 +23424,7 @@
         "type": "point"
       },
       "size": 0.685031111111111,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -23485,7 +23485,7 @@
         "type": "point"
       },
       "size": 0.6062222222222222,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -23546,7 +23546,7 @@
         "type": "point"
       },
       "size": 0.33342222222222223,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -23586,7 +23586,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -23640,7 +23640,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -23711,7 +23711,7 @@
         "type": "point"
       },
       "size": 0.7955199999999999,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -23772,7 +23772,7 @@
         "type": "point"
       },
       "size": 0.704,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -23833,7 +23833,7 @@
         "type": "point"
       },
       "size": 0.3872,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -23873,7 +23873,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -23927,7 +23927,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -23998,7 +23998,7 @@
         "type": "point"
       },
       "size": 0.8839111111111111,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -24059,7 +24059,7 @@
         "type": "point"
       },
       "size": 0.7822222222222223,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -24120,7 +24120,7 @@
         "type": "point"
       },
       "size": 0.4302222222222223,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -24160,7 +24160,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -24214,7 +24214,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -24285,7 +24285,7 @@
         "type": "point"
       },
       "size": 0.9060088888888888,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -24346,7 +24346,7 @@
         "type": "point"
       },
       "size": 0.8017777777777777,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -24407,7 +24407,7 @@
         "type": "point"
       },
       "size": 0.44097777777777775,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -24447,7 +24447,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -24501,7 +24501,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -24572,7 +24572,7 @@
         "type": "point"
       },
       "size": 0.48665333333333327,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -24633,7 +24633,7 @@
         "type": "point"
       },
       "size": 0.43066666666666664,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -24694,7 +24694,7 @@
         "type": "point"
       },
       "size": 0.23686666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -24734,7 +24734,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -24788,7 +24788,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -24859,7 +24859,7 @@
         "type": "point"
       },
       "size": 0.6403333333333333,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -24920,7 +24920,7 @@
         "type": "point"
       },
       "size": 0.5666666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -24981,7 +24981,7 @@
         "type": "point"
       },
       "size": 0.3116666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -25021,7 +25021,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -25075,7 +25075,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -25146,7 +25146,7 @@
         "type": "point"
       },
       "size": 0.7940133333333332,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -25207,7 +25207,7 @@
         "type": "point"
       },
       "size": 0.7026666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -25268,7 +25268,7 @@
         "type": "point"
       },
       "size": 0.3864666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -25308,7 +25308,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -25362,7 +25362,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -25433,7 +25433,7 @@
         "type": "point"
       },
       "size": 0.9220799999999999,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -25494,7 +25494,7 @@
         "type": "point"
       },
       "size": 0.816,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -25555,7 +25555,7 @@
         "type": "point"
       },
       "size": 0.44880000000000003,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -25595,7 +25595,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -25649,7 +25649,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -25720,7 +25720,7 @@
         "type": "point"
       },
       "size": 1.0245333333333333,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -25781,7 +25781,7 @@
         "type": "point"
       },
       "size": 0.9066666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -25842,7 +25842,7 @@
         "type": "point"
       },
       "size": 0.49866666666666676,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -25882,7 +25882,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -25936,7 +25936,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -26007,7 +26007,7 @@
         "type": "point"
       },
       "size": 1.0501466666666666,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -26068,7 +26068,7 @@
         "type": "point"
       },
       "size": 0.9293333333333332,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -26129,7 +26129,7 @@
         "type": "point"
       },
       "size": 0.5111333333333333,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -26169,7 +26169,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -26223,7 +26223,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -26294,7 +26294,7 @@
         "type": "point"
       },
       "size": 0.5009666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -26355,7 +26355,7 @@
         "type": "point"
       },
       "size": 0.44333333333333336,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -26416,7 +26416,7 @@
         "type": "point"
       },
       "size": 0.24383333333333337,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -26456,7 +26456,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -26510,7 +26510,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -26581,7 +26581,7 @@
         "type": "point"
       },
       "size": 0.6591666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -26642,7 +26642,7 @@
         "type": "point"
       },
       "size": 0.5833333333333334,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -26703,7 +26703,7 @@
         "type": "point"
       },
       "size": 0.32083333333333336,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -26743,7 +26743,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -26797,7 +26797,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -26868,7 +26868,7 @@
         "type": "point"
       },
       "size": 0.8173666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -26929,7 +26929,7 @@
         "type": "point"
       },
       "size": 0.7233333333333334,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -26990,7 +26990,7 @@
         "type": "point"
       },
       "size": 0.39783333333333337,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -27030,7 +27030,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -27084,7 +27084,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -27155,7 +27155,7 @@
         "type": "point"
       },
       "size": 0.9491999999999998,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -27216,7 +27216,7 @@
         "type": "point"
       },
       "size": 0.84,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -27277,7 +27277,7 @@
         "type": "point"
       },
       "size": 0.462,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -27317,7 +27317,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -27371,7 +27371,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -27442,7 +27442,7 @@
         "type": "point"
       },
       "size": 1.0546666666666666,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -27503,7 +27503,7 @@
         "type": "point"
       },
       "size": 0.9333333333333333,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -27564,7 +27564,7 @@
         "type": "point"
       },
       "size": 0.5133333333333334,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -27604,7 +27604,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -27658,7 +27658,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -27729,7 +27729,7 @@
         "type": "point"
       },
       "size": 1.0810333333333333,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -27790,7 +27790,7 @@
         "type": "point"
       },
       "size": 0.9566666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -27851,7 +27851,7 @@
         "type": "point"
       },
       "size": 0.5261666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -27891,7 +27891,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -27945,7 +27945,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -28016,7 +28016,7 @@
         "type": "point"
       },
       "size": 0.4627977777777777,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -28077,7 +28077,7 @@
         "type": "point"
       },
       "size": 0.4095555555555555,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -28138,7 +28138,7 @@
         "type": "point"
       },
       "size": 0.22525555555555554,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -28178,7 +28178,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -28232,7 +28232,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -28303,7 +28303,7 @@
         "type": "point"
       },
       "size": 0.6089444444444444,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -28364,7 +28364,7 @@
         "type": "point"
       },
       "size": 0.5388888888888889,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -28425,7 +28425,7 @@
         "type": "point"
       },
       "size": 0.2963888888888889,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -28465,7 +28465,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -28519,7 +28519,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -28590,7 +28590,7 @@
         "type": "point"
       },
       "size": 0.7550911111111109,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -28651,7 +28651,7 @@
         "type": "point"
       },
       "size": 0.6682222222222222,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -28712,7 +28712,7 @@
         "type": "point"
       },
       "size": 0.3675222222222222,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -28752,7 +28752,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -28806,7 +28806,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -28877,7 +28877,7 @@
         "type": "point"
       },
       "size": 0.8768799999999998,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -28938,7 +28938,7 @@
         "type": "point"
       },
       "size": 0.7759999999999999,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -28999,7 +28999,7 @@
         "type": "point"
       },
       "size": 0.4268,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -29039,7 +29039,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -29093,7 +29093,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -29164,7 +29164,7 @@
         "type": "point"
       },
       "size": 0.974311111111111,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -29225,7 +29225,7 @@
         "type": "point"
       },
       "size": 0.8622222222222222,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -29286,7 +29286,7 @@
         "type": "point"
       },
       "size": 0.47422222222222227,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -29326,7 +29326,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -29380,7 +29380,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -29451,7 +29451,7 @@
         "type": "point"
       },
       "size": 0.9986688888888887,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -29512,7 +29512,7 @@
         "type": "point"
       },
       "size": 0.8837777777777777,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -29573,7 +29573,7 @@
         "type": "point"
       },
       "size": 0.4860777777777778,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -29613,7 +29613,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -29667,7 +29667,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -29738,7 +29738,7 @@
         "type": "point"
       },
       "size": 0.4198577777777778,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -29799,7 +29799,7 @@
         "type": "point"
       },
       "size": 0.3715555555555556,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -29860,7 +29860,7 @@
         "type": "point"
       },
       "size": 0.2043555555555556,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -29900,7 +29900,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -29954,7 +29954,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -30025,7 +30025,7 @@
         "type": "point"
       },
       "size": 0.5524444444444444,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -30086,7 +30086,7 @@
         "type": "point"
       },
       "size": 0.4888888888888889,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -30147,7 +30147,7 @@
         "type": "point"
       },
       "size": 0.2688888888888889,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -30187,7 +30187,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -30241,7 +30241,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -30312,7 +30312,7 @@
         "type": "point"
       },
       "size": 0.685031111111111,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -30373,7 +30373,7 @@
         "type": "point"
       },
       "size": 0.6062222222222222,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -30434,7 +30434,7 @@
         "type": "point"
       },
       "size": 0.33342222222222223,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -30474,7 +30474,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -30528,7 +30528,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -30599,7 +30599,7 @@
         "type": "point"
       },
       "size": 0.7955199999999999,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -30660,7 +30660,7 @@
         "type": "point"
       },
       "size": 0.704,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -30721,7 +30721,7 @@
         "type": "point"
       },
       "size": 0.3872,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -30761,7 +30761,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -30815,7 +30815,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -30886,7 +30886,7 @@
         "type": "point"
       },
       "size": 0.8839111111111111,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -30947,7 +30947,7 @@
         "type": "point"
       },
       "size": 0.7822222222222223,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -31008,7 +31008,7 @@
         "type": "point"
       },
       "size": 0.4302222222222223,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -31048,7 +31048,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -31102,7 +31102,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -31173,7 +31173,7 @@
         "type": "point"
       },
       "size": 0.9060088888888888,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -31234,7 +31234,7 @@
         "type": "point"
       },
       "size": 0.8017777777777777,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -31295,7 +31295,7 @@
         "type": "point"
       },
       "size": 0.44097777777777775,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -31335,7 +31335,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -31389,7 +31389,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -31460,7 +31460,7 @@
         "type": "point"
       },
       "size": 0.48665333333333327,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -31521,7 +31521,7 @@
         "type": "point"
       },
       "size": 0.43066666666666664,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -31582,7 +31582,7 @@
         "type": "point"
       },
       "size": 0.23686666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -31622,7 +31622,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -31676,7 +31676,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -31747,7 +31747,7 @@
         "type": "point"
       },
       "size": 0.6403333333333333,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -31808,7 +31808,7 @@
         "type": "point"
       },
       "size": 0.5666666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -31869,7 +31869,7 @@
         "type": "point"
       },
       "size": 0.3116666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -31909,7 +31909,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -31963,7 +31963,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -32034,7 +32034,7 @@
         "type": "point"
       },
       "size": 0.7940133333333332,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -32095,7 +32095,7 @@
         "type": "point"
       },
       "size": 0.7026666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -32156,7 +32156,7 @@
         "type": "point"
       },
       "size": 0.3864666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -32196,7 +32196,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -32250,7 +32250,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -32321,7 +32321,7 @@
         "type": "point"
       },
       "size": 0.9220799999999999,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -32382,7 +32382,7 @@
         "type": "point"
       },
       "size": 0.816,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -32443,7 +32443,7 @@
         "type": "point"
       },
       "size": 0.44880000000000003,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -32483,7 +32483,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -32537,7 +32537,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -32608,7 +32608,7 @@
         "type": "point"
       },
       "size": 1.0245333333333333,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -32669,7 +32669,7 @@
         "type": "point"
       },
       "size": 0.9066666666666667,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -32730,7 +32730,7 @@
         "type": "point"
       },
       "size": 0.49866666666666676,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -32770,7 +32770,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -32824,7 +32824,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -32895,7 +32895,7 @@
         "type": "point"
       },
       "size": 1.0501466666666666,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -32956,7 +32956,7 @@
         "type": "point"
       },
       "size": 0.9293333333333332,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -33017,7 +33017,7 @@
         "type": "point"
       },
       "size": 0.5111333333333333,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true
     },
@@ -33052,7 +33052,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -33212,7 +33212,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -33368,7 +33368,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -33510,7 +33510,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -33637,7 +33637,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -33797,7 +33797,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -33953,7 +33953,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -34095,7 +34095,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -34222,7 +34222,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -34319,7 +34319,7 @@
           0.3
         ]
       ],
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true,
       "velocity": [
@@ -34364,7 +34364,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -34457,7 +34457,7 @@
           0.3
         ]
       ],
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true,
       "velocity": [
@@ -34502,7 +34502,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -34571,7 +34571,7 @@
           0.3
         ]
       ],
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true,
       "velocity": [
@@ -34611,7 +34611,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -34708,7 +34708,7 @@
           0.3
         ]
       ],
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true,
       "velocity": [
@@ -34753,7 +34753,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -34846,7 +34846,7 @@
           0.3
         ]
       ],
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true,
       "velocity": [
@@ -34891,7 +34891,7 @@
         "type": "point"
       },
       "size": 0.01,
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "subEmitters": [
         {
@@ -34960,7 +34960,7 @@
           0.3
         ]
       ],
-      "space": "world",
+      "space": "local",
       "speed": 0,
       "sub": true,
       "velocity": [

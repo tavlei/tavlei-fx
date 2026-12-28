@@ -115,6 +115,64 @@ describe('a sub emission stays with its own carrier (quarks recycles dead partic
   });
 });
 
+describe('local death particles on a moving anchor', () => {
+  function run(space: 'local' | 'world') {
+    const carrier = em({
+      id: 'carrier', phase: 'impact', loop: false, lifetime: 0.05, rate: 0,
+      bursts: [{ time: 0, count: 1 }], speed: 0, velocity: [0, 3, 0], gravity: 0,
+      shape: { type: 'point' }, space: 'local', maxParticles: 2,
+      subEmitters: [{ trigger: 'death', emitter: 'pop' }],
+    });
+    const child = pop({
+      space, speed: 0, velocity: [0, 0, 0], gravity: 0, lifetime: 2,
+      bursts: [{ time: 0, count: 1 }, { time: .23, count: 1 }], shape: { type: 'point' },
+    });
+    const socket = new THREE.Object3D();
+    socket.position.set(2, 4, -3);
+    const inst = playFx(effect([carrier, child], 1), { from: socket, to: socket });
+    const scene = new THREE.Scene();
+    scene.add(inst.object, socket);
+    const childSystem = systems(inst)[1]!;
+    const positions = () => Array.from({ length: childSystem.particleNum }, (_, k) => {
+      const particle = childSystem.particles[k]!;
+      const out = new THREE.Vector3(particle.position.x, particle.position.y, particle.position.z);
+      if (particle.parentMatrix) out.applyMatrix4(new THREE.Matrix4().fromArray(particle.parentMatrix.elements));
+      return out;
+    });
+    return { inst, socket, positions };
+  }
+
+  for (const space of ['local', 'world'] as const) {
+    it(`keeps ${space} particles and delayed bursts in their own space after a carrier dies`, () => {
+      const { inst, socket, positions } = run(space);
+      for (let i = 0; i < 8; ++i) inst.step(DT);
+      const [origin] = positions();
+      expect(origin!.y).toBeGreaterThan(4);
+      const offset = new THREE.Vector3(1.5, 2, -1.25);
+      socket.position.add(offset);
+      const goal = space === 'local' ? origin!.clone().add(offset) : origin!;
+      for (let i = 0; i < 23; ++i) {
+        inst.step(DT);
+        for (const point of positions()) expect(point.distanceTo(goal)).toBeLessThan(1e-6);
+      }
+      expect(positions()).toHaveLength(2);
+      inst.dispose();
+    });
+  }
+
+  it('discards pending bursts before a pooled instance is reused at another location', () => {
+    const { inst, socket, positions } = run('local');
+    for (let i = 0; i < 8; ++i) inst.step(DT);
+    const first = positions()[0]!;
+    socket.position.y += 5;
+    inst.reset(socket, socket);
+    for (let i = 0; i < 27; ++i) inst.step(DT);
+    expect(positions()).toHaveLength(2);
+    for (const point of positions()) expect(point.y - first.y).toBeCloseTo(5);
+    inst.dispose();
+  });
+});
+
 describe('ground death fires death sub emitters', () => {
   const sub = () => pop({ bursts: [{ time: 0, count: 1 }], shape: { type: 'point' }, speed: 0, space: 'world' });
   const faller = (collision: NonNullable<Emitter['collision']>) =>
