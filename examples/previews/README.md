@@ -16,6 +16,8 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Fell an apple tree](https://tavlei.github.io/tavlei-fx/preview/?set=Woodcut&fx=death%2Fapple_fall%2Ftoon) or [download the four trees](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Woodcut.zip). These studies are still under review.
 
+[Aim the fall](https://tavlei.github.io/tavlei-fx/guides/tree-fall/) and freeze the frame when the first branch hits the ground. The [three.js example](../timber) plays both contacts even when a single frame spans them.
+
 Open `Open.html` to compare wood chips, apples, powder and petals. The files in `Models/` contain the rigid pieces and their textures. The trunk and lower branch pivot separately. The apple tree also has three moving fruits.
 
 In a game, place the model at the base of the tree and turn local +X toward the landing. Play `Fell` once and hold the last frame. Read `animations[0].extras.events` in the glTF JSON for three times in seconds. `cut` is the first spray of chips, `brush` is when the low branch touches down and `land` is when the crown strikes the ground. Leave the `root` node visible to keep the stump.

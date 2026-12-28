@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aim a falling tree in three.js · Tavlei FX</title>
+  <meta name="description" content="Try four animated trees, aim a fall and find the exact frame when the crown hits the ground. Download the GLBs, three.js code and offline demo.">
+  <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/guides/tree-fall/">
+  <meta property="og:title" content="Aim a falling tree in three.js">
+  <meta property="og:description" content="A playable guide to aiming a GLB and timing wood chips, snow and leaves. Includes four animated trees.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/guides/tree-fall/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="grove.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../../"><img src="mark.svg" width="30" height="28" alt="">Tavlei FX</a>
+    <nav aria-label="Library">
+      <a href="../../preview/?set=Woodcut">All four studies</a>
+      <a href="https://github.com/tavlei/tavlei-fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 3 6.1 6.7 1-4.9 4.7 1.2 6.7-6-3.1L6 21l1.2-6.7-4.9-4.7 6.7-1z"/></svg>Star on GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Aim a falling tree</h1>
+      <p>Choose a spot on the island, then fell the tree. Select a time to see what happens at each contact.</p>
+    </div>
+    <section class="work" aria-label="Interactive three.js example">
+      <div class="player">
+        <div class="screen">
+          <canvas id="stage" width="900" height="650" aria-label="Tree in a clearing. The yellow ring marks where the crown will hit. Use the direction slider to aim with a keyboard."></canvas>
+          <img id="still" alt="An apple tree on the shore of a small wooded island" src="cover.jpg">
+          <div id="notice" role="status">Loading the clearing…</div>
+          <button type="button" class="share" id="share" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.4.4l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.4-.4l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+            <span>Copy link</span>
+          </button>
+        </div>
+        <div class="playback">
+          <button type="button" class="play" id="play" disabled>
+            <svg class="triangle" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3l12 7L5 17z" /></svg>
+            <svg class="bars" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 4h3v12H5zM12 4h3v12h-3z" /></svg>
+            <span>Fell tree</span>
+          </button>
+          <button type="button" id="reset" class="reset" disabled title="Back to the start" aria-label="Back to the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1.4 7"/></svg></button>
+          <div id="track">
+            <div class="ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+            <input id="time" disabled type="range" min="0" max="2.5" value="0" step=".001" aria-label="Animation time in seconds">
+          </div>
+          <span class="timer" id="clock">0.00 s</span>
+          <button type="button" id="speed" disabled aria-label="Half speed" aria-pressed="false">½×</button>
+        </div>
+      </div>
+      <div class="controls">
+        <fieldset id="choose">
+          <legend>Tree</legend>
+          <div id="trees"><!-- trees --></div>
+        </fieldset>
+        <div class="angle">
+          <label for="aim">Direction <output id="degrees" for="aim">0°</output></label>
+          <input id="aim" type="range" min="-180" max="180" value="0" step="1" disabled>
+        </div>
+        <div class="contacts">
+          <h2>Contact times</h2>
+          <div id="events">
+            <button type="button" data-cue="cut" disabled><i></i><span>Trunk cut</span><b>—</b></button>
+            <button type="button" data-cue="brush" disabled><i></i><span>First branch</span><b>—</b></button>
+            <button type="button" data-cue="land" disabled><i></i><span>Crown lands</span><b>—</b></button>
+          </div>
+          <p id="gap"></p>
+        </div>
+        <div class="take">
+          <a id="model" class="primary" href="Models/apple.glb" download="tavlei-apple.glb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download apple.glb</span></a>
+          <a id="offline" href="Tavlei-FX-Tree-Fall.zip" download>All four trees and demo</a>
+        </div>
+      </div>
+    </section>
+    <p class="note" id="caption">The yellow ring marks where the crown will hit the ground. The stump stays put.</p>
+    <div class="copy-result"><span role="status" id="message"></span><textarea hidden readonly id="manual" rows="3" aria-label="Text to copy"></textarea></div>
+    <section class="lesson" id="use">
+      <div>
+        <h2>Use it in three.js</h2>
+        <p>Load <code id="filename">apple.glb</code> with <code>GLTFLoader</code>. Give the model a parent at the foot of the tree. Turn that parent so its local +X axis points toward the target.</p>
+        <p>The lower branch touches down first. The trunk keeps turning as the branch bends. Use <code>brush</code> for a small burst of debris and <code>land</code> for the heavier impact. Crossing both in one frame still fires both events.</p>
+        <p>Add the returned <code>heading</code> to your scene. Call <code>update(dt, onCue)</code> once per frame with seconds. The last frame holds until you call <code>dispose()</code> to detach the tree and restore the upright pose.</p>
+        <button id="agent" type="button" disabled>Copy task for agent</button>
+      </div>
+      <div class="code">
+        <div class="code-head"><a href="fell.mjs" download>fell.mjs</a><button type="button" id="copy">Copy code</button></div>
+        <pre tabindex="0" aria-label="Tree animation helper"><code id="source"><!-- function --></code></pre>
+      </div>
+    </section>
+    <section class="about">
+      <h2>What the files include</h2>
+      <p>Each GLB has an upright rest pose, a 2.5-second <code>Fell</code> animation and three event times. The demo adds the island and particles. The trees are <a href="../../preview/?set=Woodcut">studies under review</a>. The meshes and textures are CC0. The animation and code use the MIT license.</p>
+    </section>
+  </main>
+  <footer><a href="https://github.com/tavlei/tavlei-fx/tree/main/examples/timber">Source on GitHub</a><a href="../model-break/">Break a windmill</a><a href="../footfalls/">Leave footprints</a><a href="../../">Find a game effect</a></footer>
+</body>
+</html>
