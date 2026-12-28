@@ -17,6 +17,7 @@
 - [Time an impact on a moving target](https://tavlei.github.io/tavlei-fx/guides/projectile-impact/)
 - [Attach wings to an actor](https://tavlei.github.io/tavlei-fx/guides/moving-wings/)
 - [Place a print at each step](https://tavlei.github.io/tavlei-fx/guides/footfalls/)
+- [Aim a falling tree and time two contacts](https://tavlei.github.io/tavlei-fx/guides/tree-fall/)
 - [Interrupt an animated model at the current pose](https://tavlei.github.io/tavlei-fx/guides/model-break/)
 
 ## Roles
