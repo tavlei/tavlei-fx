@@ -18,7 +18,7 @@ namespace Tavlei.Fx.Core
         private static readonly string[] Spaces = { "local", "world" };
         private static readonly string[] Modes = { "billboard", "stretched", "horizontal", "mesh" };
         private static readonly string[] Textures = { "soft_circle", "ring", "spark", "noise", "disc", "ring_hard", "star", "puff", "streak", "crescent", "flash" };
-        private static readonly string[] Blends = { "additive", "alpha", "premultiplied" };
+        private static readonly string[] Blends = { "additive", "alpha", "premultiplied", "opaque" };
         private static readonly string[] Culls = { "none", "back", "front" };
         private static readonly string[] MotionKinds = { "none", "straight", "arc", "homing" };
         private static readonly string[] Lifecycles = { "one_shot", "loop", "compound" };
@@ -433,6 +433,8 @@ namespace Tavlei.Fx.Core
                     throw new FxirException(track, "expected an emitter with its own phase");
                 em.OffsetOverPhase = ParsePhaseTrack(e["offsetOverPhase"], track);
             }
+            if (em.Render.Blend == "opaque" && (em.Render.Mode != "mesh" || em.Trail != null || em.Render.Material != null))
+                throw new FxirException(rp + ".blend", "opaque needs a solid mesh without a trail or material stack");
             if (r["cull"] != null && em.Render.Mode != "mesh")
                 throw new FxirException(rp + ".cull", "render.cull works only with render.mode \"mesh\"; remove it from sprite emitters");
             return em;

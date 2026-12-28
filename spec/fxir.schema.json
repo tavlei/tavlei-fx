@@ -1180,7 +1180,8 @@
                 "enum": [
                   "additive",
                   "alpha",
-                  "premultiplied"
+                  "premultiplied",
+                  "opaque"
                 ]
               },
               "intensity": {

@@ -12,6 +12,7 @@ Shader "Tavlei/FX/Particle"
         [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src blend", Float) = 5
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst blend", Float) = 1
         [Enum(UnityEngine.Rendering.CullMode)] _TfxCull ("Cull", Float) = 0
+        [ToggleUI] _TfxZWrite ("Write depth", Float) = 0
         _TfxColorScale ("Colour scale (render.intensity)", Float) = 1
         _TfxFlipbookBlend ("_TfxFlipbookBlend", Float) = 0
         _TfxDistortionStrength ("_TfxDistortionStrength", Float) = 0
@@ -55,6 +56,7 @@ Shader "Tavlei/FX/Particle"
             float _SrcBlend;
             float _DstBlend;
             float _TfxCull;
+            float _TfxZWrite;
             float _TfxColorScale;
             float _TfxFlipbookBlend;
             float _TfxDistortionStrength;
@@ -265,7 +267,7 @@ Shader "Tavlei/FX/Particle"
                 rgb = n_rgb;
             }
             #endif
-            return half4(rgb, alpha);
+            return half4(rgb, _TfxZWrite > 0.5 ? 1.0 : alpha);
         }
         ENDHLSL
 
@@ -276,7 +278,7 @@ Shader "Tavlei/FX/Particle"
             Name "TavleiFxParticle"
             Tags { "LightMode" = "UniversalForward" }
             Blend [_SrcBlend] [_DstBlend]
-            ZWrite Off
+            ZWrite [_TfxZWrite]
             Cull [_TfxCull]
 
             HLSLPROGRAM
@@ -303,7 +305,7 @@ Shader "Tavlei/FX/Particle"
             Name "TavleiFxRefraction"
             Tags { "LightMode" = "TavleiFxRefraction" }
             Blend [_SrcBlend] [_DstBlend]
-            ZWrite Off
+            ZWrite [_TfxZWrite]
             Cull [_TfxCull]
 
             HLSLPROGRAM

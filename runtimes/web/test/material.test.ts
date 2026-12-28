@@ -17,6 +17,19 @@ const tex = () => new THREE.Texture();
 const NOISE: MaterialStack = { nodes: [{ node: 'noise', scale: 2, scroll: [0.5, 0], octaves: 2, seed: 3 }] };
 
 describe('materialFor', () => {
+  it.each(['tsl', 'glsl'] as const)('keeps solid and transparent draws separate in %s', (kind) => {
+    const texture = tex();
+    const solid = materialFor(planMaterial(undefined, [], 'opaque'), texture, kind);
+    const alpha = materialFor(planMaterial(undefined, [], 'alpha'), texture, kind);
+    expect(solid.transparent).toBe(false);
+    expect(solid.depthWrite).toBe(true);
+    expect(solid.blending).toBe(THREE.NoBlending);
+    expect(alpha.transparent).toBe(true);
+    expect(alpha.depthWrite).toBe(false);
+    expect(alpha.blending).toBe(THREE.NormalBlending);
+    expect(solid.type).not.toBe(alpha.type);
+  });
+
   it('GLSL: one #define per plan keyword and uniforms from the plan', () => {
     const plan = planMaterial({ nodes: [...NOISE.nodes, { node: 'emissive', intensity: 2.5 }] }, [], 'additive');
     const base = tex();

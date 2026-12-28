@@ -30,6 +30,10 @@ In an authored `.fx.ts`, set `rotation3dOverPhase` on a local mesh emitter with 
 
 The XYZ angles apply in the emitter’s local frame after aiming. The particle’s initial `rotation3d` stays relative to that frame. The final angle holds until the phase restarts. For continuous loops match the first and last orientation. Use a compiler and runtime from the same revision with this field in the schema. The preview.2 packages predate it.
 
+## Keep solid parts in front of one another
+
+Use `render.blend: 'opaque'` on a plain mesh such as a solid roof or wall. It writes depth before the transparent particles, so the nearest face wins as the camera moves. The renderer ignores alpha, including transparent areas of the texture. For an entrance or exit, animate size or position. Keep smoke, cutouts, material stacks and trail emitters on their existing blend modes.
+
 ## Match the action
 
 Use `npx tavlei-fx list --role explosion` to compare variants such as `explosion/small` and `explosion/large`. Check world scale, height and camera framing in the actual scene. Test at gameplay speed and during repeated casts. If the requested action has no suitable match, explain what is missing and propose a nearby effect or custom implementation. Keep generated files intact.

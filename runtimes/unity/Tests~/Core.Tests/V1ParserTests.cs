@@ -128,6 +128,23 @@ namespace Tavlei.Fx.Core.Tests
         private static JObject Fixture(string name) => JObject.Parse(File.ReadAllText(Path.Combine(Root, "spec", "test", "fixtures", name + ".json")));
 
         [Fact]
+        public void SolidPlatesUseOpaquePassAndRejectTrailsSpritesAndMaterials()
+        {
+            var plates = FxirParser.Parse(Fixture("solid-plates").ToString());
+            Assert.All(plates.Emitters, e => Assert.Equal("opaque", e.Render.Blend));
+            var trail = Fixture("mesh-min");
+            ((JObject)trail["emitters"][0]["render"]).Remove("material");
+            var shaded = Fixture("mesh-min");
+            ((JObject)shaded["emitters"][0]).Remove("trail");
+            foreach (var example in new[] { Fixture("loop-min"), trail, shaded })
+            {
+                example["emitters"][0]["render"]["blend"] = "opaque";
+                var e = Assert.Throws<FxirException>(() => FxirParser.Parse(example.ToString()));
+                Assert.StartsWith("emitters[0].render.blend", e.Message);
+            }
+        }
+
+        [Fact]
         public void RenderCullDefaultsToBackAndIsMeshOnly()
         {
             var o = Fixture("mesh-min");
