@@ -39,7 +39,7 @@ import { softParticleFade, tileUV } from 'three.quarks/webgpu';
 // TSL nodes are loosely typed in @types/three; the hook contract only needs "a node".
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Node = any;
-export type Blend = 'additive' | 'alpha' | 'premultiplied';
+export type Blend = 'additive' | 'alpha' | 'premultiplied' | 'opaque';
 /** Per-particle inputs every material node may read (the same names in GLSL: struct `TfxParticleInputs`). */
 export type ParticleInputs = {
   uv: Node; uv2: Node; frameBlend: Node; color: Node; age: Node; ndotv: Node; depthFade: Node;
@@ -71,9 +71,10 @@ export type Hook =
 type HookSource = THREE.Material & { tfxHook?: Hook };
 
 function applyBlend(m: THREE.Material, blend: Blend): void {
-  m.transparent = true;
-  m.depthWrite = false;
-  m.blending = blend === 'additive' ? THREE.AdditiveBlending : THREE.NormalBlending;
+  m.transparent = blend !== 'opaque';
+  m.depthWrite = blend === 'opaque';
+  m.blending = blend === 'opaque' ? THREE.NoBlending :
+    blend === 'additive' ? THREE.AdditiveBlending : THREE.NormalBlending;
   m.premultipliedAlpha = blend === 'premultiplied';
 }
 
@@ -182,7 +183,7 @@ function vertexTail(callVertex: boolean): string {
 ${callVertex ? '  tfxVertex();\n' : ''}`;
 }
 
-function fragmentShader(body: string): string {
+function fragmentShader(body: string, opaque: boolean): string {
   return `#include <common>
 #include <color_pars_fragment>
 #include <map_pars_fragment>
@@ -205,6 +206,7 @@ void main() {
 #endif
   vec2 tfxScreenUv = 0.5 * vTfxClip.xy / vTfxClip.w + 0.5;
   gl_FragColor = tfxFragment(TfxParticleInputs(vUv, vTfxUv2, vTfxFrameBlend, vColor, vTfxAge, vTfxNdotV, tfxDepthFade, tfxScreenUv));
+${opaque ? '  gl_FragColor.a = 1.0;' : ''}
 #ifdef USE_ALPHATEST
   if (gl_FragColor.a < alphaTest) discard;
 #endif
@@ -228,7 +230,7 @@ function hookShaderMaterial(m: THREE.ShaderMaterial, hook: Extract<Hook, { kind:
     .replace(VERT_MAIN, `attribute float ${AGE};\n${VARYINGS}\n${hook.vertexExtra}\n${VERT_MAIN}`)
     .replace(VERT_END, `${VERT_END}\n${vertexTail(callVertex)}`);
   if (m.vertexShader.includes('attribute vec4 rotation;')) m.defines = { ...m.defines, TFX_MESH: '' };
-  m.fragmentShader = fragmentShader(hook.fragment);
+  m.fragmentShader = fragmentShader(hook.fragment, !m.transparent);
   Object.assign(m.uniforms, hook.uniforms); // the same Uniform objects: live updates reach every batch
   m.userData[HOOKED] = true;
   m.needsUpdate = true;
@@ -265,7 +267,7 @@ export function nodeInputs(settings: { uTileCount: number; vTileCount: number; r
 function hookNodeMaterial(m: NodeBatchMaterial, build: NodeBuild, settings: { uTileCount: number; vTileCount: number; renderMode: number }): void {
   if (m.userData[HOOKED]) return;
   const out = build(nodeInputs(settings, m.softParticles, m.depthTexture !== null));
-  m.colorNode = vec4(out.color, out.alpha);
+  m.colorNode = vec4(out.color, m.transparent ? out.alpha : float(1));
   m.opacityNode = float(1);
   m.userData[HOOKED] = true;
   m.needsUpdate = true;
@@ -351,6 +353,14 @@ export function hookBatches(r: BaseBatchedRenderer): void {
     if (b.isWebGPUBatch) patchNodeBatchMaterial(b.material as THREE.Material, b.settings.renderMode);
     const hook = (src as HookSource).tfxHook;
     if (!hook) continue;
+    // The WebGPU and classic quarks batches derive different depth defaults.
+    // The source material always selects the lane and owns the depth policy.
+    if (!src.transparent) {
+      const material = b.material as THREE.Material;
+      material.transparent = false;
+      material.depthWrite = true;
+      material.blending = THREE.NoBlending;
+    }
     if (hook.kind === 'glsl' && !b.isWebGPUBatch) {
       hookShaderMaterial(b.material as THREE.ShaderMaterial, hook);
       const before = hook.beforeDraw;

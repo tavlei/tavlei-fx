@@ -80,7 +80,8 @@ export function batchKey(e: DrawLayer): string {
 }
 
 /**
- * Layer draw order: emitter ids bottom to top. Layers draw in ascending `render.order` (absent = 0; later = on top).
+ * Opaque mesh batches draw first and write depth. Within each pass layers draw
+ * in ascending `render.order` (absent = 0). The depth test still masks hidden pixels.
  * Within one order the web draws batches (`batchKey`) in the order of their first emitter, and the emitters of a batch
  * together in emitter order: an emitter that shares a batch with an earlier one draws with it, under emitters listed
  * between them (explosion/magic: the rings, listed after the smoke puff, draw over the dome puffs listed after them).
@@ -94,7 +95,7 @@ export function drawSequence(emitters: readonly DrawLayer[]): string[] {
     const order = e.render.order ?? 0;
     const k = JSON.stringify([order, batchKey(e)]);
     if (!first.has(k)) first.set(k, i);
-    return { id: e.id, order, batch: first.get(k)!, i };
+    return { id: e.id, pass: e.render.blend === 'opaque' ? 0 : 1, order, batch: first.get(k)!, i };
   });
-  return rows.sort((a, b) => a.order - b.order || a.batch - b.batch || a.i - b.i).map((e) => e.id);
+  return rows.sort((a, b) => a.pass - b.pass || a.order - b.order || a.batch - b.batch || a.i - b.i).map((e) => e.id);
 }

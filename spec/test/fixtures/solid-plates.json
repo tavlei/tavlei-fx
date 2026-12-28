@@ -1,0 +1,126 @@
+{
+  "fxir": "1.0",
+  "id": "spawn/plates",
+  "style": "toon",
+  "duration": 1,
+  "seed": 19,
+  "taxonomy": {
+    "role": "spawn",
+    "attach": ["point"],
+    "lifecycle": "one_shot",
+    "intensity": "basic",
+    "perf": "pc"
+  },
+  "phases": [
+    {
+      "name": "impact",
+      "start": 0,
+      "end": 1
+    }
+  ],
+  "motion": {
+    "kind": "none"
+  },
+  "defaultElement": "fire",
+  "elements": {
+    "fire": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "id": "red",
+      "phase": "impact",
+      "anchor": "target",
+      "space": "local",
+      "loop": false,
+      "maxParticles": 1,
+      "lifetime": 1,
+      "speed": 0,
+      "size": 1.75,
+      "rate": 0,
+      "bursts": [
+        {
+          "time": 0,
+          "count": 1
+        }
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "offsetOverPhase": [
+        [[0, 0]],
+        [[0, 1]],
+        [
+          [0, 0.63],
+          [1, -0.63]
+        ]
+      ],
+      "colorOverLifetime": [
+        {
+          "t": 0,
+          "color": "#ff0000",
+          "a": 1
+        }
+      ],
+      "render": {
+        "mode": "mesh",
+        "mesh": {
+          "procedural": "quad"
+        },
+        "texture": "disc",
+        "blend": "opaque",
+        "cull": "none",
+        "intensity": 1,
+        "order": -2
+      }
+    },
+    {
+      "id": "blue",
+      "phase": "impact",
+      "anchor": "target",
+      "space": "local",
+      "loop": false,
+      "maxParticles": 1,
+      "lifetime": 1,
+      "speed": 0,
+      "size": 1.75,
+      "rate": 0,
+      "bursts": [
+        {
+          "time": 0,
+          "count": 1
+        }
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "offsetOverPhase": [
+        [[0, 0]],
+        [[0, 1]],
+        [
+          [0, -0.63],
+          [1, 0.63]
+        ]
+      ],
+      "colorOverLifetime": [
+        {
+          "t": 0,
+          "color": "#0000ff",
+          "a": 1
+        }
+      ],
+      "render": {
+        "mode": "mesh",
+        "mesh": {
+          "procedural": "quad"
+        },
+        "texture": "disc",
+        "blend": "opaque",
+        "cull": "none",
+        "intensity": 1,
+        "order": 2
+      }
+    }
+  ]
+}

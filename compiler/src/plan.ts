@@ -3,7 +3,7 @@
 import { NODE_ORDER, linearToSrgb, srgbToLinear, type Gradient, type MaterialNode, type MaterialStack } from '@tavlei-fx/spec';
 import { NODES, paramName } from './nodes';
 
-export type Blend = 'additive' | 'alpha' | 'premultiplied';
+export type Blend = 'additive' | 'alpha' | 'premultiplied' | 'opaque';
 export type MaterialPlan = {
   shader: 'Tavlei/FX/Particle';
   blend: Blend;

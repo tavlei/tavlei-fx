@@ -128,7 +128,7 @@ const Emitter = z.strictObject({
     stretch: num.optional(),
     mesh: MeshRef.optional(),
     texture: TextureRef,
-    blend: z.enum(['additive', 'alpha', 'premultiplied']),
+    blend: z.enum(['additive', 'alpha', 'premultiplied', 'opaque']),
     intensity: nonNeg,
     material: z.string().min(1).optional(),
     cull: z.enum(['none', 'back', 'front']).optional(),
@@ -252,6 +252,8 @@ export const FxirSchema = z
 
       if (e.render.mode === 'mesh' && !e.render.mesh)
         bad(at('render', 'mesh'), 'render.mode "mesh" needs render.mesh (procedural or { file })');
+      if (e.render.blend === 'opaque' && (e.render.mode !== 'mesh' || e.trail || e.render.material))
+        bad(at('render', 'blend'), 'opaque needs a solid mesh without a trail or material stack');
       if (e.render.cull !== undefined && e.render.mode !== 'mesh')
         bad(at('render', 'cull'), 'render.cull works only with render.mode "mesh"; remove it from sprite emitters');
       if (e.offsetOverPhase && (e.sub || !e.phase))
@@ -378,7 +380,8 @@ export type Emitter = {
     stretch?: number;
     mesh?: MeshRef;
     texture: TextureRef;
-    blend: 'additive' | 'alpha' | 'premultiplied';
+    /** Opaque skips alpha blending and writes depth. Use only for solid, unmasked meshes. */
+    blend: 'additive' | 'alpha' | 'premultiplied' | 'opaque';
     intensity: number;
     /** Key into `Fxir.materials`. */
     material?: string;

@@ -71,7 +71,7 @@ namespace Tavlei.Fx.Core
         public double Stretch;
         public FxMeshRef Mesh; // null unless given
         public FxTextureRef Texture;
-        public string Blend;   // additive | alpha | premultiplied
+        public string Blend;   // additive | alpha | premultiplied | opaque
         public double Intensity;
         public string Material; // key into FxirEffect.Materials, null when absent
         public string Cull = "back"; // mesh mode: none | back | front (faces not drawn); absent = back

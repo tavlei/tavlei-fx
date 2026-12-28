@@ -52,7 +52,10 @@ namespace Tavlei.Fx
             m.SetFloat("_DstBlend", (float)dst);
             m.SetFloat("_TfxCull", (float)cull);
             m.SetFloat("_TfxColorScale", intensity);
-            m.renderQueue = (int)RenderQueue.Transparent;
+            var opaque = plan.Blend == "opaque";
+            m.SetFloat("_TfxZWrite", opaque ? 1f : 0f);
+            if (opaque) m.SetOverrideTag("RenderType", "Opaque");
+            m.renderQueue = (int)(opaque ? RenderQueue.Geometry : RenderQueue.Transparent);
             m.SetTexture("_BaseMap", baseTex);
             foreach (var kw in plan.Keywords) m.EnableKeyword(kw);
             foreach (var f in plan.Floats) m.SetFloat(f.Key, f.Value);
@@ -84,10 +87,11 @@ namespace Tavlei.Fx
         {
             switch (blend)
             {
+                case "opaque": return (BlendMode.One, BlendMode.Zero);
                 case "additive": return (BlendMode.SrcAlpha, BlendMode.One);
                 case "alpha": return (BlendMode.SrcAlpha, BlendMode.OneMinusSrcAlpha);
                 case "premultiplied": return (BlendMode.One, BlendMode.OneMinusSrcAlpha);
-                default: throw new FxirException("render.blend", "unknown blend \"" + blend + "\", expected additive | alpha | premultiplied");
+                default: throw new FxirException("render.blend", "unknown blend \"" + blend + "\", expected additive | alpha | premultiplied | opaque");
             }
         }
 

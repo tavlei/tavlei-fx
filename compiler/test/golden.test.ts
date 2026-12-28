@@ -59,7 +59,7 @@ describe('generated files', () => {
       expect(checkShaders(tmp)).toEqual([]);
       const rel = 'runtimes/unity/Shaders/TavleiFxParticle.shader';
       const text = readFileSync(join(tmp, rel), 'utf8');
-      writeFileSync(join(tmp, rel), text.replace('ZWrite Off', 'ZWrite On'));
+      writeFileSync(join(tmp, rel), text.replace('ZWrite [_TfxZWrite]', 'ZWrite On'));
       expect(checkShaders(tmp)).toEqual([rel]);
     } finally {
       rmSync(tmp, { recursive: true, force: true });
@@ -97,6 +97,14 @@ describe('generated TSL', () => {
 });
 
 describe('HLSL cull (FXIR render.cull)', () => {
+  it('writes depth for opaque mesh particles only', () => {
+    const s = shaderOutputs()['runtimes/unity/Shaders/TavleiFxParticle.shader']!;
+    expect(s).toContain('ZWrite [_TfxZWrite]');
+    expect(s).toContain('_TfxZWrite ("Write depth", Float) = 0');
+    expect(s).toContain('float _TfxZWrite;');
+    expect(s).toContain('half4(rgb, _TfxZWrite > 0.5 ? 1.0 : alpha)');
+  });
+
   it('culling is a material property (_TfxCull, default Off), not a fixed Cull Off', () => {
     const s = emitHlsl();
     expect(s).toContain('Cull [_TfxCull]');

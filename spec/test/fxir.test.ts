@@ -80,7 +80,7 @@ describe('FXIR v1 (orb fixture)', () => {
   it('error names path and allowed values for bad blend', () => {
     const j = load();
     j.emitters[0].render.blend = 'add';
-    expect(errorsOf(j)).toContain('emitters[0].render.blend: expected "additive" | "alpha" | "premultiplied", got "add"');
+    expect(errorsOf(j)).toContain('emitters[0].render.blend: expected "additive" | "alpha" | "premultiplied" | "opaque", got "add"');
   });
 
   it('exported JSON schema equals z.toJSONSchema(FxirSchema)', () => {
