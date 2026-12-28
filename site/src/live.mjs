@@ -402,6 +402,7 @@ export function buildPublic(data, registry) {
     '- [Time an impact on a moving target](' + arena + '/guides/projectile-impact/)',
     '- [Attach wings to an actor](' + arena + '/guides/moving-wings/)',
     '- [Place a print at each step](' + arena + '/guides/footfalls/)',
+    '- [Aim a falling tree and time two contacts](' + arena + '/guides/tree-fall/)',
     '- [Interrupt an animated model at the current pose](' + arena + '/guides/model-break/)',
     '',
     '## Roles',
