@@ -1,5 +1,6 @@
 // Pack only the explicit inputs requested on the command line. A passing render
 // makes a study eligible for this viewer, never for a release on its own.
+import { publishPoster } from '../site/scripts/poster-png.mjs';
 import { framing } from '../site/scripts/framing.mjs';
 import { writeProjectKit } from './study-kit';
 import { assetsFor } from './fx-assets.mjs';
@@ -172,7 +173,7 @@ for (let i = 0; i < args.length; i += 3) {
       travelFrame(fx) ??
       report.results.find((r) => r.name === 'silhouette')?.detail.match(/frame_\d\d\.png/)?.[0] ??
       'frame_04.png';
-    copy(join(dir, frame), 'thumbs/' + slug + '.png');
+    publishPoster(join(dir, frame), join(root, 'thumbs', slug + '.png'));
     copy(join(dir, 'anim.gif'), 'motion/' + slug + '.gif');
     // Format JSON for editing only when a player downloads the project.
     const data = join(root, 'data', slug + '.json');

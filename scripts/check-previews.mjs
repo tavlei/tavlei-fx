@@ -43,6 +43,10 @@ try {
     assert.equal(await page.locator('#' + id).isEnabled(), true, id + ' after first selection');
   }
   assert.equal(await cards.count(), rows.length);
+  if (rows.length > 80) {
+    await page.waitForFunction(() => document.querySelector('#cards img')?.naturalWidth > 0);
+    assert.ok((await page.locator('#cards img[src]').count()) < 40, 'Limit initial requests to nearby cards');
+  }
   const framed = await cards.evaluateAll((cards) =>
     cards.map((card) => {
       const thumb = card.querySelector('picture img');
@@ -57,7 +61,12 @@ try {
   }
   assert.equal(await page.locator('#play').textContent(), 'Play');
   for (const row of rows) {
-    const button = page.locator('button:has(img[src="thumbs/' + row.slug + '.png"])');
+    const button = page.locator('button[data-study="' + row.slug + '"]');
+    await button.scrollIntoViewIfNeeded();
+    await page.waitForFunction((id) => {
+      const image = document.querySelector('button[data-study="' + id + '"] img');
+      return image?.getAttribute('src') === 'thumbs/' + id + '.png' && image.naturalWidth > 0;
+    }, row.slug);
     await button.click();
     await page.locator('#play').waitFor();
     assert.equal(new URL(page.url()).searchParams.get('fx'), row.slug);
@@ -134,7 +143,7 @@ try {
     const term = translated.aliases.find((name) => /[а-яё]/i.test(name));
     const previous = page.url();
     await page.locator('#search').fill(term.toUpperCase().replaceAll(' ', '  '));
-    assert.ok(await page.locator('button:has(img[src="thumbs/' + translated.slug + '.png"])').isVisible());
+    assert.ok(await page.locator('button[data-study="' + translated.slug + '"]').isVisible());
     assert.equal(page.url(), previous);
     await page.goto(base + '?lang=ru&fx=' + encodeURIComponent(translated.slug));
     await page.locator('#play').waitFor();

@@ -3,6 +3,7 @@ import { copyFileSync, readFileSync, mkdirSync, globSync, existsSync } from 'nod
 import { dirname, join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { buildSync } from 'esbuild';
+import { publishPoster } from './poster-png.mjs';
 import { stillName } from '../../scripts/still-name.mjs';
 import { publicIndex } from '../../spec/src/search/browser.ts';
 import { loadCore } from '../../tools/cli/src/core.ts';
@@ -104,7 +105,7 @@ for (const [slug, path] of inputs) {
   const row = registry.get(slug);
   for (const element of row.elements) {
     const stem = stillName(slug, row.element, element);
-    copy(join(cache, stem + '.png'), 'thumbs/' + stem + '.png');
+    publishPoster(join(cache, stem + '.png'), join(root, 'thumbs', stem + '.png'));
   }
 }
 for (const file of assets)
