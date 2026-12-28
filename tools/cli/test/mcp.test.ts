@@ -6,21 +6,100 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { describe, expect, it } from 'vitest';
 import { createServer } from '../src/mcp';
 
-async function connect() {
-  const server = createServer();
+async function connect(read?: import('../src/frames').FrameReader) {
+  const server = createServer(undefined, read);
   const [a, b] = InMemoryTransport.createLinkedPair();
   const client = new Client({ name: 'test', version: '0.0.0' });
   await Promise.all([server.connect(a), client.connect(b)]);
   return client;
 }
-const json = (r: unknown) => JSON.parse(((r as { content: { text: string }[] }).content[0]!).text);
+const json = (r: unknown) => JSON.parse((r as { content: { text: string }[] }).content[0]!.text);
 
 describe('MCP server', () => {
   it('lists tools with short descriptions', async () => {
     const c = await connect();
     const { tools } = await c.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(['find_effect', 'list_combos', 'list_effects', 'show_combo', 'show_effect']);
-    for (const t of tools) expect((t.description ?? '').length).toBeLessThan(500);
+    expect(tools.map((t) => t.name).sort()).toEqual([
+      'find_effect',
+      'list_combos',
+      'list_effects',
+      'show_combo',
+      'show_effect',
+    ]);
+    for (const t of tools) {
+      expect((t.description ?? '').length).toBeLessThan(500);
+      expect(t.inputSchema.properties?.frames).toBeUndefined();
+    }
+  });
+  it('attaches local samples only on an explicit request in a visual client', async () => {
+    const calls: string[] = [];
+    const client = await connect(({ registryKey, element }) => {
+      calls.push(registryKey + ':' + element);
+      return { steps: [6, 15, 30], jpeg: Buffer.from(registryKey + element).toString('base64') };
+    });
+    try {
+      const { tools } = await client.listTools();
+      expect(
+        tools
+          .filter((t) => t.inputSchema.properties?.frames)
+          .map((t) => t.name)
+          .sort(),
+      ).toEqual(['find_effect', 'show_effect']);
+      const name = 'find_effect';
+      const phrase = 'projectile/orb:ice';
+      const plain = await client.callTool({ name, arguments: { phrase } });
+      expect(plain.content).toHaveLength(1);
+      expect(calls).toHaveLength(0);
+      const visual = await client.callTool({ name, arguments: { phrase, frames: true } });
+      expect(visual.structuredContent).toEqual(plain.structuredContent);
+      expect(json(visual)).toEqual(json(plain));
+      expect(visual.content).toEqual([
+        expect.objectContaining({ type: 'text' }),
+        { type: 'text', text: 'projectile/orb/toon · ice · three.js WebGL · 0.10 s, 0.25 s, 0.50 s' },
+        {
+          type: 'image',
+          mimeType: 'image/jpeg',
+          data: Buffer.from('projectile/orb/toonice').toString('base64'),
+        },
+      ]);
+      expect(calls).toEqual(['projectile/orb/toon:ice']);
+      const pair = await client.callTool({
+        name: 'show_effect',
+        arguments: { id: 'aura/wings', frames: true },
+      });
+      expect(json(pair).examples.length).toBeGreaterThan(1);
+      expect(pair.content).toHaveLength(1 + json(pair).examples.length * 2);
+      expect(calls.slice(1)).toEqual(
+        json(pair).examples.map(
+          (e: { registryKey: string; element: string }) => e.registryKey + ':' + e.element,
+        ),
+      );
+      const before = calls.length;
+      for (const id of ['no/match', '../../anything', 'aura/wings:../../any']) {
+        expect(
+          (await client.callTool({ name: 'show_effect', arguments: { id, frames: true } })).isError,
+        ).toBe(true);
+      }
+      expect(calls).toHaveLength(before);
+    } finally {
+      await client.close();
+    }
+  });
+  it('keeps an exact poster link when a local image is missing', async () => {
+    const client = await connect(() => undefined);
+    try {
+      const reply = await client.callTool({
+        name: 'show_effect',
+        arguments: { id: 'projectile/orb:ice', frames: true },
+      });
+      expect(reply.isError).toBeFalsy();
+      expect(reply.content).toEqual([
+        expect.objectContaining({ type: 'text' }),
+        { type: 'text', text: expect.stringContaining('catalog/thumbs/projectile/orb/toon.ice.png') },
+      ]);
+    } finally {
+      await client.close();
+    }
   });
   it('lists combos and returns only selected layers, code and package assets', async () => {
     const c = await connect();

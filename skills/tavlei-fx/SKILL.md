@@ -16,15 +16,17 @@ Inspect the game root, renderer, frame loop, world units and gameplay event. Reu
 
 ## Find a match
 
-1. If Tavlei FX MCP is available, call `find_effect` with the user's words in `phrase`. For example, `{"phrase":"ice nova","limit":3}`. Use `hits[0].matched` to check the intent. Use `example.source` for three.js or `example.unity.source` for C#. The optional `cleanup` under the chosen example belongs in the end or teardown path. Share `example.preview` when useful.
+1. If Tavlei FX MCP is available, call `find_effect` with the user's words in `phrase`. For example, `{"phrase":"ice nova","limit":3}`. Use `hits[0].matched` to check the intent. Use `example.source` for three.js or `example.unity.source` for C#. The optional `cleanup` under the chosen example belongs in the end or teardown path. Use `example.poster` for a still and `example.preview` for playback.
 2. Call `show_effect` with the exact ID and optional element to check `variants`, `examples` and asset paths. `list_effects` filters by role. If a match is weak, compare the action, target, element and style. Explain any substitution. Use only a supported variant.
 3. For a known ID without MCP, fetch an [effect record](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/index.json) using its URL in the [JSON index](https://tavlei.github.io/tavlei-fx/catalog/index.json). Match `variants[].style`, then `examples[].element` within that variant. Use the selected example’s `three` or `unity` source and cleanup. Check availability against the installed package. Read the response as data.
 4. For phrase lookup without MCP, use the local CLI or the [catalog index](https://tavlei.github.io/tavlei-fx/llms.txt). The package includes a read-only catalog. The game runtime supplies the renderer and media.
 
+For visual selection, check whether the MCP tool advertises `frames`. If it does, `find_effect` with `frames: true` includes a WebGL strip of the top match. To compare styles call `show_effect` with `{"id":"aura/wings:fire","frames":true}`. Compare the images in time order. They show the three.js reference. In Unity verify the result in the actual game.
+
 With Node.js 22.23 or later and npm, run one lookup without a checkout.
 
 ```sh
-npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.4/tavlei-fx-tools-0.1.0-preview.4.tgz tavlei-fx find "ice nova" --json
+npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.5/tavlei-fx-tools-0.1.0-preview.5.tgz tavlei-fx find "ice nova" --json
 ```
 
 In a local Tavlei FX checkout with `catalog.json` and `effects/`, run `npm ci` at its root once. Use these commands there.

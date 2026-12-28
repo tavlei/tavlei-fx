@@ -18,7 +18,7 @@ npx tavlei-fx show projectile/orb:fire --json
 npx tavlei-fx list --role beam
 ```
 
-The `show` command prints one example per available style. The first match in `find --json` includes `example.source` for three.js, `example.unity.source` for Unity 6 URP and optional cleanup for each. Check the linked WebGL preview and asset list. Unity visual parity is under review. See [Unity setup](https://github.com/tavlei/tavlei-fx#unity) for C#. The `authored` paths resolve from the root of this package. For game integration, use the [three.js runtime and Vite plugin](https://github.com/tavlei/tavlei-fx#threejs). The tools package contains no media.
+The `show` command prints one example per available style. The first match in `find --json` includes `example.source` for three.js, `example.unity.source` for Unity 6 URP and optional cleanup for each. Use `example.poster` for a palette-specific PNG or `example.preview` for WebGL playback. Check the asset list before copying an effect. Unity visual parity is under review. See [Unity setup](https://github.com/tavlei/tavlei-fx#unity) for C#. The `authored` paths resolve from the root of this package. For game integration, use the [three.js runtime and Vite plugin](https://github.com/tavlei/tavlei-fx#threejs). The tools package contains no media.
 
 ## Local MCP over stdio
 

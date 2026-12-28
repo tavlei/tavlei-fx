@@ -3,8 +3,8 @@
   "name": "tavlei-fx",
   "display_name": "Tavlei FX",
   "version": "{{version}}",
-  "description": "Describe a game effect and get three.js and Unity 6 URP calls, cleanup and a playable preview.",
-  "long_description": "Search a local copy of the Tavlei FX catalog in English, Russian, Chinese or Japanese. Inspect a three.js or C# example, pick an element and open a WebGL preview. Unity visual parity is under review. Includes five read-only MCP tools. Previews and starter downloads are public links that open in your browser.",
+  "description": "Find a 3D game effect, inspect its motion offline and get the Unity 6 URP or three.js call.",
+  "long_description": "Search the local Tavlei FX catalog in English, Russian, Chinese or Japanese. Ask for WebGL frames with timestamps to compare styles before integrating an effect. Read both engine calls and cleanup instructions. Links open interactive previews in your browser. Unity visual parity is under review.",
   "author": {
     "name": "Tavlei",
     "url": "https://github.com/tavlei"
@@ -30,11 +30,11 @@
   "tools": [
     {
       "name": "find_effect",
-      "description": "Find effects by name, ID or phrase and return both engine calls for the first result."
+      "description": "Find effects by name, ID or phrase and return both engine calls and optional frames for the first result."
     },
     {
       "name": "show_effect",
-      "description": "See styles, palettes, game calls and playable preview links."
+      "description": "Compare styles, palettes, game calls and optional WebGL frames."
     },
     {
       "name": "list_effects",

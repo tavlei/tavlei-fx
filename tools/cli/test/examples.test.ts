@@ -21,6 +21,9 @@ it('links each supported palette to the matching gallery call, including unrated
       if (!exact.ok) throw Error(id + ':' + name);
       expect(exact.examples.map(({ style, element }) => ({ style, element }))).toEqual(exact.variants);
       for (const row of exact.examples) {
+        const fx = JSON.parse(readFileSync(join(repoRoot, 'effects', row.registryKey + '.fx.json'), 'utf8'));
+        const suffix = name === fx.defaultElement ? '' : '.' + name;
+        expect(row.poster).toBe('https://tavlei.github.io/tavlei-fx/catalog/thumbs/' + row.registryKey + suffix + '.png');
         const url = new URL(row.preview);
         expect(url.origin).toBe('https://tavlei.github.io');
         expect(url.pathname).toBe('/tavlei-fx/catalog/en/effects/' + id + '/');
