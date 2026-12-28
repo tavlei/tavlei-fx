@@ -73,19 +73,21 @@ try {
   assert.deepEqual(await status(), { definitions: 1, kitReady: false });
   assert.ok(entries[prefix + 'assets/collection.js'].length < 2 * 1024 * 1024);
   assert.equal(count, rows.length);
+  // Archives created before deferred loading identify cards by the original image URL.
+  const cardFor = (slug) =>
+    'button[data-study="' + slug + '"],button:not([data-study]):has(img[src="thumbs/' + slug + '.png"])';
   const focus = async (row) => {
-    await p.locator('button:has(img[src="thumbs/' + row.slug + '.png"])').click();
+    await p.locator(cardFor(row.slug)).click();
     await ready();
     assert.equal(await p.getAttribute('#source', 'href'), row.source);
     assert.equal(await p.inputValue('#palette'), row.element);
   };
   if (rows.length >= 4) {
     await p.evaluate(
-      (keys) => {
-        for (const slug of keys)
-          document.querySelector('button:has(img[src="thumbs/' + slug + '.png"])').click();
+      (selectors) => {
+        for (const selector of selectors) document.querySelector(selector).click();
       },
-      [rows[1].slug, rows[2].slug, rows[1].slug, rows[3].slug],
+      [rows[1].slug, rows[2].slug, rows[1].slug, rows[3].slug].map(cardFor),
     );
     await ready();
     assert.equal(await p.getAttribute('#source', 'href'), rows[3].source);

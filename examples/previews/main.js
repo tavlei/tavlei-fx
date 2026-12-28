@@ -336,6 +336,41 @@ el('language').onclick = () => {
   }
 };
 
+// A native lazy image may be fetched several screens in advance. Keep
+// the next rows warm without downloading a whole list at initial paint.
+// The sidebar scrolls on desktop, while the page scrolls on phones.
+function loadNearbyCards() {
+  let observer;
+  function load(tile) {
+    const image = tile.querySelector('img');
+    image.src = 'thumbs/' + tile.dataset.study + '.png';
+  }
+  function observe() {
+    observer?.disconnect();
+    const waiting = [...names.values()].filter((tile) => !tile.querySelector('img').hasAttribute('src'));
+    if (!('IntersectionObserver' in window)) {
+      waiting.forEach(load);
+      return;
+    }
+    observer = new IntersectionObserver(
+      (entries, activeObserver) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting || target.hidden) continue;
+          activeObserver.unobserve(target);
+          load(target);
+        }
+      },
+      {
+        root: mobile.matches ? null : document.querySelector('aside'),
+        rootMargin: '300px 0px',
+      },
+    );
+    waiting.forEach((tile) => observer.observe(tile));
+  }
+  observe();
+  mobile.addEventListener('change', observe);
+}
+
 function buildCards() {
   nameSwitch();
   el('language').hidden = !list.some(russianName);
@@ -347,7 +382,8 @@ function buildCards() {
     const caption = document.createElement('span');
     img.loading = 'lazy';
     img.alt = '';
-    img.src = 'thumbs/' + row.slug + '.png';
+    img.decoding = 'async';
+    card.dataset.study = row.slug;
     const picture = document.createElement('picture');
     if (row.crop) {
       const [zoom, x, y] = row.crop;
@@ -379,6 +415,7 @@ function buildCards() {
     if (requested === set.toLowerCase()) el('collection').value = set;
   }
   filter();
+  loadNearbyCards();
 }
 
 el('model').onclick = async () => {
