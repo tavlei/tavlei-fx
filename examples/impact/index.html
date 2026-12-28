@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f8">
+  <title>Time a projectile impact in three.js and Unity · Tavlei FX</title>
+  <meta name="description" content="Move a target and compare a timer with a projectile hit event. A playable WebGL example with JavaScript and Unity C# code for three flight paths.">
+  <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/guides/projectile-impact/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why did the explosion miss?">
+  <meta property="og:description" content="Move a target, pause a shot and check where the burst belongs. Includes three.js and Unity examples.">
+  <meta property="og:url" content="https://tavlei.github.io/tavlei-fx/guides/projectile-impact/">
+  <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/guides/projectile-impact/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="../../"><img src="mark.svg" alt="" width="30" height="28">Tavlei FX</a>
+    <nav aria-label="Library"><a href="../../catalog/">Effects</a><a href="https://github.com/tavlei/tavlei-fx">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <article>
+      <h1>Why did the explosion miss?</h1>
+      <p class="lead">The shield moves after you fire. Compare a fixed delay with the projectile’s hit event, then pause the shot to see where the burst lands.</p>
+      <section class="lesson" aria-label="Try the shot">
+        <div class="player">
+          <div class="stage">
+            <canvas aria-label="An arc cannon fires across a valley at a rising shield. A small cross marks the original aim point."></canvas>
+            <img id="still" src="cover.jpg" width="1200" height="630" alt="A fireball in flight over a mountain pass">
+            <p id="fallback" hidden>The live view needs WebGL 2. You can still explore the code below.</p>
+          </div>
+          <div class="transport">
+            <button type="button" id="play" disabled aria-label="Play">
+              <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></svg>
+              <svg class="start" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
+            </button>
+            <button type="button" id="again" disabled aria-label="Replay from start">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M4 10a8.2 8.2 0 1 1 .3 6M4 4v6h6"/></svg>
+            </button>
+            <div class="scrub">
+              <input type="range" aria-label="Shot time" id="time" value="0" min="0" max="2250" step="10" disabled>
+              <i aria-hidden="true" id="mark"></i>
+            </div>
+            <span id="clock">0.00 s</span>
+            <select id="speed" aria-label="Playback speed" disabled>
+              <option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option>
+            </select>
+          </div>
+        </div>
+        <div class="settings">
+          <div>
+            <h2 id="shot-label">Projectile</h2>
+            <div role="group" class="choice" aria-labelledby="shot-label">
+              <button type="button" data-shot="arc" aria-pressed="true">Arc</button>
+              <button type="button" data-shot="straight" aria-pressed="false">Bolt</button>
+              <button type="button" data-shot="homing" aria-pressed="false">Homing</button>
+            </div>
+          </div>
+          <div>
+            <h2 id="burst-label">Start the second burst</h2>
+            <div role="group" class="choice" aria-labelledby="burst-label">
+              <button type="button" data-trigger="timer" aria-pressed="true">After 500 ms</button>
+              <button type="button" data-trigger="hit" aria-pressed="false">On hit</button>
+            </div>
+          </div>
+          <div class="travel">
+            <label for="lift">Target movement <output id="distance" for="lift">1.1 units</output></label>
+            <input type="range" min="0" max="1.2" value="1.1" step="0.1" id="lift">
+          </div>
+          <div class="verdict" aria-live="polite">
+            <h2 id="result">200 ms early</h2>
+            <p id="explain">The fireball arrives at 700 ms. The timer fires at the shield’s new position while the shot is still in the air.</p>
+          </div>
+          <button type="button" id="inspect" disabled>Pause just after the burst</button>
+        </div>
+      </section>
+      <div class="caption">
+        <p>The cross marks the original aim point. Times are measured in the simulation.</p>
+        <button type="button" id="share">Copy frame link</button>
+      </div>
+      <div class="copy-result" id="share-result" role="status"></div>
+      <section class="explanation">
+        <div class="body">
+          <h2>Use the hit position</h2>
+          <p id="motion">The arc keeps the aim point from the instant you cast. Reading the shield’s position again at impact puts the burst above the shot.</p>
+          <p>Each shot has a built-in flash. Select <strong>On hit</strong> to start the second burst at the position the projectile reports.</p>
+          <p><strong>Check the burst’s own timing.</strong> The effects here begin with an impact. In the toon <a href="../../?fx=explosion%2Fsmall%3Afire&amp;style=toon">small explosion</a>, the impact phase starts 100 ms after playback begins.</p>
+          <p><strong>Keep damage in the game.</strong> If the game detects a wall or an enemy first, use that collision point for the burst and skip the visual callback. A visual hit alone never proves contact.</p>
+          <p class="refs"><a id="flight" href="../../?fx=projectile%2Flob%3Afire&amp;style=toon">projectile/lob:fire</a> → <a id="burst" href="../../?fx=impact%2Ffinisher%3Afire&amp;style=toon">impact/finisher:fire</a></p>
+        </div>
+        <div class="code">
+          <div class="bar">
+            <div role="group" aria-label="Engine" class="choice">
+              <button type="button" data-engine="three" aria-pressed="true">three.js</button>
+              <button type="button" data-engine="unity" aria-pressed="false">Unity C#</button>
+            </div>
+            <button type="button" id="copy">Copy code</button>
+          </div>
+          <pre tabindex="0"><code id="source">{{three}}</code></pre>
+          <p id="setup">Use scene objects for the muzzle and target. Update the FX instance once a frame in seconds. Dispose it when leaving the scene.</p>
+          <div class="bar"><button type="button" id="task">Copy task for agent</button><a id="install" href="https://github.com/tavlei/tavlei-fx#threejs">Runtime setup ↗</a></div>
+          <div class="copy-result" id="copy-result" role="status"></div>
+        </div>
+      </section>
+      <noscript>
+        <h2>Unity C#</h2>
+        <pre><code>{{unity}}</code></pre>
+      </noscript>
+      <section class="checks">
+        <h2>A quick test in your own game</h2>
+        <ol>
+          <li>Fire twice at a stationary target. Check for one follow-up burst per shot.</li>
+          <li>Move the target after launch. A straight shot or an arc keeps the initial point. A homing shot tracks the target.</li>
+          <li>Pause the game during flight. Check that the burst waits for the effect clock, then resumes with the projectile.</li>
+        </ol>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <span>Rendered with three.js WebGL. Check Unity 6 URP in your own project.</span>
+    <a href="https://github.com/tavlei/tavlei-fx/tree/main/examples/impact">Source on GitHub ↗</a>
+  </footer>
+  <script type="module" src="guide.js"></script>
+</body>
+</html>

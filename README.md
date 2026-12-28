@@ -142,6 +142,8 @@ npm install
 npm run dev
 ```
 
+[Compare a timer and a hit event](https://tavlei.github.io/tavlei-fx/guides/projectile-impact/) on a moving target. Pause the shot, switch between three flight paths and copy the event code or share a frame.
+
 For a projectile and impact in an existing game, [open Rune Break](https://tavlei.github.io/tavlei-fx/fiber/) and choose **View spell code**. Switch between three.js and Unity to see how the impact uses the projectile’s final position.
 
 To use just one effect, choose **Download ZIP** on its [catalog page](https://tavlei.github.io/tavlei-fx/catalog/). The ZIP includes an offline player and an editable Vite project.

@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadCore, showEffect } from '../tools/cli/src/core.ts';
+import { shots, snippet } from '../examples/impact/story.mjs';
 import { spells, spellExample } from '../examples/fiber/spells.mjs';
 
 const managed = process.argv[2] || process.env.UNITY_MANAGED;
@@ -34,6 +35,9 @@ for (const [i] of spells.entries()) {
   methods.push(
     'void Cast' + i + '(Transform wand, Transform target) { ' + spellExample(i, 'unity').source + ' }',
   );
+}
+for (const [i, shot] of shots.entries()) {
+  methods.push('void Impact' + i + '(Transform muzzle, Transform target) { ' + snippet(shot, 'unity') + ' }');
 }
 mkdirSync('out', { recursive: true });
 const tmp = mkdtempSync(resolve('out', 'unity-api-'));
