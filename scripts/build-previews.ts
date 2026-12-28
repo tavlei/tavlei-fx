@@ -1,5 +1,6 @@
 // Pack only the explicit inputs requested on the command line. A passing render
 // makes a study eligible for this viewer, never for a release on its own.
+import { framing } from '../site/scripts/framing.mjs';
 import { writeProjectKit } from './study-kit';
 import { assetsFor } from './fx-assets.mjs';
 import { buildSync } from 'esbuild';
@@ -13,6 +14,13 @@ import type { Fxir } from '../spec/src/fxir';
 
 const yaml = createRequire(resolve('tools/factory/package.json'))('yaml');
 const root = 'out/preview';
+const rig = JSON.parse(readFileSync('spec/render-rig.json', 'utf8'));
+// In these shots the widest silhouette is water after the prop has left.
+// Select an existing checked frame while the moving object is still visible.
+const actionFrames = new Map([
+  ['splash/anchor_plunge/realistic', 'frame_02.png'],
+  ['splash/oar_pull/realistic', 'frame_05.png'],
+]);
 const args = process.argv.slice(2);
 if (!args.length || args.length % 3)
   throw Error('Supply triples of collection name, PR number and path to the batch YAML.');
@@ -119,6 +127,7 @@ for (let i = 0; i < args.length; i += 3) {
       throw Error('Missing or stale render for ' + slug);
 
     const frame =
+      actionFrames.get(slug) ??
       report.results.find((r) => r.name === 'silhouette')?.detail.match(/frame_\d\d\.png/)?.[0] ??
       'frame_04.png';
     copy(join(dir, frame), 'thumbs/' + slug + '.png');
@@ -147,6 +156,7 @@ for (let i = 0; i < args.length; i += 3) {
       authored ?? (brief ? brief[0].toUpperCase() + brief.slice(1).replace(/[.]?$/, '.') : '');
     entries.push({
       slug,
+      crop: framing(join(dir, frame), rig.background, 3.25),
       ...(files.some((f) => f.endsWith('.mesh.json')) ? { hasMesh: true } : {}),
       collection,
       pr: Number(pr),

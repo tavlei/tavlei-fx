@@ -320,7 +320,13 @@ function buildCards() {
     img.loading = 'lazy';
     img.alt = '';
     img.src = 'thumbs/' + row.slug + '.png';
-    card.append(img, caption);
+    const picture = document.createElement('picture');
+    if (row.crop) {
+      const [zoom, x, y] = row.crop;
+      img.style.transform = `scale(${zoom}) translate(${x}%,${y}%)`;
+    }
+    picture.append(img);
+    card.append(picture, caption);
     nameCard(card, row);
     card.onclick = () => {
       select(row);

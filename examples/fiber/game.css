@@ -79,6 +79,9 @@ nav {
   line-height: 1;
   color: #ffe4aa;
 }
+.short-guide {
+  display: none;
+}
 .get {
   color: #ffe7ba;
   border: 1px solid #eac58991;
@@ -302,6 +305,12 @@ footer {
   }
   h1 {
     font-size: 34px;
+  }
+  .short-guide {
+    display: block;
+  }
+  .short-guide + .get {
+    display: none;
   }
   header {
     padding-block: 12px;

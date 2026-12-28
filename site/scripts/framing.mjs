@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 const { PNG } = createRequire(new URL('../../tools/render/package.json', import.meta.url))('pngjs');
 // CSS framing for thumbnails only. Keep the original reference untouched.
-export function framing(file, bg) {
+export function framing(file, bg, maxZoom = 2.35) {
   const { data, width, height } = PNG.sync.read(readFileSync(file));
   const channel = [1, 3, 5].map((i) => parseInt(bg.slice(i, i + 2), 16));
   let x0 = width,
@@ -26,7 +26,7 @@ export function framing(file, bg) {
       y1 = Math.max(y1, y);
     }
   if (x1 < 0) return [1, 0, 0];
-  const scale = Math.max(1, Math.min(2.35, (width * 0.88) / (x1 - x0 + 1), (height * 0.84) / (y1 - y0 + 1)));
+  const scale = Math.max(1, Math.min(maxZoom, (width * 0.88) / (x1 - x0 + 1), (height * 0.84) / (y1 - y0 + 1)));
   const x = 100 * (0.5 - (x1 + x0 + 1) / (2 * width)),
     y = 100 * (0.5 - (y1 + y0 + 1) / (2 * height));
   return [scale, x, y].map((n) => Number(n.toFixed(3)));

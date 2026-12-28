@@ -408,6 +408,10 @@ h2 {
 #cards button:hover {
   border-color: #ddddea;
 }
+#cards picture {
+  display: block;
+  overflow: hidden;
+}
 #cards img {
   display: block;
   width: 100%;
