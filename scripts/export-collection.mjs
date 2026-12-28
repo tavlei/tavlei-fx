@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 import { buildSync } from 'esbuild';
+import { trees, treeRig, makeTree } from '../examples/previews/woodcut.mjs';
 import { wildlife, wildlifeRig, makeWildlife } from '../examples/previews/wildlife.mjs';
 import { landmarks, landmarkRig, makeLandmark } from '../examples/previews/landmarks.mjs';
 import { assetMime, assetsFor } from './fx-assets.mjs';
@@ -102,6 +103,12 @@ for (const pair of landmarks) {
   include('Models/' + pair.name + '.glb', makeLandmark(pair, rig, assets));
   buildings++;
 }
+const timber = trees.filter((t) => used.has(t.slug));
+for (const species of timber) {
+  const rig = treeRig(species, json('data/' + species.slug + '.json'));
+  const assets = new Map(rig.files.map((path) => [path, read('assets/' + path)]));
+  include('Models/' + species.name + '.glb', makeTree(species, rig, assets));
+}
 const animals = wildlife.filter((a) => used.has(a.slug));
 for (const animal of animals) {
   const rig = wildlifeRig(animal, json('data/' + animal.slug + '.json'));
@@ -160,6 +167,17 @@ include(
           'Play Build once and keep its final pose. Loop Idle, then play Break once.',
           'Each GLB includes its textures. Particle layers are in the effect player.',
           'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
+          '',
+        ]
+      : []),
+    ...(timber.length
+      ? [
+          'Models/ includes ' + timber.length + ' trees with a Fell animation.',
+          'Place the trunk at the origin and turn local +X toward the landing.',
+          'Read cut, brush and land times from animations[0].extras.events in seconds.',
+          'Play once and hold the last frame. The stump is a separate node named root.',
+          'Open.html adds the wood chips, foliage and dust. The GLBs embed their textures.',
+          'Mesh and texture data are CC0-1.0. Animation tracks are MIT.',
           '',
         ]
       : []),

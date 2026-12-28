@@ -12,6 +12,14 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
 
+## Woodcut
+
+[Fell an apple tree](https://tavlei.github.io/tavlei-fx/preview/?set=Woodcut&fx=death%2Fapple_fall%2Ftoon) or [download the four trees](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Woodcut.zip). These studies are still under review.
+
+Open `Open.html` to compare wood chips, apples, powder and petals. The files in `Models/` contain the rigid pieces and their textures. The trunk and lower branch pivot separately. The apple tree also has three moving fruits.
+
+In a game, place the model at the base of the tree and turn local +X toward the landing. Play `Fell` once and hold the last frame. Read `animations[0].extras.events` in the glTF JSON for three times in seconds. `cut` is the first spray of chips, `brush` is when the low branch touches down and `land` is when the crown strikes the ground. Leave the `root` node visible to keep the stump.
+
 ## Footfalls
 
 [Draw a trail](https://tavlei.github.io/tavlei-fx/guides/footfalls/) with a boot, paw or horseshoe. Compare powder, clay, moss and gravel. Place each print at a fixed contact point. Aim from behind the foot towards that point to align the toe with the direction of travel.

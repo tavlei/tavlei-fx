@@ -2,6 +2,7 @@
 // extract a textured effect as a nested project, preserving its chosen palette.
 import { hasDiorama } from '../examples/previews/diorama.mjs';
 import { hasModel, pairFor } from '../examples/previews/landmarks.mjs';
+import { treeFor } from '../examples/previews/woodcut.mjs';
 import { wildlifeFor } from '../examples/previews/wildlife.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
@@ -125,6 +126,67 @@ try {
     if (models.has(pair.name)) assert.ok(file.equals(models.get(pair.name)));
     else models.set(pair.name, file);
   }
+  for (const row of rows.filter(treeFor)) {
+    const tree = treeFor(row);
+    await focus(row);
+    const [download] = await Promise.all([p.waitForEvent('download'), p.click('#model')]);
+    const file = readFileSync(await download.path());
+    assert.equal(download.suggestedFilename(), 'tavlei-' + tree.name + '.glb');
+    assert.equal(file.toString('ascii', 0, 4), 'glTF');
+    assert.equal(file.readUInt32LE(8), file.length);
+    assert.ok(file.equals(entries[prefix + 'Models/' + tree.name + '.glb']));
+    const doc = JSON.parse(file.toString('utf8', 20, 20 + file.readUInt32LE(12)));
+    const fx = JSON.parse(readFileSync(join(process.argv[3] ?? 'out/preview', 'data', row.slug + '.json')));
+    const parts = fx.emitters.filter((e) => e.id.startsWith('part_'));
+    assert.deepEqual(doc.asset.extras.effects, [tree.slug]);
+    assert.deepEqual(
+      doc.nodes.map((n) => n.name),
+      parts.map((e) => e.id.slice(5)),
+    );
+    assert.equal(doc.images.length, 1);
+    assert.equal(doc.meshes.length, tree.name === 'apple' ? 4 : 3);
+    assert.deepEqual(
+      doc.animations.map((c) => c.name),
+      ['Fell'],
+    );
+    const [clip] = doc.animations;
+    assert.equal(clip.channels.length, parts.length * 3);
+    const event = (id) => fx.emitters.find((e) => e.id === id).bursts[0].time;
+    assert.deepEqual(clip.extras.events, {
+      cut: event('chips_0'),
+      brush: event('contact_0'),
+      land: event('contact_1'),
+    });
+    const seconds = fx.phases[0].end;
+    const start = 28 + file.readUInt32LE(12);
+    const floats = (index) => {
+      const a = doc.accessors[index],
+        view = doc.bufferViews[a.bufferView];
+      assert.equal(a.componentType, 5126);
+      return new Float32Array(
+        file.buffer,
+        file.byteOffset + start + view.byteOffset + (a.byteOffset ?? 0),
+        a.count * { SCALAR: 1, VEC3: 3, VEC4: 4 }[a.type],
+      );
+    };
+    // Re-read the binary tracks instead of comparing the two exporters
+    // alone. The clip must hit each authored translation at its own time.
+    for (const { sampler, target } of clip.channels) {
+      if (target.path !== 'translation') continue;
+      const { input, output } = clip.samplers[sampler];
+      const times = floats(input),
+        values = floats(output);
+      assert.equal(times[0], 0);
+      assert.equal(times.at(-1), seconds);
+      for (const [axis, curve] of parts[target.node].offsetOverPhase.entries()) {
+        for (const [u, value] of curve) {
+          const i = times.indexOf(Math.fround(u * seconds));
+          assert.ok(i >= 0);
+          assert.ok(Math.abs(values[3 * i + axis] - value) < 1e-6);
+        }
+      }
+    }
+  }
   for (const row of rows.filter(wildlifeFor)) {
     const animal = wildlifeFor(row);
     await focus(row);
@@ -139,7 +201,10 @@ try {
     assert.equal(doc.nodes.length, 5 * animal.count);
     assert.equal(doc.meshes.length, 5);
     assert.equal(doc.images.length, 1);
-    assert.deepEqual(doc.animations.map((clip) => clip.name), ['Takeoff', 'Fly']);
+    assert.deepEqual(
+      doc.animations.map((clip) => clip.name),
+      ['Takeoff', 'Fly'],
+    );
     assert.ok(doc.animations.every((clip) => clip.channels.length === doc.nodes.length * 3));
     // Inspect actual sampler outputs in the downloaded GLB. Loop endpoints
     // must coincide and Fly must leave exactly the leader visible.
