@@ -12,6 +12,21 @@ const input = process.argv[2];
 if (!input) throw Error('Supply the path to the built tools archive');
 const version =
   /^https:\/\/github\.com\/tavlei\/tavlei-fx\/releases\/download\/v(\d+\.\d+\.\d+-preview\.\d+)\/tavlei-fx-tools-\1\.tgz$/;
+// Keep both entry points in sync without executing commands from Markdown.
+function readSetup(path) {
+  const markdown = readFileSync(path, 'utf8');
+  const blocks = [...markdown.matchAll(/^```json\r?\n([\s\S]*?)^```/gm)];
+  const setups = blocks.map(([, text]) => JSON.parse(text).mcpServers?.['tavlei-fx']).filter(Boolean);
+  assert.equal(setups.length, 1, 'Expected one tavlei-fx MCP client example in ' + path);
+  return setups[0];
+}
+const setup = readSetup('README.md');
+assert.deepEqual(setup, readSetup('tools/cli/README.md'));
+assert.equal(setup.command, 'npx');
+const [yes, source, ...command] = setup.args;
+assert.equal(yes, '--yes');
+assert.ok(source.startsWith('--package=') && version.test(source.slice('--package='.length)));
+assert.deepEqual(command, ['tavlei-fx', 'mcp']);
 const pkg = version.test(input) ? input : resolve(input);
 const dest = mkdtempSync(join(tmpdir(), 'tavlei cli '));
 const cli = new Client({ name: 'tavlei-fx-check', version: '1.0.0' });
