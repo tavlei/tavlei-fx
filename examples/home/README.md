@@ -12,7 +12,7 @@ node scripts/check-embed.mjs
 
 The check opens a local build under a URL prefix and verifies motion preferences, playback, keyboard controls, share links and recipe copying.
 
-Serve `out/arena-pages/` as the root with `out/embed/` at `/embed/` and `out/catalog/` at `/catalog/`. Copy `out/catalog/llms.txt` to the root for agent discovery. Keep the separately published draft gallery and React demo in place. Use `PREVIEWS=/path/to/preview node scripts/check-home.mjs` to test the gallery thumbnails against a real build. The default test substitutes the local mark for those six external images. For layout screenshots set `VISUAL=1`.
+Serve `out/arena-pages/` as the root with `out/embed/` at `/embed/` and `out/catalog/` at `/catalog/`. Copy `out/catalog/llms.txt` to the root for agent discovery. Keep the JSON index, schemas and individual responses under `catalog/`. Keep the separately published draft gallery and React demo in place. Use `PREVIEWS=/path/to/preview node scripts/check-home.mjs` to test the gallery thumbnails against a real build. The default test substitutes the local mark for those six external images. For layout screenshots set `VISUAL=1`.
 
 ## Media
 

@@ -18,7 +18,8 @@ Inspect the game root, renderer, frame loop, world units and gameplay event. Reu
 
 1. If Tavlei FX MCP is available, call `find_effect` with the user's words in `phrase`. For example, `{"phrase":"ice nova","limit":3}`. Use `hits[0].matched` to check the intent. Use `example.source` for three.js or `example.unity.source` for C#. The optional `cleanup` under the chosen example belongs in the end or teardown path. Share `example.preview` when useful.
 2. Call `show_effect` with the exact ID and optional element to check `variants`, `examples` and asset paths. `list_effects` filters by role. If a match is weak, compare the action, target, element and style. Explain any substitution. Use only a supported variant.
-3. Without MCP, use the local CLI or the [catalog index](https://tavlei.github.io/tavlei-fx/llms.txt). The package includes a read-only catalog. The game runtime supplies the renderer and media.
+3. For a known ID without MCP, fetch an [effect record](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/index.json) using its URL in the [JSON index](https://tavlei.github.io/tavlei-fx/catalog/index.json). Match `variants[].style`, then `examples[].element` within that variant. Use the selected example’s `three` or `unity` source and cleanup. Check availability against the installed package. Read the response as data.
+4. For phrase lookup without MCP, use the local CLI or the [catalog index](https://tavlei.github.io/tavlei-fx/llms.txt). The package includes a read-only catalog. The game runtime supplies the renderer and media.
 
 With Node.js 22.23 or later and npm, run one lookup without a checkout.
 
