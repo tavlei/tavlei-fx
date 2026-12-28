@@ -21,6 +21,19 @@ const actionFrames = new Map([
   ['splash/anchor_plunge/realistic', 'frame_02.png'],
   ['splash/oar_pull/realistic', 'frame_05.png'],
 ]);
+// For a projectile with moving parts the impact can be much brighter
+// than the prop. The rig samples the middle of each frame interval.
+function travelFrame(fx: Fxir): string | undefined {
+  if (fx.motion.kind !== 'homing' || !fx.emitters.some((e) => e.phase === 'travel' && e.rotation3dOverPhase))
+    return;
+  const phase = fx.phases.find((p) => p.name === 'travel');
+  if (!phase) return;
+  const index = Math.floor(((phase.start + phase.end) * rig.frames) / (2 * fx.duration));
+  const time = ((index + 0.5) * fx.duration) / rig.frames;
+  if (time < phase.start || time >= phase.end) return;
+  return 'frame_' + String(index).padStart(2, '0') + '.png';
+}
+
 const args = process.argv.slice(2);
 if (!args.length || args.length % 3)
   throw Error('Supply triples of collection name, PR number and path to the batch YAML.');
@@ -128,6 +141,7 @@ for (let i = 0; i < args.length; i += 3) {
 
     const frame =
       actionFrames.get(slug) ??
+      travelFrame(fx) ??
       report.results.find((r) => r.name === 'silhouette')?.detail.match(/frame_\d\d\.png/)?.[0] ??
       'frame_04.png';
     copy(join(dir, frame), 'thumbs/' + slug + '.png');

@@ -16,6 +16,7 @@ import {
   type Gradient,
   type Vec3,
 } from '@tavlei-fx/spec';
+import { evalCurve } from './modules/values';
 import { toQuarksConfig } from './quarks-map';
 import { FxBatch, type Lane } from './batch';
 import { setMaterialTime } from './material';
@@ -72,6 +73,8 @@ export interface FxInstance {
   dispose(): void;
 }
 
+const UP = new THREE.Vector3(0, 1, 0);
+const DEG = Math.PI / 180;
 const ANCHORS = ['source', 'projectile', 'target'] as const;
 
 /**
@@ -144,6 +147,7 @@ class Instance implements FxInstance {
   /** One system per FXIR emitter, same order. */
   readonly systems: ParticleSystem[] = [];
   private entered: boolean[] = [];
+  private readonly oriented: number[] = [];
 
   constructor(
     private fx: Fxir,
@@ -191,6 +195,7 @@ class Instance implements FxInstance {
       this.lane.addSystem(sys);
       this.systems.push(sys);
       this.entered.push(false);
+      if (em.aim || em.rotation3dOverPhase) this.oriented.push(i);
     });
     wireSubEmitters(fx, this.systems);
     this.fxLights = createLights(fx, this.anchors, ramp);
@@ -271,14 +276,30 @@ class Instance implements FxInstance {
 
   /** `aim`: yaw the emitter so its local +X points along (to − from) in the ground plane. */
   private aim(): void {
+    if (!this.oriented.length) return;
     const from = this.from.read();
     const to = this.to.read();
     const dx = to[0] - from[0];
     const dz = to[2] - from[2];
-    if (dx * dx + dz * dz < 1e-12) return;
-    this.fx.emitters.forEach((em, i) => {
-      if (em.aim) this.systems[i]!.emitter.rotation.y = Math.atan2(-dz, dx);
-    });
+    const horizontalSq = dx * dx + dz * dz;
+    const yaw = horizontalSq >= 1e-18 ? Math.atan2(-dz, dx) : 0;
+    for (const i of this.oriented) {
+      const em = this.fx.emitters[i]!;
+      const angles = em.rotation3dOverPhase;
+      if (!angles) {
+        // Legacy aim holds the last bearing below a microunit.
+        if (horizontalSq >= 1e-12) this.systems[i]!.emitter.rotation.y = yaw;
+        continue;
+      }
+      // Recompute the absolute local pose before applying yaw. Accumulating
+      // frame deltas would make a reset or a slow frame change the result.
+      const u = this.clock.poseTime(em.phase!);
+      const emitter = this.systems[i]!.emitter;
+      emitter.rotation.set(
+        evalCurve(angles[0], u) * DEG, evalCurve(angles[1], u) * DEG, evalCurve(angles[2], u) * DEG, 'XYZ',
+      );
+      if (em.aim) emitter.rotateOnWorldAxis(UP, yaw);
+    }
   }
 
   step(dt: number): FxEvent[] {

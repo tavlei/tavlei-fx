@@ -44,6 +44,15 @@ export class ClockDriver {
     return Math.min(1, Math.max(0, (t - p.start) / (p.end - p.start)));
   }
 
+  /** Mesh poses hold their end angles for particles that outlive the phase. */
+  poseTime(name: PhaseName): number {
+    const phase = this.fx.phases.find((p) => p.name === name);
+    if (!phase || phase.end <= phase.start) return 0;
+    const duration = phase.end - phase.start;
+    const elapsed = name === 'proc' ? (this.s.proc ?? duration) : this.s.t - phase.start;
+    return Math.max(0, Math.min(1, elapsed / duration));
+  }
+
   active(name: PhaseName | undefined): boolean {
     return name !== undefined && this.progress(name) !== null;
   }

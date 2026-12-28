@@ -251,14 +251,24 @@ namespace Tavlei.Fx
                 if (em.Sub) continue; // rides on its parent
                 var t = systems[i].transform;
                 t.localPosition = Anchor(em.Anchor, at);
-                if (!em.Aim) continue;
-                if (aim == null)
+                if (!em.Aim && em.Rotation3dOverPhase == null) continue;
+                if (em.Aim && aim == null)
                 {
                     // Core yaw is in FXIR (three.js) axes; Unity flips z, which negates a Y rotation.
                     var a = Aim.YawRadians(Coords.ToUnity(at.from), Coords.ToUnity(at.to));
                     aim = Quaternion.Euler(0f, -(float)(a * Mathf.Rad2Deg), 0f);
                 }
-                t.localRotation = aim.Value;
+                var rotation = em.Aim ? aim.Value : Quaternion.identity;
+                if (em.Rotation3dOverPhase != null)
+                {
+                    var v = play.MeshRotation(i);
+                    // Reflect FXIR across Z and compose XYZ directly. Avoid
+                    // allocating rotation matrices for every particle-system step.
+                    rotation *= Quaternion.AngleAxis(-(float)v.x, Vector3.right)
+                              * Quaternion.AngleAxis(-(float)v.y, Vector3.up)
+                              * Quaternion.AngleAxis((float)v.z, Vector3.forward);
+                }
+                t.localRotation = rotation;
             }
         }
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Tavlei.Fx.Core
@@ -120,6 +121,19 @@ namespace Tavlei.Fx.Core
             if (Fx.Lifecycle != "compound" || State.Done || PhaseOf("proc") == null) return;
             State = Clock.TriggerProc(Fx, State);
             restartProc = true;
+        }
+
+        /// <summary>Local XYZ degrees at the start of this step. Hold boundary
+        /// angles outside the phase and sample proc on its independent clock.</summary>
+        public (double x, double y, double z) MeshRotation(int emitter)
+        {
+            var angles = Fx.Emitters[emitter].Rotation3dOverPhase;
+            var p = emitterPhases[emitter];
+            if (angles == null || p == null) return (0, 0, 0);
+            var len = p.End - p.Start;
+            var elapsed = p.Name == "proc" ? (State.Proc ?? len) : State.T - p.Start;
+            var t = len > 0 ? Math.Min(1.0, Math.Max(0.0, elapsed / len)) : 0;
+            return (Curves.Evaluate(angles[0], t), Curves.Evaluate(angles[1], t), Curves.Evaluate(angles[2], t));
         }
 
         /// <summary>The light's intensity now: its curve over its phase (0..1), 0 while the phase is not active.</summary>
