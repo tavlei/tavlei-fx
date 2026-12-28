@@ -1,0 +1,12 @@
+{
+  "asset": "seek_ribbon.mesh.json",
+  "kind": "Gold-tied scarlet silk fringe with three long loose ends",
+  "triangles": 180,
+  "generator": {
+    "script": "tools/meshes/seekers.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

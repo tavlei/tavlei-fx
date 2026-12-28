@@ -234,3 +234,39 @@ aliases:
     variant: line_wave/wall
     element: ice
     unverified: true
+  - terms:
+      en: ["clockwork swift"]
+      ru: ["заводной стриж"]
+    variant: projectile/clockwork_swift
+    element: tech
+    unverified: true
+  - terms:
+      en: ["mender seed"]
+      ru: ["крылатое семя"]
+    variant: projectile/mender_seed
+    element: nature
+    unverified: true
+  - terms:
+      en: ["tide ray"]
+      ru: ["морской скат"]
+    variant: projectile/tide_ray
+    element: water
+    unverified: true
+  - terms:
+      en: ["signal lantern"]
+      ru: ["сигнальный фонарь"]
+    variant: projectile/signal_lantern
+    element: fire
+    unverified: true
+  - terms:
+      en: ["frost pinwheel"]
+      ru: ["ледяная вертушка"]
+    variant: projectile/frost_pinwheel
+    element: ice
+    unverified: true
+  - terms:
+      en: ["gravity dial"]
+      ru: ["гравитационный циферблат"]
+    variant: projectile/gravity_dial
+    element: void
+    unverified: true

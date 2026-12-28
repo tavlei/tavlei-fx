@@ -1,0 +1,12 @@
+{
+  "asset": "seek_flake.mesh.json",
+  "kind": "Faceted frost rotor with six offset blades and a dark central socket",
+  "triangles": 780,
+  "generator": {
+    "script": "tools/meshes/seekers.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

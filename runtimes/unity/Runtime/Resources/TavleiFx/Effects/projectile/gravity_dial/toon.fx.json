@@ -1,0 +1,1950 @@
+{
+  "defaultElement": "void",
+  "duration": 2.33,
+  "elements": {
+    "void": {
+      "gradients": {}
+    }
+  },
+  "emitters": [
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffadf2",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffadf2",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#9853ed",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#9853ed",
+          "t": 1
+        }
+      ],
+      "id": "wind_up",
+      "lifetime": 0.21,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/seek_lens.png"
+        }
+      },
+      "rotation": 16,
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.818,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.23
+        ],
+        [
+          0.59,
+          1
+        ],
+        [
+          0.85,
+          0.8
+        ],
+        [
+          1,
+          0.24
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "source",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#361c61",
+          "t": 0
+        },
+        {
+          "a": 0.85,
+          "color": "#9853ed",
+          "t": 0.64
+        },
+        {
+          "a": 1,
+          "color": "#ffadf2",
+          "t": 0.84
+        },
+        {
+          "a": 0,
+          "color": "#ffadf2",
+          "t": 1
+        }
+      ],
+      "id": "charge",
+      "lifetime": 0.314,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "anticipation",
+      "rate": 0,
+      "render": {
+        "blend": "additive",
+        "intensity": 1.07,
+        "mode": "billboard",
+        "order": 2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.74,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.66,
+          "color": "#ffadf2",
+          "t": 0
+        },
+        {
+          "a": 0.96,
+          "color": "#9853ed",
+          "t": 0.16
+        },
+        {
+          "a": 0.88,
+          "color": "#9853ed",
+          "t": 0.6619727
+        },
+        {
+          "a": 0,
+          "color": "#361c61",
+          "t": 1
+        }
+      ],
+      "id": "wake",
+      "lifetime": 1.6617,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.19,
+        "mode": "billboard",
+        "order": -2,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.29694,
+      "space": "local",
+      "speed": 0,
+      "trail": {
+        "colorOverTrail": [
+          {
+            "a": 0.92,
+            "color": "#ffffff",
+            "t": 0
+          },
+          {
+            "a": 0.79,
+            "color": "#ffffff",
+            "t": 0.66
+          },
+          {
+            "a": 0,
+            "color": "#ffffff",
+            "t": 1
+          }
+        ],
+        "lifetime": 0.3380273214178251,
+        "minVertexDistance": 0,
+        "width": [
+          [
+            0,
+            0.3
+          ],
+          [
+            0.22,
+            1
+          ],
+          [
+            0.75,
+            0.68
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.23,
+          "color": "#361c61",
+          "t": 0
+        },
+        {
+          "a": 0.53,
+          "color": "#9853ed",
+          "t": 0.12
+        },
+        {
+          "a": 0.45,
+          "color": "#9853ed",
+          "t": 0.78
+        },
+        {
+          "a": 0,
+          "color": "#361c61",
+          "t": 1
+        }
+      ],
+      "id": "halo",
+      "lifetime": 1.1,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.04,
+        "mode": "billboard",
+        "order": -1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.21,
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "singularity",
+      "lifetime": 1.168,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.1,
+        "mesh": {
+          "file": "meshes/seek_singularity.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/seek_void.png"
+        }
+      },
+      "rotation3d": [
+        4,
+        0,
+        0
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.007,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.9777397,
+          1
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "id": "dial",
+      "lifetime": 1.168,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "travel",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.1,
+        "mesh": {
+          "file": "meshes/seek_dial.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 4,
+        "texture": {
+          "file": "textures/procedural/seek_void.png"
+        }
+      },
+      "rotation3dOverPhase": [
+        [
+          [
+            0,
+            29
+          ],
+          [
+            0.0188679,
+            28.7964518
+          ],
+          [
+            0.0377358,
+            28.1886645
+          ],
+          [
+            0.0566038,
+            27.1851702
+          ],
+          [
+            0.0754717,
+            25.8000556
+          ],
+          [
+            0.0943396,
+            24.0527649
+          ],
+          [
+            0.1132075,
+            21.967826
+          ],
+          [
+            0.1320755,
+            19.574507
+          ],
+          [
+            0.1509434,
+            16.9064049
+          ],
+          [
+            0.1698113,
+            14.0009739
+          ],
+          [
+            0.1886792,
+            10.8989999
+          ],
+          [
+            0.2075472,
+            7.6440278
+          ],
+          [
+            0.2264151,
+            4.2817504
+          ],
+          [
+            0.245283,
+            0.8593665
+          ],
+          [
+            0.2641509,
+            -2.575081
+          ],
+          [
+            0.2830189,
+            -5.9733799
+          ],
+          [
+            0.3018868,
+            -9.2878258
+          ],
+          [
+            0.3207547,
+            -12.4718909
+          ],
+          [
+            0.3396226,
+            -15.480878
+          ],
+          [
+            0.3584906,
+            -18.2725475
+          ],
+          [
+            0.3773585,
+            -20.8077105
+          ],
+          [
+            0.3962264,
+            -23.0507788
+          ],
+          [
+            0.4150943,
+            -24.9702647
+          ],
+          [
+            0.4339623,
+            -26.5392229
+          ],
+          [
+            0.4528302,
+            -27.7356285
+          ],
+          [
+            0.4716981,
+            -28.5426868
+          ],
+          [
+            0.490566,
+            -28.9490682
+          ],
+          [
+            0.509434,
+            -28.9490682
+          ],
+          [
+            0.5283019,
+            -28.5426868
+          ],
+          [
+            0.5471698,
+            -27.7356285
+          ],
+          [
+            0.5660377,
+            -26.5392229
+          ],
+          [
+            0.5849057,
+            -24.9702647
+          ],
+          [
+            0.6037736,
+            -23.0507788
+          ],
+          [
+            0.6226415,
+            -20.8077105
+          ],
+          [
+            0.6415094,
+            -18.2725475
+          ],
+          [
+            0.6603774,
+            -15.480878
+          ],
+          [
+            0.6792453,
+            -12.4718909
+          ],
+          [
+            0.6981132,
+            -9.2878258
+          ],
+          [
+            0.7169811,
+            -5.9733799
+          ],
+          [
+            0.7358491,
+            -2.575081
+          ],
+          [
+            0.754717,
+            0.8593665
+          ],
+          [
+            0.7735849,
+            4.2817504
+          ],
+          [
+            0.7924528,
+            7.6440278
+          ],
+          [
+            0.8113208,
+            10.8989999
+          ],
+          [
+            0.8301887,
+            14.0009739
+          ],
+          [
+            0.8490566,
+            16.9064049
+          ],
+          [
+            0.8679245,
+            19.574507
+          ],
+          [
+            0.8867925,
+            21.967826
+          ],
+          [
+            0.9056604,
+            24.0527649
+          ],
+          [
+            0.9245283,
+            25.8000556
+          ],
+          [
+            0.9433962,
+            27.1851702
+          ],
+          [
+            0.9622642,
+            28.1886645
+          ],
+          [
+            0.9811321,
+            28.7964518
+          ],
+          [
+            1,
+            29
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0.0188679,
+            5.0857463
+          ],
+          [
+            0.0377358,
+            10.1001
+          ],
+          [
+            0.0566038,
+            14.9726703
+          ],
+          [
+            0.0754717,
+            19.6350572
+          ],
+          [
+            0.0943396,
+            24.0218109
+          ],
+          [
+            0.1132075,
+            28.0713511
+          ],
+          [
+            0.1320755,
+            31.726831
+          ],
+          [
+            0.1509434,
+            34.9369358
+          ],
+          [
+            0.1698113,
+            37.6566025
+          ],
+          [
+            0.1886792,
+            39.8476531
+          ],
+          [
+            0.2075472,
+            41.47933
+          ],
+          [
+            0.2264151,
+            42.5287281
+          ],
+          [
+            0.245283,
+            42.981116
+          ],
+          [
+            0.2641509,
+            42.8301432
+          ],
+          [
+            0.2830189,
+            42.0779292
+          ],
+          [
+            0.3018868,
+            40.7350332
+          ],
+          [
+            0.3207547,
+            38.8203067
+          ],
+          [
+            0.3396226,
+            36.3606282
+          ],
+          [
+            0.3584906,
+            33.3905261
+          ],
+          [
+            0.3773585,
+            29.9516942
+          ],
+          [
+            0.3962264,
+            26.0924063
+          ],
+          [
+            0.4150943,
+            21.8668381
+          ],
+          [
+            0.4339623,
+            17.3343075
+          ],
+          [
+            0.4528302,
+            12.5584411
+          ],
+          [
+            0.4716981,
+            7.6062818
+          ],
+          [
+            0.490566,
+            2.547347
+          ],
+          [
+            0.509434,
+            -2.547347
+          ],
+          [
+            0.5283019,
+            -7.6062818
+          ],
+          [
+            0.5471698,
+            -12.5584411
+          ],
+          [
+            0.5660377,
+            -17.3343075
+          ],
+          [
+            0.5849057,
+            -21.8668381
+          ],
+          [
+            0.6037736,
+            -26.0924063
+          ],
+          [
+            0.6226415,
+            -29.9516942
+          ],
+          [
+            0.6415094,
+            -33.3905261
+          ],
+          [
+            0.6603774,
+            -36.3606282
+          ],
+          [
+            0.6792453,
+            -38.8203067
+          ],
+          [
+            0.6981132,
+            -40.7350332
+          ],
+          [
+            0.7169811,
+            -42.0779292
+          ],
+          [
+            0.7358491,
+            -42.8301432
+          ],
+          [
+            0.754717,
+            -42.981116
+          ],
+          [
+            0.7735849,
+            -42.5287281
+          ],
+          [
+            0.7924528,
+            -41.47933
+          ],
+          [
+            0.8113208,
+            -39.8476531
+          ],
+          [
+            0.8301887,
+            -37.6566025
+          ],
+          [
+            0.8490566,
+            -34.9369358
+          ],
+          [
+            0.8679245,
+            -31.726831
+          ],
+          [
+            0.8867925,
+            -28.0713511
+          ],
+          [
+            0.9056604,
+            -24.0218109
+          ],
+          [
+            0.9245283,
+            -19.6350572
+          ],
+          [
+            0.9433962,
+            -14.9726703
+          ],
+          [
+            0.9622642,
+            -10.1001
+          ],
+          [
+            0.9811321,
+            -5.0857463
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0.0188679,
+            5.2641509
+          ],
+          [
+            0.0377358,
+            10.5283019
+          ],
+          [
+            0.0566038,
+            15.7924528
+          ],
+          [
+            0.0754717,
+            21.0566038
+          ],
+          [
+            0.0943396,
+            26.3207547
+          ],
+          [
+            0.1132075,
+            31.5849057
+          ],
+          [
+            0.1320755,
+            36.8490566
+          ],
+          [
+            0.1509434,
+            42.1132075
+          ],
+          [
+            0.1698113,
+            47.3773585
+          ],
+          [
+            0.1886792,
+            52.6415094
+          ],
+          [
+            0.2075472,
+            57.9056604
+          ],
+          [
+            0.2264151,
+            63.1698113
+          ],
+          [
+            0.245283,
+            68.4339623
+          ],
+          [
+            0.2641509,
+            73.6981132
+          ],
+          [
+            0.2830189,
+            78.9622642
+          ],
+          [
+            0.3018868,
+            84.2264151
+          ],
+          [
+            0.3207547,
+            89.490566
+          ],
+          [
+            0.3396226,
+            94.754717
+          ],
+          [
+            0.3584906,
+            100.0188679
+          ],
+          [
+            0.3773585,
+            105.2830189
+          ],
+          [
+            0.3962264,
+            110.5471698
+          ],
+          [
+            0.4150943,
+            115.8113208
+          ],
+          [
+            0.4339623,
+            121.0754717
+          ],
+          [
+            0.4528302,
+            126.3396226
+          ],
+          [
+            0.4716981,
+            131.6037736
+          ],
+          [
+            0.490566,
+            136.8679245
+          ],
+          [
+            0.509434,
+            142.1320755
+          ],
+          [
+            0.5283019,
+            147.3962264
+          ],
+          [
+            0.5471698,
+            152.6603774
+          ],
+          [
+            0.5660377,
+            157.9245283
+          ],
+          [
+            0.5849057,
+            163.1886792
+          ],
+          [
+            0.6037736,
+            168.4528302
+          ],
+          [
+            0.6226415,
+            173.7169811
+          ],
+          [
+            0.6415094,
+            178.9811321
+          ],
+          [
+            0.6603774,
+            184.245283
+          ],
+          [
+            0.6792453,
+            189.509434
+          ],
+          [
+            0.6981132,
+            194.7735849
+          ],
+          [
+            0.7169811,
+            200.0377358
+          ],
+          [
+            0.7358491,
+            205.3018868
+          ],
+          [
+            0.754717,
+            210.5660377
+          ],
+          [
+            0.7735849,
+            215.8301887
+          ],
+          [
+            0.7924528,
+            221.0943396
+          ],
+          [
+            0.8113208,
+            226.3584906
+          ],
+          [
+            0.8301887,
+            231.6226415
+          ],
+          [
+            0.8490566,
+            236.8867925
+          ],
+          [
+            0.8679245,
+            242.1509434
+          ],
+          [
+            0.8867925,
+            247.4150943
+          ],
+          [
+            0.9056604,
+            252.6792453
+          ],
+          [
+            0.9245283,
+            257.9433962
+          ],
+          [
+            0.9433962,
+            263.2075472
+          ],
+          [
+            0.9622642,
+            268.4716981
+          ],
+          [
+            0.9811321,
+            273.7358491
+          ],
+          [
+            1,
+            279
+          ]
+        ]
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.126,
+      "sizeOverLifetime": [
+        [
+          0,
+          1
+        ],
+        [
+          0.9777397,
+          1
+        ],
+        [
+          1,
+          0.01
+        ]
+      ],
+      "space": "local",
+      "speed": 0
+    },
+    {
+      "aim": true,
+      "anchor": "projectile",
+      "bursts": [],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffadf2",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffadf2",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#9853ed",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#9853ed",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "matter",
+      "lifetime": 0.411,
+      "loop": true,
+      "maxParticles": 12,
+      "phase": "travel",
+      "rate": 22,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.13,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/seek_flare.png"
+        }
+      },
+      "rotation": [
+        -65,
+        65
+      ],
+      "shape": {
+        "radius": 0.036,
+        "type": "sphere"
+      },
+      "size": 0.113,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.35
+        ],
+        [
+          0.168,
+          1
+        ],
+        [
+          0.594,
+          0.75
+        ],
+        [
+          1,
+          0.014
+        ]
+      ],
+      "space": "world",
+      "speed": 0.701,
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#281041",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#281041",
+          "t": 1
+        }
+      ],
+      "id": "sink",
+      "lifetime": 0.648,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": -1,
+        "texture": "disc"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.08,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.34
+        ],
+        [
+          0.214,
+          0.87
+        ],
+        [
+          0.745,
+          0.514
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.85,
+          "color": "#ffadf2",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#9853ed",
+          "t": 0.68
+        },
+        {
+          "a": 0,
+          "color": "#361c61",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "field",
+      "lifetime": 0.673,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.13,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/seek_lens.png"
+        }
+      },
+      "rotation": 19,
+      "shape": {
+        "radius": 0.036,
+        "type": "sphere"
+      },
+      "size": 1.83,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.189
+        ],
+        [
+          0.143,
+          1
+        ],
+        [
+          0.496,
+          0.764
+        ],
+        [
+          1,
+          0.025
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "satellite_0_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "satellite_0",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        21.812234999999998,
+        7.962087,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "satellite_0",
+      "lifetime": 0.52,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.1,
+        "mesh": {
+          "file": "meshes/seek_facet.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/seek_void.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        12,
+        26
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.63,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.013
+        ],
+        [
+          0.24,
+          1.18
+        ],
+        [
+          0.761,
+          0.72
+        ],
+        [
+          1,
+          0.08
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        -1.5311775,
+        -0.5589234,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "satellite_1_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "satellite_1",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -17.801487,
+        14.908905,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "satellite_1",
+      "lifetime": 0.52,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.1,
+        "mesh": {
+          "file": "meshes/seek_facet.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/seek_void.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        12,
+        146
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.63,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.013
+        ],
+        [
+          0.24,
+          1.18
+        ],
+        [
+          0.761,
+          0.72
+        ],
+        [
+          1,
+          0.08
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        1.2496306,
+        -1.0465769,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 0
+        },
+        {
+          "a": 0,
+          "color": "#000000",
+          "t": 1
+        }
+      ],
+      "id": "satellite_2_place",
+      "lifetime": 0.05,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.001,
+      "space": "world",
+      "speed": 0,
+      "subEmitters": [
+        {
+          "emitter": "satellite_2",
+          "trigger": "death"
+        }
+      ],
+      "velocity": [
+        -4.0107479999999995,
+        -22.870992,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffffff",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "satellite_2",
+      "lifetime": 0.52,
+      "loop": false,
+      "maxParticles": 4,
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "cull": "back",
+        "intensity": 1.1,
+        "mesh": {
+          "file": "meshes/seek_facet.mesh.json"
+        },
+        "mode": "mesh",
+        "order": 3,
+        "texture": {
+          "file": "textures/procedural/seek_void.png"
+        }
+      },
+      "rotation3d": [
+        0,
+        12,
+        266
+      ],
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.63,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.013
+        ],
+        [
+          0.24,
+          1.18
+        ],
+        [
+          0.761,
+          0.72
+        ],
+        [
+          1,
+          0.08
+        ]
+      ],
+      "space": "world",
+      "speed": 0,
+      "sub": true,
+      "velocity": [
+        0.2815469,
+        1.6055003,
+        0
+      ]
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.452
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffadf2",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffadf2",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#9853ed",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#9853ed",
+          "t": 1
+        }
+      ],
+      "id": "contact",
+      "lifetime": 0.191,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.38,
+        "mode": "billboard",
+        "order": 6,
+        "texture": {
+          "file": "textures/procedural/seek_flare.png"
+        }
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.046,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.462
+        ],
+        [
+          0.25,
+          1.26
+        ],
+        [
+          0.86,
+          0.376
+        ],
+        [
+          1,
+          0.032
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.452
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 0.63,
+          "color": "#9853ed",
+          "t": 0
+        },
+        {
+          "a": 0.63,
+          "color": "#9853ed",
+          "t": 0.16
+        },
+        {
+          "a": 0.504,
+          "color": "#361c61",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#361c61",
+          "t": 1
+        }
+      ],
+      "id": "afterglow",
+      "lifetime": 0.33,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.07,
+        "mode": "billboard",
+        "order": -1,
+        "texture": "soft_circle"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 0.974872,
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 1,
+          "time": 0.452
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffadf2",
+          "t": 0
+        },
+        {
+          "a": 0.94,
+          "color": "#9853ed",
+          "t": 0.15
+        },
+        {
+          "a": 0.86,
+          "color": "#361c61",
+          "t": 0.67
+        },
+        {
+          "a": 0,
+          "color": "#361c61",
+          "t": 1
+        }
+      ],
+      "id": "outline",
+      "lifetime": 0.29,
+      "loop": false,
+      "maxParticles": 4,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.09,
+        "mode": "billboard",
+        "order": 0,
+        "texture": "ring_hard"
+      },
+      "shape": {
+        "type": "point"
+      },
+      "size": 1.02508,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.26
+        ],
+        [
+          0.27,
+          0.73
+        ],
+        [
+          0.8,
+          1
+        ],
+        [
+          1,
+          1.075
+        ]
+      ],
+      "space": "world",
+      "speed": 0
+    },
+    {
+      "aim": false,
+      "anchor": "target",
+      "bursts": [
+        {
+          "count": 13,
+          "time": 0.468
+        }
+      ],
+      "colorOverLifetime": [
+        {
+          "a": 1,
+          "color": "#ffadf2",
+          "t": 0
+        },
+        {
+          "a": 1,
+          "color": "#ffadf2",
+          "t": 0.16
+        },
+        {
+          "a": 0.8,
+          "color": "#9853ed",
+          "t": 0.65
+        },
+        {
+          "a": 0,
+          "color": "#9853ed",
+          "t": 1
+        }
+      ],
+      "gravity": 0,
+      "id": "dust",
+      "lifetime": 0.508,
+      "loop": false,
+      "maxParticles": 15,
+      "phase": "impact",
+      "rate": 0,
+      "render": {
+        "blend": "alpha",
+        "intensity": 1.13,
+        "mode": "billboard",
+        "order": 1,
+        "texture": {
+          "file": "textures/procedural/seek_flare.png"
+        }
+      },
+      "rotation": [
+        -65,
+        65
+      ],
+      "shape": {
+        "radius": 0.036,
+        "type": "sphere"
+      },
+      "size": 0.114,
+      "sizeOverLifetime": [
+        [
+          0,
+          0.35
+        ],
+        [
+          0.168,
+          1
+        ],
+        [
+          0.594,
+          0.75
+        ],
+        [
+          1,
+          0.014
+        ]
+      ],
+      "space": "world",
+      "speed": 1.157,
+      "velocity": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "fxir": "1.0",
+  "id": "projectile/gravity_dial",
+  "motion": {
+    "height": 0.465,
+    "kind": "homing"
+  },
+  "phases": [
+    {
+      "end": 0.21,
+      "name": "anticipation",
+      "start": 0
+    },
+    {
+      "end": 1.31,
+      "name": "travel",
+      "start": 0.21
+    },
+    {
+      "end": 1.9,
+      "name": "impact",
+      "start": 1.31
+    },
+    {
+      "end": 2.33,
+      "name": "dissipation",
+      "start": 1.9
+    }
+  ],
+  "seed": 12606,
+  "style": "toon",
+  "taxonomy": {
+    "attach": [
+      "from_to"
+    ],
+    "intensity": "damage",
+    "lifecycle": "one_shot",
+    "perf": "pc",
+    "role": "projectile"
+  }
+}

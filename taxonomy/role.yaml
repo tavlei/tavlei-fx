@@ -274,8 +274,21 @@ values:
     lifecycle: loop
     phases: [travel]
     anatomy: [core, glow, trail, sparks]
-    variants: [orb, bolt, arrow, missile, tracer, lob, lance, disc, orbiting, bouncing, grenade, homing_swarm, boulder, needle, sniper_trail, flare, cannonball, shuriken, boomerang, spear, spit, bubble, spread, comet, fuse_bomb]
+    variants: [orb, bolt, arrow, missile, tracer, lob, lance, disc, orbiting, bouncing, grenade, homing_swarm, boulder, needle, sniper_trail, flare, cannonball, shuriken, boomerang, spear, spit, bubble, spread, comet, fuse_bomb, clockwork_swift, mender_seed, tide_ray, signal_lantern, frost_pinwheel, gravity_dial]
+    variant_specs:
+      gravity_dial: [toon, void, damage]
+      frost_pinwheel: [toon, ice, damage]
+      signal_lantern: [toon, fire, damage]
+      tide_ray: [toon, water, damage]
+      mender_seed: [toon, nature, damage]
+      clockwork_swift: [toon, tech, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      gravity_dial: "A small dark core suspends three orbiting prisms in interlocking brass rings. They fold inward at the target."
+      frost_pinwheel: "A cut-glass pinwheel turns above a violet slipstream and splits into six icy blades at the target."
+      signal_lantern: "A ribbed red lantern with a trailing silk knot showers the destination with gold and red firework stars."
+      tide_ray: "A gliding manta with hinged fins and a luminous dorsal stripe breaks into a ring of droplets on contact."
+      mender_seed: "A winged amber seed leaves a spiral of pollen, then unfurls a rosette of hooked leaves around the destination."
+      clockwork_swift: "A teal brass swift folds its segmented wings on approach. The brass pinion spins free in a shower of blue sparks."
       grenade: "tumbling grenade body with fuse sparks and a thin smoke trail on its arc"
       homing_swarm: "several small darts that curve and weave toward the target, each with a short trail"
       boulder: "hurled rock that tumbles, sheds pebbles and drags a dust trail"

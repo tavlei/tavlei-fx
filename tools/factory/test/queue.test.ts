@@ -57,10 +57,23 @@ describe('jobsFromCatalog', () => {
     expect(jobsFromCatalog([core, { ...gen, element: 'fire', key: 'slash/arc:fire:toon:damage' }])[0]!.cells).toHaveLength(2);
   });
 
-  it('1760 cells group into 905 jobs including six toon spell studies', () => {
+  it('1766 cells group into 911 jobs including six guided projectiles', () => {
     const cells = loadCatalogCells(join(import.meta.dirname, '../../../catalog.yaml'));
-    expect(cells).toHaveLength(1760);
-    expect(jobsFromCatalog(cells)).toHaveLength(905);
+    expect(cells).toHaveLength(1766);
+    const jobs = jobsFromCatalog(cells);
+    expect(jobs).toHaveLength(911);
+    const shots = new Map([
+      ['projectile/clockwork_swift', 'tech'], ['projectile/mender_seed', 'nature'],
+      ['projectile/tide_ray', 'water'], ['projectile/signal_lantern', 'fire'],
+      ['projectile/frost_pinwheel', 'ice'], ['projectile/gravity_dial', 'void'],
+    ]);
+    const guided = jobs.filter(j => shots.has(j.key.id));
+    expect(new Set(guided.map(j => j.key.id))).toEqual(new Set(shots.keys()));
+    expect(guided).toHaveLength(6);
+    for (const job of guided) {
+      expect(job.key.style).toBe('toon');
+      expect(job.cells.map(c => c.element)).toEqual([shots.get(job.key.id)]);
+    }
   });
 });
 
