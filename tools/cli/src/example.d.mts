@@ -9,5 +9,6 @@ export type EffectExample = {
   cleanup?: string;
   assets: string[];
   preview: string;
+  poster: string;
 };
 export function makeExample(fx: Fxir, element: string): EffectExample | undefined;

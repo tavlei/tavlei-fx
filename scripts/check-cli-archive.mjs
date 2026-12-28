@@ -62,6 +62,8 @@ try {
   assert.equal(list.effects.length, expected.size);
   const best = run('find', 'fireball', '--limit', '1');
   assert.equal(best.hits[0].id, 'projectile/orb');
+  assert.equal(best.example.poster, 'https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/orb/toon.png');
+  assert.equal(globSync('frames/**/*', {cwd:base}).length, 0);
   assert.match(best.example.unity.source, /Fx\.Play\("projectile\/orb"/);
   assert.match(best.example.source, /fx\.play\('projectile\/orb:fire'/);
   const show = run('show', 'projectile/orb:ice');

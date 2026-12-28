@@ -1,3 +1,5 @@
+import type { FrameReader } from './frames';
+import type { EffectExample } from './example.mjs';
 import { listCombos, showCombo } from './arena.mjs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -15,7 +17,49 @@ const combo = { key: z.string(), title: z.string(), layers: z.array(z.string()) 
 const language = z.enum(['js', 'ts']);
 const structured = (data: Record<string, unknown>) => ({ ...text(data), structuredContent: data });
 
-export function createServer(core: Core = loadCore()): McpServer {
+function illustrate<T extends ReturnType<typeof text>>(
+  result: T,
+  examples: EffectExample[],
+  read?: FrameReader,
+) {
+  if (!read) return result;
+  const pictures = examples.flatMap((example) => {
+    const strip = read(example);
+    if (!strip)
+      return [
+        {
+          type: 'text' as const,
+          text:
+            'Offline frames unavailable for ' + example.registryKey + '. Still image at ' + example.poster,
+        },
+      ];
+    const seconds = strip.steps.map((step) => (step / 60).toFixed(2) + ' s').join(', ');
+    return [
+      {
+        type: 'text' as const,
+        text: example.registryKey + ' · ' + example.element + ' · three.js WebGL · ' + seconds,
+      },
+      { type: 'image' as const, mimeType: 'image/jpeg', data: strip.jpeg },
+    ];
+  });
+  return { ...result, content: [...result.content, ...pictures] };
+}
+
+export function createServer(core: Core = loadCore(), read?: FrameReader): McpServer {
+  const frames = z
+    .boolean()
+    .optional()
+    .describe('Attach local WebGL frames in time order for each returned example. Default false.');
+  const search = z.object({
+    phrase: z.string().describe('what the effect is or does, e.g. "fireball"'),
+    style: z.string().optional().describe('art style filter, e.g. "toon"'),
+    limit: z.number().int().positive().optional().describe('max hits, default 5'),
+    frames,
+  });
+  const details = z.object({
+    id: z.string().describe('role/variant, optionally :element, e.g. "projectile/orb:fire"'),
+    frames,
+  });
   const version = typeof __TAVLEI_CLI_VERSION__ === 'string' ? __TAVLEI_CLI_VERSION__ : '0.0.0';
   const server = new McpServer({ name: 'tavlei-fx', version });
 
@@ -25,15 +69,12 @@ export function createServer(core: Core = loadCore()): McpServer {
       description:
         'Search 3D game effects in English, Russian, Chinese or Japanese, or by role/variant[:element]. Returns ranked hits and an example for the first match with a three.js call in source, Unity 6 URP C# in unity.source, optional cleanup, registryKey, assets and preview. Check hits[0].matched before applying a partial match. Empty results include didYouMean.',
       annotations: { readOnlyHint: true, openWorldHint: false },
-      inputSchema: {
-        phrase: z.string().describe('what the effect is or does, e.g. "fireball"'),
-        style: z.string().optional().describe('art style filter, e.g. "toon"'),
-        limit: z.number().int().positive().optional().describe('max hits, default 5'),
-      },
+      inputSchema: read ? search : search.omit({ frames: true }),
     },
-    async ({ phrase, style, limit }) => {
+    async ({ phrase, style, limit, frames }: z.infer<typeof search>) => {
       const r = lookup(core, phrase, { style, limit });
-      return r.hits.length ? structured(r) : text(r, true);
+      if (!r.hits.length) return text(r, true);
+      return illustrate(structured(r), r.example ? [r.example] : [], frames ? read : undefined);
     },
   );
 
@@ -43,11 +84,11 @@ export function createServer(core: Core = loadCore()): McpServer {
       description:
         'Check an ID such as "projectile/orb:fire". Returns available styles and elements (variants), ranked intensities (cells), source files (authored), and examples with three.js source, Unity C# (unity.source), cleanup, registryKey, assets and preview. Omit :element for each style\'s default. A playable variant may have no ranked cell.',
       annotations: { readOnlyHint: true, openWorldHint: false },
-      inputSchema: { id: z.string().describe('role/variant, optionally :element, e.g. "projectile/orb:fire"') },
+      inputSchema: read ? details : details.omit({ frames: true }),
     },
-    async ({ id }) => {
+    async ({ id, frames }: z.infer<typeof details>) => {
       const r = showEffect(core, id);
-      return text(r, !r.ok);
+      return r.ok ? illustrate(text(r), r.examples, frames ? read : undefined) : text(r, true);
     },
   );
 
@@ -102,6 +143,6 @@ export function createServer(core: Core = loadCore()): McpServer {
   return server;
 }
 
-export async function serveStdio(): Promise<void> {
-  await createServer().connect(new StdioServerTransport());
+export async function serveStdio(read?: FrameReader): Promise<void> {
+  await createServer(undefined, read).connect(new StdioServerTransport());
 }

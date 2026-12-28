@@ -21,7 +21,7 @@ Fx.Play("nova/ring", transform.position, element: "ice", style: "toon");
 
 [Browse 461 effects](https://tavlei.github.io/tavlei-fx/catalog/) across 639 effect and style combinations. The browser previews use three.js WebGL. Unity 6 URP support is in preview and visual parity is under review.
 
-[Download the offline catalog](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.4/Tavlei-FX-Catalog.zip) (79 MiB). Extract the ZIP and open `index.html`. Search, preview effects, try both gameplay lessons and copy code without a server or internet access. The game runtimes are separate downloads below.
+[Download the offline catalog](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.5/Tavlei-FX-Catalog.zip) (79 MiB). Extract the ZIP and open `index.html`. Search, preview effects, try both gameplay lessons and copy code without a server or internet access. The game runtimes are separate downloads below.
 
 ## Ask a coding agent
 
@@ -50,7 +50,7 @@ Choose a style in `variants`, then an element in its `examples`. The same entry 
 With Node.js 22.23 or later and npm, try a single call without a checkout.
 
 ```sh
-npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.4/tavlei-fx-tools-0.1.0-preview.4.tgz tavlei-fx find "fire wings" --style realistic --code unity
+npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.5/tavlei-fx-tools-0.1.0-preview.5.tgz tavlei-fx find "fire wings" --style realistic --code unity
 ```
 
 From a checkout after `npm ci`, run the CLI directly.
@@ -73,7 +73,7 @@ Tavlei FX includes a read-only Model Context Protocol (MCP) server. It runs over
       "command": "npx",
       "args": [
         "--yes",
-        "--package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.4/tavlei-fx-tools-0.1.0-preview.4.tgz",
+        "--package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.5/tavlei-fx-tools-0.1.0-preview.5.tgz",
         "tavlei-fx",
         "mcp"
       ]
@@ -84,14 +84,16 @@ Tavlei FX includes a read-only Model Context Protocol (MCP) server. It runs over
 
 Restart the client and ask it to use `find_effect` with `{"phrase":"fireball","limit":1}`. The first result should be `projectile/orb` with JavaScript and C# examples. Use `show_effect` for variants and assets, `list_effects` to browse a role, or `list_combos` and `show_combo` for layered scenes.
 
-[Desktop MCP bundle (unsigned)](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.4/tavlei-fx-0.1.0-preview.4.mcpb) · [Install locally and see all five tools](tools/cli/README.md#connect-over-stdio). The game needs its own runtime.
+[Desktop MCP bundle (unsigned)](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.5/tavlei-fx-0.1.0-preview.5.mcpb) · [Install locally and see all five tools](tools/cli/README.md#connect-over-stdio). The game needs its own runtime.
+
+In an image-capable desktop client, call `show_effect` with `{"id":"aura/wings:fire","frames":true}` to [compare both styles offline](tools/cli/README.md#desktop-bundle). The compact npm package returns a link to the selected palette’s PNG in `example.poster`.
 
 ## three.js
 
 Install the full web preview in your project from the public GitHub release. You can use this command without cloning the repository.
 
 ```sh
-npm install three@0.187.0 https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.4/tavlei-fx-0.1.0-preview.4.tgz
+npm install three@0.187.0 https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.5/tavlei-fx-0.1.0-preview.5.tgz
 ```
 
 For Vite, add the archive’s texture plugin to your existing configuration. It serves the PNGs in development and copies them into the production build. The browser requests textures as effects use them. For a bundle with only the effects you select, use a [standalone starter](#start-a-standalone-threejs-demo).
@@ -120,11 +122,11 @@ Call `cast(player, enemy)` with two objects in your scene. Run `fx.update(dt)` o
 
 [Complete scene, local checkout setup and React Three Fiber](skills/tavlei-fx/references/threejs.md)
 
-To reproduce the web archive from a checkout, run `npm ci`, `npm run web:archive -- 0.1.0-preview.4` and `npm run test:web-archive -- out/tavlei-fx-0.1.0-preview.4.tgz`. The test installs the archive in a temporary Vite app and plays a fire orb that triggers a blizzard.
+To reproduce the web archive from a checkout, run `npm ci`, `npm run web:archive -- 0.1.0-preview.5` and `npm run test:web-archive -- out/tavlei-fx-0.1.0-preview.5.tgz`. The test installs the archive in a temporary Vite app and plays a fire orb that triggers a blizzard.
 
 ## Unity
 
-Download the [Unity preview package](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.4/com.tavlei.fx-0.1.0-preview.4.tgz). In a Unity 6 project with URP active, open Package Manager and choose **Install package from tarball**. Select the downloaded `.tgz`. Keep it available to the project.
+Download the [Unity preview package](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.5/com.tavlei.fx-0.1.0-preview.5.tgz). In a Unity 6 project with URP active, open Package Manager and choose **Install package from tarball**. Select the downloaded `.tgz`. Keep it available to the project.
 
 For a checkout, use **Install package from disk** with `runtimes/unity/package.json`. Install one copy of `com.tavlei.fx`. Save the script below as `Fireball.cs`, attach it to the player, assign an enemy in the Inspector and enter Play mode.
 

@@ -1,3 +1,4 @@
+import { stillName } from '../../../scripts/still-name.mjs';
 import { assetsFor } from '../../../scripts/fx-assets.mjs';
 import { callFor, endCall, unityExample } from '../../../scripts/effect-call.mjs';
 import { isSingleAnchor, placementFor } from '../../../tools/render/src/view.ts';
@@ -28,5 +29,6 @@ export function makeExample(fx, element) {
       .sort()
       .map((p) => 'assets/' + p),
     preview: url.href,
+    poster: 'https://tavlei.github.io/tavlei-fx/catalog/thumbs/' + stillName(id + '/' + style, fx.defaultElement, element) + '.png',
   };
 }
