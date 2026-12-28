@@ -53,7 +53,8 @@ const FEATHERS: [t: number, deg: number, len: number][] = [
 /** Flame life (s): a flame crosses its feather in this time. */
 const LIFE = 1.0;
 
-const BASE = { anchor: 'source', speed: 0, shape: { type: 'point' }, space: 'world' } as const;
+// Keep the feather roots and flames on the moving unit. Soot and embers keep drifting after release.
+const BASE = { anchor: 'source', speed: 0, shape: { type: 'point' }, space: 'local' } as const;
 /** Carriers share the embers' render, so they batch with them (they are fully transparent). */
 const EMBER_RENDER = { mode: 'stretched', stretch: 0.06, texture: 'spark', blend: 'alpha', intensity: 1.2, order: 2 } as const;
 
@@ -108,8 +109,8 @@ function feed(src: Emitter, at: Vec3, rate: number, ages: number[], n = 1): void
   });
 }
 /** A sub layer fired once per carrier death. */
-const sub = (e: Omit<Emitter, 'sub' | 'loop' | 'rate' | 'bursts' | 'anchor' | 'space'>): Emitter => ({
-  anchor: 'source', space: 'world', sub: true, loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], ...e,
+const sub = (e: Omit<Emitter, 'sub' | 'loop' | 'rate' | 'bursts' | 'anchor' | 'space'> & Pick<Partial<Emitter>, 'space'>): Emitter => ({
+  anchor: 'source', space: 'local', sub: true, loop: false, rate: 0, bursts: [{ time: 0, count: 1 }], ...e,
 });
 const flame = (order?: number, intensity = 1) => ({
   mode: 'billboard' as const, texture: FLAME, blend: 'alpha' as const, intensity, material: 'wing',
@@ -167,7 +168,7 @@ for (const side of [1, -1] as const) {
       // Soot: a thin, dark, pre-lit plume wisp leaving the outer feather tips, fading in, rising and shearing outward.
       const tip: Vec3 = [root[0] + dir[0] * len * 0.79, root[1] + dir[1] * len * 0.79 + 0.05, root[2] - 0.05];
       feed(sub({
-        id: `soot_${s}${i}`, maxParticles: 6, lifetime: [1.9, 2.3], speed: [0.02, 0.06], size: [0.26, 0.39], rotation: [-25, 25],
+        space: 'world', id: `soot_${s}${i}`, maxParticles: 6, lifetime: [1.9, 2.3], speed: [0.02, 0.06], size: [0.26, 0.39], rotation: [-25, 25],
         shape: { type: 'sphere', radius: 0.1 }, velocity: [0.05 * side, 0.17, 0],
         sizeOverLifetime: [[0, 0.5], [0.4, 1], [1, 1.6]], textureSheet: PLUME_SHEET,
         colorOverLifetime: w([0, 0], [0.3, 0.08], [0.55, 0.06], [0.85, 0.04], [1, 0]),
@@ -188,7 +189,7 @@ for (const side of [1, -1] as const) {
 
   // Embers: hot flecks shed off the wing, lifting and wandering, winking out.
   feed(sub({
-    id: `ember_${s}`, maxParticles: 30, lifetime: [1.0, 1.6], speed: [0.1, 0.3], size: [0.03, 0.05], rotation: [0, 360],
+    space: 'world', id: `ember_${s}`, maxParticles: 30, lifetime: [1.0, 1.6], speed: [0.1, 0.3], size: [0.03, 0.05], rotation: [0, 360],
     shape: { type: 'sphere', radius: 0.45 }, velocity: [0.1 * side, 0.55, 0],
     noise: { strength: 0.6, frequency: 1.5, scrollSpeed: 0.6, octaves: 2 },
     colorOverLifetime: EMBER, render: EMBER_RENDER,

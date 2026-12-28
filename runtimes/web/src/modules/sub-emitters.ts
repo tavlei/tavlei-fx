@@ -1,5 +1,6 @@
 // FXIR `subEmitters` → quarks EmitSubParticleSystem (birth / death). A sub emitter (`sub: true`) has no phase: it emits
 // only through its parent (onlyUsedByOther), once per parent particle event.
+import { Matrix4 } from 'three';
 import {
   ColorOverLife,
   EmitSubParticleSystem,
@@ -39,7 +40,39 @@ export function lookAtSpawn(sub: SubSystem, from: number): void {
   const bs = sub.behaviors.filter(looks);
   for (let i = from; i < sub.particleNum; i++) for (const b of bs) b.update(sub.particles[i]!, 0);
 }
-type SubEmission = { particle?: Stamped; fxSpawn?: number };
+type Frame = NonNullable<Particle['parentMatrix']>;
+type SubEmission = { particle?: Stamped; fxSpawn?: number; matrix: Frame };
+
+/**
+ * Quarks gives each burst a matrix at the carrier's death. It stays in world space once the carrier dies.
+ * A local child in Unity stays under the parent's transform. Keep the death pose relative to that transform
+ * and update the same matrix for pending bursts and live particles, even after the parent stops emitting.
+ * Several particles can share a burst, and several parents can feed the same system.
+ */
+class LocalDeaths {
+  private frames = new WeakMap<Frame, { parent: Matrix4; local: Matrix4 }>();
+  private scratch = new Matrix4();
+  readonly systems = new Set<ParticleSystem>();
+
+  attach(frame: Frame, parent: Matrix4): void {
+    const local = new Matrix4().fromArray(frame.elements).premultiply(this.scratch.copy(parent).invert());
+    this.frames.set(frame, { parent, local });
+  }
+
+  place(frame: Frame): void {
+    const pose = this.frames.get(frame);
+    if (pose) this.scratch.multiplyMatrices(pose.parent, pose.local).toArray(frame.elements);
+  }
+
+  update(): void {
+    for (const sys of this.systems) {
+      for (let i = 0; i < sys.particleNum; ++i) {
+        const frame = sys.particles[i]!.parentMatrix;
+        if (frame) this.place(frame);
+      }
+    }
+  }
+}
 let spawns = 0;
 
 /**
@@ -51,6 +84,8 @@ let spawns = 0;
  * carrier was last (Unity triggers from a copy of the dying particle: no such reuse).
  */
 class OwnCarrierSubEmitter extends EmitSubParticleSystem {
+  localDeath?: { frames: LocalDeaths; parent: Matrix4 };
+
   private get emissions(): SubEmission[] {
     return (this as unknown as { subEmissions: SubEmission[] }).subEmissions;
   }
@@ -61,10 +96,21 @@ class OwnCarrierSubEmitter extends EmitSubParticleSystem {
     const subs = this.emissions;
     const n = subs.length;
     super.update(particle, delta);
-    for (let i = n; i < subs.length; i++) subs[i]!.fxSpawn = (particle as Stamped).fxSpawn;
+    for (let i = n; i < subs.length; i++) {
+      const s = subs[i]!;
+      s.fxSpawn = (particle as Stamped).fxSpawn;
+      if (this.localDeath) this.localDeath.frames.attach(s.matrix, this.localDeath.parent);
+    }
+  }
+  override reset(): void {
+    // A pooled play starts at its own location and time, with no outstanding bursts.
+    this.emissions.length = 0;
   }
   override frameUpdate(delta: number): void {
-    for (const s of this.emissions) if (s.particle && s.particle.fxSpawn !== s.fxSpawn) s.particle = undefined;
+    for (const s of this.emissions) {
+      if (s.particle && s.particle.fxSpawn !== s.fxSpawn) s.particle = undefined;
+      this.localDeath?.frames.place(s.matrix);
+    }
     const sub = this.subParticleSystem?.system as unknown as SubSystem | undefined;
     const before = sub?.particleNum ?? 0;
     super.frameUpdate(delta);
@@ -73,13 +119,23 @@ class OwnCarrierSubEmitter extends EmitSubParticleSystem {
 }
 
 /** Adds the sub-emitter behaviours; `systems` are in `fx.emitters` order. */
-export function wireSubEmitters(fx: Fxir, systems: readonly ParticleSystem[]): void {
+export function wireSubEmitters(fx: Fxir, systems: readonly ParticleSystem[]): LocalDeaths | undefined {
+  let deaths: LocalDeaths | undefined;
   fx.emitters.forEach((em, i) => {
     for (const s of em.subEmitters ?? []) {
       const j = fx.emitters.findIndex((e) => e.id === s.emitter);
       if (j < 0) throw new Error(`emitter "${em.id}": sub emitter "${s.emitter}" not in effect\nFix the effect: npm run fx:build validates it`);
       const mode = s.trigger === 'birth' ? SubParticleEmitMode.Birth : SubParticleEmitMode.Death;
-      systems[i]!.addBehavior(new OwnCarrierSubEmitter(systems[i]!, false, systems[j]!.emitter, mode));
+      const parent = systems[i]!;
+      const child = systems[j]!;
+      const behavior = new OwnCarrierSubEmitter(parent, false, child.emitter, mode);
+      if (mode === SubParticleEmitMode.Death && !child.worldSpace) {
+        deaths ??= new LocalDeaths();
+        deaths.systems.add(child);
+        behavior.localDeath = { frames: deaths, parent: parent.emitter.matrixWorld };
+      }
+      parent.addBehavior(behavior);
     }
   });
+  return deaths;
 }

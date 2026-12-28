@@ -142,6 +142,7 @@ class Instance implements FxInstance {
   private from: TargetReader;
   private to: TargetReader;
   private fxLights: FxLight[];
+  private readonly localDeaths: ReturnType<typeof wireSubEmitters>;
   /** Phases whose emitters restart at the next step (a proc while the proc phase is active). */
   private restart = new Set<string>();
   /** One system per FXIR emitter, same order. */
@@ -197,7 +198,7 @@ class Instance implements FxInstance {
       this.entered.push(false);
       if (em.aim || em.rotation3dOverPhase) this.oriented.push(i);
     });
-    wireSubEmitters(fx, this.systems);
+    this.localDeaths = wireSubEmitters(fx, this.systems);
     this.fxLights = createLights(fx, this.anchors, ramp);
     this.aim();
     this.batch.patch();
@@ -306,6 +307,7 @@ class Instance implements FxInstance {
     this.placeAnchors(this.clock.t);
     this.aim();
     this.object.updateMatrixWorld(true);
+    this.localDeaths?.update();
     this.fx.emitters.forEach((em, i) => {
       const sys = this.systems[i]!;
       if (em.sub) return; // emits only through its parent
