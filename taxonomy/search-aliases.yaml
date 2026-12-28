@@ -388,12 +388,48 @@ aliases:
     element: ice
     unverified: true
   - terms:
-      en: [ice trail on the ground, icy path, ice path]
-      ru: [ледяная дорожка, ледяная тропа]
-      zh: [冰霜路径, 冰霜小径]
-      ja: [氷の道]
+      en: [fire trail, trail of fire, fiery trail, trail of flames, trail of embers, path of fire, fire path, burning path, flaming trail, flame trail]
+      ru: [огненный след, пылающий след, огненная дорожка, след из огня, полоса огня, след пламени]
+      zh: [火焰路径, 火焰轨迹, 火焰小径, 火焰足迹]
+      ja: [炎の道, 火の道, 炎の軌跡, 炎の足跡]
+    context:
+      en: [[ground, floor, road, feet, run, running], [trail of fire, fiery trail, fire trail, trail of flames, flaming trail, trail of embers]]
+    role: line_wave
+    variant: line_wave/burning_trail
+    element: fire
+    unverified: true
+  - terms:
+      en: [ice trail on the ground, icy path, ice path, ice trail, trail of ice, frost trail, trail of frost, frozen path, frozen trail, icy trail, path of ice, path of frost]
+      ru: [ледяная дорожка, ледяная тропа, ледяной след, ледяной путь, след изо льда, морозный след]
+      zh: [冰霜路径, 冰霜小径, 冰冻路径, 冰霜轨迹, 冰冻足迹]
+      ja: [氷の道, 氷の軌跡, 氷の足跡, 凍った道]
+    context:
+      en: [[ground, floor, road, feet, run, running], [frost trail, trail of frost, icy trail, trail of ice, ice trail, path of ice]]
     role: line_wave
     variant: line_wave/frost_path
+    element: ice
+    unverified: true
+  - terms:
+      en: [poison pool, poison puddle, pool of poison, puddle of poison, toxic puddle, acid pool, pool of acid, acid puddle]
+      ru: [лужа яда, ядовитая лужа, лужа кислоты, кислотная лужа]
+      zh: [毒池, 毒液池, 毒液水坑]
+      ja: [毒の沼, 毒だまり, 毒の水たまり]
+    role: zone
+    variant: zone/puddle
+    element: poison
+    unverified: true
+  - terms:
+      en: [frost sword trail, ice sword trail, ice blade trail]
+      ru: [ледяной след меча, морозный шлейф клинка]
+      zh: [冰剑拖尾, 冰刀拖尾]
+      ja: [氷の剣の軌跡, 氷の剣閃]
+    context:
+      en: [[sword*, blade*, weapon*], [frost trail, icy trail, ice trail, trail of ice, trail of frost]]
+      ru: [[меч*, клин*, оруж*], [ледяной след, морозный след, след изо льда, ледяной шлейф]]
+      zh: [[剑, 刀], [冰霜轨迹, 寒冰拖尾]]
+      ja: [[剣, 刀], [氷の軌跡, 氷の残像]]
+    role: weapon_trail
+    variant: weapon_trail/ribbon
     element: ice
     unverified: true
 
