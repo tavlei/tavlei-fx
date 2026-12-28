@@ -60,9 +60,29 @@ npx tavlei-fx show projectile/orb:fire --json
 npx tavlei-fx list --role shield
 ```
 
-The [local MCP server](tools/cli/README.md) has five read-only tools. `find_effect` returns ranked matches and a runnable example for the best match. `show_effect` lists the available styles, assets, preview URLs and calls for both engines. `list_effects` browses a role. For multi-effect scenes use `list_combos` and `show_combo`.
+### Local MCP server
 
-[Download the unsigned desktop MCP bundle](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/tavlei-fx-0.1.0-preview.2.mcpb) or [configure stdio](tools/cli/README.md#connect-over-stdio). The tools include local definitions. Install the game runtime separately.
+Tavlei FX includes a read-only Model Context Protocol (MCP) server. It runs over stdio and searches the packaged catalog locally. For a client that uses `mcpServers`, add the `tavlei-fx` entry alongside any existing servers. The first run downloads the pinned tools archive through npm.
+
+```json
+{
+  "mcpServers": {
+    "tavlei-fx": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/tavlei-fx-tools-0.1.0-preview.2.tgz",
+        "tavlei-fx",
+        "mcp"
+      ]
+    }
+  }
+}
+```
+
+Restart the client and ask it to use `find_effect` with `{"phrase":"fireball","limit":1}`. The first result should be `projectile/orb` with JavaScript and C# examples. Use `show_effect` for variants and assets, `list_effects` to browse a role, or `list_combos` and `show_combo` for layered scenes.
+
+[Desktop MCP bundle (unsigned)](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/tavlei-fx-0.1.0-preview.2.mcpb) · [Install locally and see all five tools](tools/cli/README.md#connect-over-stdio). The game needs its own runtime.
 
 ## three.js
 
