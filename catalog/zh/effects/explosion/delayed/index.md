@@ -28,7 +28,7 @@ fx.play('explosion/delayed:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("explosion/delayed", transform.position, element: "fire", style: "toon");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/delayed/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/delayed/toon.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/delayed/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/delayed/toon.fx.json)
 
 时长  2.4 s
 阶段  telegraph → impact → hold → linger → dissipation
@@ -49,7 +49,7 @@ fx.play('explosion/delayed:fire', { at: [0,0,0], style: 'realistic' })
 Fx.Play("explosion/delayed", transform.position, element: "fire", style: "realistic");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/delayed/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/delayed/realistic.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/delayed/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/delayed/realistic.fx.json)
 
 时长  5 s
 阶段  telegraph → impact → hold → linger → dissipation

@@ -28,7 +28,7 @@ fx.play('projectile/tracer:physical', { from: [-1,1,0], to: [1,1,0], style: 'too
 Fx.Play("projectile/tracer", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/tracer/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/tracer/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/tracer/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/tracer/toon.fx.json)
 
 Duration  0.6 s
 Phases  anticipation → travel → impact → linger
@@ -49,7 +49,7 @@ fx.play('projectile/tracer:physical', { from: [-1,1,0], to: [1,1,0], style: 'rea
 Fx.Play("projectile/tracer", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/tracer/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/tracer/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/tracer/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/tracer/realistic.fx.json)
 
 Duration  1 s
 Phases  anticipation → travel → impact → linger

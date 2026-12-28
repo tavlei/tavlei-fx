@@ -19,7 +19,8 @@ fire, lightning
 three.js
 
 ```js
-const handle = fx.loop('aura/halo:fire', [0,1,0], { style: 'toon' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('aura/halo:fire', target, { style: 'toon' })
 // On teardown, call handle.stop()
 ```
 
@@ -30,7 +31,7 @@ var handle = Fx.Loop("aura/halo", transform, element: "fire", style: "toon");
 // On teardown, call handle.Stop();
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/halo/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/halo/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/halo/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/halo/toon.fx.json)
 
 Duration  2.4833333333333334 s
 Phases  intro → loop → outro
@@ -42,7 +43,8 @@ fire, lightning
 three.js
 
 ```js
-const handle = fx.loop('aura/halo:fire', [0,1,0], { style: 'realistic' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('aura/halo:fire', target, { style: 'realistic' })
 // On teardown, call handle.stop()
 ```
 
@@ -53,7 +55,7 @@ var handle = Fx.Loop("aura/halo", transform, element: "fire", style: "realistic"
 // On teardown, call handle.Stop();
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/halo/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/halo/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/halo/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/halo/realistic.fx.json)
 
 Duration  4 s
 Phases  loop

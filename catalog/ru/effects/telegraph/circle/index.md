@@ -28,7 +28,7 @@ fx.play('telegraph/circle:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("telegraph/circle", transform.position, element: "fire", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/telegraph/circle/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/telegraph/circle/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/telegraph/circle/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/telegraph/circle/toon.fx.json)
 
 Длительность  2.2 s
 Фазы  telegraph → dissipation

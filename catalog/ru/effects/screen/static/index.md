@@ -30,7 +30,7 @@ var handle = Fx.Loop("screen/static", transform, element: "lightning", style: "t
 // On teardown, call handle.Stop();
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/static/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/static/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/screen/static/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/screen/static/toon.fx.json)
 
 Длительность  1.7 s
 Фазы  intro → loop → outro

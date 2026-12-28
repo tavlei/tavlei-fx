@@ -28,7 +28,7 @@ fx.play('explosion/delayed:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("explosion/delayed", transform.position, element: "fire", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/delayed/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/delayed/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/delayed/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/delayed/toon.fx.json)
 
 Duration  2.4 s
 Phases  telegraph → impact → hold → linger → dissipation
@@ -49,7 +49,7 @@ fx.play('explosion/delayed:fire', { at: [0,0,0], style: 'realistic' })
 Fx.Play("explosion/delayed", transform.position, element: "fire", style: "realistic");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/delayed/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/delayed/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/delayed/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/delayed/realistic.fx.json)
 
 Duration  5 s
 Phases  telegraph → impact → hold → linger → dissipation

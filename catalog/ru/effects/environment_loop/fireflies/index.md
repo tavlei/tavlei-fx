@@ -30,7 +30,7 @@ var handle = Fx.Loop("environment_loop/fireflies", transform, element: "nature",
 // On teardown, call handle.Stop();
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/fireflies/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/fireflies/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/environment_loop/fireflies/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/environment_loop/fireflies/toon.fx.json)
 
 Длительность  4.8 s
 Фазы  intro → loop → outro
@@ -58,7 +58,7 @@ var handle = Fx.Loop("environment_loop/fireflies", transform, element: "nature",
 // On teardown, call handle.Stop();
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/fireflies/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/environment_loop/fireflies/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/environment_loop/fireflies/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/environment_loop/fireflies/realistic.fx.json)
 
 Длительность  5.1 s
 Фазы  intro → loop → outro

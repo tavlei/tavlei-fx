@@ -28,7 +28,7 @@ fx.play('slash/dual:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 Fx.Play("slash/dual", from: transform, to: target, element: "fire", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/dual/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/dual/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/slash/dual/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/slash/dual/toon.fx.json)
 
 Duration  0.8 s
 Phases  anticipation → impact → dissipation
@@ -49,7 +49,7 @@ fx.play('slash/dual:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })
 Fx.Play("slash/dual", from: transform, to: target, element: "fire", style: "realistic");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/dual/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/dual/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/slash/dual/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/slash/dual/realistic.fx.json)
 
 Duration  1.6 s
 Phases  anticipation → impact → dissipation

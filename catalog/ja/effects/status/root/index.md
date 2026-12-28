@@ -30,7 +30,7 @@ var handle = Fx.Status(transform, "status/root", seconds: 3f, element: "nature",
 // On teardown, call handle.Remove();
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/root/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/status/root/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/status/root/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/status/root/toon.fx.json)
 
 長さ  3.2 s
 フェーズ  intro → loop → outro → proc

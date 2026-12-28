@@ -28,7 +28,7 @@ fx.play('movement/double_jump:arcane', { at: [0,0,0], style: 'toon' })
 Fx.Play("movement/double_jump", transform.position, element: "arcane", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/double_jump/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/double_jump/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/movement/double_jump/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/movement/double_jump/toon.fx.json)
 
 Длительность  0.6 s
 Фазы  anticipation → release → dissipation

@@ -28,7 +28,7 @@ fx.play('line_wave/fissure:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' }
 Fx.Play("line_wave/fissure", from: transform, to: target, element: "fire", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/line_wave/fissure/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/line_wave/fissure/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/line_wave/fissure/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/line_wave/fissure/toon.fx.json)
 
 Длительность  1.9 s
 Фазы  anticipation → travel → impact → linger → dissipation

@@ -30,7 +30,7 @@ var handle = Fx.Loop("pickup/collect_burst", transform, element: "neutral", styl
 // On teardown, call handle.Stop();
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/collect_burst/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/pickup/collect_burst/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/pickup/collect_burst/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/pickup/collect_burst/toon.fx.json)
 
 長さ  1.6 s
 フェーズ  loop → proc

@@ -28,7 +28,7 @@ fx.play('nova/ring:ice', { at: [0,0,0], style: 'toon' })
 Fx.Play("nova/ring", transform.position, element: "ice", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/ring/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/ring/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/nova/ring/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/nova/ring/toon.fx.json)
 
 Длительность  1.4 s
 Фазы  anticipation → impact → dissipation
@@ -49,7 +49,7 @@ fx.play('nova/ring:ice', { at: [0,0,0], style: 'realistic' })
 Fx.Play("nova/ring", transform.position, element: "ice", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/ring/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/ring/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/nova/ring/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/nova/ring/realistic.fx.json)
 
 Длительность  2 s
 Фазы  anticipation → impact → linger → dissipation

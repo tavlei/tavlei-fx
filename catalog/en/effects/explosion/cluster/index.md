@@ -28,7 +28,7 @@ fx.play('explosion/cluster:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("explosion/cluster", transform.position, element: "fire", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/cluster/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/cluster/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/cluster/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/cluster/toon.fx.json)
 
 Duration  2.2 s
 Phases  anticipation → impact → hold → linger → dissipation
@@ -49,7 +49,7 @@ fx.play('explosion/cluster:fire', { at: [0,0,0], style: 'realistic' })
 Fx.Play("explosion/cluster", transform.position, element: "fire", style: "realistic");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/cluster/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/cluster/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/cluster/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/cluster/realistic.fx.json)
 
 Duration  4.3 s
 Phases  anticipation → impact → hold → linger → dissipation

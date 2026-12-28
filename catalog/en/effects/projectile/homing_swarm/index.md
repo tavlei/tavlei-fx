@@ -28,7 +28,7 @@ fx.play('projectile/homing_swarm:fire', { from: [-1,1,0], to: [1,1,0], style: 't
 Fx.Play("projectile/homing_swarm", from: transform, to: target, element: "fire", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/homing_swarm/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/homing_swarm/toon.fx.json)
 
 Duration  1.25 s
 Phases  anticipation → travel → impact → linger
@@ -49,7 +49,7 @@ fx.play('projectile/homing_swarm:fire', { from: [-1,1,0], to: [1,1,0], style: 'r
 Fx.Play("projectile/homing_swarm", from: transform, to: target, element: "fire", style: "realistic");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/homing_swarm/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/homing_swarm/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/homing_swarm/realistic.fx.json)
 
 Duration  2.4 s
 Phases  anticipation → travel → impact → linger

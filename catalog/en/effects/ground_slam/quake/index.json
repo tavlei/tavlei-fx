@@ -2,7 +2,7 @@
   "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
   "version": 1,
   "license": "MIT",
-  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "sourceRevision": "6ed2143399718a275ba57ea0accb54ceb1afca2d",
   "id": "ground_slam/quake",
   "role": "ground_slam",
   "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/quake/",
@@ -90,7 +90,7 @@
       ],
       "perf": "pc",
       "defaultElement": "earth",
-      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/quake/toon.fx.ts",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/ground_slam/quake/toon.fx.ts",
       "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/ground_slam/quake/toon.json",
       "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/ground_slam/quake/toon.png",
       "assets": [
@@ -162,7 +162,7 @@
       ],
       "perf": "pc",
       "defaultElement": "earth",
-      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/quake/realistic.fx.ts",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/ground_slam/quake/realistic.fx.ts",
       "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/ground_slam/quake/realistic.json",
       "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/ground_slam/quake/realistic.png",
       "assets": [

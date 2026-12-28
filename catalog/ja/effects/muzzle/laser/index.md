@@ -28,7 +28,7 @@ fx.play('muzzle/laser:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 Fx.Play("muzzle/laser", from: transform, to: target, element: "fire", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/laser/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/laser/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/laser/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/laser/toon.fx.json)
 
 長さ  0.42 s
 フェーズ  impact → dissipation
@@ -49,7 +49,7 @@ fx.play('muzzle/laser:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' }
 Fx.Play("muzzle/laser", from: transform, to: target, element: "fire", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/laser/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/laser/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/laser/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/laser/realistic.fx.json)
 
 長さ  1.15 s
 フェーズ  impact → dissipation

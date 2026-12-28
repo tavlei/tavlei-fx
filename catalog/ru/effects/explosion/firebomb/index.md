@@ -28,7 +28,7 @@ fx.play('explosion/firebomb:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("explosion/firebomb", transform.position, element: "fire", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/firebomb/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/firebomb/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/firebomb/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/firebomb/toon.fx.json)
 
 Длительность  2.2 s
 Фазы  anticipation → impact → hold → linger → dissipation
@@ -49,7 +49,7 @@ fx.play('explosion/firebomb:fire', { at: [0,0,0], style: 'realistic' })
 Fx.Play("explosion/firebomb", transform.position, element: "fire", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/firebomb/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/firebomb/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/firebomb/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/firebomb/realistic.fx.json)
 
 Длительность  5 s
 Фазы  anticipation → impact → hold → linger → dissipation

@@ -19,7 +19,8 @@ lightning, nature
 three.js
 
 ```js
-const handle = fx.loop('cast/invoke:lightning', [0,1,0], { style: 'toon' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('cast/invoke:lightning', target, { style: 'toon' })
 // On teardown, call handle.stop()
 ```
 
@@ -30,7 +31,7 @@ var handle = Fx.Loop("cast/invoke", transform, element: "lightning", style: "too
 // On teardown, call handle.Stop();
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/invoke/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/invoke/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/cast/invoke/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/cast/invoke/toon.fx.json)
 
 Длительность  2.7 s
 Фазы  intro → loop → outro

@@ -28,7 +28,7 @@ fx.play('beam/tether:arcane', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 Fx.Play("beam/tether", from: transform, to: target, element: "arcane", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/tether/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/tether/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/tether/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/tether/toon.fx.json)
 
 Duration  2.3 s
 Phases  anticipation → release → impact → hold → dissipation
@@ -49,7 +49,7 @@ fx.play('beam/tether:nature', { from: [-1,1,0], to: [1,1,0], style: 'realistic' 
 Fx.Play("beam/tether", from: transform, to: target, element: "nature", style: "realistic");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/tether/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/tether/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/tether/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/tether/realistic.fx.json)
 
 Duration  3.2 s
 Phases  anticipation → release → impact → hold → dissipation → linger

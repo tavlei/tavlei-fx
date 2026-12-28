@@ -28,7 +28,7 @@ fx.play('splash/slime:nature', { at: [0,0,0], style: 'toon' })
 Fx.Play("splash/slime", transform.position, element: "nature", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/slime/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/slime/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/splash/slime/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/splash/slime/toon.fx.json)
 
 Длительность  1.35 s
 Фазы  anticipation → impact → linger → dissipation

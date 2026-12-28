@@ -28,7 +28,7 @@ fx.play('shield/hit_ripple:arcane', { from: [-1,1,0], to: [1,1,0], style: 'toon'
 Fx.Play("shield/hit_ripple", from: transform, to: target, element: "arcane", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/hit_ripple/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/hit_ripple/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/shield/hit_ripple/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/shield/hit_ripple/toon.fx.json)
 
 長さ  0.7 s
 フェーズ  impact → hold → dissipation

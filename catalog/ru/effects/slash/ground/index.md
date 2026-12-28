@@ -28,7 +28,7 @@ fx.play('slash/ground:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 Fx.Play("slash/ground", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/ground/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/ground/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/slash/ground/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/slash/ground/toon.fx.json)
 
 Длительность  1 s
 Фазы  anticipation → impact → dissipation
@@ -49,7 +49,7 @@ fx.play('slash/ground:physical', { at: [0,0,0], style: 'realistic' })
 Fx.Play("slash/ground", transform.position, element: "physical", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/ground/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/slash/ground/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/slash/ground/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/slash/ground/realistic.fx.json)
 
 Длительность  1.8 s
 Фазы  anticipation → impact → dissipation

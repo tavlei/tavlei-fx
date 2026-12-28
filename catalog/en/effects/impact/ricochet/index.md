@@ -28,7 +28,7 @@ fx.play('impact/ricochet:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon'
 Fx.Play("impact/ricochet", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/ricochet/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/ricochet/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/ricochet/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/ricochet/toon.fx.json)
 
 Duration  0.4 s
 Phases  impact → dissipation
@@ -49,7 +49,7 @@ fx.play('impact/ricochet:physical', { from: [-1,1,0], to: [1,1,0], style: 'reali
 Fx.Play("impact/ricochet", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/ricochet/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/ricochet/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/ricochet/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/ricochet/realistic.fx.json)
 
 Duration  1 s
 Phases  impact → hold → linger → dissipation

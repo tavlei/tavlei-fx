@@ -28,7 +28,7 @@ fx.play('explosion/magic:arcane', { at: [0,0,0], style: 'toon' })
 Fx.Play("explosion/magic", transform.position, element: "arcane", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/magic/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/magic/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/magic/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/magic/toon.fx.json)
 
 長さ  1.4 s
 フェーズ  anticipation → impact → hold → linger → dissipation
@@ -49,7 +49,7 @@ fx.play('explosion/magic:arcane', { at: [0,0,0], style: 'stylized_realistic' })
 Fx.Play("explosion/magic", transform.position, element: "arcane", style: "stylized_realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/magic/stylized_realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/magic/stylized_realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/magic/stylized_realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/magic/stylized_realistic.fx.json)
 
 長さ  1.8 s
 フェーズ  impact → hold → linger → dissipation

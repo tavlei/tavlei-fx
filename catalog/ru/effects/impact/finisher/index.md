@@ -28,7 +28,7 @@ fx.play('impact/finisher:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("impact/finisher", transform.position, element: "fire", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/finisher/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/finisher/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/finisher/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/finisher/toon.fx.json)
 
 Длительность  0.7 s
 Фазы  impact → dissipation
@@ -49,7 +49,7 @@ fx.play('impact/finisher:fire', { at: [0,0,0], style: 'realistic' })
 Fx.Play("impact/finisher", transform.position, element: "fire", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/finisher/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/finisher/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/finisher/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/finisher/realistic.fx.json)
 
 Длительность  1.8 s
 Фазы  impact → hold → linger → dissipation

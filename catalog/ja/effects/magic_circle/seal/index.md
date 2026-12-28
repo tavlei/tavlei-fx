@@ -28,7 +28,7 @@ fx.play('magic_circle/seal:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("magic_circle/seal", transform.position, element: "fire", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/seal/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/seal/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/magic_circle/seal/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/magic_circle/seal/toon.fx.json)
 
 長さ  2 s
 フェーズ  anticipation → impact → hold → dissipation
@@ -58,7 +58,7 @@ fx.play('magic_circle/seal:fire', { at: [0,0,0], style: 'realistic' })
 Fx.Play("magic_circle/seal", transform.position, element: "fire", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/seal/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/seal/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/magic_circle/seal/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/magic_circle/seal/realistic.fx.json)
 
 長さ  3.4 s
 フェーズ  anticipation → impact → hold → dissipation

@@ -28,7 +28,7 @@ fx.play('weapon_trail/glow:lightning', { from: [-1,1,0], to: [1,1,0], style: 'to
 Fx.Play("weapon_trail/glow", from: transform, to: target, element: "lightning", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weapon_trail/glow/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weapon_trail/glow/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/weapon_trail/glow/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/weapon_trail/glow/toon.fx.json)
 
 Duration  0.85 s
 Phases  anticipation → travel → impact → dissipation

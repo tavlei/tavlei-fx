@@ -28,7 +28,7 @@ fx.play('sky_strike/arrow_rain:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("sky_strike/arrow_rain", transform.position, element: "fire", style: "toon");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/arrow_rain/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/arrow_rain/toon.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/arrow_rain/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/arrow_rain/toon.fx.json)
 
 时长  2.2 s
 阶段  telegraph → travel → impact → linger → dissipation

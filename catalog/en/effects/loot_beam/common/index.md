@@ -30,7 +30,7 @@ var handle = Fx.Loop("loot_beam/common", transform, element: "neutral", style: "
 // On teardown, call handle.Stop();
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/loot_beam/common/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/loot_beam/common/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/loot_beam/common/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/loot_beam/common/toon.fx.json)
 
 Duration  2.8 s
 Phases  intro → loop → outro

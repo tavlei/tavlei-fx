@@ -28,7 +28,7 @@ fx.play('projectile/needle:physical', { from: [-1,1,0], to: [1,1,0], style: 'too
 Fx.Play("projectile/needle", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/needle/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/needle/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/needle/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/needle/toon.fx.json)
 
 長さ  1 s
 フェーズ  anticipation → travel → impact → linger
@@ -49,7 +49,7 @@ fx.play('projectile/needle:physical', { from: [-1,1,0], to: [1,1,0], style: 'rea
 Fx.Play("projectile/needle", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/needle/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/needle/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/needle/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/needle/realistic.fx.json)
 
 長さ  1.7 s
 フェーズ  anticipation → travel → impact → linger

@@ -28,7 +28,7 @@ fx.play('death/electrocute:lightning', { at: [0,0,0], style: 'toon' })
 Fx.Play("death/electrocute", transform.position, element: "lightning", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/electrocute/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/electrocute/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/death/electrocute/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/death/electrocute/toon.fx.json)
 
 Длительность  1.5 s
 Фазы  anticipation → impact → linger → dissipation

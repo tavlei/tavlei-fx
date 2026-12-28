@@ -28,7 +28,7 @@ fx.play('sky_strike/lightning_strike:lightning', { at: [0,0,0], style: 'toon' })
 Fx.Play("sky_strike/lightning_strike", transform.position, element: "lightning", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/lightning_strike/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/lightning_strike/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/lightning_strike/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/lightning_strike/toon.fx.json)
 
 長さ  2 s
 フェーズ  telegraph → impact → linger → dissipation
@@ -58,7 +58,7 @@ fx.play('sky_strike/lightning_strike:lightning', { at: [0,0,0], style: 'realisti
 Fx.Play("sky_strike/lightning_strike", transform.position, element: "lightning", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/lightning_strike/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/lightning_strike/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/lightning_strike/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/lightning_strike/realistic.fx.json)
 
 長さ  2 s
 フェーズ  impact → linger → dissipation

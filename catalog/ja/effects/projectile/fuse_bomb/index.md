@@ -28,7 +28,7 @@ fx.play('projectile/fuse_bomb:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon
 Fx.Play("projectile/fuse_bomb", from: transform, to: target, element: "fire", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/fuse_bomb/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/fuse_bomb/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/fuse_bomb/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/fuse_bomb/toon.fx.json)
 
 長さ  1.45 s
 フェーズ  anticipation → travel → impact → linger
@@ -49,7 +49,7 @@ fx.play('projectile/fuse_bomb:fire', { from: [-1,1,0], to: [1,1,0], style: 'real
 Fx.Play("projectile/fuse_bomb", from: transform, to: target, element: "fire", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/fuse_bomb/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/fuse_bomb/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/fuse_bomb/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/fuse_bomb/realistic.fx.json)
 
 長さ  3.15 s
 フェーズ  anticipation → travel → impact → linger

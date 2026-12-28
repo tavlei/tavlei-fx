@@ -28,7 +28,7 @@ fx.play('muzzle/grenade_launcher:physical', { from: [-1,1,0], to: [1,1,0], style
 Fx.Play("muzzle/grenade_launcher", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/grenade_launcher/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/grenade_launcher/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/grenade_launcher/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/grenade_launcher/toon.fx.json)
 
 長さ  0.75 s
 フェーズ  impact → dissipation
@@ -49,7 +49,7 @@ fx.play('muzzle/grenade_launcher:physical', { from: [-1,1,0], to: [1,1,0], style
 Fx.Play("muzzle/grenade_launcher", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/grenade_launcher/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/grenade_launcher/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/grenade_launcher/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/grenade_launcher/realistic.fx.json)
 
 長さ  1.6 s
 フェーズ  impact → dissipation

@@ -28,7 +28,7 @@ fx.play('heal/mana_restore:arcane', { at: [0,0,0], style: 'toon' })
 Fx.Play("heal/mana_restore", transform.position, element: "arcane", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/heal/mana_restore/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/heal/mana_restore/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/heal/mana_restore/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/heal/mana_restore/toon.fx.json)
 
 Duration  1.6 s
 Phases  anticipation → impact → hold → dissipation

@@ -28,7 +28,7 @@ fx.play('celebration/streamers:neutral', { at: [0,0,0], style: 'toon' })
 Fx.Play("celebration/streamers", transform.position, element: "neutral", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/celebration/streamers/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/celebration/streamers/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/celebration/streamers/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/celebration/streamers/toon.fx.json)
 
 Длительность  2.4 s
 Фазы  anticipation → impact → linger

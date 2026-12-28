@@ -28,7 +28,7 @@ fx.play('beam/ray:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 Fx.Play("beam/ray", from: transform, to: target, element: "fire", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/ray/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/ray/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/ray/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/ray/toon.fx.json)
 
 長さ  1.94 s
 フェーズ  anticipation → release → hold → dissipation
@@ -49,7 +49,7 @@ fx.play('beam/ray:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })
 Fx.Play("beam/ray", from: transform, to: target, element: "fire", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/ray/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/ray/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/ray/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/ray/realistic.fx.json)
 
 長さ  3.4 s
 フェーズ  anticipation → release → impact → hold → dissipation → linger

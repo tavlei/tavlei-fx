@@ -28,7 +28,7 @@ fx.play('movement/slide:earth', { at: [0,0,0], style: 'toon' })
 Fx.Play("movement/slide", transform.position, element: "earth", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/slide/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/slide/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/movement/slide/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/movement/slide/toon.fx.json)
 
 Длительность  1.1 s
 Фазы  anticipation → travel → impact → dissipation

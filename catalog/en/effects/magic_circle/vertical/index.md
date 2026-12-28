@@ -19,7 +19,8 @@ arcane, dark, fire, holy, ice, nature
 three.js
 
 ```js
-const handle = fx.loop('magic_circle/vertical:arcane', [0,1,0], { style: 'toon' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('magic_circle/vertical:arcane', target, { style: 'toon' })
 // On teardown, call handle.stop()
 ```
 
@@ -30,7 +31,7 @@ var handle = Fx.Loop("magic_circle/vertical", transform, element: "arcane", styl
 // On teardown, call handle.Stop();
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/vertical/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/magic_circle/vertical/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/magic_circle/vertical/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/magic_circle/vertical/toon.fx.json)
 
 Duration  3 s
 Phases  intro → loop → outro

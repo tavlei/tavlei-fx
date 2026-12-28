@@ -28,7 +28,7 @@ fx.play('beam/laser:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 Fx.Play("beam/laser", from: transform, to: target, element: "fire", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/laser/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/laser/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/laser/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/laser/toon.fx.json)
 
 Длительность  1.62 s
 Фазы  anticipation → release → hold → dissipation
@@ -49,7 +49,7 @@ fx.play('beam/laser:fire', { from: [-1,1,0], to: [1,1,0], style: 'realistic' })
 Fx.Play("beam/laser", from: transform, to: target, element: "fire", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/laser/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/beam/laser/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/laser/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/beam/laser/realistic.fx.json)
 
 Длительность  3.4 s
 Фазы  anticipation → release → hold → dissipation → linger

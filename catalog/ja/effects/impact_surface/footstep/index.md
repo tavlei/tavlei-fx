@@ -28,7 +28,7 @@ fx.play('impact_surface/footstep:physical', { at: [0,0,0], style: 'toon' })
 Fx.Play("impact_surface/footstep", transform.position, element: "physical", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact_surface/footstep/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact_surface/footstep/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact_surface/footstep/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact_surface/footstep/toon.fx.json)
 
 長さ  0.95 s
 フェーズ  impact → linger → dissipation
@@ -49,7 +49,7 @@ fx.play('impact_surface/footstep:physical', { at: [0,0,0], style: 'realistic' })
 Fx.Play("impact_surface/footstep", transform.position, element: "physical", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact_surface/footstep/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact_surface/footstep/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact_surface/footstep/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact_surface/footstep/realistic.fx.json)
 
 長さ  1.5 s
 フェーズ  impact → linger → dissipation

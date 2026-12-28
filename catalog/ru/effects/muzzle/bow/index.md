@@ -28,7 +28,7 @@ fx.play('muzzle/bow:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 Fx.Play("muzzle/bow", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/bow/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/bow/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/bow/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/bow/toon.fx.json)
 
 Длительность  0.4 s
 Фазы  impact → dissipation
@@ -49,7 +49,7 @@ fx.play('muzzle/bow:physical', { from: [-1,1,0], to: [1,1,0], style: 'realistic'
 Fx.Play("muzzle/bow", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/bow/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/bow/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/bow/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/bow/realistic.fx.json)
 
 Длительность  1.8 s
 Фазы  impact → dissipation

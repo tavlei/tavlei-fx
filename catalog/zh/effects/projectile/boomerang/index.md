@@ -28,7 +28,7 @@ fx.play('projectile/boomerang:physical', { from: [-1,1,0], to: [1,1,0], style: '
 Fx.Play("projectile/boomerang", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/boomerang/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/boomerang/toon.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/boomerang/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/boomerang/toon.fx.json)
 
 时长  1.1 s
 阶段  anticipation → travel → impact → linger
@@ -49,7 +49,7 @@ fx.play('projectile/boomerang:physical', { from: [-1,1,0], to: [1,1,0], style: '
 Fx.Play("projectile/boomerang", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/boomerang/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/boomerang/realistic.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/boomerang/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/boomerang/realistic.fx.json)
 
 时长  2.4 s
 阶段  anticipation → travel → impact → linger

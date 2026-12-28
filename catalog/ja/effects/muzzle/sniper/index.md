@@ -28,7 +28,7 @@ fx.play('muzzle/sniper:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' }
 Fx.Play("muzzle/sniper", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/sniper/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/sniper/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/sniper/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/sniper/toon.fx.json)
 
 長さ  0.8 s
 フェーズ  impact → dissipation
@@ -49,7 +49,7 @@ fx.play('muzzle/sniper:physical', { from: [-1,1,0], to: [1,1,0], style: 'realist
 Fx.Play("muzzle/sniper", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/sniper/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/sniper/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/sniper/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/sniper/realistic.fx.json)
 
 長さ  1.8 s
 フェーズ  impact → dissipation

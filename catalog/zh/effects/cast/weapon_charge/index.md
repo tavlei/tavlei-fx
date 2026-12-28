@@ -28,7 +28,7 @@ fx.play('cast/weapon_charge:physical', { at: [0,0,0], style: 'toon' })
 Fx.Play("cast/weapon_charge", transform.position, element: "physical", style: "toon");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/weapon_charge/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/weapon_charge/toon.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/cast/weapon_charge/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/cast/weapon_charge/toon.fx.json)
 
 时长  1.6 s
 阶段  anticipation → release → dissipation

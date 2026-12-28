@@ -28,7 +28,7 @@ fx.play('ground_slam/quake:earth', { at: [0,0,0], style: 'toon' })
 Fx.Play("ground_slam/quake", transform.position, element: "earth", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/quake/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/quake/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/ground_slam/quake/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/ground_slam/quake/toon.fx.json)
 
 Длительность  1.3 s
 Фазы  anticipation → impact → hold → dissipation
@@ -54,7 +54,7 @@ fx.play('ground_slam/quake:earth', { at: [0,0,0], style: 'realistic' })
 Fx.Play("ground_slam/quake", transform.position, element: "earth", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/quake/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/ground_slam/quake/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/ground_slam/quake/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/ground_slam/quake/realistic.fx.json)
 
 Длительность  3.6 s
 Фазы  anticipation → impact → hold → linger → dissipation

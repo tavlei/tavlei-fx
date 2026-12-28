@@ -28,7 +28,7 @@ fx.play('impact/critical:neutral', { at: [0,0,0], style: 'toon' })
 Fx.Play("impact/critical", transform.position, element: "neutral", style: "toon");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/critical/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/critical/toon.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/critical/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/critical/toon.fx.json)
 
 时长  0.6 s
 阶段  impact → dissipation
@@ -49,7 +49,7 @@ fx.play('impact/critical:neutral', { at: [0,0,0], style: 'realistic' })
 Fx.Play("impact/critical", transform.position, element: "neutral", style: "realistic");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/critical/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/impact/critical/realistic.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/critical/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/impact/critical/realistic.fx.json)
 
 时长  1.5 s
 阶段  impact → hold → linger → dissipation

@@ -19,7 +19,8 @@ neutral, physical
 three.js
 
 ```js
-const handle = fx.loop('muzzle/minigun:physical', [0,1,0], { style: 'toon' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('muzzle/minigun:physical', target, { style: 'toon' })
 // On teardown, call handle.stop()
 ```
 
@@ -30,7 +31,7 @@ var handle = Fx.Loop("muzzle/minigun", transform, element: "physical", style: "t
 // On teardown, call handle.Stop();
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/minigun/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/minigun/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/minigun/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/minigun/toon.fx.json)
 
 長さ  0.59 s
 フェーズ  intro → loop → outro
@@ -42,7 +43,8 @@ physical
 three.js
 
 ```js
-const handle = fx.loop('muzzle/minigun:physical', [0,1,0], { style: 'realistic' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('muzzle/minigun:physical', target, { style: 'realistic' })
 // On teardown, call handle.stop()
 ```
 
@@ -53,7 +55,7 @@ var handle = Fx.Loop("muzzle/minigun", transform, element: "physical", style: "r
 // On teardown, call handle.Stop();
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/minigun/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/minigun/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/minigun/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/minigun/realistic.fx.json)
 
 長さ  1.1099999999999999 s
 フェーズ  intro → loop → outro

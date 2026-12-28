@@ -28,7 +28,7 @@ fx.play('explosion/concussion:wind', { at: [0,0,0], style: 'toon' })
 Fx.Play("explosion/concussion", transform.position, element: "wind", style: "toon");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/concussion/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/explosion/concussion/toon.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/concussion/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/explosion/concussion/toon.fx.json)
 
 时长  1.7 s
 阶段  anticipation → impact → hold → linger → dissipation

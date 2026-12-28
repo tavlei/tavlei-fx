@@ -19,7 +19,8 @@ blood, fire, neutral
 three.js
 
 ```js
-const handle = fx.loop('aura/rage:fire', [0,1,0], { style: 'toon' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('aura/rage:fire', target, { style: 'toon' })
 // On teardown, call handle.stop()
 ```
 
@@ -30,7 +31,7 @@ var handle = Fx.Loop("aura/rage", transform, element: "fire", style: "toon");
 // On teardown, call handle.Stop();
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/rage/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/rage/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/rage/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/rage/toon.fx.json)
 
 Длительность  2 s
 Фазы  loop
@@ -42,7 +43,8 @@ fire
 three.js
 
 ```js
-const handle = fx.loop('aura/rage:fire', [0,1,0], { style: 'realistic' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('aura/rage:fire', target, { style: 'realistic' })
 // On teardown, call handle.stop()
 ```
 
@@ -53,7 +55,7 @@ var handle = Fx.Loop("aura/rage", transform, element: "fire", style: "realistic"
 // On teardown, call handle.Stop();
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/rage/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/rage/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/rage/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/rage/realistic.fx.json)
 
 Длительность  4 s
 Фазы  loop

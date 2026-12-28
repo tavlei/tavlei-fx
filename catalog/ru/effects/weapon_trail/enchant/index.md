@@ -28,7 +28,7 @@ fx.play('weapon_trail/enchant:fire', { from: [-1,1,0], to: [1,1,0], style: 'toon
 Fx.Play("weapon_trail/enchant", from: transform, to: target, element: "fire", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weapon_trail/enchant/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weapon_trail/enchant/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/weapon_trail/enchant/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/weapon_trail/enchant/toon.fx.json)
 
 Длительность  0.85 s
 Фазы  anticipation → travel → impact → dissipation

@@ -28,7 +28,7 @@ fx.play('sky_strike/meteor:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("sky_strike/meteor", transform.position, element: "fire", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/meteor/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/meteor/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/meteor/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/meteor/toon.fx.json)
 
 Длительность  2.8 s
 Фазы  telegraph → travel → impact → linger → dissipation
@@ -49,7 +49,7 @@ fx.play('sky_strike/meteor:fire', { at: [0,0,0], style: 'realistic' })
 Fx.Play("sky_strike/meteor", transform.position, element: "fire", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/meteor/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/meteor/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/meteor/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/meteor/realistic.fx.json)
 
 Длительность  4.3 s
 Фазы  telegraph → travel → impact → linger → dissipation

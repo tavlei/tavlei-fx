@@ -28,7 +28,7 @@ fx.play('projectile/shuriken:physical', { from: [-1,1,0], to: [1,1,0], style: 't
 Fx.Play("projectile/shuriken", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/shuriken/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/shuriken/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/shuriken/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/shuriken/toon.fx.json)
 
 長さ  1 s
 フェーズ  anticipation → travel → impact → linger
@@ -49,7 +49,7 @@ fx.play('projectile/shuriken:physical', { from: [-1,1,0], to: [1,1,0], style: 'r
 Fx.Play("projectile/shuriken", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/shuriken/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/shuriken/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/shuriken/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/shuriken/realistic.fx.json)
 
 長さ  2 s
 フェーズ  anticipation → travel → impact → linger

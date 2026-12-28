@@ -28,7 +28,7 @@ fx.play('line_wave/crystal_spine:ice', { from: [-1,1,0], to: [1,1,0], style: 'to
 Fx.Play("line_wave/crystal_spine", from: transform, to: target, element: "ice", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/line_wave/crystal_spine/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/line_wave/crystal_spine/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/line_wave/crystal_spine/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/line_wave/crystal_spine/toon.fx.json)
 
 Duration  1.86 s
 Phases  anticipation → impact → hold

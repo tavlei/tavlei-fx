@@ -28,7 +28,7 @@ fx.play('projectile/spear:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon
 Fx.Play("projectile/spear", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/spear/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/spear/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/spear/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/spear/toon.fx.json)
 
 Длительность  1 s
 Фазы  anticipation → travel → impact → linger
@@ -49,7 +49,7 @@ fx.play('projectile/spear:physical', { from: [-1,1,0], to: [1,1,0], style: 'real
 Fx.Play("projectile/spear", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/spear/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/spear/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/spear/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/spear/realistic.fx.json)
 
 Длительность  2.4 s
 Фазы  anticipation → travel → impact → linger

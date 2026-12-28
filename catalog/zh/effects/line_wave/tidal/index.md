@@ -28,7 +28,7 @@ fx.play('line_wave/tidal:water', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 Fx.Play("line_wave/tidal", from: transform, to: target, element: "water", style: "toon");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/line_wave/tidal/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/line_wave/tidal/toon.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/line_wave/tidal/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/line_wave/tidal/toon.fx.json)
 
 时长  1.75 s
 阶段  anticipation → travel → impact → linger → dissipation

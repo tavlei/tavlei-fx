@@ -28,7 +28,7 @@ fx.play('screen/ink_splat:poison', { at: [0,0,0], style: 'toon' })
 Fx.Play("screen/ink_splat", transform.position, element: "poison", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/ink_splat/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/screen/ink_splat/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/screen/ink_splat/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/screen/ink_splat/toon.fx.json)
 
 長さ  1.5 s
 フェーズ  anticipation → impact → dissipation

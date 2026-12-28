@@ -28,7 +28,7 @@ fx.play('world_ui/hit_marker:neutral', { at: [0,0,0], style: 'toon' })
 Fx.Play("world_ui/hit_marker", transform.position, element: "neutral", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/world_ui/hit_marker/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/world_ui/hit_marker/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/world_ui/hit_marker/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/world_ui/hit_marker/toon.fx.json)
 
 Duration  1.32 s
 Phases  anticipation → impact → dissipation

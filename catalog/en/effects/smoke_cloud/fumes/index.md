@@ -28,7 +28,7 @@ fx.play('smoke_cloud/fumes:poison', { at: [0,0,0], style: 'toon' })
 Fx.Play("smoke_cloud/fumes", transform.position, element: "poison", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/fumes/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/smoke_cloud/fumes/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/smoke_cloud/fumes/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/smoke_cloud/fumes/toon.fx.json)
 
 Duration  2.6 s
 Phases  impact → linger → dissipation

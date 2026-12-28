@@ -28,7 +28,7 @@ fx.play('splash/splatter:blood', { at: [0,0,0], style: 'toon' })
 Fx.Play("splash/splatter", transform.position, element: "blood", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splatter/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splatter/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/splash/splatter/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/splash/splatter/toon.fx.json)
 
 Длительность  1.4 s
 Фазы  anticipation → impact → linger → dissipation
@@ -49,7 +49,7 @@ fx.play('splash/splatter:poison', { at: [0,0,0], style: 'realistic' })
 Fx.Play("splash/splatter", transform.position, element: "poison", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splatter/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/splatter/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/splash/splatter/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/splash/splatter/realistic.fx.json)
 
 Длительность  2.6 s
 Фазы  anticipation → impact → linger → dissipation

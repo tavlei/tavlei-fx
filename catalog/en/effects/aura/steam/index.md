@@ -19,7 +19,8 @@ fire, neutral, water
 three.js
 
 ```js
-const handle = fx.loop('aura/steam:water', [0,1,0], { style: 'toon' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('aura/steam:water', target, { style: 'toon' })
 // On teardown, call handle.stop()
 ```
 
@@ -30,7 +31,7 @@ var handle = Fx.Loop("aura/steam", transform, element: "water", style: "toon");
 // On teardown, call handle.Stop();
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/steam/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/steam/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/steam/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/steam/toon.fx.json)
 
 Duration  2 s
 Phases  loop
@@ -42,7 +43,8 @@ fire, water
 three.js
 
 ```js
-const handle = fx.loop('aura/steam:water', [0,1,0], { style: 'realistic' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('aura/steam:water', target, { style: 'realistic' })
 // On teardown, call handle.stop()
 ```
 
@@ -53,7 +55,7 @@ var handle = Fx.Loop("aura/steam", transform, element: "water", style: "realisti
 // On teardown, call handle.Stop();
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/steam/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/steam/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/steam/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/steam/realistic.fx.json)
 
 Duration  4.25 s
 Phases  intro → loop → outro

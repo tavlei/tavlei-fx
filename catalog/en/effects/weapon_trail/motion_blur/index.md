@@ -28,7 +28,7 @@ fx.play('weapon_trail/motion_blur:physical', { from: [-1,1,0], to: [1,1,0], styl
 Fx.Play("weapon_trail/motion_blur", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weapon_trail/motion_blur/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/weapon_trail/motion_blur/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/weapon_trail/motion_blur/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/weapon_trail/motion_blur/toon.fx.json)
 
 Duration  0.53 s
 Phases  anticipation → travel → impact → dissipation

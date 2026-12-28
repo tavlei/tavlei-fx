@@ -19,7 +19,8 @@ arcane, dark, earth, fire, holy, ice, lightning, nature, poison, water, wind
 three.js
 
 ```js
-const handle = fx.loop('cast/channel:arcane', [0,1,0], { style: 'toon' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('cast/channel:arcane', target, { style: 'toon' })
 // On teardown, call handle.stop()
 ```
 
@@ -30,7 +31,7 @@ var handle = Fx.Loop("cast/channel", transform, element: "arcane", style: "toon"
 // On teardown, call handle.Stop();
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/channel/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/channel/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/cast/channel/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/cast/channel/toon.fx.json)
 
 Duration  2.45 s
 Phases  intro → loop → outro
@@ -42,7 +43,8 @@ tech
 three.js
 
 ```js
-const handle = fx.loop('cast/channel:tech', [0,1,0], { style: 'stylized_realistic' })
+// target is a child Object3D on the actor.
+const handle = fx.loop('cast/channel:tech', target, { style: 'stylized_realistic' })
 // On teardown, call handle.stop()
 ```
 
@@ -53,7 +55,7 @@ var handle = Fx.Loop("cast/channel", transform, element: "tech", style: "stylize
 // On teardown, call handle.Stop();
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/channel/stylized_realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/channel/stylized_realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/cast/channel/stylized_realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/cast/channel/stylized_realistic.fx.json)
 
 Duration  5.2 s
 Phases  intro → loop → outro

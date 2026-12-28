@@ -28,7 +28,7 @@ fx.play('line_wave/burning_trail:fire', { from: [-1,1,0], to: [1,1,0], style: 't
 Fx.Play("line_wave/burning_trail", from: transform, to: target, element: "fire", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/line_wave/burning_trail/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/line_wave/burning_trail/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/line_wave/burning_trail/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/line_wave/burning_trail/toon.fx.json)
 
 Длительность  2.2 s
 Фазы  anticipation → travel → impact → linger → dissipation

@@ -28,7 +28,7 @@ fx.play('splash/ripple:water', { at: [0,0,0], style: 'toon' })
 Fx.Play("splash/ripple", transform.position, element: "water", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/ripple/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/ripple/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/splash/ripple/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/splash/ripple/toon.fx.json)
 
 長さ  1.32 s
 フェーズ  anticipation → impact → linger → dissipation
@@ -49,7 +49,7 @@ fx.play('splash/ripple:water', { at: [0,0,0], style: 'realistic' })
 Fx.Play("splash/ripple", transform.position, element: "water", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/ripple/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/splash/ripple/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/splash/ripple/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/splash/ripple/realistic.fx.json)
 
 長さ  2.2 s
 フェーズ  anticipation → impact → linger → dissipation

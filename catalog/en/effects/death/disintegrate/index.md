@@ -28,7 +28,7 @@ fx.play('death/disintegrate:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("death/disintegrate", transform.position, element: "fire", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/disintegrate/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/disintegrate/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/death/disintegrate/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/death/disintegrate/toon.fx.json)
 
 Duration  1.6 s
 Phases  impact → linger → dissipation
@@ -61,7 +61,7 @@ fx.play('death/disintegrate:fire', { at: [0,0,0], style: 'realistic' })
 Fx.Play("death/disintegrate", transform.position, element: "fire", style: "realistic");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/disintegrate/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/disintegrate/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/death/disintegrate/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/death/disintegrate/realistic.fx.json)
 
 Duration  3.3 s
 Phases  anticipation → impact → linger → dissipation

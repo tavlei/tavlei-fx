@@ -2,7 +2,7 @@
   "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
   "version": 1,
   "license": "MIT",
-  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "sourceRevision": "6ed2143399718a275ba57ea0accb54ceb1afca2d",
   "id": "movement/hover",
   "role": "movement",
   "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/hover/",
@@ -59,7 +59,7 @@
       ],
       "perf": "pc",
       "defaultElement": "lightning",
-      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/movement/hover/toon.fx.ts",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/movement/hover/toon.fx.ts",
       "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/movement/hover/toon.json",
       "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/movement/hover/toon.png",
       "assets": [],
@@ -68,7 +68,7 @@
           "element": "lightning",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/hover/?style=toon&element=lightning",
           "three": {
-            "source": "const handle = fx.loop('movement/hover:lightning', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('movement/hover:lightning', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -80,7 +80,7 @@
           "element": "wind",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/hover/?style=toon&element=wind",
           "three": {
-            "source": "const handle = fx.loop('movement/hover:wind', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('movement/hover:wind', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {

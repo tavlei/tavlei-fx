@@ -28,7 +28,7 @@ fx.play('spawn/drop_pod:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("spawn/drop_pod", transform.position, element: "fire", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/spawn/drop_pod/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/spawn/drop_pod/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/spawn/drop_pod/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/spawn/drop_pod/toon.fx.json)
 
 Длительность  1.2 s
 Фазы  anticipation → impact → dissipation
@@ -49,7 +49,7 @@ fx.play('spawn/drop_pod:fire', { at: [0,0,0], style: 'realistic' })
 Fx.Play("spawn/drop_pod", transform.position, element: "fire", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/spawn/drop_pod/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/spawn/drop_pod/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/spawn/drop_pod/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/spawn/drop_pod/realistic.fx.json)
 
 Длительность  3.3 s
 Фазы  anticipation → impact → linger → dissipation

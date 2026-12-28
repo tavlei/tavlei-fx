@@ -28,7 +28,7 @@ fx.play('teleport/recall:water', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 Fx.Play("teleport/recall", from: transform, to: target, element: "water", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/teleport/recall/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/teleport/recall/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/teleport/recall/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/teleport/recall/toon.fx.json)
 
 Duration  1.2 s
 Phases  anticipation → release → impact → dissipation

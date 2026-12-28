@@ -2,7 +2,7 @@
   "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
   "version": 1,
   "license": "MIT",
-  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "sourceRevision": "6ed2143399718a275ba57ea0accb54ceb1afca2d",
   "id": "aura/halo",
   "role": "aura",
   "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/",
@@ -74,7 +74,7 @@
       ],
       "perf": "pc",
       "defaultElement": "fire",
-      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/halo/toon.fx.ts",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/halo/toon.fx.ts",
       "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aura/halo/toon.json",
       "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aura/halo/toon.png",
       "assets": [],
@@ -83,7 +83,7 @@
           "element": "fire",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/?style=toon&element=fire",
           "three": {
-            "source": "const handle = fx.loop('aura/halo:fire', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('aura/halo:fire', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -95,7 +95,7 @@
           "element": "lightning",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/?style=toon&element=lightning",
           "three": {
-            "source": "const handle = fx.loop('aura/halo:lightning', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('aura/halo:lightning', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -117,7 +117,7 @@
       ],
       "perf": "pc",
       "defaultElement": "fire",
-      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/halo/realistic.fx.ts",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/halo/realistic.fx.ts",
       "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aura/halo/realistic.json",
       "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aura/halo/realistic.png",
       "assets": [
@@ -137,7 +137,7 @@
           "element": "fire",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/?style=realistic&element=fire",
           "three": {
-            "source": "const handle = fx.loop('aura/halo:fire', [0,1,0], { style: 'realistic' })",
+            "source": "const handle = fx.loop('aura/halo:fire', target, { style: 'realistic' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -149,7 +149,7 @@
           "element": "lightning",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/?style=realistic&element=lightning",
           "three": {
-            "source": "const handle = fx.loop('aura/halo:lightning', [0,1,0], { style: 'realistic' })",
+            "source": "const handle = fx.loop('aura/halo:lightning', target, { style: 'realistic' })",
             "cleanup": "handle.stop()"
           },
           "unity": {

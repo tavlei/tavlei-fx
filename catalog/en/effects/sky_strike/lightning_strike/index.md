@@ -28,7 +28,7 @@ fx.play('sky_strike/lightning_strike:lightning', { at: [0,0,0], style: 'toon' })
 Fx.Play("sky_strike/lightning_strike", transform.position, element: "lightning", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/lightning_strike/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/lightning_strike/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/lightning_strike/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/lightning_strike/toon.fx.json)
 
 Duration  2 s
 Phases  telegraph → impact → linger → dissipation
@@ -58,7 +58,7 @@ fx.play('sky_strike/lightning_strike:lightning', { at: [0,0,0], style: 'realisti
 Fx.Play("sky_strike/lightning_strike", transform.position, element: "lightning", style: "realistic");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/lightning_strike/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/sky_strike/lightning_strike/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/lightning_strike/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/sky_strike/lightning_strike/realistic.fx.json)
 
 Duration  2 s
 Phases  impact → linger → dissipation

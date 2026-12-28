@@ -28,7 +28,7 @@ fx.play('death/soul:dark', { at: [0,0,0], style: 'toon' })
 Fx.Play("death/soul", transform.position, element: "dark", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/soul/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/soul/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/death/soul/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/death/soul/toon.fx.json)
 
 Длительность  1.55 s
 Фазы  anticipation → impact → linger → dissipation

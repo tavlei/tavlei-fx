@@ -28,7 +28,7 @@ fx.play('nova/shockwave:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("nova/shockwave", transform.position, element: "fire", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/shockwave/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/shockwave/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/nova/shockwave/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/nova/shockwave/toon.fx.json)
 
 長さ  1.3 s
 フェーズ  anticipation → impact → hold → dissipation
@@ -49,7 +49,7 @@ fx.play('nova/shockwave:lightning', { at: [0,0,0], style: 'realistic' })
 Fx.Play("nova/shockwave", transform.position, element: "lightning", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/shockwave/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/nova/shockwave/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/nova/shockwave/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/nova/shockwave/realistic.fx.json)
 
 長さ  1.4 s
 フェーズ  anticipation → impact → hold → dissipation

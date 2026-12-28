@@ -28,7 +28,7 @@ fx.play('muzzle/shotgun:physical', { from: [-1,1,0], to: [1,1,0], style: 'toon' 
 Fx.Play("muzzle/shotgun", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/shotgun/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/shotgun/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/shotgun/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/shotgun/toon.fx.json)
 
 Duration  0.66 s
 Phases  impact → dissipation
@@ -49,7 +49,7 @@ fx.play('muzzle/shotgun:physical', { from: [-1,1,0], to: [1,1,0], style: 'realis
 Fx.Play("muzzle/shotgun", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/shotgun/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/shotgun/realistic.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/shotgun/realistic.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/shotgun/realistic.fx.json)
 
 Duration  1.5 s
 Phases  impact → dissipation

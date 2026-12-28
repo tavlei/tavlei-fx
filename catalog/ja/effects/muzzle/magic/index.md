@@ -28,7 +28,7 @@ fx.play('muzzle/magic:arcane', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 Fx.Play("muzzle/magic", from: transform, to: target, element: "arcane", style: "toon");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/magic/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/magic/toon.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/magic/toon.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/magic/toon.fx.json)
 
 長さ  0.5 s
 フェーズ  impact → dissipation
@@ -49,7 +49,7 @@ fx.play('muzzle/magic:lightning', { from: [-1,1,0], to: [1,1,0], style: 'realist
 Fx.Play("muzzle/magic", from: transform, to: target, element: "lightning", style: "realistic");
 ```
 
-[ソース](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/magic/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/magic/realistic.fx.json)
+[ソース](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/magic/realistic.fx.ts) · [FXIR ファイル](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/magic/realistic.fx.json)
 
 長さ  0.7 s
 フェーズ  impact → dissipation

@@ -2,7 +2,7 @@
   "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
   "version": 1,
   "license": "MIT",
-  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "sourceRevision": "6ed2143399718a275ba57ea0accb54ceb1afca2d",
   "id": "cast/channel",
   "role": "cast",
   "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/",
@@ -171,7 +171,7 @@
       ],
       "perf": "mobile",
       "defaultElement": "arcane",
-      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/channel/toon.fx.ts",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/cast/channel/toon.fx.ts",
       "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/cast/channel/toon.json",
       "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/cast/channel/toon.png",
       "assets": [],
@@ -180,7 +180,7 @@
           "element": "arcane",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=toon&element=arcane",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:arcane', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('cast/channel:arcane', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -192,7 +192,7 @@
           "element": "dark",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=toon&element=dark",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:dark', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('cast/channel:dark', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -204,7 +204,7 @@
           "element": "earth",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=toon&element=earth",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:earth', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('cast/channel:earth', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -216,7 +216,7 @@
           "element": "fire",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=toon&element=fire",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:fire', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('cast/channel:fire', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -228,7 +228,7 @@
           "element": "holy",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=toon&element=holy",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:holy', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('cast/channel:holy', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -240,7 +240,7 @@
           "element": "ice",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=toon&element=ice",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:ice', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('cast/channel:ice', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -252,7 +252,7 @@
           "element": "lightning",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=toon&element=lightning",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:lightning', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('cast/channel:lightning', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -264,7 +264,7 @@
           "element": "nature",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=toon&element=nature",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:nature', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('cast/channel:nature', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -276,7 +276,7 @@
           "element": "poison",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=toon&element=poison",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:poison', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('cast/channel:poison', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -288,7 +288,7 @@
           "element": "water",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=toon&element=water",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:water', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('cast/channel:water', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -300,7 +300,7 @@
           "element": "wind",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=toon&element=wind",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:wind', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('cast/channel:wind', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -321,7 +321,7 @@
       ],
       "perf": "pc",
       "defaultElement": "tech",
-      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/cast/channel/stylized_realistic.fx.ts",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/cast/channel/stylized_realistic.fx.ts",
       "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/cast/channel/stylized_realistic.json",
       "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/cast/channel/stylized_realistic.png",
       "assets": [
@@ -336,7 +336,7 @@
           "element": "tech",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/?style=stylized_realistic&element=tech",
           "three": {
-            "source": "const handle = fx.loop('cast/channel:tech', [0,1,0], { style: 'stylized_realistic' })",
+            "source": "const handle = fx.loop('cast/channel:tech', target, { style: 'stylized_realistic' })",
             "cleanup": "handle.stop()"
           },
           "unity": {

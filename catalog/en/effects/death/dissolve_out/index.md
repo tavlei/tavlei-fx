@@ -28,7 +28,7 @@ fx.play('death/dissolve_out:fire', { at: [0,0,0], style: 'toon' })
 Fx.Play("death/dissolve_out", transform.position, element: "fire", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/dissolve_out/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/death/dissolve_out/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/death/dissolve_out/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/death/dissolve_out/toon.fx.json)
 
 Duration  1.3 s
 Phases  impact → linger → dissipation

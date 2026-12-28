@@ -28,7 +28,7 @@ fx.play('muzzle/suppressed:physical', { from: [-1,1,0], to: [1,1,0], style: 'too
 Fx.Play("muzzle/suppressed", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/suppressed/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/suppressed/toon.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/suppressed/toon.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/suppressed/toon.fx.json)
 
 时长  0.55 s
 阶段  impact → dissipation
@@ -49,7 +49,7 @@ fx.play('muzzle/suppressed:physical', { from: [-1,1,0], to: [1,1,0], style: 'rea
 Fx.Play("muzzle/suppressed", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[源代码](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/suppressed/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/muzzle/suppressed/realistic.fx.json)
+[源代码](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/suppressed/realistic.fx.ts) · [FXIR 文件](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/muzzle/suppressed/realistic.fx.json)
 
 时长  1.6 s
 阶段  impact → linger → dissipation

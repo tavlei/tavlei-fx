@@ -28,7 +28,7 @@ fx.play('shield/break:arcane', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 Fx.Play("shield/break", from: transform, to: target, element: "arcane", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/break/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/shield/break/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/shield/break/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/shield/break/toon.fx.json)
 
 Длительность  1.1 s
 Фазы  anticipation → impact → dissipation

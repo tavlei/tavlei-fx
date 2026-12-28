@@ -2,7 +2,7 @@
   "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
   "version": 1,
   "license": "MIT",
-  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "sourceRevision": "6ed2143399718a275ba57ea0accb54ceb1afca2d",
   "id": "aura/rage",
   "role": "aura",
   "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/",
@@ -67,7 +67,7 @@
       ],
       "perf": "pc",
       "defaultElement": "fire",
-      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/rage/toon.fx.ts",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/rage/toon.fx.ts",
       "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aura/rage/toon.json",
       "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aura/rage/toon.png",
       "assets": [],
@@ -76,7 +76,7 @@
           "element": "blood",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/?style=toon&element=blood",
           "three": {
-            "source": "const handle = fx.loop('aura/rage:blood', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('aura/rage:blood', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -88,7 +88,7 @@
           "element": "fire",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/?style=toon&element=fire",
           "three": {
-            "source": "const handle = fx.loop('aura/rage:fire', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('aura/rage:fire', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -100,7 +100,7 @@
           "element": "neutral",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/?style=toon&element=neutral",
           "three": {
-            "source": "const handle = fx.loop('aura/rage:neutral', [0,1,0], { style: 'toon' })",
+            "source": "const handle = fx.loop('aura/rage:neutral', target, { style: 'toon' })",
             "cleanup": "handle.stop()"
           },
           "unity": {
@@ -121,7 +121,7 @@
       ],
       "perf": "pc",
       "defaultElement": "fire",
-      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/aura/rage/realistic.fx.ts",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/aura/rage/realistic.fx.ts",
       "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/aura/rage/realistic.json",
       "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/aura/rage/realistic.png",
       "assets": [
@@ -141,7 +141,7 @@
           "element": "fire",
           "preview": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/?style=realistic&element=fire",
           "three": {
-            "source": "const handle = fx.loop('aura/rage:fire', [0,1,0], { style: 'realistic' })",
+            "source": "const handle = fx.loop('aura/rage:fire', target, { style: 'realistic' })",
             "cleanup": "handle.stop()"
           },
           "unity": {

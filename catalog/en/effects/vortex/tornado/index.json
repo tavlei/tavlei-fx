@@ -2,7 +2,7 @@
   "$schema": "https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json",
   "version": 1,
   "license": "MIT",
-  "sourceRevision": "a2b3bc19ec6e58b3c914b08ab798c7395aad7623",
+  "sourceRevision": "6ed2143399718a275ba57ea0accb54ceb1afca2d",
   "id": "vortex/tornado",
   "role": "vortex",
   "page": "https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/",
@@ -91,7 +91,7 @@
       ],
       "perf": "pc",
       "defaultElement": "wind",
-      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/tornado/toon.fx.ts",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/vortex/tornado/toon.fx.ts",
       "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/vortex/tornado/toon.json",
       "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/vortex/tornado/toon.png",
       "assets": [
@@ -183,7 +183,7 @@
       ],
       "perf": "pc",
       "defaultElement": "wind",
-      "source": "https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/vortex/tornado/realistic.fx.ts",
+      "source": "https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/vortex/tornado/realistic.fx.ts",
       "fxir": "https://tavlei.github.io/tavlei-fx/catalog/data/vortex/tornado/realistic.json",
       "poster": "https://tavlei.github.io/tavlei-fx/catalog/thumbs/vortex/tornado/realistic.png",
       "assets": [

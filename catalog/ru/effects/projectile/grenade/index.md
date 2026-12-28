@@ -28,7 +28,7 @@ fx.play('projectile/grenade:physical', { from: [-1,1,0], to: [1,1,0], style: 'to
 Fx.Play("projectile/grenade", from: transform, to: target, element: "physical", style: "toon");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/grenade/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/grenade/toon.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/grenade/toon.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/grenade/toon.fx.json)
 
 Длительность  1.5 s
 Фазы  anticipation → travel → hold → impact → linger
@@ -49,7 +49,7 @@ fx.play('projectile/grenade:physical', { from: [-1,1,0], to: [1,1,0], style: 're
 Fx.Play("projectile/grenade", from: transform, to: target, element: "physical", style: "realistic");
 ```
 
-[Код](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/grenade/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/projectile/grenade/realistic.fx.json)
+[Код](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/grenade/realistic.fx.ts) · [Файл FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/projectile/grenade/realistic.fx.json)
 
 Длительность  2.6 s
 Фазы  anticipation → travel → hold → impact → linger

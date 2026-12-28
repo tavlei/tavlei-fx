@@ -28,7 +28,7 @@ fx.play('telegraph/charge_path:neutral', { from: [-1,1,0], to: [1,1,0], style: '
 Fx.Play("telegraph/charge_path", from: transform, to: target, element: "neutral", style: "toon");
 ```
 
-[Source](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/telegraph/charge_path/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/a2b3bc19ec6e58b3c914b08ab798c7395aad7623/effects/telegraph/charge_path/toon.fx.json)
+[Source](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/telegraph/charge_path/toon.fx.ts) · [Original FXIR](https://github.com/tavlei/tavlei-fx/blob/6ed2143399718a275ba57ea0accb54ceb1afca2d/effects/telegraph/charge_path/toon.fx.json)
 
 Duration  2.35 s
 Phases  telegraph → impact → dissipation
