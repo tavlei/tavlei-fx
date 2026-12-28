@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadCore, showEffect } from '../tools/cli/src/core.ts';
+import { spells, spellExample } from '../examples/fiber/spells.mjs';
 
 const managed = process.argv[2] || process.env.UNITY_MANAGED;
 if (!managed || !existsSync(join(managed, 'UnityEngine.CoreModule.dll')))
@@ -29,6 +30,11 @@ for (const [id, styles] of core.files) {
   }
 }
 if (!methods.length) throw Error('Empty catalog');
+for (const [i] of spells.entries()) {
+  methods.push(
+    'void Cast' + i + '(Transform wand, Transform target) { ' + spellExample(i, 'unity').source + ' }',
+  );
+}
 mkdirSync('out', { recursive: true });
 const tmp = mkdtempSync(resolve('out', 'unity-api-'));
 try {

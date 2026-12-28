@@ -56,3 +56,40 @@ export function land(round, now, random = Math.random) {
     seconds: over ? (now - round.started) / 1000 : null,
   };
 }
+
+// Only named spells from this game can supply references for copied code.
+export function spellExample(index, engine) {
+  const spell = spells[index];
+  if (!spell || !Number.isInteger(index) || !['three', 'unity'].includes(engine))
+    throw Error('Unknown spell or engine');
+  const unity = engine === 'unity';
+  const [shot, element] = spell.shot.split(':');
+  const [impact, tint] = spell.impact.split(':');
+  const source = unity
+    ? `Fx.Play("${shot}", from: wand, to: target,
+    element: "${element}", style: "toon")
+  .OnHit(hit => Fx.Play("${impact}", hit.Position,
+    element: "${tint}", style: "toon"));`
+    : `fx.play('${spell.shot}', { from: wand, to: target, style: 'toon' })
+  .onHit(({ position }) => {
+    fx.play('${spell.impact}', { at: position, style: 'toon' })
+  })`;
+  const setup = unity
+    ? 'Import Tavlei.Fx. Use a Transform for wand and target. The browser shows the three.js version. Check the result in Unity 6 URP.'
+    : 'Use the existing fx instance with two scene objects for wand and target. Update fx once per frame in seconds.';
+  const instructions = [
+    'Add the ' +
+      spell.name +
+      ' shot from Rune Break to my ' +
+      (unity ? 'Unity 6 URP' : 'three.js') +
+      ' game.',
+    'Read https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx before integrating the effects.',
+    'Start the projectile on the cast event. Play the impact once at the hit position. Preserve the game’s own collision, health and damage rules.',
+    setup,
+    source,
+    'Use the toon style for both effects. Verify the assets and cast twice, including once with a moving target.',
+  ].join('\n');
+  const url = (ref) =>
+    'https://tavlei.github.io/tavlei-fx/?' + new URLSearchParams({ fx: ref, style: 'toon', engine });
+  return { source, setup, instructions, flight: url(spell.shot), impact: url(spell.impact) };
+}

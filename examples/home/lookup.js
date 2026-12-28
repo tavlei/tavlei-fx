@@ -47,6 +47,8 @@ function address() {
   if (!active) return;
   const url = new URL(location.href);
   const { row, element } = active;
+  url.searchParams.delete('show');
+  url.hash = '';
   url.searchParams.set('fx', row.id + ':' + element);
   url.searchParams.set('style', row.style);
   if (engine === 'unity') url.searchParams.set('engine', 'unity');
@@ -84,8 +86,14 @@ function resolve(text, update = true) {
   const words = text.trim();
   if (!words || !data) return;
   const seen = new Set();
-  const hits = searchEffects(data, words, { limit: 32 })
+  const ranked = searchEffects(data, words, { limit: 32 });
+  // Keep the strongest match identical to the CLI. An alternative may
+  // change the style, but should still match the requested action and
+  // element. For example "fire wings" should not offer a fire explosion.
+  const requested = ranked[0]?.matched.filter((key) => /^(variant|role|element):/.test(key)) ?? [];
+  const hits = ranked
     .filter((h) => {
+      if (!requested.every((key) => h.matched.includes(key))) return false;
       const key = h.id + '/' + h.style;
       if (seen.has(key)) return false;
       seen.add(key);

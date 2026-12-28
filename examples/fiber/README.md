@@ -4,6 +4,12 @@ Cast Ember, Frost or Volt to match the ward. Use the buttons or press 1, 2 or 3.
 
 [Play online](https://tavlei.github.io/tavlei-fx/fiber/) · [Tavlei FX on GitHub](https://github.com/tavlei/tavlei-fx)
 
+## Take a spell into a game
+
+Choose **View spell code** before the first shot or **Use these spells** after the round. Pick Ember, Frost or Volt and select three.js or Unity C#. Copy a call or give your coding agent the paired projectile and impact task.
+
+Both examples use the hit position supplied by the projectile. Keep collision and damage in the game. Check a second cast with a moving target. The browser demo uses three.js. The Unity 6 URP examples need the [Unity preview runtime](https://github.com/tavlei/tavlei-fx#unity).
+
 ## Run the example
 
 Use Node.js 22.23 or newer and npm. In the downloaded starter, run these commands beside `tavlei-fx.tgz`.

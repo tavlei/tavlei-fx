@@ -129,6 +129,11 @@ try {
       assert.match(await page.textContent('#call'), /fx.status[\s\S]+handle.remove/);
     assert.ok(!page.url().includes(encodeURIComponent(q)) || q === id);
   }
+  assert.deepEqual(await page.locator('#matches button').allTextContents(), [
+    'Wings · Fire · Toon',
+    'Wings · Fire · Realistic',
+  ]);
+  assert.ok(!new URL(page.url()).searchParams.has('show'));
   assert.equal(await page.locator('#matches button[aria-pressed=true]').count(), 1);
   await page.locator('#matches button').nth(1).click();
   assert.equal(await page.textContent('#style-name'), 'Realistic');
