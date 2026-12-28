@@ -44,7 +44,7 @@ try {
   }
   assert.ok(Object.keys(content).length <= 1000 && total <= 500e6);
   const base = new URL('https://example.invalid/release/');
-  for (const key of Object.keys(content).filter(name => name.endsWith('.html'))) {
+  for (const key of Object.keys(content).filter((name) => name.endsWith('.html'))) {
     for (const [, raw] of text(key).matchAll(/(?:src|href)="([^"]+)"/g)) {
       const href = new URL(raw, new URL(key, base));
       if (href.origin === base.origin) {
@@ -132,7 +132,15 @@ try {
     await offline.inputValue('#manual-copy'),
     'https://tavlei.github.io/tavlei-fx/?fx=projectile%2Forb%3Aice&style=toon&engine=unity',
   );
+  await offline.selectOption('#trigger', 'launch');
+  await offline.click('#take-link');
+  assert.equal(
+    await offline.inputValue('#manual-copy'),
+    'https://tavlei.github.io/tavlei-fx/?fx=projectile%2Forb%3Aice&style=toon&engine=unity&event=launch',
+  );
+  assert.match(await offline.textContent('#call'), /origin, aimPoint/);
   await offline.selectOption('#library', 'aura/wings');
+  assert.equal(await offline.inputValue('#trigger'), '');
   await offline.click('[data-engine=three]');
   assert.match(await offline.textContent('#call'), /fx\.loop\('aura\/wings:\w+', target,/);
   await offline.click('[data-engine=unity]');

@@ -2,6 +2,8 @@
 // never used to construct paths, prompts, or URLs sent to another service.
 import { searchEffects, exactReference, suggest } from '../../spec/src/search/phrases.ts';
 import { readIndexData } from '../../spec/src/search/browser.ts';
+import { gameEvent, gameEvents } from '../../scripts/game-events.mjs';
+import { eventIn } from './event-search.js';
 import { agentTask, exampleText } from '../../scripts/effect-call.mjs';
 const by = (id) => document.getElementById(id);
 const form = by('find');
@@ -10,6 +12,7 @@ const matches = by('matches');
 const stage = by('viewport');
 const shell = by('preview');
 const variant = by('variant');
+const trigger = by('trigger');
 const share = by('take-link');
 const engineButtons = [...document.querySelectorAll('[data-engine]')];
 const samples = [...document.querySelectorAll('[data-phrase]')];
@@ -33,12 +36,13 @@ const clearNotice = () => {
 };
 function recipe() {
   if (!active) return;
-  const { row, element } = active;
+  const { row, element, event } = active;
   clearNotice();
+  trigger.toggleAttribute('data-active', Boolean(event));
   by('take-task').disabled = false;
   by('task-text').hidden = false;
-  by('call').textContent = exampleText(row, element, engine);
-  by('instructions').textContent = agentTask(row, element, engine);
+  by('call').textContent = exampleText(row, element, engine, event);
+  by('instructions').textContent = agentTask(row, element, engine, event);
   by('engine-note').textContent =
     engine === 'unity'
       ? 'Use Tavlei.Fx in a Unity 6 URP MonoBehaviour. The visual preview runs in three.js.'
@@ -57,6 +61,7 @@ function selectionUrl() {
   url.searchParams.set('fx', row.id + ':' + element);
   url.searchParams.set('style', row.style);
   if (engine === 'unity') url.searchParams.set('engine', 'unity');
+  if (active.event) url.searchParams.set('event', active.event);
   return url;
 }
 function address() {
@@ -83,11 +88,24 @@ variant.onchange = () => {
   for (const b of samples) b.setAttribute('aria-pressed', 'false');
   matches.replaceChildren();
   by('result-message').hidden = true;
-  apply(variants.get(id + '/' + style), element);
+  apply(variants.get(id + '/' + style), element, active.event);
 };
-function apply(row, element, update = true) {
+trigger.onchange = () => {
+  active.event = gameEvent(active.row, trigger.value)?.key ?? '';
+  recipe();
+  address();
+};
+function apply(row, element, keyForEvent, update = true) {
   if (!row || !row.elements.includes(element)) return;
-  active = { row, element };
+  const options = gameEvents(row);
+  const event = gameEvent(row, keyForEvent)?.key ?? '';
+  active = { row, element, event };
+  trigger.replaceChildren(
+    new Option('No event', ''),
+    ...options.map((item) => new Option(item.title, item.key)),
+  );
+  trigger.value = event;
+  trigger.hidden = !options.length;
   const key = row.id + '/' + row.style;
   const args = new URLSearchParams({ fx: key, element, source: 'home' });
   by('selection').textContent = name(row.id.split('/')[1]);
@@ -109,9 +127,10 @@ function apply(row, element, update = true) {
   recipe();
   if (update) address();
 }
-function choose(hits, i) {
+function choose(hits, i, query) {
   const { id, style, element } = hits[i];
-  apply(variants.get(id + '/' + style), element);
+  const row = variants.get(id + '/' + style);
+  apply(row, element, eventIn(row, query));
   [...matches.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
 }
 function resolve(text, update = true) {
@@ -144,13 +163,14 @@ function resolve(text, update = true) {
   }
   message.hidden = true;
   const h = hits[0];
-  apply(variants.get(h.id + '/' + h.style), h.element, update);
+  const row = variants.get(h.id + '/' + h.style);
+  apply(row, h.element, eventIn(row, words), update);
   if (hits.length > 1 && update) {
     for (const [i, hit] of hits.entries()) {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = name(hit.id.split('/')[1]) + ' · ' + name(hit.element) + ' · ' + name(hit.style);
-      b.onclick = () => choose(hits, i);
+      b.onclick = () => choose(hits, i, words);
       b.setAttribute('aria-pressed', String(!i));
       matches.append(b);
     }
@@ -241,7 +261,7 @@ async function start() {
   const entry = ref && variants.get(ref.id + '/' + initial.get('style'));
   if (entry && entry.elements.includes(ref.element)) {
     phrase.value = ref.id + ':' + ref.element;
-    apply(entry, ref.element, false);
+    apply(entry, ref.element, initial.get('event'), false);
   } else resolve(samples[0].dataset.phrase, false);
 }
 start().catch(() => {

@@ -8,6 +8,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { unzipSync, strFromU8 } from 'three/addons/libs/fflate.module.js';
 import assert from 'node:assert/strict';
+import { gameEvents } from '../../scripts/game-events.mjs';
 import { callFor, endCall } from '../../scripts/effect-call.mjs';
 
 const root = 'out/catalog',
@@ -18,10 +19,15 @@ const styles = globSync('data/*/*/*.json', { cwd: root });
 const ids = new Set(styles.map((k) => k.split('/').slice(1, 3).join('/')));
 assert.ok(ids.size > 0);
 checkAgents(root, text, ids);
-const ts = ["import type {Fx} from '../runtimes/web/src/api';", 'declare const fx: Fx;', 'declare const target: Parameters<Fx["status"]>[0];'];
+const ts = [
+  "import type {Fx} from '../runtimes/web/src/api';",
+  'declare const fx: Fx;',
+  'declare const target: Parameters<Fx["status"]>[0];',
+];
 const htmls = globSync('**/index.html', { cwd: root });
 const sitemap = text('sitemap.xml');
-let calls = 0;
+let calls = 0,
+  eventCalls = 0;
 for (const page of htmls) {
   const doc = text(page);
   const canon = doc.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
@@ -56,6 +62,18 @@ for (const page of htmls) {
       }
       ts.push('{', callFor(row, element), ...(endCall(row) ? [endCall(row)] : []), '}');
       calls++;
+      for (const event of gameEvents(row)) {
+        const args = [event.at, event.from, event.to]
+          .filter(Boolean)
+          .map((name) => name + ': [number, number, number]');
+        if (event.key === 'status') args.push('durationSeconds: number');
+        ts.push(
+          'function checkEvent' + eventCalls++ + '(' + args.join(', ') + ') {',
+          callFor(row, element, event.key),
+          ...(endCall(row) ? [endCall(row)] : []),
+          '}',
+        );
+      }
     }
   }
 }
@@ -84,6 +102,7 @@ try {
     ],
     { stdio: 'inherit' },
   );
+  console.log('Checked', eventCalls, 'event-specific calls');
   console.log(
     'Validated',
     htmls.length,
@@ -142,16 +161,16 @@ try {
   ]) {
     await p.fill('#search', query);
     const first = p.locator('.card:visible').first();
-    const link = new URL(await first.getAttribute('href'),base);
-    assert.ok(link.pathname.endsWith('/' + id + '/'),query + ' → ' + link.pathname);
-    assert.equal(link.searchParams.get('element'),palette);
+    const link = new URL(await first.getAttribute('href'), base);
+    assert.ok(link.pathname.endsWith('/' + id + '/'), query + ' → ' + link.pathname);
+    assert.equal(link.searchParams.get('element'), palette);
     assert.ok(link.searchParams.get('style'));
-    assert.equal(new URL(p.url()).searchParams.get('search'),query);
+    assert.equal(new URL(p.url()).searchParams.get('search'), query);
   }
-  await p.fill('#search','explosion/barrel:ice');
+  await p.fill('#search', 'explosion/barrel:ice');
   await p.locator('#empty').waitFor();
   await p.click('#reset');
-  assert.deepEqual(await order(),initialOrder);
+  assert.deepEqual(await order(), initialOrder);
   await p.fill('#search', 'does not exist 999');
   await p.locator('#empty').waitFor();
   await p.click('#reset');
@@ -183,13 +202,18 @@ try {
     e.dispatchEvent(new Event('input'));
   });
   assert.equal(await p.textContent('#time'), '0.13 s');
-  await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }));
+  await p.evaluate(() =>
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }),
+  );
   await p.click('#copy');
   assert.equal(await p.inputValue('#manual'), await p.textContent('#snippet'));
   await p.selectOption('#engine', 'unity');
   assert.equal(await p.textContent('#time'), '0.13 s');
   assert.equal(new URL(p.url()).searchParams.get('engine'), 'unity');
-  assert.match(await p.textContent('#snippet'), /Fx\.Play\("projectile\/orb", from: transform, to: target, element: "ice"/);
+  assert.match(
+    await p.textContent('#snippet'),
+    /Fx\.Play\("projectile\/orb", from: transform, to: target, element: "ice"/,
+  );
   await p.click('#copy-task');
   assert.match(await p.inputValue('#manual'), /Unity 6 URP/);
   assert.match(await p.inputValue('#manual'), /projectile\/orb:ice/);
@@ -257,7 +281,9 @@ try {
   await p.locator('#poster').waitFor();
   await p.waitForFunction(() => {
     const poster = document.querySelector('#poster');
-    return poster.src.endsWith('/projectile/orb/toon.ice.png') && poster.complete && poster.naturalWidth === 320;
+    return (
+      poster.src.endsWith('/projectile/orb/toon.ice.png') && poster.complete && poster.naturalWidth === 320
+    );
   });
   await p.selectOption('#element', 'fire');
   await p.waitForFunction(() => document.querySelector('#poster').src.endsWith('/projectile/orb/toon.png'));

@@ -16,9 +16,15 @@ node scripts/check-embed.mjs
 
 The check opens a local build under a URL prefix and verifies motion preferences, playback, keyboard controls, share links and recipe copying.
 
-Serve `out/arena-pages/` as the root with `out/embed/` at `/embed/` and `out/catalog/` at `/catalog/`. Copy `out/catalog/llms.txt` to the root for agent discovery. Keep the JSON index, schemas and individual responses under `catalog/`. Copy `out/guides/projectile-impact/`, `out/guides/moving-wings/` and [`out/guides/model-break/`](../break) into `guides/`. Keep the separately published draft gallery and React demo in place. Use `PREVIEWS=/path/to/preview node scripts/check-home.mjs` to test the gallery thumbnails against a real build. The default test substitutes the local mark for those six external images. For layout screenshots set `VISUAL=1`.
+Serve `out/arena-pages/` as the root with `out/embed/` at `/embed/` and `out/catalog/` at `/catalog/`. Copy `out/catalog/llms.txt` to the root for agent discovery. Keep the JSON index, schemas and individual responses under `catalog/`. Copy the built [projectile](../impact), [wings](../flight), [model break](../break), [footprints](../footfalls) and [tree fall](../timber) examples from `out/guides/` into `guides/`. Keep the separately published draft gallery and React demo in place. Use `PREVIEWS=/path/to/preview node scripts/check-home.mjs` to test the gallery thumbnails against a real build. The default test substitutes the local mark for those six external images. For layout screenshots set `VISUAL=1`.
 
-The selector in the preview lists the available style and element pairs for that effect. Changing one updates the player, both code examples and the agent task. **Copy effect link** preserves the effect, style, element and engine. Search text, incoming campaign parameters and fragments stay out of the copied URL.
+The selector in the preview lists the available style and element pairs for that effect. Changing one updates the player, both code examples and the agent task. **Copy effect link** preserves the effect, style, element, engine and selected gameplay event. Search text, incoming campaign parameters and fragments stay out of the copied URL.
+
+## Place an effect at a game event
+
+Search for **ice nova on landing**. The event selector beside the engine should read **On landing**. The call now uses the ground contact from your game. Change to **On hit** to use a hit point or **No event** to go back to the sample coordinates. A different event changes the code and the task. The preview stays in the same test scene.
+
+The home page recognizes explicit event phrases in English, Russian, Chinese and Japanese. Try **ледяное кольцо при приземлении**, **落地时出现冰环** or **着地時に氷の輪**. Choose an event manually if a phrase is ambiguous. The task uses a fixed set of triggers and variable names, so words typed into the search box never become code or instructions.
 
 ## Portable catalog
 

@@ -41,7 +41,7 @@
     "arena:offline": "node scripts/arena-offline.mjs",
     "test": "node --test scripts/unity-meta.test.mjs scripts/select-frames.test.mjs && npm run test:arena && npm run test --workspaces --if-present && npm run test:examples",
     "test:arena:offline": "npm run arena:offline && node scripts/check-arena-offline.mjs",
-    "test:arena": "node --import tsx --test scripts/arena-combo.test.mjs examples/fiber/spells.test.mjs examples/impact/story.test.mjs examples/flight/flight.test.mjs scripts/footfalls.test.mjs examples/timber/timber.test.mjs examples/mixer/mix.test.mjs examples/mixer/atlas.test.mjs",
+    "test:arena": "node --import tsx --test scripts/arena-combo.test.mjs examples/fiber/spells.test.mjs examples/impact/story.test.mjs examples/flight/flight.test.mjs scripts/footfalls.test.mjs examples/timber/timber.test.mjs scripts/game-events.test.mjs examples/mixer/mix.test.mjs examples/mixer/atlas.test.mjs",
     "test:examples": "vitest run --dir examples/vite",
     "typecheck": "tsc -b spec compiler runtimes/web tools/render tools/parity tools/budget tools/meshes tools/cli tools/gallery tools/factory skills site",
     "parity": "npm run parity -w @tavlei-fx/parity --",

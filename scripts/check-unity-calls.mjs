@@ -5,6 +5,9 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadCore, showEffect } from '../tools/cli/src/core.ts';
+import { buildSearchData } from './home-search.ts';
+import { gameEvents } from './game-events.mjs';
+import { unityExample } from './effect-call.mjs';
 import { shots, snippet } from '../examples/impact/story.mjs';
 import { looks, snippet as wings } from '../examples/flight/flight.mjs';
 import { spells, spellExample } from '../examples/fiber/spells.mjs';
@@ -32,6 +35,28 @@ for (const [id, styles] of core.files) {
   }
 }
 if (!methods.length) throw Error('Empty catalog');
+const baseCalls = methods.length;
+for (const row of buildSearchData().variants) {
+  for (const event of gameEvents(row)) {
+    const args = [event.at, event.from, event.to].filter(Boolean).map((name) => 'Vector3 ' + name);
+    if (event.key === 'status') args.push('float durationSeconds');
+    for (const element of row.elements) {
+      const { source, cleanup } = unityExample(row, element, event.key);
+      methods.push(
+        'void Event' +
+          methods.length +
+          '(' +
+          args.join(', ') +
+          ') { ' +
+          source +
+          ' ' +
+          (cleanup ?? '') +
+          ' }',
+      );
+    }
+  }
+}
+console.log('Checking', methods.length - baseCalls, 'event-specific calls');
 for (const [i] of spells.entries()) {
   methods.push(
     'void Cast' + i + '(Transform wand, Transform target) { ' + spellExample(i, 'unity').source + ' }',

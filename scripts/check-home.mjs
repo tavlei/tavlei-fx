@@ -115,7 +115,87 @@ try {
     assert.equal(await page.textContent('#selected-id'), id);
     assert.equal(new URL(page.url()).searchParams.get('fx'), id);
   }
-  // A link shared with a teammate carries the resolved choice and engine only.
+  // The copied task carries a selected hook and catalog names. Search and
+  // campaign text cannot become an identifier, a task or a URL parameter.
+  const landing = await visit('?fx=nova%2Fring%3Aice&style=toon&event=constructor#discard');
+  assert.equal(await landing.inputValue('#trigger'), '');
+  await landing.click('#take-link');
+  assert.equal(await landing.evaluate(() => window.copied), home + '?fx=nova%2Fring%3Aice&style=toon');
+  for (const phrase of [
+    'Ice nova on landing private_words',
+    'Ледяное кольцо при приземлении',
+    '着地時に氷の輪',
+    '落地时出现冰环',
+  ]) {
+    await landing.fill('#phrase', phrase);
+    await landing.press('#phrase', 'Enter');
+    assert.equal(await landing.inputValue('#trigger'), 'landing');
+    assert.match(await landing.textContent('#call'), /at: landingPoint/);
+    const task = await landing.textContent('#instructions');
+    assert.match(task, /one burst per landing/);
+    assert.doesNotMatch(task, /private_words|constructor/);
+    assert.equal(new URL(landing.url()).searchParams.get('event'), 'landing');
+    assert.ok(!landing.url().includes('private_words'));
+    assert.ok(
+      !new URL(await landing.locator('#viewport iframe').evaluate((f) => f.src)).searchParams.has('event'),
+    );
+  }
+  const iframe = await landing.locator('#viewport iframe').elementHandle();
+  await landing.selectOption('#trigger', 'hit');
+  assert.ok(await iframe.evaluate((el) => el.isConnected));
+  await landing.click('[data-engine=unity]');
+  assert.match(await landing.textContent('#call'), /Fx.Play\("nova\/ring", hitPoint,/);
+  await landing.click('#take-task');
+  const taskForHit = await landing.evaluate(() => window.copied);
+  assert.match(taskForHit, /confirmed hit/);
+  assert.doesNotMatch(taskForHit, /landingPoint/);
+  await landing.click('#take-link');
+  const sharedEvent = await landing.evaluate(() => window.copied);
+  const againWithHit = await visit(new URL(sharedEvent).search);
+  assert.equal(await againWithHit.textContent('#instructions'), taskForHit);
+  await againWithHit.close();
+  await landing.selectOption('#trigger', '');
+  assert.equal(new URL(landing.url()).searchParams.has('event'), false);
+  assert.doesNotMatch(await landing.textContent('#call'), /hitPoint/);
+  await landing.locator('[data-phrase]').nth(2).click();
+  assert.equal(await landing.inputValue('#trigger'), 'landing');
+  await landing.locator('[data-phrase]').nth(1).click();
+  assert.equal(await landing.inputValue('#trigger'), '');
+  await landing.selectOption('#trigger', 'flight');
+  for (const width of [320, 360, 390, 425, 426, 475, 768, 959, 960, 982, 1024, 1366]) {
+    await landing.setViewportSize({ width, height: 840 });
+    const fits = await landing.evaluate(() => {
+      const nodes = [...document.querySelectorAll('.engine-bar button,#trigger')];
+      const boxes = nodes.map((n) => n.getBoundingClientRect());
+      return (
+        document.documentElement.scrollWidth <= innerWidth &&
+        boxes.every(
+          (b, i) =>
+            b.left >= 0 &&
+            b.right <= innerWidth + 1 &&
+            b.height >= 44 &&
+            b.width >= 44 &&
+            boxes.every(
+              (o, j) =>
+                i === j ||
+                b.right <= o.left + 0.5 ||
+                b.bottom <= o.top + 0.5 ||
+                o.bottom <= b.top + 0.5 ||
+                o.right <= b.left + 0.5,
+            ),
+        )
+      );
+    });
+    assert.ok(fits, 'Event control layout at ' + width);
+    if (process.env.VISUAL && [320, 390, 960, 1366].includes(width))
+      await landing.locator('.use').screenshot({ path: 'out/event-' + width + '.png' });
+  }
+  await landing.selectOption('#variant', 'toon:fire');
+  assert.equal(await landing.inputValue('#trigger'), 'flight');
+  await landing.click('#take-code');
+  assert.match(await landing.evaluate(() => window.copied), /handle.Stop/);
+  await landing.close();
+  // A regular choice needs only the effect, style and engine.
   const custom = await visit('?fx=projectile%2Forb%3Afire&style=toon&engine=unity&private=do-not-copy#draft');
   assert.deepEqual((await custom.locator('#variant option').allTextContents()).sort(), [
     'Realistic · Lightning',
@@ -286,7 +366,7 @@ try {
   if (process.env.VISUAL) await live.screenshot({ path: 'out/demo-home.png' });
   assert.deepEqual(errors, []);
   console.log(
-    'Passed multilingual search, both engine calls, clipboard fallback, WebGL, 8 clips, recipes, reduced motion, deep links and 7 widths',
+    'Passed multilingual search, gameplay triggers, both engine calls, clipboard fallback, WebGL, 8 clips, recipes, reduced motion, deep links and 7 widths',
   );
 } finally {
   await browser.close();
