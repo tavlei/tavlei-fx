@@ -61,6 +61,9 @@ try {
   assert.equal(available.effects.length, effects.size);
   const find = await ask('find_effect', { phrase: 'fireball', limit: 1 });
   assert.equal(find.hits[0].id, 'projectile/orb');
+  assert.ok(find.example.unity.source.includes('Fx.Play("projectile/orb"'));
+  assert.ok(find.example.source.includes("fx.play('projectile/orb:fire'"));
+  assert.ok(files['effects/' + find.example.registryKey + '.fx.json']);
   const orb = await ask('show_effect', { id: 'projectile/orb:ice' });
   assert.ok(orb.examples.some((r) => r.preview.includes('element=ice') && r.source.includes('orb:ice')));
   const { combos } = await ask('list_combos');

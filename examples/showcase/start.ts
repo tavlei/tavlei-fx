@@ -11,7 +11,7 @@ function selectCombo() {
   preview.href = 'Tavlei-Arena.html?show=' + key;
   document.getElementById('command')!.textContent = 'npm run arena:demo -- ' + key + ' ' + dir;
   document.getElementById('prompt')!.textContent = agentPrompt(key);
-  document.querySelectorAll('[role=status]').forEach(node => { node.textContent = ''; });
+  document.querySelectorAll('#prompt-status, #command-status').forEach(node => { node.textContent = ''; });
 }
 
 combo.onchange = selectCombo;

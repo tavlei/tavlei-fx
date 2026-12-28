@@ -26,6 +26,19 @@ it('links each supported palette to the matching gallery call, including unrated
         expect(url.pathname).toBe('/tavlei-fx/catalog/en/effects/' + id + '/');
         expect(url.searchParams.get('style')).toBe(row.style);
         expect(url.searchParams.get('element')).toBe(name);
+        expect(row.registryKey).toBe(id + '/' + row.style);
+        expect(row.unity.source).toContain('"' + id + '"');
+        expect(row.unity.source).toContain('element: "' + name + '"');
+        expect(row.unity.source).toContain('style: "' + row.style + '"');
+        const status = row.lifecycle === 'compound' && id.startsWith('status/');
+        if (row.lifecycle === 'one_shot') {
+          expect(row.unity.source).toMatch(/^Fx\.Play\(/);
+          expect(row.unity.cleanup).toBeUndefined();
+        } else {
+          expect(row.unity.source).toContain(status ? 'Fx.Status(' : 'Fx.Loop(');
+          expect(row.unity.cleanup).toBe(status ? 'handle.Remove();' : 'handle.Stop();');
+          expect(row.cleanup).toBe(status ? 'handle.remove()' : 'handle.stop()');
+        }
         expect(row.source).toContain(id + ':' + name);
         expect(row.source).toContain("style: '" + row.style + "'");
         expect(row.assets.every((f) => f.startsWith('assets/') && !f.includes('..'))).toBe(true);

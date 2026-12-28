@@ -29,6 +29,19 @@ describe('tavlei-fx CLI', () => {
     expect(r.code).toBe(0);
     expect(JSON.parse(r.out).hits.length).toBeGreaterThan(0);
   });
+  it('prints just the selected engine call and its instructions', () => {
+    const cs = run('find', 'огненные крылья', '--code', 'unity', '--style', 'realistic');
+    expect(cs.code).toBe(0);
+    expect(cs.out).toContain('Fx.Loop("aura/wings", transform, element: "fire", style: "realistic");');
+    expect(cs.out).toContain('handle.Stop();');
+    expect(cs.out).not.toContain('fx.loop(');
+    const js = run('find', 'status/burn:fire', '--code', 'three');
+    expect(js.out).toContain("fx.status(target, 'status/burn:fire'");
+    expect(js.out).toContain('handle.remove()');
+    expect(run('find', 'unknown/effect', '--code', 'unity').code).toBe(1);
+    expect(run('find', 'fireball', '--code', 'unknown').code).toBe(2);
+    expect(run('find', 'fireball', '--code', 'three', '--json').code).toBe(2);
+  }, 15000);
   it('find prints text', () => {
     const r = run('find', 'ice nova');
     expect(r.code).toBe(0);

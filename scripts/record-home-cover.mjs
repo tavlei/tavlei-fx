@@ -1,58 +1,45 @@
-// Build the 1200×630 sharing image using an actual arena frame.
+// Render a WebGL frame from source and typeset the social preview at 1200 × 630.
+// Run with node scripts/record-home-cover.mjs in the repository root.
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { tsImport } from 'tsx/esm/api';
 import { effectCount } from './home.mjs';
 
-const media = 'docs/media/home/';
-const uri = (file, mime) => 'data:image/' + mime + ';base64,' + readFileSync(file, 'base64');
+const { createRunner } = await tsImport('../tools/render/src/render.ts', import.meta.url);
+const runner = await createRunner();
+const fxPath = 'effects/vortex/black_hole/realistic.fx.json';
+const { seed, defaultElement } = JSON.parse(readFileSync(fxPath));
+let poster;
+try {
+  const { frames } = await runner.run({ fxPath, seed, element: defaultElement, size: [720, 720] });
+  poster = frames[5].toString('base64');
+} finally {
+  await runner.close();
+}
 const browser = await chromium.launch({ args: ['--mute-audio'] });
 try {
-  const page = await browser.newPage();
-  const jpg = await page.evaluate(
-    async ({ poster, icon, count }) => {
-      const make = async (src) => {
-        const image = new Image();
-        image.src = src;
-        await image.decode();
-        return image;
-      };
-      const canvas = document.createElement('canvas');
-      canvas.width = 1200;
-      canvas.height = 630;
-      const g = canvas.getContext('2d');
-      g.fillStyle = '#101014';
-      g.fillRect(0, 0, 1200, 630);
-      g.drawImage(await make(poster), 449, -38, 751, 751);
-      const blend = g.createLinearGradient(449, 0, 842, 0);
-      blend.addColorStop(0, '#101014');
-      blend.addColorStop(0.4, '#101014be');
-      blend.addColorStop(1, '#10101400');
-      g.fillStyle = blend;
-      g.fillRect(448, 0, 400, 630);
-      g.drawImage(await make(icon), 66, 76, 56, 52);
-      g.fillStyle = '#fff6e9';
-      g.font = 'bold 42px Georgia, serif';
-      g.fillText('Tavlei FX', 133, 117);
-      g.font = '94px Georgia, serif';
-      g.fillText('Cast a spell.', 64, 284, 525);
-      g.fillStyle = '#ffca86';
-      g.font = 'italic 94px Georgia, serif';
-      g.fillText('Take the code.', 64, 389, 600);
-      g.fillStyle = '#fff6e9';
-      g.font = '500 32px system-ui, sans-serif';
-      g.fillText(count + ' free 3D game effects', 69, 517);
-      g.fillStyle = '#c6bfc6';
-      g.font = '25px system-ui, sans-serif';
-      g.fillText('three.js   ·   React Three Fiber   ·   MIT', 70, 564);
-      return canvas.toDataURL('image/jpeg', 0.92).split(',')[1];
-    },
-    {
-      poster: uri(media + 'wings.webp', 'webp'),
-      icon: uri('examples/home/mark.svg', 'svg+xml'),
-      count: effectCount(),
-    },
-  );
-  writeFileSync(media + 'cover.jpg', Buffer.from(jpg, 'base64'));
+  const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  await page.setContent(`<!doctype html>
+    <style>
+      *{margin:0}
+      body{background:#101014;color:#f4f5f6;font:600 36px system-ui,sans-serif;letter-spacing:-1.2px;overflow:hidden}
+      img{position:absolute;top:-45px;right:-74px;width:720px;height:720px}
+      main{position:relative;margin:64px}
+      header{display:flex;gap:16px;align-items:center}
+      svg{height:44px;width:47px}
+      h1{font-weight:675;letter-spacing:-3.8px;font-size:72px;line-height:1.06;margin:106px 0 98px}
+      p{color:#cad6ff;font-weight:550;font-size:31px;letter-spacing:-.5px}
+      small{color:#b5bbc7;display:block;margin-top:12px;font:25px monospace;letter-spacing:-.5px}
+    </style>
+    <img src="data:image/png;base64,${poster}" alt="">
+    <main>
+      <header>${readFileSync('examples/home/mark.svg', 'utf8').replace('#244dc9', '#87abff')} Tavlei FX</header>
+      <h1>3D game effects<br>for coding agents</h1>
+      <p>Unity 6 URP  ·  three.js  ·  MIT</p>
+      <small>${effectCount()} effects · CLI · MCP</small>
+    </main>`);
+  await page.locator('img').evaluate((img) => img.decode());
+  await page.screenshot({ path: 'docs/media/home/cover.jpg', quality: 93 });
 } finally {
   await browser.close();
 }

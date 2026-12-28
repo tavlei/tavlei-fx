@@ -136,3 +136,101 @@ aliases:
     variant: aoe/firestorm
     element: fire
     unverified: true
+  - terms:
+      en: [wings of fire, fire wings, flaming wings]
+      ru: [огненные крылья, крылья огня, крылья из огня]
+      zh: [火焰翅膀, 火翼]
+      ja: [炎の翼, 火の翼]
+    variant: aura/wings
+    element: fire
+    unverified: true
+  - terms:
+      en: [black hole, gravitational singularity]
+      ru: [черная дыра, чёрная дыра, черную дыру, чёрную дыру]
+      zh: [黑洞]
+      ja: [ブラックホール]
+    variant: vortex/black_hole
+    element: void
+    unverified: true
+  - terms:
+      en: [frost nova, ice nova, ring of ice]
+      ru: [ледяное кольцо, морозная нова, ледяная нова]
+      zh: [冰霜新星, 冰环]
+      ja: [フロストノヴァ, 氷の輪]
+    role: nova
+    variant: nova/ring
+    element: ice
+    unverified: true
+  - terms:
+      en: [ice shield, frost shield]
+      ru: [ледяной щит, щит изо льда]
+      zh: [冰盾, 寒冰护盾]
+      ja: [氷の盾]
+    variant: shield/bubble
+    element: ice
+    unverified: true
+  - terms:
+      en: [rock fall]
+      ru: [камнепад, обвал камней]
+      zh: [落石, 山崩]
+      ja: [落石]
+    variant: sky_strike/rockfall
+    element: earth
+    unverified: true
+  - terms:
+      en: [rain of fire, fire rain, meteor shower]
+      ru: [огненный дождь, дождь из метеоров, метеоритный дождь]
+      zh: [火雨, 流星火雨]
+      ja: [火の雨, 流星雨]
+    role: sky_strike
+    variant: sky_strike/barrage
+    element: fire
+    unverified: true
+  - terms:
+      en: [falling fire meteor]
+      ru: [огненный метеор, падение огненного метеорита]
+      zh: [火焰陨石]
+      ja: [炎の隕石]
+    variant: sky_strike/meteor
+    element: fire
+    unverified: true
+  - terms:
+      en: [water cascade]
+      ru: [водопад, каскад воды]
+      zh: [瀑布]
+      ja: [滝]
+    variant: environment_loop/waterfall
+    element: water
+    unverified: true
+  - terms:
+      en: [fire tornado, tornado of fire]
+      ru: [огненный торнадо, огненный смерч]
+      zh: [火焰龙卷风]
+      ja: [炎の竜巻]
+    variant: vortex/tornado
+    element: fire
+    unverified: true
+  - terms:
+      en: [storm of fire]
+      ru: [огненная буря]
+      zh: [火焰风暴]
+      ja: [炎の嵐]
+    variant: aoe/firestorm
+    element: fire
+    unverified: true
+  - terms:
+      en: [ice explosion, frost explosion]
+      ru: [ледяной взрыв, взрыв льда]
+      zh: [冰霜爆发]
+      ja: [氷の爆発]
+    variant: nova/pulse
+    element: ice
+    unverified: true
+  - terms:
+      en: [wall of ice, ice wall]
+      ru: [ледяная стена, стена льда]
+      zh: [冰墙]
+      ja: [氷の壁]
+    variant: line_wave/wall
+    element: ice
+    unverified: true

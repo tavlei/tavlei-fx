@@ -2,7 +2,7 @@ import { listCombos, showCombo } from './arena.mjs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
-import { findEffects, listEffects, loadCore, showEffect, type Core } from './core';
+import { lookup, listEffects, loadCore, showEffect, type Core } from './core';
 
 declare const __TAVLEI_CLI_VERSION__: string;
 
@@ -23,7 +23,7 @@ export function createServer(core: Core = loadCore()): McpServer {
     'find_effect',
     {
       description:
-        'Search the tavlei-fx game VFX catalog by a plain phrase (English, Russian, Chinese, Japanese) or an exact role/variant[:element] ID. Call this before writing your own particle system: if a hit fits, use it. Example: "ice nova around the player". Returns ranked hits (id, element, style, intensity); empty hits come with didYouMean.',
+        'Search 3D game effects in English, Russian, Chinese or Japanese, or by role/variant[:element]. Returns ranked hits and an example for the first match with a three.js call in source, Unity 6 URP C# in unity.source, optional cleanup, registryKey, assets and preview. Check hits[0].matched before applying a partial match. Empty results include didYouMean.',
       annotations: { readOnlyHint: true, openWorldHint: false },
       inputSchema: {
         phrase: z.string().describe('what the effect is or does, e.g. "fireball"'),
@@ -32,8 +32,8 @@ export function createServer(core: Core = loadCore()): McpServer {
       },
     },
     async ({ phrase, style, limit }) => {
-      const r = findEffects(core, phrase, { style, limit });
-      return text(r, r.hits.length === 0);
+      const r = lookup(core, phrase, { style, limit });
+      return r.hits.length ? structured(r) : text(r, true);
     },
   );
 
@@ -41,7 +41,7 @@ export function createServer(core: Core = loadCore()): McpServer {
     'show_effect',
     {
       description:
-        'Check an ID such as "projectile/orb:fire". Returns available styles and elements (variants), ranked intensities (cells), source files (authored), and three.js calls, asset paths and playable preview links (examples). Omit :element for each style\'s default. A playable variant may have no ranked cell.',
+        'Check an ID such as "projectile/orb:fire". Returns available styles and elements (variants), ranked intensities (cells), source files (authored), and examples with three.js source, Unity C# (unity.source), cleanup, registryKey, assets and preview. Omit :element for each style\'s default. A playable variant may have no ranked cell.',
       annotations: { readOnlyHint: true, openWorldHint: false },
       inputSchema: { id: z.string().describe('role/variant, optionally :element, e.g. "projectile/orb:fire"') },
     },

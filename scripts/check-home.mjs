@@ -1,4 +1,5 @@
-// Run after node scripts/arena-pages.mjs. Optionally point PREVIEWS at a built gallery.
+// Run after node scripts/arena-pages.mjs, node scripts/build-embed.mjs
+// and npm run catalog:pages. Optionally set PREVIEWS to a built gallery.
 import { chromium } from 'playwright';
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
@@ -6,7 +7,7 @@ import { effectCount } from './home.mjs';
 import { resolve, sep } from 'node:path';
 
 const home = 'https://example.test/tavlei-fx/';
-const browser = await chromium.launch({ args: ['--mute-audio'] });
+const browser = await chromium.launch({ args: ['--mute-audio', '--enable-unsafe-swiftshader'] });
 const errors = [];
 const clips = new Set();
 const preview = process.env.PREVIEWS;
@@ -27,19 +28,30 @@ async function visit(key = '', reduced = true) {
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     assert.ok(url.href.startsWith(home));
-    const rel = url.pathname.substring(new URL(home).pathname.length) || 'index.html';
+    let rel = url.pathname.substring(new URL(home).pathname.length);
+    if (!rel || rel.endsWith('/')) rel += 'index.html';
     if (rel.endsWith('.mp4')) clips.add(rel);
     const isThumb = rel.startsWith('preview/thumbs/');
     if (isThumb && !preview) {
       // The standalone arena build doesn't include the separate draft gallery.
       return route.fulfill({ path: 'examples/home/mark.svg', contentType: 'image/svg+xml' });
     }
-    const dir = resolve(isThumb ? preview : 'out/arena-pages');
-    const path = resolve(dir, isThumb ? rel.slice('preview/'.length) : rel);
+    const [top, ...rest] = rel.split('/');
+    const base =
+      top === 'catalog'
+        ? process.env.CATALOG || 'out/catalog'
+        : top === 'embed'
+          ? process.env.EMBED || 'out/embed'
+          : isThumb
+            ? preview
+            : undefined;
+    const dir = resolve(base || 'out/arena-pages');
+    const path = resolve(dir, base ? rest.join('/') : rel);
     assert.ok(path.startsWith(dir + sep));
     await route.fulfill({ path });
   });
-  await page.goto(home + (key ? '?show=' + key : ''));
+  await page.goto(home + (key.startsWith('?') ? key : key ? '?show=' + key : ''));
+  await page.waitForSelector('#take-task:enabled');
   await page.waitForSelector('#rail button[aria-pressed=true]');
   return page;
 }
@@ -79,12 +91,86 @@ try {
     );
     assert.ok(
       await page.evaluate(() => {
-        const links = Array.from(document.querySelectorAll('.heroLinks a'));
-        return links.every((a) => a.getBoundingClientRect().height >= 44);
+        const links = Array.from(
+          document.querySelectorAll('.hero .actions > *, #find button, .engine-bar button'),
+        );
+        return links.length === 6 && links.every((a) => a.getBoundingClientRect().height >= 44);
       }),
     );
     if (process.env.VISUAL) await page.screenshot({ path: 'out/home-' + width + '.png', fullPage: true });
   }
+  assert.equal(await page.textContent('#selected-id'), 'vortex/black_hole:void');
+  assert.equal(await page.textContent('#style-name'), 'Realistic');
+  const viewer = page.frameLocator('#viewport iframe');
+  await viewer.locator('#still').waitFor({ state: 'visible' });
+  assert.ok(await viewer.locator('#still').evaluate((img) => img.naturalWidth > 0));
+  assert.equal(await viewer.locator('canvas').isVisible(), false);
+  for (const [i, id] of [
+    'vortex/black_hole:void',
+    'aura/wings:fire',
+    'nova/ring:ice',
+    'projectile/orb:fire',
+  ].entries()) {
+    await page.locator('[data-phrase]').nth(i).click();
+    assert.equal(await page.textContent('#selected-id'), id);
+    assert.equal(new URL(page.url()).searchParams.get('fx'), id);
+  }
+  for (const [q, id] of [
+    ['氷の輪', 'nova/ring:ice'],
+    ['冰盾', 'shield/bubble:ice'],
+    ['status/burn:fire', 'status/burn:fire'],
+    ['огненные крылья', 'aura/wings:fire'],
+  ]) {
+    await page.fill('#phrase', q);
+    await page.press('#phrase', 'Enter');
+    assert.equal(await page.textContent('#selected-id'), id);
+    assert.ok((await page.textContent('#call')).includes(id));
+    if (id.startsWith('status/'))
+      assert.match(await page.textContent('#call'), /fx.status[\s\S]+handle.remove/);
+    assert.ok(!page.url().includes(encodeURIComponent(q)) || q === id);
+  }
+  assert.equal(await page.locator('#matches button[aria-pressed=true]').count(), 1);
+  await page.locator('#matches button').nth(1).click();
+  assert.equal(await page.textContent('#style-name'), 'Realistic');
+  await page.locator('#viewport iframe').evaluate((node) => (node.dataset.unchanged = 'yes'));
+  await page.click('[data-engine=unity]');
+  assert.equal(await page.getAttribute('#viewport iframe', 'data-unchanged'), 'yes');
+  assert.match(await page.textContent('#call'), /Fx.Loop\("aura\/wings"[\s\S]+handle.Stop/);
+  assert.match(await page.getAttribute('#detail', 'href'), /engine=unity/);
+  for (const [button, target] of [
+    ['#take-code', '#call'],
+    ['#take-task', '#instructions'],
+    ['#take-install', '#install'],
+  ]) {
+    await page.click(button);
+    assert.equal(await page.evaluate(() => window.copied), await page.textContent(target));
+  }
+  const task = await page.textContent('#instructions');
+  assert.match(task, /Unity 6 URP/);
+  const shared = new URL(page.url()).search;
+  const again = await visit(shared);
+  assert.equal(await again.textContent('#instructions'), task);
+  await again.close();
+  const bad = 'zzzzzzqzx </script> <img src="x" onerror="zzqx(7)">';
+  await page.fill('#phrase', bad);
+  await page.press('#phrase', 'Enter');
+  assert.match(await page.textContent('#result-message'), /No match/);
+  assert.equal(await page.textContent('#instructions'), task);
+  assert.equal(new URL(page.url()).search, shared);
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error('denied'));
+  });
+  await page.click('#take-task');
+  await page.locator('#manual-copy').waitFor({ state: 'visible' });
+  assert.equal(await page.inputValue('#manual-copy'), task);
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = (value) => {
+      window.copied = value;
+    };
+  });
+  await page.click('[data-engine=three]');
+  assert.ok(await page.isHidden('#manual-copy'));
+  await page.locator('.parts details summary').click();
   const keys = ['wings', 'void', 'frost', 'inferno', 'gate', 'bloom', 'meteor', 'tempest'];
   for (const key of keys) {
     const arena = home + 'Tavlei-Arena.html?show=' + key;
@@ -134,10 +220,17 @@ try {
   assert.equal(await live.getAttribute('#film', 'src'), null);
   await live.click('#motion');
   await live.waitForFunction(() => document.querySelector('video').currentTime > 0);
-  await live.locator('footer').scrollIntoViewIfNeeded();
+  await live.evaluate(() => scrollTo(0, 0));
   await live.waitForFunction(() => document.querySelector('video').paused);
+  await live.frameLocator('#viewport iframe').locator('canvas').waitFor({ state: 'visible', timeout: 15000 });
+  assert.ok(await live.frameLocator('#viewport iframe').locator('#open').isHidden());
+  await live.frameLocator('#viewport iframe').locator('#play').click();
+  await live.frameLocator('#viewport iframe').locator('#play[data-paused]').waitFor();
+  if (process.env.VISUAL) await live.screenshot({ path: 'out/demo-home.png' });
   assert.deepEqual(errors, []);
-  console.log('Hosted opener passed for 8 clips, recipes, copying, reduced motion, deep links and 7 widths');
+  console.log(
+    'Passed multilingual search, both engine calls, clipboard fallback, WebGL, 8 clips, recipes, reduced motion, deep links and 7 widths',
+  );
 } finally {
   await browser.close();
 }

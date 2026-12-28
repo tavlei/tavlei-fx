@@ -11,7 +11,7 @@ import { addCatalog } from './cli-data.mjs';
 
 const [version, ...extra] = process.argv.slice(2);
 if (!process.env.npm_execpath || extra.length || !/^\d+\.\d+\.\d+-preview\.\d+$/.test(version ?? ''))
-  throw Error('Usage: npm run cli:bundle -- 0.1.0-preview.1');
+  throw Error('Usage: npm run cli:bundle -- 0.1.0-preview.2');
 const read = (file) => readFileSync(file, 'utf8');
 const manifest = JSON.parse(read('scripts/templates/mcpb.json').replaceAll('{{version}}', version));
 const bin = manifest.server.entry_point;

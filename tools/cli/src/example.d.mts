@@ -3,6 +3,8 @@ export type EffectExample = {
   style: string;
   element: string;
   lifecycle: string;
+  registryKey: string;
+  unity: { source: string; cleanup?: string };
   source: string;
   cleanup?: string;
   assets: string[];

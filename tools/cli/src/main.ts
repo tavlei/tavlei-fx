@@ -1,9 +1,9 @@
 import { parseArgs } from 'node:util';
-import { findEffects, listEffects, loadCore, showEffect } from './core';
+import { lookup, listEffects, loadCore, showEffect } from './core';
 import { serveStdio } from './mcp';
 
 const USAGE = `usage:
-  tavlei-fx find "<phrase or role/variant[:element]>" [--style toon] [--limit N] [--json]
+  tavlei-fx find "<phrase or role/variant[:element]>" [--style toon] [--limit N] [--json | --code three|unity]
   tavlei-fx show <id>        (projectile/orb or projectile/orb:fire)
   tavlei-fx list [--role R]
   tavlei-fx mcp              (stdio MCP server)`;
@@ -27,6 +27,7 @@ export async function main(argv: string[]): Promise<number> {
       allowPositionals: true,
       options: {
         style: { type: 'string' },
+        code: { type: 'string' },
         limit: { type: 'string' },
         role: { type: 'string' },
         json: { type: 'boolean' },
@@ -36,6 +37,10 @@ export async function main(argv: string[]): Promise<number> {
     // parseArgs rejects a separate negative argument such as "--limit -1" before numeric validation.
     if (!(error instanceof Error) || !('code' in error) || !String(error.code).startsWith('ERR_PARSE_ARGS_')) throw error;
     err(error.message);
+    return 2;
+  }
+  if (values.code !== undefined && (cmd !== 'find' || !['three', 'unity'].includes(values.code) || values.json)) {
+    err('Use find with --code three or --code unity, separately from --json.');
     return 2;
   }
   if (cmd === 'mcp') {
@@ -54,7 +59,17 @@ export async function main(argv: string[]): Promise<number> {
       err('--limit must be a positive safe integer');
       return 2;
     }
-    const r = findEffects(loadCore(), phrase, { style: values.style, limit });
+    const r = lookup(loadCore(), phrase, { style: values.style, limit });
+    if (values.code) {
+      if (!r.example) return fail('No playable example for "' + phrase + '".', r.didYouMean);
+      const unity = values.code === 'unity';
+      const ex = unity ? r.example.unity : r.example;
+      if (unity) out('// Unity 6 URP. Import Tavlei.Fx in a MonoBehaviour. Any target is a Transform.');
+      else out('// Use a configured fx instance. Advance fx.update(dt) once per frame in seconds.');
+      out(ex.source);
+      if (ex.cleanup) out('// On teardown: ' + ex.cleanup);
+      return 0;
+    }
     if (values.json) out(JSON.stringify(r, null, 2));
     else for (const h of r.hits) out(`${h.id}:${h.element}  ${h.style}/${h.intensity}  score ${h.score}  [${h.matched.join(' ')}]`);
     return r.hits.length ? 0 : fail(values.json ? '' : `No effect matches "${phrase}".`, r.didYouMean);
@@ -77,6 +92,8 @@ export async function main(argv: string[]): Promise<number> {
       for (const ex of r.examples) {
         out('  ' + ex.source);
         if (ex.cleanup) out('  // Stop later with ' + ex.cleanup);
+        out('  ' + ex.unity.source);
+        if (ex.unity.cleanup) out('  // Stop later with ' + ex.unity.cleanup);
         out('  ' + ex.preview);
       }
     }

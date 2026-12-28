@@ -2,6 +2,10 @@
 
 Use a Unity 6 project with an active Universal Render Pipeline. Verify both the installed URP package and the pipeline assigned in Graphics or Quality settings.
 
+## Install the public preview
+
+[Download the Unity preview tarball](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/com.tavlei.fx-0.1.0-preview.2.tgz). Open Package Manager, use **Install package from tarball** and select the `.tgz` file. Keep it available to the project and confirm `com.tavlei.fx` resolves. Use a checkout instead if the project already references a local copy. Unity 6 URP visual parity is under review.
+
 ## Install from a checkout
 
 1. Open Package Manager in the game and use **Install package from disk**. Select the checkout's `runtimes/unity/package.json`. Keep that folder available to Unity.
@@ -84,3 +88,9 @@ The short id form works too: `Fx.Play("nova/ring:ice", transform.position)`.
 ## Cleanup
 
 Use `FxLoop.Stop()` for loops and `FxStatus.Remove()` for a status. Both allow the outro to play. For a projectile, a destroyed target can still produce an impact at its last position. Check that the target still exists before applying a status in the callback. Keep gameplay collision checks separate.
+
+## Verify the package
+
+From a source checkout after `npm ci`, run `npm run unity:archive -- 0.1.0-preview.2`. The packer validates asset GUIDs, checks every referenced file and its provenance, then extracts and compares the archive before returning. To regenerate missing metadata for new Resources files, run `npm run unity:meta`. Existing GUIDs are preserved.
+
+To compile the sample calls with .NET 10 and local Unity 6 assemblies, run `node --import tsx scripts/check-unity-calls.mjs /path/to/Managed/UnityEngine`. Use the directory containing `UnityEngine.CoreModule.dll`. This verifies signatures. Run Unity's EditMode tests and check the images separately in a licensed Editor.

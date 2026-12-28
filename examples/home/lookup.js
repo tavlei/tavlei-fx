@@ -1,0 +1,198 @@
+// All lookup and code generation happens in the browser. Query text is
+// never used to construct paths, prompts, or URLs sent to another service.
+import { searchEffects, exactReference, suggest } from '../../spec/src/search/phrases.ts';
+import { agentTask, exampleText } from '../../scripts/effect-call.mjs';
+const by = (id) => document.getElementById(id);
+const form = by('find');
+const phrase = by('phrase');
+const matches = by('matches');
+const stage = by('viewport');
+const shell = by('preview');
+const engineButtons = [...document.querySelectorAll('[data-engine]')];
+const samples = [...document.querySelectorAll('[data-phrase]')];
+const initial = new URLSearchParams(location.search);
+let engine = initial.get('engine') === 'unity' ? 'unity' : 'three';
+let active,
+  data,
+  variants,
+  current = '',
+  revision = 0;
+const name = (s) => s.replaceAll('_', ' ').replace(/^./, (s) => s.toUpperCase());
+const clearNotice = () => {
+  revision++;
+  by('manual-copy').hidden = true;
+  by('copy-state').textContent = '';
+};
+function recipe() {
+  if (!active) return;
+  const { row, element } = active;
+  clearNotice();
+  by('take-task').disabled = false;
+  by('task-text').hidden = false;
+  by('call').textContent = exampleText(row, element, engine);
+  by('instructions').textContent = agentTask(row, element, engine);
+  by('engine-note').textContent =
+    engine === 'unity'
+      ? 'Use Tavlei.Fx in a Unity 6 URP MonoBehaviour. The visual preview runs in three.js.'
+      : 'Use your existing scene. Call fx.update(dt) once per frame, in seconds.';
+  const args = new URLSearchParams({ style: row.style, element });
+  if (engine === 'unity') args.set('engine', 'unity');
+  by('detail').href = 'catalog/en/effects/' + row.id + '/?' + args;
+  for (const b of engineButtons) {
+    b.disabled = false;
+    b.setAttribute('aria-pressed', String(engine === b.dataset.engine));
+  }
+}
+function address() {
+  if (!active) return;
+  const url = new URL(location.href);
+  const { row, element } = active;
+  url.searchParams.set('fx', row.id + ':' + element);
+  url.searchParams.set('style', row.style);
+  if (engine === 'unity') url.searchParams.set('engine', 'unity');
+  else url.searchParams.delete('engine');
+  history.replaceState(null, '', url);
+}
+function apply(row, element, update = true) {
+  if (!row || !row.elements.includes(element)) return;
+  active = { row, element };
+  const key = row.id + '/' + row.style;
+  const args = new URLSearchParams({ fx: key, element, source: 'home' });
+  by('selection').textContent = name(row.id.split('/')[1]);
+  by('selected-id').textContent = row.id + ':' + element;
+  by('style-name').textContent = name(row.style);
+  if (current !== String(args)) {
+    current = String(args);
+    // Replace the frame rather than navigating it. Previous searches
+    // should not consume back-button history or keep a renderer alive.
+    const frame = document.createElement('iframe');
+    frame.title = 'Interactive preview of ' + row.id + ' in three.js';
+    frame.src = 'embed/?' + args;
+    frame.referrerPolicy = 'no-referrer';
+    stage.replaceChildren(frame);
+  }
+  shell.hidden = false;
+  recipe();
+  if (update) address();
+}
+function choose(hits, i) {
+  const { id, style, element } = hits[i];
+  apply(variants.get(id + '/' + style), element);
+  [...matches.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+}
+function resolve(text, update = true) {
+  const words = text.trim();
+  if (!words || !data) return;
+  const seen = new Set();
+  const hits = searchEffects(data, words, { limit: 32 })
+    .filter((h) => {
+      const key = h.id + '/' + h.style;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, 4);
+  for (const button of samples) button.setAttribute('aria-pressed', String(button.dataset.phrase === words));
+  matches.replaceChildren();
+  const message = by('result-message');
+  if (!hits.length) {
+    const fallback = suggest(data, exactReference(words)?.id || words)[0];
+    message.textContent =
+      'No match.' +
+      (fallback ? ' Try ' + fallback + '.' : ' Try a role or an element.') +
+      (active ? ' Still showing ' + by('selection').textContent + '.' : '');
+    message.hidden = false;
+    return;
+  }
+  message.hidden = true;
+  const h = hits[0];
+  apply(variants.get(h.id + '/' + h.style), h.element, update);
+  if (hits.length > 1 && update) {
+    for (const [i, hit] of hits.entries()) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = name(hit.id.split('/')[1]) + ' · ' + name(hit.element) + ' · ' + name(hit.style);
+      b.onclick = () => choose(hits, i);
+      b.setAttribute('aria-pressed', String(!i));
+      matches.append(b);
+    }
+  }
+}
+for (const button of engineButtons)
+  button.onclick = () => {
+    engine = button.dataset.engine;
+    recipe();
+    address();
+  };
+for (const [source, button] of [
+  ['call', 'take-code'],
+  ['instructions', 'take-task'],
+  ['install', 'take-install'],
+]) {
+  by(button).onclick = async () => {
+    const content = by(source).textContent;
+    clearNotice();
+    const token = revision;
+    const note = source === 'install' ? by('installed') : by('copy-state');
+    try {
+      await navigator.clipboard.writeText(content);
+      if (token !== revision) return;
+      note.textContent =
+        source === 'instructions' ? 'Task copied' : source === 'call' ? 'Code copied' : 'Command copied';
+      setTimeout(() => {
+        if (note === by('installed') || token === revision) note.textContent = '';
+      }, 2200);
+    } catch {
+      if (token !== revision) return;
+      if (source === 'install') {
+        const range = document.createRange();
+        range.selectNodeContents(by('install'));
+        const s = getSelection();
+        s.removeAllRanges();
+        s.addRange(range);
+        note.textContent = 'Command selected. Copy it with your keyboard.';
+        return;
+      }
+      const box = by('manual-copy');
+      box.value = content;
+      box.hidden = false;
+      box.focus();
+      box.select();
+      note.textContent = 'Text selected. Copy it with your keyboard.';
+    }
+  };
+}
+async function start() {
+  const r = await fetch('home/effects.json');
+  if (!r.ok) throw Error('Missing catalog');
+  const json = await r.json();
+  variants = new Map(json.variants.map((row) => [row.id + '/' + row.style, row]));
+  data = {
+    ...json,
+    wordTerms: new Map(json.wordTerms),
+    cjkTerms: new Map(json.cjkTerms),
+    roleAttach: new Map(json.roleAttach),
+  };
+  form.querySelector('button').disabled = false;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    resolve(phrase.value);
+  });
+  for (const b of samples) {
+    b.disabled = false;
+    b.onclick = () => {
+      phrase.value = b.dataset.phrase;
+      resolve(phrase.value);
+    };
+  }
+  const ref = exactReference(initial.get('fx') || '');
+  const entry = ref && variants.get(ref.id + '/' + initial.get('style'));
+  if (entry && entry.elements.includes(ref.element)) {
+    phrase.value = ref.id + ':' + ref.element;
+    apply(entry, ref.element, false);
+  } else resolve(samples[0].dataset.phrase, false);
+}
+start().catch(() => {
+  by('result-message').textContent = 'Search is unavailable. Open the full catalog below.';
+  by('result-message').hidden = false;
+});

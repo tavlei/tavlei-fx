@@ -1,8 +1,18 @@
-# Hosted arena
+# Search and preview 3D game effects
 
-Run `npm ci` at the repository root with Node.js 22.23 or later. Generate the hosted opener and its playable arena with `node scripts/arena-pages.mjs`, then run `node scripts/check-home.mjs`. The check opens a local build under a URL prefix and verifies motion preferences, playback, keyboard controls, share links and recipe copying.
+Run `npm ci` at the repository root with Node.js 22.23 or later. Build and verify the hosted search, player, catalog and arena.
 
-Publish `out/arena-pages/` alongside the catalog, draft gallery and React demo. Those are independent builds under `catalog/`, `preview/` and `fiber/`. Use `PREVIEWS=/path/to/preview node scripts/check-home.mjs` to test the gallery thumbnails against a real build. The default test substitutes the local mark for those six external images. For layout screenshots set `VISUAL=1`.
+```sh
+npm run catalog:pages
+node scripts/build-embed.mjs
+node scripts/arena-pages.mjs
+node scripts/check-home.mjs
+node scripts/check-embed.mjs
+```
+
+The check opens a local build under a URL prefix and verifies motion preferences, playback, keyboard controls, share links and recipe copying.
+
+Serve `out/arena-pages/` as the root with `out/embed/` at `/embed/` and `out/catalog/` at `/catalog/`. Copy `out/catalog/llms.txt` to the root for agent discovery. Keep the separately published draft gallery and React demo in place. Use `PREVIEWS=/path/to/preview node scripts/check-home.mjs` to test the gallery thumbnails against a real build. The default test substitutes the local mark for those six external images. For layout screenshots set `VISUAL=1`.
 
 ## Media
 
@@ -14,4 +24,4 @@ node scripts/record-home.mjs
 node scripts/record-home-cover.mjs
 ```
 
-Set `FFMPEG` to an executable path if needed. Pass one or more scene keys to the recorder to limit the capture, for example `node scripts/record-home.mjs wings void`. Rebuild the sharing card when the default poster or catalog size changes. Keep the assets in `docs/media/home/`. The offline ZIP and iframe builds do not load them.
+Set `FFMPEG` to an executable path if needed. Pass one or more scene keys to the recorder to limit the capture, for example `node scripts/record-home.mjs wings void`. The sharing card renders a frame from the authored black hole with the WebGL test rig. Rebuild it when the effect or catalog size changes. Keep the assets in `docs/media/home/`. The offline ZIP and iframe builds do not load them.
