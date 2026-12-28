@@ -14,7 +14,9 @@ const engineButtons = [...document.querySelectorAll('[data-engine]')];
 const samples = [...document.querySelectorAll('[data-phrase]')];
 const portable = document.documentElement.hasAttribute('data-portable');
 const publicRoot = portable ? 'https://tavlei.github.io/tavlei-fx/' : new URL('./', location.href).href;
-const initial = new URLSearchParams(portable ? '' : location.search);
+// A bundled lesson can link directly to an effect. Resolve only authored
+// ID, element and style pairs. Share URLs are always rebuilt from that row.
+const initial = new URLSearchParams(location.search);
 let engine = initial.get('engine') === 'unity' ? 'unity' : 'three';
 let active,
   data,

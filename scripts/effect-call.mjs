@@ -1,12 +1,21 @@
 // All outputs use a resolved catalog row. Neither free text nor a URL
 // parameter is copied into executable code or into the agent instructions.
 const isStatus = (row) => row.lifecycle === 'compound' && row.id.startsWith('status/');
+// A position is a snapshot. A loop authored only for a unit or caster
+// needs the live attachment on that actor. Mixed point/unit effects can
+// still use the example placement from the preview rig.
+const attached = (row) =>
+  row.lifecycle !== 'one_shot' && !isStatus(row) &&
+  row.attach?.length === 1 && ['unit', 'caster'].includes(row.attach[0]);
+
 export function callFor(row, element) {
   const ref = "'" + row.id + ':' + element + "'",
     style = "style: '" + row.style + "'";
   if (isStatus(row)) return 'const handle = fx.status(target, ' + ref + ', { seconds: 3, ' + style + ' })';
-  if (row.lifecycle !== 'one_shot')
-    return 'const handle = fx.loop(' + ref + ', ' + JSON.stringify(row.from) + ', { ' + style + ' })';
+  if (row.lifecycle !== 'one_shot') {
+    const anchor = attached(row) ? 'target' : JSON.stringify(row.from);
+    return 'const handle = fx.loop(' + ref + ', ' + anchor + ', { ' + style + ' })';
+  }
   const pos = row.single
     ? 'at: ' + JSON.stringify(row.from)
     : 'from: ' + JSON.stringify(row.from) + ', to: ' + JSON.stringify(row.to);
@@ -51,9 +60,14 @@ export function agentTask(row, element, engine) {
     'Read https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx for installation and API details.',
     'Connect the effect to the existing gameplay event. Leave damage and collision logic unchanged.',
     setup,
-    'Adapt the anchors to the game:',
+    attached(row)
+      ? unity
+        ? 'Run the component on the child Transform at the attachment point. Keep one loop per actor.'
+        : 'Use the child Object3D at the attachment point as target. Keep one loop per actor.'
+      : 'Adapt the anchors to the game.',
     snippet.source,
   ];
+  if (row.id === 'aura/wings') lines.push('Place the attachment on the player’s back. Test takeoff, landing and cancellation.');
   if (isStatus(row)) lines.push('Use the affected unit. Match its actual status duration.');
   if (snippet.cleanup) lines.push('When the effect ends, clean up with ' + snippet.cleanup);
   lines.push('Test the event twice. Check for missing assets and lingering effects.');
@@ -67,5 +81,6 @@ export function exampleText(row, element, engine) {
     engine === 'unity'
       ? unityExample(row, element)
       : { source: callFor(row, element), cleanup: endCall(row) };
-  return cleanup ? source + '\n// On teardown, call ' + cleanup : source;
+  const hint = engine === 'three' && attached(row) ? '// target is a child Object3D on the actor.\n' : '';
+  return cleanup ? hint + source + '\n// On teardown, call ' + cleanup : source;
 }

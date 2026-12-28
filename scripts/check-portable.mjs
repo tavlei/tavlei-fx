@@ -34,7 +34,7 @@ try {
     );
     total += value.length;
     assert.ok(value.length <= 200e6);
-    if (!key.endsWith('.png'))
+    if (!/\.(png|jpg)$/.test(key))
       assert.doesNotMatch(
         text(key),
         /\/Users\/\w+\/|\/private\/var\/|file:\/\/\/|localhost:\d+|gh[pousr]_[0-9A-Za-z]{32}/i,
@@ -43,6 +43,16 @@ try {
     writeFileSync(join(dir, key), value);
   }
   assert.ok(Object.keys(content).length <= 1000 && total <= 500e6);
+  const base = new URL('https://example.invalid/release/');
+  for (const key of Object.keys(content).filter(name => name.endsWith('.html'))) {
+    for (const [, raw] of text(key).matchAll(/(?:src|href)="([^"]+)"/g)) {
+      const href = new URL(raw, new URL(key, base));
+      if (href.origin === base.origin) {
+        const file = href.pathname.slice(base.pathname.length);
+        assert.ok(href.pathname.startsWith(base.pathname) && Object.hasOwn(content, file), key + ' → ' + raw);
+      }
+    }
+  }
   const search = data('home/catalog.js', 'globalThis.TavleiCatalog'),
     files = data('embed/files.js', 'globalThis.TavleiFiles');
   const ids = [...new Set(search.variants.map((v) => v.id))].sort();
@@ -122,6 +132,10 @@ try {
     await offline.inputValue('#manual-copy'),
     'https://tavlei.github.io/tavlei-fx/?fx=projectile%2Forb%3Aice&style=toon&engine=unity',
   );
+  await offline.selectOption('#library', 'aura/wings');
+  await offline.click('[data-engine=three]');
+  assert.match(await offline.textContent('#call'), /fx\.loop\('aura\/wings:\w+', target,/);
+  await offline.click('[data-engine=unity]');
   await offline.selectOption('#library', 'status/burn');
   await frame.locator('#play').click();
   await frame.locator('canvas').waitFor();
@@ -137,6 +151,24 @@ try {
   await frame.locator('#play').click();
   await frame.locator('canvas').waitFor();
   assert.ok((await frame.locator('canvas').screenshot()).length > 1800);
+  // Follow links from the catalog into both lessons and back to an exact
+  // selection. Directories do not resolve to index.html over file URLs.
+  await offline.click('a[href="guides/moving-wings/index.html"]');
+  await offline.locator('#height:enabled').waitFor();
+  await offline.click('[data-look=flame]');
+  await offline.locator('#height:enabled').waitFor();
+  await offline.click('#land');
+  assert.equal(await offline.inputValue('#height'), '0');
+  await offline.click('#land');
+  assert.equal(await offline.inputValue('#height'), '1.35');
+  await offline.click('a[href="../projectile-impact/index.html"]');
+  await offline.locator('#play:enabled').waitFor();
+  await offline.click('[data-shot=homing]');
+  await offline.click('[data-engine=unity]');
+  await offline.click('#flight');
+  await offline.locator('#take-task:enabled').waitFor();
+  assert.equal(await offline.textContent('#selected-id'), 'projectile/missile:fire');
+  assert.match(await offline.textContent('#call'), /Fx\.Play/);
   await offline.close();
   const portal = 'https://example.invalid/portal/',
     root = 'https://games.invalid/release/52/project/';
@@ -152,10 +184,8 @@ try {
           root +
           'index.html"></iframe>',
       });
-    if (url.startsWith(root) && content[url.slice(root.length)])
+    if (url.startsWith(root) && content[url.slice(root.length).split('?')[0]])
       return r.fulfill({ path: resolve(dir, url.slice(root.length).split('?')[0]) });
-    if (url.startsWith(root + 'embed/index.html?'))
-      return r.fulfill({ path: resolve(dir, 'embed/index.html') });
     errors.push('Unexpected asset ' + url.split('?')[0]);
     return r.abort();
   });
@@ -172,6 +202,14 @@ try {
   await box.locator('#take-task').click();
   await box.locator('#manual-copy').waitFor();
   assert.match(await box.locator('#manual-copy').inputValue(), /nova\/ring:ice/);
+  await box.locator('a[href="guides/projectile-impact/index.html"]').click();
+  await box.locator('#play:enabled').waitFor();
+  await box.locator('a[href="../moving-wings/index.html"]').click();
+  await box.locator('#height:enabled').waitFor();
+  await box.locator('[data-look=flame]').click();
+  await box.locator('#height:enabled').waitFor();
+  await box.locator('.brand').click();
+  await box.locator('#take-task:enabled').waitFor();
   assert.deepEqual(errors, []);
   console.log(
     'File and portal playback, keyboard, seven widths, particles, reduced motion and copy fallback passed',

@@ -182,6 +182,9 @@ try {
   await page.press('#phrase', 'Enter');
   await page.selectOption('#variant', 'realistic:fire');
   assert.equal(await page.textContent('#style-name'), 'Realistic');
+  await page.click('[data-engine=three]');
+  assert.match(await page.textContent('#call'), /fx\.loop\('aura\/wings:fire', target,/);
+  assert.match(await page.textContent('#instructions'), /child Object3D/);
   await page.locator('#viewport iframe').evaluate((node) => (node.dataset.unchanged = 'yes'));
   await page.click('[data-engine=unity]');
   assert.equal(await page.getAttribute('#viewport iframe', 'data-unchanged'), 'yes');

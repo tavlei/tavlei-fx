@@ -89,6 +89,13 @@ try {
   };
   assert.deepEqual(await request('find_effect', { phrase: 'fireball', limit: 1 }), best);
   assert.deepEqual(await request('show_effect', { id: 'projectile/orb:ice' }), show);
+  const wings = await request('show_effect', { id: 'aura/wings:fire' });
+  assert.deepEqual(wings, run('show', 'aura/wings:fire'));
+  assert.ok(wings.examples.some(e => e.style === 'realistic'));
+  for (const e of wings.examples) {
+    assert.ok(e.source.includes("fx.loop('aura/wings:fire', target,"));
+    assert.equal(e.cleanup, 'handle.stop()');
+  }
   assert.deepEqual(await request('list_effects', { role: 'nova' }), run('list', '--role', 'nova'));
   const { combos } = await request('list_combos');
   assert.equal(combos.length, 8);

@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:
 import { join, resolve } from 'node:path';
 import { loadCore, showEffect } from '../tools/cli/src/core.ts';
 import { shots, snippet } from '../examples/impact/story.mjs';
+import { looks, snippet as wings } from '../examples/flight/flight.mjs';
 import { spells, spellExample } from '../examples/fiber/spells.mjs';
 
 const managed = process.argv[2] || process.env.UNITY_MANAGED;
@@ -38,6 +39,10 @@ for (const [i] of spells.entries()) {
 }
 for (const [i, shot] of shots.entries()) {
   methods.push('void Impact' + i + '(Transform muzzle, Transform target) { ' + snippet(shot, 'unity') + ' }');
+}
+for (const [i, look] of looks.entries()) {
+  const source = wings(look, 'unity').replace(/^using [^;]+;\s*/gm, '');
+  methods.push(source.replace('class FlightWings', 'class FlightWings' + i));
 }
 mkdirSync('out', { recursive: true });
 const tmp = mkdtempSync(resolve('out', 'unity-api-'));

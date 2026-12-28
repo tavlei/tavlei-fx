@@ -29,6 +29,15 @@ describe('tavlei-fx CLI', () => {
     expect(r.code).toBe(0);
     expect(JSON.parse(r.out).hits.length).toBeGreaterThan(0);
   });
+  it('binds a unit loop to the moving target and keeps a ground loop fixed', () => {
+    const wings = run('find', 'aura/wings:fire', '--style', 'toon', '--code', 'three');
+    expect(wings.code).toBe(0);
+    expect(wings.out).toContain("fx.loop('aura/wings:fire', target, { style: 'toon' })");
+    expect(wings.out).toContain('handle.stop()');
+    const hole = run('find', 'vortex/black_hole:void', '--code', 'three');
+    expect(hole.code).toBe(0);
+    expect(hole.out).toContain("fx.loop('vortex/black_hole:void', [");
+  });
   it('prints just the selected engine call and its instructions', () => {
     const cs = run('find', 'огненные крылья', '--code', 'unity', '--style', 'realistic');
     expect(cs.code).toBe(0);

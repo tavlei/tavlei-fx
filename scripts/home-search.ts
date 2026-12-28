@@ -16,6 +16,7 @@ export function buildSearchData() {
         id,
         style,
         lifecycle: fx.taxonomy.lifecycle,
+        attach: fx.taxonomy.attach,
         elements: Object.keys(fx.elements),
         single: isSingleAnchor(fx),
         ...placementFor(fx, rig),

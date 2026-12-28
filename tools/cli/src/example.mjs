@@ -11,7 +11,7 @@ export function makeExample(fx, element) {
   if (!fx.taxonomy?.lifecycle || !Array.isArray(fx.emitters) || !Object.hasOwn(fx.elements, element)) return;
   if (!/^[a-z0-9_]+\/[a-z0-9_]+$/.test(id) || ![style, element].every((v) => /^[a-z0-9_]+$/.test(v))) return;
   const lifecycle = fx.taxonomy.lifecycle;
-  const row = { id, style, lifecycle, single: isSingleAnchor(fx), ...placementFor(fx, rig) };
+  const row = { id, style, lifecycle, attach: fx.taxonomy.attach, single: isSingleAnchor(fx), ...placementFor(fx, rig) };
   const cleanup = endCall(row);
   const url = new URL('https://tavlei.github.io/tavlei-fx/catalog/en/effects/' + id + '/');
   url.searchParams.set('style', style);
