@@ -177,7 +177,7 @@ try {
   });
   if (existsSync(resolve(dist, 'preview/index.json'))) {
     const entries = JSON.parse(readFileSync(resolve(dist, 'preview/index.json'), 'utf8'));
-    for (const slug of ['status/overheat/realistic', 'summon/familiar/realistic']) {
+    for (const slug of ['status/overheat/realistic', 'summon/familiar/realistic', 'projectile/tide_ray/toon']) {
       const row = entries.find((r) => r.slug === slug);
       if (!row) continue;
       const palette = row.elements.at(-1);
