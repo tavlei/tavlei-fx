@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { isSingleAnchor, placementFor } from '../tools/render/src/view';
 import { loadCore } from '../tools/cli/src/core';
+import { publicIndex } from '../spec/src/search/browser';
 import type { Fxir } from '../spec/src/fxir';
 export function buildSearchData() {
   const { index, files } = loadCore();
@@ -23,24 +24,5 @@ export function buildSearchData() {
       });
     }
   }
-  const { wordTerms, cjkTerms, maxWords, maxCjk, roleAttach, vocabulary } = index;
-  const cells = index.cells.map(({ id, style, element, intensity, key, rank, demand }) => ({
-    id,
-    style,
-    element,
-    intensity,
-    key,
-    rank,
-    demand,
-  }));
-  return {
-    variants,
-    cells,
-    wordTerms: [...wordTerms],
-    cjkTerms: [...cjkTerms],
-    roleAttach: [...roleAttach],
-    maxWords,
-    maxCjk,
-    vocabulary,
-  };
+  return { variants, ...publicIndex(index) };
 }

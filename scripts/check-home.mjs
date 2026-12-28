@@ -151,6 +151,10 @@ try {
   assert.equal(await reopened.inputValue('#variant'), 'toon:ice');
   await reopened.close();
   for (const [q, id] of [
+    ['Сделай взрыв бочки', 'explosion/barrel:fire'],
+    ['Collect a gold coin', 'pickup/coin:neutral'],
+    ['烟囱里飘出白烟', 'environment_loop/chimney_smoke:neutral'],
+    ['浅瀬を走る', 'movement/wading:water'],
     ['вспышка выстрела', 'muzzle/gun:physical'],
     ['шар огня', 'projectile/orb:fire'],
     ['水花飞溅', 'splash/splash:water'],

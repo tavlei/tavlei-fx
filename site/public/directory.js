@@ -1,3 +1,5 @@
+import { readIndexData } from '../../spec/src/search/browser.ts';
+import { exactReference, searchEffects } from '../../spec/src/search/phrases.ts';
 import { stillName } from '../../scripts/still-name.mjs';
 import { byId as el, address } from './navigation.js';
 
@@ -7,8 +9,10 @@ const normalize = (s) =>
     .normalize('NFKC')
     .replace(/[_/:.-]/g, ' ')
     .trim();
+const index = readIndexData(__SEARCH_DATA__);
 const cards = Array.from(document.querySelectorAll('#library .card')).map((a) => ({
   a,
+  id: a.dataset.role + '/' + new URL(a.href).pathname.split('/').at(-2),
   words: normalize(a.dataset.key),
   pairs: JSON.parse(a.dataset.palettes),
   url: a.href,
@@ -21,25 +25,60 @@ if (fixed) {
   el(fixed).value = value;
   el(fixed).disabled = true;
 }
+// Keep substring search for incomplete names. For a natural-language
+// request, promote the same first choice as the CLI and link to its actual
+// style and palette. Never interpret a missing exact ID as a broad search.
+function rankedMatches(phrase, filters) {
+  const matches = new Map();
+  if (!phrase) return matches;
+  const ranked = searchEffects(index, phrase, { ...filters, limit: index.cells.length });
+  const required = ranked[0]?.matched.filter((k) => /^(variant|role|element):/.test(k));
+  if (!required?.length) return matches;
+  if (required.every((k) => k.startsWith('element:')) && /\s/u.test(phrase)) return matches;
+  for (const hit of ranked) {
+    if (!matches.has(hit.id) && required.every((key) => hit.matched.includes(key))) matches.set(hit.id, hit);
+  }
+  return matches;
+}
+let promoted;
+function moveFirst(next) {
+  if (next === promoted) return;
+  const list = el('library');
+  if (promoted) list.insertBefore(promoted.a, cards[cards.indexOf(promoted) + 1]?.a ?? null);
+  if (next) list.prepend(next.a);
+  promoted = next;
+}
+
 function filter() {
-  const query = normalize(el('search').value).split(/\s+/);
+  const phrase = el('search').value.trim();
+  const query = normalize(phrase).split(/\s+/);
+  const exact = exactReference(phrase);
   const role = el('role').value,
     element = el('element').value,
     style = el('style').value;
+  const ranked = rankedMatches(phrase, { role, element, style });
+  const first = ranked.keys().next().value;
   let count = 0;
-  for (const { a, words, pairs, url } of cards) {
-    const valid = pairs.find(([s, e]) => (!style || s === style) && (!element || e.includes(element)));
-    a.hidden = !!((role && a.dataset.role !== role) || !valid || !query.every((token) => words.includes(token)));
+  for (const { a, id, words, pairs, url } of cards) {
+    const hit = ranked.get(id);
+    const selectedStyle = style || hit?.style;
+    const selectedElement = element || hit?.element;
+    const valid = pairs.find(
+      ([s, e]) =>
+        (!selectedStyle || s === selectedStyle) && (!selectedElement || e.includes(selectedElement)),
+    );
+    const literal = !exact && query.every((token) => words.includes(token));
+    a.hidden = !!((role && a.dataset.role !== role) || !valid || (!hit && !literal));
     if (a.hidden) continue;
     count++;
     const ref = new URL(url);
-    if (style || element) ref.searchParams.set('style', valid[0]);
-    if (element) ref.searchParams.set('element', element);
+    if (selectedStyle || selectedElement) ref.searchParams.set('style', valid[0]);
+    if (selectedElement) ref.searchParams.set('element', selectedElement);
     if (a.href !== ref.href) a.href = ref;
     const image = a.querySelector('img');
     const [variantStyle, , crop, defaultElement, crops] = valid;
     const slug = [a.dataset.role, ref.pathname.split('/').at(-2), variantStyle].join('/');
-    const key = element || defaultElement;
+    const key = selectedElement || defaultElement;
     const src = 'thumbs/' + (crops ? stillName(slug, defaultElement, key) : slug) + '.png';
     const [zoom, x, y] = crops?.[key] ?? crop;
     if (!image.getAttribute('src').endsWith(src)) {
@@ -47,6 +86,7 @@ function filter() {
       image.style.transform = 'scale(' + zoom + ') translate(' + x + '%,' + y + '%)';
     }
   }
+  moveFirst(cards.find((card) => card.id === first && !card.a.hidden));
   el('empty').hidden = count > 0;
   el('matches').textContent = count + ' ' + suffix;
   el('reset').hidden = !ids.some((id) => id !== fixed && el(id).value);

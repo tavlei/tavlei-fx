@@ -1,6 +1,7 @@
 // All lookup and code generation happens in the browser. Query text is
 // never used to construct paths, prompts, or URLs sent to another service.
 import { searchEffects, exactReference, suggest } from '../../spec/src/search/phrases.ts';
+import { readIndexData } from '../../spec/src/search/browser.ts';
 import { agentTask, exampleText } from '../../scripts/effect-call.mjs';
 const by = (id) => document.getElementById(id);
 const form = by('find');
@@ -215,12 +216,7 @@ async function readIndex() {
 async function start() {
   const json = await readIndex();
   variants = new Map(json.variants.map((row) => [row.id + '/' + row.style, row]));
-  data = {
-    ...json,
-    wordTerms: new Map(json.wordTerms),
-    cjkTerms: new Map(json.cjkTerms),
-    roleAttach: new Map(json.roleAttach),
-  };
+  data = readIndexData(json);
   const searchButton = form.querySelector('button');
   searchButton.disabled = false;
   if (portable) {

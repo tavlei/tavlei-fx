@@ -1,4 +1,5 @@
 import type { Taxonomy } from '../taxonomy';
+import { matchContexts, readContexts, type Context } from './context';
 import { segment, termKey } from './text';
 import { suggestIds } from '../suggest';
 
@@ -31,6 +32,7 @@ type Entry = { axis: Axis; value: string; w: number; auto?: boolean };
 
 export type SearchIndex = {
   cells: CatalogCell[];
+  contexts: Context[];
   wordTerms: Map<string, Entry[]>;
   cjkTerms: Map<string, Entry[]>;
   maxWords: number;
@@ -46,6 +48,7 @@ const VERIFIED = 1;
 const UNVERIFIED = 0.6;
 const NAME_WEIGHT = 0.8;
 const DEMAND_TIEBREAK = 0.02;
+const EXTRA_WORD = 0.15;
 const AXES_WITH_TERMS: Axis[] = ['role', 'element', 'attach', 'intensity', 'style'];
 
 function strings(v: unknown): string[] {
@@ -90,6 +93,7 @@ export function buildSearchIndex(tax: Taxonomy, catalog: CatalogCell[]): SearchI
     else maxWords = Math.max(maxWords, k.key.split(' ').length);
   };
 
+  const contexts: Context[] = [];
   const roleAttach = new Map<string, string[]>();
   for (const axis of AXES_WITH_TERMS) {
     for (const [id, raw] of tax.axes[axis]?.values ?? []) {
@@ -102,6 +106,7 @@ export function buildSearchIndex(tax: Taxonomy, catalog: CatalogCell[]): SearchI
   for (const raw of tax.aliases ?? []) {
     const a = raw as Record<string, unknown> & { terms?: unknown };
     const w = a.unverified === true ? UNVERIFIED : VERIFIED;
+    contexts.push(...readContexts(a, w));
     const targets = (['role', 'variant', 'element', 'attach', 'intensity', 'style'] as Axis[]).filter(
       (ax) => typeof a[ax] === 'string',
     );
@@ -127,6 +132,7 @@ export function buildSearchIndex(tax: Taxonomy, catalog: CatalogCell[]): SearchI
 
   return {
     cells: catalog,
+    contexts,
     wordTerms,
     cjkTerms,
     maxWords,
@@ -224,10 +230,22 @@ export function searchEffects(index: SearchIndex, phrase: string, opts: SearchOp
     if (exact.element) best.set('element:' + exact.element, VERIFIED);
   }
   for (const { entries, len } of exact ? [] : matchTerms(index, phrase)) {
-    const boost = 1 + 0.15 * (Math.max(1, len) - 1);
+    const boost = 1 + EXTRA_WORD * (Math.max(1, len) - 1);
     for (const e of entries) {
       const k = `${e.axis}:${e.value}`;
       best.set(k, Math.max(best.get(k) ?? 0, e.w * boost));
+    }
+  }
+  if (!exact) {
+    for (const { variant, element, weight } of matchContexts(index.contexts ?? [], phrase)) {
+      // Two independent clues identify the variant. Its role and optional
+      // palette count once. Repeating a clue cannot increase the score.
+      const w = weight * (1 + EXTRA_WORD);
+      const role = variant.split('/')[0]!;
+      const include = (key: string, value: number) => best.set(key, Math.max(best.get(key) ?? 0, value));
+      include('variant:' + variant, 2 * w);
+      include('role:' + role, w);
+      if (element) include('element:' + element, w);
     }
   }
   if (best.size === 0) return [];
