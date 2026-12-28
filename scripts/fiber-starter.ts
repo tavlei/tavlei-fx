@@ -30,6 +30,8 @@ const write = (name: string, text: string) => writeFileSync(join(output, name), 
 for (const name of [
   'index.html',
   'spells.mjs',
+  'daily.mjs',
+  'Daily.jsx',
   'languages.mjs',
   'puzzles.mjs',
   'Seals.jsx',
@@ -41,13 +43,15 @@ for (const name of [
 ]) {
   copyFileSync(join('examples/fiber', name), join(output, name));
 }
+mkdirSync(join(output, 'daily'));
+copyFileSync('examples/fiber/daily/index.html', join(output, 'daily/index.html'));
 copyFileSync('LICENSE', join(output, 'LICENSE'));
 packStarter(join(output, 'tavlei-fx.tgz'), files, npm);
 write('effects.json', JSON.stringify(definitions));
 write('fx-textures.mjs', viteTextures(files));
 write(
   'vite.config.js',
-  "import textures from './fx-textures.mjs'\nexport default { base: './', appType: 'mpa', plugins: [textures], build: { license: { fileName: 'licenses.md' } } }\n",
+  "import textures from './fx-textures.mjs'\nexport default { base: './', appType: 'mpa', plugins: [textures], build: { rolldownOptions: { input: ['index.html', 'daily/index.html'] }, license: { fileName: 'licenses.md' } } }\n",
 );
 write(
   'package.json',

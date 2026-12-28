@@ -1,6 +1,8 @@
 import React, { useRef } from 'react';
 import { seals, cleared, readRow, shortestPlan, undoCast } from './puzzles.mjs';
 import { spells } from './spells.mjs';
+import { dailyLink, utcDay } from './daily.mjs';
+import { DayName } from './Daily.jsx';
 import { labels, message } from './languages.mjs';
 
 export function SpellLine({ template, spell, name }) {
@@ -44,18 +46,25 @@ export function recordSeal(scores, round) {
   return next;
 }
 
-export function SealScore({ round, scores, change, select, guide, showHint, language }) {
+export function SealScore({ round, dailyBest, scores, change, select, guide, showHint, language }) {
   const t = labels[language];
   const picker = useRef(null);
   const over = cleared(round);
   const busy = round.casting !== null;
-  const { level, history, par } = round;
+  const { level, history, par, day } = round;
+  const best = day ? dailyBest : scores[level];
   const gold = scores.filter((n, i) => n === minimums[i]).length;
   return (
     <section className="score lock">
       <h1>
         <button aria-label={t.choose} disabled={busy} onClick={() => picker.current.showModal()}>
-          {message(t.seal, { n: level + 1 })} <span>{message(t.of, { n: seals.length })}</span>
+          {day ? (
+            <DayName day={day} language={language} />
+          ) : (
+            <>
+              {message(t.seal, { n: level + 1 })} <span>{message(t.of, { n: seals.length })}</span>
+            </>
+          )}
           <svg width="15" height="9" viewBox="0 0 15 9" aria-hidden="true">
             <path d="M1 1L7.5 7.5L14 1" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
@@ -68,9 +77,9 @@ export function SealScore({ round, scores, change, select, guide, showHint, lang
         <span>
           {t.perfect} <b>{par}</b>
         </span>
-        {scores[level] !== null && (
+        {best !== null && (
           <span>
-            {t.best} <b>{scores[level]}</b>
+            {t.best} <b>{best}</b>
           </span>
         )}
       </div>
@@ -85,7 +94,7 @@ export function SealScore({ round, scores, change, select, guide, showHint, lang
             {t.hint}
           </button>
         )}
-        <button disabled={busy || !history.length} onClick={() => select(level)}>
+        <button disabled={busy || !history.length} onClick={() => select(day ?? level)}>
           {t.restart}
         </button>
       </div>
@@ -97,6 +106,17 @@ export function SealScore({ round, scores, change, select, guide, showHint, lang
           </button>
         </div>
         <p>{t.rules}</p>
+        <button
+          type="button"
+          className="daily-pick"
+          onClick={() => {
+            picker.current.close();
+            if (day !== utcDay()) select(utcDay());
+          }}
+        >
+          {t.today} · {utcDay()}
+        </button>
+        <p className="daily-rule">{t.newPuzzle}</p>
         <div className="levels">
           {scores.map((best, i) => (
             <button
@@ -124,7 +144,11 @@ export function SealScore({ round, scores, change, select, guide, showHint, lang
         </div>
         <p>{message(t.won, { done: scores.filter(Boolean).length, gold })}</p>
         <div className="line">
-          <a href={'?seal=' + (level + 1) + '&lang=' + language} target="_blank" rel="noopener noreferrer">
+          <a
+            href={day ? dailyLink(day, language) : '?seal=' + (level + 1) + '&lang=' + language}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {t.share} ↗
           </a>
           <button
@@ -150,7 +174,9 @@ export function SealStatus({ round, hint, scores, language }) {
     return (
       <>
         {spent === par ? <strong>{t.perfectWin}</strong> : t.win}{' '}
-        {message(t.finish, { n: spent, count: scores.filter(Boolean).length, total: seals.length })}
+        {round.day
+          ? message(t.dailyFinish, { n: spent, par })
+          : message(t.finish, { n: spent, count: scores.filter(Boolean).length, total: seals.length })}
       </>
     );
   const last = history.at(-1);

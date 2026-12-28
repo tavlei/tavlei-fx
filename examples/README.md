@@ -45,7 +45,7 @@ Choose an effect and element in the [catalog](https://tavlei.github.io/tavlei-fx
 
 In Rune Break, open **View spell code** before the round or **Use these spells** when you finish. Use the same projectile and impact as the game in Unity or three.js.
 
-[Play Rune Break](https://tavlei.github.io/tavlei-fx/fiber/) or [download its source](https://tavlei.github.io/tavlei-fx/fiber/Tavlei-FX-Rune-Break.zip). Cast a fireball, an ice blade or a lightning bolt to break nine runes. Try a [three-target volley](https://tavlei.github.io/tavlei-fx/fiber/?seal=5) in the puzzles. Cast Volt, then Frost. The [React example](fiber) shows how to play an impact from `onHit`, step the effects in `useFrame` and dispose the runtime on unmount. It bundles eight definitions and one texture. In the extracted folder run `npm install` and `npm run dev`.
+[Play Rune Break](https://tavlei.github.io/tavlei-fx/fiber/), [try the daily puzzle](https://tavlei.github.io/tavlei-fx/fiber/daily/) or [download its source](https://tavlei.github.io/tavlei-fx/fiber/Tavlei-FX-Rune-Break.zip). Cast a fireball, an ice blade or a lightning bolt to break nine runes. Try a [three-target volley](https://tavlei.github.io/tavlei-fx/fiber/?seal=5) in the puzzles. Cast Volt, then Frost. The [React example](fiber) shows how to play an impact from `onHit`, step the effects in `useFrame` and dispose the runtime on unmount. It bundles eight definitions and one texture. In the extracted folder run `npm install` and `npm run dev`.
 
 ## Run the arena
 

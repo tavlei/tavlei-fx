@@ -10,10 +10,99 @@ import {
   volley,
   readRow,
 } from './puzzles.mjs';
+import { calendarDay, dailyResult, startDaily, utcDay, personalBest } from './daily.mjs';
 import { test } from 'node:test';
 import { labels, languages, pickLanguage, message } from './languages.mjs';
 import assert from 'node:assert/strict';
 import { aim, land, nextWard, spells, startRound, targets, spellExample } from './spells.mjs';
+
+test('a UTC day selects a single shareable board, including leap days and old links', () => {
+  assert.equal(utcDay(new Date('2026-12-29T08:59:59+09:00')), '2026-12-28');
+  assert.equal(utcDay(new Date('2026-12-28T16:00:00-08:00')), '2026-12-29');
+  assert.equal(calendarDay('2028-02-29', '2028-03-01'), '2028-02-29');
+  for (const s of [
+    undefined,
+    null,
+    '',
+    '2027-02-29',
+    '2027-13-11',
+    '2027-01-02?',
+    '2028-06-07',
+    '../../index.html',
+    '2026-12-27',
+  ])
+    assert.equal(calendarDay(s, '2027-07-28'), '2027-07-28');
+  assert.deepEqual(startDaily('2026-12-28').rows, ['EVVFVE', 'VEFFVV', 'FFEVEV']);
+  assert.deepEqual(startDaily('2026-12-29').rows, ['EFFVVEV', 'FEVFEVV', 'VEFVFEV']);
+  assert.throws(() => dailyResult(startDaily('2027-04-05'), 'en'));
+});
+
+test('four years of daily boards offer a choice, a triple and the advertised minimum', () => {
+  const seen = new Set();
+  for (let i = 0; i < 1461; i++) {
+    const day = utcDay(new Date(Date.UTC(2026, 11, 28 + i)));
+    let round = startDaily(day);
+    assert.equal(new Set(round.rows).size, 3);
+    assert.ok(new Set(round.rows.map((row) => row[0])).size >= 2);
+    assert.ok(round.rows.every((row) => row.length >= 5 && row.length <= 7 && new Set(row).size === 3));
+    const key = round.rows.join('/');
+    assert.ok(!seen.has(key), day);
+    seen.add(key);
+    const path = shortestPlan(round.rows);
+    assert.equal(round.par, path.length);
+    let triple = false;
+    for (const step of path) {
+      triple ||= matchingRows(round.rows, step).length === 3;
+      round = landSeal(aimSeal(round, step));
+    }
+    assert.ok(cleared(round) && triple, day);
+    assert.equal(round.history.length, round.par);
+    assert.equal(undoCast(round).day, day);
+    const text = dailyResult(round, 'ja');
+    const [name, score, link] = text.split('\n');
+    assert.equal(name, 'Rune Break · ' + day);
+    assert.ok(score.includes(String(path.length)));
+    assert.equal(link, 'https://tavlei.github.io/tavlei-fx/fiber/daily/?daily=' + day + '&lang=ja');
+    assert.ok(!text.includes(key));
+  }
+});
+
+test('daily bests stay separate and bounded, even when storage is unavailable', () => {
+  const old = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const store = new Map([['tavlei.runes.seals.v1', '[3]']]);
+  const daily = 'tavlei.runes.daily.v1';
+  const round = startDaily('2027-02-22');
+  try {
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      value: { getItem: (k) => store.get(k), setItem: (k, v) => store.set(k, v) },
+    });
+    store.set(daily, 'bad json');
+    assert.equal(personalBest(round), null);
+    store.set(daily, JSON.stringify({ [round.day]: -1 }));
+    assert.equal(personalBest(round), null);
+    for (let i = 0; i < 40; i++) {
+      const state = startDaily(utcDay(new Date(Date.UTC(2026, 11, 28 + i))));
+      assert.equal(personalBest(state, state.par), state.par);
+    }
+    assert.equal(Object.keys(JSON.parse(store.get(daily))).length, 31);
+    assert.equal(personalBest(round, round.par + 2), round.par + 2);
+    assert.equal(personalBest(round, round.par), round.par);
+    assert.equal(personalBest(round, round.par + 1), round.par);
+    assert.equal(store.get('tavlei.runes.seals.v1'), '[3]');
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get() {
+        throw Error('denied');
+      },
+    });
+    assert.equal(personalBest(round), null);
+    assert.equal(personalBest(round, round.par), round.par);
+  } finally {
+    if (old) Object.defineProperty(globalThis, 'localStorage', old);
+    else delete globalThis.localStorage;
+  }
+});
 
 test('all game languages have the same placeholders and code', () => {
   assert.equal(pickLanguage('zh-CN'), 'zh');

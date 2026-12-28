@@ -2,13 +2,13 @@
 
 [Play](https://tavlei.github.io/tavlei-fx/fiber/?seal=1) · [Press page](https://tavlei.github.io/tavlei-fx/fiber/press/) · [Source](https://github.com/tavlei/tavlei-fx/tree/main/examples/fiber)
 
-Rune Break is a free browser puzzle with three spells and twelve seals. Each spell removes the front rune from every row that starts with its symbol. Save moves by lining up two or three rows. Try seal five, where a single lightning strike sets up a triple hit. In Sprint, match nine runes as quickly as you can.
+Rune Break is a free browser puzzle with three spells, twelve seals and [a daily puzzle](https://tavlei.github.io/tavlei-fx/fiber/daily/). Every player gets the same three rows at 00:00 UTC. Each spell removes the front rune from every row that starts with its symbol. Save moves by lining up two or three rows. Try seal five, where a single lightning strike sets up a triple hit. In Sprint, match nine runes as quickly as you can.
 
 The game doubles as an example for developers. Open View spell code to see how projectiles and impacts connect. Copy the three.js or Unity C# example or a task for a coding agent. The game uses React Three Fiber and eight effects from the open-source Tavlei FX library.
 
 ## 日本語
 
-[プレイ](https://tavlei.github.io/tavlei-fx/fiber/?seal=1&lang=ja) · [第5問](https://tavlei.github.io/tavlei-fx/fiber/?seal=5&lang=ja)
+[プレイ](https://tavlei.github.io/tavlei-fx/fiber/?seal=1&lang=ja) · [今日の問題](https://tavlei.github.io/tavlei-fx/fiber/daily/?lang=ja) · [第5問](https://tavlei.github.io/tavlei-fx/fiber/?seal=5&lang=ja)
 
 『Rune Break』は炎・氷・雷の魔法で12の封印を解く無料のブラウザゲームです。各段の先頭に同じルーンが並べば、一度の魔法でまとめて消せます。第5問では、先に雷で一つ消すと、次の氷で三つ消せます。最少手数を目指すパズルのほかに、9個のルーンを消す速さを競うタイム戦もあります。
 

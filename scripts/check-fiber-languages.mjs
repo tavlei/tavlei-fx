@@ -4,6 +4,9 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { labels, languages, message } from '../examples/fiber/languages.mjs';
 
+import { startDaily } from '../examples/fiber/daily.mjs';
+import { shortestPlan } from '../examples/fiber/puzzles.mjs';
+
 const engine = process.argv.includes('--webkit') ? webkit : chromium;
 const browser = await engine.launch(
   engine === webkit ? {} : { args: ['--mute-audio', '--enable-unsafe-swiftshader'] },
@@ -71,10 +74,12 @@ try {
     const url = route.request().url(),
       file = url.slice(base.length).split('?')[0] || 'index.html';
     if (!url.startsWith(base) || !/^[\w./-]+$/.test(file) || file.includes('..')) return route.abort();
-    return route.fulfill({ path: join(root, file) });
+    return route.fulfill({ path: join(root, file.endsWith('/') ? file + 'index.html' : file) });
   });
   await p.addInitScript(() => {
+    if (new URL(location.href).searchParams.has('blocked')) return;
     Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
       value: {
         writeText: async (s) => {
           window.lastCopy = s;
@@ -140,13 +145,82 @@ try {
     await change(code);
     await bounds(p, 'sprint', code);
   }
+  await p.setViewportSize({ width: 390, height: 844 });
+  const day = '2026-12-28';
+  await p.clock.setFixedTime(new Date(day + 'T23:59:00Z'));
+  const earlier = await p.evaluate(() => localStorage.getItem('tavlei.runes.seals.v1'));
+  await p.locator('.day-open').click();
+  await motion.waitFor();
+  assert.equal(new URL(p.url()).searchParams.get('daily'), day);
+  assert.equal(await p.locator('time').getAttribute('datetime'), day);
+  assert.equal(await p.locator('.stats b').nth(1).textContent(), '10');
+  const playDay = async () => {
+    const plan = shortestPlan(startDaily(day).rows);
+    for (const [i, index] of plan.entries()) {
+      await p.locator('.spells button').nth(index).click();
+      await p.waitForFunction((n) => document.querySelector('.stats b').textContent === String(n), i + 1);
+      if (i === 0) await p.clock.setFixedTime(new Date('2026-12-29T00:01:00Z'));
+      assert.equal(await p.locator('time').getAttribute('datetime'), day);
+    }
+  };
+  for (const code of Object.keys(languages)) {
+    await change(code);
+    await bounds(p, 'daily', code);
+  }
+  await playDay();
+  assert.equal(await p.evaluate(() => localStorage.getItem('tavlei.runes.seals.v1')), earlier);
+  for (const code of Object.keys(languages)) {
+    const t = labels[code];
+    await change(code);
+    await bounds(p, 'daily result', code);
+    await p.getByRole('button', { name: t.dailyShare, exact: true }).click();
+    const share = p.locator('dialog[open]');
+    const text = await share.locator('textarea').inputValue();
+    await share.getByRole('button', { name: t.dailyCopy, exact: true }).click();
+    assert.equal(await p.evaluate(() => window.lastCopy), text);
+    const link = new URL(text.split('\n').at(-1));
+    assert.equal(link.pathname, '/tavlei-fx/fiber/daily/');
+    assert.equal(link.searchParams.get('daily'), day);
+    assert.equal(link.searchParams.get('lang'), code);
+    await share.locator('.close').click();
+  }
+  await p.goto(base + 'daily/?lang=ru');
+  await motion.waitFor();
+  assert.equal(await p.locator('time').getAttribute('datetime'), '2026-12-29');
+  assert.equal(await p.locator('.stats b').count(), 2);
+  await p.goto(base + 'daily/?daily=' + day + '&lang=ru');
+  await motion.waitFor();
+  assert.equal(await p.locator('.stats b').last().textContent(), '10');
+  assert.equal(await p.locator('.stats b').count(), 3);
+  await p.locator('.score h1 button').click();
+  assert.equal(new URL(await map.locator('a').getAttribute('href')).searchParams.get('daily'), day);
+  await map.locator('.daily-pick').click();
+  assert.equal(await p.locator('time').getAttribute('datetime'), '2026-12-29');
+  await motion.click();
+  await p.reload();
+  await p.getByRole('progressbar').waitFor();
+  await p.addInitScript(() => {
+    Object.defineProperty(window, 'localStorage', {
+      get() {
+        throw new Error('denied');
+      },
+    });
+    Object.defineProperty(navigator, 'clipboard', { value: undefined });
+  });
+  await p.goto(base + 'daily/?daily=' + day + '&lang=ja&blocked');
+  await motion.waitFor();
+  await playDay();
+  await p.getByRole('button', { name: labels.ja.dailyShare, exact: true }).click();
+  await p.getByRole('button', { name: labels.ja.dailyCopy, exact: true }).click();
+  await p.getByText(labels.ja.manual, { exact: true }).waitFor();
+  assert.ok(await p.locator('dialog[open] textarea').evaluate((e) => e.selectionEnd === e.value.length));
   assert.deepEqual(errors, []);
   console.log(
     engine.name(),
     Object.keys(languages).length,
     'languages ×',
     layouts.length,
-    'sizes × 3 states, live switching, shared links and code verified.',
+    'sizes × 5 states, live switching, daily rollover, two full solves, sharing and code verified.',
   );
 } finally {
   await browser.close();

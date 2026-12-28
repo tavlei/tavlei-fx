@@ -8,6 +8,8 @@ import { spells, blocked, finish, targets, aim, land, startRound, spellExample }
 import { seals, startSeal, matchingRows, aimSeal, landSeal, cleared, volley } from './puzzles.mjs';
 import { readScores, recordSeal, SealScore, SealStatus, SpellLine } from './Seals.jsx';
 import { languages, pickLanguage, labels, message } from './languages.mjs';
+import { calendarDay, personalBest, startDaily } from './daily.mjs';
+import { DayButton, ShareResult } from './Daily.jsx';
 import './game.css';
 
 const project = 'https://github.com/tavlei/tavlei-fx';
@@ -43,7 +45,7 @@ function Effects({ controller, onReady, onFailure }) {
       const world = (point) => (round.rows ? point.map((n) => n * puzzleScale) : point);
       const wand = world(castFrom(vertical));
       const destinations = round.rows
-        ? matchingRows(round.rows, index).map((i) => world(rowTarget(i, round.level, vertical)))
+        ? matchingRows(round.rows, index).map((i) => world(rowTarget(i, round, vertical)))
         : [center];
       volley(play, spell.shot, impact, wand, destinations, () => {
         if (!live) return;
@@ -231,9 +233,14 @@ function SpellGuide({ dialog, initial, puzzle, language }) {
   );
 }
 
+const dailyPage = document.body.dataset.start === 'daily';
 function initialRound() {
-  const level = Number(new URLSearchParams(window.location.search).get('seal')) - 1;
-  return Number.isInteger(level) && seals[level] ? startSeal(level) : startRound();
+  const query = new URLSearchParams(window.location.search);
+  const level = Number(query.get('seal')) - 1;
+  if (Number.isInteger(level) && seals[level]) return startSeal(level);
+  if (query.has('daily') || (dailyPage && !query.has('sprint')))
+    return startDaily(calendarDay(query.get('daily')));
+  return startRound();
 }
 
 function Language({ language, choose }) {
@@ -287,6 +294,7 @@ function App() {
     }
   }
   const [round, setRound] = useState(initialRound);
+  const [dailyBest, setDailyBest] = useState(() => (round.day ? personalBest(round) : null));
   const [scores, setScores] = useState(readScores);
   const scoresRef = useRef(scores);
   const [hint, showHint] = useState(null);
@@ -320,7 +328,10 @@ function App() {
       change(casting);
       controller.current(casting, () => {
         const result = casting.rows ? landSeal(casting) : land(casting, performance.now());
-        if (result.rows && cleared(result)) {
+        if (result.day && cleared(result)) {
+          const score = personalBest(result, result.history.length);
+          setDailyBest((previous) => Math.min(previous ?? Infinity, score));
+        } else if (result.rows && cleared(result)) {
           scoresRef.current = recordSeal(scoresRef.current, result);
           setScores(scoresRef.current);
         }
@@ -365,13 +376,17 @@ function App() {
   }, [over]);
   const select = (level) => {
     if (state.current.casting !== null) return;
-    const next = level === null ? startRound() : startSeal(level);
+    const next =
+      level === null ? startRound() : typeof level === 'string' ? startDaily(level) : startSeal(level);
+    if (next.day && next.day !== state.current.day) setDailyBest(personalBest(next));
     change(next);
     // Some third-party frames disallow changing history. The game still works there.
     try {
       const url = new URL(window.location.href);
-      if (level === null) url.searchParams.delete('seal');
-      else url.searchParams.set('seal', String(level + 1));
+      for (const key of ['seal', 'daily', 'sprint']) url.searchParams.delete(key);
+      if (next.day) url.searchParams.set('daily', next.day);
+      else if (level !== null) url.searchParams.set('seal', String(level + 1));
+      else if (dailyPage) url.searchParams.set('sprint', '1');
       window.history.replaceState(null, '', url);
     } catch {}
     requestAnimationFrame(() => first.current?.focus({ preventScroll: true }));
@@ -392,6 +407,9 @@ function App() {
             <span>Tavlei FX</span>
           </a>
           <Language language={language} choose={chooseLanguage} />
+          {ready && !failed && (
+            <DayButton day={round.day} select={select} busy={round.casting !== null} language={language} />
+          )}
         </div>
         <nav>
           {ready && !failed && (
@@ -445,6 +463,7 @@ function App() {
       )}
       {puzzle && !failed ? (
         <SealScore
+          dailyBest={dailyBest}
           round={round}
           scores={scores}
           change={change}
@@ -509,9 +528,13 @@ function App() {
           </p>
           {over ? (
             <div className="won">
-              <button className="again" ref={replay} onClick={() => select(puzzle ? nextSeal : null)}>
-                {puzzle ? (nextSeal === 0 ? t.one : t.next) : t.again}
-              </button>
+              {round.day ? (
+                <ShareResult round={round} language={language} focus={replay} />
+              ) : (
+                <button className="again" ref={replay} onClick={() => select(puzzle ? nextSeal : null)}>
+                  {puzzle ? (nextSeal === 0 ? t.one : t.next) : t.again}
+                </button>
+              )}
               <button type="button" className="again learn" onClick={openGuide}>
                 {t.use}
               </button>
