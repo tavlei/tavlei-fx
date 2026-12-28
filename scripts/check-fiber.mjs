@@ -1,7 +1,7 @@
 // From repo root after npm run fiber:starter -- out/rune, then npm install and npm run build inside it.
 // Serve from a subdirectory like GitHub Pages, including the package texture.
 import { seals, shortestPlan } from '../examples/fiber/puzzles.mjs';
-import { spells } from '../examples/fiber/spells.mjs';
+import { spells, spellKeys } from '../examples/fiber/spells.mjs';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
@@ -46,6 +46,7 @@ try {
   assert.ok(await guide.getByRole('link', { name: 'React starter ZIP' }).isVisible());
   await page.setViewportSize({ width: 820, height: 626 });
   await page.keyboard.press('1');
+  await page.keyboard.press('z');
   await page.waitForTimeout(640);
   assert.equal(await score.getAttribute('aria-valuenow'), '0');
   for (const [name, id] of [
@@ -79,12 +80,27 @@ try {
       .locator('a')
       .evaluateAll((links) => links.every((l) => l.target === '_blank' && l.rel.includes('noopener'))),
   );
+  for (const [i, key] of spellKeys.entries()) {
+    assert.equal(await page.locator('.spells button').nth(i).getAttribute('aria-keyshortcuts'), i + 1 + ' ' + key);
+  }
+  const selector = page.locator('header select');
+  await selector.focus();
+  await page.keyboard.press('z');
+  await selector.blur();
+  await page.evaluate(() => {
+    for (const ignore of [{repeat:true},{metaKey:true},{isComposing:true}]) {
+      window.dispatchEvent(new KeyboardEvent('keydown', {key:'z',code:'KeyZ', ...ignore}));
+    }
+  });
+  await page.waitForTimeout(680);
+  assert.equal(await score.getAttribute('aria-valuenow'), '0');
   await page.keyboard.press('2');
   await page.getByText(/Blocked\. Try/).waitFor();
   assert.equal(await score.getAttribute('aria-valuenow'), '0');
   for (let i = 0; i < 9; i++) {
     const spell = await page.locator('.controls strong').textContent();
-    await page.getByRole('button', { name: 'Cast ' + spell }).click();
+    if (i < 3) await page.keyboard.press(spellKeys[spells.findIndex((item) => item.name === spell)].toLowerCase());
+    else await page.getByRole('button', { name: 'Cast ' + spell }).click();
     await page.waitForFunction(
       (value) => document.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow') === value,
       String(i + 1),
@@ -178,6 +194,7 @@ try {
   await btn('Choose a seal').click();
   await map.waitFor();
   await page.keyboard.press('1');
+  await page.keyboard.press('z');
   await page.waitForTimeout(750);
   await castCount(0);
   for (const [width, height] of [
@@ -204,7 +221,8 @@ try {
     await page.setViewportSize(level % 2 ? { width: 390, height: 844 } : { width: 820, height: 440 });
     assert.equal(new URL(page.url()).searchParams.get('seal'), String(level + 1));
     for (const [move, index] of solution.entries()) {
-      if (move % 2) await page.keyboard.press(String(index + 1));
+      if (move % 3 === 1) await page.keyboard.press(String(index + 1));
+      else if (move % 3 === 2) await page.keyboard.press(spellKeys[index].toLowerCase());
       else await btn('Cast ' + spells[index].name).click();
       await castCount(move + 1);
     }

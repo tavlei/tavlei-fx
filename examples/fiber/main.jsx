@@ -4,7 +4,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { createFxWithRegistry, createRegistry, texturesReady } from 'tavlei-fx/game';
 import definitions from './effects.json';
 import { Stage, castFrom, center, rowTarget, stacked, puzzleScale } from './Stage.jsx';
-import { spells, blocked, finish, targets, aim, land, startRound, spellExample } from './spells.mjs';
+import { spellKeys, spellKey, spells, blocked, finish, targets, aim, land, startRound, spellExample } from './spells.mjs';
 import { seals, startSeal, matchingRows, aimSeal, landSeal, cleared, volley } from './puzzles.mjs';
 import { readScores, recordSeal, SealScore, SealStatus, SpellLine } from './Seals.jsx';
 import { languages, pickLanguage, labels, message } from './languages.mjs';
@@ -355,15 +355,12 @@ function App() {
     const keydown = (e) => {
       if (
         document.querySelector('dialog[open]') ||
-        e.target instanceof HTMLSelectElement ||
-        e.defaultPrevented ||
-        e.metaKey ||
-        e.altKey ||
-        e.ctrlKey ||
-        e.repeat
+        e.target?.isContentEditable ||
+        e.target?.matches?.('input, textarea, select')
       )
         return;
-      if (['1', '2', '3'].includes(e.key)) shoot(Number(e.key) - 1);
+      const index = spellKey(e);
+      if (index >= 0) shoot(index);
     };
     window.addEventListener('keydown', keydown);
     return () => {
@@ -555,12 +552,14 @@ function App() {
                     type="button"
                     className={round.casting === i ? 'casting' : ''}
                     aria-label={message(t.castButton, { spell: t.spellNames[i] })}
-                    aria-keyshortcuts={String(i + 1)}
+                    aria-keyshortcuts={i + 1 + ' ' + spellKeys[i]}
                     aria-disabled={!ready || !hits || round.casting !== null}
                     style={{ '--tone': spell.color }}
                     onClick={() => shoot(i)}
                   >
-                    <kbd>{i + 1}</kbd>
+                    <kbd aria-hidden="true">
+                      {i + 1}<span className="key-alternative"> · {spellKeys[i]}</span>
+                    </kbd>
                     <Icon spell={spell} />
                     <span>{t.spellNames[i]}</span>
                     {hits > 1 && (

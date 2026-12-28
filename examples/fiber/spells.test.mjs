@@ -14,7 +14,23 @@ import { calendarDay, dailyResult, startDaily, utcDay, personalBest } from './da
 import { test } from 'node:test';
 import { labels, languages, pickLanguage, message } from './languages.mjs';
 import assert from 'node:assert/strict';
-import { aim, land, nextWard, spells, startRound, targets, spellExample } from './spells.mjs';
+import { aim, land, nextWard, spells, startRound, targets, spellExample, spellKeys, spellKey } from './spells.mjs';
+
+test('each spell has a digit and a letter, with a physical fallback for other layouts', () => {
+  assert.equal(spellKeys.length, spells.length);
+  for (const [i, key] of spellKeys.entries()) {
+    const digit = String(i + 1);
+    assert.equal(spellKey({ key: digit }), i);
+    assert.equal(spellKey({ key: digit, code: 'Numpad' + digit }), i);
+    assert.equal(spellKey({ key: key.toLowerCase() }), i);
+    assert.equal(spellKey({ key: 'ячс'[i], code: 'Key' + key }), i);
+  }
+  assert.equal(spellKey({ key: 'z', code: 'KeyY' }), 0);
+  for (const flag of ['repeat', 'ctrlKey', 'metaKey', 'altKey', 'isComposing', 'defaultPrevented']) {
+    for (const key of ['1', 'z']) assert.equal(spellKey({ key, [flag]: true }), -1);
+  }
+  for (const key of ['4', 'F1', 'Enter', ' ', 'Escape', 'Dead']) assert.equal(spellKey({ key }), -1);
+});
 
 test('a UTC day selects a single shareable board, including leap days and old links', () => {
   assert.equal(utcDay(new Date('2026-12-29T08:59:59+09:00')), '2026-12-28');

@@ -1,5 +1,16 @@
 import { labels, message } from './languages.mjs';
 
+// Keep the bottom row usable with a non-Latin keyboard layout as well
+// as the printed letters on a keyboard such as QWERTZ.
+export const spellKeys = ['Z', 'X', 'C'];
+export function spellKey(e) {
+  if (e.defaultPrevented || e.metaKey || e.altKey || e.ctrlKey || e.isComposing || e.repeat) return -1;
+  if (['1', '2', '3'].includes(e.key)) return Number(e.key) - 1;
+  const letter = spellKeys.indexOf(e.key?.toUpperCase());
+  if (letter >= 0) return letter;
+  return spellKeys.findIndex((name) => e.code === 'Key' + name);
+}
+
 // Each shot plays once. The impact starts only when the projectile reaches the ward.
 export const spells = [
   {

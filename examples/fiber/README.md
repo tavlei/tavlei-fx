@@ -2,7 +2,7 @@
 
 **[Daily puzzle](https://tavlei.github.io/tavlei-fx/fiber/daily/)** · Everyone plays the same three rows. The board changes at 00:00 UTC. A round in progress keeps its date. Finish it to copy a result with a link to that date, without the solution. The game stores up to 31 best scores locally and also works without storage. Players choose when to copy and where to share. There is no account or scoreboard service.
 
-**Sprint** · Cast Ember, Frost or Volt to match the ward. Use the buttons or press 1, 2 or 3. The first shot starts the clock. Each matching hit breaks one of nine runes. A miss costs time and leaves the same target in place. Your best time stays in this browser.
+**Sprint** · Cast Ember, Frost or Volt to match the ward. Use the buttons, press 1, 2 or 3, or use Z, X and C with one hand. Both sets of keys also work in the puzzles. The first shot starts the clock. Each matching hit breaks one of nine runes. A miss costs time and leaves the same target in place. Your best time stays in this browser.
 
 **[Twelve seals](https://tavlei.github.io/tavlei-fx/fiber/?seal=1)** · Clear the rows from left to right. A spell removes one leading rune from every row that starts with it. Try to match the minimum cast count shown under **Perfect**. Use **Undo** to take back a move or **Hint** for the next move on a shortest path from here. Select the seal number to open the map, revisit a level or copy its link. There is no timer in this mode.
 
