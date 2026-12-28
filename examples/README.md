@@ -17,6 +17,8 @@
 
 [Browse GLB models](https://tavlei.github.io/tavlei-fx/preview/?set=Models) · [Collect a relic](https://tavlei.github.io/tavlei-fx/preview/?set=Treasury) · [Try a shield](https://tavlei.github.io/tavlei-fx/preview/?set=Bastions) · [Summon a companion](https://tavlei.github.io/tavlei-fx/preview/?set=Familiars) · [Ride a tram](https://tavlei.github.io/tavlei-fx/preview/?set=Crossings&fx=environment_loop%2Fhill_tram%2Frealistic) · [Cast a spell](https://tavlei.github.io/tavlei-fx/preview/?set=Invocations) · [Browse in Russian](https://tavlei.github.io/tavlei-fx/preview/?lang=ru)
 
+[Fly six homing projectiles](https://tavlei.github.io/tavlei-fx/preview/?set=Seekers&fx=projectile%2Ftide_ray%2Ftoon) or [download Seekers](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/Tavlei-FX-Seekers.zip). Watch a manta ray bank into a wave or a pair of leaves open into a flower. Use the included player for the moving meshes.
+
 [Explore Waterworks](https://tavlei.github.io/tavlei-fx/preview/?set=Waterworks&fx=splash%2Fkoi_breach%2Frealistic) or [download the ten water studies](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/Tavlei-FX-Waterworks.zip). The separate ZIP opens offline. The effects are in art review.
 
 [Download 100 additional studies](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-100-Extras.zip) to explore 24 relics, 24 reactive shields, 25 beams and [27 moving mountain landmarks](https://tavlei.github.io/tavlei-fx/preview/?set=Highlands). Choose **Download GLB** on any landmark to save just the model and animation.

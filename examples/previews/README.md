@@ -26,6 +26,8 @@ New archives keep the initial page small. The gallery reads a study and its asse
 
 [Waterworks](https://tavlei.github.io/tavlei-fx/preview/?set=Waterworks&fx=splash%2Fkoi_breach%2Frealistic) adds five looping water features and five short events. Its [separate offline archive](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/Tavlei-FX-Waterworks.zip) includes all ten. Each gallery card frames an existing render for readability. The player, reference GIF and exported effect keep their original framing.
 
+[Seekers](https://tavlei.github.io/tavlei-fx/preview/?set=Seekers&fx=projectile%2Ftide_ray%2Ftoon) follows a clockwork swift, an unfurling seed, a manta ray, a silk lantern, an ice pinwheel and an orbital dial. Pause during flight to see the wings and fins move around their pivots. Choose **Duel** for the arrival. The [offline gallery](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/Tavlei-FX-Seekers.zip) bundles a three.js player with phase rotation support. Extract everything and open `Open.html`. For a project with a single study, choose **Download ZIP** in the gallery and keep the included runtime. The older preview.2 engine packages lack the rotation tracks.
+
 ## Save or edit a recording
 
 **Reference GIF** downloads the short render from the review pass with its default palette and camera. To change the color, timing or angle, pick an element and open **Edit in mixer**. The mixer starts with the selected effect, palette and stage. Orbit the camera, then choose **Sprites + GIF** to make a square GIF or a transparent PNG atlas. These exports isolate your effect from the stage.
