@@ -57,10 +57,23 @@ describe('jobsFromCatalog', () => {
     expect(jobsFromCatalog([core, { ...gen, element: 'fire', key: 'slash/arc:fire:toon:damage' }])[0]!.cells).toHaveLength(2);
   });
 
-  it('1760 cells group into 905 jobs including six toon spell studies', () => {
+  it('1770 cells group into 915 jobs including the ten water studies', () => {
     const cells = loadCatalogCells(join(import.meta.dirname, '../../../catalog.yaml'));
-    expect(cells).toHaveLength(1760);
-    expect(jobsFromCatalog(cells)).toHaveLength(905);
+    const jobs = jobsFromCatalog(cells);
+    expect(cells).toHaveLength(1770);
+    expect(jobs).toHaveLength(915);
+    const water = new Set([
+      'environment_loop/bamboo_clapper', 'environment_loop/canal_noria', 'environment_loop/stone_lion_spout',
+      'environment_loop/umbrella_jet', 'environment_loop/valve_leak', 'splash/anchor_plunge',
+      'splash/drop_coronet', 'splash/koi_breach', 'splash/lotus_open', 'splash/oar_pull',
+    ]);
+    const studies = jobs.filter(job => water.has(job.key.id));
+    expect(new Set(studies.map(job => job.key.id))).toEqual(water);
+    expect(studies).toHaveLength(10);
+    for (const job of studies) {
+      expect(job.key.style).toBe('realistic');
+      expect(job.cells.map(c => c.element)).toEqual(['water']);
+    }
   });
 });
 

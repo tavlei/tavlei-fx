@@ -1,0 +1,12 @@
+{
+  "asset": "ww_crown.mesh.json",
+  "kind": "Flared sheet from one displaced droplet with twelve raised fingers",
+  "triangles": 1728,
+  "generator": {
+    "script": "tools/meshes/waterworks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

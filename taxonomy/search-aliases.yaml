@@ -234,3 +234,63 @@ aliases:
     variant: line_wave/wall
     element: ice
     unverified: true
+  - terms:
+      en: ["stone lion spout"]
+      ru: ["львиный водомёт"]
+    variant: environment_loop/stone_lion_spout
+    element: water
+    unverified: true
+  - terms:
+      en: ["bamboo clapper"]
+      ru: ["бамбуковый водостук"]
+    variant: environment_loop/bamboo_clapper
+    element: water
+    unverified: true
+  - terms:
+      en: ["canal noria"]
+      ru: ["водоподъёмное колесо"]
+    variant: environment_loop/canal_noria
+    element: water
+    unverified: true
+  - terms:
+      en: ["umbrella jet"]
+      ru: ["фонтан-зонт"]
+    variant: environment_loop/umbrella_jet
+    element: water
+    unverified: true
+  - terms:
+      en: ["valve leak"]
+      ru: ["прорыв водопровода"]
+    variant: environment_loop/valve_leak
+    element: water
+    unverified: true
+  - terms:
+      en: ["koi breach"]
+      ru: ["прыжок кои"]
+    variant: splash/koi_breach
+    element: water
+    unverified: true
+  - terms:
+      en: ["drop coronet"]
+      ru: ["водяная корона"]
+    variant: splash/drop_coronet
+    element: water
+    unverified: true
+  - terms:
+      en: ["anchor plunge"]
+      ru: ["всплеск от якоря"]
+    variant: splash/anchor_plunge
+    element: water
+    unverified: true
+  - terms:
+      en: ["oar pull"]
+      ru: ["гребок веслом"]
+    variant: splash/oar_pull
+    element: water
+    unverified: true
+  - terms:
+      en: ["lotus open"]
+      ru: ["раскрытие лотоса"]
+    variant: splash/lotus_open
+    element: water
+    unverified: true

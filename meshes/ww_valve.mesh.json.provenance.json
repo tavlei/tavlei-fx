@@ -1,0 +1,12 @@
+{
+  "asset": "ww_valve.mesh.json",
+  "kind": "Red enamel valve with five spokes and a square spindle",
+  "triangles": 536,
+  "generator": {
+    "script": "tools/meshes/waterworks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

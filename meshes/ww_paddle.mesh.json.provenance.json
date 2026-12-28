@@ -1,0 +1,12 @@
+{
+  "asset": "ww_paddle.mesh.json",
+  "kind": "Cedar paddle with a dark edge, ivory central rib and a grip",
+  "triangles": 348,
+  "generator": {
+    "script": "tools/meshes/waterworks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
