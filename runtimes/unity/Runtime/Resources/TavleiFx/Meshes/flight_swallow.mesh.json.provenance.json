@@ -1,0 +1,12 @@
+{
+  "asset": "flight_swallow.mesh.json",
+  "kind": "Barn swallow with a split tail, ivory breast and rust bib",
+  "triangles": 850,
+  "generator": {
+    "script": "tools/meshes/wildflight.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "flight_bat_left_hand.mesh.json",
+  "kind": "bat left radial finger bones and scalloped violet membranes",
+  "triangles": 332,
+  "generator": {
+    "script": "tools/meshes/wildflight.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

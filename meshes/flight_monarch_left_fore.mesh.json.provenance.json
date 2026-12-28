@@ -1,0 +1,12 @@
+{
+  "asset": "flight_monarch_left_fore.mesh.json",
+  "kind": "monarch left forewing with amber cells and ivory spots",
+  "triangles": 1316,
+  "generator": {
+    "script": "tools/meshes/wildflight.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

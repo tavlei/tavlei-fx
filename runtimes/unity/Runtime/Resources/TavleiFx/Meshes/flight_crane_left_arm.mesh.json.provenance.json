@@ -1,0 +1,12 @@
+{
+  "asset": "flight_crane_left_arm.mesh.json",
+  "kind": "crane left white coverts over dark secondaries",
+  "triangles": 666,
+  "generator": {
+    "script": "tools/meshes/wildflight.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

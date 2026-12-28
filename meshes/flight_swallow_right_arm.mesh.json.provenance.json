@@ -1,0 +1,12 @@
+{
+  "asset": "flight_swallow_right_arm.mesh.json",
+  "kind": "swallow right secondary feathers and pale shoulder bar",
+  "triangles": 306,
+  "generator": {
+    "script": "tools/meshes/wildflight.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}
