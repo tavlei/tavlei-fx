@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Break a moving model without a jump in three.js · Tavlei FX</title>
+  <meta name="description" content="Stop a windmill at any angle and break it apart. Compare two animation mixers, download four animated GLBs and take the working three.js code.">
+  <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/guides/model-break/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Break a moving model without a jump in three.js">
+  <meta property="og:description" content="Compare a direct cut and an additive clip on four animated GLB models. Scrub the moment of impact and copy the code.">
+  <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/guides/model-break/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../../"><img src="mark.svg" width="31" height="29" alt="">Tavlei FX</a>
+    <nav aria-label="Library"><a href="../../preview/?set=Landmarks">All eight effects</a><a href="https://github.com/tavlei/tavlei-fx">Star on GitHub ↗</a></nav>
+  </header>
+  <main>
+    <h1>Break a moving model without a jump</h1>
+    <p class="intro">Watch the blue dot. Both models play the same three.js animation until the hit.</p>
+    <section class="lesson" aria-label="Try the two transitions">
+      <div class="toolbar" role="group" aria-label="Model">
+        <button data-id="windmill" aria-pressed="true">Windmill</button>
+        <button data-id="gatehouse" aria-pressed="false">Gatehouse</button>
+        <button data-id="observatory" aria-pressed="false">Observatory</button>
+        <button data-id="tea-house" aria-pressed="false">Tea house</button>
+      </div>
+      <div class="workbench">
+        <figure>
+          <div class="stage">
+            <canvas aria-label="Left model switches directly to Break. Right model adds the same movement to its current pose."></canvas>
+            <div class="names"><b>Direct switch</b><b>Additive clip</b></div>
+            <i class="pin"></i><i class="pin"></i>
+            <span id="phase"></span>
+            <img id="still" src="cover.jpg" alt="Two windmills at the first frame of the same destruction clip" width="1200" height="630">
+          </div>
+          <figcaption aria-label="Change at the first frame">
+            <span id="cut">Direct switch</span><span id="kept">Additive clip</span>
+          </figcaption>
+        </figure>
+        <div class="controls">
+          <div>
+            <div class="row"><label for="timing">Hit at</label><output for="timing" id="seconds">1.50 s</output></div>
+            <input id="timing" type="range" min="0" max="4" step="0.01" value="1.5" disabled>
+            <div class="row step">
+              <button id="before" aria-pressed="false" disabled>Before hit</button>
+              <button id="hit" aria-pressed="false" disabled>On hit</button>
+            </div>
+            <button class="primary" id="play" disabled>Play sequence</button>
+          </div>
+          <div>
+            <p id="note" role="status">Loading the windmill…</p>
+            <div class="row links">
+              <a id="download" href="Models/windmill.glb" download>Get GLB ↓</a>
+              <button class="link" id="share">Copy link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <noscript>Enable JavaScript for the demo. The code and model downloads work without it.</noscript>
+    </section>
+    <section class="read" aria-label="Using the model">
+      <div>
+        <h2>Keep the last pose</h2>
+        <p>On the left, stopping <code>Idle</code> lets the first frame of <code>Break</code> set every part back to its starting pose. A spinning sail can jump half a turn before it comes loose.</p>
+        <p>On the right, pause the idle action. Leave its weight at one. Use <a href="https://threejs.org/docs/pages/AnimationUtils.html">makeClipAdditive</a> on a copy of <code>Break</code> so its first frame contributes zero change. The debris now moves relative to the pose you froze.</p>
+        <p>The result preserves position and orientation at the hit. The motor stops there. To carry its speed into the debris you would also need its velocity.</p>
+        <h2>Try it in your scene</h2>
+        <p>Save <a href="shatter.mjs" download>shatter.mjs</a> next to your game code. Put the selected GLB in the public directory. Call <code>await addBuilding(scene)</code>, then call <code>tick(dt)</code> on the result each frame. Use <code>destroy()</code> when health reaches zero and <code>respawn()</code> to reuse the model.</p>
+        <p><a href="../../preview/Tavlei-FX-Landmarks.zip" download>Get four models and eight effects</a>. Meshes and textures are CC0. Animations and code are <a href="LICENSE.txt">MIT</a>. Keep the license with your copies.</p>
+      </div>
+      <div class="example">
+        <div class="row"><h2>three.js</h2><button id="copy" class="link">Copy example</button></div>
+        <pre tabindex="0"><code id="code"></code></pre>
+        <details>
+          <summary>Read shatter.mjs</summary>
+          <pre tabindex="0"><code id="source">import { AnimationMixer, AnimationUtils, LoopOnce } from 'three';
+
+// Pass the result of GLTFLoader.loadAsync. Add model.scene to your scene.
+// Call update(deltaSeconds) each frame and hit() once per destruction.
+export function shatter(model, keepPose = true) {
+  const mixer = new AnimationMixer(model.scene);
+  const clip = (name) =&gt; model.animations.find((c) =&gt; c.name === name);
+  const idle = mixer.clipAction(clip('Idle')).play();
+  const source = clip('Break');
+  // makeClipAdditive edits the clip. Leave the shared GLB data intact.
+  const motion = keepPose ? AnimationUtils.makeClipAdditive(source.clone()) : source;
+  const debris = mixer.clipAction(motion).setLoop(LoopOnce, 1);
+  debris.clampWhenFinished = true;
+  let broken = false;
+
+  function hit() {
+    if (broken) return;
+    broken = true;
+    if (keepPose) idle.paused = true;
+    else idle.stop();
+    debris.reset().play();
+    mixer.update(0);
+  }
+  function reset() {
+    broken = false;
+    debris.stop();
+    idle.reset().play();
+    mixer.update(0);
+  }
+  return { hit, reset, update: (deltaSeconds) =&gt; mixer.update(deltaSeconds) };
+}</code></pre>
+        </details>
+        <div id="copy-state" role="status"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Tavlei FX · three.js</span>
+    <nav aria-label="More examples"><a href="../moving-wings/">Attach wings</a><a href="../projectile-impact/">Time an impact</a><a href="../../town/">Walk the town</a></nav>
+  </footer>
+</body>
+</html>
