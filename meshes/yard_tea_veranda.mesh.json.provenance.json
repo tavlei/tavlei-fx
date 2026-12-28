@@ -1,0 +1,12 @@
+{
+  "asset": "yard_tea_veranda.mesh.json",
+  "kind": "Octagonal stone terrace with stair and red lacquer railing",
+  "triangles": 432,
+  "generator": {
+    "script": "tools/meshes/landmarks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

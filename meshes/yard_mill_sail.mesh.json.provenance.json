@@ -1,0 +1,12 @@
+{
+  "asset": "yard_mill_sail.mesh.json",
+  "kind": "Stretched flax canvas, tapered spar and three painted seams",
+  "triangles": 140,
+  "generator": {
+    "script": "tools/meshes/landmarks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

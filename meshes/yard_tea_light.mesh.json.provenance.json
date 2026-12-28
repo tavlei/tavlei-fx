@@ -1,0 +1,12 @@
+{
+  "asset": "yard_tea_light.mesh.json",
+  "kind": "Ribbed red silk lantern suspended on a short thread",
+  "triangles": 204,
+  "generator": {
+    "script": "tools/meshes/landmarks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

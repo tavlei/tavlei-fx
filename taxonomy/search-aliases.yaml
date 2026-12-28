@@ -396,3 +396,51 @@ aliases:
     variant: line_wave/frost_path
     element: ice
     unverified: true
+  - terms:
+      en: ["raise windmill"]
+      ru: ["постройка мельницы"]
+    variant: spawn/raise_windmill
+    element: wind
+    unverified: true
+  - terms:
+      en: ["windmill burst"]
+      ru: ["разрушение мельницы"]
+    variant: explosion/windmill_burst
+    element: wind
+    unverified: true
+  - terms:
+      en: ["raise gatehouse"]
+      ru: ["постройка крепостных ворот"]
+    variant: spawn/raise_gatehouse
+    element: earth
+    unverified: true
+  - terms:
+      en: ["gatehouse breach"]
+      ru: ["пролом в крепостных воротах"]
+    variant: explosion/gatehouse_breach
+    element: earth
+    unverified: true
+  - terms:
+      en: ["raise star dome"]
+      ru: ["постройка обсерватории"]
+    variant: spawn/raise_star_dome
+    element: tech
+    unverified: true
+  - terms:
+      en: ["star dome rupture"]
+      ru: ["взрыв обсерватории"]
+    variant: explosion/star_dome_rupture
+    element: tech
+    unverified: true
+  - terms:
+      en: ["raise tea house"]
+      ru: ["постройка чайного дома"]
+    variant: spawn/raise_tea_house
+    element: nature
+    unverified: true
+  - terms:
+      en: ["tea house fall"]
+      ru: ["обрушение чайного дома"]
+    variant: explosion/tea_house_fall
+    element: nature
+    unverified: true

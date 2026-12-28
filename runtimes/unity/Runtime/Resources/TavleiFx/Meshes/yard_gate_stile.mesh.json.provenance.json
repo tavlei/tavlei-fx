@@ -1,0 +1,12 @@
+{
+  "asset": "yard_gate_stile.mesh.json",
+  "kind": "Iron strapped entrance with matching posts and bolts",
+  "triangles": 192,
+  "generator": {
+    "script": "tools/meshes/landmarks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

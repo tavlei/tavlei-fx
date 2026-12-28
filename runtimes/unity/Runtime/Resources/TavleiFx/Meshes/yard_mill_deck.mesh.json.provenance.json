@@ -1,0 +1,12 @@
+{
+  "asset": "yard_mill_deck.mesh.json",
+  "kind": "Timber gallery with triangular braces and a waist rail",
+  "triangles": 776,
+  "generator": {
+    "script": "tools/meshes/landmarks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

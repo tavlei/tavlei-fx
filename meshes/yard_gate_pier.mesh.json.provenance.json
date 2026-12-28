@@ -1,0 +1,12 @@
+{
+  "asset": "yard_gate_pier.mesh.json",
+  "kind": "Stone guard tower with bonded quoins, arrow slits and a light",
+  "triangles": 832,
+  "generator": {
+    "script": "tools/meshes/landmarks.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

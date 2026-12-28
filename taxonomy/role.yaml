@@ -105,8 +105,17 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, hold, linger, dissipation]
     anatomy: [anticipation, flash, core, ring, sparks, debris, smoke, decal, light, distortion]
-    variants: [small, large, nuke, implosion, barrel, magic, plasma, mine, underwater, emp, gas, airburst, vehicle, cluster, shrapnel, concussion, demolition, firebomb, delayed]
+    variants: [small, large, nuke, implosion, barrel, magic, plasma, mine, underwater, emp, gas, airburst, vehicle, cluster, shrapnel, concussion, demolition, firebomb, delayed, windmill_burst, gatehouse_breach, star_dome_rupture, tea_house_fall]
+    variant_specs:
+      tea_house_fall: [toon, nature, game_changer]
+      star_dome_rupture: [toon, tech, game_changer]
+      gatehouse_breach: [toon, earth, game_changer]
+      windmill_burst: [toon, wind, game_changer]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      tea_house_fall: "A gust buckles the red tea house. Roofs lift, lanterns tumble and pale blossom petals trail the last falling rafters."
+      star_dome_rupture: "A blue flash splits a small observatory along the dome slot. The telescope and brass equator spin away on different arcs."
+      gatehouse_breach: "The portcullis flies out from under the arch. Two battlements topple in opposite directions in a fan of stone chips."
+      windmill_burst: "The sails wheel away from a windmill. A shock of flour throws the balcony and its red cap across the yard."
       mine: "ground blast: a tall column of dirt and stones, little fire"
       underwater: "bubble dome bursting up through the water with a white spray column"
       emp: "blue-white flash and a crackling arc sphere, no fire or smoke"
@@ -876,8 +885,17 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [dissolve, flash, ring, smoke, sparks]
-    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble]
+    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble, raise_windmill, raise_gatehouse, raise_star_dome, raise_tea_house]
+    variant_specs:
+      raise_tea_house: [toon, nature, basic]
+      raise_star_dome: [toon, tech, basic]
+      raise_gatehouse: [toon, earth, basic]
+      raise_windmill: [toon, wind, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      raise_tea_house: "Lacquered columns lift two curled tile roofs over a veranda. A pair of silk lanterns swings beneath the eaves."
+      raise_star_dome: "A brass observatory seats its split blue dome and raises a long telescope between the two halves."
+      raise_gatehouse: "Twin stone towers lock into a timber gatehouse. The portcullis drops between the pillars as the banners unfold."
+      raise_windmill: "A flour mill builds up from a cobbled yard. Four linen sails catch the wind as the copper cap settles into place."
       drop_pod: "pod streaks down, hits with a dust blast and opens with vented steam"
       dig_out: "ground bulges and cracks, dirt bursts up as the thing climbs out"
       # launch batch 3 (07.12.2026)

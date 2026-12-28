@@ -57,10 +57,28 @@ describe('jobsFromCatalog', () => {
     expect(jobsFromCatalog([core, { ...gen, element: 'fire', key: 'slash/arc:fire:toon:damage' }])[0]!.cells).toHaveLength(2);
   });
 
-  it('1760 cells group into 905 jobs including six toon spell studies', () => {
+  it('1768 cells group into 913 jobs including four pairs of landmark effects', () => {
     const cells = loadCatalogCells(join(import.meta.dirname, '../../../catalog.yaml'));
-    expect(cells).toHaveLength(1760);
-    expect(jobsFromCatalog(cells)).toHaveLength(905);
+    expect(cells).toHaveLength(1768);
+    const jobs = jobsFromCatalog(cells);
+    expect(jobs).toHaveLength(913);
+    const landmarks = new Map([
+      ['spawn/raise_windmill', 'wind'],
+      ['explosion/windmill_burst', 'wind'],
+      ['spawn/raise_gatehouse', 'earth'],
+      ['explosion/gatehouse_breach', 'earth'],
+      ['spawn/raise_star_dome', 'tech'],
+      ['explosion/star_dome_rupture', 'tech'],
+      ['spawn/raise_tea_house', 'nature'],
+      ['explosion/tea_house_fall', 'nature'],
+    ]);
+    const pairs = jobs.filter(j => landmarks.has(j.key.id));
+    expect(new Set(pairs.map(j => j.key.id))).toEqual(new Set(landmarks.keys()));
+    expect(pairs).toHaveLength(8);
+    for (const job of pairs) {
+      expect(job.key.style).toBe('toon');
+      expect(job.cells.map(c => c.element)).toEqual([landmarks.get(job.key.id)]);
+    }
   });
 });
 
