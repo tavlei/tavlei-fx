@@ -1,0 +1,12 @@
+{
+  "asset": "seek_swift.mesh.json",
+  "kind": "Brass and enamel mechanical swift with a forked tail and two pivot bearings",
+  "triangles": 570,
+  "generator": {
+    "script": "tools/meshes/seekers.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

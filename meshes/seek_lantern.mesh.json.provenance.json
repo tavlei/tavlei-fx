@@ -1,0 +1,12 @@
+{
+  "asset": "seek_lantern.mesh.json",
+  "kind": "Vermilion silk signal lamp stretched over gold ribs and capped by a loop",
+  "triangles": 1434,
+  "generator": {
+    "script": "tools/meshes/seekers.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}
