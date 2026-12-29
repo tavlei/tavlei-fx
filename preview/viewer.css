@@ -316,6 +316,19 @@ h1 {
 .actions .primary:hover {
   filter: brightness(1.1);
 }
+#copy-module-task {
+  display: block;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+}
+#export-status textarea {
+  width: 100%;
+  display: block;
+}
 #export-status:not(:empty) {
   margin-bottom: 8px;
   color: var(--accent);
