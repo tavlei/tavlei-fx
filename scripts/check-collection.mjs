@@ -370,6 +370,24 @@ try {
     await p.setViewportSize({ width, height: 861 });
     assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), width);
   }
+  // Old release ZIPs lack the single-file template. Exercise it when present.
+  if (await p.locator('#integration').count()) {
+    assert.ok(await p.locator('#get-module').isVisible());
+    await p.click('#copy-module-task');
+    await p.locator('#module-fallback').waitFor();
+    const task = await p.inputValue('#module-fallback');
+    const [module] = await Promise.all([p.waitForEvent('download'), p.click('#get-module')]);
+    const code = readFileSync(await module.path(), 'utf8');
+    assert.ok(task.includes(module.suggestedFilename()));
+    assert.ok(task.includes(pick.slug.split('/').slice(0, 2).join('/') + ':' + tint));
+    assert.ok(code.includes(module.suggestedFilename()));
+    assert.ok(code.includes('study in review'));
+    assert.deepEqual(errors, []);
+    await p.click('#language');
+    assert.equal(await p.locator('html').getAttribute('lang'), 'ru');
+    assert.equal(await p.textContent('#get-module'), 'Скачать .mjs');
+    await p.click('#language');
+  }
   if (process.env.CAPTURE_PREVIEW) await p.screenshot({ path: 'out/offline.jpg', type: 'jpeg', quality: 85 });
   const [download] = await Promise.all([p.waitForEvent('download'), p.click('#download')]);
   assert.ok((await status()).kitReady);
