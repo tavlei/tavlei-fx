@@ -24,6 +24,7 @@
 - [Attach a three.js effect to a point on a local GLB](https://tavlei.github.io/tavlei-fx/place/)
 - [Reverse four linked GLB animations in three.js](https://tavlei.github.io/tavlei-fx/guides/owl-gate/)
 - [Aim a tower at a moving bullseye in three.js](https://tavlei.github.io/tavlei-fx/guides/lead-shot/)
+- [Animated GLB previews, clip times, named events and sockets](https://tavlei.github.io/tavlei-fx/models/models.json)
 
 ## Roles
 

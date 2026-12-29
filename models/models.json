@@ -1,0 +1,6076 @@
+{
+  "version": 1,
+  "status": "preview",
+  "units": "seconds",
+  "license": {
+    "meshes": "CC0-1.0",
+    "textures": "CC0-1.0",
+    "animation": "MIT"
+  },
+  "archive": "https://tavlei.github.io/tavlei-fx/models/Tavlei-FX-Models.zip",
+  "models": [
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-panda-steamer.glb.gz",
+      "id": "panda-steamer",
+      "title": "Panda steamer",
+      "ru": "Пароварка панды",
+      "collection": "Festival",
+      "file": "Models/tavlei-panda-steamer.glb",
+      "bytes": 755564,
+      "sha256": "f614763ce1ba9d72312be5debfc8988872d54dc698bc72ef8738f90592435caf",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 0.848,
+          "events": {
+            "built": 0.848
+          }
+        },
+        {
+          "name": "Cook",
+          "seconds": 1.629,
+          "events": {
+            "cook": 0.323,
+            "ready": 1.629
+          }
+        },
+        {
+          "name": "Serve",
+          "seconds": 1.223,
+          "events": {
+            "collect": 0.587,
+            "reset": 1.103
+          }
+        }
+      ],
+      "sockets": [
+        "pickup"
+      ],
+      "aliases": [
+        "panda bun shop",
+        "bamboo steamer",
+        "steamed bun stall",
+        "пароварка панды",
+        "бамбуковая пароварка",
+        "лавка с баоцзы",
+        "熊猫包子铺",
+        "竹蒸笼",
+        "パンダの肉まん屋",
+        "竹のせいろ"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/panda_steamer/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0707ea79d6b86ea767d6954928eaf8a6b8c6fb42/effects/spawn/panda_steamer/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.041,
+        -0.195,
+        2.441
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-koi-spout.glb.gz",
+      "id": "koi-spout",
+      "title": "Koi spout",
+      "ru": "Башня с карпом",
+      "collection": "Sentries",
+      "file": "Models/tavlei-koi-spout.glb",
+      "bytes": 601836,
+      "sha256": "b5a8fb4ea1db721df3382eb532bb6ff6e9ef6da3d69c313da25e93714d4be233",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 0.81,
+          "events": {
+            "armed": 0.81
+          }
+        },
+        {
+          "name": "Fire",
+          "seconds": 2.09,
+          "events": {
+            "release": 0.641,
+            "ready": 2.09
+          }
+        }
+      ],
+      "sockets": [
+        "muzzle"
+      ],
+      "aliases": [
+        "koi water tower",
+        "summon a koi cannon",
+        "water spout turret",
+        "башня с карпом",
+        "водомёт в виде карпа",
+        "водяная пушка кои",
+        "锦鲤水炮",
+        "召唤鲤鱼水塔",
+        "鯉の放水塔",
+        "錦鯉の水鉄砲"
+      ],
+      "studies": [
+        {
+          "slug": "summon/koi_spout/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/f02a3e0eba23cf5f4a8827aaeb9d4043b9e560b4/effects/summon/koi_spout/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.106,
+        0.684,
+        3.027
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-windmill.glb.gz",
+      "id": "windmill",
+      "title": "Windmill",
+      "ru": "Ветряная мельница",
+      "collection": "Landmarks",
+      "file": "Models/tavlei-windmill.glb",
+      "bytes": 628480,
+      "sha256": "5c2e484860c6318db2a99509ce8709cd1d52cc48e6ba26dd7c6bcd4be6c8d4cd",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 2.09,
+          "events": {}
+        },
+        {
+          "name": "Idle",
+          "seconds": 4,
+          "events": {}
+        },
+        {
+          "name": "Break",
+          "seconds": 1.78,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "разрушение мельницы",
+        "постройка мельницы"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/raise_windmill/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/3c1d51b513f07bc9321c077e123db9b938e3c9bd/effects/spawn/raise_windmill/toon.fx.ts"
+        },
+        {
+          "slug": "explosion/windmill_burst/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/3c1d51b513f07bc9321c077e123db9b938e3c9bd/effects/explosion/windmill_burst/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.225,
+        2.148,
+        5.176
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-copper-snail.glb.gz",
+      "id": "copper-snail",
+      "title": "Copper snail",
+      "ru": "Медная улитка",
+      "collection": "Patrol",
+      "file": "Models/tavlei-copper-snail.glb",
+      "bytes": 604268,
+      "sha256": "6aba025dfcb8f470019316938d183719a880ff68cf641c7550394fb3f97b579d",
+      "clips": [
+        {
+          "name": "Patrol",
+          "seconds": 1.2,
+          "events": {
+            "loop": 1.2
+          }
+        },
+        {
+          "name": "Hit",
+          "seconds": 1.7,
+          "events": {
+            "contact": 0,
+            "accent": 0.526,
+            "recovered": 1.7
+          }
+        }
+      ],
+      "sockets": [
+        "bullseye"
+      ],
+      "aliases": [
+        "copper snail target",
+        "snail retreats",
+        "snail shell hit",
+        "медная улитка",
+        "улитка прячется",
+        "удар по раковине",
+        "铜蜗牛",
+        "蜗牛缩壳",
+        "銅のカタツムリ",
+        "殻に隠れるカタツムリ"
+      ],
+      "studies": [
+        {
+          "slug": "impact/copper_snail/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/b7bd982af916a8266b09b2db63eaeaf70addabd4/effects/impact/copper_snail/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.153,
+        -1.172,
+        4.395
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-owl-door.glb.gz",
+      "id": "owl-door",
+      "title": "Owl door",
+      "ru": "Дверь с совой",
+      "collection": "Switches",
+      "file": "Models/tavlei-owl-door.glb",
+      "bytes": 799908,
+      "sha256": "cabda6839f903cc1fac7580770db0d4c2f56d93aa93040ad6234a313a33cd0ee",
+      "clips": [
+        {
+          "name": "Activate",
+          "seconds": 2.9,
+          "events": {
+            "touch": 0.176,
+            "trigger": 0.841,
+            "ready": 1.823
+          }
+        },
+        {
+          "name": "Reset",
+          "seconds": 2.9,
+          "events": {
+            "retract": 1.077,
+            "release": 2.059,
+            "idle": 2.724
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "open an owl door",
+        "unlock a temple door",
+        "unseal a puzzle door",
+        "открыть дверь с совой",
+        "разблокировать храмовую дверь",
+        "отворить дверь в храм",
+        "打开猫头鹰门",
+        "解开神殿大门",
+        "フクロウの扉を開ける",
+        "神殿の扉を解錠する"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/owl_door/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/11bf3fd7ca351b8257e5bd9481468ffb7dc111a3/effects/spawn/owl_door/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.115,
+        -1.172,
+        5.664
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-mimic-snap.glb.gz",
+      "id": "mimic-snap",
+      "title": "Mimic snap",
+      "ru": "Сундук мимик",
+      "collection": "Reveals",
+      "file": "Models/tavlei-mimic-snap.glb",
+      "bytes": 360140,
+      "sha256": "49d3e3927e5cda9b303e7cc137ab902d1ea7856df2d7e10c2b93a9bf4125bfc1",
+      "clips": [
+        {
+          "name": "Open",
+          "seconds": 2.6,
+          "events": {
+            "unlock": 0.215,
+            "release": 0.53,
+            "accent": 0.949
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "mimic chest",
+        "chest monster",
+        "snapping treasure chest",
+        "mimic bite",
+        "сундук мимик",
+        "зубастый сундук",
+        "мимик кусает",
+        "宝箱怪",
+        "咬人的宝箱",
+        "ミミックの宝箱",
+        "噛みつく宝箱"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/mimic_snap/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/90dbc9deea5cda936906b0fff919073613a732ba/effects/spawn/mimic_snap/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.443,
+        2.637,
+        -0.586
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-waffle-roost.glb.gz",
+      "id": "waffle-roost",
+      "title": "Waffle roost",
+      "ru": "Киоск с вафлями",
+      "collection": "Festival",
+      "file": "Models/tavlei-waffle-roost.glb",
+      "bytes": 684772,
+      "sha256": "928536d5edcc70a4fb6a877f86c98eb5f8f19765974ac6ef07b6df4fe95fb063",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 0.848,
+          "events": {
+            "built": 0.848
+          }
+        },
+        {
+          "name": "Cook",
+          "seconds": 1.629,
+          "events": {
+            "cook": 0.399,
+            "ready": 1.629
+          }
+        },
+        {
+          "name": "Serve",
+          "seconds": 1.223,
+          "events": {
+            "collect": 0.587,
+            "reset": 1.103
+          }
+        }
+      ],
+      "sockets": [
+        "pickup"
+      ],
+      "aliases": [
+        "waffle stand",
+        "open the waffle iron",
+        "rooster waffle bakery",
+        "киоск с вафлями",
+        "открыть вафельницу",
+        "вафельная лавка",
+        "华夫饼摊",
+        "打开松饼机",
+        "ワッフル屋台",
+        "ワッフルメーカーを開く"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/waffle_roost/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0707ea79d6b86ea767d6954928eaf8a6b8c6fb42/effects/spawn/waffle_roost/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.034,
+        0.391,
+        1.172
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-storm-belfry.glb.gz",
+      "id": "storm-belfry",
+      "title": "Storm belfry",
+      "ru": "Грозовая колокольня",
+      "collection": "Sentries",
+      "file": "Models/tavlei-storm-belfry.glb",
+      "bytes": 744492,
+      "sha256": "04ce0c99b434e99bdd74854212f18d29afb4bf31194b9cb1e822b3fcd71081c2",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 0.81,
+          "events": {
+            "armed": 0.81
+          }
+        },
+        {
+          "name": "Fire",
+          "seconds": 2.09,
+          "events": {
+            "release": 0.836,
+            "ready": 2.09
+          }
+        }
+      ],
+      "sockets": [
+        "muzzle"
+      ],
+      "aliases": [
+        "lightning bell tower",
+        "thunder bell turret",
+        "грозовая колокольня",
+        "колокол молний",
+        "громовая башня с колоколом",
+        "雷电钟楼",
+        "闪电鸣钟塔",
+        "雷の鐘楼",
+        "稲妻の鐘塔"
+      ],
+      "studies": [
+        {
+          "slug": "summon/storm_belfry/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/f02a3e0eba23cf5f4a8827aaeb9d4043b9e560b4/effects/summon/storm_belfry/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.036,
+        -0.977,
+        4.199
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-spring-ram.glb.gz",
+      "id": "spring-ram",
+      "title": "Spring ram",
+      "ru": "Баран на колёсах",
+      "collection": "Patrol",
+      "file": "Models/tavlei-spring-ram.glb",
+      "bytes": 703284,
+      "sha256": "80694ac3ed62a141e7145ee34f710001962fe96991d6a53b5428f069f3def181",
+      "clips": [
+        {
+          "name": "Patrol",
+          "seconds": 1.2,
+          "events": {
+            "loop": 1.2
+          }
+        },
+        {
+          "name": "Hit",
+          "seconds": 1.7,
+          "events": {
+            "contact": 0,
+            "accent": 0.443,
+            "recovered": 1.7
+          }
+        }
+      ],
+      "sockets": [
+        "bullseye"
+      ],
+      "aliases": [
+        "ram cart hit",
+        "battering ram recoil",
+        "spring ram target",
+        "баран на колёсах",
+        "пружинный таран",
+        "удар по барану",
+        "发条公羊",
+        "公羊撞车",
+        "ぜんまいの羊",
+        "羊の突撃車"
+      ],
+      "studies": [
+        {
+          "slug": "impact/spring_ram/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/b7bd982af916a8266b09b2db63eaeaf70addabd4/effects/impact/spring_ram/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.415,
+        4.688,
+        -2.93
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-lotus-geode.glb.gz",
+      "id": "lotus-geode",
+      "title": "Lotus geode",
+      "ru": "Лотос с кристаллом",
+      "collection": "Reveals",
+      "file": "Models/tavlei-lotus-geode.glb",
+      "bytes": 295416,
+      "sha256": "bf551a9372df7c4d259ca4ee85ef59732252ebe7b3129c6a53fc86f8fe22d6bb",
+      "clips": [
+        {
+          "name": "Open",
+          "seconds": 2.6,
+          "events": {
+            "unlock": 0.168,
+            "release": 0.738,
+            "accent": 1.382
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "lotus gem",
+        "opening jade lotus",
+        "lotus with a jewel",
+        "лотос с кристаллом",
+        "раскрытие нефритового лотоса",
+        "самоцвет в лотосе",
+        "莲花宝石",
+        "莲花绽放",
+        "宝石の蓮",
+        "開く蓮の花"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/lotus_geode/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/90dbc9deea5cda936906b0fff919073613a732ba/effects/spawn/lotus_geode/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.248,
+        -0.098,
+        -0.977
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-whale-dock.glb.gz",
+      "id": "whale-dock",
+      "title": "Whale dock",
+      "ru": "Эллинг-кит",
+      "collection": "Seafront",
+      "file": "Models/tavlei-whale-dock.glb",
+      "bytes": 841228,
+      "sha256": "07af35fbc9e861bb05856a91f305709a42b1937f2db9780d3e92785f61d981f4",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 2.4,
+          "events": {
+            "seal": 1.964,
+            "ready": 2.4
+          }
+        },
+        {
+          "name": "Idle",
+          "seconds": 4,
+          "events": {}
+        },
+        {
+          "name": "Break",
+          "seconds": 1.96,
+          "events": {
+            "crack": 0.104,
+            "clear": 1.96
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "destroy the whale boathouse",
+        "break the whale dock",
+        "whale dock collapse",
+        "разрушить эллинг-кит",
+        "сломать лодочный дом",
+        "обрушение китового дока",
+        "摧毁鲸鱼船坞",
+        "鲸鱼船屋倒塌",
+        "クジラの船小屋を壊す",
+        "クジラのドックが崩れる",
+        "build a whale boathouse",
+        "raise the whale dock",
+        "build a whale boat shed",
+        "построить эллинг-кит",
+        "возвести лодочный дом",
+        "постройка китового дока",
+        "建造鲸鱼船坞",
+        "建造鲸鱼船屋",
+        "クジラの船小屋を建てる",
+        "クジラのドックを建設"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/raise_whale_dock/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/8b8466017ea7cf48fc803dad7678478557e0a1fd/effects/spawn/raise_whale_dock/toon.fx.ts"
+        },
+        {
+          "slug": "explosion/whale_dock_breach/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/8b8466017ea7cf48fc803dad7678478557e0a1fd/effects/explosion/whale_dock_breach/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.239,
+        0.391,
+        4.199
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-cloud-keep.glb.gz",
+      "id": "cloud-keep",
+      "title": "Cloud keep",
+      "ru": "Облачная крепость",
+      "collection": "Wonders",
+      "file": "Models/tavlei-cloud-keep.glb",
+      "bytes": 158416,
+      "sha256": "639d2ac387d1ee59e34a3c38b02dc6f259d83960e86ccef9d0aa285c505f58c6",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "облачная крепость"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/cloud_keep/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/cloud_keep/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.311,
+        0,
+        13.086
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-orchard-cart.glb.gz",
+      "id": "orchard-cart",
+      "title": "Orchard cart",
+      "ru": "Тележка с фруктами",
+      "collection": "Caravan",
+      "file": "Models/tavlei-orchard-cart.glb",
+      "bytes": 611684,
+      "sha256": "f53ffdc5aa72724acb750d5ef679b3d686bead4f3b2d829077483105706b1005",
+      "clips": [
+        {
+          "name": "Deploy",
+          "seconds": 2.9,
+          "events": {
+            "release": 0.083,
+            "brace": 1.079,
+            "ready": 1.674
+          }
+        },
+        {
+          "name": "Pack",
+          "seconds": 2.9,
+          "events": {
+            "close": 1.226,
+            "fold": 1.821,
+            "packed": 2.817
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "open a fruit cart",
+        "fruit stand",
+        "market cart",
+        "deploy a market stall",
+        "тележка с фруктами",
+        "фруктовая лавка",
+        "рыночный прилавок",
+        "水果摊车",
+        "水果摊开张",
+        "果物の屋台",
+        "フルーツワゴン"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/orchard_cart/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/cf5463c272a37befdad1efb9a542c663b1c33f4d/effects/spawn/orchard_cart/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.166,
+        0.195,
+        7.715
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-monarch.glb.gz",
+      "id": "monarch",
+      "title": "Monarch",
+      "ru": "Бабочка монарх",
+      "collection": "Wildflight",
+      "file": "Models/tavlei-monarch.glb",
+      "bytes": 896736,
+      "sha256": "cfbd92edf9c885f5c12dc9d96beda1ce47d8384447bb79c9dcb3a1d34c51a764",
+      "clips": [
+        {
+          "name": "Takeoff",
+          "seconds": 2.54,
+          "events": {}
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.28575,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "butterflies",
+        "fluttering butterflies",
+        "monarch butterfly",
+        "бабочки",
+        "стая бабочек",
+        "蝴蝶",
+        "蝶群",
+        "蝶の群れ",
+        "チョウ"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/meadow_wake/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/b5048d848a0989ff192955c44d66c0cbf06e184e/effects/spawn/meadow_wake/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.284,
+        -2.051,
+        1.758
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-cherry.glb.gz",
+      "id": "cherry",
+      "title": "Cherry",
+      "ru": "Сакура",
+      "collection": "Woodcut",
+      "file": "Models/tavlei-cherry.glb",
+      "bytes": 495444,
+      "sha256": "eec0e88538161f107c0435d9519661eeacefec89bb1a2c238428b38d401dc6c1",
+      "clips": [
+        {
+          "name": "Fell",
+          "seconds": 2.5,
+          "events": {
+            "cut": 0.072,
+            "brush": 0.941,
+            "land": 1.177
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "cut down a cherry tree",
+        "falling sakura tree",
+        "felling a flowering cherry",
+        "срубить сакуру",
+        "падает цветущая вишня",
+        "рубка вишни",
+        "砍樱花树",
+        "樱花树倒下",
+        "桜の木を切る",
+        "桜の木が倒れる"
+      ],
+      "studies": [
+        {
+          "slug": "death/cherry_fall/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/49db29d6e562c3ed66743b44b5ba1d4ba076f062/effects/death/cherry_fall/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        2.22,
+        24.512,
+        16.113
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-popcorn-parade.glb.gz",
+      "id": "popcorn-parade",
+      "title": "Popcorn parade",
+      "ru": "Киоск с попкорном",
+      "collection": "Festival",
+      "file": "Models/tavlei-popcorn-parade.glb",
+      "bytes": 1179876,
+      "sha256": "c5d95e5a24e28ccca2b1a71058150305322406a8e00dde1c60fd92c82829f4a1",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 0.848,
+          "events": {
+            "built": 0.848
+          }
+        },
+        {
+          "name": "Cook",
+          "seconds": 1.629,
+          "events": {
+            "cook": 0.608,
+            "ready": 1.629
+          }
+        },
+        {
+          "name": "Serve",
+          "seconds": 1.223,
+          "events": {
+            "collect": 0.587,
+            "reset": 1.103
+          }
+        }
+      ],
+      "sockets": [
+        "pickup"
+      ],
+      "aliases": [
+        "popcorn stand",
+        "popcorn kettle",
+        "striped popcorn booth",
+        "киоск с попкорном",
+        "котёл для попкорна",
+        "лавка попкорна",
+        "爆米花摊",
+        "爆米花机",
+        "ポップコーン屋台",
+        "ポップコーンマシン"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/popcorn_parade/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0707ea79d6b86ea767d6954928eaf8a6b8c6fb42/effects/spawn/popcorn_parade/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.044,
+        0.684,
+        1.367
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-snow-cone.glb.gz",
+      "id": "snow-cone",
+      "title": "Snow cone",
+      "ru": "Киоск с ледяной стружкой",
+      "collection": "Festival",
+      "file": "Models/tavlei-snow-cone.glb",
+      "bytes": 930344,
+      "sha256": "e69c3f1596b13f8c1ad8628fb05cd4acca6c02488340ef096df93cecd524daac",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 0.848,
+          "events": {
+            "built": 0.848
+          }
+        },
+        {
+          "name": "Cook",
+          "seconds": 1.629,
+          "events": {
+            "cook": 0.669,
+            "ready": 1.629
+          }
+        },
+        {
+          "name": "Serve",
+          "seconds": 1.223,
+          "events": {
+            "collect": 0.587,
+            "reset": 1.103
+          }
+        }
+      ],
+      "sockets": [
+        "pickup"
+      ],
+      "aliases": [
+        "penguin ice shop",
+        "shaved ice stall",
+        "snow cone kiosk",
+        "киоск с ледяной стружкой",
+        "лавка пингвина",
+        "снежный десерт",
+        "企鹅冰铺",
+        "刨冰小店",
+        "ペンギンの氷屋",
+        "かき氷の屋台"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/snow_cone/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0707ea79d6b86ea767d6954928eaf8a6b8c6fb42/effects/spawn/snow_cone/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.017,
+        0.195,
+        0.879
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-clack-crab.glb.gz",
+      "id": "clack-crab",
+      "title": "Clack crab",
+      "ru": "Краб на колёсах",
+      "collection": "Patrol",
+      "file": "Models/tavlei-clack-crab.glb",
+      "bytes": 448280,
+      "sha256": "427cae6557f45708c61850ef02a16ec1b0cd23698c444c6a8a28211df3858097",
+      "clips": [
+        {
+          "name": "Patrol",
+          "seconds": 1.2,
+          "events": {
+            "loop": 1.2
+          }
+        },
+        {
+          "name": "Hit",
+          "seconds": 1.7,
+          "events": {
+            "contact": 0,
+            "accent": 0.217,
+            "recovered": 1.7
+          }
+        }
+      ],
+      "sockets": [
+        "bullseye"
+      ],
+      "aliases": [
+        "tin crab target",
+        "windup crab hit",
+        "clockwork crab claws",
+        "попадание по крабу",
+        "жестяной краб",
+        "мишень с клешнями",
+        "铁皮螃蟹",
+        "螃蟹靶子",
+        "ブリキのカニ",
+        "カニの的"
+      ],
+      "studies": [
+        {
+          "slug": "impact/clack_crab/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/b7bd982af916a8266b09b2db63eaeaf70addabd4/effects/impact/clack_crab/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.065,
+        4.004,
+        -4.004
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-puffer-blimp.glb.gz",
+      "id": "puffer-blimp",
+      "title": "Puffer blimp",
+      "ru": "Дирижабль-иглобрюх",
+      "collection": "Patrol",
+      "file": "Models/tavlei-puffer-blimp.glb",
+      "bytes": 771340,
+      "sha256": "8181e04081cc0260c1708e41b28e9941457e9863a59898183c5955be5fc2cff3",
+      "clips": [
+        {
+          "name": "Patrol",
+          "seconds": 1.2,
+          "events": {
+            "loop": 1.2
+          }
+        },
+        {
+          "name": "Hit",
+          "seconds": 1.7,
+          "events": {
+            "contact": 0,
+            "accent": 0.301,
+            "recovered": 1.7
+          }
+        }
+      ],
+      "sockets": [
+        "bullseye"
+      ],
+      "aliases": [
+        "pufferfish hit",
+        "puffer balloon",
+        "spiky fish blimp",
+        "удар по иглобрюху",
+        "рыба дирижабль",
+        "шар с шипами",
+        "河豚飞艇",
+        "膨胀河豚",
+        "フグの飛行船",
+        "ふくらむフグ"
+      ],
+      "studies": [
+        {
+          "slug": "impact/puffer_blimp/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/b7bd982af916a8266b09b2db63eaeaf70addabd4/effects/impact/puffer_blimp/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.374,
+        9.18,
+        9.082
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-acorn-sling.glb.gz",
+      "id": "acorn-sling",
+      "title": "Acorn sling",
+      "ru": "Катапульта с желудями",
+      "collection": "Sentries",
+      "file": "Models/tavlei-acorn-sling.glb",
+      "bytes": 646160,
+      "sha256": "d686a4ae2be2c14016d3eaf6471a02dbcd03f33b2c09e3fe390479c8ae4d2a85",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 0.81,
+          "events": {
+            "armed": 0.81
+          }
+        },
+        {
+          "name": "Fire",
+          "seconds": 2.09,
+          "events": {
+            "release": 0.723,
+            "ready": 2.09
+          }
+        }
+      ],
+      "sockets": [
+        "muzzle"
+      ],
+      "aliases": [
+        "acorn catapult",
+        "oak sling tower",
+        "acorn launcher",
+        "катапульта с желудями",
+        "дубовая башня с пращой",
+        "ореховый метатель",
+        "橡果投石机",
+        "橡树投弹塔",
+        "どんぐりの投石機",
+        "樫の投擲塔"
+      ],
+      "studies": [
+        {
+          "slug": "summon/acorn_sling/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/f02a3e0eba23cf5f4a8827aaeb9d4043b9e560b4/effects/summon/acorn_sling/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.182,
+        0.293,
+        -0.391
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-prism-spire.glb.gz",
+      "id": "prism-spire",
+      "title": "Prism spire",
+      "ru": "Ледяная призматическая башня",
+      "collection": "Sentries",
+      "file": "Models/tavlei-prism-spire.glb",
+      "bytes": 398988,
+      "sha256": "b4fe5c80e06c7702e79596d75556a4a907f8aeed69851e19d3b77113215a015d",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 0.81,
+          "events": {
+            "armed": 0.81
+          }
+        },
+        {
+          "name": "Fire",
+          "seconds": 2.09,
+          "events": {
+            "release": 0.914,
+            "ready": 2.09
+          }
+        }
+      ],
+      "sockets": [
+        "muzzle"
+      ],
+      "aliases": [
+        "frost prism tower",
+        "focusing ice spire",
+        "crystal lens turret",
+        "ледяная призматическая башня",
+        "морозный шпиль с линзой",
+        "кристальная турель",
+        "冰晶棱镜塔",
+        "聚光冰塔",
+        "氷のプリズム塔",
+        "氷晶の集光塔"
+      ],
+      "studies": [
+        {
+          "slug": "summon/prism_spire/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/f02a3e0eba23cf5f4a8827aaeb9d4043b9e560b4/effects/summon/prism_spire/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.392,
+        0.586,
+        -1.855
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-crab-cannery.glb.gz",
+      "id": "crab-cannery",
+      "title": "Crab cannery",
+      "ru": "Крабовый завод",
+      "collection": "Seafront",
+      "file": "Models/tavlei-crab-cannery.glb",
+      "bytes": 931984,
+      "sha256": "bf16ef1c4d5d609459fa985318adbde56655048e38f1d2f5d3f50641c5249b41",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 2.4,
+          "events": {
+            "seal": 1.964,
+            "ready": 2.4
+          }
+        },
+        {
+          "name": "Idle",
+          "seconds": 4,
+          "events": {}
+        },
+        {
+          "name": "Break",
+          "seconds": 1.96,
+          "events": {
+            "crack": 0.104,
+            "clear": 1.96
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "destroy the crab cannery",
+        "blow up the crab factory",
+        "cannery explosion",
+        "взорвать крабовый завод",
+        "разрушить консервную фабрику",
+        "взрыв консервного завода",
+        "炸毁螃蟹罐头厂",
+        "海鲜工厂爆炸",
+        "カニの缶詰工場を壊す",
+        "水産工場が爆発",
+        "build a crab cannery",
+        "build the crab factory",
+        "assemble a seafood cannery",
+        "построить крабовый завод",
+        "возвести консервную фабрику",
+        "постройка консервного завода",
+        "建造螃蟹罐头厂",
+        "建海鲜工厂",
+        "カニの缶詰工場を建てる",
+        "水産工場を建設"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/raise_crab_cannery/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/8b8466017ea7cf48fc803dad7678478557e0a1fd/effects/spawn/raise_crab_cannery/toon.fx.ts"
+        },
+        {
+          "slug": "explosion/crab_cannery_burst/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/8b8466017ea7cf48fc803dad7678478557e0a1fd/effects/explosion/crab_cannery_burst/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.255,
+        -0.098,
+        0.586
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-shell-opera.glb.gz",
+      "id": "shell-opera",
+      "title": "Shell opera",
+      "ru": "Театр-ракушка",
+      "collection": "Seafront",
+      "file": "Models/tavlei-shell-opera.glb",
+      "bytes": 992316,
+      "sha256": "0ae6980764e485ad7f85c5798388e2480310e392d3d262a51d762f02a1a719d5",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 2.4,
+          "events": {
+            "seal": 1.964,
+            "ready": 2.4
+          }
+        },
+        {
+          "name": "Idle",
+          "seconds": 4,
+          "events": {}
+        },
+        {
+          "name": "Break",
+          "seconds": 1.96,
+          "events": {
+            "crack": 0.104,
+            "clear": 1.96
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "destroy the shell opera house",
+        "break the shell theatre",
+        "collapse the seashell theater",
+        "разрушить театр-ракушку",
+        "обрушение оперного театра",
+        "взорвать морской театр",
+        "摧毁贝壳歌剧院",
+        "海边剧院倒塌",
+        "貝殻の劇場を壊す",
+        "海辺のオペラ座が崩れる",
+        "build a shell opera house",
+        "build the seashell theater",
+        "raise a coastal theatre",
+        "построить театр-ракушку",
+        "постройка оперного театра",
+        "возвести морской театр",
+        "建造贝壳歌剧院",
+        "搭建海边剧院",
+        "貝殻の劇場を建てる",
+        "海辺のオペラ座を建設"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/raise_shell_opera/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/8b8466017ea7cf48fc803dad7678478557e0a1fd/effects/spawn/raise_shell_opera/toon.fx.ts"
+        },
+        {
+          "slug": "explosion/shell_opera_fall/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/8b8466017ea7cf48fc803dad7678478557e0a1fd/effects/explosion/shell_opera_fall/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.255,
+        0.098,
+        4.297
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-tide-clock.glb.gz",
+      "id": "tide-clock",
+      "title": "Tide clock",
+      "ru": "Приливные часы",
+      "collection": "Seafront",
+      "file": "Models/tavlei-tide-clock.glb",
+      "bytes": 1200256,
+      "sha256": "2344e100f6ad4c31f07649558e5c9cb6a477ea713a49d95752529a782e46d37c",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 2.4,
+          "events": {
+            "seal": 1.964,
+            "ready": 2.4
+          }
+        },
+        {
+          "name": "Idle",
+          "seconds": 4,
+          "events": {}
+        },
+        {
+          "name": "Break",
+          "seconds": 1.96,
+          "events": {
+            "crack": 0.104,
+            "clear": 1.96
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "destroy the tide clock",
+        "shatter the harbor clock",
+        "tide tower collapse",
+        "разрушить приливные часы",
+        "разбить портовую башню с часами",
+        "обрушение приливной башни",
+        "摧毁潮汐钟楼",
+        "港口时钟倒塌",
+        "潮汐時計を壊す",
+        "港の時計台が崩れる",
+        "build a tide clock",
+        "raise a harbor clock",
+        "assemble the tide tower",
+        "построить приливные часы",
+        "возвести портовую башню с часами",
+        "постройка приливной башни",
+        "建造潮汐钟楼",
+        "建港口时钟",
+        "潮汐時計を建てる",
+        "港の時計台を建設"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/raise_tide_clock/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/8b8466017ea7cf48fc803dad7678478557e0a1fd/effects/spawn/raise_tide_clock/toon.fx.ts"
+        },
+        {
+          "slug": "explosion/tide_clock_shatter/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/8b8466017ea7cf48fc803dad7678478557e0a1fd/effects/explosion/tide_clock_shatter/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.169,
+        -0.098,
+        6.641
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-gatehouse.glb.gz",
+      "id": "gatehouse",
+      "title": "Gatehouse",
+      "ru": "Крепостные ворота",
+      "collection": "Landmarks",
+      "file": "Models/tavlei-gatehouse.glb",
+      "bytes": 545844,
+      "sha256": "fdd092d08a5ef6162bb69302778d99c51f6bd649d885b1cfcfa60cc886d36ad9",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 2.09,
+          "events": {}
+        },
+        {
+          "name": "Idle",
+          "seconds": 4,
+          "events": {}
+        },
+        {
+          "name": "Break",
+          "seconds": 1.78,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "пролом в крепостных воротах",
+        "постройка крепостных ворот"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/raise_gatehouse/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/3c1d51b513f07bc9321c077e123db9b938e3c9bd/effects/spawn/raise_gatehouse/toon.fx.ts"
+        },
+        {
+          "slug": "explosion/gatehouse_breach/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/3c1d51b513f07bc9321c077e123db9b938e3c9bd/effects/explosion/gatehouse_breach/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.211,
+        -0.195,
+        1.953
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-observatory.glb.gz",
+      "id": "observatory",
+      "title": "Observatory",
+      "ru": "Обсерватория",
+      "collection": "Landmarks",
+      "file": "Models/tavlei-observatory.glb",
+      "bytes": 745128,
+      "sha256": "74aed64bed4384401cf4e4db301efe977a612038ff23a3f9bac674efd90ec0a6",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 2.09,
+          "events": {}
+        },
+        {
+          "name": "Idle",
+          "seconds": 4,
+          "events": {}
+        },
+        {
+          "name": "Break",
+          "seconds": 1.78,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "взрыв обсерватории",
+        "постройка обсерватории"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/raise_star_dome/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/3c1d51b513f07bc9321c077e123db9b938e3c9bd/effects/spawn/raise_star_dome/toon.fx.ts"
+        },
+        {
+          "slug": "explosion/star_dome_rupture/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/3c1d51b513f07bc9321c077e123db9b938e3c9bd/effects/explosion/star_dome_rupture/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.258,
+        0,
+        4.102
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-tea-house.glb.gz",
+      "id": "tea-house",
+      "title": "Tea house",
+      "ru": "Чайный дом",
+      "collection": "Landmarks",
+      "file": "Models/tavlei-tea-house.glb",
+      "bytes": 735512,
+      "sha256": "42be4754f31010e7c4e6bef1cbd567fdbe8b071b004ce05372e5e4767fd25328",
+      "clips": [
+        {
+          "name": "Build",
+          "seconds": 2.09,
+          "events": {}
+        },
+        {
+          "name": "Idle",
+          "seconds": 4,
+          "events": {}
+        },
+        {
+          "name": "Break",
+          "seconds": 1.78,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "обрушение чайного дома",
+        "постройка чайного дома"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/raise_tea_house/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/3c1d51b513f07bc9321c077e123db9b938e3c9bd/effects/spawn/raise_tea_house/toon.fx.ts"
+        },
+        {
+          "slug": "explosion/tea_house_fall/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/3c1d51b513f07bc9321c077e123db9b938e3c9bd/effects/explosion/tea_house_fall/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.191,
+        3.906,
+        6.152
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-finch-lever.glb.gz",
+      "id": "finch-lever",
+      "title": "Finch lever",
+      "ru": "Рычаг с зябликом",
+      "collection": "Switches",
+      "file": "Models/tavlei-finch-lever.glb",
+      "bytes": 491404,
+      "sha256": "934332cf78d6c8db78f93b147f30085d875055219c81dc86a6e85d86a2364e18",
+      "clips": [
+        {
+          "name": "Activate",
+          "seconds": 2.9,
+          "events": {
+            "touch": 0.183,
+            "trigger": 0.764,
+            "ready": 1.457
+          }
+        },
+        {
+          "name": "Reset",
+          "seconds": 2.9,
+          "events": {
+            "retract": 1.443,
+            "release": 2.136,
+            "idle": 2.717
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "pull a brass lever",
+        "flip a temple switch",
+        "activate a lever",
+        "потянуть рычаг",
+        "повернуть рычаг",
+        "дёрнуть за рычаг",
+        "拉动机关拉杆",
+        "扳下拉杆",
+        "レバーを引く",
+        "仕掛けのレバーを倒す"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/finch_lever/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/11bf3fd7ca351b8257e5bd9481468ffb7dc111a3/effects/spawn/finch_lever/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.111,
+        -1.27,
+        3.809
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-lily-plate.glb.gz",
+      "id": "lily-plate",
+      "title": "Lily plate",
+      "ru": "Нажимная плита",
+      "collection": "Switches",
+      "file": "Models/tavlei-lily-plate.glb",
+      "bytes": 637484,
+      "sha256": "d156af1ec68496c59dfbd515b305f5e60119824b7bfe38f240f3af56e84d8aa2",
+      "clips": [
+        {
+          "name": "Activate",
+          "seconds": 2.9,
+          "events": {
+            "touch": 0.159,
+            "trigger": 0.622,
+            "ready": 1.731
+          }
+        },
+        {
+          "name": "Reset",
+          "seconds": 2.9,
+          "events": {
+            "retract": 1.169,
+            "release": 2.278,
+            "idle": 2.741
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "step on a pressure plate",
+        "press a lotus plate",
+        "activate a floor switch",
+        "наступить на нажимную плиту",
+        "активировать плиту с лотосом",
+        "нажать напольный выключатель",
+        "踩下压力板",
+        "触发莲花踏板",
+        "床のスイッチを踏む",
+        "感圧板を踏む"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/lily_plate/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/11bf3fd7ca351b8257e5bd9481468ffb7dc111a3/effects/spawn/lily_plate/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.094,
+        1.172,
+        4.785
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-sun-mirror.glb.gz",
+      "id": "sun-mirror",
+      "title": "Sun mirror",
+      "ru": "Солнечное зеркало",
+      "collection": "Switches",
+      "file": "Models/tavlei-sun-mirror.glb",
+      "bytes": 544244,
+      "sha256": "3b9d26f3562a438ba7fec780995d78ceacf75041cf01e29e929c2a1609ab51b3",
+      "clips": [
+        {
+          "name": "Activate",
+          "seconds": 2.9,
+          "events": {
+            "touch": 0.116,
+            "trigger": 1.278,
+            "ready": 1.666
+          }
+        },
+        {
+          "name": "Reset",
+          "seconds": 2.9,
+          "events": {
+            "retract": 1.234,
+            "release": 1.622,
+            "idle": 2.784
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "rotate a sun mirror",
+        "turn a puzzle mirror",
+        "align a temple mirror",
+        "повернуть солнечное зеркало",
+        "развернуть зеркало в храме",
+        "направить зеркало",
+        "旋转太阳镜机关",
+        "转动神庙反射镜",
+        "太陽の鏡を回す",
+        "神殿の鏡を向ける"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/sun_mirror/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/11bf3fd7ca351b8257e5bd9481468ffb7dc111a3/effects/spawn/sun_mirror/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.059,
+        0.488,
+        1.367
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-cuckoo-tower.glb.gz",
+      "id": "cuckoo-tower",
+      "title": "Cuckoo tower",
+      "ru": "Башня с часами",
+      "collection": "Caravan",
+      "file": "Models/tavlei-cuckoo-tower.glb",
+      "bytes": 462020,
+      "sha256": "25d652be1ec3afd7b077550bc6e6776222243e88a4823b914dfcde891556bc11",
+      "clips": [
+        {
+          "name": "Deploy",
+          "seconds": 2.9,
+          "events": {
+            "release": 0.143,
+            "brace": 1.163,
+            "ready": 1.721
+          }
+        },
+        {
+          "name": "Pack",
+          "seconds": 2.9,
+          "events": {
+            "close": 1.179,
+            "fold": 1.737,
+            "packed": 2.757
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "raise a clock tower",
+        "cuckoo clock tower",
+        "cuckoo clock",
+        "башня с часами",
+        "часы с кукушкой",
+        "часовая башня",
+        "升起钟楼",
+        "布谷鸟钟",
+        "時計塔を建てる",
+        "鳩時計"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/cuckoo_tower/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/cf5463c272a37befdad1efb9a542c663b1c33f4d/effects/spawn/cuckoo_tower/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.114,
+        -2.148,
+        7.227
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-moon-stage.glb.gz",
+      "id": "moon-stage",
+      "title": "Moon stage",
+      "ru": "Кукольный театр",
+      "collection": "Caravan",
+      "file": "Models/tavlei-moon-stage.glb",
+      "bytes": 623580,
+      "sha256": "c3c9c12924e429bb2d16b3bb585d901bd9f41cc7e56ab21bf0187a2024d5c964",
+      "clips": [
+        {
+          "name": "Deploy",
+          "seconds": 2.9,
+          "events": {
+            "release": 0.198,
+            "brace": 0.843,
+            "ready": 1.738
+          }
+        },
+        {
+          "name": "Pack",
+          "seconds": 2.9,
+          "events": {
+            "close": 1.162,
+            "fold": 2.057,
+            "packed": 2.702
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "open theatre curtains",
+        "puppet theatre",
+        "theater curtains",
+        "кукольный театр",
+        "открыть занавес",
+        "лунная сцена",
+        "拉开舞台幕布",
+        "木偶剧场",
+        "舞台の幕が開く",
+        "人形劇場"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/moon_stage/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/cf5463c272a37befdad1efb9a542c663b1c33f4d/effects/spawn/moon_stage/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.357,
+        1.172,
+        0.488
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-ridge-tent.glb.gz",
+      "id": "ridge-tent",
+      "title": "Ridge tent",
+      "ru": "Палатка",
+      "collection": "Caravan",
+      "file": "Models/tavlei-ridge-tent.glb",
+      "bytes": 353844,
+      "sha256": "0af57f60db2915c220dd6f47e863d3e3787bcc8dad57de933debfcc782224cf5",
+      "clips": [
+        {
+          "name": "Deploy",
+          "seconds": 2.9,
+          "events": {
+            "release": 0.136,
+            "brace": 1.246,
+            "ready": 1.786
+          }
+        },
+        {
+          "name": "Pack",
+          "seconds": 2.9,
+          "events": {
+            "close": 1.114,
+            "fold": 1.654,
+            "packed": 2.764
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "pitch a tent",
+        "unfold a camping tent",
+        "set up camp",
+        "поставить палатку",
+        "разбить палатку",
+        "развернуть палатку",
+        "搭帐篷",
+        "撑开露营帐篷",
+        "テントを張る",
+        "キャンプのテント"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/ridge_tent/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/cf5463c272a37befdad1efb9a542c663b1c33f4d/effects/spawn/ridge_tent/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.149,
+        1.367,
+        -6.152
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-coin-coffer.glb.gz",
+      "id": "coin-coffer",
+      "title": "Coin coffer",
+      "ru": "Сундук с монетами",
+      "collection": "Reveals",
+      "file": "Models/tavlei-coin-coffer.glb",
+      "bytes": 660716,
+      "sha256": "3bcc8ae718cebbc9a5310484ca9ee47b75655808143851f2247dfbb61f6c7241",
+      "clips": [
+        {
+          "name": "Open",
+          "seconds": 2.6,
+          "events": {
+            "unlock": 0.237,
+            "release": 0.568,
+            "accent": 1.514
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "open the coin chest",
+        "gold coin chest",
+        "treasure coffer",
+        "coins out of a chest",
+        "открыть сундук с монетами",
+        "сундук с золотом",
+        "монеты из сундука",
+        "打开金币宝箱",
+        "金币宝箱",
+        "金貨の宝箱を開ける",
+        "金貨の宝箱"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/coin_coffer/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/90dbc9deea5cda936906b0fff919073613a732ba/effects/spawn/coin_coffer/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.28,
+        0.977,
+        -0.195
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-sun-shrine.glb.gz",
+      "id": "sun-shrine",
+      "title": "Sun shrine",
+      "ru": "Солнечный храм",
+      "collection": "Reveals",
+      "file": "Models/tavlei-sun-shrine.glb",
+      "bytes": 514088,
+      "sha256": "7f3569eae9acc006b2810b616595ebc532cd3d27b7d21ea5b0e3ff77e9df0db6",
+      "clips": [
+        {
+          "name": "Open",
+          "seconds": 2.6,
+          "events": {
+            "unlock": 0.206,
+            "release": 0.793,
+            "accent": 1.649
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "open the sun shrine",
+        "winged sun",
+        "sun shrine doors",
+        "sun temple",
+        "солнечный храм",
+        "крылатое солнце",
+        "ворота храма солнца",
+        "太阳神庙",
+        "有翼太阳",
+        "太陽の神殿",
+        "翼のある太陽"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/sun_shrine/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/90dbc9deea5cda936906b0fff919073613a732ba/effects/spawn/sun_shrine/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.34,
+        0,
+        3.418
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-bat.glb.gz",
+      "id": "bat",
+      "title": "Bat",
+      "ru": "Летучая мышь",
+      "collection": "Wildflight",
+      "file": "Models/tavlei-bat.glb",
+      "bytes": 461536,
+      "sha256": "b1ee3b3f1d8696c468faecdc0c203897739d2b907faf46a2c3ea4cdee0aeb781",
+      "clips": [
+        {
+          "name": "Takeoff",
+          "seconds": 1.96,
+          "events": {}
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.228667,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "swarm of bats",
+        "bats",
+        "bat swarm",
+        "стая летучих мышей",
+        "летучие мыши",
+        "蝙蝠群",
+        "蝙蝠",
+        "コウモリの群れ",
+        "コウモリ"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/roost_bats/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/b5048d848a0989ff192955c44d66c0cbf06e184e/effects/spawn/roost_bats/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.395,
+        -2.832,
+        11.914
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-crane.glb.gz",
+      "id": "crane",
+      "title": "Crane",
+      "ru": "Журавль",
+      "collection": "Wildflight",
+      "file": "Models/tavlei-crane.glb",
+      "bytes": 516504,
+      "sha256": "ea0094af4c5c7977eb7b487acbb56bf52a40f509236bf4430363a0a484cd47ba",
+      "clips": [
+        {
+          "name": "Takeoff",
+          "seconds": 2.71,
+          "events": {}
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.621042,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "cranes taking off",
+        "pair of cranes",
+        "water birds",
+        "взлёт журавлей",
+        "журавли",
+        "丹顶鹤",
+        "白鹤起飞",
+        "丹頂鶴",
+        "鶴が飛び立つ"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/crane_pair/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/b5048d848a0989ff192955c44d66c0cbf06e184e/effects/spawn/crane_pair/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.663,
+        2.246,
+        -7.422
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-swallow.glb.gz",
+      "id": "swallow",
+      "title": "Swallow",
+      "ru": "Ласточка",
+      "collection": "Wildflight",
+      "file": "Models/tavlei-swallow.glb",
+      "bytes": 428252,
+      "sha256": "b0f944d7b897691acea5d91a7cc6496afa7ddfee3c73397eff5f6f09cd52c776",
+      "clips": [
+        {
+          "name": "Takeoff",
+          "seconds": 2.14,
+          "events": {}
+        },
+        {
+          "name": "Fly",
+          "seconds": 0.285333,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "flock of birds",
+        "birds take flight",
+        "swallows",
+        "birds scatter",
+        "стая птиц",
+        "взлетают птицы",
+        "ласточки",
+        "群鸟起飞",
+        "燕子",
+        "鳥の群れ",
+        "ツバメ"
+      ],
+      "studies": [
+        {
+          "slug": "spawn/swallow_flush/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/b5048d848a0989ff192955c44d66c0cbf06e184e/effects/spawn/swallow_flush/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.369,
+        -0.488,
+        8.887
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-apple.glb.gz",
+      "id": "apple",
+      "title": "Apple",
+      "ru": "Яблоня",
+      "collection": "Woodcut",
+      "file": "Models/tavlei-apple.glb",
+      "bytes": 298076,
+      "sha256": "5693889725ba3c87c45582fbb42809f91f56c81caaadeb84a3c350d7f1d730b3",
+      "clips": [
+        {
+          "name": "Fell",
+          "seconds": 2.5,
+          "events": {
+            "cut": 0.072,
+            "brush": 1.087,
+            "land": 1.223
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "chop down an apple tree",
+        "falling apple tree",
+        "felling a tree",
+        "woodcutting",
+        "tree falling",
+        "срубить яблоню",
+        "падающая яблоня",
+        "рубка дерева",
+        "дерево падает",
+        "砍苹果树",
+        "苹果树倒下",
+        "砍树",
+        "リンゴの木を切る",
+        "倒れる林檎の木",
+        "伐採"
+      ],
+      "studies": [
+        {
+          "slug": "death/apple_fall/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/49db29d6e562c3ed66743b44b5ba1d4ba076f062/effects/death/apple_fall/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        2.458,
+        24.219,
+        14.355
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-birch.glb.gz",
+      "id": "birch",
+      "title": "Birch",
+      "ru": "Берёза",
+      "collection": "Woodcut",
+      "file": "Models/tavlei-birch.glb",
+      "bytes": 352548,
+      "sha256": "30508e68d28838862b017f7729349487f33902433dae71275b34d0d16c245799",
+      "clips": [
+        {
+          "name": "Fell",
+          "seconds": 2.5,
+          "events": {
+            "cut": 0.072,
+            "brush": 1.142,
+            "land": 1.322
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "birch falling",
+        "cut down a birch",
+        "felling a birch",
+        "рубка берёзы",
+        "срубить березу",
+        "падает берёза",
+        "砍白桦",
+        "白桦树倒下",
+        "白樺を切る",
+        "シラカバが倒れる"
+      ],
+      "studies": [
+        {
+          "slug": "death/birch_fall/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/49db29d6e562c3ed66743b44b5ba1d4ba076f062/effects/death/birch_fall/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        1.903,
+        25.293,
+        19.336
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-spruce.glb.gz",
+      "id": "spruce",
+      "title": "Spruce",
+      "ru": "Ель",
+      "collection": "Woodcut",
+      "file": "Models/tavlei-spruce.glb",
+      "bytes": 202588,
+      "sha256": "30f6add3c416dde27d186c9a516382a7e7ab9d98bc60e4eebed667581f4018ba",
+      "clips": [
+        {
+          "name": "Fell",
+          "seconds": 2.5,
+          "events": {
+            "cut": 0.072,
+            "brush": 0.982,
+            "land": 1.209
+          }
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "cut down a spruce",
+        "snowy pine falling",
+        "felling a spruce",
+        "winter tree falls",
+        "срубить ель",
+        "срубить ёлку",
+        "падает заснеженная ель",
+        "砍云杉",
+        "雪松倒下",
+        "トウヒの伐採",
+        "雪の木が倒れる"
+      ],
+      "studies": [
+        {
+          "slug": "death/spruce_fall/toon",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/49db29d6e562c3ed66743b44b5ba1d4ba076f062/effects/death/spruce_fall/toon.fx.ts"
+        }
+      ],
+      "crop": [
+        2.198,
+        7.129,
+        7.227
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-berry-cottage.glb.gz",
+      "id": "berry-cottage",
+      "title": "Berry cottage",
+      "ru": "Ягодный домик",
+      "collection": "Highlands",
+      "file": "Models/tavlei-berry-cottage.glb",
+      "bytes": 112240,
+      "sha256": "533564e39be80c5e13f2623292a0e952e5a9ce4e4876a5b493324ddbe0710316",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "ягодный домик"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/berry_cottage/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/berry_cottage/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        1.074
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-butterfly-lodge.glb.gz",
+      "id": "butterfly-lodge",
+      "title": "Butterfly lodge",
+      "ru": "Приют бабочек",
+      "collection": "Highlands",
+      "file": "Models/tavlei-butterfly-lodge.glb",
+      "bytes": 168808,
+      "sha256": "3211b55c604f0dfd08dd1fa34874e09ca98f7ccdd9ebf5256c75095e5e0bd310",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "приют бабочек"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/butterfly_lodge/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/butterfly_lodge/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.396,
+        0,
+        6.641
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-cliff-monastery.glb.gz",
+      "id": "cliff-monastery",
+      "title": "Cliff monastery",
+      "ru": "Монастырь на скале",
+      "collection": "Highlands",
+      "file": "Models/tavlei-cliff-monastery.glb",
+      "bytes": 180720,
+      "sha256": "832eba9cf3e7302375b88d802eb0c3dce5fee683656d9fac8f96fb70a68b1a39",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "монастырь на скале"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/cliff_monastery/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/cliff_monastery/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.332,
+        0,
+        8.105
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-cloud-inn.glb.gz",
+      "id": "cloud-inn",
+      "title": "Cloud inn",
+      "ru": "Трактир над облаками",
+      "collection": "Highlands",
+      "file": "Models/tavlei-cloud-inn.glb",
+      "bytes": 148996,
+      "sha256": "131cf580373ac38df2147d203ea93a5e808dd13df764027fbaa1b2421a2b7ddb",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "трактир над облаками"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/cloud_inn/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/cloud_inn/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        4.688
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-cloud-seer.glb.gz",
+      "id": "cloud-seer",
+      "title": "Cloud seer",
+      "ru": "Дом предсказателя",
+      "collection": "Highlands",
+      "file": "Models/tavlei-cloud-seer.glb",
+      "bytes": 175760,
+      "sha256": "0011d4019f048ebc911643cd982e3f04874280a9d83d974bd66bd7b19618571c",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "дом предсказателя"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/cloud_seer/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/cloud_seer/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.374,
+        0,
+        7.129
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-coal-slope.glb.gz",
+      "id": "coal-slope",
+      "title": "Coal slope",
+      "ru": "Угольный склон",
+      "collection": "Highlands",
+      "file": "Models/tavlei-coal-slope.glb",
+      "bytes": 129076,
+      "sha256": "ec299d91ac97cb3f8700ee579f4fe05f5925011eafdc8d8204e0ae5996ae6145",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "угольный склон"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/coal_slope/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/coal_slope/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.341,
+        0,
+        3.223
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-copper-forge.glb.gz",
+      "id": "copper-forge",
+      "title": "Copper forge",
+      "ru": "Медеплавильня",
+      "collection": "Highlands",
+      "file": "Models/tavlei-copper-forge.glb",
+      "bytes": 115344,
+      "sha256": "4e820af7b5ec9cebdd790528986a7707b2e8809a70fce1a75c018e14c5fdee19",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "медеплавильня"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/copper_forge/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/copper_forge/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        4.102
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-echo-hall.glb.gz",
+      "id": "echo-hall",
+      "title": "Echo hall",
+      "ru": "Зал эха",
+      "collection": "Highlands",
+      "file": "Models/tavlei-echo-hall.glb",
+      "bytes": 190412,
+      "sha256": "3a029d2f42535cd4b9da2707362700619e05e5ea01bf3f36916026529ae6ffab",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "зал эха"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/echo_hall/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/echo_hall/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        4.004
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-falcon-roost.glb.gz",
+      "id": "falcon-roost",
+      "title": "Falcon roost",
+      "ru": "Соколиная башня",
+      "collection": "Highlands",
+      "file": "Models/tavlei-falcon-roost.glb",
+      "bytes": 165832,
+      "sha256": "32b574c3ec8fcf4233509505dbe2b65564d63920321002d55b552007eb58fe25",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "соколиная башня"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/falcon_roost/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/falcon_roost/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.166,
+        0,
+        12.598
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-feather-archive.glb.gz",
+      "id": "feather-archive",
+      "title": "Feather archive",
+      "ru": "Архив перьев",
+      "collection": "Highlands",
+      "file": "Models/tavlei-feather-archive.glb",
+      "bytes": 142104,
+      "sha256": "1cfcbc531918d2e9e7f108dfb4872138c0911c87ed36f2d5cc52f16d1b13bafa",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "архив перьев"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/feather_archive/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/feather_archive/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.287,
+        -3.906,
+        6.543
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-granite-pit.glb.gz",
+      "id": "granite-pit",
+      "title": "Granite pit",
+      "ru": "Карьер гранита",
+      "collection": "Highlands",
+      "file": "Models/tavlei-granite-pit.glb",
+      "bytes": 105188,
+      "sha256": "031fed14afd41bfd5fdd6fdd924f4acca8e042c6e077544f4b454d8c121b6c89",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "карьер гранита"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/granite_pit/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/granite_pit/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.349,
+        0,
+        6.348
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-lunar-aquarium.glb.gz",
+      "id": "lunar-aquarium",
+      "title": "Lunar aquarium",
+      "ru": "Лунный аквариум",
+      "collection": "Highlands",
+      "file": "Models/tavlei-lunar-aquarium.glb",
+      "bytes": 135452,
+      "sha256": "b4314ac67ed484484fef5fa05418e7e35563706eaceef3f9ffb576eccf5ff3eb",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "лунный аквариум"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/lunar_aquarium/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/lunar_aquarium/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        4.102
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-maple-temple.glb.gz",
+      "id": "maple-temple",
+      "title": "Maple temple",
+      "ru": "Кленовый храм",
+      "collection": "Highlands",
+      "file": "Models/tavlei-maple-temple.glb",
+      "bytes": 168308,
+      "sha256": "3dca701d7158a2c336ab1edf0f11dc4baeb2329e39829a1cc32321ea0546b1f9",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "кленовый храм"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/maple_temple/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/maple_temple/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.205,
+        0,
+        11.426
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-milk-coop.glb.gz",
+      "id": "milk-coop",
+      "title": "Milk coop",
+      "ru": "Горная сыроварня",
+      "collection": "Highlands",
+      "file": "Models/tavlei-milk-coop.glb",
+      "bytes": 174692,
+      "sha256": "13f4f19d55a6fe4662949e6a631bc492c9f9a037c484941cb24bdcc244e8c654",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "горная сыроварня"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/milk_coop/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/milk_coop/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        0.977
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-mist-bridge.glb.gz",
+      "id": "mist-bridge",
+      "title": "Mist bridge",
+      "ru": "Мост в тумане",
+      "collection": "Highlands",
+      "file": "Models/tavlei-mist-bridge.glb",
+      "bytes": 170316,
+      "sha256": "d123821715bfbc66149cf941892cd4dfb3346be96c1cd02164f75c5486df6138",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "мост в тумане"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/mist_bridge/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/mist_bridge/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.341,
+        0,
+        6.543
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-mushroom-mill.glb.gz",
+      "id": "mushroom-mill",
+      "title": "Mushroom mill",
+      "ru": "Грибная мельница",
+      "collection": "Highlands",
+      "file": "Models/tavlei-mushroom-mill.glb",
+      "bytes": 350912,
+      "sha256": "9aa0a800a7b394ed3a48a37e726ebf67c485617f7b8988d20db565d788a77a8e",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "грибная мельница"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/mushroom_mill/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/mushroom_mill/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        3.516
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-opal-chapel.glb.gz",
+      "id": "opal-chapel",
+      "title": "Opal chapel",
+      "ru": "Опаловая часовня",
+      "collection": "Highlands",
+      "file": "Models/tavlei-opal-chapel.glb",
+      "bytes": 207616,
+      "sha256": "08daa0386a57843bd3385e45ebbd2858fcf3b4bf44488352359f1eb2269753a8",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "опаловая часовня"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/opal_chapel/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/opal_chapel/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.419,
+        0,
+        6.152
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-pine-yard.glb.gz",
+      "id": "pine-yard",
+      "title": "Pine yard",
+      "ru": "Хвойный двор",
+      "collection": "Highlands",
+      "file": "Models/tavlei-pine-yard.glb",
+      "bytes": 195600,
+      "sha256": "98e1e152e7eb3496d29355c47020c814a09719a24753305f81c8d9e6caf4e86d",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "хвойный двор"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/pine_yard/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/pine_yard/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        5.371
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-pumpkin-loft.glb.gz",
+      "id": "pumpkin-loft",
+      "title": "Pumpkin loft",
+      "ru": "Тыквенная башня",
+      "collection": "Highlands",
+      "file": "Models/tavlei-pumpkin-loft.glb",
+      "bytes": 142052,
+      "sha256": "199c55b96558c8dbf33833127774be6fec093196ee014009a6440c1ca94985cb",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "тыквенная башня"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/pumpkin_loft/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/pumpkin_loft/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.429,
+        0,
+        5.957
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-red-pass.glb.gz",
+      "id": "red-pass",
+      "title": "Red pass",
+      "ru": "Красный перевал",
+      "collection": "Highlands",
+      "file": "Models/tavlei-red-pass.glb",
+      "bytes": 173396,
+      "sha256": "deca062ec88f706343dee7f6db4542dcf65ab8dccca07769230bada50a4f06cf",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "красный перевал"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/red_pass/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/red_pass/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.349,
+        0,
+        3.32
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-sapphire-silo.glb.gz",
+      "id": "sapphire-silo",
+      "title": "Sapphire silo",
+      "ru": "Сапфировое зернохранилище",
+      "collection": "Highlands",
+      "file": "Models/tavlei-sapphire-silo.glb",
+      "bytes": 148872,
+      "sha256": "3467a3fd25a43a877446642417b06719f6aafa59904a2f5716cef9067a8fba0a",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "сапфировое зернохранилище"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/sapphire_silo/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/sapphire_silo/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        4.102
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-silver-nest.glb.gz",
+      "id": "silver-nest",
+      "title": "Silver nest",
+      "ru": "Серебряное гнездо",
+      "collection": "Highlands",
+      "file": "Models/tavlei-silver-nest.glb",
+      "bytes": 159208,
+      "sha256": "fb19711c3c01773580ee7f1abcb6ac87b86ac16b47bcc23a117181d27a83462f",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "серебряное гнездо"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/silver_nest/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/silver_nest/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.387,
+        0,
+        6.836
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-stone-zipline.glb.gz",
+      "id": "stone-zipline",
+      "title": "Stone zipline",
+      "ru": "Канатная переправа",
+      "collection": "Highlands",
+      "file": "Models/tavlei-stone-zipline.glb",
+      "bytes": 129548,
+      "sha256": "604fcb6c0605a73c79adfc0b523ad08517d244bb35a2bbb0d2c3e85a0167bca4",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "канатная переправа"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/stone_zipline/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/stone_zipline/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.198,
+        0,
+        0.098
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-sundial-house.glb.gz",
+      "id": "sundial-house",
+      "title": "Sundial house",
+      "ru": "Дом солнечных часов",
+      "collection": "Highlands",
+      "file": "Models/tavlei-sundial-house.glb",
+      "bytes": 144188,
+      "sha256": "c4e654d4b08700a6cc516fc2ea1a8672de220943d115d6b795a3d7cce29dd18d",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "дом солнечных часов"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/sundial_house/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/sundial_house/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        5.078
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-tea-terrace.glb.gz",
+      "id": "tea-terrace",
+      "title": "Tea terrace",
+      "ru": "Чайная терраса",
+      "collection": "Highlands",
+      "file": "Models/tavlei-tea-terrace.glb",
+      "bytes": 202888,
+      "sha256": "3f9fdcf52d241da51fc9f67a91ba05b2f9ddba8f44b0d4a79137866333f75bc9",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "чайная терраса"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/tea_terrace/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/tea_terrace/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        -0.098
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-wind-turbine.glb.gz",
+      "id": "wind-turbine",
+      "title": "Wind turbine",
+      "ru": "Ветрогенератор",
+      "collection": "Highlands",
+      "file": "Models/tavlei-wind-turbine.glb",
+      "bytes": 143084,
+      "sha256": "9b03a1e624fc4d4b21b48b67ea12e002bb20e23ca470157d2e205e39295d44ec",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "ветрогенератор"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/wind_turbine/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/wind_turbine/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.378,
+        0,
+        7.031
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-winter-mill.glb.gz",
+      "id": "winter-mill",
+      "title": "Winter mill",
+      "ru": "Мельница на снегу",
+      "collection": "Highlands",
+      "file": "Models/tavlei-winter-mill.glb",
+      "bytes": 198152,
+      "sha256": "8dd5e4aab57e8c7437afb4bf3e4ccb949d816c573aec24ca16c8b3f385000cc3",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "мельница на снегу"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/winter_mill/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/55254963fcf49c4635bba4dd3523d0034c7d79fe/effects/environment_loop/winter_mill/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        4.785
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-amber-colossus.glb.gz",
+      "id": "amber-colossus",
+      "title": "Amber colossus",
+      "ru": "Янтарный колосс",
+      "collection": "Wonders",
+      "file": "Models/tavlei-amber-colossus.glb",
+      "bytes": 162252,
+      "sha256": "faf30150bbee2f2f332d76eb6d9dfdd911041a7fd19b4bba017f10badb162e07",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "янтарный колосс"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/amber_colossus/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/amber_colossus/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.188,
+        0,
+        7.813
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-basalt-oracle.glb.gz",
+      "id": "basalt-oracle",
+      "title": "Basalt oracle",
+      "ru": "Базальтовый оракул",
+      "collection": "Wonders",
+      "file": "Models/tavlei-basalt-oracle.glb",
+      "bytes": 137332,
+      "sha256": "c2a564f9a221547b6a82700b735f5bbce69a6ffe2a0f801d6b1672a9a525fba6",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "базальтовый оракул"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/basalt_oracle/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/basalt_oracle/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.382,
+        0,
+        4.395
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-crystal-reservoir.glb.gz",
+      "id": "crystal-reservoir",
+      "title": "Crystal reservoir",
+      "ru": "Кристальный резервуар",
+      "collection": "Wonders",
+      "file": "Models/tavlei-crystal-reservoir.glb",
+      "bytes": 179608,
+      "sha256": "0aa70231ff9b18072d39dbe689546058c234c282638e675280e47f5abaa9bb26",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "кристальный резервуар"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/crystal_reservoir/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/crystal_reservoir/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.287,
+        0,
+        2.539
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-dragon-gate.glb.gz",
+      "id": "dragon-gate",
+      "title": "Dragon gate",
+      "ru": "Драконьи врата",
+      "collection": "Wonders",
+      "file": "Models/tavlei-dragon-gate.glb",
+      "bytes": 105768,
+      "sha256": "72f233284a7e5a5954edac2aff0c8c2e1969dcfada2ab33a318ccfe278c664cd",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "драконьи врата"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/dragon_gate/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/dragon_gate/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.088,
+        0,
+        3.125
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-fire-watch.glb.gz",
+      "id": "fire-watch",
+      "title": "Fire watch",
+      "ru": "Пожарная каланча",
+      "collection": "Wonders",
+      "file": "Models/tavlei-fire-watch.glb",
+      "bytes": 111940,
+      "sha256": "7811815ba7cc36d13ca80260455bbbaa76419d25bbc48327abf220f6f170fc14",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "пожарная каланча"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/fire_watch/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/fire_watch/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.111,
+        0,
+        11.621
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-garden-minaret.glb.gz",
+      "id": "garden-minaret",
+      "title": "Garden minaret",
+      "ru": "Садовый минарет",
+      "collection": "Wonders",
+      "file": "Models/tavlei-garden-minaret.glb",
+      "bytes": 249068,
+      "sha256": "f2a3ede7ceb079efd6edf617a866e9c1ffb4a38bfff4b673e942c8615425191e",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "садовый минарет"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/garden_minaret/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/garden_minaret/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.135,
+        0,
+        9.863
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-hill-fort.glb.gz",
+      "id": "hill-fort",
+      "title": "Hill fort",
+      "ru": "Горный форт",
+      "collection": "Wonders",
+      "file": "Models/tavlei-hill-fort.glb",
+      "bytes": 150200,
+      "sha256": "987a27e2ee96b70a23a5f83bcc5dfa8e5240501c921bb1d0920331dff0de2f01",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "горный форт"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/hill_fort/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/hill_fort/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.28,
+        0,
+        1.66
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-hourglass-hall.glb.gz",
+      "id": "hourglass-hall",
+      "title": "Hourglass hall",
+      "ru": "Дворец песочных часов",
+      "collection": "Wonders",
+      "file": "Models/tavlei-hourglass-hall.glb",
+      "bytes": 150284,
+      "sha256": "5b03b196f39a37e8d4bcc8d8e6a013656711f2928ca01835131fb8c35983ec8f",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "дворец песочных часов"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/hourglass_hall/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/hourglass_hall/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.332,
+        0,
+        5.371
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-ice-citadel.glb.gz",
+      "id": "ice-citadel",
+      "title": "Ice citadel",
+      "ru": "Ледяная цитадель",
+      "collection": "Wonders",
+      "file": "Models/tavlei-ice-citadel.glb",
+      "bytes": 196944,
+      "sha256": "90c6b42f0189b065a734100f56cd37842e748220fc864f47ddfe75d46a637c15",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "ледяная цитадель"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/ice_citadel/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/ice_citadel/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.198,
+        0,
+        7.324
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-lotus-court.glb.gz",
+      "id": "lotus-court",
+      "title": "Lotus court",
+      "ru": "Двор лотоса",
+      "collection": "Wonders",
+      "file": "Models/tavlei-lotus-court.glb",
+      "bytes": 285964,
+      "sha256": "5d3da53cf32b42d5780fc062bb6be1d1592bf79d14f72b8ca82717c79d0bc1e0",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "двор лотоса"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/lotus_court/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/lotus_court/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.231,
+        0,
+        -2.441
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-lunar-bridge.glb.gz",
+      "id": "lunar-bridge",
+      "title": "Lunar bridge",
+      "ru": "Лунный мост",
+      "collection": "Wonders",
+      "file": "Models/tavlei-lunar-bridge.glb",
+      "bytes": 263872,
+      "sha256": "87eb17fe2f4ddc75af04fb54f3e3d5d794f9a96edd075075522dc3cfa02ed33b",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "лунный мост"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/lunar_bridge/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/lunar_bridge/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.132,
+        0,
+        -5.957
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-meadow-shrine.glb.gz",
+      "id": "meadow-shrine",
+      "title": "Meadow shrine",
+      "ru": "Храм на лугу",
+      "collection": "Wonders",
+      "file": "Models/tavlei-meadow-shrine.glb",
+      "bytes": 164888,
+      "sha256": "3004694b950ec2f4c0c2f57fc2251380a9a47f756f5134b8ac48453c375f51ce",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "храм на лугу"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/meadow_shrine/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/meadow_shrine/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.287,
+        0,
+        3.516
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-midnight-stage.glb.gz",
+      "id": "midnight-stage",
+      "title": "Midnight stage",
+      "ru": "Полуночная сцена",
+      "collection": "Wonders",
+      "file": "Models/tavlei-midnight-stage.glb",
+      "bytes": 176256,
+      "sha256": "0db5ce1502e21af6caa36302ff8c05cb9aed0657fcbf0371dbd489baa5335ee6",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "полуночная сцена"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/midnight_stage/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/midnight_stage/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.31,
+        0,
+        4.297
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-pearl-rotunda.glb.gz",
+      "id": "pearl-rotunda",
+      "title": "Pearl rotunda",
+      "ru": "Жемчужная ротонда",
+      "collection": "Wonders",
+      "file": "Models/tavlei-pearl-rotunda.glb",
+      "bytes": 242656,
+      "sha256": "278cbff58b4bc466cba93da14f5b60b5f7a7825787cc271205005a3c4369720e",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "жемчужная ротонда"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/pearl_rotunda/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/pearl_rotunda/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.218,
+        0,
+        6.738
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-ribbon-lift.glb.gz",
+      "id": "ribbon-lift",
+      "title": "Ribbon lift",
+      "ru": "Горный подъёмник",
+      "collection": "Wonders",
+      "file": "Models/tavlei-ribbon-lift.glb",
+      "bytes": 166656,
+      "sha256": "c2efc5fff1162cee2bf82405092252746cb19ada672ab29c12dce10e930d4f9f",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "горный подъёмник"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/ribbon_lift/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/ribbon_lift/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.144,
+        0,
+        9.375
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-rose-chapel.glb.gz",
+      "id": "rose-chapel",
+      "title": "Rose chapel",
+      "ru": "Часовня с розой",
+      "collection": "Wonders",
+      "file": "Models/tavlei-rose-chapel.glb",
+      "bytes": 282716,
+      "sha256": "75eb26b13f2c330127f0aa6d6f90ce31dfe83b1e87d3833e3e988fad0c1ac3d1",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "часовня с розой"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/rose_chapel/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/rose_chapel/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.185,
+        0,
+        8.887
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-saffron-arch.glb.gz",
+      "id": "saffron-arch",
+      "title": "Saffron arch",
+      "ru": "Шафрановая арка",
+      "collection": "Wonders",
+      "file": "Models/tavlei-saffron-arch.glb",
+      "bytes": 110048,
+      "sha256": "1d13247f137b1e8bb920687d7eaa0c570baaa10c7a8cf5372f25dc9750c40a7e",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "шафрановая арка"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/saffron_arch/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/saffron_arch/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.28,
+        0,
+        4.297
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-star-museum.glb.gz",
+      "id": "star-museum",
+      "title": "Star museum",
+      "ru": "Музей звёзд",
+      "collection": "Wonders",
+      "file": "Models/tavlei-star-museum.glb",
+      "bytes": 219968,
+      "sha256": "eb202ab069aa5678fc2c4bb47477b35582bb83aa3e98cfcabcae5014e8bdc554",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "музей звёзд"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/star_museum/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/star_museum/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.238,
+        0,
+        5.664
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-stone-aqueduct.glb.gz",
+      "id": "stone-aqueduct",
+      "title": "Stone aqueduct",
+      "ru": "Каменный акведук",
+      "collection": "Wonders",
+      "file": "Models/tavlei-stone-aqueduct.glb",
+      "bytes": 185312,
+      "sha256": "37c071063003e441fdb8811f6aa191cd7e0c38cdeb9b4ff866053e8fb93c01f2",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "каменный акведук"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/stone_aqueduct/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/stone_aqueduct/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.161,
+        0,
+        0.586
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-sun-ziggurat.glb.gz",
+      "id": "sun-ziggurat",
+      "title": "Sun ziggurat",
+      "ru": "Зиккурат солнца",
+      "collection": "Wonders",
+      "file": "Models/tavlei-sun-ziggurat.glb",
+      "bytes": 154888,
+      "sha256": "1446089ae52429b14af993b873a4fe8e0ce18e2212d2aa7bf3664d20e0a3b53b",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "зиккурат солнца"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/sun_ziggurat/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/sun_ziggurat/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.156,
+        0,
+        8.398
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-suspended-viaduct.glb.gz",
+      "id": "suspended-viaduct",
+      "title": "Suspended viaduct",
+      "ru": "Висячий виадук",
+      "collection": "Wonders",
+      "file": "Models/tavlei-suspended-viaduct.glb",
+      "bytes": 163992,
+      "sha256": "9922185076e407f1b8ab9c012e63f9484f86c2748128c74ba23a6fc8722baf57",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "висячий виадук"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/suspended_viaduct/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/suspended_viaduct/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.176,
+        -0.293,
+        3.32
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-tiered-pagoda.glb.gz",
+      "id": "tiered-pagoda",
+      "title": "Tiered pagoda",
+      "ru": "Ярусная пагода",
+      "collection": "Wonders",
+      "file": "Models/tavlei-tiered-pagoda.glb",
+      "bytes": 190520,
+      "sha256": "a4a13b11ce6d21d504dfd02e25b71bb445c7a6670c3d9381aef8ec4dfc28f4ed",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "ярусная пагода"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/tiered_pagoda/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/tiered_pagoda/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.215,
+        0,
+        6.641
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-wind-harp.glb.gz",
+      "id": "wind-harp",
+      "title": "Wind harp",
+      "ru": "Эолова арфа",
+      "collection": "Wonders",
+      "file": "Models/tavlei-wind-harp.glb",
+      "bytes": 167152,
+      "sha256": "679fe0cfe7ff952da74d46d7e6fac19caee7d9132738f2964b96fba6a1b515d7",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "эолова арфа"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/wind_harp/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/wind_harp/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.357,
+        0,
+        1.074
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-apothecary.glb.gz",
+      "id": "apothecary",
+      "title": "Apothecary",
+      "ru": "Аптекарская лавка",
+      "collection": "Guilds",
+      "file": "Models/tavlei-apothecary.glb",
+      "bytes": 114968,
+      "sha256": "5e89cf66f6e1a8d669326a4eade8017f17a78e7f9876a7011bb3ba48c61a7339",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.2,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "аптекарская лавка"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/apothecary/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/apothecary/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.258,
+        0,
+        6.836
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-apple-press.glb.gz",
+      "id": "apple-press",
+      "title": "Apple press",
+      "ru": "Яблочный пресс",
+      "collection": "Guilds",
+      "file": "Models/tavlei-apple-press.glb",
+      "bytes": 226140,
+      "sha256": "5cb70181fece6051f24a3a04873947c5a83ff1ba3811fa34f056ffd0a0a6aeca",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.2,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "яблочный пресс"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/apple_press/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/apple_press/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.378,
+        0,
+        3.32
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-bank-vault.glb.gz",
+      "id": "bank-vault",
+      "title": "Bank vault",
+      "ru": "Банковский сейф",
+      "collection": "Guilds",
+      "file": "Models/tavlei-bank-vault.glb",
+      "bytes": 167968,
+      "sha256": "3cd0afd605d47eebd97c18eef469d3d7f8a5b4c6267ac837997a84b7b61d4b40",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.2,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "банковский сейф"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/bank_vault/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/bank_vault/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.357,
+        0,
+        0
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-bee-farm.glb.gz",
+      "id": "bee-farm",
+      "title": "Bee farm",
+      "ru": "Пасека",
+      "collection": "Guilds",
+      "file": "Models/tavlei-bee-farm.glb",
+      "bytes": 203096,
+      "sha256": "de851d7c339b69c3d569f6295f027b06215740ddd2df12ed9593c490a17a5a3b",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.6,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "пасека"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/bee_farm/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/bee_farm/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.378,
+        -0.488,
+        -1.563
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-brewery.glb.gz",
+      "id": "brewery",
+      "title": "Brewery",
+      "ru": "Пивоварня",
+      "collection": "Guilds",
+      "file": "Models/tavlei-brewery.glb",
+      "bytes": 149552,
+      "sha256": "b4803e9e58bfda18b8c5fa26d8a1c7299ba6048f984cfaa55fbc272b5c0eca98",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.8,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "пивоварня"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/brewery/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/brewery/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.172,
+        0,
+        8.301
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-fish-market.glb.gz",
+      "id": "fish-market",
+      "title": "Fish market",
+      "ru": "Рыбная лавка",
+      "collection": "Guilds",
+      "file": "Models/tavlei-fish-market.glb",
+      "bytes": 171960,
+      "sha256": "2eb23d94e9dbdb7387c453cbd8c6b455183983a6bfa8bcd1c9a39d9764829f8d",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.6,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "рыбная лавка"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/fish_market/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/fish_market/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.287,
+        0,
+        -1.66
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-flower-stall.glb.gz",
+      "id": "flower-stall",
+      "title": "Flower stall",
+      "ru": "Лавка цветов",
+      "collection": "Guilds",
+      "file": "Models/tavlei-flower-stall.glb",
+      "bytes": 575856,
+      "sha256": "3b4f2c94e0b67e8cb3391b18a6d9336dd3b7a99aea02287fae85567e941ba46a",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.2,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "лавка цветов"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/flower_stall/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/flower_stall/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.391,
+        0,
+        -2.051
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-hot-spring.glb.gz",
+      "id": "hot-spring",
+      "title": "Hot spring",
+      "ru": "Горячий источник",
+      "collection": "Guilds",
+      "file": "Models/tavlei-hot-spring.glb",
+      "bytes": 105988,
+      "sha256": "b5628d0e0e582449a749295f1c203b5749c0d3fb02f36dca11e270285546a439",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.2,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "горячий источник"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/hot_spring/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/hot_spring/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.259,
+        0,
+        0.977
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-moon-library.glb.gz",
+      "id": "moon-library",
+      "title": "Moon library",
+      "ru": "Лунная библиотека",
+      "collection": "Guilds",
+      "file": "Models/tavlei-moon-library.glb",
+      "bytes": 178528,
+      "sha256": "188681b3259daad8d876c3bf058842103e0f39e8ff92eda0ff83177964a04e6e",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.6,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "лунная библиотека"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/moon_library/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/moon_library/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.25,
+        0,
+        7.227
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-plant-nursery.glb.gz",
+      "id": "plant-nursery",
+      "title": "Plant nursery",
+      "ru": "Питомник растений",
+      "collection": "Guilds",
+      "file": "Models/tavlei-plant-nursery.glb",
+      "bytes": 241296,
+      "sha256": "6f2ee59a5e4d19f2e2b645beccec0bfc1839d91b67d3f56781a47372aafec5c6",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.4,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "питомник растений"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/plant_nursery/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/plant_nursery/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.365,
+        0,
+        -5.469
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-pottery.glb.gz",
+      "id": "pottery",
+      "title": "Pottery",
+      "ru": "Гончарная мастерская",
+      "collection": "Guilds",
+      "file": "Models/tavlei-pottery.glb",
+      "bytes": 218080,
+      "sha256": "a7a98b7b2d1e147b22094037e8595582d1426b18469daf78d7765657e77680f4",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.8,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "гончарная мастерская"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/pottery/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/pottery/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.258,
+        0.098,
+        6.836
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-puppet-stage.glb.gz",
+      "id": "puppet-stage",
+      "title": "Puppet stage",
+      "ru": "Кукольный театр",
+      "collection": "Guilds",
+      "file": "Models/tavlei-puppet-stage.glb",
+      "bytes": 228528,
+      "sha256": "d790985c2b88226e6c3345318bbe6a189dab413d60df273ee014980c59150117",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.4,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "кукольный театр"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/puppet_stage/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/puppet_stage/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.391,
+        0,
+        -0.684
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-roadside-inn.glb.gz",
+      "id": "roadside-inn",
+      "title": "Roadside inn",
+      "ru": "Придорожная таверна",
+      "collection": "Guilds",
+      "file": "Models/tavlei-roadside-inn.glb",
+      "bytes": 202188,
+      "sha256": "6337c512600b89ac982814b4b3f5ec2aecb606b5f43e8f1646ae316cc9c436a9",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.8,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "придорожная таверна"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/roadside_inn/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/roadside_inn/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.215,
+        0,
+        7.813
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-snow-station.glb.gz",
+      "id": "snow-station",
+      "title": "Snow station",
+      "ru": "Снежный метеопост",
+      "collection": "Guilds",
+      "file": "Models/tavlei-snow-station.glb",
+      "bytes": 183400,
+      "sha256": "e24f7c76019562fc948a9b325285c71c88248620c97eb6a61851e1a543b7f138",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.4,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "снежный метеопост"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/snow_station/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/snow_station/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.12,
+        0,
+        6.836
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-sorting-office.glb.gz",
+      "id": "sorting-office",
+      "title": "Sorting office",
+      "ru": "Сортировка писем",
+      "collection": "Guilds",
+      "file": "Models/tavlei-sorting-office.glb",
+      "bytes": 113724,
+      "sha256": "15ec18b317f0fdf774a088211d040caa5d0c36df41c89f585fda7b75b500e1f4",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.8,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "сортировка писем"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/sorting_office/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/sorting_office/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.41,
+        0,
+        3.223
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-stable.glb.gz",
+      "id": "stable",
+      "title": "Stable",
+      "ru": "Конюшня",
+      "collection": "Guilds",
+      "file": "Models/tavlei-stable.glb",
+      "bytes": 185536,
+      "sha256": "948d31d41a899ad2472171d8dbf050c23b2a29a9de714e795f42d287d99ebd42",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.6,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "конюшня"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/stable/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/stable/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.365,
+        0,
+        1.953
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-stamping-press.glb.gz",
+      "id": "stamping-press",
+      "title": "Stamping press",
+      "ru": "Штамповочный пресс",
+      "collection": "Guilds",
+      "file": "Models/tavlei-stamping-press.glb",
+      "bytes": 127636,
+      "sha256": "803656db9f1609493aeae6e5dd05a167cdffb83c894229893d1306f9e84f1ef9",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.4,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "штамповочный пресс"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/stamping_press/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/stamping_press/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.185,
+        0,
+        8.496
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-star-market.glb.gz",
+      "id": "star-market",
+      "title": "Star market",
+      "ru": "Звёздная лавка",
+      "collection": "Guilds",
+      "file": "Models/tavlei-star-market.glb",
+      "bytes": 219024,
+      "sha256": "d01a47e912f6032e1ae28c76d0bf0afd5cfb96c613f52aa76e28e20c7dd7b841",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.2,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "звёздная лавка"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/star_market/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/star_market/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.317,
+        0,
+        4.199
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-sun-temple.glb.gz",
+      "id": "sun-temple",
+      "title": "Sun temple",
+      "ru": "Храм солнца",
+      "collection": "Guilds",
+      "file": "Models/tavlei-sun-temple.glb",
+      "bytes": 139404,
+      "sha256": "8c36bb72cb40bb069b01a54f315c58b10a4b4f098c308bd7b42c516e6580f65f",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.2,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "храм солнца"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/sun_temple/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/sun_temple/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.211,
+        0,
+        5.273
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-tailor.glb.gz",
+      "id": "tailor",
+      "title": "Tailor",
+      "ru": "Лавка портного",
+      "collection": "Guilds",
+      "file": "Models/tavlei-tailor.glb",
+      "bytes": 186584,
+      "sha256": "6c59ecae6f5e0068d2180a0f89c79bfd134345a332a7a623296bb315a4ab4a30",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.2,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "лавка портного"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/tailor/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/tailor/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.434,
+        0,
+        2.734
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-tollgate.glb.gz",
+      "id": "tollgate",
+      "title": "Tollgate",
+      "ru": "Застава со шлагбаумом",
+      "collection": "Guilds",
+      "file": "Models/tavlei-tollgate.glb",
+      "bytes": 137836,
+      "sha256": "1cc1a8dec0ffdc06c22eb695205bd1e0cb0a728a1d0dfa5260822791660a463b",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.6,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "застава со шлагбаумом"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/tollgate/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/tollgate/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.198,
+        0,
+        3.516
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-watch-lantern.glb.gz",
+      "id": "watch-lantern",
+      "title": "Watch lantern",
+      "ru": "Дозорная башня",
+      "collection": "Guilds",
+      "file": "Models/tavlei-watch-lantern.glb",
+      "bytes": 115572,
+      "sha256": "3d758bdc8f73110da99f08f00ee45d4ce22bc8c3c03418f944b095d8dd95f0d8",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.2,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "дозорная башня"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/watch_lantern/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/watch_lantern/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.247,
+        -3.418,
+        6.738
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-weather-vane.glb.gz",
+      "id": "weather-vane",
+      "title": "Weather vane",
+      "ru": "Флюгер на ратуше",
+      "collection": "Guilds",
+      "file": "Models/tavlei-weather-vane.glb",
+      "bytes": 164560,
+      "sha256": "1c8bf92bcc201dda604facc3c77c962dbcfdfa68513f04094d539b9cfe90ff66",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.6,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "флюгер на ратуше"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/weather_vane/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/weather_vane/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.311,
+        0,
+        6.055
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-weavers-loom.glb.gz",
+      "id": "weavers-loom",
+      "title": "Weavers loom",
+      "ru": "Ткацкая лавка",
+      "collection": "Guilds",
+      "file": "Models/tavlei-weavers-loom.glb",
+      "bytes": 141164,
+      "sha256": "52523d786f0bb2372224efbed402ccffee092f03bf9242221973bd9c1928bb2f",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.4,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "ткацкая лавка"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/weavers_loom/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/0fc6d6eba5fce4e2db7554d4f4154c1e01aa2824/effects/environment_loop/weavers_loom/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.453,
+        0,
+        -0.391
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-canal-gondola.glb.gz",
+      "id": "canal-gondola",
+      "title": "Canal gondola",
+      "ru": "Гондола у палаццо",
+      "collection": "Crossings",
+      "file": "Models/tavlei-canal-gondola.glb",
+      "bytes": 250964,
+      "sha256": "9f67a4a139708af6b4b10fa52cddebbdfd499883130ddeea7f51eba52dca8064",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "гондола у палаццо"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/canal_gondola/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/canal_gondola/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.099,
+        0,
+        0.586
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-canal-metro.glb.gz",
+      "id": "canal-metro",
+      "title": "Canal metro",
+      "ru": "Монорельс у канала",
+      "collection": "Crossings",
+      "file": "Models/tavlei-canal-metro.glb",
+      "bytes": 220380,
+      "sha256": "cd717f2400d4708b5214bd9bdd03b49851b0397038ec3a1ca81e4c55610c4e4e",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "монорельс у канала"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/canal_metro/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/canal_metro/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.099,
+        0,
+        2.734
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-cargo-drop.glb.gz",
+      "id": "cargo-drop",
+      "title": "Cargo drop",
+      "ru": "Сброс груза",
+      "collection": "Crossings",
+      "file": "Models/tavlei-cargo-drop.glb",
+      "bytes": 160668,
+      "sha256": "88b1790c17643603639059f3af92380c96c9ea02f1e0f388dc8ee6f009690759",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "сброс груза"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/cargo_drop/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/cargo_drop/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.205,
+        0,
+        8.105
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-dune-buggy.glb.gz",
+      "id": "dune-buggy",
+      "title": "Dune buggy",
+      "ru": "Песчаный багги",
+      "collection": "Crossings",
+      "file": "Models/tavlei-dune-buggy.glb",
+      "bytes": 152480,
+      "sha256": "2ee93361f433d943f57feb9091d0fd4dd088e55cbacbe60308ee0ad8e3dc105a",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "песчаный багги"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/dune_buggy/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/dune_buggy/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.088,
+        0,
+        -0.098
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-forest-express.glb.gz",
+      "id": "forest-express",
+      "title": "Forest express",
+      "ru": "Лесной экспресс",
+      "collection": "Crossings",
+      "file": "Models/tavlei-forest-express.glb",
+      "bytes": 237344,
+      "sha256": "e9f692d274cbdb23c69a732ede5b99dc5bbb55849606eb0dbf9398caec05cb41",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "лесной экспресс"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/forest_express/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/forest_express/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.068,
+        0,
+        1.074
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-harbor-bus.glb.gz",
+      "id": "harbor-bus",
+      "title": "Harbor bus",
+      "ru": "Портовый автобус",
+      "collection": "Crossings",
+      "file": "Models/tavlei-harbor-bus.glb",
+      "bytes": 246720,
+      "sha256": "fa888ca9151e129de88a74dc5092ec57a5eaf2035fae9278e44fae3856d6f7cc",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "портовый автобус"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/harbor_bus/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/harbor_bus/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.088,
+        0,
+        1.172
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-harbor-tug.glb.gz",
+      "id": "harbor-tug",
+      "title": "Harbor tug",
+      "ru": "Портовый буксир",
+      "collection": "Crossings",
+      "file": "Models/tavlei-harbor-tug.glb",
+      "bytes": 214424,
+      "sha256": "db5f275ad2a759f4bf354641f008ed9a1c1ec394596251a0c992f1229379e2a6",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "портовый буксир"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/harbor_tug/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/harbor_tug/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.099,
+        0,
+        -3.125
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-hill-tram.glb.gz",
+      "id": "hill-tram",
+      "title": "Hill tram",
+      "ru": "Холмовой трамвай",
+      "collection": "Crossings",
+      "file": "Models/tavlei-hill-tram.glb",
+      "bytes": 188520,
+      "sha256": "ec761b206606a281a90c70f866e3da64740778e43906e8fd8820112adb2eaf73",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "холмовой трамвай"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/hill_tram/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/hill_tram/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.068,
+        0,
+        -2.344
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-islet-skiff.glb.gz",
+      "id": "islet-skiff",
+      "title": "Islet skiff",
+      "ru": "Лодка у острова",
+      "collection": "Crossings",
+      "file": "Models/tavlei-islet-skiff.glb",
+      "bytes": 149060,
+      "sha256": "d2c039a9dbf5597e433243327020857b1f7483bc36d2b989631dea2d2dbcdf67",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "лодка у острова"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/islet_skiff/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/islet_skiff/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.099,
+        0,
+        -2.344
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-kayak-race.glb.gz",
+      "id": "kayak-race",
+      "title": "Kayak race",
+      "ru": "Гребной слалом",
+      "collection": "Crossings",
+      "file": "Models/tavlei-kayak-race.glb",
+      "bytes": 230656,
+      "sha256": "cfe8f6854373ce2fea1e7be721d2ce8e27d53f913ead15f7875974960a92397a",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "гребной слалом"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/kayak_race/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/kayak_race/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.099,
+        0,
+        0
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-medevac-pad.glb.gz",
+      "id": "medevac-pad",
+      "title": "Medevac pad",
+      "ru": "Вертолёт санитарной службы",
+      "collection": "Crossings",
+      "file": "Models/tavlei-medevac-pad.glb",
+      "bytes": 154232,
+      "sha256": "2c876a51eab25db03a6eb1db1e65db77e72b35c37a3b254bbf3bbede4e9331f9",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "вертолёт санитарной службы"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/medevac_pad/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/medevac_pad/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.325,
+        0,
+        -0.781
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-orbital-shuttle.glb.gz",
+      "id": "orbital-shuttle",
+      "title": "Orbital shuttle",
+      "ru": "Орбитальный челнок",
+      "collection": "Crossings",
+      "file": "Models/tavlei-orbital-shuttle.glb",
+      "bytes": 152512,
+      "sha256": "025f9d1af1d5f3886a67ac29561d165b5d6efeb5729267f5b184e22ea76ec8f9",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "орбитальный челнок"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/orbital_shuttle/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/orbital_shuttle/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.232,
+        0,
+        7.52
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-orchard-cart-loop.glb.gz",
+      "id": "orchard-cart-loop",
+      "title": "Orchard cart loop",
+      "ru": "Телега в саду",
+      "collection": "Crossings",
+      "file": "Models/tavlei-orchard-cart-loop.glb",
+      "bytes": 214972,
+      "sha256": "6d12b7962cc63c3c87f86fe15d83ea0eeec1024f9b66fcfba1b8fb01c972d01d",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "телега в саду"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/orchard_cart/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/orchard_cart/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.088,
+        0,
+        -3.027
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-pearl-junk.glb.gz",
+      "id": "pearl-junk",
+      "title": "Pearl junk",
+      "ru": "Джонка ловцов жемчуга",
+      "collection": "Crossings",
+      "file": "Models/tavlei-pearl-junk.glb",
+      "bytes": 153652,
+      "sha256": "14bcd61a52af7f37e947f4b99648b80f4fc01458ad8d3138b525fe0dacea6f6b",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "джонка ловцов жемчуга"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/pearl_junk/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/pearl_junk/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.099,
+        0,
+        0.586
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-port-lock.glb.gz",
+      "id": "port-lock",
+      "title": "Port lock",
+      "ru": "Шлюз канала",
+      "collection": "Crossings",
+      "file": "Models/tavlei-port-lock.glb",
+      "bytes": 227216,
+      "sha256": "0500f0016fe15a8017b9e52bfa962363d25a742f039f4bcb270ec28288602335",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "шлюз канала"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/port_lock/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/port_lock/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.099,
+        0,
+        -3.125
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-race-pit.glb.gz",
+      "id": "race-pit",
+      "title": "Race pit",
+      "ru": "Пит-стоп",
+      "collection": "Crossings",
+      "file": "Models/tavlei-race-pit.glb",
+      "bytes": 224136,
+      "sha256": "384d072ddf6eb2f3daf1f6f96059404c2f1d816c259bf793cdd1fd4c1a444b5a",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "пит-стоп"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/race_pit/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/race_pit/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.088,
+        0,
+        -1.66
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-reef-sub.glb.gz",
+      "id": "reef-sub",
+      "title": "Reef sub",
+      "ru": "Подлодка у рифа",
+      "collection": "Crossings",
+      "file": "Models/tavlei-reef-sub.glb",
+      "bytes": 279140,
+      "sha256": "5d058f61fb5581261d001fe4d93a7345d396d2bedf0238813c35ab2a184dbb82",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "подлодка у рифа"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/reef_sub/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/reef_sub/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.099,
+        0,
+        -2.832
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-ridge-glider.glb.gz",
+      "id": "ridge-glider",
+      "title": "Ridge glider",
+      "ru": "Планер над хребтом",
+      "collection": "Crossings",
+      "file": "Models/tavlei-ridge-glider.glb",
+      "bytes": 150224,
+      "sha256": "fd032a5b944a5eb21970c862326b02352b150b0affdf549afb1fba915f73a03d",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "планер над хребтом"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/ridge_glider/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/ridge_glider/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.155,
+        0,
+        6.738
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-river-paddle.glb.gz",
+      "id": "river-paddle",
+      "title": "River paddle",
+      "ru": "Колёсный пароход",
+      "collection": "Crossings",
+      "file": "Models/tavlei-river-paddle.glb",
+      "bytes": 240336,
+      "sha256": "1a5e79525a82f9d9249ec088c688a60082715ce866ce355213ca4b34d37d9ae4",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "колёсный пароход"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/river_paddle/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/river_paddle/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.099,
+        0,
+        -1.758
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-runway-beacon.glb.gz",
+      "id": "runway-beacon",
+      "title": "Runway beacon",
+      "ru": "Огни аэродрома",
+      "collection": "Crossings",
+      "file": "Models/tavlei-runway-beacon.glb",
+      "bytes": 129392,
+      "sha256": "cdf1480ea5353762f2dcd334138cfcbf5de900537e640f23066bc8f528bd155c",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "огни аэродрома"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/runway_beacon/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/runway_beacon/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.088,
+        0,
+        1.563
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-signal-blimp.glb.gz",
+      "id": "signal-blimp",
+      "title": "Signal blimp",
+      "ru": "Дирижабль связи",
+      "collection": "Crossings",
+      "file": "Models/tavlei-signal-blimp.glb",
+      "bytes": 194624,
+      "sha256": "fe75920ed60845fdbbb7b83b194795423afd0c811101325672b6f477111b37e0",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "дирижабль связи"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/signal_blimp/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/signal_blimp/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.205,
+        0,
+        3.711
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-snow-rescue.glb.gz",
+      "id": "snow-rescue",
+      "title": "Snow rescue",
+      "ru": "Снежный спасатель",
+      "collection": "Crossings",
+      "file": "Models/tavlei-snow-rescue.glb",
+      "bytes": 151484,
+      "sha256": "809766a0764fab124337f903cfee61594b1461cf7416a5ce3152b732ac658cb4",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "снежный спасатель"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/snow_rescue/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/snow_rescue/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.088,
+        0,
+        -2.734
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-storm-kite.glb.gz",
+      "id": "storm-kite",
+      "title": "Storm kite",
+      "ru": "Высотный змей",
+      "collection": "Crossings",
+      "file": "Models/tavlei-storm-kite.glb",
+      "bytes": 190948,
+      "sha256": "730bc15afe2f7effc1a50a33d80c79c6722cfaf8ff8073afa6bc5761e13da41c",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "высотный змей"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/storm_kite/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/storm_kite/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.272,
+        0,
+        6.055
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-twin-lift.glb.gz",
+      "id": "twin-lift",
+      "title": "Twin lift",
+      "ru": "Винты конвертоплана",
+      "collection": "Crossings",
+      "file": "Models/tavlei-twin-lift.glb",
+      "bytes": 191460,
+      "sha256": "8c930c883207b0d98e5be0f9a0a68474aa04f1a9faae5258e8a4bc1fa24942f5",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "винты конвертоплана"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/twin_lift/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/twin_lift/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.088,
+        0,
+        -6.738
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-airlock-stairs.glb.gz",
+      "id": "airlock-stairs",
+      "title": "Airlock stairs",
+      "ru": "Трап шлюза",
+      "collection": "Outpost",
+      "file": "Models/tavlei-airlock-stairs.glb",
+      "bytes": 131600,
+      "sha256": "989504ca95ed679ad0573a649ac0d6c9671bd284587e413d15845e71bd7eb0cd",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "трап шлюза"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/airlock_stairs/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/airlock_stairs/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.273,
+        0,
+        -0.879
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-bio-foundry.glb.gz",
+      "id": "bio-foundry",
+      "title": "Bio foundry",
+      "ru": "Биофабрика",
+      "collection": "Outpost",
+      "file": "Models/tavlei-bio-foundry.glb",
+      "bytes": 256872,
+      "sha256": "14a5ea4cbf4fdff092401a23b2990f9debaf14e44b28e11c599ea4cc353d0801",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "биофабрика"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/bio_foundry/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/bio_foundry/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.287,
+        0,
+        3.32
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-cargo-sling.glb.gz",
+      "id": "cargo-sling",
+      "title": "Cargo sling",
+      "ru": "Грузовая подвеска",
+      "collection": "Outpost",
+      "file": "Models/tavlei-cargo-sling.glb",
+      "bytes": 102720,
+      "sha256": "0b74cb011498eec418f6a387ef67895f4035cc9e9a5e214ad7254ac00d393ed6",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "грузовая подвеска"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/cargo_sling/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/cargo_sling/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.224,
+        0,
+        3.027
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-colony-centrifuge.glb.gz",
+      "id": "colony-centrifuge",
+      "title": "Colony centrifuge",
+      "ru": "Центрифуга колонии",
+      "collection": "Outpost",
+      "file": "Models/tavlei-colony-centrifuge.glb",
+      "bytes": 155260,
+      "sha256": "0f9c6f73873fbd743505d1def3d3a700bf916ae258cd6711100ba4b7fa0aabbb",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "центрифуга колонии"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/colony_centrifuge/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/colony_centrifuge/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.28,
+        0,
+        6.641
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-docking-clamp.glb.gz",
+      "id": "docking-clamp",
+      "title": "Docking clamp",
+      "ru": "Стыковочный узел",
+      "collection": "Outpost",
+      "file": "Models/tavlei-docking-clamp.glb",
+      "bytes": 129400,
+      "sha256": "63a2d51370175b0d343d9f47d163438bc2bedc26943b96e846252ce5961e7669",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "стыковочный узел"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/docking_clamp/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/docking_clamp/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.254,
+        0,
+        7.715
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-freight-bot.glb.gz",
+      "id": "freight-bot",
+      "title": "Freight bot",
+      "ru": "Грузовой робот",
+      "collection": "Outpost",
+      "file": "Models/tavlei-freight-bot.glb",
+      "bytes": 149668,
+      "sha256": "3df2688d6a86edba16a6c5a530d8ea68c9e3e253326ded3c06b594b4f17c2aea",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "грузовой робот"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/freight_bot/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/freight_bot/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.167,
+        0,
+        -1.66
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-fusion-lab.glb.gz",
+      "id": "fusion-lab",
+      "title": "Fusion lab",
+      "ru": "Лаборатория синтеза",
+      "collection": "Outpost",
+      "file": "Models/tavlei-fusion-lab.glb",
+      "bytes": 206832,
+      "sha256": "d5a95611f6bf009e9b08af786108cb0f9f4d03012e0e69ad632228434ec1203b",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "лаборатория синтеза"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/fusion_lab/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/fusion_lab/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.259,
+        0,
+        4.102
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-hydrogen-stack.glb.gz",
+      "id": "hydrogen-stack",
+      "title": "Hydrogen stack",
+      "ru": "Водородная станция",
+      "collection": "Outpost",
+      "file": "Models/tavlei-hydrogen-stack.glb",
+      "bytes": 163908,
+      "sha256": "3b3941cbfc24277235a37a572d9956cbca833e3b53ad78457ba7f5b432c9ec23",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "водородная станция"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/hydrogen_stack/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/hydrogen_stack/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.266,
+        0,
+        -1.27
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-ice-drill.glb.gz",
+      "id": "ice-drill",
+      "title": "Ice drill",
+      "ru": "Ледяной бур",
+      "collection": "Outpost",
+      "file": "Models/tavlei-ice-drill.glb",
+      "bytes": 220876,
+      "sha256": "754bca7d013d06bbd0a59488ca2f17671100a5e624ed12e64aa534498a9ed2a7",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "ледяной бур"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/ice_drill/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/ice_drill/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.332,
+        0,
+        4.98
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-launch-bay.glb.gz",
+      "id": "launch-bay",
+      "title": "Launch bay",
+      "ru": "Стартовый комплекс",
+      "collection": "Outpost",
+      "file": "Models/tavlei-launch-bay.glb",
+      "bytes": 148892,
+      "sha256": "777e0a471403a0ed5467088fa358e34d02e219d9b0c5ba176aa4e146976644c2",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "стартовый комплекс"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/launch_bay/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/launch_bay/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.265,
+        0,
+        6.445
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-listening-array.glb.gz",
+      "id": "listening-array",
+      "title": "Listening array",
+      "ru": "Акустическая решётка",
+      "collection": "Outpost",
+      "file": "Models/tavlei-listening-array.glb",
+      "bytes": 200772,
+      "sha256": "bef3c26a8e533342b4e60ec879816fa725cb5173ca73125f08b4cc701c0b3a6d",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "акустическая решётка"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/listening_array/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/listening_array/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.317,
+        0,
+        2.051
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-orbital-radar.glb.gz",
+      "id": "orbital-radar",
+      "title": "Orbital radar",
+      "ru": "Орбитальный радар",
+      "collection": "Outpost",
+      "file": "Models/tavlei-orbital-radar.glb",
+      "bytes": 143320,
+      "sha256": "dca22aee0995a98610927c43f146101bf8a282b52f4f80e1ad9b219a6a80544a",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "орбитальный радар"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/orbital_radar/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/orbital_radar/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.365,
+        0,
+        3.613
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-ore-separator.glb.gz",
+      "id": "ore-separator",
+      "title": "Ore separator",
+      "ru": "Сепаратор руды",
+      "collection": "Outpost",
+      "file": "Models/tavlei-ore-separator.glb",
+      "bytes": 127956,
+      "sha256": "189bc514e72af4f9692ce232e3f4efa5d55768487e647f4e4c85e184fb3cff96",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "сепаратор руды"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/ore_separator/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/ore_separator/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.238,
+        0,
+        -2.734
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-plasma-hammer.glb.gz",
+      "id": "plasma-hammer",
+      "title": "Plasma hammer",
+      "ru": "Плазменный молот",
+      "collection": "Outpost",
+      "file": "Models/tavlei-plasma-hammer.glb",
+      "bytes": 131104,
+      "sha256": "7e49b2cf6f11ca2ea7e73883f39e48544c6d3e96ddec3f36612e12ffc98002c1",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "плазменный молот"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/plasma_hammer/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/plasma_hammer/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.419,
+        0,
+        2.637
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-power-pylon.glb.gz",
+      "id": "power-pylon",
+      "title": "Power pylon",
+      "ru": "Опора энергосети",
+      "collection": "Outpost",
+      "file": "Models/tavlei-power-pylon.glb",
+      "bytes": 177808,
+      "sha256": "abc3fc7d5f4a754b0c6ba47522b14955e55dd198bada73375f22cf28c857ee9a",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "опора энергосети"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/power_pylon/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/power_pylon/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.225,
+        0,
+        8.301
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-pressure-gate.glb.gz",
+      "id": "pressure-gate",
+      "title": "Pressure gate",
+      "ru": "Шлюзовая камера",
+      "collection": "Outpost",
+      "file": "Models/tavlei-pressure-gate.glb",
+      "bytes": 183340,
+      "sha256": "f6d0f05e47bbf1d9e3a2652f2fdc64b8c92161cab1321f2f04727b5b137191b1",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.45,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "шлюзовая камера"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/pressure_gate/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/pressure_gate/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.299,
+        0,
+        6.348
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-radio-silo.glb.gz",
+      "id": "radio-silo",
+      "title": "Radio silo",
+      "ru": "Башня радиосвязи",
+      "collection": "Outpost",
+      "file": "Models/tavlei-radio-silo.glb",
+      "bytes": 128220,
+      "sha256": "0bb4d11ea2ca87e13819754d5457b5eefc07b9955601fccbc608a825d1b42449",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "башня радиосвязи"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/radio_silo/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/radio_silo/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.166,
+        0,
+        9.082
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-relay-dish.glb.gz",
+      "id": "relay-dish",
+      "title": "Relay dish",
+      "ru": "Станция дальней связи",
+      "collection": "Outpost",
+      "file": "Models/tavlei-relay-dish.glb",
+      "bytes": 141612,
+      "sha256": "b030cac30a8ce2640235e1632436abe0b914f7d3845206a52a2679bf43fe5328",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.7,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "станция дальней связи"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/relay_dish/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/relay_dish/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.323,
+        0.195,
+        5.762
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-rescue-beacon.glb.gz",
+      "id": "rescue-beacon",
+      "title": "Rescue beacon",
+      "ru": "Аварийный маяк",
+      "collection": "Outpost",
+      "file": "Models/tavlei-rescue-beacon.glb",
+      "bytes": 131616,
+      "sha256": "e59babe0532e1c3ad4747d9d213c8e95670664055a8429fdacfdffc449434c69",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "аварийный маяк"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/rescue_beacon/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/rescue_beacon/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.25,
+        0,
+        6.055
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-scanner-arch.glb.gz",
+      "id": "scanner-arch",
+      "title": "Scanner arch",
+      "ru": "Рамка сканера",
+      "collection": "Outpost",
+      "file": "Models/tavlei-scanner-arch.glb",
+      "bytes": 116000,
+      "sha256": "692fa1e7cab9ec09d71df4a37864092f95d181e705918b54f0dddb0b1c2c174a",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "рамка сканера"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/scanner_arch/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/scanner_arch/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.382,
+        0,
+        1.563
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-scout-pad.glb.gz",
+      "id": "scout-pad",
+      "title": "Scout pad",
+      "ru": "Площадка разведчика",
+      "collection": "Outpost",
+      "file": "Models/tavlei-scout-pad.glb",
+      "bytes": 152784,
+      "sha256": "1d207f5ee022f13b4dd58423d233d9bff3b186a51334fce7a776701b624dbe09",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 2.85,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "площадка разведчика"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/scout_pad/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/scout_pad/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.252,
+        0,
+        -5.664
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-solar-tracker.glb.gz",
+      "id": "solar-tracker",
+      "title": "Solar tracker",
+      "ru": "Поворотная солнечная батарея",
+      "collection": "Outpost",
+      "file": "Models/tavlei-solar-tracker.glb",
+      "bytes": 148376,
+      "sha256": "baa7a9700e193e1157a881b0e5c7f68dd3309a2082502c29b3a421e44da6120d",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "поворотная солнечная батарея"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/solar_tracker/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/solar_tracker/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.238,
+        0,
+        1.855
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-thermal-vent.glb.gz",
+      "id": "thermal-vent",
+      "title": "Thermal vent",
+      "ru": "Термальная турбина",
+      "collection": "Outpost",
+      "file": "Models/tavlei-thermal-vent.glb",
+      "bytes": 172508,
+      "sha256": "a26999c85841da8c61858d909232ea483bb03d146ba1ff338ad8e98fd072d4c8",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3.15,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "термальная турбина"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/thermal_vent/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/thermal_vent/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.387,
+        0,
+        3.906
+      ]
+    },
+    {
+      "gzip": "https://tavlei.github.io/tavlei-fx/models/glb/tavlei-transfer-pipe.glb.gz",
+      "id": "transfer-pipe",
+      "title": "Transfer pipe",
+      "ru": "Пневмопочта",
+      "collection": "Outpost",
+      "file": "Models/tavlei-transfer-pipe.glb",
+      "bytes": 127848,
+      "sha256": "1fcea58a92183f361dd78e7d9deb136b9f171b3af8c2c81c614f8d002ae80a3b",
+      "clips": [
+        {
+          "name": "Loop",
+          "seconds": 3,
+          "events": {}
+        }
+      ],
+      "sockets": [],
+      "aliases": [
+        "пневмопочта"
+      ],
+      "studies": [
+        {
+          "slug": "environment_loop/transfer_pipe/realistic",
+          "source": "https://github.com/tavlei/tavlei-fx/blob/023f1599d366bfc4fbe3b2c6b1e4e1bb8fa1ea93/effects/environment_loop/transfer_pipe/realistic.fx.ts"
+        }
+      ],
+      "crop": [
+        1.205,
+        0,
+        -0.293
+      ]
+    }
+  ]
+}
