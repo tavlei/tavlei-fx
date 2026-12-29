@@ -483,8 +483,7 @@ footer nav,
     font-size: 12px;
   }
 }
-#status,
-#hint {
+#status {
   position: absolute;
   bottom: 12px;
   left: 0;
@@ -499,9 +498,13 @@ footer nav,
   color: var(--ink);
 }
 #hint {
-  opacity: 0.67;
+  display: block;
+  color: var(--soft);
+  text-align: center;
+  padding: 0 8px 10px;
+  font-size: 13px;
 }
-#status:not([hidden]) + #hint {
+#playback[hidden] + #hint {
   display: none;
 }
 #playback {
@@ -557,6 +560,12 @@ textarea {
 .description {
   font-size: 16px;
   margin-top: 16px;
+}
+#event-field {
+  grid-column: 1 / -1;
+}
+#trigger[data-active] {
+  border-color: var(--gold);
 }
 .switches {
   display: grid;

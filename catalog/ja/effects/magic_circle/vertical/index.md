@@ -12,6 +12,8 @@ Unity 6 URP プレビュー版。MonoBehaviour に Tavlei.Fx をインポート�
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[ゲーム内イベント · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/vertical/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, nature

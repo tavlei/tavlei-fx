@@ -12,6 +12,8 @@ Unity 6 URP в режиме превью. Подключите Tavlei.Fx в Mono
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Событие в игре · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/speed_lines/events.json)
+
 ## Toon
 
 neutral

@@ -12,6 +12,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/dust_trail/events.json)
+
 ## Toon
 
 earth

@@ -1,0 +1,100 @@
+{
+  "$id": "https://tavlei.github.io/tavlei-fx/catalog/gameplay.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "license": {
+      "type": "string",
+      "const": "MIT"
+    },
+    "sourceRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+\\/[a-z0-9_]+$"
+    },
+    "effect": {
+      "type": "string",
+      "format": "uri"
+    },
+    "examples": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "style": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "element": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "event": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "task": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "three": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unity": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "link": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "event",
+                "task",
+                "three",
+                "unity",
+                "link"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "style",
+          "element",
+          "events"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "$schema",
+    "version",
+    "license",
+    "sourceRevision",
+    "id",
+    "effect",
+    "examples"
+  ],
+  "additionalProperties": false
+}

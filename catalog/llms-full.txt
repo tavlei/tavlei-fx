@@ -12,6 +12,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/acid_rain/events.json)
+
 ## Toon
 
 poison
@@ -57,6 +59,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/blizzard/events.json)
 
 ## Toon
 
@@ -109,6 +113,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/bramble/events.json)
+
 ## Toon
 
 nature, poison
@@ -160,6 +166,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/cage/events.json)
+
 ## Toon
 
 fire, ice, lightning
@@ -205,6 +213,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/circle/events.json)
 
 ## Toon
 
@@ -277,6 +287,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/eruption/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning, nature, poison
@@ -348,6 +360,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/firestorm/events.json)
+
 ## Toon
 
 fire
@@ -393,6 +407,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/lotus/events.json)
 
 ## Toon
 
@@ -444,6 +460,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/quicksand/events.json)
+
 ## Toon
 
 earth
@@ -493,6 +511,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aoe/spikes/events.json)
 
 ## Toon
 
@@ -572,6 +592,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/buff/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning, nature
@@ -621,6 +643,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/flame/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning, nature
@@ -669,6 +693,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/halo/events.json)
 
 ## Toon
 
@@ -748,6 +774,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/power/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning, nature
@@ -796,6 +824,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/rage/events.json)
 
 ## Toon
 
@@ -875,6 +905,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/ring/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning, nature
@@ -923,6 +955,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/runes/events.json)
 
 ## Toon
 
@@ -1012,6 +1046,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/steam/events.json)
+
 ## Toon
 
 fire, neutral, water
@@ -1088,6 +1124,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/wings/events.json)
 
 ## Realistic
 
@@ -1167,6 +1205,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/aura/wisps/events.json)
+
 ## Toon
 
 dark, neutral
@@ -1216,6 +1256,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/cutting/events.json)
+
 ## Toon
 
 fire
@@ -1262,6 +1304,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/drain/events.json)
+
 ## Toon
 
 dark, poison
@@ -1307,6 +1351,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/heal/events.json)
 
 ## Toon
 
@@ -1357,6 +1403,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/laser/events.json)
 
 ## Toon
 
@@ -1424,6 +1472,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/pillar/events.json)
 
 ## Toon
 
@@ -1496,6 +1546,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/pulse/events.json)
+
 ## Toon
 
 fire, lightning
@@ -1541,6 +1593,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/events.json)
 
 ## Toon
 
@@ -1609,6 +1663,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/spiral/events.json)
+
 ## Toon
 
 arcane, water
@@ -1660,6 +1716,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/sweep/events.json)
+
 ## Toon
 
 fire, tech
@@ -1705,6 +1763,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/tether/events.json)
 
 ## Toon
 
@@ -1776,6 +1836,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/channel/events.json)
 
 ## Toon
 
@@ -1854,6 +1916,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/charge/events.json)
+
 ## Toon
 
 arcane, dark, earth, fire, holy, ice, lightning, nature, poison, water, wind
@@ -1931,6 +1995,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/ground_gather/events.json)
+
 ## Toon
 
 earth, fire, neutral
@@ -1977,6 +2043,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/hand_flash/events.json)
+
 ## Toon
 
 arcane, dark, earth, fire, holy, ice, lightning, nature, poison, water, wind
@@ -2022,6 +2090,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/invoke/events.json)
 
 ## Toon
 
@@ -2082,6 +2152,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/overhead_orb/events.json)
+
 ## Toon
 
 fire, lightning, neutral, water
@@ -2127,6 +2199,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/precast/events.json)
 
 ## Toon
 
@@ -2177,6 +2251,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/weapon_charge/events.json)
+
 ## Toon
 
 fire, lightning, neutral, physical
@@ -2222,6 +2298,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cast/whirl/events.json)
 
 ## Toon
 
@@ -2277,6 +2355,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/celebration/balloons/events.json)
+
 ## Toon
 
 neutral
@@ -2322,6 +2402,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/celebration/coin_shower/events.json)
 
 ## Toon
 
@@ -2369,6 +2451,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/celebration/confetti/events.json)
+
 ## Toon
 
 neutral
@@ -2415,6 +2499,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/celebration/fireworks/events.json)
+
 ## Toon
 
 neutral
@@ -2460,6 +2546,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/celebration/sparkler/events.json)
 
 ## Toon
 
@@ -2513,6 +2601,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/celebration/star_burst/events.json)
+
 ## Toon
 
 fire, neutral
@@ -2558,6 +2648,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/celebration/streamers/events.json)
 
 ## Toon
 
@@ -2605,6 +2697,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/chain/bounce/events.json)
+
 ## Toon
 
 arcane, lightning
@@ -2649,6 +2743,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/chain/heal/events.json)
 
 ## Toon
 
@@ -2699,6 +2795,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/chain/lightning/events.json)
+
 ## Toon
 
 lightning
@@ -2744,6 +2842,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/chain/link/events.json)
+
 ## Toon
 
 lightning, poison
@@ -2788,6 +2888,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cone/breath/events.json)
 
 ## Toon
 
@@ -2863,6 +2965,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cone/flamethrower/events.json)
 
 ## Toon
 
@@ -2941,6 +3045,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cone/gust/events.json)
+
 ## Toon
 
 wind
@@ -2988,6 +3094,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cone/sonic/events.json)
 
 ## Toon
 
@@ -3037,6 +3145,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cone/spore/events.json)
+
 ## Toon
 
 nature, poison
@@ -3084,6 +3194,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cone/spray/events.json)
 
 ## Toon
 
@@ -3160,6 +3272,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/cone/steam_jet/events.json)
+
 ## Toon
 
 water
@@ -3208,6 +3322,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/afterimage/events.json)
+
 ## Toon
 
 arcane, neutral
@@ -3253,6 +3369,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/air_dash/events.json)
 
 ## Toon
 
@@ -3300,6 +3418,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/charge/events.json)
+
 ## Toon
 
 fire, physical
@@ -3345,6 +3465,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/dash/events.json)
 
 ## Toon
 
@@ -3392,6 +3514,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/leap/events.json)
+
 ## Toon
 
 fire, lightning, neutral, wind
@@ -3437,6 +3561,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/roll/events.json)
 
 ## Toon
 
@@ -3484,6 +3610,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/speed_lines/events.json)
+
 ## Toon
 
 wind
@@ -3529,6 +3657,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/dash/zigzag/events.json)
 
 ## Toon
 
@@ -3576,6 +3706,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/ash/events.json)
+
 ## Toon
 
 fire
@@ -3621,6 +3753,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/burn_away/events.json)
 
 ## Toon
 
@@ -3668,6 +3802,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/crumble/events.json)
+
 ## Toon
 
 earth, neutral
@@ -3713,6 +3849,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/disintegrate/events.json)
 
 ## Toon
 
@@ -3802,6 +3940,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/dissolve_out/events.json)
+
 ## Toon
 
 arcane, fire, neutral
@@ -3847,6 +3987,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/electrocute/events.json)
 
 ## Toon
 
@@ -3902,6 +4044,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/melt/events.json)
 
 ## Toon
 
@@ -3976,6 +4120,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/pop/events.json)
+
 ## Toon
 
 neutral
@@ -4021,6 +4167,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/shatter/events.json)
 
 ## Toon
 
@@ -4068,6 +4216,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/death/soul/events.json)
+
 ## Toon
 
 dark, holy
@@ -4113,6 +4263,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/brazier/events.json)
 
 ## Toon
 
@@ -4189,6 +4341,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/broken_wire/events.json)
+
 ## Toon
 
 lightning, neutral
@@ -4246,6 +4400,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/burning_wreck/events.json)
 
 ## Toon
 
@@ -4322,6 +4478,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/campfire/events.json)
 
 ## Stylized realistic
 
@@ -4425,6 +4583,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/candle/events.json)
+
 ## Toon
 
 fire
@@ -4500,6 +4660,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/cauldron/events.json)
+
 ## Toon
 
 poison, water
@@ -4552,6 +4714,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/chimney_smoke/events.json)
+
 ## Toon
 
 neutral
@@ -4599,6 +4763,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/crystals/events.json)
 
 ## Toon
 
@@ -4671,6 +4837,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/dust_motes/events.json)
+
 ## Toon
 
 neutral
@@ -4723,6 +4891,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/embers/events.json)
 
 ## Toon
 
@@ -4802,6 +4972,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/fireflies/events.json)
+
 ## Toon
 
 nature, neutral
@@ -4878,6 +5050,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/fountain/events.json)
+
 ## Toon
 
 water
@@ -4930,6 +5104,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/geyser/events.json)
+
 ## Toon
 
 water
@@ -4981,6 +5157,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/glyphs/events.json)
 
 ## Toon
 
@@ -5080,6 +5258,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/lantern/events.json)
+
 ## Toon
 
 fire
@@ -5127,6 +5307,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/lava_flow/events.json)
 
 ## Toon
 
@@ -5211,6 +5393,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/light_shafts/events.json)
+
 ## Toon
 
 neutral
@@ -5263,6 +5447,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/power_core/events.json)
 
 ## Toon
 
@@ -5318,6 +5504,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/sparks/events.json)
+
 ## Toon
 
 fire, lightning
@@ -5371,6 +5559,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/steam_vent/events.json)
 
 ## Toon
 
@@ -5446,6 +5636,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/torch/events.json)
 
 ## Toon
 
@@ -5549,6 +5741,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/environment_loop/waterfall/events.json)
+
 ## Toon
 
 water
@@ -5631,6 +5825,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/airburst/events.json)
+
 ## Toon
 
 fire, physical
@@ -5701,6 +5897,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/barrel/events.json)
 
 ## Toon
 
@@ -5775,6 +5973,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/cluster/events.json)
+
 ## Toon
 
 fire, physical
@@ -5848,6 +6048,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/concussion/events.json)
+
 ## Toon
 
 neutral, wind
@@ -5893,6 +6095,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/delayed/events.json)
 
 ## Toon
 
@@ -5970,6 +6174,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/demolition/events.json)
+
 ## Toon
 
 earth, fire
@@ -6046,6 +6252,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/emp/events.json)
+
 ## Toon
 
 lightning, tech
@@ -6121,6 +6329,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/firebomb/events.json)
+
 ## Toon
 
 fire
@@ -6195,6 +6405,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/gas/events.json)
+
 ## Toon
 
 poison
@@ -6241,6 +6453,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/implosion/events.json)
+
 ## Toon
 
 dark, void
@@ -6286,6 +6500,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/large/events.json)
 
 ## Stylized realistic
 
@@ -6384,6 +6600,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/magic/events.json)
+
 ## Toon
 
 arcane, dark, neutral
@@ -6454,6 +6672,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/mine/events.json)
 
 ## Toon
 
@@ -6529,6 +6749,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/nuke/events.json)
+
 ## Toon
 
 fire, neutral, physical
@@ -6602,6 +6824,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/plasma/events.json)
+
 ## Toon
 
 tech
@@ -6647,6 +6871,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/shrapnel/events.json)
 
 ## Toon
 
@@ -6720,6 +6946,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/small/events.json)
+
 ## Toon
 
 fire, neutral, physical
@@ -6787,6 +7015,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/underwater/events.json)
+
 ## Toon
 
 water
@@ -6832,6 +7062,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/explosion/vehicle/events.json)
 
 ## Toon
 
@@ -6904,6 +7136,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/crack/events.json)
 
 ## Toon
 
@@ -6992,6 +7226,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/quake/events.json)
+
 ## Toon
 
 earth, fire, ice, lightning
@@ -7072,6 +7308,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/slam/events.json)
+
 ## Toon
 
 earth, fire, ice, lightning
@@ -7145,6 +7383,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/spikes/events.json)
 
 ## Toon
 
@@ -7223,6 +7463,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/ground_slam/stomp/events.json)
+
 ## Toon
 
 earth, ice
@@ -7274,6 +7516,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/bloom/events.json)
+
 ## Toon
 
 holy, nature
@@ -7319,6 +7563,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/burst/events.json)
 
 ## Toon
 
@@ -7391,6 +7637,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/mana_restore/events.json)
+
 ## Toon
 
 arcane, neutral, water
@@ -7436,6 +7684,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/potion/events.json)
 
 ## Toon
 
@@ -7483,6 +7733,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/revive/events.json)
+
 ## Toon
 
 holy, nature
@@ -7529,6 +7781,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/heal/ring/events.json)
+
 ## Toon
 
 arcane, holy, nature
@@ -7574,6 +7828,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/bullet/events.json)
 
 ## Toon
 
@@ -7646,6 +7902,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/concrete/events.json)
+
 ## Toon
 
 neutral, physical
@@ -7698,6 +7956,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/dirt/events.json)
+
 ## Toon
 
 earth, neutral, physical
@@ -7748,6 +8008,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/flesh/events.json)
+
 ## Toon
 
 neutral, physical
@@ -7793,6 +8055,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/foliage/events.json)
 
 ## Toon
 
@@ -7844,6 +8108,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/footstep/events.json)
 
 ## Toon
 
@@ -7917,6 +8183,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/frozen/events.json)
+
 ## Toon
 
 ice
@@ -7962,6 +8230,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/glass/events.json)
 
 ## Toon
 
@@ -8009,6 +8279,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/liquid/events.json)
+
 ## Toon
 
 water
@@ -8054,6 +8326,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/melee/events.json)
 
 ## Toon
 
@@ -8126,6 +8400,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/metal/events.json)
+
 ## Toon
 
 neutral, physical
@@ -8171,6 +8447,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/mud/events.json)
 
 ## Toon
 
@@ -8222,6 +8500,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/sand/events.json)
+
 ## Toon
 
 earth
@@ -8272,6 +8552,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/snow/events.json)
+
 ## Toon
 
 ice
@@ -8317,6 +8599,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/stone/events.json)
 
 ## Toon
 
@@ -8368,6 +8652,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact_surface/wood/events.json)
+
 ## Toon
 
 neutral, physical
@@ -8413,6 +8699,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/armored/events.json)
 
 ## Toon
 
@@ -8491,6 +8779,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/backstab/events.json)
+
 ## Toon
 
 dark, physical
@@ -8563,6 +8853,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/bite/events.json)
 
 ## Toon
 
@@ -8644,6 +8936,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/block/events.json)
+
 ## Toon
 
 physical
@@ -8714,6 +9008,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/blunt/events.json)
 
 ## Toon
 
@@ -8786,6 +9082,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/counter/events.json)
 
 ## Toon
 
@@ -8861,6 +9159,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/critical/events.json)
+
 ## Toon
 
 neutral
@@ -8933,6 +9233,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/finisher/events.json)
+
 ## Toon
 
 fire, physical
@@ -9003,6 +9305,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/flash/events.json)
 
 ## Toon
 
@@ -9075,6 +9379,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/headshot/events.json)
+
 ## Toon
 
 physical
@@ -9146,6 +9452,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/magic/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning, neutral
@@ -9216,6 +9524,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/multi_hit/events.json)
 
 ## Toon
 
@@ -9290,6 +9600,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/parry/events.json)
+
 ## Toon
 
 neutral, physical
@@ -9360,6 +9672,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/pierce/events.json)
 
 ## Toon
 
@@ -9434,6 +9748,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/punch/events.json)
+
 ## Toon
 
 physical
@@ -9507,6 +9823,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/resist/events.json)
+
 ## Toon
 
 neutral
@@ -9552,6 +9870,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/ricochet/events.json)
 
 ## Toon
 
@@ -9619,6 +9939,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/impact/spark/events.json)
 
 ## Toon
 
@@ -9691,6 +10013,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/evolve/events.json)
+
 ## Toon
 
 lightning, nature
@@ -9745,6 +10069,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/pillar/events.json)
+
 ## Toon
 
 arcane, holy
@@ -9790,6 +10116,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/ring/events.json)
 
 ## Toon
 
@@ -9862,6 +10190,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/skill_unlock/events.json)
+
 ## Toon
 
 arcane, neutral
@@ -9907,6 +10237,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/level_up/stat_up/events.json)
 
 ## Toon
 
@@ -9958,6 +10290,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/burning_trail/events.json)
+
 ## Toon
 
 fire
@@ -10003,6 +10337,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/crystal_spine/events.json)
 
 ## Toon
 
@@ -10054,6 +10390,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/fissure/events.json)
+
 ## Toon
 
 earth, fire, ice, lightning, water, wind
@@ -10099,6 +10437,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/frost_path/events.json)
 
 ## Toon
 
@@ -10150,6 +10490,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/geysers/events.json)
+
 ## Toon
 
 fire, water
@@ -10195,6 +10537,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/thorn_line/events.json)
 
 ## Toon
 
@@ -10246,6 +10590,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/tidal/events.json)
+
 ## Toon
 
 water
@@ -10291,6 +10637,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/wall/events.json)
 
 ## Toon
 
@@ -10338,6 +10686,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/line_wave/wave/events.json)
+
 ## Toon
 
 earth, fire, ice, lightning, water, wind
@@ -10383,6 +10733,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/loot_beam/common/events.json)
 
 ## Toon
 
@@ -10432,6 +10784,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/loot_beam/epic/events.json)
+
 ## Toon
 
 neutral
@@ -10479,6 +10833,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/loot_beam/legendary/events.json)
 
 ## Toon
 
@@ -10528,6 +10884,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/loot_beam/rare/events.json)
+
 ## Toon
 
 neutral
@@ -10575,6 +10933,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/loot_beam/uncommon/events.json)
 
 ## Toon
 
@@ -10624,6 +10984,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/ground/events.json)
+
 ## Toon
 
 arcane
@@ -10671,6 +11033,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/ritual/events.json)
 
 ## Toon
 
@@ -10748,6 +11112,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/seal/events.json)
 
 ## Toon
 
@@ -10836,6 +11202,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/sigil/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, nature
@@ -10881,6 +11249,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/summon/events.json)
 
 ## Toon
 
@@ -10957,6 +11327,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/magic_circle/vertical/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, nature
@@ -11006,6 +11378,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/double_jump/events.json)
+
 ## Toon
 
 arcane, wind
@@ -11052,6 +11426,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/footstep/events.json)
+
 ## Toon
 
 earth, water
@@ -11097,6 +11473,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/glide/events.json)
 
 ## Toon
 
@@ -11151,6 +11529,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/hover/events.json)
+
 ## Toon
 
 lightning, wind
@@ -11200,6 +11580,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/jump/events.json)
+
 ## Toon
 
 wind
@@ -11245,6 +11627,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/land/events.json)
 
 ## Toon
 
@@ -11292,6 +11676,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/skid/events.json)
+
 ## Toon
 
 earth
@@ -11337,6 +11723,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/slide/events.json)
 
 ## Toon
 
@@ -11384,6 +11772,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/sprint/events.json)
+
 ## Toon
 
 earth, wind
@@ -11429,6 +11819,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/swim/events.json)
 
 ## Toon
 
@@ -11501,6 +11893,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/wading/events.json)
+
 ## Toon
 
 water
@@ -11546,6 +11940,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/wall_jump/events.json)
 
 ## Toon
 
@@ -11593,6 +11989,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/movement/wall_run/events.json)
+
 ## Toon
 
 earth, wind
@@ -11638,6 +12036,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/bow/events.json)
 
 ## Toon
 
@@ -11711,6 +12111,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/cannon/events.json)
+
 ## Toon
 
 fire, physical
@@ -11777,6 +12179,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/grenade_launcher/events.json)
 
 ## Toon
 
@@ -11849,6 +12253,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/gun/events.json)
+
 ## Toon
 
 physical
@@ -11919,6 +12325,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/laser/events.json)
 
 ## Toon
 
@@ -11993,6 +12401,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/magic/events.json)
+
 ## Toon
 
 arcane, fire, ice, lightning, neutral
@@ -12063,6 +12473,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/minigun/events.json)
 
 ## Toon
 
@@ -12141,6 +12553,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/musket/events.json)
+
 ## Toon
 
 fire, neutral, physical
@@ -12211,6 +12625,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/pistol/events.json)
 
 ## Toon
 
@@ -12283,6 +12699,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/plasma/events.json)
+
 ## Toon
 
 lightning, tech
@@ -12328,6 +12746,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/rifle/events.json)
 
 ## Toon
 
@@ -12395,6 +12815,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/rocket/events.json)
 
 ## Toon
 
@@ -12467,6 +12889,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/shotgun/events.json)
+
 ## Toon
 
 neutral, physical
@@ -12533,6 +12957,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/smg/events.json)
 
 ## Toon
 
@@ -12605,6 +13031,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/sniper/events.json)
+
 ## Toon
 
 neutral, physical
@@ -12671,6 +13099,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/muzzle/suppressed/events.json)
 
 ## Toon
 
@@ -12739,6 +13169,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/flashbang/events.json)
+
 ## Toon
 
 neutral
@@ -12784,6 +13216,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/pulse/events.json)
 
 ## Toon
 
@@ -12856,6 +13290,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/ring/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning
@@ -12927,6 +13363,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/shard/events.json)
+
 ## Toon
 
 earth, ice
@@ -12976,6 +13414,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/shockwave/events.json)
 
 ## Toon
 
@@ -13048,6 +13488,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/solar_flare/events.json)
+
 ## Toon
 
 fire
@@ -13098,6 +13540,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/sonic/events.json)
+
 ## Toon
 
 neutral, wind
@@ -13143,6 +13587,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/time_fracture/events.json)
 
 ## Toon
 
@@ -13194,6 +13640,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/ammo/events.json)
+
 ## Toon
 
 physical
@@ -13241,6 +13689,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/chest_open/events.json)
 
 ## Toon
 
@@ -13290,6 +13740,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/coin/events.json)
+
 ## Toon
 
 neutral
@@ -13337,6 +13789,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/collect_burst/events.json)
 
 ## Toon
 
@@ -13386,6 +13840,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/crate_break/events.json)
+
 ## Toon
 
 physical
@@ -13431,6 +13887,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/food/events.json)
 
 ## Toon
 
@@ -13480,6 +13938,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/gem/events.json)
+
 ## Toon
 
 arcane
@@ -13527,6 +13987,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/heart/events.json)
 
 ## Toon
 
@@ -13576,6 +14038,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/key/events.json)
+
 ## Toon
 
 neutral
@@ -13624,6 +14088,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/magnet_trail/events.json)
+
 ## Toon
 
 neutral
@@ -13669,6 +14135,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/mana_orb/events.json)
 
 ## Toon
 
@@ -13718,6 +14186,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/medkit/events.json)
+
 ## Toon
 
 neutral
@@ -13765,6 +14235,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/powerup/events.json)
 
 ## Toon
 
@@ -13814,6 +14286,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/weapon_drop/events.json)
+
 ## Toon
 
 neutral
@@ -13862,6 +14336,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/pickup/xp_orb/events.json)
+
 ## Toon
 
 arcane
@@ -13909,6 +14385,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/ground/events.json)
 
 ## Realistic
 
@@ -13984,6 +14462,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/mirror/events.json)
+
 ## Toon
 
 ice, water
@@ -14031,6 +14511,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/rift/events.json)
+
 ## Toon
 
 arcane, dark, holy, tech, void
@@ -14077,6 +14559,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/portal/vertical/events.json)
 
 ## Toon
 
@@ -14152,6 +14636,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/arrow/events.json)
+
 ## Toon
 
 fire, ice, neutral, physical
@@ -14218,6 +14704,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/bolt/events.json)
 
 ## Toon
 
@@ -14289,6 +14777,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/boomerang/events.json)
 
 ## Toon
 
@@ -14365,6 +14855,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/boulder/events.json)
+
 ## Toon
 
 earth
@@ -14414,6 +14906,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/bouncing/events.json)
 
 ## Toon
 
@@ -14482,6 +14976,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/bubble/events.json)
+
 ## Toon
 
 poison, water
@@ -14527,6 +15023,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/cannonball/events.json)
 
 ## Toon
 
@@ -14599,6 +15097,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/comet/events.json)
 
 ## Toon
 
@@ -14673,6 +15173,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/disc/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning, poison, water
@@ -14744,6 +15246,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/flare/events.json)
+
 ## Toon
 
 fire
@@ -14810,6 +15314,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/fuse_bomb/events.json)
 
 ## Toon
 
@@ -14882,6 +15388,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/grenade/events.json)
 
 ## Toon
 
@@ -14956,6 +15464,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/homing_swarm/events.json)
+
 ## Toon
 
 arcane, fire
@@ -15028,6 +15538,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lance/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning, poison, water
@@ -15099,6 +15611,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/lob/events.json)
+
 ## Toon
 
 fire, poison, water
@@ -15165,6 +15679,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/missile/events.json)
 
 ## Toon
 
@@ -15239,6 +15755,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/needle/events.json)
+
 ## Toon
 
 ice, physical, poison
@@ -15309,6 +15827,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/events.json)
 
 ## Toon
 
@@ -15381,6 +15901,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orbiting/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, ice, lightning, poison, water
@@ -15451,6 +15973,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/shuriken/events.json)
 
 ## Toon
 
@@ -15524,6 +16048,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/sniper_trail/events.json)
+
 ## Toon
 
 physical
@@ -15594,6 +16120,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spear/events.json)
 
 ## Toon
 
@@ -15669,6 +16197,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spit/events.json)
+
 ## Toon
 
 poison, water
@@ -15714,6 +16244,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/spread/events.json)
 
 ## Toon
 
@@ -15788,6 +16320,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/tracer/events.json)
+
 ## Toon
 
 physical
@@ -15859,6 +16393,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/cracks/events.json)
+
 ## Toon
 
 ice, physical
@@ -15904,6 +16440,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/dizzy/events.json)
 
 ## Toon
 
@@ -15953,6 +16491,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/flash/events.json)
+
 ## Toon
 
 neutral
@@ -15998,6 +16538,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/frost_edge/events.json)
 
 ## Toon
 
@@ -16047,6 +16589,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/heat_distortion/events.json)
+
 ## Toon
 
 fire
@@ -16095,6 +16639,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/ink_splat/events.json)
+
 ## Toon
 
 poison, water
@@ -16140,6 +16686,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/low_health/events.json)
 
 ## Toon
 
@@ -16189,6 +16737,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/poison_haze/events.json)
+
 ## Toon
 
 poison
@@ -16236,6 +16786,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/rain_lens/events.json)
 
 ## Toon
 
@@ -16285,6 +16837,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/speed_lines/events.json)
+
 ## Toon
 
 neutral
@@ -16332,6 +16886,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/static/events.json)
 
 ## Toon
 
@@ -16391,6 +16947,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/transition/events.json)
+
 ## Toon
 
 neutral
@@ -16438,6 +16996,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/vignette/events.json)
 
 ## Toon
 
@@ -16487,6 +17047,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/absorb/events.json)
+
 ## Toon
 
 arcane, neutral, water
@@ -16533,6 +17095,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/break/events.json)
+
 ## Toon
 
 arcane, ice
@@ -16578,6 +17142,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/bubble/events.json)
 
 ## Toon
 
@@ -16627,6 +17193,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/deflect/events.json)
 
 ## Toon
 
@@ -16703,6 +17271,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/dome/events.json)
+
 ## Toon
 
 arcane
@@ -16751,6 +17321,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/hex/events.json)
 
 ## Toon
 
@@ -16801,6 +17373,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/hit_ripple/events.json)
+
 ## Toon
 
 arcane, tech
@@ -16847,6 +17421,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/recharge/events.json)
+
 ## Toon
 
 lightning, tech
@@ -16892,6 +17468,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/shield/wall/events.json)
 
 ## Toon
 
@@ -16947,6 +17525,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/airstrike/events.json)
+
 ## Toon
 
 fire, neutral, physical
@@ -16992,6 +17572,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/arrow_rain/events.json)
 
 ## Toon
 
@@ -17039,6 +17621,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/artillery/events.json)
+
 ## Toon
 
 fire, neutral, physical
@@ -17084,6 +17668,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/barrage/events.json)
 
 ## Toon
 
@@ -17158,6 +17744,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/eclipse/events.json)
+
 ## Toon
 
 dark
@@ -17209,6 +17797,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/hail/events.json)
+
 ## Toon
 
 ice
@@ -17254,6 +17844,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/lightning_strike/events.json)
 
 ## Toon
 
@@ -17337,6 +17929,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/meteor/events.json)
+
 ## Toon
 
 fire, ice
@@ -17411,6 +18005,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/orbital_beam/events.json)
+
 ## Toon
 
 holy, neutral, tech
@@ -17456,6 +18052,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/sky_strike/rockfall/events.json)
 
 ## Toon
 
@@ -17506,6 +18104,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/arc/events.json)
 
 ## Toon
 
@@ -17573,6 +18173,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/chop/events.json)
 
 ## Toon
 
@@ -17651,6 +18253,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/claw/events.json)
+
 ## Toon
 
 dark, fire, holy, ice, lightning, neutral, physical
@@ -17717,6 +18321,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/cleave/events.json)
 
 ## Toon
 
@@ -17790,6 +18396,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/combo/events.json)
+
 ## Toon
 
 dark, fire, holy, ice, lightning, neutral, physical
@@ -17860,6 +18468,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/cross/events.json)
 
 ## Toon
 
@@ -17932,6 +18542,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/dual/events.json)
+
 ## Toon
 
 fire, physical
@@ -18003,6 +18615,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/flurry/events.json)
 
 ## Toon
 
@@ -18079,6 +18693,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/ground/events.json)
+
 ## Toon
 
 dark, fire, holy, ice, lightning, neutral, physical
@@ -18145,6 +18761,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/iaido/events.json)
 
 ## Toon
 
@@ -18219,6 +18837,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/overhead/events.json)
 
 ## Toon
 
@@ -18295,6 +18915,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/plunge/events.json)
 
 ## Toon
 
@@ -18385,6 +19007,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/quick/events.json)
+
 ## Toon
 
 physical, wind
@@ -18462,6 +19086,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/scythe/events.json)
+
 ## Toon
 
 dark, physical
@@ -18533,6 +19159,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/spin/events.json)
+
 ## Toon
 
 dark, fire, holy, ice, lightning, neutral, physical
@@ -18599,6 +19227,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/thrust/events.json)
 
 ## Toon
 
@@ -18671,6 +19301,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/uppercut/events.json)
+
 ## Toon
 
 dark, fire, holy, ice, lightning, neutral, physical
@@ -18737,6 +19369,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/wave/events.json)
 
 ## Toon
 
@@ -18809,6 +19443,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/slash/whip/events.json)
 
 ## Toon
 
@@ -18884,6 +19520,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/bomb/events.json)
+
 ## Toon
 
 neutral, poison
@@ -18955,6 +19593,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/column/events.json)
+
 ## Toon
 
 fire, neutral
@@ -19025,6 +19665,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/dust/events.json)
 
 ## Toon
 
@@ -19099,6 +19741,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/dust_trail/events.json)
+
 ## Toon
 
 earth
@@ -19144,6 +19788,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/exhaust/events.json)
 
 ## Toon
 
@@ -19191,6 +19837,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/fumes/events.json)
+
 ## Toon
 
 neutral, poison
@@ -19236,6 +19884,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/puff/events.json)
 
 ## Toon
 
@@ -19308,6 +19958,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/ring/events.json)
+
 ## Toon
 
 fire, neutral
@@ -19353,6 +20005,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/signal/events.json)
 
 ## Toon
 
@@ -19428,6 +20082,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/smoke_cloud/steam/events.json)
+
 ## Toon
 
 water
@@ -19500,6 +20156,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/beam_in/events.json)
+
 ## Toon
 
 tech
@@ -19545,6 +20203,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/dig_out/events.json)
 
 ## Toon
 
@@ -19598,6 +20258,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/dissolve_in/events.json)
+
 ## Toon
 
 arcane, neutral
@@ -19643,6 +20305,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/drop_pod/events.json)
 
 ## Toon
 
@@ -19719,6 +20383,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/poof/events.json)
+
 ## Toon
 
 neutral
@@ -19764,6 +20430,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/spawn/respawn/events.json)
 
 ## Toon
 
@@ -19811,6 +20479,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/dive/events.json)
+
 ## Toon
 
 water
@@ -19856,6 +20526,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/drip/events.json)
 
 ## Toon
 
@@ -19928,6 +20600,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/foam_crash/events.json)
+
 ## Toon
 
 water
@@ -19973,6 +20647,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/mud/events.json)
 
 ## Toon
 
@@ -20020,6 +20696,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/paint/events.json)
+
 ## Toon
 
 neutral, water
@@ -20065,6 +20743,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/ripple/events.json)
 
 ## Toon
 
@@ -20137,6 +20817,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/slime/events.json)
+
 ## Toon
 
 nature, poison
@@ -20182,6 +20864,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splash/events.json)
 
 ## Toon
 
@@ -20279,6 +20963,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/splatter/events.json)
+
 ## Toon
 
 blood, neutral, poison
@@ -20346,6 +21032,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/splash/wake/events.json)
+
 ## Toon
 
 water
@@ -20391,6 +21079,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/airborne/events.json)
 
 ## Toon
 
@@ -20440,6 +21130,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/armor_break/events.json)
+
 ## Toon
 
 physical
@@ -20487,6 +21179,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/berserk/events.json)
 
 ## Toon
 
@@ -20536,6 +21230,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/bleed/events.json)
+
 ## Toon
 
 blood, neutral
@@ -20583,6 +21279,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/bless/events.json)
 
 ## Toon
 
@@ -20632,6 +21330,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/blind/events.json)
+
 ## Toon
 
 dark
@@ -20679,6 +21379,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/burn/events.json)
 
 ## Toon
 
@@ -20782,6 +21484,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/charm/events.json)
+
 ## Toon
 
 arcane
@@ -20829,6 +21533,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/chill/events.json)
 
 ## Toon
 
@@ -20884,6 +21590,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/confusion/events.json)
+
 ## Toon
 
 arcane
@@ -20931,6 +21639,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/corrode/events.json)
 
 ## Toon
 
@@ -20980,6 +21690,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/curse/events.json)
+
 ## Toon
 
 dark
@@ -21027,6 +21739,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/disarm/events.json)
 
 ## Toon
 
@@ -21076,6 +21790,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/dissolve/events.json)
+
 ## Toon
 
 fire
@@ -21123,6 +21839,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/doom/events.json)
 
 ## Toon
 
@@ -21172,6 +21890,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/empower/events.json)
+
 ## Toon
 
 neutral
@@ -21219,6 +21939,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/enlarge/events.json)
 
 ## Toon
 
@@ -21268,6 +21990,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/fear/events.json)
+
 ## Toon
 
 dark
@@ -21316,6 +22040,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/focus/events.json)
+
 ## Toon
 
 neutral
@@ -21363,6 +22089,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/freeze/events.json)
 
 ## Toon
 
@@ -21440,6 +22168,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/haste/events.json)
+
 ## Toon
 
 wind
@@ -21487,6 +22217,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/invisible/events.json)
 
 ## Toon
 
@@ -21536,6 +22268,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/invulnerable/events.json)
+
 ## Toon
 
 holy
@@ -21583,6 +22317,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/levitate/events.json)
 
 ## Toon
 
@@ -21637,6 +22373,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/madness/events.json)
+
 ## Toon
 
 fire
@@ -21684,6 +22422,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/marked/events.json)
 
 ## Toon
 
@@ -21733,6 +22473,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/overheat/events.json)
+
 ## Toon
 
 fire
@@ -21780,6 +22522,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/petrify/events.json)
 
 ## Toon
 
@@ -21829,6 +22573,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/plague/events.json)
+
 ## Toon
 
 poison
@@ -21876,6 +22622,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/poison/events.json)
 
 ## Toon
 
@@ -21952,6 +22700,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/radiation/events.json)
+
 ## Toon
 
 poison
@@ -21999,6 +22749,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/regen/events.json)
 
 ## Toon
 
@@ -22075,6 +22827,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/root/events.json)
+
 ## Toon
 
 nature
@@ -22123,6 +22877,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/shield/events.json)
+
 ## Toon
 
 neutral
@@ -22170,6 +22926,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/shock/events.json)
 
 ## Toon
 
@@ -22246,6 +23004,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/shrink/events.json)
+
 ## Toon
 
 arcane
@@ -22293,6 +23053,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/silence/events.json)
 
 ## Toon
 
@@ -22342,6 +23104,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/sleep/events.json)
+
 ## Toon
 
 arcane
@@ -22389,6 +23153,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/stoneskin/events.json)
 
 ## Toon
 
@@ -22438,6 +23204,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/stun/events.json)
+
 ## Toon
 
 neutral
@@ -22485,6 +23253,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/taunt/events.json)
 
 ## Toon
 
@@ -22534,6 +23304,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/thorns/events.json)
+
 ## Toon
 
 nature
@@ -22582,6 +23354,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/weaken/events.json)
+
 ## Toon
 
 neutral
@@ -22629,6 +23403,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/status/wet/events.json)
 
 ## Toon
 
@@ -22701,6 +23477,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/clone/events.json)
+
 ## Toon
 
 neutral, water
@@ -22746,6 +23524,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/drop/events.json)
 
 ## Toon
 
@@ -22793,6 +23573,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/elemental_form/events.json)
+
 ## Toon
 
 earth, fire, water
@@ -22838,6 +23620,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/rise/events.json)
 
 ## Toon
 
@@ -22885,6 +23669,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/swarm/events.json)
+
 ## Toon
 
 nature, poison
@@ -22930,6 +23716,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/summon/totem/events.json)
 
 ## Toon
 
@@ -22977,6 +23765,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/arrow/events.json)
+
 ## Toon
 
 neutral
@@ -23022,6 +23812,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/charge_path/events.json)
 
 ## Toon
 
@@ -23069,6 +23861,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/circle/events.json)
+
 ## Toon
 
 fire, neutral
@@ -23114,6 +23908,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/cone/events.json)
 
 ## Toon
 
@@ -23161,6 +23957,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/cross/events.json)
+
 ## Toon
 
 neutral
@@ -23206,6 +24004,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/donut/events.json)
 
 ## Toon
 
@@ -23253,6 +24053,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/line/events.json)
+
 ## Toon
 
 neutral
@@ -23298,6 +24100,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/scatter/events.json)
 
 ## Toon
 
@@ -23345,6 +24149,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/square/events.json)
+
 ## Toon
 
 neutral
@@ -23390,6 +24196,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/telegraph/track_marker/events.json)
 
 ## Toon
 
@@ -23437,6 +24245,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/teleport/blink/events.json)
+
 ## Toon
 
 arcane, dark, lightning, void
@@ -23482,6 +24292,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/teleport/in/events.json)
 
 ## Toon
 
@@ -23529,6 +24341,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/teleport/out/events.json)
+
 ## Toon
 
 arcane, dark, lightning, void
@@ -23574,6 +24388,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/teleport/recall/events.json)
 
 ## Toon
 
@@ -23621,6 +24437,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/teleport/vanish/events.json)
+
 ## Toon
 
 dark, neutral
@@ -23666,6 +24484,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/black_hole/events.json)
 
 ## Realistic
 
@@ -23747,6 +24567,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/fire_whirl/events.json)
+
 ## Toon
 
 fire
@@ -23798,6 +24620,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/tornado/events.json)
 
 ## Toon
 
@@ -23883,6 +24707,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlpool/events.json)
+
 ## Realistic
 
 water
@@ -23967,6 +24793,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/vortex/whirlwind/events.json)
+
 ## Toon
 
 fire, wind
@@ -24049,6 +24877,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/crackle/events.json)
+
 ## Toon
 
 lightning
@@ -24104,6 +24934,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/enchant/events.json)
+
 ## Toon
 
 fire, ice, lightning, physical
@@ -24149,6 +24981,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/glow/events.json)
 
 ## Toon
 
@@ -24196,6 +25030,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/motion_blur/events.json)
+
 ## Toon
 
 neutral, physical, wind
@@ -24241,6 +25077,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/ribbon/events.json)
 
 ## Toon
 
@@ -24288,6 +25126,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/smoke_trail/events.json)
+
 ## Toon
 
 fire, neutral
@@ -24334,6 +25174,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weapon_trail/spark_drag/events.json)
+
 ## Toon
 
 fire, neutral, physical
@@ -24379,6 +25221,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/ash/events.json)
 
 ## Toon
 
@@ -24456,6 +25300,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/aurora/events.json)
+
 ## Toon
 
 arcane, ice
@@ -24507,6 +25353,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/fog/events.json)
 
 ## Toon
 
@@ -24579,6 +25427,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/haze/events.json)
+
 ## Toon
 
 neutral
@@ -24627,6 +25477,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/heat_haze/events.json)
+
 ## Toon
 
 fire
@@ -24674,6 +25526,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/leaves/events.json)
 
 ## Toon
 
@@ -24756,6 +25610,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/petals/events.json)
+
 ## Toon
 
 nature, neutral
@@ -24807,6 +25663,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/rain/events.json)
 
 ## Toon
 
@@ -24878,6 +25736,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/sandstorm/events.json)
 
 ## Toon
 
@@ -24955,6 +25815,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/shooting_stars/events.json)
+
 ## Toon
 
 neutral
@@ -25002,6 +25864,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/snow/events.json)
 
 ## Toon
 
@@ -25079,6 +25943,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/spores/events.json)
+
 ## Toon
 
 nature, neutral, poison
@@ -25132,6 +25998,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/storm/events.json)
 
 ## Toon
 
@@ -25209,6 +26077,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/weather/wind_streaks/events.json)
+
 ## Toon
 
 neutral, wind
@@ -25257,6 +26127,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/alert/events.json)
+
 ## Toon
 
 fire, neutral
@@ -25302,6 +26174,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/capture_point/events.json)
 
 ## Toon
 
@@ -25351,6 +26225,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/checkpoint/events.json)
+
 ## Toon
 
 fire, neutral
@@ -25396,6 +26272,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/cooldown_ring/events.json)
 
 ## Toon
 
@@ -25446,6 +26324,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/damage_number/events.json)
+
 ## Toon
 
 neutral
@@ -25495,6 +26375,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/guide_path/events.json)
+
 ## Toon
 
 neutral
@@ -25542,6 +26424,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/highlight/events.json)
 
 ## Toon
 
@@ -25591,6 +26475,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/hit_marker/events.json)
+
 ## Toon
 
 neutral
@@ -25636,6 +26522,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/interact_glint/events.json)
 
 ## Toon
 
@@ -25685,6 +26573,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/move_order/events.json)
+
 ## Toon
 
 neutral
@@ -25731,6 +26621,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/ping/events.json)
+
 ## Toon
 
 holy, neutral
@@ -25776,6 +26668,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/quest_marker/events.json)
 
 ## Toon
 
@@ -25825,6 +26719,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/range_ring/events.json)
+
 ## Toon
 
 neutral
@@ -25872,6 +26768,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/selection_ring/events.json)
 
 ## Toon
 
@@ -25922,6 +26820,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/spawn_point/events.json)
+
 ## Toon
 
 neutral
@@ -25970,6 +26870,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/target_lock/events.json)
+
 ## Toon
 
 neutral, tech
@@ -26015,6 +26917,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/world_ui/waypoint/events.json)
 
 ## Toon
 
@@ -26064,6 +26968,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/caltrops/events.json)
+
 ## Toon
 
 physical
@@ -26111,6 +27017,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/mine/events.json)
 
 ## Toon
 
@@ -26190,6 +27098,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/puddle/events.json)
 
 ## Toon
 
@@ -26271,6 +27181,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/sanctuary/events.json)
+
 ## Toon
 
 nature, water
@@ -26319,6 +27231,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/slow_field/events.json)
+
 ## Toon
 
 ice, wind
@@ -26366,6 +27280,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/surface/events.json)
 
 ## Toon
 
@@ -26446,6 +27362,8 @@ Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for ta
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/trap/events.json)
+
 ## Toon
 
 dark, fire, holy, ice, nature, poison, water
@@ -26520,6 +27438,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/wall/events.json)
 
 ## Toon
 
@@ -26596,6 +27516,8 @@ Use a configured fx instance and update it once per frame in seconds. For status
 Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
+
+[Gameplay event · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/zone/web/events.json)
 
 ## Toon
 

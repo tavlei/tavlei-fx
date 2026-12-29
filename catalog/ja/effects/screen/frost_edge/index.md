@@ -12,6 +12,8 @@ Unity 6 URP プレビュー版。MonoBehaviour に Tavlei.Fx をインポート�
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[ゲーム内イベント · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/screen/frost_edge/events.json)
+
 ## Toon
 
 ice

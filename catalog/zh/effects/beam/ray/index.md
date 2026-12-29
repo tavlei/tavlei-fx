@@ -12,6 +12,8 @@ Unity 6 URP 预览版。在 MonoBehaviour 中引入 Tavlei.Fx。target 的类型
 
 [Agent skill](https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx)
 
+[游戏事件 · JSON](https://tavlei.github.io/tavlei-fx/catalog/en/effects/beam/ray/events.json)
+
 ## Toon
 
 arcane, dark, fire, holy, lightning, tech

@@ -8,6 +8,7 @@
 - [three.js installation and Vite setup](https://github.com/tavlei/tavlei-fx#threejs)
 - [All 461 effects](https://tavlei.github.io/tavlei-fx/catalog/en/effects/index.md)
 - [JSON index](https://tavlei.github.io/tavlei-fx/catalog/index.json) · [Example response](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/index.json)
+- [Gameplay examples](https://tavlei.github.io/tavlei-fx/catalog/en/effects/nova/ring/events.json) · For a known ID, read en/effects/{role}/{variant}/events.json. Match style, element and event. Use task for timing, three or unity for code, and link for the preview.
 - [All example calls](https://tavlei.github.io/tavlei-fx/catalog/llms-full.txt)
 - [Additional studies in review](https://tavlei.github.io/tavlei-fx/preview/)
 
