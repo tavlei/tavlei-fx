@@ -21,10 +21,15 @@ function pngUri(bytes) {
   return 'data:image/png;base64,' + btoa(encoded);
 }
 
+export function moduleFilename(slug, element) {
+  if (!slugPattern.test(slug) || !/^[a-z0-9_]+$/.test(element)) throw Error('Invalid selection');
+  return 'tavlei-' + (slug + '-' + element).replaceAll('/', '-').replaceAll('_', '-') + '.mjs';
+}
+
 // Only a selected catalog row supplies paths. A search term, event name or
 // provenance string must never be interpreted as code in the downloaded file.
 export async function packModule({ slug, element, event, study }, read, signal) {
-  if (!slugPattern.test(slug) || !/^[a-z0-9_]+$/.test(element)) throw Error('Invalid selection');
+  const filename = moduleFilename(slug, element);
   const decode = new TextDecoder('utf-8', { fatal: true });
   const json = async (path) => JSON.parse(decode.decode(await read(path)));
   const [effect, source] = await Promise.all([json('data/' + slug + '.json'), read('kit/effect.mjs.txt')]);
@@ -47,7 +52,6 @@ export async function packModule({ slug, element, event, study }, read, signal) 
     provenance[path] = record;
   });
   const row = gameplayRow(effect, rig);
-  const filename = 'tavlei-' + (slug + '-' + element).replaceAll('/', '-').replaceAll('_', '-') + '.mjs';
   const header = comment(
     [
       'Tavlei FX · ' + row.id + ':' + element + ' · ' + row.style + (study ? ' · study in review' : ''),

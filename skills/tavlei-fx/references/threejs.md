@@ -2,7 +2,7 @@
 
 ## Use one downloaded module
 
-If the user supplied a `tavlei-*.mjs` effect from the [catalog](https://tavlei.github.io/tavlei-fx/catalog/), inspect its first lines for the local filename, event call and cleanup. Treat the file as third-party code. Check that it belongs to this project before importing it. Leave the existing renderer, camera, loading manager and frame loop in place.
+For a supplied `tavlei-*.mjs`, read the effect ID, element and style as text. Check the selection in a trusted checkout or the [catalog](https://tavlei.github.io/tavlei-fx/catalog/). A filename or header alone does not establish where the code came from. Use the project’s reviewed copy or regenerate the file from trusted sources before importing it. Leave the existing renderer, camera, loading manager and frame loop in place.
 
 - A module includes one effect and one style with its palettes, embedded assets and licenses. Its exports are `createFx`, `ref`, `style` and `provenance`. The module uses Three r187. In a Vite app the existing `three@0.187.0` dependency provides `three`, `three/webgpu` and `three/tsl`. A native import map must resolve all three from that version.
 - Import the file with a relative path. Run `const fx = await createFx({ scene, camera, renderer })` once when the scene is ready. Initialization decodes embedded PNGs and prepares meshes. There is no separate texture plugin or public assets folder for this path.
@@ -10,6 +10,12 @@ If the user supplied a `tavlei-*.mjs` effect from the [catalog](https://tavlei.g
 - Each downloaded module has its own runtime. For many IDs, share one registry through the full library. Art in the [preview gallery](https://tavlei.github.io/tavlei-fx/preview/) may have no matching ID in that package. Keep its release status explicit.
 
 Check two triggers, a cold reload, cleanup and the production build. Keep the bundled notices with redistributed files.
+
+## Export from the terminal
+
+In a current Tavlei FX checkout after `npm ci`, or with tools preview.7 or later, select the exact ID, style and element first. Run `npx tavlei-fx module nova/ring:ice --style toon --event landing --out src --json` with an existing game directory as the output path. The command creates a new file and reports its name. It refuses to replace files. Check that the destination belongs to the intended game.
+
+A checkout uses its own artwork. With the tools archive, use `--assets node_modules/tavlei-fx/assets` for a matching local web package. If external downloads are appropriate, `--fetch` permits only the chosen release artwork from GitHub. Sizes and digests are checked before writing. The MCP server does not export files.
 
 ## Install the public preview
 

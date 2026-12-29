@@ -1,8 +1,11 @@
-// Package the read-only CLI and MCP server as a GitHub release asset.
-// Only authored JSON, the catalog, taxonomy and code needed to read them
-// belong here. No studio files, media, installation hooks or build tools.
+// Package the CLI and read-only MCP server as a GitHub release asset.
+// The module writer needs a runtime template, credits and checksums.
+// No studio files, raw textures, installation hooks or build tools.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { buildSync } from 'esbuild';
+import { assetsFor } from './fx-assets.mjs';
+import { buildEffectTemplate } from './module-kit.mjs';
 import { addCatalog } from './cli-data.mjs';
 import { readFileSync, mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join, relative, resolve, dirname } from 'node:path';
@@ -87,7 +90,24 @@ try {
       2,
     ) + '\n',
   );
-  const definitions = addCatalog(add);
+  const files = new Set();
+  const definitions = addCatalog((name, body) => {
+    add(name, body);
+    if (name.startsWith('effects/')) {
+      for (const file of assetsFor(JSON.parse(body))) files.add(file);
+    }
+  });
+  const manifest = Object.create(null);
+  for (const file of [...files].sort()) {
+    const bytes = readFileSync(file);
+    manifest[file] = {
+      bytes: bytes.length,
+      sha256: createHash('sha256').update(bytes).digest('hex'),
+      provenance: json(file + '.provenance.json'),
+    };
+  }
+  add('kit/assets.json', JSON.stringify(manifest) + '\n');
+  add('kit/effect.mjs.txt', buildEffectTemplate());
   const packed = JSON.parse(
     command(['pack', '--json', '--ignore-scripts', '--pack-destination', dir], {
       cwd: stage,

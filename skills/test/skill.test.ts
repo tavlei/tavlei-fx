@@ -81,7 +81,7 @@ describe('skill tavlei-fx', () => {
 
   it('quotes only real CLI commands', () => {
     const real = cliCommands();
-    expect([...real].sort()).toEqual(['find', 'list', 'mcp', 'show']);
+    expect([...real].sort()).toEqual(['find', 'list', 'mcp', 'module', 'show']);
     let n = 0;
     for (const { f, text } of all) {
       for (const c of quotedCommands(text)) {

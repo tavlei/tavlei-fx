@@ -54,6 +54,34 @@ With version `0.1.0-preview.6` or later, try `find_effect` with `{"phrase":"ice 
 - `find` infers one compatible event from a clear phrase. A negated or ambiguous trigger keeps the preview call. An explicit `event` takes priority. If the top match cannot use it, check `eventError` and try a supported key.
 - `show` without an event lists `examples[].events` for each style, including unranked palettes. With an event, only compatible styles return examples and frames. The full variant list stays available for comparison.
 
+## Export one effect for three.js
+
+Use the current checkout after `npm ci` or the tools archive from preview.7 onward. A source checkout reads its own artwork locally. Choose an exact ID with `find`, then export the selected style and element. In a project with `three@0.187.0`, generate the file in the directory that will import it.
+
+```sh
+npx tavlei-fx module nova/ring:ice --style toon --event landing --out src
+```
+
+```js
+import { createFx, ref, style } from './tavlei-nova-ring-toon-ice.mjs'
+
+const fx = await createFx({ scene, camera, renderer })
+function onLanding(landingPoint) {
+  fx.play(ref, { at: landingPoint, style })
+}
+```
+
+Call `fx.update(dt)` once per frame with elapsed seconds. Call `fx.dispose()` at scene teardown. Use the existing renderer and game loop. The first lines of each file show the call for that effect. For multiple effects, prefer the shared web runtime.
+
+- The output directory must already exist. It defaults to the current directory. The command refuses to replace an existing file.
+- Add `--json` to return the filename, ID, style, event when selected, asset names, size and an integration task. The generated file is identical in either mode.
+- `nova/ring` works offline. For artwork such as the frost flake in `nova/shard`, point `--assets` at the matching web package’s assets directory. For a release archive, `--fetch` instead retrieves only the selected files from the same GitHub release tag. The tool checks sizes and SHA-256 digests before writing.
+- Only `module` writes a file. Search, lookups and the MCP server stay local and read-only.
+
+```sh
+npx tavlei-fx module nova/shard:ice --style toon --event landing --assets node_modules/tavlei-fx/assets --out src --json
+```
+
 ## Connect over stdio
 
 For clients that accept an `mcpServers` map, add this entry alongside any existing servers.

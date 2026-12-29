@@ -67,6 +67,12 @@ npx tavlei-fx list --role shield
 
 The [gameplay examples](tools/cli/README.md#connect-a-game-event) use the actual landing point or a moving target. [Open the ice ring on landing](https://tavlei.github.io/tavlei-fx/?fx=nova%2Fring%3Aice&style=toon&event=landing).
 
+From the current checkout, [export a three.js module](tools/cli/README.md#export-one-effect-for-threejs) with its own assets. Point `--out` at an existing directory in the game. The command refuses to overwrite an existing file.
+
+```sh
+npx tavlei-fx module nova/ring:ice --style toon --event landing --out ../game/src
+```
+
 ### Local MCP server
 
 Tavlei FX includes a read-only Model Context Protocol (MCP) server. It runs over stdio and searches the packaged catalog locally. For a client that uses `mcpServers`, add the `tavlei-fx` entry alongside any existing servers. The first run downloads the pinned tools archive through npm.
