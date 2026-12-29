@@ -170,6 +170,13 @@ include(
       ? [
           'Models/ contains ' + buildings + ' buildings with Build, Idle and Break animations.',
           'Play Build once and keep its final pose. Loop Idle, then play Break once.',
+          ...(rows.some((r) => r.collection === 'Seafront')
+            ? [
+                'Seafront clips carry event times in seconds in the glTF animation extras.events.',
+                'Build marks seal and ready. Break marks crack and clear. Idle loops every four seconds.',
+                'Start Break at the idle seam, or blend back to the rest pose when interrupted.',
+              ]
+            : []),
           'Each GLB includes its textures. Particle layers are in the effect player.',
           'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
           '',

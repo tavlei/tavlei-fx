@@ -1,5 +1,5 @@
 // After npm run previews from the repository root. Visit every card under a subpath.
-import { hasModel } from '../examples/previews/landmarks.mjs';
+import { hasModel, pairFor } from '../examples/previews/landmarks.mjs';
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -76,6 +76,28 @@ try {
     assert.equal(new URL(page.url()).searchParams.get('fx'), row.slug);
     assert.equal(await page.locator('#source').getAttribute('href'), row.source);
     assert.equal(await page.locator('#gif').getAttribute('href'), 'motion/' + row.slug + '.gif');
+    const pair = pairFor(row);
+    const mate = pair && rows.find((p) => p.slug === (pair.build === row.slug ? pair.break : pair.build));
+    assert.equal(await page.locator('#building-clips').isVisible(), Boolean(mate));
+    if (mate) {
+      const first = pair.build === row.slug ? 'build' : 'break';
+      const other = first === 'build' ? 'break' : 'build';
+      assert.equal(await page.locator('#clip-' + first).getAttribute('aria-pressed'), 'true');
+      await page.locator('#clip-' + other).click();
+      await page.locator('#play').waitFor();
+      assert.equal(new URL(page.url()).searchParams.get('fx'), mate.slug);
+      assert.equal(await page.locator('#clip-' + other).getAttribute('aria-pressed'), 'true');
+      await page.locator('#clip-' + first).click();
+      await page.locator('#play').waitFor();
+      assert.equal(new URL(page.url()).searchParams.get('fx'), row.slug);
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const sized = await page.locator('#scene').evaluate((canvas) => {
+        const ratio = Math.min(window.devicePixelRatio, 2);
+        return canvas.width === Math.floor(canvas.clientWidth * ratio) &&
+          canvas.height === Math.floor(canvas.clientHeight * ratio);
+      });
+      assert.ok(sized, 'Drawing buffer matches the viewport after a paired switch');
+    }
     const mix = new URL(await page.locator('#mixer').getAttribute('href'));
     const trail = page.locator('#footfalls');
     assert.equal(await trail.isVisible(), row.collection === 'Footfalls');

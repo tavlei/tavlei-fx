@@ -82,7 +82,8 @@ export function reversibleModel(item, rig, assets, forward, reverse, markers) {
 // FXIR interpolates XYZ angles. glTF interpolates a single quaternion.
 // Subdivide only fast turns so the coin faces land on the same side
 // between keys. Preserve all authored changes of direction and timing.
-function sampleTurns(knots, parts) {
+export function sampleTurns(knots, parts, limit = 5) {
+  check(Number.isFinite(limit) && limit >= 1 && limit <= 5, 'an angular step of 1 to 5 degrees');
   const result = [0];
   for (let i = 1; i < knots.length; i++) {
     const a = knots[i - 1],
@@ -100,7 +101,7 @@ function sampleTurns(knots, parts) {
           Number.isFinite(change) && change <= 360,
           'finite turns of at most one revolution per interval',
         );
-        steps = Math.max(steps, Math.ceil(change / 5));
+        steps = Math.max(steps, Math.ceil(change / limit));
       }
     }
     for (let j = 1; j < steps; j++) result.push(a + ((b - a) * j) / steps);

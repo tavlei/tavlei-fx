@@ -83,9 +83,48 @@ const modelSet = 'Models';
 const belongs = (row, set) => (set === modelSet ? hasModel(row) : row.collection === set);
 let russian = new URL(location.href).searchParams.get('lang') === 'ru';
 const russianName = (row) => row.aliases?.find((name) => /[а-яё]/i.test(name));
+// A building has two FXIR definitions. Keep its viewpoint when switching
+// in place, including when a slow fetch is interrupted by a second click.
+let framedPair;
+let hasOrbited = false;
+const buildingNames = {
+  raise_shell_opera: 'Build the shell theatre',
+  shell_opera_fall: 'Shell theatre collapse',
+  raise_crab_cannery: 'Build the cannery',
+  crab_cannery_burst: 'Boiler explosion',
+  raise_whale_dock: 'Build the whale dock',
+  whale_dock_breach: 'Whale dock collapse',
+  raise_tide_clock: 'Build the tide clock',
+  tide_clock_shatter: 'Tide clock collapse',
+};
+function pairButtons(row) {
+  const group = el('building-clips'),
+    pair = pairFor(row);
+  group.hidden = !pair || !names.has(pair.build) || !names.has(pair.break);
+  if (group.hidden) return;
+  for (const key of ['build', 'break']) {
+    const button = el('clip-' + key),
+      slug = pair[key];
+    const target = list.find((candidate) => candidate.slug === slug);
+    button.textContent =
+      key === 'build' ? (russian ? 'Постройка' : 'Build') : russian ? 'Разрушение' : 'Break';
+    button.setAttribute('aria-pressed', String(slug === row.slug));
+    button.onclick = () => {
+      if (!target || active === target) return;
+      if (!visible.includes(target)) {
+        el('search').value = '';
+        const scope = el('collection');
+        if (scope.value && !belongs(target, scope.value)) scope.value = target.collection;
+        filter();
+      }
+      select(target, target.elements?.includes(chosen) ? chosen : target.element, true);
+      if (!mobile.matches) names.get(slug).scrollIntoView({ block: 'nearest' });
+    };
+  }
+}
 const title = (row) => {
   const alias = russian && russianName(row);
-  return alias ? alias[0].toUpperCase() + alias.slice(1) : label(row.variant);
+  return alias ? alias[0].toUpperCase() + alias.slice(1) : buildingNames[row.variant] ?? label(row.variant);
 };
 const slider = el('timeline');
 
@@ -104,6 +143,7 @@ function fit() {
 function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
+  framedPair = active && pairFor(active);
   const mechanism = active && switchFor(active);
   if (mechanism && !el('setting').value) {
     const { to } = placementFor(fx, rig);
@@ -115,6 +155,10 @@ function resetCamera() {
     }[mechanism.key];
     controls.target.set(to[0], to[1] + height, to[2]);
     camera.position.set(x, y, z).add(controls.target);
+  } else if (framedPair?.family === 'seafront' && !el('setting').value) {
+    const { to } = placementFor(fx, rig);
+    controls.target.set(to[0], to[1] + 1.227, to[2]);
+    camera.position.set(0.102, 1.635, 5.71).add(controls.target);
   } else if (active && caravanFor(active) && !el('setting').value) {
     const { to } = placementFor(fx, rig);
     const { key } = caravanFor(active);
@@ -205,7 +249,7 @@ function fallback(row) {
   el('recording').src = reduced.matches ? 'thumbs/' + row.slug + '.png' : 'motion/' + row.slug + '.gif';
   el('recording').hidden = false;
 }
-function select(row, element) {
+function select(row, element, paired = false) {
   if (!row) return;
   request?.abort();
   request = new AbortController();
@@ -218,6 +262,7 @@ function select(row, element) {
   instance = null;
   fx = null;
   active = row;
+  pairButtons(row);
   el('model').hidden = !hasModel(row);
   el('model').title = switchFor(row)
     ? 'Play Activate once or use Reset to return to the idle pose. Each clip has three timed events.'
@@ -277,10 +322,9 @@ function select(row, element) {
     return;
   }
   canvas.hidden = false;
-  fit();
-  loadRow(row, ticket, signal);
+  loadRow(row, ticket, signal, paired);
 }
-async function loadRow(row, ticket, signal) {
+async function loadRow(row, ticket, signal, paired) {
   try {
     const definition = 'data/' + row.slug + '.json';
     if (local) await prepareResource(definition);
@@ -295,15 +339,21 @@ async function loadRow(row, ticket, signal) {
     if (selection !== ticket) return;
     fx = data;
     place();
-    resetCamera();
+    if (!paired || !framedPair || framedPair !== pairFor(row)) resetCamera();
     await texturesReady();
     if (selection !== ticket) return;
     ready = true;
     slider.max = String(fx.duration);
     el('loading').hidden = true;
-    el('help').hidden = el('playback').hidden = el('view-controls').hidden = false;
+    el('help').hidden = hasOrbited;
+    el('playback').hidden = el('view-controls').hidden = false;
+    // Measure with the toolbar visible. On a cached switch the transient
+    // taller layout can disappear between two ResizeObserver deliveries.
+    fit();
     setPlaying(!reduced.matches);
-    advance(reduced.matches ? fx.duration * 0.43 : 0.02);
+    const pair = pairFor(row);
+    const still = pair ? (pair.build === row.slug ? 0.86 : 0.21) : 0.43;
+    advance(reduced.matches ? fx.duration * still : 0.02);
   } catch (error) {
     if (signal.aborted || selection !== ticket) return;
     console.warn('Displaying the recorded WebGL reference.', error);
@@ -331,6 +381,7 @@ function filter() {
           ...(row.elements ?? [row.element]),
           row.collection,
           row.description,
+          buildingNames[row.variant] ?? '',
           ...(row.aliases ?? []),
         ].join(' '),
       ).includes(q),
@@ -383,6 +434,7 @@ el('language').onclick = () => {
   nameSwitch();
   for (const row of list) nameCard(names.get(row.slug), row);
   if (active) {
+    pairButtons(active);
     el('name').textContent = title(active);
     document.title = title(active) + ' · Tavlei FX';
     if (!local) history.replaceState(null, '', shareUrl());
@@ -687,7 +739,7 @@ async function start() {
       controls.minDistance = 2;
       controls.maxDistance = 15;
       pose = bindHarbor(scene, controls, el, () => {
-        if (active?.collection === 'Footfalls' || (active && (treeFor(active) || revealFor(active) || caravanFor(active) || switchFor(active)))) resetCamera();
+        if (active?.collection === 'Footfalls' || (active && (pairFor(active) || treeFor(active) || revealFor(active) || caravanFor(active) || switchFor(active)))) resetCamera();
         draw = true;
         if (active) editLink();
         if (active && !local) history.replaceState(null, '', shareUrl());
@@ -696,6 +748,7 @@ async function start() {
         draw = true;
       });
       controls.addEventListener('start', () => {
+        hasOrbited = true;
         el('help').hidden = true;
       });
       new ResizeObserver(fit).observe(canvas);

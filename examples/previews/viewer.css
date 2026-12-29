@@ -297,6 +297,32 @@ h1 {
   font-size: 14px;
   color: var(--accent);
 }
+#building-clips {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid #47434c;
+  border-radius: 9px;
+  background: #191921;
+}
+#building-clips button {
+  border: 0;
+  min-height: 34px;
+  min-width: 73px;
+  font-weight: 550;
+  font-size: 14px;
+  padding: 5px 12px;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--muted);
+}
+#building-clips button:hover {
+  color: #fff;
+}
+#building-clips button[aria-pressed='true'] {
+  background: var(--accent);
+  color: #1b1920;
+}
 #palette {
   min-height: 32px;
   background: #2b2834;

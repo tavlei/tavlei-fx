@@ -88,6 +88,17 @@ The offline ZIP includes the four files under `Models/`. Open `Open.html` to see
 
 ### Paired buildings
 
+[Build a whale boathouse](https://tavlei.github.io/tavlei-fx/preview/?set=Seafront&fx=spawn%2Fraise_whale_dock%2Ftoon) or [download Seafront](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Seafront.zip). The other three buildings are a shell opera house, a crab cannery and a tide clock. Each building has a construction effect and a destruction effect. **Download GLB** gives the same model from either one.
+
+Use **Build** and **Break** beside the name in the gallery to switch between the two previews at the same camera angle. For a game, start **Build** on the quay at ground level. Loop **Idle** while the building stands. Play **Break** at the end of an idle cycle or blend to its first pose if the game interrupts the cycle. The clips share the same rest pose at their boundaries. Read the event times from each animation’s `extras.events` in seconds.
+
+| Clip | Markers |
+| --- | --- |
+| Build | `seal` marks the last flash. `ready` marks the settled pose. |
+| Break | `crack` marks the impact. `clear` marks the end of the rigid motion. |
+
+Trigger a marker once when play time crosses its timestamp, including when the game skips over it in one update. The archive also includes the full particle effects, which have a short tail after each rigid clip.
+
 Open [Landmarks](https://tavlei.github.io/tavlei-fx/preview/?set=Landmarks&fx=spawn%2Fraise_tea_house%2Ftoon) and choose **Download GLB** on either half of a pair. Each file has one node per moving part and three clips. Play **Build** once, repeat **Idle** and finish with **Break**. The four [downloadable buildings](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Landmarks.zip) include a flour mill, a gatehouse, an observatory and a tea house. Extract the archive and open `Open.html` for the particle versions. The GLBs live in `Models/`.
 
 The exporter reads the shared poses from the two FXIR definitions. The four-second idle animation is included in the GLB only. The full effects use the bundled web runtime with phase offsets and solid meshes. Earlier runtime packages may reject those fields. Unity Editor images still need review.
