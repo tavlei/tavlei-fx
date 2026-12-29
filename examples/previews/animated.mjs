@@ -55,7 +55,7 @@ export function animatedPart(fx, e, family, name) {
     'needs an animated local part',
   );
   check(
-    (family === 'yard' || family === 'flight' || family === 'wood') &&
+    ['yard', 'flight', 'wood', 'reveal'].includes(family) &&
       /^meshes\/[a-z0-9_]+\.mesh\.json$/.test(mesh) &&
       mesh.startsWith('meshes/' + family + '_') &&
       /^textures\/procedural\/[a-z0-9_]+\.png$/.test(texture) &&

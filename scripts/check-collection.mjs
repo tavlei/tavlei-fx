@@ -2,6 +2,8 @@
 // extract a textured effect as a nested project, preserving its chosen palette.
 import { hasDiorama } from '../examples/previews/diorama.mjs';
 import { hasModel, pairFor } from '../examples/previews/landmarks.mjs';
+import { revealFor, revealRig } from '../examples/previews/reveals.mjs';
+import { Quaternion, QuaternionKeyframeTrack } from 'three';
 import { treeFor } from '../examples/previews/woodcut.mjs';
 import { wildlifeFor } from '../examples/previews/wildlife.mjs';
 import { chromium } from 'playwright';
@@ -128,37 +130,37 @@ try {
     if (models.has(pair.name)) assert.ok(file.equals(models.get(pair.name)));
     else models.set(pair.name, file);
   }
-  for (const row of rows.filter(treeFor)) {
+  for (const row of rows.filter((r) => treeFor(r) || revealFor(r))) {
     const tree = treeFor(row);
+    const item = tree ?? revealFor(row);
     await focus(row);
     const [download] = await Promise.all([p.waitForEvent('download'), p.click('#model')]);
     const file = readFileSync(await download.path());
-    assert.equal(download.suggestedFilename(), 'tavlei-' + tree.name + '.glb');
+    assert.equal(download.suggestedFilename(), 'tavlei-' + item.name + '.glb');
     assert.equal(file.toString('ascii', 0, 4), 'glTF');
     assert.equal(file.readUInt32LE(8), file.length);
-    assert.ok(file.equals(entries[prefix + 'Models/' + tree.name + '.glb']));
+    assert.ok(file.equals(entries[prefix + 'Models/' + item.name + '.glb']));
     const doc = JSON.parse(file.toString('utf8', 20, 20 + file.readUInt32LE(12)));
     const fx = JSON.parse(readFileSync(join(process.argv[3] ?? 'out/preview', 'data', row.slug + '.json')));
     const parts = fx.emitters.filter((e) => e.id.startsWith('part_'));
-    assert.deepEqual(doc.asset.extras.effects, [tree.slug]);
+    assert.deepEqual(doc.asset.extras.effects, [item.slug]);
     assert.deepEqual(
       doc.nodes.map((n) => n.name),
       parts.map((e) => e.id.slice(5)),
     );
     assert.equal(doc.images.length, 1);
-    assert.equal(doc.meshes.length, tree.name === 'apple' ? 4 : 3);
+    assert.equal(doc.meshes.length, new Set(parts.map((e) => e.render.mesh.file)).size);
     assert.deepEqual(
       doc.animations.map((c) => c.name),
-      ['Fell'],
+      [tree ? 'Fell' : 'Open'],
     );
     const [clip] = doc.animations;
     assert.equal(clip.channels.length, parts.length * 3);
     const event = (id) => fx.emitters.find((e) => e.id === id).bursts[0].time;
-    assert.deepEqual(clip.extras.events, {
-      cut: event('chips_0'),
-      brush: event('contact_0'),
-      land: event('contact_1'),
-    });
+    assert.deepEqual(clip.extras.events, tree
+      ? { cut: event('chips_0'), brush: event('contact_0'), land: event('contact_1') }
+      : { unlock: event('unlock'), release: event('release'), accent: event('accent') });
+
     const seconds = fx.phases[0].end;
     const start = 28 + file.readUInt32LE(12);
     const floats = (index) => {
@@ -171,6 +173,26 @@ try {
         a.count * { SCALAR: 1, VEC3: 3, VEC4: 4 }[a.type],
       );
     };
+    // Test the exported quaternion interpolation between keys as well.
+    // A fast tumbling coin can agree exactly at every key and still tip
+    // too early in a game playing the clip at a higher refresh rate.
+    if (!tree) {
+      const { models } = revealRig(item, fx);
+      for (const { sampler, target } of clip.channels) {
+        if (target.path !== 'rotation') continue;
+        const { input, output } = clip.samplers[sampler];
+        const model = models[target.node];
+        const track = new QuaternionKeyframeTrack(model.name, floats(input), floats(output));
+        const interpolate = track.createInterpolant();
+        const q = new Quaternion();
+        for (let i = 0; i <= Math.round(240 * seconds); i++) {
+          const t = Math.min(seconds, i / 240);
+          q.fromArray(interpolate.evaluate(t)).normalize();
+          const error = q.angleTo(model.pose(t / seconds).rotation.normalize()) * 180 / Math.PI;
+          assert.ok(error < 0.05, item.name + '/' + model.name + ' at ' + t + 's: ' + error + ' degrees');
+        }
+      }
+    }
     // Re-read the binary tracks instead of comparing the two exporters
     // alone. The clip must hit each authored translation at its own time.
     for (const { sampler, target } of clip.channels) {
@@ -179,7 +201,8 @@ try {
       const times = floats(input),
         values = floats(output);
       assert.equal(times[0], 0);
-      assert.equal(times.at(-1), seconds);
+      assert.equal(times.at(-1), Math.fround(seconds));
+      for (let k = 1; k < times.length; k++) assert.ok(times[k] > times[k - 1]);
       for (const [axis, curve] of parts[target.node].offsetOverPhase.entries()) {
         for (const [u, value] of curve) {
           const i = times.indexOf(Math.fround(u * seconds));
