@@ -16,6 +16,7 @@
 
 - [Compare motion offline with MCP](https://github.com/tavlei/tavlei-fx/tree/main/tools/cli#desktop-bundle)
 - [Time an impact on a moving target](https://tavlei.github.io/tavlei-fx/guides/projectile-impact/)
+- [Prevent z-fighting on flat ground in three.js](https://tavlei.github.io/tavlei-fx/guides/ground-contact/)
 - [Attach wings to an actor](https://tavlei.github.io/tavlei-fx/guides/moving-wings/)
 - [Place a print at each step](https://tavlei.github.io/tavlei-fx/guides/footfalls/)
 - [Aim a falling tree and time two contacts](https://tavlei.github.io/tavlei-fx/guides/tree-fall/)
