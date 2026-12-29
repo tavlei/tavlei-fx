@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{count}} animated GLB models · Tavlei FX</title>
+  <meta name="description" content="Play {{clips}} animation clips from the Tavlei FX previews. Get individual GLBs or the full offline pack with a searchable index of clips, events and sockets.">
+  <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/models/">
+  <meta property="og:title" content="Tavlei FX · {{count}} free animated GLBs">
+  <meta property="og:description" content="Build and break a windmill, fire a koi tower or serve a basket of buns. Inspect the timing and take the animated models into your own game.">
+  <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/models/cover.jpg">
+  <meta property="og:image:alt" content="A panda food stall, windmill, koi turret, whale dock and clockwork snail in three.js.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./models.css">
+  <script defer src="./player.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="https://tavlei.github.io/tavlei-fx/"><img width="29" height="28" alt="" src="./mark.svg">Tavlei FX</a>
+      <a class="wide" href="https://tavlei.github.io/tavlei-fx/catalog/" data-ru="Эффекты">Effects</a>
+      <a class="wide" href="https://tavlei.github.io/tavlei-fx/preview/" data-ru="Превью">Previews</a>
+      <button id="language" lang="ru">RU</button>
+      <a class="star" href="https://github.com/tavlei/tavlei-fx"><span aria-hidden="true">☆</span><span data-ru="GitHub">Star on GitHub</span></a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1 data-ru="Модели с анимацией">Animated models</h1>
+        <p data-ru="{{count}} GLB из превью Tavlei FX · {{clips}} анимаций">{{count}} GLBs from the Tavlei FX previews · {{clips}} clips</p>
+      </div>
+      <a href="#browse" class="jump" data-ru="К моделям ↓">Browse ↓</a>
+      <a id="archive" class="main" href="Tavlei-FX-Models.zip" download data-ru="Скачать все · ZIP {{size}} МБ">Download all · {{size}} MB ZIP</a>
+    </div>
+    <div class="layout">
+      <section id="inspector" aria-labelledby="title">
+        <div class="stage">
+          <img id="poster" alt="" hidden>
+          <canvas id="scene" aria-label="Drag to rotate the model"></canvas>
+          <span id="marker" aria-hidden="true" hidden></span>
+          <div class="top">
+            <div><span id="set"></span><h2 id="title">Tavlei FX</h2></div>
+            <button id="home" data-ru="Сбросить вид" hidden>Reset view</button>
+          </div>
+          <span id="loading" role="status">Loading…</span>
+          <div class="base"><span id="hint" data-ru="Вращайте мышью или пальцем">Drag to rotate</span>
+            <button id="socket" aria-pressed="false" hidden></button></div>
+        </div>
+        <div class="controls">
+          <div class="transport">
+            <button id="play" disabled data-ru="Пуск">Play</button>
+            <input id="time" type="range" aria-label="Time in seconds" max="1" step="0.001" value="0" disabled>
+            <output id="readout" for="time"></output>
+          </div>
+          <div class="row">
+            <div id="clips" role="group" aria-label="Clip"></div>
+            <div id="cues" role="group" aria-label="Jump to event"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <a id="glb" class="main" aria-disabled="true" download>GLB</a>
+          <button id="agent" data-ru="Задание агенту">Copy for agent</button>
+          <button id="share" data-ru="Ссылка на кадр">Copy frame link</button>
+        </div>
+        <div class="sub">
+          <a id="preview" data-ru="Модель с эффектами ↗">See with VFX ↗</a>
+          <a id="source" data-ru="Исходник FX ↗">FX source ↗</a>
+          <span id="notice" role="status"></span>
+        </div>
+        <textarea id="manual" rows="4" readonly hidden aria-label="Select and copy"></textarea>
+        <details id="details">
+          <summary data-ru="Воспроизвести кадр в three.js">Show this pose in three.js</summary>
+          <p data-ru="Положите скачанный GLB в папку Models рядом с модулем. Вызовите await showPose(scene).">Save the GLB in a Models folder next to your module. Call await showPose(scene).</p>
+          <button id="copy-code" data-ru="Скопировать код">Copy code</button>
+          <pre><code id="code"></code></pre>
+        </details>
+      </section>
+      <section id="browse" class="browser" aria-label="Model browser">
+        <div class="bar">
+          <input id="query" type="search" aria-label="Search" placeholder="Search models, events, sockets…" maxlength="90" autocomplete="off">
+          <div class="filters">
+            <select id="collection" aria-label="Collection"></select>
+            <select id="action" aria-label="Animation"></select>
+            <span id="total" role="status"></span>
+          </div>
+        </div>
+        <div id="cards"></div>
+        <button id="clear" hidden data-ru="Сбросить фильтры">Clear filters</button>
+      </section>
+    </div>
+    <footer>
+      <p data-ru="В GLB входят геометрия, текстуры и анимации. Частицы и шейдеры доступны в превью эффектов. Материалы ещё на проверке.">Each GLB includes meshes, textures and animations. For particles and shaders, open the VFX preview. These models are in review.</p>
+      <p><span data-ru="Геометрия и текстуры">Meshes and textures</span> · CC0 1.0 &nbsp; <span data-ru="Код и анимации">Code and animation</span> · <a href="LICENSE.txt">MIT</a> &nbsp; <a href="models.json" download data-ru="Каталог JSON">JSON index</a> &nbsp; <a id="checksum" href="Tavlei-FX-Models.zip.sha256">SHA-256</a> &nbsp; <a href="three-license.txt">three.js</a></p>
+    </footer>
+  </main>
+  <noscript>Open the ZIP for native GLB files. The interactive viewer needs JavaScript.</noscript>
+</body>
+</html>

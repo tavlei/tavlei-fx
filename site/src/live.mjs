@@ -414,6 +414,7 @@ export function buildPublic(data, registry) {
     '- [Attach a three.js effect to a point on a local GLB](' + arena + '/place/)',
     '- [Reverse four linked GLB animations in three.js](' + arena + '/guides/owl-gate/)',
     '- [Aim a tower at a moving bullseye in three.js](' + arena + '/guides/lead-shot/)',
+    '- [Animated GLB previews, clip times, named events and sockets](' + arena + '/models/models.json)',
     '',
     '## Roles',
     '',

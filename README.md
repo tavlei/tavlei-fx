@@ -207,6 +207,8 @@ npm install
 npm run dev
 ```
 
+[Browse 163 animated GLBs](https://tavlei.github.io/tavlei-fx/models/). Find an animation, jump to an event and copy a task for your agent. The [JSON index](https://tavlei.github.io/tavlei-fx/models/models.json) lists clip durations, sockets and direct gzip links. [Download the offline pack](https://tavlei.github.io/tavlei-fx/models/Tavlei-FX-Models.zip), open `Open.html` or run `node find.mjs Fire muzzle`. These preview models are under review. Meshes and textures are CC0, animations are MIT.
+
 [Lead a moving target](https://tavlei.github.io/tavlei-fx/guides/lead-shot/). Compare the same shot with and without lead. Copy the three.js code or [download the working scene](https://tavlei.github.io/tavlei-fx/guides/lead-shot/Tavlei-FX-Lead-Shot.zip) with eight animated GLBs.
 
 [Open the owl gate](https://tavlei.github.io/tavlei-fx/guides/owl-gate/). Reverse four animated GLBs from the Switches preview mid-motion. [Download the example](https://tavlei.github.io/tavlei-fx/guides/owl-gate/Tavlei-FX-Owl-Gate.zip) with the three.js helper and an offline player.
