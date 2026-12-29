@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 import { buildSync } from 'esbuild';
+import { sentries, sentryRig, makeSentry } from '../examples/previews/sentries.mjs';
 import { switches, switchRig, makeSwitch } from '../examples/previews/switches.mjs';
 import { caravan, caravanRig, makeCaravan } from '../examples/previews/caravan.mjs';
 import { reveals, revealRig, makeReveal } from '../examples/previews/reveals.mjs';
@@ -115,6 +116,7 @@ function exportModels(collection, readRig, makeModel) {
   }
   return selected;
 }
+const towers = exportModels(sentries, sentryRig, makeSentry);
 const mechanisms = exportModels(switches, switchRig, makeSwitch);
 const stalls = exportModels(caravan, caravanRig, makeCaravan);
 const props = exportModels(reveals, revealRig, makeReveal);
@@ -165,7 +167,9 @@ include(
     'Download ZIP saves one project locally. Extract it and double-click Play.html,',
     'or read the included project README to edit the three.js example.',
     '',
-    ...(trail ? ['Open Walk.html to draw tracks in 3D. Trail/Source includes the two integration examples.', ''] : []),
+    ...(trail
+      ? ['Open Walk.html to draw tracks in 3D. Trail/Source includes the two integration examples.', '']
+      : []),
     ...(buildings
       ? [
           'Models/ contains ' + buildings + ' buildings with Build, Idle and Break animations.',
@@ -179,6 +183,18 @@ include(
             : []),
           'Each GLB includes its textures. Particle layers are in the effect player.',
           'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
+          '',
+        ]
+      : []),
+    ...(towers.length
+      ? [
+          'Models/ includes ' + towers.length + ' towers. Their default pose is armed.',
+          'Play Build once to assemble the tower. Play Fire for each shot.',
+          'Read release in animation.extras.events. Times are seconds from the start of Fire.',
+          'At release, use the world position of the muzzle node. Its local +Z points out.',
+          'In the oak model, hide acorn if you replace that projectile with your own.',
+          'Fire ends at ready and returns to the armed pose. Open.html includes the particles.',
+          'Mesh and texture data are CC0-1.0. Animation tracks are MIT.',
           '',
         ]
       : []),

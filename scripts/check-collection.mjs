@@ -2,6 +2,9 @@
 // extract a textured effect as a nested project, preserving its chosen palette.
 import { hasDiorama } from '../examples/previews/diorama.mjs';
 import { hasModel, landmarkRig, pairFor } from '../examples/previews/landmarks.mjs';
+import { sentryFor, sentryRig } from '../examples/previews/sentries.mjs';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { AnimationMixer, LoopOnce, Texture, Vector3 } from 'three';
 import { switchFor, switchRig } from '../examples/previews/switches.mjs';
 import { caravanFor, caravanRig } from '../examples/previews/caravan.mjs';
 import { revealFor, revealRig } from '../examples/previews/reveals.mjs';
@@ -87,12 +90,9 @@ try {
     assert.equal(await p.inputValue('#palette'), row.element);
   };
   if (rows.length >= 4) {
-    await p.evaluate(
-      (selectors) => {
-        for (const selector of selectors) document.querySelector(selector).click();
-      },
-      [rows[1].slug, rows[2].slug, rows[1].slug, rows[3].slug].map(cardFor),
-    );
+    await p.evaluate((selectors) => {
+      for (const selector of selectors) document.querySelector(selector).click();
+    }, [rows[1].slug, rows[2].slug, rows[1].slug, rows[3].slug].map(cardFor));
     await ready();
     assert.equal(await p.getAttribute('#source', 'href'), rows[3].source);
   }
@@ -165,22 +165,34 @@ try {
     const [clip, reverse] = doc.animations;
     for (const action of doc.animations) assert.equal(action.channels.length, parts.length * 3);
     const event = (id) => fx.emitters.find((e) => e.id === id).bursts[0].time;
-    assert.deepEqual(clip.extras.events, mechanism
-      ? { touch: event('touch'), trigger: event('trigger'), ready: event('ready') }
-      : building
-      ? { release: event('release'), brace: event('brace'), ready: event('ready') }
-      : tree
-      ? { cut: event('chips_0'), brush: event('contact_0'), land: event('contact_1') }
-      : { unlock: event('unlock'), release: event('release'), accent: event('accent') });
+    assert.deepEqual(
+      clip.extras.events,
+      mechanism
+        ? { touch: event('touch'), trigger: event('trigger'), ready: event('ready') }
+        : building
+          ? { release: event('release'), brace: event('brace'), ready: event('ready') }
+          : tree
+            ? { cut: event('chips_0'), brush: event('contact_0'), land: event('contact_1') }
+            : { unlock: event('unlock'), release: event('release'), accent: event('accent') },
+    );
 
     const seconds = fx.phases[0].end;
     if (building || mechanism) {
       const backwards = (id) => Number((seconds - event(id)).toFixed(7));
-      assert.deepEqual(reverse.extras.events, mechanism ? {
-        retract: backwards('ready'), release: backwards('trigger'), idle: backwards('touch'),
-      } : {
-        close: backwards('ready'), fold: backwards('brace'), packed: backwards('release'),
-      });
+      assert.deepEqual(
+        reverse.extras.events,
+        mechanism
+          ? {
+              retract: backwards('ready'),
+              release: backwards('trigger'),
+              idle: backwards('touch'),
+            }
+          : {
+              close: backwards('ready'),
+              fold: backwards('brace'),
+              packed: backwards('release'),
+            },
+      );
     }
     const start = 28 + file.readUInt32LE(12);
     const floats = (index) => {
@@ -209,7 +221,7 @@ try {
         for (let i = 0; i <= Math.round(240 * seconds); i++) {
           const t = Math.min(seconds, i / 240);
           q.fromArray(interpolate.evaluate(t)).normalize();
-          const error = q.angleTo(model.pose(t / seconds).rotation.normalize()) * 180 / Math.PI;
+          const error = (q.angleTo(model.pose(t / seconds).rotation.normalize()) * 180) / Math.PI;
           assert.ok(error < 0.05, item.name + '/' + model.name + ' at ' + t + 's: ' + error + ' degrees');
         }
       }
@@ -218,28 +230,30 @@ try {
       // Check both directions at every key. The hanging stars use three
       // different sizes. Mesh reuse must not erase their individual scales.
       for (const { sampler, target } of clip.channels) {
-        const back = reverse.channels.find((c) =>
-          c.target.path === target.path && c.target.node === target.node);
+        const back = reverse.channels.find(
+          (c) => c.target.path === target.path && c.target.node === target.node,
+        );
         const forward = clip.samplers[sampler];
         const pack = reverse.samplers[back.sampler];
-        const a = floats(forward.input), b = floats(pack.input);
-        const v = floats(forward.output), w = floats(pack.output);
+        const a = floats(forward.input),
+          b = floats(pack.input);
+        const v = floats(forward.output),
+          w = floats(pack.output);
         const d = target.path === 'rotation' ? 4 : 3;
         assert.equal(a.length, b.length);
         assert.equal(v.length, w.length);
         for (let i = 0; i < a.length; i++) {
           const j = a.length - 1 - i;
           assert.ok(Math.abs(a[i] + b[j] - seconds) < 1e-6);
-          if (i) assert.ok(b[i] > b[i-1]);
+          if (i) assert.ok(b[i] > b[i - 1]);
           if (d === 4) {
-            const first = new Quaternion().fromArray(v, d*i).normalize();
-            const second = new Quaternion().fromArray(w, d*j).normalize();
+            const first = new Quaternion().fromArray(v, d * i).normalize();
+            const second = new Quaternion().fromArray(w, d * j).normalize();
             assert.ok(first.angleTo(second) < 0.00001);
           } else {
             for (let k = 0; k < d; k++) {
-              assert.ok(Math.abs(v[d*i+k] - w[d*j+k]) < 1e-6);
-              if (target.path === 'scale')
-                assert.equal(v[d*i+k], Math.fround(parts[target.node].size));
+              assert.ok(Math.abs(v[d * i + k] - w[d * j + k]) < 1e-6);
+              if (target.path === 'scale') assert.equal(v[d * i + k], Math.fround(parts[target.node].size));
             }
           }
         }
@@ -263,6 +277,19 @@ try {
         }
       }
     }
+  }
+  for (const row of rows.filter(sentryFor)) {
+    const item = sentryFor(row);
+    await focus(row);
+    const [download] = await Promise.all([p.waitForEvent('download'), p.click('#model')]);
+    const file = readFileSync(await download.path());
+    assert.equal(download.suggestedFilename(), 'tavlei-' + item.name + '.glb');
+    assert.ok(file.equals(entries[prefix + 'Models/' + item.name + '.glb']));
+    assert.match(await p.innerText('#export-status'), /muzzle/);
+    const fx = JSON.parse(
+      readFileSync(join(process.argv[3] ?? 'out/preview', 'data', item.slug + '.json'), 'utf8'),
+    );
+    await checkSentry(file, item, fx);
   }
   for (const row of rows.filter(wildlifeFor)) {
     const animal = wildlifeFor(row);
@@ -444,4 +471,78 @@ function checkSeafront(file, doc, pair, root) {
     }
   }
   assert.ok(moving, pair.name + ' needs an animated idle');
+}
+
+// Load both binary clips back into a game scene. Exercise the top-level
+// transform too so a local offset cannot accidentally pass as a world point.
+async function checkSentry(file, item, fx) {
+  const rig = sentryRig(item, fx);
+  const { armed, release } = rig.events,
+    span = rig.models[0].seconds;
+  // Texture bytes have already been loaded by the offline browser. Only
+  // the animation and node hierarchy are needed for this CPU probe.
+  const loader = new GLTFLoader().register(() => ({
+    name: 'cpu-only',
+    loadTexture: () => Promise.resolve(new Texture()),
+  }));
+  const { scene, animations } = await loader.parseAsync(Uint8Array.from(file).buffer, '');
+  assert.deepEqual(
+    animations.map((c) => c.name),
+    ['Build', 'Fire'],
+  );
+  const nozzle = scene.getObjectByName('muzzle');
+  assert.equal(nozzle.parent.name, item.socket.parent);
+  const point = fx.emitters.find((e) => e.id === 'release').offsetOverPhase.map((curve) => curve[0][1]);
+  scene.position.set(1.86, 1.62, -3.509);
+  scene.rotation.y = 0.602;
+  scene.scale.setScalar(0.83);
+  const mixer = new AnimationMixer(scene);
+  const vec = new Vector3();
+  const close = (actual, expected) =>
+    assert.ok(vec.fromArray(expected).distanceTo(actual) < 0.000012, item.name);
+  const inspect = (seconds) => {
+    for (const part of rig.models) {
+      const node = scene.getObjectByName(part.name),
+        pose = part.pose(seconds / span);
+      close(node.position, pose.translation);
+      close(node.scale, pose.scale);
+      const angle = node.quaternion.clone().normalize().angleTo(pose.rotation.normalize());
+      assert.ok(angle < (0.05 * Math.PI) / 180, item.name + ' ' + part.name + ' at ' + seconds + 's');
+    }
+  };
+  inspect(armed);
+  for (const clip of animations) {
+    const build = clip.name === 'Build';
+    const start = build ? 0 : armed;
+    const duration = build ? armed : span - armed;
+    assert.ok(Math.abs(clip.duration - duration) < 1e-6);
+    assert.deepEqual(
+      clip.userData.events,
+      build ? { armed } : { release: +(release - armed).toFixed(7), ready: +duration.toFixed(7) },
+    );
+    for (const track of clip.tracks) {
+      assert.equal(track.times[0], 0);
+      assert.equal(track.times.at(-1), Math.fround(duration));
+      assert.ok(track.times.every((t, i, a) => i === 0 || t > a[i - 1]));
+    }
+    const action = mixer.clipAction(clip);
+    action.setLoop(LoopOnce, 1);
+    action.clampWhenFinished = true;
+    action.play();
+    let shots = 0;
+    const times = new Set([0, duration, ...Object.values(clip.userData.events)]);
+    for (let f = 0; f < duration * 120; f++) times.add(f / 120);
+    for (const t of [...times].sort((a, b) => a - b)) {
+      mixer.setTime(t);
+      inspect(start + t);
+      if (!build && t === clip.userData.events.release) {
+        const expected = scene.localToWorld(new Vector3(...point));
+        assert.ok(nozzle.getWorldPosition(new Vector3()).distanceTo(expected) < 0.00001);
+        shots++;
+      }
+    }
+    assert.equal(shots, build ? 0 : 1);
+    mixer.stopAllAction();
+  }
+  mixer.uncacheRoot(scene);
 }

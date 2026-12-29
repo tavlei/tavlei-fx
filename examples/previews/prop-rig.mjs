@@ -21,7 +21,11 @@ export function propRig(item, fx, family, markers) {
       p.name === name && p.texture === texture && p.mesh === 'meshes/' + prefix + '_' + file + '.mesh.json',
       'a matching material and mesh for ' + name,
     );
-    check(e.phase === parts[0].phase && e.sizeOverLifetime.every(([, size]) => size === 1), 'rigid parts');
+    check(
+      e.phase === parts[0].phase &&
+        (family === 'sentries' || e.sizeOverLifetime.every(([, size]) => size === 1)),
+      'rigid parts',
+    );
     for (const curve of [...e.rotation3dOverPhase, ...e.offsetOverPhase])
       for (const [u] of curve) knots.add(u);
     return p;
@@ -39,12 +43,38 @@ export function propRig(item, fx, family, markers) {
     models,
     textures: [texture],
     files: [...new Set(models.map((p) => p.mesh)), texture],
-    knots: sampleTurns(
-      [...knots].sort((a, b) => a - b),
-      parts,
-    ),
+    knots:
+      family === 'sentries'
+        ? scaledKnots(parts, models[0].seconds)
+        : sampleTurns(
+            [...knots].sort((a, b) => a - b),
+            parts,
+          ),
     events,
   };
+}
+
+// Size keys have their own clock on props that grow or vanish.
+export function scaledKnots(parts, seconds) {
+  const times = new Set([0, 1]);
+  for (const p of parts) {
+    for (const curve of [...p.rotation3dOverPhase, ...p.offsetOverPhase])
+      for (const [u] of curve) times.add(u);
+    // Size keys use the longer particle lifetime. A normalized phase
+    // position is needed before they can share a glTF sampler clock.
+    for (const [life] of p.sizeOverLifetime) {
+      const u = (life * p.lifetime) / seconds;
+      if (u > 0 && u < 1) times.add(u);
+    }
+  }
+  // Coalesce only sub-microsecond duplicates created by FXIR rounding.
+  // Very close glTF times can otherwise alias after conversion to Float32.
+  const unique = [0];
+  for (const u of [...times].sort((a, b) => a - b)) {
+    if (u - unique.at(-1) > 4e-7 && 1 - u > 4e-7) unique.push(u);
+  }
+  unique.push(1);
+  return sampleTurns(unique, parts, 2);
 }
 
 // Use the same poses in both directions. A marker at t seconds on the
