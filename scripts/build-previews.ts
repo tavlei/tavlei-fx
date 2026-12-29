@@ -20,6 +20,9 @@ const args = process.argv.slice(2);
 const destination = args[0] === '--out' ? args.splice(0, 2)[1] ?? '' : undefined;
 if (destination !== undefined && (!/^out\/[a-zA-Z0-9_-]+$/.test(destination) || existsSync(destination)))
   throw Error('--out needs a new directory directly under out/');
+const playerOnly = args[0] === '--player-only';
+if (playerOnly && (!destination || args.length !== 1))
+  throw Error('Use --out out/<new-folder> --player-only without any collections or --extend.');
 const extend = args[0] === '--extend' ? args.splice(0, 2)[1] : undefined;
 // An incremental build emits a patch alongside the complete small gallery.
 // Do not rewrite the old gallery, its thumbnails or its authored source links.
@@ -58,6 +61,12 @@ function travelFrame(fx: Fxir): string | undefined {
   const time = ((index + 0.5) * fx.duration) / rig.frames;
   if (time < phase.start || time >= phase.end) return;
   return 'frame_' + String(index).padStart(2, '0') + '.png';
+}
+
+if (playerOnly) {
+  buildPlayer();
+  console.log('Built the viewer and download kit in ' + root);
+  process.exit(0);
 }
 
 if (!args.length || args.length % 3)
@@ -238,16 +247,20 @@ for (let i = 0; i < args.length; i += 3) {
 }
 if (!entries.length) throw Error('No preview entries');
 writeFileSync(join(root, 'index.json'), JSON.stringify([...prior, ...entries]));
-for (const name of ['index.html', 'viewer.css']) copy('examples/previews/' + name, name);
-writeProjectKit(root, copy);
-buildSync({
-  entryPoints: ['examples/previews/main.js'],
-  outfile: join(root, 'assets/viewer.js'),
-  format: 'esm',
-  target: 'es2022',
-  bundle: true,
-  minify: true,
-  legalComments: 'inline',
-  alias: { '@tavlei-fx/spec': resolve('runtimes/web/src/spec-shim.ts') },
-});
+buildPlayer();
 console.log('Built ' + entries.length + ' studies with ' + assets.size + ' assets in ' + root);
+
+function buildPlayer() {
+  for (const name of ['index.html', 'viewer.css']) copy('examples/previews/' + name, name);
+  writeProjectKit(root, copy);
+  buildSync({
+    entryPoints: ['examples/previews/main.js'],
+    outfile: join(root, 'assets/viewer.js'),
+    format: 'esm',
+    target: 'es2022',
+    bundle: true,
+    minify: true,
+    legalComments: 'inline',
+    alias: { '@tavlei-fx/spec': resolve('runtimes/web/src/spec-shim.ts') },
+  });
+}

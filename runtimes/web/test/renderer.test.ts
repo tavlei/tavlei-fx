@@ -6,6 +6,10 @@ import { build } from 'esbuild';
 import { chromium, type Browser, type Page } from 'playwright';
 import { NO_WEBGPU_LINE } from '../src/renderer';
 
+// Set TAVLEI_FX_NATIVE_WEBGPU=1 to run the same assertions on an actual
+// WebGPU backend. An unavailable adapter must not silently exercise GL again.
+const native = process.env.TAVLEI_FX_NATIVE_WEBGPU === '1';
+
 const PAGE = /* ts */ `
 import * as THREE from 'three';
 import { BatchedRenderer, ParticleSystem, ConstantValue, ConstantColor, Vector4, RenderMode, PointEmitter } from 'three.quarks';
@@ -44,29 +48,84 @@ function material(kind, what) {
   );
 }
 
-/** One particle (life 1 s, size 4, at the origin), stepped 1/60 s; centre pixel RGBA after each requested step. */
-async function centrePixels(kind, what, steps) {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = SIZE;
-  const renderer = kind === 'glsl'
-    ? new THREE.WebGLRenderer({ canvas, antialias: false })
-    : await createRenderer(canvas, { backend: 'webgl2' });
-  const rt = kind === "glsl" ? new THREE.WebGLRenderTarget(SIZE, SIZE) : new THREE.RenderTarget(SIZE, SIZE);
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0, 0, 0);
-  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-  camera.position.set(0, 0, 5);
-  camera.lookAt(0, 0, 0);
+async function testRenderer(kind, canvas) {
+  if (kind === 'glsl') return new THREE.WebGLRenderer({ canvas, antialias: false });
+  const native = ${native};
+  const renderer = await createRenderer(canvas, { backend: native ? 'webgpu' : 'webgl2' });
+  if (native && !renderer.backend.isWebGPUBackend) throw Error('Native WebGPU requested, but no WebGPU adapter was found');
+  return renderer;
+}
+
+function oneParticle(kind, scene, what, renderMode) {
   const batched = kind === 'glsl' ? new BatchedRenderer() : new WebGPUBatchedRenderer({ colorSpaceMode: 'linear' });
   scene.add(batched);
   const sys = new ParticleSystem({
     duration: 1, looping: false, shape: new PointEmitter(), startLife: new ConstantValue(1), startSpeed: new ConstantValue(0),
     startSize: new ConstantValue(4), startColor: new ConstantColor(YELLOW), emissionOverTime: new ConstantValue(0),
     emissionBursts: [{ time: 0, count: new ConstantValue(1), cycle: 1, interval: 0.01, probability: 1 }],
-    material: material(kind, what), renderMode: RenderMode.BillBoard,
+    material: material(kind, what), renderMode,
   });
   scene.add(sys.emitter);
   batched.addSystem(sys);
+  return batched;
+}
+
+/** Red on black, first above a floor, then exactly on it and finally under a raised floor. */
+async function groundCoverage(kind) {
+  const side = 256;
+  const canvas = document.createElement('canvas');
+  const renderer = await testRenderer(kind, canvas);
+  renderer.setSize(side, side, false);
+  const rt = kind === 'glsl' ? new THREE.WebGLRenderTarget(side, side) : new THREE.RenderTarget(side, side);
+  const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 110);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0, 0, 0);
+  // The stage is a triangle fan. Its edges do not follow the sprite's diagonal.
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(5.15, 128), new THREE.MeshBasicMaterial({ color: 0 }));
+  floor.rotation.x = -Math.PI / 2;
+  scene.add(floor);
+  const group = oneParticle(kind, scene, 'colorTimesTexture', RenderMode.HorizontalBillBoard);
+  for (let i = 0; i < 2; i++) { group.update(1 / 60); hookBatches(group); }
+  const read = async (level) => {
+    floor.position.y = level;
+    renderer.setRenderTarget(rt);
+    renderer.render(scene, camera);
+    const bytes = new Uint8Array(side * side * 4);
+    if (kind === 'glsl') renderer.readRenderTargetPixels(rt, 0, 0, side, side, bytes);
+    else bytes.set(await renderer.readRenderTargetPixelsAsync(rt, 0, 0, side, side));
+    renderer.setRenderTarget(null);
+    let count = 0;
+    for (let j = 0; j < bytes.length; j += 4) if (bytes[j] > 128) count++;
+    return count;
+  };
+  try {
+    const frames = [];
+    for (const xyz of [[1.17, 3.11, 5.99], [-0.859, 1.13, 4.5], [0, 11, 0.285]]) {
+      camera.position.set(...xyz);
+      camera.lookAt(0, 0, 0);
+      frames.push([await read(-0.04), await read(0), await read(0.04)]);
+    }
+    return frames;
+  } finally {
+    floor.geometry.dispose();
+    floor.material.dispose();
+    rt.dispose();
+    renderer.dispose();
+  }
+}
+
+/** One particle (life 1 s, size 4, at the origin), stepped 1/60 s; centre pixel RGBA after each requested step. */
+async function centrePixels(kind, what, steps) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = SIZE;
+  const renderer = await testRenderer(kind, canvas);
+  const rt = kind === "glsl" ? new THREE.WebGLRenderTarget(SIZE, SIZE) : new THREE.RenderTarget(SIZE, SIZE);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0, 0, 0);
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(0, 0, 5);
+  camera.lookAt(0, 0, 0);
+  const batched = oneParticle(kind, scene, what, RenderMode.BillBoard);
   const out = [];
   let n = 0;
   for (const target of steps) {
@@ -109,7 +168,7 @@ async function autoWithoutGpu() {
   }
 }
 
-window.tfx = { centrePixels, kinds, autoWithoutGpu };
+window.tfx = { groundCoverage, centrePixels, kinds, autoWithoutGpu };
 `;
 
 let browser: Browser;
@@ -117,6 +176,7 @@ let page: Page;
 const errors: string[] = [];
 
 type Tfx = {
+  groundCoverage(kind: 'glsl' | 'tsl'): Promise<[number, number, number][]>;
   centrePixels(kind: 'glsl' | 'tsl', what: 'colorTimesTexture' | 'age', steps: number[]): Promise<number[][]>;
   kinds(): Promise<string[]>;
   autoWithoutGpu(): Promise<{ lines: string[]; webgl2: boolean }>;
@@ -141,15 +201,19 @@ beforeAll(async () => {
   });
   browser = await chromium.launch({
     headless: true,
-    channel: process.env.TAVLEI_FX_BROWSER_CHANNEL || undefined,
-    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'],
+    channel: process.env.TAVLEI_FX_BROWSER_CHANNEL || (native ? 'chromium' : undefined),
+    args: native ? ['--mute-audio'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'],
   });
   page = await browser.newPage();
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => {
     if (m.type() === 'error') errors.push(m.text());
   });
-  await page.goto('about:blank');
+  if (native) {
+    // Use a secure context for navigator.gpu without opening a server.
+    await page.route('**/*', (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }));
+    await page.goto('https://renderer.invalid/');
+  } else await page.goto('about:blank');
   await page.addScriptTag({ content: res.outputFiles[0]!.text });
 }, 120_000);
 
@@ -166,6 +230,18 @@ function expectRed(px: number[]): void {
 }
 
 describe('particle material hooks', () => {
+  for (const kind of ['glsl', 'tsl'] as const) {
+    it(kind + ' keeps ground markers visible on the floor and hidden under a raised surface', async () => {
+      const frames = await call('groundCoverage', kind);
+      for (const [reference, atGround, covered] of frames) {
+        expect(reference).toBeGreaterThan(1000);
+        expect(atGround).toBe(reference);
+        expect(covered).toBe(0);
+      }
+      expect(errors).toEqual([]);
+    }, 60_000);
+  }
+
   it('particleShaderMaterial outputs vertex colour × texture on a quarks system under WebGLRenderer', async () => {
     const [px] = await call('centrePixels', 'glsl', 'colorTimesTexture', [2]);
     expectRed(px!);

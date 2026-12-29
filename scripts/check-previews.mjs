@@ -44,7 +44,11 @@ try {
   }
   assert.equal(await cards.count(), rows.length);
   if (rows.length > 80) {
-    await page.waitForFunction(() => document.querySelector('#cards img')?.naturalWidth > 0);
+    // Unknown keys open the default effect. On a large index its tile can
+    // start far enough down the list to leave the first image unloaded.
+    await page.waitForFunction(
+      () => document.querySelector('#cards [aria-current="true"] img')?.naturalWidth > 0,
+    );
     assert.ok((await page.locator('#cards img[src]').count()) < 40, 'Limit initial requests to nearby cards');
   }
   const framed = await cards.evaluateAll((cards) =>
