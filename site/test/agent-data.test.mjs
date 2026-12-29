@@ -2,7 +2,7 @@ import { it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildAgentFiles } from '../src/agent-data.mjs';
 import { makeExample } from '../../tools/cli/src/example.mjs';
-import { isSingleAnchor, placementFor } from '../../tools/render/src/view.ts';
+import { gameplayRow } from '../../scripts/gameplay-row.ts';
 
 const base = 'https://tavlei.github.io/tavlei-fx/catalog/';
 const revision = 'a'.repeat(40);
@@ -12,20 +12,14 @@ function publish(slug, change = () => {}) {
   const fx = read('effects/' + slug + '.fx.json');
   const {
     id,
-    style,
     defaultElement: element,
-    taxonomy: { role, lifecycle },
+    taxonomy: { role },
   } = fx;
   const row = {
-    id,
-    style,
+    ...gameplayRow(fx, rig),
     slug,
-    lifecycle,
     element,
-    elements: Object.keys(fx.elements),
     source: 'https://github.com/tavlei/tavlei-fx/blob/' + revision + '/effects/' + slug + '.fx.ts',
-    single: isSingleAnchor(fx),
-    ...placementFor(fx, rig),
   };
   const effect = { id, role, synonyms: { en: ['name'], ru: [], zh: [], ja: [] } };
   change(row);
@@ -34,7 +28,9 @@ function publish(slug, change = () => {}) {
   const path = 'en/effects/' + id + '/index.json';
   expect(index.effects[0].url).toEqual(base + path);
   const detail = JSON.parse(files.get(path));
-  return { fx, variant: detail.variants[0] };
+  const hooks = JSON.parse(files.get('en/effects/' + id + '/events.json'));
+  expect(hooks.effect).toEqual(base + path);
+  return { fx, variant: detail.variants[0], hooks };
 }
 
 it.each(['projectile/orb/toon', 'portal/vertical/realistic', 'status/burn/toon'])(
@@ -48,6 +44,20 @@ it.each(['projectile/orb/toon', 'portal/vertical/realistic', 'status/burn/toon']
       expect(unity).toEqual(cli.unity);
       expect(preview).toEqual(cli.preview);
       expect(variant.assets.map((a) => a.path)).toEqual(cli.assets);
+    }
+  },
+);
+
+it.each(['projectile/missile/toon', 'aura/wings/realistic', 'nova/ring/toon', 'status/burn/toon'])(
+  'returns the same gameplay task, calls and link as the local tools for %s',
+  (slug) => {
+    const { fx, hooks } = publish(slug);
+    expect(hooks.examples.length).toEqual(Object.keys(fx.elements).length);
+    for (const { element, style, events } of hooks.examples) {
+      expect(style).toEqual(fx.style);
+      expect(events.length).toBeGreaterThan(0);
+      for (const hook of events)
+        expect(hook).toEqual(makeExample(fx, element, { event: hook.event }).gameplay);
     }
   },
 );

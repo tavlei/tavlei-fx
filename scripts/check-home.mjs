@@ -135,6 +135,9 @@ try {
     assert.match(task, /one burst per landing/);
     assert.doesNotMatch(task, /private_words|constructor/);
     assert.equal(new URL(landing.url()).searchParams.get('event'), 'landing');
+    const detail = new URL(await landing.getAttribute('#detail', 'href'));
+    assert.equal(detail.searchParams.get('event'), 'landing');
+    assert.doesNotMatch(detail.href, /private_words/);
     assert.ok(!landing.url().includes('private_words'));
     assert.ok(
       !new URL(await landing.locator('#viewport iframe').evaluate((f) => f.src)).searchParams.has('event'),

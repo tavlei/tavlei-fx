@@ -5,6 +5,7 @@ import { HREFLANG, LANGS, DEFAULT_CONFIG } from './config.ts';
 import { LANG_NAMES, alternates, buildPages, effectPath, elementPath, rolePath } from './pages.ts';
 import { esc, jsonLd, renderSitemap } from './render.ts';
 import { validate } from './validate.ts';
+import { gameEvents } from '../../scripts/game-events.mjs';
 import { publicText, pretty } from '../public/labels.mjs';
 import { exampleText, agentTask } from '../../scripts/effect-call.mjs';
 
@@ -92,7 +93,7 @@ function card(group, ctx, priority = false) {
     ...e.elements,
     ...rows.map((r) => r.style),
   ].join(' ');
-  return `<a class="card" href="${urlTo}" data-key="${esc(words)}" data-role="${e.role}" data-palettes="${esc(json(rows.map((r) => [r.style, r.elements, r.crop, r.element, r.crops])))}">
+  return `<a class="card" href="${urlTo}" data-key="${esc(words)}" data-role="${e.role}" data-palettes="${esc(json(rows.map((r) => [r.style, r.elements, r.crop, r.element, r.crops, gameEvents(r).map((e) => e.key)])))}">
   <div class="picture"><img alt="" style="transform:scale(${zoom}) translate(${x}%,${y}%)" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" src="${poster(preview, element)}" width="320" height="320"><span aria-hidden="true">↗</span></div>
   <div class="caption"><strong>${esc(pretty(e.variant))}</strong><span>${esc(roles[e.role].name)}</span></div>
  </a>`;
@@ -159,13 +160,14 @@ function effectView(ctx) {
    <div class="top" id="camera" hidden><select id="setting" aria-label="${t.scene}" title="${t.scene}"><option value="">${t.settings[0]}</option><option value="harbor">${t.settings[1]}</option><option value="mage">${t.settings[2]}</option><option value="duel">${t.settings[3]}</option></select>
     <button id="home-view" type="button" aria-label="${t.view}" title="${t.view}">⌖</button>
     <button id="day" type="button" aria-pressed="false">${t.light}</button></div>
-   <span id="status" role="status" hidden></span><span id="hint">${t.orbit}</span>
+   <span id="status" role="status" hidden></span>
   </div>
   <div id="playback" hidden><button id="play" type="button">${t.play}</button><button id="restart" type="button" title="${t.replay}" aria-label="${t.replay}">↻</button>
    <input type="range" id="clock" aria-label="${t.timeline}" min="0" max="${row.duration}" step=".001" value="0">
    <output id="time" for="clock">0.00 s</output><select id="rate" aria-label="${t.speed}"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
    <button id="hit" type="button" hidden>${t.hit}</button>
   </div>
+  <span id="hint">${t.orbit}</span>
  </div>
  <div class="copy">
  <p class="kicker">${esc(role)} <i>·</i> MIT</p><h1>${esc(title)}</h1>
@@ -174,6 +176,7 @@ function effectView(ctx) {
  <div class="switches">
  ${label(t.style, `<select id="style"${rows.length === 1 ? ' disabled' : ''}>${opts}</select>`)}
  ${label(t.element, `<select id="element"${row.elements.length === 1 ? ' disabled' : ''}>${palettes}</select>`)}
+ <label id="event-field" hidden><span>${t.eventLabel}</span><select id="trigger"></select></label>
  </div>
  <div class="snippet">
  <div><select id="engine" aria-label="${t.engine}"><option value="three">three.js</option><option value="unity">Unity 6 URP</option></select>
@@ -222,6 +225,7 @@ ${page.noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="${url('icon.svg')}" type="image/svg+xml">
 <link rel="canonical" href="${canonical}"><link rel="alternate" type="text/markdown" href="${canonical}index.md">
 <link rel="alternate" type="application/json" href="${base + response}">
+${page.effect ? '<link rel="related" type="application/json" title="Gameplay events" href="' + base + 'en/effects/' + groups[0].effect.id + '/events.json">' : ''}
 ${alts.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.url}">`).join('\n')}
 <meta property="og:title" content="${esc(page.title)}"><meta property="og:type" content="website">
 <meta property="og:description" content="${esc(page.description)}"><meta property="og:url" content="${canonical}">
@@ -250,6 +254,7 @@ function markdown(ctx) {
   if (page.effect) {
     const { effect, rows } = groups[0];
     lines.push('ID  ' + effect.id, '', t.setup, '', t.unitySetup, '', '[Agent skill](' + project + '/tree/main/skills/tavlei-fx)', '');
+    lines.push('[' + t.eventLabel + ' · JSON](' + base + 'en/effects/' + effect.id + '/events.json)', '');
     for (const r of rows) {
       lines.push(
         '## ' + pretty(r.style),
@@ -393,6 +398,7 @@ export function buildPublic(data, registry) {
     '- [three.js installation and Vite setup](' + project + '#threejs)',
     '- [All ' + all.length + ' effects](' + base + 'en/effects/index.md)',
     '- [JSON index](' + base + 'index.json) · [Example response](' + base + 'en/effects/projectile/orb/index.json)',
+    '- [Gameplay examples](' + base + 'en/effects/nova/ring/events.json) · For a known ID, read en/effects/{role}/{variant}/events.json. Match style, element and event. Use task for timing, three or unity for code, and link for the preview.',
     '- [All example calls](' + base + 'llms-full.txt)',
     '- [Additional studies in review](' + arena + '/preview/)',
     '',

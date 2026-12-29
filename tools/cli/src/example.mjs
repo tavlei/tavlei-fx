@@ -1,25 +1,11 @@
 import { stillName } from '../../../scripts/still-name.mjs';
 import { assetsFor } from '../../../scripts/fx-assets.mjs';
-import { callFor, endCall, unityExample, exampleText } from '../../../scripts/effect-call.mjs';
+import { callFor, endCall, unityExample, gameplayFor } from '../../../scripts/effect-call.mjs';
 import { gameEvent, gameEvents } from '../../../scripts/game-events.mjs';
 import { eventIn } from '../../../scripts/event-search.mjs';
 import { gameplayRow } from '../../../scripts/gameplay-row.ts';
 import { readFileSync } from 'node:fs';
 const rig = JSON.parse(readFileSync(new URL('../../../spec/render-rig.json', import.meta.url), 'utf8'));
-
-function gameplayFor(row, element, event) {
-  const link = new URL('https://tavlei.github.io/tavlei-fx/');
-  link.searchParams.set('fx', row.id + ':' + element);
-  link.searchParams.set('style', row.style);
-  link.searchParams.set('event', event.key);
-  return {
-    event: event.key,
-    task: event.task,
-    three: exampleText(row, element, 'three', event.key),
-    unity: exampleText(row, element, 'unity', event.key),
-    link: link.href,
-  };
-}
 
 // Generate examples only from the definitions discovered by the CLI. A
 // request can select a known palette, never a filesystem path or a URL.

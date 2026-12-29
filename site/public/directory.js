@@ -1,3 +1,4 @@
+import { eventFor, eventPhrase } from '../../scripts/event-search.mjs';
 import { readIndexData } from '../../spec/src/search/browser.ts';
 import { exactReference, searchEffects } from '../../spec/src/search/phrases.ts';
 import { stillName } from '../../scripts/still-name.mjs';
@@ -51,6 +52,7 @@ function moveFirst(next) {
 
 function filter() {
   const phrase = el('search').value.trim();
+  const candidate = eventPhrase(phrase);
   const query = normalize(phrase).split(/\s+/);
   const exact = exactReference(phrase);
   const role = el('role').value,
@@ -74,6 +76,8 @@ function filter() {
     const ref = new URL(url);
     if (selectedStyle || selectedElement) ref.searchParams.set('style', valid[0]);
     if (selectedElement) ref.searchParams.set('element', selectedElement);
+    const event = hit && eventFor(id, valid[5] ?? [], candidate);
+    if (event) ref.searchParams.set('event', event);
     if (a.href !== ref.href) a.href = ref;
     const image = a.querySelector('img');
     const [variantStyle, , crop, defaultElement, crops] = valid;

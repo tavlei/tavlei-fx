@@ -1,7 +1,8 @@
 // Static, versioned responses for clients that only need an HTTP GET.
 // Keep the small index separate from the calls, localized aliases and asset paths.
 import { z } from 'zod';
-import { callFor, endCall, unityExample } from '../../scripts/effect-call.mjs';
+import { gameEvents } from '../../scripts/game-events.mjs';
+import { callFor, endCall, unityExample, gameplayFor } from '../../scripts/effect-call.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 
 const name = z.string().regex(/^[a-z0-9_]+$/);
@@ -22,6 +23,21 @@ const summary = {
 };
 const call = z.strictObject({ source: z.string().min(1), cleanup: z.string().min(1).optional() });
 const example = z.strictObject({ element: name, preview: url, three: call, unity: call });
+// Keep the strict v1 index and effect responses small and unchanged.
+// A caller that wants event-specific snippets can request events.json.
+const hook = z.strictObject({
+  event: name,
+  task: z.string().min(1),
+  three: z.string().min(1),
+  unity: z.string().min(1),
+  link: url,
+});
+export const gameplaySchema = z.strictObject({
+  ...metadata,
+  id,
+  effect: url,
+  examples: z.array(z.strictObject({ style: name, element: name, events: z.array(hook) })).min(1),
+});
 const words = z.array(z.string());
 export const effectSchema = z.strictObject({
   ...metadata,
@@ -66,6 +82,7 @@ export function buildAgentFiles(groups, base, sourceRevision, definition) {
   }
   const index = { ...schema('index.schema.json', indexSchema), effects: [] };
   const meta = schema('effect.schema.json', effectSchema);
+  const gameplay = schema('gameplay.schema.json', gameplaySchema);
   for (const { effect, rows } of groups) {
     const { id, role, synonyms } = effect;
     const path = 'en/effects/' + id + '/';
@@ -118,6 +135,16 @@ export function buildAgentFiles(groups, base, sourceRevision, definition) {
       variants,
     });
     files.set(path + 'index.json', JSON.stringify(detail, null, 2) + '\n');
+    const examples = rows.flatMap((row) => {
+      const choices = gameEvents(row);
+      return row.elements.map((element) => ({
+        style: row.style,
+        element,
+        events: choices.map((event) => gameplayFor(row, element, event)),
+      }));
+    });
+    const hooks = gameplaySchema.parse({ ...gameplay, id, effect: item.url, examples });
+    files.set(path + 'events.json', JSON.stringify(hooks) + '\n');
     index.effects.push(item);
   }
   index.effects.sort((a, b) => a.id.localeCompare(b.id, 'en'));

@@ -1,5 +1,5 @@
 import { normalize } from '../spec/src/search/text.ts';
-import { gameEvent } from './game-events.mjs';
+import { gameEvents } from './game-events.mjs';
 
 // Explicit time or condition phrases only. A role such as "impact" or a
 // second, conflicting event is not enough to choose a trigger for the game.
@@ -59,7 +59,7 @@ const triggers = [
   ],
 ];
 
-export function eventIn(row, phrase) {
+export function eventPhrase(phrase) {
   const text = normalize(phrase);
   if (
     /\b(?:not|never|without|except|avoid|don t|no)\b|(?:^| )(?:не|кроме|без)(?: |$)|不要|别在|除外|しない|以外/.test(
@@ -69,7 +69,14 @@ export function eventIn(row, phrase) {
     return '';
   const matches = triggers.filter(([, rule]) => rule.test(text));
   if (matches.length !== 1) return '';
-  const key = matches[0][0];
-  if (key === 'cast' && row.id.startsWith('projectile/') && gameEvent(row, 'launch')) return 'launch';
-  return gameEvent(row, key)?.key || '';
+  return matches[0][0];
+}
+
+export function eventFor(id, events, key) {
+  if (key === 'cast' && id.startsWith('projectile/') && events.includes('launch')) return 'launch';
+  return events.includes(key) ? key : '';
+}
+
+export function eventIn(row, phrase) {
+  return eventFor(row.id, gameEvents(row).map((e) => e.key), eventPhrase(phrase));
 }
