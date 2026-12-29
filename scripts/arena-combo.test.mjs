@@ -334,7 +334,8 @@ test('copied catalogue links select exactly the files of their published style',
   for (const path of paths) {
     const raw = readFileSync(path, 'utf8');
     const { id, style, elements } = JSON.parse(raw);
-    const files = new Set(raw.match(/textures\/[\w/-]+\.png/g) ?? []);
+    // Compare against both source formats without relying on the runtime asset collector.
+    const files = new Set(raw.match(/textures\/[\w/-]+\.png|meshes\/[\w/-]+\.mesh\.json/g) ?? []);
     for (const element of Object.keys(elements)) {
       const query = '?' + new URLSearchParams({ fx: id, style, element });
       assert.deepEqual(textureSelection(query), files, query);

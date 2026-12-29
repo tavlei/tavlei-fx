@@ -1,0 +1,12 @@
+{
+  "asset": "upgrade_beacon_pier.mesh.json",
+  "kind": "Round sea wall, rope fence, arched door and a boarding ramp",
+  "triangles": 3128,
+  "generator": {
+    "script": "tools/meshes/upgrades.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "upgrade_clock_bell.mesh.json",
+  "kind": "Flared bell and dark clapper under a pivot",
+  "triangles": 262,
+  "generator": {
+    "script": "tools/meshes/upgrades.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

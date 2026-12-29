@@ -7,6 +7,62 @@
 # Add an entry when a fixture phrase in spec/test/search.test.ts misses; keep it short.
 aliases:
   - terms:
+      en: ["upgrade lighthouse","harbor beacon upgrade","light the lighthouse"]
+      ru: ["улучшить маяк","улучшение маяка","зажечь портовый маяк"]
+      zh: ["灯塔升级","点亮灯塔"]
+      ja: ["灯台の強化","灯台を点灯"]
+    context:
+      en: [["upgrad*","light"],["lighthouse","beacon"]]
+      ru: [["улучш*","зажеч*"],["маяк*"]]
+      zh: [["灯塔"],["升级","点亮"]]
+      ja: [["灯台"],["強化","点灯"]]
+    role: level_up
+    variant: level_up/harbor_beacon
+    element: fire
+    unverified: true
+  - terms:
+      en: ["upgrade the fountain","lotus fountain upgrade","upgrade lily pool"]
+      ru: ["улучшить фонтан","улучшение фонтана","расцвет пруда с лотосом"]
+      zh: ["莲花喷泉升级","升级莲花池"]
+      ja: ["噴水の強化","蓮の泉を強化"]
+    context:
+      en: [["upgrad*"],["fountain","pool"]]
+      ru: [["улучш*","расцвет*"],["фонтан*","пруд*"]]
+      zh: [["喷泉","莲花池"],["升级"]]
+      ja: [["噴水","蓮の泉"],["強化"]]
+    role: level_up
+    variant: level_up/lily_spring
+    element: water
+    unverified: true
+  - terms:
+      en: ["clock tower upgrade","upgrade town hall","upgrade the clocktower"]
+      ru: ["улучшить ратушу","улучшение часовой башни","улучшить башню с часами"]
+      zh: ["钟楼升级","升级市政厅"]
+      ja: ["時計塔を強化","役場の強化"]
+    context:
+      en: [["upgrad*"],["clock","hall","clocktower"]]
+      ru: [["улучш*"],["ратуш*","часов*","часам*"]]
+      zh: [["钟楼","市政厅"],["升级"]]
+      ja: [["時計塔","役場"],["強化"]]
+    role: level_up
+    variant: level_up/clock_hall
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["upgrade airship dock","upgrade sky port","flying harbor upgrade"]
+      ru: ["улучшить воздушный порт","улучшение причала дирижаблей","улучшить летающую гавань"]
+      zh: ["飞艇码头升级","升级空港"]
+      ja: ["飛行船の港を強化","空港を強化"]
+    context:
+      en: [["upgrad*"],["airship","port","harbor"]]
+      ru: [["улучш*"],["порт*","причал*","гаван*"]]
+      zh: [["飞艇码头","空港"],["升级"]]
+      ja: [["飛行船の港","空港"],["強化"]]
+    role: level_up
+    variant: level_up/sky_harbor
+    element: wind
+    unverified: true
+  - terms:
       en: [fireball, fire ball]
       ru: [огненный шар, огненный шарик, фаербол, файербол]
       zh: [火球, 火球术]
