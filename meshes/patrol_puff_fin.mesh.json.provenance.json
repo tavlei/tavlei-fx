@@ -1,0 +1,12 @@
+{
+  "asset": "patrol_puff_fin.mesh.json",
+  "kind": "Scalloped lapis stabilizer with bands of gold",
+  "triangles": 308,
+  "generator": {
+    "script": "tools/meshes/patrol.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

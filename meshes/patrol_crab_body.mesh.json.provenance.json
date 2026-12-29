@@ -1,0 +1,12 @@
+{
+  "asset": "patrol_crab_body.mesh.json",
+  "kind": "A lacquered clockwork crab with enamel eye stalks and a red and ivory target",
+  "triangles": 2424,
+  "generator": {
+    "script": "tools/meshes/patrol.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

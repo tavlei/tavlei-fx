@@ -1,0 +1,131 @@
+v: 1
+batch: b136-toon-patrol
+branch: fx/b136-toon-patrol
+created: 2026-12-29T07:18:43.077Z
+jobs:
+  - cells:
+      - impact/spring_ram:physical:toon:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_00.png: coverage 25.13% on light vs 26.67% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: impact/spring_ram
+      style: toon
+    renderedHash: 6bffe13ff9aff4e555416e237e14dda34294a6aa0be747bd5e7a7fd3c9547077
+    rounds: 0
+    state: critic
+  - cells:
+      - impact/copper_snail:nature:toon:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_00.png: coverage 24.42% on light vs 25.27% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: impact/copper_snail
+      style: toon
+    renderedHash: 4a6061a4b0272151942d8639272a25114ccd976954f760c958d89c126c981143
+    rounds: 0
+    state: critic
+  - cells:
+      - impact/clack_crab:water:toon:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_00.png: coverage 21.52% on light vs 20.22% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: impact/clack_crab
+      style: toon
+    renderedHash: c10aa531a376f952416a116eeadc82ff63a697b7a3124b8e164bc6eb606ce194
+    rounds: 0
+    state: critic
+  - cells:
+      - impact/puffer_blimp:wind:toon:damage
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_01.png: coverage 26.40% on light vs 27.45% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: impact/puffer_blimp
+      style: toon
+    renderedHash: 171eb858ed1cfcf2d4b7f27a441cb3d8abd3158e30fb38ff963dc9d585e90a5d
+    rounds: 0
+    state: critic
+localFilter: off
+style: toon
