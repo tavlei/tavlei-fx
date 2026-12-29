@@ -1,0 +1,12 @@
+{
+  "asset": "device_owl_mask.mesh.json",
+  "kind": "A masked violet thunder owl with a forked crest, two amber talons and luminous eyes",
+  "triangles": 1598,
+  "generator": {
+    "script": "tools/meshes/devices.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

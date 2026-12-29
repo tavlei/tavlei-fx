@@ -1,0 +1,131 @@
+v: 1
+batch: b140-toon-devices
+branch: fx/b140-toon-devices
+created: 2026-12-29T11:54:54.188Z
+jobs:
+  - cells:
+      - ground_slam/forge_press:fire:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_03.png: coverage 35.41% on light vs 37.48% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: ground_slam/forge_press
+      style: toon
+    renderedHash: 75cd24a53fd1c5f90a7a1f3166c3e34733d709e1539495eb485dea4aa22c6942
+    rounds: 0
+    state: critic
+  - cells:
+      - ground_slam/thunder_idol:lightning:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_03.png: coverage 33.24% on light vs 36.05% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: ground_slam/thunder_idol
+      style: toon
+    renderedHash: 40457dec7d2990bc0069587309043cd6795b5e28834c5f8239e6019df92a0f02
+    rounds: 0
+    state: critic
+  - cells:
+      - ground_slam/twin_bumpers:earth:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_03.png: coverage 36.14% on light vs 41.54% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: ground_slam/twin_bumpers
+      style: toon
+    renderedHash: 4b1088bc429f9e10061243dedb94f471962c7071dd1d5f7b57dfe5d73feeba7d
+    rounds: 0
+    state: critic
+  - cells:
+      - ground_slam/iris_spikes:nature:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_03.png: coverage 31.24% on light vs 34.31% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: ground_slam/iris_spikes
+      style: toon
+    renderedHash: 0a92c7c7db4c3deb32086f75287f3e2c04a78beae722fdc6de2ca79230ee2039
+    rounds: 0
+    state: critic
+localFilter: off
+style: toon

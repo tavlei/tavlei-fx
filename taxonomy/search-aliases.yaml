@@ -7,6 +7,62 @@
 # Add an entry when a fixture phrase in spec/test/search.test.ts misses; keep it short.
 aliases:
   - terms:
+      en: ["forge press","forge hammer trap","piston crusher"]
+      ru: ["кузнечный пресс","ловушка с молотом","падающий пресс"]
+      zh: ["锻造冲压机","落锤陷阱"]
+      ja: ["鍛冶プレス","落としハンマーの罠"]
+    context:
+      en: [["forge","piston"],["hammer","press","crusher"]]
+      ru: [["пресс*","молот*"],["кузнеч*","ловушк*","падающ*"]]
+      zh: [["锻造","落锤"],["冲压机","陷阱"]]
+      ja: [["鍛冶","落とし"],["プレス","ハンマー"]]
+    role: ground_slam
+    variant: ground_slam/forge_press
+    element: fire
+    unverified: true
+  - terms:
+      en: ["iris spike trap","jade spike plate","floor thorns"]
+      ru: ["ловушка с шипами","шипы из плиты","выдвижные шипы"]
+      zh: ["地刺机关","尖刺陷阱"]
+      ja: ["床のトゲ罠","飛び出す棘"]
+    context:
+      en: [["iris","jade","floor"],["spike","thorns"]]
+      ru: [["шип*"],["плит*","выдвижн*","ловуш*"]]
+      zh: [["地刺","尖刺"],["机关","陷阱"]]
+      ja: [["床","飛び出す"],["トゲ","棘"]]
+    role: ground_slam
+    variant: ground_slam/iris_spikes
+    element: nature
+    unverified: true
+  - terms:
+      en: ["twin ram trap","clashing rams","ram crusher"]
+      ru: ["ловушка с баранами","двойной таран","сталкивающиеся бараны"]
+      zh: ["双羊冲撞","双向撞锤"]
+      ja: ["二頭の羊の罠","両側の破城槌"]
+    context:
+      en: [["twin","clashing","crusher"],["ram","rams"]]
+      ru: [["баран*","таран*"],["ловушк*","двойн*","сталкивающ*"]]
+      zh: [["双羊","双向"],["冲撞","撞锤"]]
+      ja: [["二頭","両側"],["羊","破城槌"]]
+    role: ground_slam
+    variant: ground_slam/twin_bumpers
+    element: earth
+    unverified: true
+  - terms:
+      en: ["thunder owl stomp","owl drum trap","thunder idol"]
+      ru: ["громовая сова","удар совы по барабану","громовой идол"]
+      zh: ["雷枭震地","雷鼓神像"]
+      ja: ["雷フクロウの踏みつけ","雷の太鼓像"]
+    context:
+      en: [["thunder","drum"],["owl","idol"]]
+      ru: [["сов*","идол*"],["громов*","барабан*"]]
+      zh: [["雷枭","雷鼓"],["震地","神像"]]
+      ja: [["雷フクロウ","雷"],["踏みつけ","太鼓像"]]
+    role: ground_slam
+    variant: ground_slam/thunder_idol
+    element: lightning
+    unverified: true
+  - terms:
       en: [fireball, fire ball]
       ru: [огненный шар, огненный шарик, фаербол, файербол]
       zh: [火球, 火球术]
