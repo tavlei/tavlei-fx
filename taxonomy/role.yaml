@@ -876,8 +876,17 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [dissolve, flash, ring, smoke, sparks]
-    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble]
+    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble, coin_coffer, mimic_snap, lotus_geode, sun_shrine]
+    variant_specs:
+      coin_coffer: [toon, holy, basic]
+      mimic_snap: [toon, dark, basic]
+      lotus_geode: [toon, nature, basic]
+      sun_shrine: [toon, fire, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      coin_coffer: "An oak treasure chest flings its brass lid back. Six stamped coins rise in a fan and bounce on the ground."
+      mimic_snap: "A violet mimic opens one amber eye, parts two rows of ivory teeth and snaps at the air before yawning again."
+      lotus_geode: "Six jade petals unfold around the heart of a lotus. A pink cut stone floats free as the pollen drifts down."
+      sun_shrine: "A stepped basalt shrine parts its two gilded doors. A winged sun rises between the pillars and spreads its copper feathers."
       drop_pod: "pod streaks down, hits with a dust blast and opens with vented steam"
       dig_out: "ground bulges and cracks, dirt bursts up as the thing climbs out"
       # launch batch 3 (07.12.2026)

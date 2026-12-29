@@ -1,0 +1,131 @@
+v: 1
+batch: b131-toon-reveals
+branch: fx/b131-toon-reveals
+created: 2026-12-29T01:04:25.732Z
+jobs:
+  - cells:
+      - spawn/sun_shrine:fire:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_08.png: coverage 25.66% on light vs 25.89% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/sun_shrine
+      style: toon
+    renderedHash: fc2066f0fddb87234371629390af858e329859fae2c6f8d3b51bd690c23dbccb
+    rounds: 0
+    state: critic
+  - cells:
+      - spawn/mimic_snap:dark:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_03.png: coverage 22.37% on light vs 20.33% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/mimic_snap
+      style: toon
+    renderedHash: 700a7b21d07c6ad3eb8c40704000efeefe6a2b3b09d94d4e176576dbbef4c4ee
+    rounds: 0
+    state: critic
+  - cells:
+      - spawn/coin_coffer:holy:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_11.png: coverage 26.99% on light vs 25.80% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/coin_coffer
+      style: toon
+    renderedHash: e958c33d3827982df61da60a77fb43bae3d063c029a72910bbcefb07d85d894e
+    rounds: 0
+    state: critic
+  - cells:
+      - spawn/lotus_geode:nature:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_07.png: coverage 15.62% on light vs 18.46% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/lotus_geode
+      style: toon
+    renderedHash: b7ceef6096ada4bebac6502021e1db81315084495687a02d0d74e9989f08da49
+    rounds: 0
+    state: critic
+localFilter: off
+style: toon

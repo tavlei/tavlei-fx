@@ -1,0 +1,12 @@
+{
+  "asset": "reveal_coffer_base.mesh.json",
+  "kind": "Ironwood boards, brass feet, a keyhole and a shallow bed of coins",
+  "triangles": 3344,
+  "generator": {
+    "script": "tools/meshes/reveals.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

@@ -7,6 +7,62 @@
 # Add an entry when a fixture phrase in spec/test/search.test.ts misses; keep it short.
 aliases:
   - terms:
+      en: ["open the coin chest","gold coin chest","treasure coffer","coins out of a chest"]
+      ru: ["открыть сундук с монетами","сундук с золотом","монеты из сундука"]
+      zh: ["打开金币宝箱","金币宝箱"]
+      ja: ["金貨の宝箱を開ける","金貨の宝箱"]
+    context:
+      en: [["chest*","coffer*"],["coin*","gold*","treasure*"]]
+      ru: [["сундук*","ларц*"],["монет*","золот*","сокровищ*"]]
+      zh: [["宝箱"],["金币","金钱"]]
+      ja: [["宝箱"],["金貨","コイン"]]
+    role: spawn
+    variant: spawn/coin_coffer
+    element: holy
+    unverified: true
+  - terms:
+      en: ["mimic chest","chest monster","snapping treasure chest","mimic bite"]
+      ru: ["сундук мимик","зубастый сундук","мимик кусает"]
+      zh: ["宝箱怪","咬人的宝箱"]
+      ja: ["ミミックの宝箱","噛みつく宝箱"]
+    context:
+      en: [["chest*","mimic*"],["bite*","teeth","mimic","snap*","monster*"]]
+      ru: [["сундук*","мимик*"],["куса*","зуб*","мимик","пасть"]]
+      zh: [["宝箱"],["咬","怪","牙"]]
+      ja: [["宝箱"],["ミミック","噛","歯"]]
+    role: spawn
+    variant: spawn/mimic_snap
+    element: dark
+    unverified: true
+  - terms:
+      en: ["lotus gem","opening jade lotus","lotus with a jewel","lotus geode"]
+      ru: ["лотос с кристаллом","раскрытие нефритового лотоса","самоцвет в лотосе"]
+      zh: ["莲花宝石","莲花绽放"]
+      ja: ["宝石の蓮","開く蓮の花"]
+    context:
+      en: [["lotus*"],["gem*","jade","jewel*","open*","crystal*"]]
+      ru: [["лотос*"],["нефрит*","самоцвет*","раскры*","кристалл*"]]
+      zh: [["莲花"],["宝石","绽放","水晶"]]
+      ja: [["蓮"],["宝石","開く","水晶"]]
+    role: spawn
+    variant: spawn/lotus_geode
+    element: nature
+    unverified: true
+  - terms:
+      en: ["open the sun shrine","winged sun","sun shrine doors","sun temple"]
+      ru: ["солнечный храм","крылатое солнце","ворота храма солнца"]
+      zh: ["太阳神庙","有翼太阳"]
+      ja: ["太陽の神殿","翼のある太陽"]
+    context:
+      en: [["sun","solar"],["shrine*","wing*","temple*","door*"]]
+      ru: [["солнц*","солнеч*"],["храм*","крылат*","святилищ*"]]
+      zh: [["太阳"],["神庙","翼"]]
+      ja: [["太陽"],["神殿","翼"]]
+    role: spawn
+    variant: spawn/sun_shrine
+    element: fire
+    unverified: true
+  - terms:
       en: [fireball, fire ball]
       ru: [огненный шар, огненный шарик, фаербол, файербол]
       zh: [火球, 火球术]
