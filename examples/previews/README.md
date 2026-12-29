@@ -16,6 +16,21 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
 
+## Patrol
+
+[Hit the clockwork crab](https://tavlei.github.io/tavlei-fx/preview/?set=Patrol&fx=impact%2Fclack_crab%2Ftoon) or [get four targets](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Patrol.zip). Each GLB includes a child named `bullseye`. After updating the animation, read its world position to aim at the painted center. Translate the scene root to move the target through the level.
+
+Loop `Patrol` for the gait. On collision, play `Hit` once. Read `clip.userData.events` in three.js or `animations[].extras.events` in the GLB. `contact` is at zero. `accent` marks the second beat, such as the crab closing its claws. At `recovered` the target is back at the start of `Patrol`. For a hit midway through a stride, blend into `Hit` over a few frames. Let the game decide hits and damage.
+
+| Target | Accent | Motion |
+| --- | ---: | --- |
+| Tin crab | 0.217 s | Closes both claws over its target |
+| Puffer blimp | 0.301 s | Inflates and spreads its spines |
+| Spring ram | 0.443 s | Snaps its helmet forward |
+| Copper snail | 0.526 s | Scatters seeds before peeking out |
+
+The web effect starts with the collision, then plays one patrol cycle. Use the GLB for the separate clips or the gallery module for the full effect with particles.
+
 ## Sentries
 
 [Fire the koi cannon](https://tavlei.github.io/tavlei-fx/preview/?set=Sentries&fx=summon%2Fkoi_spout%2Ftoon) or [download the four towers](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Sentries.zip). The four GLBs in `Models/` start armed. Play `Build` once if you want to assemble a tower. Play `Fire` once per shot. Its last pose matches the first, so another shot can start immediately.

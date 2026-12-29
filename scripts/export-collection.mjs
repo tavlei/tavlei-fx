@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 import { buildSync } from 'esbuild';
+import { patrol, patrolRig, makePatrol } from '../examples/previews/patrol.mjs';
 import { sentries, sentryRig, makeSentry } from '../examples/previews/sentries.mjs';
 import { switches, switchRig, makeSwitch } from '../examples/previews/switches.mjs';
 import { caravan, caravanRig, makeCaravan } from '../examples/previews/caravan.mjs';
@@ -116,6 +117,7 @@ function exportModels(collection, readRig, makeModel) {
   }
   return selected;
 }
+const targets = exportModels(patrol, patrolRig, makePatrol);
 const towers = exportModels(sentries, sentryRig, makeSentry);
 const mechanisms = exportModels(switches, switchRig, makeSwitch);
 const stalls = exportModels(caravan, caravanRig, makeCaravan);
@@ -183,6 +185,17 @@ include(
             : []),
           'Each GLB includes its textures. Particle layers are in the effect player.',
           'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
+          '',
+        ]
+      : []),
+    ...(targets.length
+      ? [
+          'Models/ includes ' + targets.length + ' clockwork targets.',
+          'Loop Patrol. Aim at the world position of the child named bullseye.',
+          'When a shot lands, play Hit once. Return to Patrol at the end of Hit.',
+          'Hit stores contact, accent and recovered in animation.extras.events in seconds.',
+          'Open.html adds the impact particles. The GLBs contain the moving parts.',
+          'Mesh and texture data are CC0-1.0. Animation tracks are MIT.',
           '',
         ]
       : []),

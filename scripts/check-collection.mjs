@@ -2,6 +2,7 @@
 // extract a textured effect as a nested project, preserving its chosen palette.
 import { hasDiorama } from '../examples/previews/diorama.mjs';
 import { hasModel, landmarkRig, pairFor } from '../examples/previews/landmarks.mjs';
+import { patrolFor, patrolRig } from '../examples/previews/patrol.mjs';
 import { sentryFor, sentryRig } from '../examples/previews/sentries.mjs';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { AnimationMixer, LoopOnce, Texture, Vector3 } from 'three';
@@ -278,18 +279,18 @@ try {
       }
     }
   }
-  for (const row of rows.filter(sentryFor)) {
-    const item = sentryFor(row);
+  for (const row of rows.filter((r) => sentryFor(r) || patrolFor(r))) {
+    const item = sentryFor(row) ?? patrolFor(row);
     await focus(row);
     const [download] = await Promise.all([p.waitForEvent('download'), p.click('#model')]);
     const file = readFileSync(await download.path());
     assert.equal(download.suggestedFilename(), 'tavlei-' + item.name + '.glb');
     assert.ok(file.equals(entries[prefix + 'Models/' + item.name + '.glb']));
-    assert.match(await p.innerText('#export-status'), /muzzle/);
+    assert.ok((await p.innerText('#export-status')).includes(item.socket.name));
     const fx = JSON.parse(
       readFileSync(join(process.argv[3] ?? 'out/preview', 'data', item.slug + '.json'), 'utf8'),
     );
-    await checkSentry(file, item, fx);
+    await checkSocket(file, item, fx);
   }
   for (const row of rows.filter(wildlifeFor)) {
     const animal = wildlifeFor(row);
@@ -475,10 +476,27 @@ function checkSeafront(file, doc, pair, root) {
 
 // Load both binary clips back into a game scene. Exercise the top-level
 // transform too so a local offset cannot accidentally pass as a world point.
-async function checkSentry(file, item, fx) {
-  const rig = sentryRig(item, fx);
-  const { armed, release } = rig.events,
+async function checkSocket(file, item, fx) {
+  const tower = item.socket.name === 'muzzle';
+  const rig = tower ? sentryRig(item, fx) : patrolRig(item, fx),
     span = rig.models[0].seconds;
+  const { armed, release, accent, recovered } = rig.events;
+  const cue = tower ? 'release' : 'contact';
+  const end = (t) => +(span - t).toFixed(7);
+  const clips = tower
+    ? [
+        { name: 'Build', start: 0, duration: armed, events: { armed } },
+        {
+          name: 'Fire',
+          start: armed,
+          duration: end(armed),
+          events: { release: +(release - armed).toFixed(7), ready: end(armed) },
+        },
+      ]
+    : [
+        { name: 'Patrol', start: recovered, duration: end(recovered), events: { loop: end(recovered) } },
+        { name: 'Hit', start: 0, duration: recovered, events: { contact: 0, accent, recovered } },
+      ];
   // Texture bytes have already been loaded by the offline browser. Only
   // the animation and node hierarchy are needed for this CPU probe.
   const loader = new GLTFLoader().register(() => ({
@@ -488,11 +506,11 @@ async function checkSentry(file, item, fx) {
   const { scene, animations } = await loader.parseAsync(Uint8Array.from(file).buffer, '');
   assert.deepEqual(
     animations.map((c) => c.name),
-    ['Build', 'Fire'],
+    clips.map((c) => c.name),
   );
-  const nozzle = scene.getObjectByName('muzzle');
-  assert.equal(nozzle.parent.name, item.socket.parent);
-  const point = fx.emitters.find((e) => e.id === 'release').offsetOverPhase.map((curve) => curve[0][1]);
+  const socket = scene.getObjectByName(item.socket.name);
+  assert.equal(socket.parent.name, item.socket.parent);
+  const point = fx.emitters.find((e) => e.id === cue).offsetOverPhase.map((curve) => curve[0][1]);
   scene.position.set(1.86, 1.62, -3.509);
   scene.rotation.y = 0.602;
   scene.scale.setScalar(0.83);
@@ -510,16 +528,11 @@ async function checkSentry(file, item, fx) {
       assert.ok(angle < (0.05 * Math.PI) / 180, item.name + ' ' + part.name + ' at ' + seconds + 's');
     }
   };
-  inspect(armed);
-  for (const clip of animations) {
-    const build = clip.name === 'Build';
-    const start = build ? 0 : armed;
-    const duration = build ? armed : span - armed;
+  inspect(tower ? armed : recovered);
+  for (const [i, clip] of animations.entries()) {
+    const { start, duration, events } = clips[i];
     assert.ok(Math.abs(clip.duration - duration) < 1e-6);
-    assert.deepEqual(
-      clip.userData.events,
-      build ? { armed } : { release: +(release - armed).toFixed(7), ready: +duration.toFixed(7) },
-    );
+    assert.deepEqual(clip.userData.events, events);
     for (const track of clip.tracks) {
       assert.equal(track.times[0], 0);
       assert.equal(track.times.at(-1), Math.fround(duration));
@@ -535,13 +548,13 @@ async function checkSentry(file, item, fx) {
     for (const t of [...times].sort((a, b) => a - b)) {
       mixer.setTime(t);
       inspect(start + t);
-      if (!build && t === clip.userData.events.release) {
+      if (t === events[cue]) {
         const expected = scene.localToWorld(new Vector3(...point));
-        assert.ok(nozzle.getWorldPosition(new Vector3()).distanceTo(expected) < 0.00001);
+        assert.ok(socket.getWorldPosition(new Vector3()).distanceTo(expected) < 0.00001);
         shots++;
       }
     }
-    assert.equal(shots, build ? 0 : 1);
+    assert.equal(shots, Object.hasOwn(events, cue) ? 1 : 0);
     mixer.stopAllAction();
   }
   mixer.uncacheRoot(scene);
