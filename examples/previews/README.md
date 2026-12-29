@@ -16,6 +16,21 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
 
+## Transit
+
+[Lower the drawbridge](https://tavlei.github.io/tavlei-fx/preview/?set=Transit&fx=spawn%2Fmaple_drawbridge%2Ftoon) or [download the four models](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Transit.zip). Each GLB has two clips and a `landing` node. Sample `landing` in world space after updating the animation mixer.
+
+| Model | Outbound and return | When to change gameplay |
+| --- | --- | --- |
+| Maple drawbridge | `Deploy` and `Retract` | Allow travel once both leaves lock. |
+| Sun turntable | `Deploy` and `Retract` | Wait for the rail links to rise and the signal arms to clear. |
+| Pine tram | `Ride` and `Return` | Attach the rider to the cabin floor and wait for the swing to end. |
+| Quarry lift | `Ride` and `Return` | Move cargo with the platform. The counterweight travels the other way. |
+
+Read seconds from `clip.userData.events` in three.js. Close a route at `signal` before retracting a bridge. Only reopen it at `ready` on deployment. For the lift and tram, attach at `depart`, detach at `arrive`, and keep the clip's last pose until you reverse. The return clip has its own times. If a frame crosses two markers, process them in order.
+
+The source VFX includes highlights, steam or snow. The exported GLBs carry the mechanical animation. Use `Open.html` in the ZIP to see each effect with particles.
+
 ## Upgrades
 
 [Raise the harbour light](https://tavlei.github.io/tavlei-fx/preview/?set=Upgrades&fx=level_up%2Fharbor_beacon%2Ftoon) or [download four building upgrades](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Upgrades.zip). Each GLB opens at the first tier. Play `Build` at placement if you want the building to appear. Play `Upgrade` once and clamp its final pose.

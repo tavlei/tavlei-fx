@@ -34,6 +34,10 @@ function save(path, data, offline = true) {
 const titles = {
   'clack-crab': 'Краб на колёсах',
   'puffer-blimp': 'Дирижабль-иглобрюх',
+  'maple-drawbridge': 'Разводной мост',
+  'sun-turntable': 'Поворотный железнодорожный мост',
+  'pine-tram': 'Канатная дорога',
+  'quarry-lift': 'Шахтный подъёмник',
   'lily-spring': 'Фонтан с лотосом',
   'clock-hall': 'Ратуша с часами',
   'harbor-beacon': 'Портовый маяк',
@@ -163,6 +167,7 @@ const group = new Map(
   [
     'Festival',
     'Upgrades',
+    'Transit',
     'Patrol',
     'Sentries',
     'Seafront',
