@@ -308,7 +308,7 @@ try {
   console.log('Offline four-layer ZIP passed', Object.keys(bytes).length, 'files');
   if (validReview && !live) {
     const index = JSON.parse(readFileSync(join(dist, 'preview/index.json'), 'utf8'));
-    for (const item of index.filter(row => ['Wildflight', 'Footfalls', 'Woodcut', 'Reveals', 'Caravan', 'Switches'].includes(row.collection))) {
+    for (const item of index.filter(row => ['Wildflight', 'Footfalls', 'Woodcut', 'Reveals', 'Caravan', 'Switches', 'Seafront'].includes(row.collection))) {
       await p.goto(root + 'preview/?fx=' + encodeURIComponent(item.slug));
       await p.locator('#play').waitFor();
       await p.locator('#mixer').click();
@@ -323,6 +323,10 @@ try {
       const paths = [...assetsFor(fx)];
       const counts = {
         Wildflight: 5, Footfalls: 2, Woodcut: item.variant === 'apple_fall' ? 4 : 3,
+        Seafront: {
+          raise_shell_opera: 5, shell_opera_fall: 6, raise_crab_cannery: 8, crab_cannery_burst: 9,
+          raise_whale_dock: 10, whale_dock_breach: 11, raise_tide_clock: 9, tide_clock_shatter: 10,
+        }[item.variant],
         Switches: { finch_lever: 6, lily_plate: 5, sun_mirror: 4, owl_door: 4 }[item.variant],
         Caravan: { ridge_tent: 5, orchard_cart: 4, cuckoo_tower: 6, moon_stage: 6 }[item.variant],
         Reveals: { coin_coffer: 3, lotus_geode: 3, sun_shrine: 6, mimic_snap: 4 }[item.variant],

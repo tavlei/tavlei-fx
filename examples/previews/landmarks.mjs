@@ -1,7 +1,8 @@
 // The same paired FXIR files generate the standalone GLB and the gallery
 // download. Mesh particles have a single spawn and a stationary pivot anchor.
 import { Quaternion, Vector3 } from 'three';
-import { animatedPart, animatedModel } from './animated.mjs';
+import { animatedPart, animatedModel, stablePose } from './animated.mjs';
+import { seafront, coastClips } from './seafront.mjs';
 import { switchFor } from './switches.mjs';
 import { caravanFor } from './caravan.mjs';
 import { revealFor } from './reveals.mjs';
@@ -9,7 +10,7 @@ import { treeFor } from './woodcut.mjs';
 import { wildlifeFor } from './wildlife.mjs';
 import { hasDiorama } from './diorama.mjs';
 
-export const landmarks = [
+const originals = [
   ['windmill', 'raise_windmill', 'windmill_burst'],
   ['gatehouse', 'raise_gatehouse', 'gatehouse_breach'],
   ['observatory', 'raise_star_dome', 'star_dome_rupture'],
@@ -20,6 +21,8 @@ export const landmarks = [
   break: 'explosion/' + breakup + '/toon',
 }));
 
+export const landmarks = [...originals, ...seafront];
+
 export function pairFor(row) {
   return landmarks.find((p) => p.build === row.slug || p.break === row.slug);
 }
@@ -28,12 +31,13 @@ const check = (ok, message) => {
   if (!ok) throw Error('Landmark ' + message);
 };
 const include = (e) => e.id.startsWith('part_');
-const part = (fx, e) => animatedPart(fx, e, 'yard', e.id.slice(5));
+
 export function landmarkRig(pair, build, breakup) {
   check(
     build.id + '/' + build.style === pair.build && breakup.id + '/' + breakup.style === pair.break,
     'pair',
   );
+  const part = (fx, e) => animatedPart(fx, e, pair.family ?? 'yard', e.id.slice(5));
   const up = build.emitters.filter(include).map((e) => part(build, e));
   const down = breakup.emitters.filter(include).map((e) => part(breakup, e));
   check(up.length > 0 && up.length === down.length, 'pieces');
@@ -52,7 +56,8 @@ export function landmarkRig(pair, build, breakup) {
   }
   const textures = [...new Set(up.map((k) => k.texture))],
     meshes = [...new Set(up.map((k) => k.mesh))];
-  return { up, down, meshes, textures, files: [...meshes, ...textures] };
+  const clips = pair.family === 'seafront' ? coastClips(pair, build, breakup, up, down) : undefined;
+  return { up, down, meshes, textures, files: [...meshes, ...textures], clips };
 }
 const yAxis = new Vector3(0, 1, 0),
   zAxis = new Vector3(0, 0, 1);
@@ -82,8 +87,8 @@ export function makeLandmark(pair, rig, assets) {
       effects: [pair.build, pair.break],
       models: up,
       textures,
-      rest: (p) => p.pose(1),
-      clips: [
+      rest: (p) => rig.clips ? stablePose(p.pose(1)) : p.pose(1),
+      clips: rig.clips ?? [
         { name: 'Build', seconds: up[0].seconds, read: (model, t) => model.pose(t), intervals: 128 },
         { name: 'Idle', seconds: 4, read: idle, intervals: 128 },
         {

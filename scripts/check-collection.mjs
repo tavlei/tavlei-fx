@@ -1,11 +1,11 @@
 // Run the actual archive in a browser that cannot reach any servers. Also
 // extract a textured effect as a nested project, preserving its chosen palette.
 import { hasDiorama } from '../examples/previews/diorama.mjs';
-import { hasModel, pairFor } from '../examples/previews/landmarks.mjs';
+import { hasModel, landmarkRig, pairFor } from '../examples/previews/landmarks.mjs';
 import { switchFor, switchRig } from '../examples/previews/switches.mjs';
 import { caravanFor, caravanRig } from '../examples/previews/caravan.mjs';
 import { revealFor, revealRig } from '../examples/previews/reveals.mjs';
-import { Quaternion, QuaternionKeyframeTrack } from 'three';
+import { Quaternion, QuaternionKeyframeTrack, VectorKeyframeTrack } from 'three';
 import { treeFor } from '../examples/previews/woodcut.mjs';
 import { wildlifeFor } from '../examples/previews/wildlife.mjs';
 import { chromium } from 'playwright';
@@ -131,7 +131,10 @@ try {
     assert.ok(doc.animations.every((clip) => clip.channels.length === doc.nodes.length * 3));
     assert.ok(file.equals(entries[prefix + 'Models/' + pair.name + '.glb']));
     if (models.has(pair.name)) assert.ok(file.equals(models.get(pair.name)));
-    else models.set(pair.name, file);
+    else {
+      if (pair.family === 'seafront') checkSeafront(file, doc, pair, process.argv[3] ?? 'out/preview');
+      models.set(pair.name, file);
+    }
   }
   for (const row of rows.filter((r) => treeFor(r) || revealFor(r) || caravanFor(r) || switchFor(r))) {
     const tree = treeFor(row);
@@ -373,4 +376,72 @@ try {
 } finally {
   await browser.close();
   rmSync(tmp, { recursive: true, force: true });
+}
+
+// The two playable effects must resolve to identical models. Verify
+// the exported file independently of the animation mixer in the viewer.
+function checkSeafront(file, doc, pair, root) {
+  const load = (slug) => JSON.parse(readFileSync(join(root, 'data', slug + '.json')));
+  const a = load(pair.build),
+    b = load(pair.break);
+  const { up, down } = landmarkRig(pair, a, b);
+  const [build, idle, breakup] = doc.animations;
+  assert.deepEqual(
+    doc.nodes.map((n) => n.name),
+    pair.pieces,
+  );
+  assert.equal(doc.meshes.length, new Set(up.map((m) => m.mesh)).size);
+  assert.equal(doc.images.length, 2);
+  const event = (fx, id) => fx.emitters.find((e) => e.id === id).bursts[0].time;
+  assert.deepEqual(build.extras.events, { seal: event(a, 'seal'), ready: up[0].seconds });
+  assert.deepEqual(breakup.extras.events, { crack: event(b, 'crack'), clear: down[0].seconds });
+  const data = 28 + file.readUInt32LE(12);
+  const floats = (index) => {
+    const attr = doc.accessors[index],
+      view = doc.bufferViews[attr.bufferView];
+    assert.equal(attr.componentType, 5126);
+    return new Float32Array(
+      file.buffer,
+      file.byteOffset + data + view.byteOffset + (attr.byteOffset ?? 0),
+      attr.count * { SCALAR: 1, VEC3: 3, VEC4: 4 }[attr.type],
+    );
+  };
+  const close = (actual, expected) => actual.every((v, i) => Math.abs(v - expected[i]) < 0.00001);
+  let moving = false;
+  for (const clip of [build, idle, breakup]) {
+    const models = clip === build ? up : down;
+    const seconds = clip === idle ? 4 : models[0].seconds;
+    for (const { sampler, target } of clip.channels) {
+      const keys = clip.samplers[sampler];
+      const ts = floats(keys.input),
+        values = floats(keys.output);
+      assert.equal(ts[0], 0);
+      assert.ok(ts.every((t, i) => !i || t > ts[i - 1]) && Math.abs(ts.at(-1) - seconds) < 0.00001);
+      const rest = doc.nodes[target.node][target.path],
+        n = rest.length;
+      if (clip !== build) assert.ok(close(values.slice(0, n), rest));
+      if (clip !== breakup) assert.ok(close(values.slice(-n), rest));
+      if (clip === idle) {
+        moving ||= values.some((v, i) => Math.abs(v - rest[i % n]) > 0.0005);
+        continue;
+      }
+      const model = models[target.node],
+        rotation = target.path === 'rotation';
+      const Track = rotation ? QuaternionKeyframeTrack : VectorKeyframeTrack;
+      const sample = new Track(model.name, ts, values).createInterpolant();
+      for (let f = 0; f <= Math.ceil(240 * seconds); f++) {
+        const time = Math.min(f / 240, seconds),
+          raw = sample.evaluate(time);
+        const ref = model.pose(time / seconds)[target.path];
+        const error = rotation
+          ? (new Quaternion().fromArray(raw).normalize().angleTo(ref.normalize()) * 180) / Math.PI
+          : 0;
+        assert.ok(
+          rotation ? error < 0.05 : close(raw, ref),
+          pair.name + '/' + model.name + ' ' + target.path + ' at ' + time + 's',
+        );
+      }
+    }
+  }
+  assert.ok(moving, pair.name + ' needs an animated idle');
 }
