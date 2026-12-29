@@ -1,4 +1,5 @@
 import { pairFor, landmarkRig, makeLandmark } from './landmarks.mjs';
+import { festivalFor, festivalRig, makeFestival } from './festival.mjs';
 import { patrolFor, patrolRig, makePatrol } from './patrol.mjs';
 import { sentryFor, sentryRig, makeSentry } from './sentries.mjs';
 import { switchFor, switchRig, makeSwitch } from './switches.mjs';
@@ -122,6 +123,7 @@ export async function prepareDiorama(row, signal) {
   const data = await file('data/' + row.slug + '.json', signal);
   const fx = JSON.parse(strFromU8(data));
   const [item, prepare, generate] = [
+    [festivalFor(row), festivalRig, makeFestival],
     [patrolFor(row), patrolRig, makePatrol],
     [sentryFor(row), sentryRig, makeSentry],
     [switchFor(row), switchRig, makeSwitch],
