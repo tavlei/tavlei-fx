@@ -7,6 +7,21 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const puzzleCases: [string, string[]][] = [
+  ['spawn/finch_lever', ['pull a brass lever', 'потянуть рычаг', '拉动机关拉杆', 'レバーを引く']],
+  ['spawn/lily_plate', ['step on a pressure plate', 'наступить на нажимную плиту', '踩下压力板', '床のスイッチを踏む']],
+  ['spawn/sun_mirror', ['rotate a sun mirror', 'повернуть солнечное зеркало', '旋转太阳镜机关', '太陽の鏡を回す']],
+  ['spawn/owl_door', ['open an owl door', 'открыть дверь с совой', '打开猫头鹰门', 'フクロウの扉を開ける']],
+];
+
+describe('temple mechanisms', () => {
+  for (const [id, phrases] of puzzleCases) {
+    it.each(phrases)('%s selects ' + id, (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]?.id).toBe(id);
+    });
+  }
+});
+
 const trailCases: [string, string, string[]][] = [
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',

@@ -7,6 +7,62 @@
 # Add an entry when a fixture phrase in spec/test/search.test.ts misses; keep it short.
 aliases:
   - terms:
+      en: ["pull a brass lever","flip a temple switch","activate a lever"]
+      ru: ["потянуть рычаг","повернуть рычаг","дёрнуть за рычаг"]
+      zh: ["拉动机关拉杆","扳下拉杆"]
+      ja: ["レバーを引く","仕掛けのレバーを倒す"]
+    context:
+      en: [["lever*"],["activat*","flip*","pull*","turn*","brass*"]]
+      ru: [["рычаг*"],["потян*","дерн*","повер*","актив*"]]
+      zh: [["拉杆"],["拉动","扳","机关"]]
+      ja: [["レバー"],["引く","倒す","仕掛け"]]
+    role: spawn
+    variant: spawn/finch_lever
+    element: fire
+    unverified: true
+  - terms:
+      en: ["step on a pressure plate","press a lotus plate","activate a floor switch"]
+      ru: ["наступить на нажимную плиту","активировать плиту с лотосом","нажать напольный выключатель"]
+      zh: ["踩下压力板","触发莲花踏板"]
+      ja: ["床のスイッチを踏む","感圧板を踏む"]
+    context:
+      en: [["plate*","switch*"],["pressure*","lotus*","floor*","step*"]]
+      ru: [["плит*","выключател*"],["нажимн*","наступ*","лотос*","напольн*"]]
+      zh: [["压力板","踏板"],["踩","触发","莲花"]]
+      ja: [["スイッチ","感圧板"],["踏む","床","感圧"]]
+    role: spawn
+    variant: spawn/lily_plate
+    element: nature
+    unverified: true
+  - terms:
+      en: ["rotate a sun mirror","turn a puzzle mirror","align a temple mirror"]
+      ru: ["повернуть солнечное зеркало","развернуть зеркало в храме","направить зеркало"]
+      zh: ["旋转太阳镜机关","转动神庙反射镜"]
+      ja: ["太陽の鏡を回す","神殿の鏡を向ける"]
+    context:
+      en: [["mirror*"],["rotat*","turn*","align*","puzzle*"]]
+      ru: [["зеркал*"],["повер*","развер*","направ*"]]
+      zh: [["镜"],["转动","旋转","反射"]]
+      ja: [["鏡"],["回す","向ける","神殿"]]
+    role: spawn
+    variant: spawn/sun_mirror
+    element: holy
+    unverified: true
+  - terms:
+      en: ["open an owl door","unlock a temple door","unseal a puzzle door"]
+      ru: ["открыть дверь с совой","разблокировать храмовую дверь","отворить дверь в храм"]
+      zh: ["打开猫头鹰门","解开神殿大门"]
+      ja: ["フクロウの扉を開ける","神殿の扉を解錠する"]
+    context:
+      en: [["door*"],["open*","unlock*","owl*","unseal*"]]
+      ru: [["двер*"],["откр*","отвори*","разблок*"]]
+      zh: [["门"],["猫头鹰","神殿","解开"]]
+      ja: [["扉"],["開け","フクロウ","解錠"]]
+    role: spawn
+    variant: spawn/owl_door
+    element: arcane
+    unverified: true
+  - terms:
       en: [fireball, fire ball]
       ru: [огненный шар, огненный шарик, фаербол, файербол]
       zh: [火球, 火球术]

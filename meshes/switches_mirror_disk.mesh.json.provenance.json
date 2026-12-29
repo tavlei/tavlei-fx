@@ -1,0 +1,12 @@
+{
+  "asset": "switches_mirror_disk.mesh.json",
+  "kind": "A double faced sky mirror with sliced highlights and a brass bezel",
+  "triangles": 1968,
+  "generator": {
+    "script": "tools/meshes/switches.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

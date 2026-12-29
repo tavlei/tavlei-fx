@@ -1,0 +1,12 @@
+{
+  "asset": "switches_lever_upper.mesh.json",
+  "kind": "Overlapping draw tube with a crimped stop collar",
+  "triangles": 90,
+  "generator": {
+    "script": "tools/meshes/switches.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

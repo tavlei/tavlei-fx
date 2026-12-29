@@ -1,0 +1,12 @@
+{
+  "asset": "switches_lily_petal.mesh.json",
+  "kind": "Two tone folded lotus petals with a raised vein and white tips",
+  "triangles": 254,
+  "generator": {
+    "script": "tools/meshes/switches.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

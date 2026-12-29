@@ -1,0 +1,12 @@
+{
+  "asset": "switches_door_base.mesh.json",
+  "kind": "A moon gate with a stepped arch, violet flutes and inset lanterns",
+  "triangles": 3888,
+  "generator": {
+    "script": "tools/meshes/switches.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
