@@ -104,3 +104,15 @@ The report lists the SHA-256 of each original and replacement. Check the origina
 The packer strips whitespace outside strings in the web catalog. For preview geometry, it reuses a vertex only when position, normal and UV match exactly. It reads the packed result back and verifies every triangle corner in order. Seams and hard edges stay intact. It skips assets pinned by a digest and meshes with unknown attributes. For preview models with one vertex per corner, packed copies carry `glbOrder: "corners"`. The GLB writer restores the original vertex order only during export. The packer checks the restored arrays against the originals before saving. Authored GLBs with nonsequential indices keep their original geometry.
 
 Publish the matching viewer with the packed meshes. To build just the player, run `npm run previews -- --out out/player --player-only`. After the overlay, compare the downloads from the original and packed gallery with `node scripts/check-model-exports.mjs path/to/original/preview path/to/packed/preview`.
+
+### Pack gallery recordings
+
+For a smaller preview download, install Gifsicle and FFmpeg locally. Run the optional pass after creating the study ZIPs.
+
+```sh
+node scripts/pack-site-motion.mjs path/to/pages out/web-motion
+```
+
+The tool uses Gifsicle to encode changes between frames. Each candidate must preserve the dimensions, loop count and individual frame delays. FFmpeg independently decodes both recordings to RGBA and compares frame checksums and timestamps. An unexpected pixel change fails the run. Files that grow or include unfamiliar metadata are left out of the patch.
+
+Compare the source hashes in `out/web-motion/report.json` with the current Pages files before applying `out/web-motion/files/`. Keep the original renders and published archives.
