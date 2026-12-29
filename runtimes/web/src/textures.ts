@@ -97,9 +97,13 @@ export function fileTexture(file: string): THREE.Texture {
     });
     pending.push(settle);
   } else t = new THREE.Texture();
-  t = t!;
+  t!.userData.url = url;
+  return cacheFileTexture(file, t!);
+}
+
+/** Register a decoded file before play. A standalone module owns its own file cache. */
+export function cacheFileTexture(file: string, t: THREE.Texture): THREE.Texture {
   t.colorSpace = THREE.SRGBColorSpace;
-  t.userData.url = url;
   files.set(file, t);
   return t;
 }

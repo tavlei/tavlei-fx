@@ -8,6 +8,7 @@ import { revealFor } from './reveals.mjs';
 import { treeFor } from './woodcut.mjs';
 import { wildlifeFor } from './wildlife.mjs';
 import { hasModel, pairFor } from './landmarks.mjs';
+import { moduleButton } from './module.mjs';
 import { prepareDiorama, prepareDownload, saveDownload } from './download.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -26,6 +27,7 @@ const canvas = el('scene');
 const names = new Map();
 let pose, controls, renderer, active, fx, instance, selection, request, chosen;
 const palette = el('palette');
+const offerModule = local ? null : moduleButton({ after: el('download'), status: el('export-status') });
 function shareUrl() {
   const url = new URL(local ? 'https://tavlei.github.io/tavlei-fx/preview/' : location.href);
   url.hash = '';
@@ -209,6 +211,7 @@ function select(row, element) {
   for (const id of ['download', 'share', 'embed']) el(id).disabled = false;
   el('export-status').textContent = '';
   showPalette(row, element);
+  offerModule?.({ slug: row.slug, element: chosen, study: true });
   el('name').textContent = title(row);
   document.title = title(row) + ' · Tavlei FX';
   el('summary').textContent = row.description;

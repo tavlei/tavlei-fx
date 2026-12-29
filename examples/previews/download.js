@@ -213,13 +213,4 @@ export async function prepareDownload(row, signal) {
   );
   return { filename: name + '.zip', bytes: zipSync(tree, { level: 5 }) };
 }
-export function saveDownload({ filename, bytes, mime = 'application/zip' }) {
-  const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-}
+export { saveDownload } from './save.mjs';

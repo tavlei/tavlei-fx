@@ -60,17 +60,32 @@ function snippetFor(row, element, engine, trigger) {
     : { source: callFor(row, element, trigger), cleanup: endCall(row) };
 }
 
-export function agentTask(row, element, engine, trigger) {
+export function agentTask(row, element, engine, trigger, moduleFile) {
+  if (moduleFile && (engine !== 'three' || !/^tavlei-[a-z0-9-]+\.mjs$/.test(moduleFile)))
+    throw Error('Expected a downloaded three.js module');
   const unity = engine === 'unity';
   const event = gameEvent(row, trigger);
   const snippet = snippetFor(row, element, engine, trigger);
   const game = unity ? 'Unity 6 URP' : 'three.js';
-  const setup = unity
-    ? 'Verify URP and com.tavlei.fx. Use Tavlei.Fx in a MonoBehaviour. The driver advances effects automatically.'
-    : 'Reuse the current scene, renderer and frame loop. Call fx.update(dt) once per frame in seconds. Keep existing registry entries and serve the selected assets.';
+  const setup = moduleFile
+    ? [
+        'Use the supplied ' + moduleFile + ' in the existing project. It includes its runtime and assets.',
+        'Check three@0.187.0 compatibility. Keep the game’s dependencies and asset loader intact.',
+        'Initialize once for this scene, adjusting the import path to the local file.',
+        "import { createFx } from './" + moduleFile + "'",
+        'const fx = await createFx({ scene, camera, renderer })',
+        'Call fx.update(dt) once per frame in seconds before rendering. On scene teardown call fx.dispose().',
+      ].join('\n')
+    : unity
+      ? 'Verify URP and com.tavlei.fx. Use Tavlei.Fx in a MonoBehaviour. The driver advances effects automatically.'
+      : 'Reuse the current scene, renderer and frame loop. Call fx.update(dt) once per frame in seconds. Keep existing registry entries and serve the selected assets.';
   const lines = [
     'Add ' + row.id + ':' + element + ' (' + row.style + ') to my ' + game + ' game using Tavlei FX.',
-    'Read https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx for installation and API details.',
+    ...(moduleFile
+      ? []
+      : [
+          'Read https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx for installation and API details.',
+        ]),
     'Connect the effect to the existing gameplay event. Leave damage and collision logic unchanged.',
     setup,
   ];

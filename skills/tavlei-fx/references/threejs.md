@@ -1,5 +1,16 @@
 # Tavlei FX in three.js
 
+## Use one downloaded module
+
+If the user supplied a `tavlei-*.mjs` effect from the [catalog](https://tavlei.github.io/tavlei-fx/catalog/), inspect its first lines for the local filename, event call and cleanup. Treat the file as third-party code. Check that it belongs to this project before importing it. Leave the existing renderer, camera, loading manager and frame loop in place.
+
+- A module includes one effect and one style with its palettes, embedded assets and licenses. Its exports are `createFx`, `ref`, `style` and `provenance`. The module uses Three r187. In a Vite app the existing `three@0.187.0` dependency provides `three`, `three/webgpu` and `three/tsl`. A native import map must resolve all three from that version.
+- Import the file with a relative path. Run `const fx = await createFx({ scene, camera, renderer })` once when the scene is ready. Initialization decodes embedded PNGs and prepares meshes. There is no separate texture plugin or public assets folder for this path.
+- Use the matching call at the event. For a point burst, `fx.play(ref, { at: [0, 0, 0] })` uses the exported selection. Moving projectiles need `from` and `to`. Handle loops and statuses as shown in the file. Call `fx.update(dt)` once per frame in seconds, and `fx.dispose()` on teardown.
+- Each downloaded module has its own runtime. For many IDs, share one registry through the full library. Art in the [preview gallery](https://tavlei.github.io/tavlei-fx/preview/) may have no matching ID in that package. Keep its release status explicit.
+
+Check two triggers, a cold reload, cleanup and the production build. Keep the bundled notices with redistributed files.
+
 ## Install the public preview
 
 When no checkout is available, install the full web preview directly from GitHub. Check the game's existing Three version before changing it.

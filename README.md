@@ -95,6 +95,24 @@ In an image-capable desktop client, call `show_effect` with `{"id":"aura/wings:f
 
 ## three.js
 
+### Try one effect
+
+[Choose the ice ring on landing](https://tavlei.github.io/tavlei-fx/?fx=nova%2Fring%3Aice&style=toon&event=landing) and select **Download .mjs**. Save the file next to your game code. It includes the effect, its assets and a local runtime. Your project supplies `three@0.187.0`. The file starts with your selected call. **Copy module task** gives a coding agent instructions for that file.
+
+```js
+import { createFx } from './tavlei-nova-ring-toon-ice.mjs'
+
+const fx = await createFx({ scene, camera, renderer })
+
+function onLand(landingPoint) {
+  fx.play('nova/ring:ice', { at: landingPoint, style: 'toon' })
+}
+```
+
+Pass the ground contact as an `[x, y, z]` array in world space. Call `fx.update(dt)` once per frame in seconds before rendering and `fx.dispose()` when leaving the scene. [Module setup and limits](skills/tavlei-fx/references/threejs.md#use-one-downloaded-module)
+
+### Install the full library
+
 Install the full web preview in your project from the public GitHub release. You can use this command without cloning the repository.
 
 ```sh
@@ -177,7 +195,7 @@ npm run dev
 
 For a projectile and impact in an existing game, [open Rune Break](https://tavlei.github.io/tavlei-fx/fiber/) and choose **View spell code**. Switch between three.js and Unity to see how the impact uses the projectile’s final position. [Download the editable starter](https://tavlei.github.io/tavlei-fx/fiber/Tavlei-FX-Rune-Break.zip) or [get the playable HTML5 build](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.6/Rune-Break-HTML5.zip).
 
-To use just one effect, choose **Download ZIP** on its [catalog page](https://tavlei.github.io/tavlei-fx/catalog/). The ZIP includes an offline player and an editable Vite project.
+For an offline player and an editable Vite project, open an effect in the [catalog](https://tavlei.github.io/tavlei-fx/catalog/) and choose **Download three.js ZIP**.
 
 [Layer examples and selective exports](examples/README.md) · [React Three Fiber](examples/fiber) · [Downloadable packs](examples/README.md#take-one-into-a-game) · [Studies under review](https://tavlei.github.io/tavlei-fx/preview/)
 

@@ -45,18 +45,24 @@ function checkedMesh(file: string, data: MeshData): MeshData {
   return data;
 }
 
+/** Register validated geometry without creating Three objects before the first play. */
+export function cacheMeshData(file: string, data: MeshData): MeshData {
+  const mesh = checkedMesh(file, data);
+  ready.set(file, mesh);
+  return mesh;
+}
+
 /** `.mesh.json` data of a `{ file }` mesh, fetched once per path. */
 export function loadMeshFile(file: string): Promise<MeshData> {
+  const cached = ready.get(file);
+  if (cached) return Promise.resolve(cached);
   let p = files.get(file);
   if (!p) {
     const url = THREE.DefaultLoadingManager.resolveURL(assetUrl(file));
     p = fetch(url).then((r) => {
       if (!r.ok) throw new Error(`mesh "${file}" not found at ${url}\nRun: npm run fx:assets (copies meshes and textures to runtimes/web/assets)`);
       return r.json() as Promise<MeshData>;
-    }).then(data => {
-      ready.set(file, checkedMesh(file, data));
-      return data;
-    }).catch(error => {
+    }).then(data => cacheMeshData(file, data)).catch(error => {
       files.delete(file); // allow a retry after a failed transfer
       throw error;
     });

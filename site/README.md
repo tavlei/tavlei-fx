@@ -2,6 +2,12 @@
 
 [Open the catalog](https://tavlei.github.io/tavlei-fx/catalog/). Each effect has a link you can share, a WebGL viewer, and a downloadable project. To play a download offline, extract the ZIP and open `Play.html`. To edit it, follow the README in the ZIP. The page shows only the styles and elements supported by that effect.
 
+## Use one effect in a three.js game
+
+With three.js selected, choose **Download .mjs**. The file includes one style, its palettes and assets, and the animation runtime. Your game provides Three r187. The selected event appears in the example at the top. Copy the module task after downloading to hand it to an agent. [Try the landing example](../README.md#try-one-effect)
+
+After publishing to a local build directory, run `node scripts/check-effect-module.mjs out/catalog` from the repository root. Pass the full preview folder as a second argument to include the animated chest. Add `--webkit` to test WebKit. The test loads each download in a fresh game page with only Three available.
+
 ## Read one effect as JSON
 
 For a known ID, request `en/effects/{role}/{variant}/index.json` under the [catalog](https://tavlei.github.io/tavlei-fx/catalog/). A plain GET works without a project, API key or MCP server. For example, to preview a fire orb and inspect its Unity C# call, run this in a browser console or Node.js with `fetch`.
