@@ -195,6 +195,13 @@ try {
   await landing.click('#take-code');
   assert.match(await landing.evaluate(() => window.copied), /handle.Stop/);
   await landing.close();
+  const missile = await visit('?fx=projectile%2Fmissile%3Afire&style=toon&event=launch');
+  for (const engine of ['three', 'unity']) {
+    await missile.click('[data-engine=' + engine + ']');
+    assert.match(await missile.textContent('#call'), /from: wand, to: target/);
+    assert.match(await missile.textContent('#instructions'), /moving target/);
+  }
+  await missile.close();
   // A regular choice needs only the effect, style and engine.
   const custom = await visit('?fx=projectile%2Forb%3Afire&style=toon&engine=unity&private=do-not-copy#draft');
   assert.deepEqual((await custom.locator('#variant option').allTextContents()).sort(), [

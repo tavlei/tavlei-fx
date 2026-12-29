@@ -20,6 +20,7 @@ export function buildSearchData() {
         attach: fx.taxonomy.attach,
         elements: Object.keys(fx.elements),
         single: isSingleAnchor(fx),
+        ...(fx.motion.kind === 'homing' ? { homing: true } : {}),
         ...placementFor(fx, rig),
       });
     }

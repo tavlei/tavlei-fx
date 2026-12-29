@@ -98,6 +98,26 @@ test('triggers use world points, snapshots or actors appropriate to the selected
     /Fx.Loop\("environment_loop\/campfire", worldPoint,/,
   );
 });
+test('homing launches use moving objects on both engines while ordinary shots keep their points', () => {
+  const tracking = rows.filter((r) => r.homing);
+  assert.ok(tracking.some((r) => r.id === 'projectile/missile'));
+  assert.ok(tracking.some((r) => r.id === 'projectile/homing_swarm'));
+  for (const row of tracking) {
+    for (const element of row.elements) {
+      for (const engine of ['three', 'unity']) {
+        const code = exampleText(row, element, engine, 'launch');
+        assert.match(code, /from: wand, to: target/);
+        assert.match(code, engine === 'three' ? /Object3D/ : /Transform/);
+        assert.doesNotMatch(code, /aimPoint/);
+        const task = agentTask(row, element, engine, 'launch');
+        assert.match(task, /moving target/);
+      }
+    }
+  }
+  const plain = rowFor('projectile/orb');
+  assert.match(exampleText(plain, 'fire', 'three', 'launch'), /from: origin, to: aimPoint/);
+  assert.doesNotMatch(exampleText(plain, 'fire', 'three', 'launch'), /from: wand/);
+});
 test('every supported choice produces the same call on screen and in the agent task', () => {
   const offered = new Set();
   for (const row of rows) {

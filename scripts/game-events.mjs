@@ -1,4 +1,4 @@
-// A trigger names an existing hook in the host game. Positions are snapshots.
+// A trigger names a hook in the host game. Homing projectiles need live anchors.
 // Only these constants can reach snippets or instructions. The default stays
 // the same as the catalog so an unqualified search has a runnable example.
 const landing = {
@@ -55,6 +55,14 @@ const launch = {
   from: 'origin',
   to: 'aimPoint',
   task: 'Use the launch event. Sample origin at the muzzle or casting hand and aimPoint at the chosen destination at release. Leave the game in charge of hits. Test two different directions.',
+};
+const tracking = {
+  key: 'launch',
+  title: 'On launch',
+  from: 'wand',
+  to: 'target',
+  live: true,
+  task: 'Use the launch event. Attach wand to the casting hand or muzzle. Pass the moving target itself so the projectile can follow it. Test a sidestep during flight and a target that disappears. Leave the game in charge of hits.',
 };
 const dash = {
   key: 'dash',
@@ -124,6 +132,7 @@ export function gameEvents(row) {
   if (statusEffect(row)) return [applied];
   if (row.lifecycle === 'one_shot') {
     if (row.single) return bursts;
+    if (row.homing) return [tracking];
     if (['slash', 'weapon_trail'].includes(role)) return [swing];
     if (['impact', 'shield'].includes(role)) return [contact];
     if (['dash', 'teleport', 'smoke_cloud', 'splash'].includes(role)) return [dash];
@@ -140,6 +149,10 @@ export function gameEvent(row, key) {
 }
 
 export function anchorHint(event, engine) {
+  if (event?.live)
+    return engine === 'unity'
+      ? '// wand and target are Transforms.'
+      : '// wand and target are Object3D instances in the scene.';
   if (follows.includes(event) || event === channel)
     return '// ' + event.title + '. Keep the handle on the actor.';
   if (event?.key === 'status') return '// durationSeconds comes from the active status.';

@@ -46,6 +46,7 @@ for (const page of htmls) {
     assert.equal(fx.style, row.style);
     assert.deepEqual(row.elements, Object.keys(fx.elements));
     assert.deepEqual(row.attach, fx.taxonomy.attach);
+    const gameRow = { ...row, homing: fx.motion.kind === 'homing' };
     assert.ok(existsSync(join(root, 'thumbs/' + row.slug + '.png')));
     assert.match(
       row.source,
@@ -62,14 +63,13 @@ for (const page of htmls) {
       }
       ts.push('{', callFor(row, element), ...(endCall(row) ? [endCall(row)] : []), '}');
       calls++;
-      for (const event of gameEvents(row)) {
-        const args = [event.at, event.from, event.to]
-          .filter(Boolean)
-          .map((name) => name + ': [number, number, number]');
+      for (const event of gameEvents(gameRow)) {
+        const paramType = event.live ? 'Parameters<Fx["status"]>[0]' : '[number, number, number]';
+        const args = [event.at, event.from, event.to].filter(Boolean).map((name) => name + ': ' + paramType);
         if (event.key === 'status') args.push('durationSeconds: number');
         ts.push(
           'function checkEvent' + eventCalls++ + '(' + args.join(', ') + ') {',
-          callFor(row, element, event.key),
+          callFor(gameRow, element, event.key),
           ...(endCall(row) ? [endCall(row)] : []),
           '}',
         );

@@ -38,7 +38,8 @@ if (!methods.length) throw Error('Empty catalog');
 const baseCalls = methods.length;
 for (const row of buildSearchData().variants) {
   for (const event of gameEvents(row)) {
-    const args = [event.at, event.from, event.to].filter(Boolean).map((name) => 'Vector3 ' + name);
+    const type = event.live ? 'Transform' : 'Vector3';
+    const args = [event.at, event.from, event.to].filter(Boolean).map((name) => type + ' ' + name);
     if (event.key === 'status') args.push('float durationSeconds');
     for (const element of row.elements) {
       const { source, cleanup } = unityExample(row, element, event.key);
