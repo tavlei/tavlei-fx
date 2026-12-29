@@ -13,7 +13,7 @@ import { eventTitle } from '../public/labels.mjs';
 import { gameEvents } from '../../scripts/game-events.mjs';
 import { callFor, endCall } from '../../scripts/effect-call.mjs';
 
-const root = 'out/catalog',
+const root = process.argv[2] ?? 'out/catalog',
   prefix = '/tavlei-fx/catalog/',
   base = 'https://catalog.invalid' + prefix;
 const text = (path) => readFileSync(join(root, path), 'utf8');

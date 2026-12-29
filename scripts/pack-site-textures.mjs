@@ -1,12 +1,10 @@
 // Build an optional, lossless overlay for a *complete* static site.
 // The source checkout, FXIR, downloadable releases and source receipts stay intact.
-import { createHash } from 'node:crypto';
-import { existsSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve, sep } from 'node:path';
+import { existsSync, globSync, readFileSync } from 'node:fs';
+import { join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { packTexture } from '../site/scripts/poster-png.mjs';
-
-const digest = (data) => createHash('sha256').update(data).digest('hex');
+import { writeOverlay } from './site-overlay.mjs';
 
 export function packSiteTextures(source, destination) {
   const read = (name) => readFileSync(join(source, name));
@@ -38,30 +36,12 @@ export function packSiteTextures(source, destination) {
     'textures/**/*.png',
   ].flatMap(glob);
   if (!files.length) throw Error('No site textures');
-  mkdirSync(destination);
-  const changed = [];
-  for (const file of files) {
-    if (skip.has(file)) continue;
-    const original = read(file);
+  return writeOverlay(source, destination, files, (file, original) => {
+    if (skip.has(file)) return original;
     const meta = (file.startsWith('textures/') ? 'catalog/assets/' : '') + file + '.provenance.json';
     const proof = file.startsWith('sprites/') ? '' : read(meta).toString('utf8');
-    const packed = packTexture(original, proof);
-    if (original === packed) continue;
-    const path = join(destination, 'files', file);
-    mkdirSync(dirname(path), { recursive: true });
-    writeFileSync(path, packed, { flag: 'wx' });
-    changed.push({
-      file,
-      before: original.length,
-      after: packed.length,
-      source: digest(original),
-      packed: digest(packed),
-    });
-  }
-  const saved = changed.reduce((n, row) => n + row.before - row.after, 0);
-  const report = { scanned: files.length, saved, changed };
-  writeFileSync(join(destination, 'report.json'), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
-  return report;
+    return packTexture(original, proof);
+  });
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
