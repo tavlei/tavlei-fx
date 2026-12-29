@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 import { buildSync } from 'esbuild';
+import { upgrades, upgradeRig, makeUpgrade } from '../examples/previews/upgrades.mjs';
 import { festival, festivalRig, makeFestival } from '../examples/previews/festival.mjs';
 import { patrol, patrolRig, makePatrol } from '../examples/previews/patrol.mjs';
 import { sentries, sentryRig, makeSentry } from '../examples/previews/sentries.mjs';
@@ -118,6 +119,7 @@ function exportModels(collection, readRig, makeModel) {
   }
   return selected;
 }
+const tiers = exportModels(upgrades, upgradeRig, makeUpgrade);
 const foodStands = exportModels(festival, festivalRig, makeFestival);
 const targets = exportModels(patrol, patrolRig, makePatrol);
 const towers = exportModels(sentries, sentryRig, makeSentry);
@@ -187,6 +189,17 @@ include(
             : []),
           'Each GLB includes its textures. Particle layers are in the effect player.',
           'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
+          '',
+        ]
+      : []),
+    ...(tiers.length
+      ? [
+          'Models/ contains ' + tiers.length + ' upgradeable buildings.',
+          'The GLB starts at the first tier. Build plays the initial placement.',
+          'Play Upgrade once. Clamp at the end to keep the higher tier.',
+          'Read seconds from animation.extras.events. Apply the tier change at ready.',
+          'Use the power_socket node at power for the flash. Open.html includes particles.',
+          'Meshes and textures are CC0-1.0. Animation tracks are MIT.',
           '',
         ]
       : []),

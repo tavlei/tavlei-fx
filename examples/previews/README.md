@@ -16,6 +16,19 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
 
+## Upgrades
+
+[Raise the harbour light](https://tavlei.github.io/tavlei-fx/preview/?set=Upgrades&fx=level_up%2Fharbor_beacon%2Ftoon) or [download four building upgrades](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Upgrades.zip). Each GLB opens at the first tier. Play `Build` at placement if you want the building to appear. Play `Upgrade` once and clamp its final pose.
+
+| Building | What moves | Parent of `power_socket` |
+| --- | --- | --- |
+| Harbour beacon | The gallery rises and the lantern sweeps the pier. | `lens` |
+| Lily spring | Six petals open while four streams feed the fountain. | `pearl` |
+| Clock hall | Both hands reach noon and two bells swing. | `minute` |
+| Sky harbour | The terminal lifts, unfolds its wings and starts its propeller. | `rotor` |
+
+In the GLB, the `Upgrade` clock starts from zero after `Build`. Read `clip.userData.events` in three.js. Use `ready` (1.161 s) to change the gameplay tier, then read the world position of `power_socket` at `power` (1.433 s) for the flash. If one update crosses both cues, process them in order and emit each once. In the complete VFX preview, these same moments are 1.634 s and 1.906 s from placement. The archive includes both the preview with particles and the standalone models.
+
 ## Festival
 
 [Serve a tray of buns](https://tavlei.github.io/tavlei-fx/preview/?set=Festival&fx=spawn%2Fpanda_steamer%2Ftoon) or [download four animated food stalls](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Festival.zip). Each GLB starts with a built stall and an empty counter. Play `Build` if the building should appear, `Cook` for one order, then `Serve` when a customer takes it. Hold the end of `Cook` while you wait. The last pose of `Serve` is the starting pose of `Cook`.
@@ -196,4 +209,4 @@ To refresh the viewer after a runtime fix, run `npm run previews -- --out out/vi
 
 The archive command creates a new file and refuses to overwrite an existing ZIP. To specify an output path, run `npm run previews:archive -- out/preview out/my-studies.zip`. The archive bundles only the effects named in the current index and their dependencies. The offline test extracts that ZIP into a temporary directory, opens it in a fresh browser with the network disabled, and exports and opens a project from inside the collection. The `--all` flag exercises all available palettes.
 
-The build copies the default element's reference image, GIF, definition, referenced PNGs, mesh files and provenance records. It excludes unrelated files, editor notes, absolute paths and credentials. Upload a clean build when changing the batch selection. The gallery is for visual feedback. These studies still need review before release. The recorded reference is the fallback when WebGL 2 is unavailable. With reduced motion enabled the player starts paused and the fallback uses a still.
+The build includes the default element's reference image, GIF, definition, referenced PNGs, mesh files and provenance records. New gallery meshes can share vertices when the GLB writer can restore the original corner order exactly. It excludes unrelated files, editor notes, absolute paths and credentials. Upload a clean build when changing the batch selection. The gallery is for visual feedback. These studies still need review before release. The recorded reference is the fallback when WebGL 2 is unavailable. With reduced motion enabled the player starts paused and the fallback uses a still.
