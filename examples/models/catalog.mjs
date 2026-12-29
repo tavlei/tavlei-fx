@@ -24,14 +24,19 @@ export function matches(model, query, clip = '', collection = '') {
 }
 
 export function selectClip(model, requested) {
-  const names = [requested, 'Serve', 'Fire', 'Upgrade', 'Idle', 'Patrol', 'Fly'];
+  const names = [requested, 'Serve', 'Fire', 'Upgrade', 'Ride', 'Idle', 'Patrol', 'Fly'];
   return names.map((name) => model.clips.find((a) => a.name === name)).find(Boolean) ?? model.clips[0];
 }
 
 export function still(clip, at) {
   if (at != null && at !== '' && Number.isFinite(Number(at)))
     return Math.min(clip.seconds, Math.max(0, Number(at)));
-  const event = clip.events.collect ?? clip.events.power ?? clip.events.release ?? clip.events.trigger;
+  const event =
+    clip.events.collect ??
+    clip.events.power ??
+    clip.events.arrive ??
+    clip.events.release ??
+    clip.events.trigger;
   if (event !== undefined) return event;
   const fraction = {
     Build: 0.97,

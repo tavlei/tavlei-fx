@@ -2,6 +2,7 @@
 // extract a textured effect as a nested project, preserving its chosen palette.
 import { hasDiorama } from '../examples/previews/diorama.mjs';
 import { hasModel, landmarkRig, pairFor } from '../examples/previews/landmarks.mjs';
+import { crossingFor, crossingRig } from '../examples/previews/crossings.mjs';
 import { upgradeFor, upgradeRig } from '../examples/previews/upgrades.mjs';
 import { festivalFor, festivalRig } from '../examples/previews/festival.mjs';
 import { patrolFor, patrolRig } from '../examples/previews/patrol.mjs';
@@ -281,8 +282,10 @@ try {
       }
     }
   }
-  for (const row of rows.filter((r) => sentryFor(r) || patrolFor(r) || festivalFor(r) || upgradeFor(r))) {
-    const item = sentryFor(row) ?? patrolFor(row) ?? festivalFor(row) ?? upgradeFor(row);
+  for (const row of rows.filter(
+    (r) => sentryFor(r) || patrolFor(r) || festivalFor(r) || upgradeFor(r) || crossingFor(r),
+  )) {
+    const item = sentryFor(row) ?? patrolFor(row) ?? festivalFor(row) ?? upgradeFor(row) ?? crossingFor(row);
     await focus(row);
     const [download] = await Promise.all([p.waitForEvent('download'), p.click('#model')]);
     const file = readFileSync(await download.path());
@@ -482,65 +485,104 @@ async function checkSocket(file, item, fx) {
   const tower = item.socket.name === 'muzzle';
   const stall = item.socket.name === 'pickup';
   const building = item.socket.name === 'power_socket';
-  const rig = building
-    ? upgradeRig(item, fx)
-    : stall
-      ? festivalRig(item, fx)
-      : tower
-        ? sentryRig(item, fx)
-        : patrolRig(item, fx);
+  const crossing = item.socket.name === 'landing';
+  const rig = crossing
+    ? crossingRig(item, fx)
+    : building
+      ? upgradeRig(item, fx)
+      : stall
+        ? festivalRig(item, fx)
+        : tower
+          ? sentryRig(item, fx)
+          : patrolRig(item, fx);
   const span = rig.models[0].seconds;
-  const { built, unlock, power, settled, cook, ready, collect, reset, armed, release, accent, recovered } =
-    rig.events;
-  const cue = building ? 'power' : stall ? 'collect' : tower ? 'release' : 'contact';
-  const rest = building || stall ? built : tower ? armed : recovered;
+  const {
+    signal,
+    depart,
+    arrive,
+    built,
+    unlock,
+    power,
+    settled,
+    cook,
+    ready,
+    collect,
+    reset,
+    armed,
+    release,
+    accent,
+    recovered,
+  } = rig.events;
+  const cue = crossing ? 'arrive' : building ? 'power' : stall ? 'collect' : tower ? 'release' : 'contact';
+  const rest = crossing ? 0 : building || stall ? built : tower ? armed : recovered;
   const diff = (t, s) => +(t - s).toFixed(7);
   const end = (t) => diff(span, t);
-  const clips = building
+  const clips = crossing
     ? [
-        { name: 'Build', start: 0, duration: built, events: { built } },
         {
-          name: 'Upgrade',
-          start: built,
-          duration: end(built),
-          events: {
-            unlock: diff(unlock, built),
-            ready: diff(ready, built),
-            power: diff(power, built),
-            settled: diff(settled, built),
-          },
+          name: item.ride ? 'Ride' : 'Deploy',
+          start: 0,
+          duration: span,
+          events: { signal, depart, arrive, ready },
+        },
+        {
+          name: item.ride ? 'Return' : 'Retract',
+          start: span,
+          duration: span,
+          reverse: true,
+          events: { signal: end(ready), depart: end(arrive), arrive: end(depart), ready: end(signal) },
         },
       ]
-    : stall
+    : building
       ? [
           { name: 'Build', start: 0, duration: built, events: { built } },
           {
-            name: 'Cook',
+            name: 'Upgrade',
             start: built,
-            duration: diff(ready, built),
-            events: { cook: diff(cook, built), ready: diff(ready, built) },
-          },
-          {
-            name: 'Serve',
-            start: ready,
-            duration: end(ready),
-            events: { collect: diff(collect, ready), reset: diff(reset, ready) },
+            duration: end(built),
+            events: {
+              unlock: diff(unlock, built),
+              ready: diff(ready, built),
+              power: diff(power, built),
+              settled: diff(settled, built),
+            },
           },
         ]
-      : tower
+      : stall
         ? [
-            { name: 'Build', start: 0, duration: armed, events: { armed } },
+            { name: 'Build', start: 0, duration: built, events: { built } },
             {
-              name: 'Fire',
-              start: armed,
-              duration: end(armed),
-              events: { release: diff(release, armed), ready: end(armed) },
+              name: 'Cook',
+              start: built,
+              duration: diff(ready, built),
+              events: { cook: diff(cook, built), ready: diff(ready, built) },
+            },
+            {
+              name: 'Serve',
+              start: ready,
+              duration: end(ready),
+              events: { collect: diff(collect, ready), reset: diff(reset, ready) },
             },
           ]
-        : [
-            { name: 'Patrol', start: recovered, duration: end(recovered), events: { loop: end(recovered) } },
-            { name: 'Hit', start: 0, duration: recovered, events: { contact: 0, accent, recovered } },
-          ];
+        : tower
+          ? [
+              { name: 'Build', start: 0, duration: armed, events: { armed } },
+              {
+                name: 'Fire',
+                start: armed,
+                duration: end(armed),
+                events: { release: diff(release, armed), ready: end(armed) },
+              },
+            ]
+          : [
+              {
+                name: 'Patrol',
+                start: recovered,
+                duration: end(recovered),
+                events: { loop: end(recovered) },
+              },
+              { name: 'Hit', start: 0, duration: recovered, events: { contact: 0, accent, recovered } },
+            ];
   // Texture bytes have already been loaded by the offline browser. Only
   // the animation and node hierarchy are needed for this CPU probe.
   const loader = new GLTFLoader().register(() => ({
@@ -591,9 +633,14 @@ async function checkSocket(file, item, fx) {
     for (let f = 0; f < duration * 120; f++) times.add(f / 120);
     for (const t of [...times].sort((a, b) => a - b)) {
       mixer.setTime(t);
-      inspect(start + t);
+      inspect(clips[i].reverse ? start - t : start + t);
       if (t === events[cue]) {
-        const expected = scene.localToWorld(new Vector3(...point));
+        const at = clips[i].reverse
+          ? fx.emitters.find((e) => e.id === 'depart').offsetOverPhase.map((curve) => curve[0][1])
+          : point;
+        const local = new Vector3(...at);
+        if (clips[i].reverse) local.y -= 0.031 * rig.models[0].pose(0).scale[0];
+        const expected = scene.localToWorld(local);
         assert.ok(socket.getWorldPosition(new Vector3()).distanceTo(expected) < 0.00001);
         shots++;
       }

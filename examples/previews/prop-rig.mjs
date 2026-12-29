@@ -10,7 +10,7 @@ export function propRig(item, fx, family, markers) {
   check(item && item.slug === fx.id + '/' + fx.style, 'the matching prop');
   const parts = fx.emitters.filter((e) => e.id.startsWith('part_'));
   check(parts.length === item.parts.length, 'a complete set of parts');
-  const animatedScale = ['sentries', 'patrol', 'festival', 'upgrade'].includes(family);
+  const animatedScale = ['sentries', 'patrol', 'festival', 'upgrade', 'crossing'].includes(family);
   const prefix = family + '_' + item.key;
   const texture = 'textures/procedural/' + prefix + '.png';
   const knots = new Set([0, 1]);
@@ -90,6 +90,7 @@ export function reversibleModel(item, rig, assets, forward, reverse, markers) {
     {
       name: item.name,
       effects: [item.slug],
+      socket: item.socket,
       models,
       textures,
       rest: (p) => stablePose(p.pose(0)),

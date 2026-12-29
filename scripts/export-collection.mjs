@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 import { buildSync } from 'esbuild';
+import { crossings, crossingRig, makeCrossing } from '../examples/previews/crossings.mjs';
 import { upgrades, upgradeRig, makeUpgrade } from '../examples/previews/upgrades.mjs';
 import { festival, festivalRig, makeFestival } from '../examples/previews/festival.mjs';
 import { patrol, patrolRig, makePatrol } from '../examples/previews/patrol.mjs';
@@ -119,6 +120,7 @@ function exportModels(collection, readRig, makeModel) {
   }
   return selected;
 }
+const crossingsInPack = exportModels(crossings, crossingRig, makeCrossing);
 const tiers = exportModels(upgrades, upgradeRig, makeUpgrade);
 const foodStands = exportModels(festival, festivalRig, makeFestival);
 const targets = exportModels(patrol, patrolRig, makePatrol);
@@ -189,6 +191,17 @@ include(
             : []),
           'Each GLB includes its textures. Particle layers are in the effect player.',
           'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
+          '',
+        ]
+      : []),
+    ...(crossingsInPack.length
+      ? [
+          'Models/ contains ' + crossingsInPack.length + ' reversible crossings.',
+          'Bridges use Deploy and Retract. The tram and lift use Ride and Return.',
+          'Events in each GLB clip are in seconds. Hold the last frame.',
+          'Close the path on signal. Open it only after Deploy reaches ready.',
+          'Use landing for the rider. Attach at depart and detach at arrive.',
+          'Open.html includes particles. Meshes and textures are CC0. Animation tracks are MIT.',
           '',
         ]
       : []),

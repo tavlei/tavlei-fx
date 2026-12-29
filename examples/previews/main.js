@@ -4,6 +4,7 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
+import { crossingFor } from './crossings.mjs';
 import { upgradeFor } from './upgrades.mjs';
 import { festivalFor } from './festival.mjs';
 import { patrolFor } from './patrol.mjs';
@@ -144,13 +145,23 @@ function fit() {
   camera.updateProjectionMatrix();
   draw = true;
 }
-const mechanismFor = (row) => switchFor(row) || sentryFor(row) || patrolFor(row) || festivalFor(row) || upgradeFor(row);
+const mechanismFor = (row) => switchFor(row) || sentryFor(row) || patrolFor(row) || festivalFor(row) || upgradeFor(row) || crossingFor(row);
 function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
   framedPair = active && pairFor(active);
   const mechanism = active && mechanismFor(active);
-  if (active && upgradeFor(active) && !el('setting').value) {
+  if (active && crossingFor(active) && !el('setting').value) {
+    const { to } = placementFor(fx, rig);
+    const [height, x, y, z] = {
+      maple: [.587, .18, 2.655, 6.135],
+      sun: [.611, .146, 3.096, 7.21],
+      pine: [1.071, .268, 1.624, 6.256],
+      mine: [1.161, .18, 1.721, 5.715],
+    }[crossingFor(active).key];
+    controls.target.set(to[0], to[1]+height, to[2]);
+    camera.position.set(x, y, z).add(controls.target);
+  } else if (active && upgradeFor(active) && !el('setting').value) {
     const { to } = placementFor(fx, rig);
     const [height, x, y, z] = {
       beacon: [1.203, 0.144, 1.7, 5.574],
@@ -291,7 +302,9 @@ function select(row, element, paired = false) {
   active = row;
   pairButtons(row);
   el('model').hidden = !hasModel(row);
-  el('model').title = upgradeFor(row)
+  el('model').title = crossingFor(row)
+    ? 'Two reversible clips with a landing node and timed events.'
+    : upgradeFor(row)
     ? 'Build the base, then play Upgrade once and keep its final pose.'
     : festivalFor(row)
     ? 'Build the stall, Cook an order and play Serve when the customer collects it.'
@@ -572,6 +585,12 @@ el('model').onclick = async () => {
     const payload = await prepareDiorama(active, signal);
     if (signal.aborted) return;
     saveDownload(payload);
+    if (crossingFor(active)) {
+      status.textContent = crossingFor(active).ride
+        ? 'Ride and Return. Attach to landing at depart. Detach at arrive.'
+        : 'Deploy and Retract. Read landing in world space. Open the route at ready after deployment.';
+      return;
+    }
     if (upgradeFor(active)) {
       status.textContent = 'Change tier at ready. Use power_socket at power. Hold the last Upgrade frame.';
       return;
