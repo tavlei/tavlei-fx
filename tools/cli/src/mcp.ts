@@ -53,11 +53,13 @@ export function createServer(core: Core = loadCore(), read?: FrameReader): McpSe
   const search = z.object({
     phrase: z.string().describe('what the effect is or does, e.g. "fireball"'),
     style: z.string().optional().describe('art style filter, e.g. "toon"'),
+    event: z.string().min(1).max(32).optional().describe('Set the gameplay hook for the top hit, e.g. "landing". See show_effect examples[].events. Otherwise inferred from the phrase when unambiguous.'),
     limit: z.number().int().positive().optional().describe('max hits, default 5'),
     frames,
   });
   const details = z.object({
     id: z.string().describe('role/variant, optionally :element, e.g. "projectile/orb:fire"'),
+    event: z.string().min(1).max(32).optional().describe('Limit examples and frames to styles that support this event, e.g. "launch".'),
     frames,
   });
   const version = typeof __TAVLEI_CLI_VERSION__ === 'string' ? __TAVLEI_CLI_VERSION__ : '0.0.0';
@@ -67,13 +69,13 @@ export function createServer(core: Core = loadCore(), read?: FrameReader): McpSe
     'find_effect',
     {
       description:
-        'Search 3D game effects in English, Russian, Chinese or Japanese, or by role/variant[:element]. Returns ranked hits and an example for the first match with a three.js call in source, Unity 6 URP C# in unity.source, optional cleanup, registryKey, assets and preview. Check hits[0].matched before applying a partial match. Empty results include didYouMean.',
+        'Find a 3D effect in English, Russian, Chinese or Japanese, or by role/variant[:element]. Check hits[0].matched. The first example has three.js source, Unity 6 URP unity.source, cleanup, assets and preview. For a supported event, example.gameplay has the task, three and unity code and a link. An incompatible event returns eventError with options. Empty results include didYouMean.',
       annotations: { readOnlyHint: true, openWorldHint: false },
       inputSchema: read ? search : search.omit({ frames: true }),
     },
-    async ({ phrase, style, limit, frames }: z.infer<typeof search>) => {
-      const r = lookup(core, phrase, { style, limit });
-      if (!r.hits.length) return text(r, true);
+    async ({ phrase, style, limit, event, frames }: z.infer<typeof search>) => {
+      const r = lookup(core, phrase, { style, limit, event });
+      if (!r.hits.length || r.eventError) return text(r, true);
       return illustrate(structured(r), r.example ? [r.example] : [], frames ? read : undefined);
     },
   );
@@ -82,12 +84,12 @@ export function createServer(core: Core = loadCore(), read?: FrameReader): McpSe
     'show_effect',
     {
       description:
-        'Check an ID such as "projectile/orb:fire". Returns available styles and elements (variants), ranked intensities (cells), source files (authored), and examples with three.js source, Unity C# (unity.source), cleanup, registryKey, assets and preview. Omit :element for each style\'s default. A playable variant may have no ranked cell.',
+        'Check an ID such as "projectile/orb:fire". Returns available styles and elements (variants), ranked intensities (cells), source files (authored), and examples with supported events, three.js source, Unity C# (unity.source), cleanup, registryKey, assets and preview. Omit :element for each style\'s default. A playable variant may have no ranked cell.',
       annotations: { readOnlyHint: true, openWorldHint: false },
       inputSchema: read ? details : details.omit({ frames: true }),
     },
-    async ({ id, frames }: z.infer<typeof details>) => {
-      const r = showEffect(core, id);
+    async ({ id, event, frames }: z.infer<typeof details>) => {
+      const r = showEffect(core, id, event);
       return r.ok ? illustrate(text(r), r.examples, frames ? read : undefined) : text(r, true);
     },
   );

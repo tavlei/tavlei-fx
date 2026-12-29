@@ -58,10 +58,12 @@ From a checkout after `npm ci`, run the CLI directly.
 
 ```sh
 npx tavlei-fx find "огненные крылья" --code three
-npx tavlei-fx find "ice nova" --json
-npx tavlei-fx show projectile/orb:fire --json
+npx tavlei-fx find "ice ring on landing" --code three
+npx tavlei-fx show projectile/missile:fire --event launch --json
 npx tavlei-fx list --role shield
 ```
+
+The [gameplay examples](tools/cli/README.md#connect-a-game-event) use the actual landing point or a moving target. [Open the ice ring on landing](https://tavlei.github.io/tavlei-fx/?fx=nova%2Fring%3Aice&style=toon&event=landing).
 
 ### Local MCP server
 

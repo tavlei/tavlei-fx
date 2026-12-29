@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { publicIndex, readIndexData } from '../../../spec/src/search/browser';
 import { searchEffects } from '../../../spec/src/search/phrases';
-import { loadCore, lookup } from '../src/core';
+import { loadCore, lookup, showEffect } from '../src/core';
 
 const core = loadCore();
 const browser = readIndexData(JSON.parse(JSON.stringify(publicIndex(core.index))));
@@ -50,6 +50,71 @@ it.each(cases)('returns a playable %s in the terminal and browser', (ref, phrase
     expect(result.example, phrase).toBeDefined();
     expect(searchEffects(browser, phrase, { limit: 1 }), phrase).toEqual(result.hits);
   }
+});
+
+it.each([
+  'ice ring on landing',
+  'ледяное кольцо при приземлении',
+  '落地时出现冰环',
+  '着地時に氷の輪',
+])('offers the same hook and share link for %s', (phrase) => {
+  const { example } = lookup(core, phrase);
+  expect(example?.gameplay).toEqual(lookup(core, 'nova/ring:ice', { event: 'landing' }).example?.gameplay);
+  expect(example?.gameplay).toMatchObject({
+    event: 'landing',
+    link: 'https://tavlei.github.io/tavlei-fx/?fx=nova%2Fring%3Aice&style=toon&event=landing',
+    three: expect.stringContaining('at: landingPoint'),
+    unity: expect.stringContaining('"nova/ring", landingPoint'),
+  });
+  expect(example?.source).not.toContain('landingPoint');
+  expect(example?.unity.source).not.toContain('landingPoint');
+});
+
+it('selects live anchors only for a homing launch and keeps phrase data out of code and links', () => {
+  const example = lookup(core, 'magic missile on launch SECRET_WORD').example;
+  expect(example?.gameplay?.three).toContain('from: wand, to: target');
+  expect(example?.gameplay?.unity).toContain('from: wand, to: target');
+  expect(JSON.stringify(example)).not.toContain('SECRET_WORD');
+  expect(lookup(core, 'fireball when the wizard casts').example?.gameplay?.three).toContain('from: origin, to: aimPoint');
+});
+
+it('keeps ambiguous, incompatible and negated phrases on the static example', () => {
+  for (const phrase of ['ice nova never on landing', 'ice nova on landing and on hit', 'fire wings on landing']) {
+    const { example } = lookup(core, phrase);
+    expect(example?.events.length).toBeGreaterThan(0);
+    expect(example?.gameplay).toBeUndefined();
+  }
+});
+
+it('reports incompatible requests with supported keys instead of returning misleading code', () => {
+  for (const event of ['flight', '__proto__', 'toString', '', 'landing&bad=true']) {
+    const r = lookup(core, 'ice ring on landing', { event });
+    expect(r.example).toBeUndefined();
+    expect(r.eventError).toContain('Available events: landing, hit');
+    expect(r.hits[0]?.id).toBe('nova/ring');
+  }
+  const result = showEffect(core, 'aura/wings:fire');
+  if (!result.ok) throw Error(result.error);
+  for (const ex of result.examples) {
+    expect(ex.events).toContain('flight');
+    const r = lookup(core, 'aura/wings:fire', { style: ex.style, event: 'flight' });
+    expect(r.example?.gameplay?.three).toContain('// On teardown, call handle.stop()');
+    expect(r.example?.gameplay?.unity).toContain('// On teardown, call handle.Stop();');
+    expect(r.example?.gameplay?.task).toContain('landing');
+  }
+});
+
+it('checks the actual anchors per style, including variants outside search rankings', () => {
+  const result = showEffect(core, 'slash/ground', 'swing');
+  if (!result.ok) throw Error(result.error);
+  expect(result.examples.map((ex) => ex.style)).toEqual(['toon']);
+  expect(result.examples[0]?.gameplay?.three).toContain('swingStart');
+  expect(result.variants.some((v) => v.style === 'realistic')).toBe(true);
+  const neutral = showEffect(core, 'impact/magic:neutral', 'hit');
+  if (!neutral.ok) throw Error(neutral.error);
+  expect(neutral.cells).toHaveLength(0);
+  expect(neutral.examples[0]?.gameplay?.unity).toContain('hitPoint');
+  expect(showEffect(core, 'impact/magic:neutral', 'swing').ok).toBe(false);
 });
 
 it('keeps contexts on published targets and honors explicit filters and exact IDs', () => {

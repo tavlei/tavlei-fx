@@ -29,6 +29,25 @@ describe('tavlei-fx CLI', () => {
     expect(r.code).toBe(0);
     expect(JSON.parse(r.out).hits.length).toBeGreaterThan(0);
   });
+  it('prints gameplay code for a known event without injecting user text', () => {
+    const js = run('find', 'ice ring on landing SECRET_WORD', '--code', 'three');
+    expect(js.code).toBe(0);
+    expect(js.out).toContain('at: landingPoint');
+    expect(js.out).not.toContain('SECRET_WORD');
+    const cs = run('find', 'projectile/missile:fire', '--event', 'launch', '--code', 'unity');
+    expect(cs.code).toBe(0);
+    expect(cs.out).toContain('from: wand, to: target');
+    const bad = run('find', 'projectile/missile:fire', '--event', 'flight', '--code', 'unity');
+    expect(bad.code).toBe(1);
+    expect(bad.out).toBe('');
+    expect(bad.err).toContain('Available events: launch');
+    const json = run('find', 'aura/wings:fire', '--event', 'jump', '--json');
+    expect(json.code).toBe(1);
+    expect(JSON.parse(json.out).eventError).toContain('Available events: flight');
+    const exact = run('show', 'impact/magic:neutral', '--event', 'hit', '--json');
+    expect(JSON.parse(exact.out).examples[0].gameplay.event).toBe('hit');
+    expect(run('list', '--event', 'landing').code).toBe(2);
+  }, 15000);
   it('binds a unit loop to the moving target and keeps a ground loop fixed', () => {
     const wings = run('find', 'aura/wings:fire', '--style', 'toon', '--code', 'three');
     expect(wings.code).toBe(0);

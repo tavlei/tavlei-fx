@@ -4,6 +4,8 @@ export type EffectExample = {
   element: string;
   lifecycle: string;
   registryKey: string;
+  events: string[];
+  gameplay?: { event: string; task: string; three: string; unity: string; link: string };
   unity: { source: string; cleanup?: string };
   source: string;
   cleanup?: string;
@@ -11,4 +13,8 @@ export type EffectExample = {
   preview: string;
   poster: string;
 };
-export function makeExample(fx: Fxir, element: string): EffectExample | undefined;
+export function makeExample(
+  fx: Fxir,
+  element: string,
+  selection?: { phrase?: string; event?: string },
+): EffectExample | undefined;

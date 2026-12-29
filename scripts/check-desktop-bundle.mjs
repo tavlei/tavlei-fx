@@ -116,11 +116,16 @@ try {
     orb.examples[0].poster,
     'https://tavlei.github.io/tavlei-fx/catalog/thumbs/projectile/orb/toon.ice.png',
   );
+  const launch = await ask('find_effect', { phrase: 'projectile/missile:fire', event: 'launch' });
+  assert.match(launch.example.gameplay.three, /from: wand, to: target/);
+  assert.match(launch.example.gameplay.unity, /from: wand, to: target/);
   const visual = tools.filter((t) => t.inputSchema.properties?.frames);
   assert.deepEqual(visual.map((t) => t.name).sort(), ['find_effect', 'show_effect']);
   for (const [name, args] of [
     ['find_effect', { phrase: 'ice nova', style: 'toon' }],
+    ['find_effect', { phrase: 'огненные крылья в полёте', event: 'flight' }],
     ['show_effect', { id: 'aura/wings' }],
+    ['show_effect', { id: 'slash/ground', event: 'swing' }],
     ['show_effect', { id: 'projectile/orb:ice' }],
     ['find_effect', { phrase: 'снегопад' }],
   ]) {

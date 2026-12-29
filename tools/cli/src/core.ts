@@ -107,15 +107,21 @@ export function findEffects(core: Core, phrase: string, opts: { style?: string; 
 
 /** Return a playable example for the first match without reading files for
  * every suggestion. Keep findEffects available to callers that only need ranks. */
-export function lookup(core: Core, phrase: string, opts: { style?: string; limit?: number } = {}):
-  FindResult & { example?: EffectExample } {
+export function lookup(core: Core, phrase: string, opts: { style?: string; limit?: number; event?: string } = {}):
+  FindResult & { example?: EffectExample; eventError?: string } {
   const result = findEffects(core, phrase, opts);
   const hit = result.hits[0];
   if (!hit || !core.files.get(hit.id)?.get(hit.style)?.includes(hit.element)) return result;
   const file = join(core.root, 'effects', hit.id, hit.style + '.fx.json');
   const fx = JSON.parse(readFileSync(file, 'utf8')) as Fxir;
   if (fx.id !== hit.id || fx.style !== hit.style) throw Error('Catalog and source differ for ' + hit.key);
-  const example = makeExample(fx, hit.element);
+  const example = makeExample(fx, hit.element, { phrase, event: opts.event });
+  if (opts.event !== undefined && !example?.gameplay) {
+    const advice = example?.events.length
+      ? 'Available events: ' + example.events.join(', ') + '.'
+      : 'Use the preview without an event.';
+    return { ...result, eventError: 'Unsupported event for ' + hit.id + '/' + hit.style + '. ' + advice };
+  }
   return example ? { ...result, example } : result;
 }
 
@@ -124,7 +130,7 @@ export type ShowResult =
   | { ok: true; id: string; cells: CellInfo[]; authored: string[]; examples: EffectExample[]; variants: { style: string; element: string }[] }
   | { ok: false; error: string; didYouMean: string[] };
 
-export function showEffect(core: Core, raw: string): ShowResult {
+export function showEffect(core: Core, raw: string, event?: string): ShowResult {
   const { id, element } = parseId(raw);
   const all = core.index.cells.filter((c) => c.id === id);
   const cells = element ? all.filter((c) => c.element === element) : all;
@@ -148,12 +154,20 @@ export function showEffect(core: Core, raw: string): ShowResult {
   const examples: EffectExample[] = [];
   for (const file of authored) {
     const fx = JSON.parse(readFileSync(join(core.root, file), 'utf8')) as Fxir;
-    const example = makeExample(fx, element ?? fx.defaultElement);
+    const example = makeExample(fx, element ?? fx.defaultElement, { event });
     if (example) examples.push(example);
+  }
+  // Some styles of the same effect use different anchors. Keep the full
+  // variant matrix for discovery, but only return compatible calls and frames.
+  const matched = event === undefined ? examples : examples.filter((ex) => ex.gameplay);
+  if (event !== undefined && !matched.length) {
+    const options = [...new Set(examples.flatMap((ex) => ex.events))];
+    const advice = options.length ? 'Available events: ' + options.join(', ') + '.' : 'Use the preview without an event.';
+    return { ok: false, error: 'Unsupported event for ' + id + '. ' + advice, didYouMean: [] };
   }
   return {
     ok: true,
-    examples,
+    examples: matched,
     variants,
     id,
     cells: cells.map((c) => ({ key: c.key, element: c.element, style: c.style, intensity: c.intensity, status: c.status })),

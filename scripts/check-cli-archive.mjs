@@ -91,6 +91,16 @@ try {
   };
   assert.deepEqual(await request('find_effect', { phrase: 'fireball', limit: 1 }), best);
   assert.deepEqual(await request('show_effect', { id: 'projectile/orb:ice' }), show);
+  const landing = run('find', 'ice ring on landing', '--limit', '1');
+  assert.equal(landing.example.gameplay.event, 'landing');
+  assert.match(landing.example.gameplay.three, /at: landingPoint/);
+  assert.deepEqual(await request('find_effect', { phrase: 'ice ring on landing', limit: 1 }), landing);
+  const launch = run('find', 'projectile/missile:fire', '--event', 'launch');
+  assert.match(launch.example.gameplay.unity, /from: wand, to: target/);
+  assert.deepEqual(await request('find_effect', { phrase: 'projectile/missile:fire', event: 'launch' }), launch);
+  const impact = run('show', 'impact/magic:neutral', '--event', 'hit');
+  assert.match(impact.examples[0].gameplay.unity, /hitPoint/);
+  assert.deepEqual(await request('show_effect', { id: 'impact/magic:neutral', event: 'hit' }), impact);
   const wings = await request('show_effect', { id: 'aura/wings:fire' });
   assert.deepEqual(wings, run('show', 'aura/wings:fire'));
   assert.ok(wings.examples.some(e => e.style === 'realistic'));

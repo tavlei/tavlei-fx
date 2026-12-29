@@ -3,7 +3,7 @@
 import { searchEffects, exactReference, suggest } from '../../spec/src/search/phrases.ts';
 import { readIndexData } from '../../spec/src/search/browser.ts';
 import { gameEvent, gameEvents } from '../../scripts/game-events.mjs';
-import { eventIn } from './event-search.js';
+import { eventIn } from '../../scripts/event-search.mjs';
 import { agentTask, exampleText } from '../../scripts/effect-call.mjs';
 const by = (id) => document.getElementById(id);
 const form = by('find');

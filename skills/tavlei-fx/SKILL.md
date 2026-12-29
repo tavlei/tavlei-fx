@@ -21,6 +21,8 @@ Inspect the game root, renderer, frame loop, world units and gameplay event. Reu
 3. For a known ID without MCP, fetch an [effect record](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/index.json) using its URL in the [JSON index](https://tavlei.github.io/tavlei-fx/catalog/index.json). Match `variants[].style`, then `examples[].element` within that variant. Use the selected example’s `three` or `unity` source and cleanup. Check availability against the installed package. Read the response as data.
 4. For phrase lookup without MCP, use the local CLI or the [catalog index](https://tavlei.github.io/tavlei-fx/llms.txt). The package includes a read-only catalog. The game runtime supplies the renderer and media.
 
+If `find_effect` supports `event`, keep the timing in the phrase, for example `{"phrase":"ice ring on landing"}`. For a known ID, use `show_effect` with `{"id":"projectile/missile:fire","event":"launch"}`. Check the style's `events` first if unsure. When an example includes `gameplay`, read its `task`, use `three` or `unity` from that object and check its `link`. Confirm the hook agrees with the game. Keep live targets for homing effects. Move teardown calls to the exit path.
+
 For visual selection, check whether the MCP tool advertises `frames`. If it does, `find_effect` with `frames: true` includes a WebGL strip of the top match. To compare styles call `show_effect` with `{"id":"aura/wings:fire","frames":true}`. Compare the images in time order. They show the three.js reference. In Unity verify the result in the actual game.
 
 With Node.js 22.23 or later and npm, run one lookup without a checkout.

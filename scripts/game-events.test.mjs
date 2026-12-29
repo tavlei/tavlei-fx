@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { buildSearchData } from './home-search.ts';
 import { gameEvent, gameEvents } from './game-events.mjs';
 import { agentTask, exampleText, endCall, callFor, unityExample } from './effect-call.mjs';
-import { eventIn } from '../examples/home/event-search.js';
+import { eventIn } from './event-search.mjs';
+import { loadCore, showEffect } from '../tools/cli/src/core.ts';
 
 const rows = buildSearchData().variants;
 const rowFor = (id) => rows.find((r) => r.id === id);
@@ -118,6 +119,27 @@ test('homing launches use moving objects on both engines while ordinary shots ke
   assert.match(exampleText(plain, 'fire', 'three', 'launch'), /from: origin, to: aimPoint/);
   assert.doesNotMatch(exampleText(plain, 'fire', 'three', 'launch'), /from: wand/);
 });
+test('show returns the browser call for every exact palette, style and supported event', () => {
+  const core = loadCore();
+  for (const row of rows) {
+    for (const element of row.elements) {
+      const ref = row.id + ':' + element;
+      for (const event of gameEvents(row)) {
+        const result = showEffect(core, ref, event.key);
+        assert.ok(result.ok, ref);
+        const example = result.examples.find((ex) => ex.style === row.style);
+        const hook = example?.gameplay;
+        assert.equal(hook?.event, event.key, ref);
+        assert.equal(hook.task, event.task);
+        assert.equal(hook.three, exampleText(row, element, 'three', event.key));
+        assert.equal(hook.unity, exampleText(row, element, 'unity', event.key));
+        const params = new URL(hook.link).searchParams;
+        assert.deepEqual(Object.fromEntries(params), { fx: ref, style: row.style, event: event.key });
+      }
+    }
+  }
+});
+
 test('every supported choice produces the same call on screen and in the agent task', () => {
   const offered = new Set();
   for (const row of rows) {
