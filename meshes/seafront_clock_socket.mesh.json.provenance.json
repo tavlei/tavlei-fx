@@ -1,0 +1,12 @@
+{
+  "asset": "seafront_clock_socket.mesh.json",
+  "kind": "Octagonal foundation on three shallow brass-edged steps",
+  "triangles": 464,
+  "generator": {
+    "script": "tools/meshes/seafront.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

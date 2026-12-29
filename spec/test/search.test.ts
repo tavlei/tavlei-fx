@@ -7,6 +7,25 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const seafrontCases: [string, string[]][] = [
+  ['spawn/raise_shell_opera', ['build a shell opera house', 'build the seashell theater', 'raise a coastal theatre', 'построить театр-ракушку', 'постройка оперного театра', 'возвести морской театр', '建造贝壳歌剧院', '搭建海边剧院', '貝殻の劇場を建てる', '海辺のオペラ座を建設']],
+  ['explosion/shell_opera_fall', ['destroy the shell opera house', 'break the shell theatre', 'collapse the seashell theater', 'разрушить театр-ракушку', 'обрушение оперного театра', 'взорвать морской театр', '摧毁贝壳歌剧院', '海边剧院倒塌', '貝殻の劇場を壊す', '海辺のオペラ座が崩れる']],
+  ['spawn/raise_crab_cannery', ['build a crab cannery', 'build the crab factory', 'assemble a seafood cannery', 'построить крабовый завод', 'возвести консервную фабрику', 'постройка консервного завода', '建造螃蟹罐头厂', '建海鲜工厂', 'カニの缶詰工場を建てる', '水産工場を建設']],
+  ['explosion/crab_cannery_burst', ['destroy the crab cannery', 'blow up the crab factory', 'cannery explosion', 'взорвать крабовый завод', 'разрушить консервную фабрику', 'взрыв консервного завода', '炸毁螃蟹罐头厂', '海鲜工厂爆炸', 'カニの缶詰工場を壊す', '水産工場が爆発']],
+  ['spawn/raise_whale_dock', ['build a whale boathouse', 'raise the whale dock', 'build a whale boat shed', 'построить эллинг-кит', 'возвести лодочный дом', 'постройка китового дока', '建造鲸鱼船坞', '建造鲸鱼船屋', 'クジラの船小屋を建てる', 'クジラのドックを建設']],
+  ['explosion/whale_dock_breach', ['destroy the whale boathouse', 'break the whale dock', 'whale dock collapse', 'разрушить эллинг-кит', 'сломать лодочный дом', 'обрушение китового дока', '摧毁鲸鱼船坞', '鲸鱼船屋倒塌', 'クジラの船小屋を壊す', 'クジラのドックが崩れる']],
+  ['spawn/raise_tide_clock', ['build a tide clock', 'raise a harbor clock', 'assemble the tide tower', 'построить приливные часы', 'возвести портовую башню с часами', 'постройка приливной башни', '建造潮汐钟楼', '建港口时钟', '潮汐時計を建てる', '港の時計台を建設']],
+  ['explosion/tide_clock_shatter', ['destroy the tide clock', 'shatter the harbor clock', 'tide tower collapse', 'разрушить приливные часы', 'разбить портовую башню с часами', 'обрушение приливной башни', '摧毁潮汐钟楼', '港口时钟倒塌', '潮汐時計を壊す', '港の時計台が崩れる']],
+];
+
+describe('seafront construction and break effects', () => {
+  for (const [id, phrases] of seafrontCases) {
+    it.each(phrases)('%s selects ' + id, (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]?.id).toBe(id);
+    });
+  }
+});
+
 const trailCases: [string, string, string[]][] = [
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',

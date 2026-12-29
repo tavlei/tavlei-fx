@@ -1,0 +1,12 @@
+{
+  "asset": "seafront_quay.mesh.json",
+  "kind": "Laid stone pier with short bollards, a rope and a notched line of surf",
+  "triangles": 1380,
+  "generator": {
+    "script": "tools/meshes/seafront.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "seafront_claw_r.mesh.json",
+  "kind": "Split crab pincer on a knuckle with a hinged upper tine",
+  "triangles": 270,
+  "generator": {
+    "script": "tools/meshes/seafront.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

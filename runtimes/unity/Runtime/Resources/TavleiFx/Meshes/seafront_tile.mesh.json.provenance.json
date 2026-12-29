@@ -1,0 +1,12 @@
+{
+  "asset": "seafront_tile.mesh.json",
+  "kind": "A broken piece of vitreous facing with a bright edge",
+  "triangles": 32,
+  "generator": {
+    "script": "tools/meshes/seafront.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

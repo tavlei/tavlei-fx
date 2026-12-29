@@ -105,9 +105,18 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, hold, linger, dissipation]
     anatomy: [anticipation, flash, core, ring, sparks, debris, smoke, decal, light, distortion]
-    variants: [small, large, nuke, implosion, barrel, magic, plasma, mine, underwater, emp, gas, airburst, vehicle, cluster, shrapnel, concussion, demolition, firebomb, delayed]
+    variants: [small, large, nuke, implosion, barrel, magic, plasma, mine, underwater, emp, gas, airburst, vehicle, cluster, shrapnel, concussion, demolition, firebomb, delayed, shell_opera_fall, crab_cannery_burst, whale_dock_breach, tide_clock_shatter]
+    variant_specs:
+      shell_opera_fall: [toon, holy, game_changer]
+      crab_cannery_burst: [toon, fire, game_changer]
+      whale_dock_breach: [toon, water, game_changer]
+      tide_clock_shatter: [toon, arcane, game_changer]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
       mine: "ground blast: a tall column of dirt and stones, little fire"
+      shell_opera_fall: "A gold lyre drops toward the stage. Seven rose shell ribs separate in a widening fan as the arcade buckles."
+      crab_cannery_burst: "A boiler vents in two spurts. The crab sign spins off the roof and striped stacks fall away from the center."
+      whale_dock_breach: "A wave breaks through the slipway. The dinghy shoots out between two ribs and the whale tail pitches off the back of the roof."
+      tide_clock_shatter: "Violet glass bursts above the dial. The hand comes off its spindle as the tentacles and tower peel apart."
       underwater: "bubble dome bursting up through the water with a white spray column"
       emp: "blue-white flash and a crackling arc sphere, no fire or smoke"
       gas: "toxic blast: a green flash and a rolling gas cloud that stays"
@@ -876,13 +885,22 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [dissolve, flash, ring, smoke, sparks]
-    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble]
+    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble, raise_shell_opera, raise_crab_cannery, raise_whale_dock, raise_tide_clock]
+    variant_specs:
+      raise_shell_opera: [toon, holy, basic]
+      raise_crab_cannery: [toon, fire, basic]
+      raise_whale_dock: [toon, water, basic]
+      raise_tide_clock: [toon, arcane, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
       drop_pod: "pod streaks down, hits with a dust blast and opens with vented steam"
       dig_out: "ground bulges and cracks, dirt bursts up as the thing climbs out"
       # launch batch 3 (07.12.2026)
       hatch: "egg or pod cracks open with shell bits and a soft puff"
       assemble: "pieces fly in from around and snap together with a flash"
+      raise_shell_opera: "A shell-shaped opera house opens like a fan above a velvet stage. A brass lyre swings from the crown."
+      raise_crab_cannery: "A copper cannery stacks two striped chimneys over a tiled boiler room. A red crab on the roof spreads its claws."
+      raise_whale_dock: "A boathouse takes the shape of a blue whale. Fins lift beside the slipway as a striped dinghy slides out of the open mouth."
+      raise_tide_clock: "A harbour clock rises from the quay. Two bronze tentacles frame a tide dial and its moon hand turns toward high water."
     synonyms:
       en: [spawn, appear, respawn, dissolve in, materialize]
       ja: [出現と消失]
