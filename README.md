@@ -183,4 +183,4 @@ The [effect sources](effects) compile to FXIR, a shared [effect format](spec) re
 
 [Authoring rules](AGENTS.md) · [Taxonomy](taxonomy) · [Material compiler](compiler) · [Render tools](tools/render) · [MIT license](LICENSE)
 
-[Rebuild the website](examples/home/README.md) · [Rebuild the MCP tools](tools/cli/README.md#rebuild-and-verify) · [Verify the Unity package](skills/tavlei-fx/references/unity.md#verify-the-package)
+[Press kit and footage](https://tavlei.github.io/tavlei-fx/press/) · [Rebuild the website](examples/home/README.md) · [Rebuild the MCP tools](tools/cli/README.md#rebuild-and-verify) · [Verify the Unity package](skills/tavlei-fx/references/unity.md#verify-the-package)

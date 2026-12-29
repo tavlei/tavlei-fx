@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f9fb">
+  <title>Tavlei FX press kit · 3D game effects for coding agents</title>
+  <meta name="description" content="Watch three gameplay effects and open the code behind each shot. Download footage, clean images and project descriptions in four languages.">
+  <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/press/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tavlei FX · 3D game effects for coding agents">
+  <meta property="og:description" content="An ice ring, fire wings and a homing missile. Watch 15 seconds of gameplay and open each call in three.js or Unity C#.">
+  <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/press/wings.jpg">
+  <meta property="og:image:width" content="1620">
+  <meta property="og:image:height" content="1068">
+  <meta property="og:image:alt" content="A blue-robed mage flies above a moonlit stone arena with wings made of flame.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="press.css">
+  <script src="press.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img src="mark.svg" width="32" height="30" alt="">Tavlei FX</a>
+    <span data-label="bar">Press kit</span>
+    <nav data-name="_nav" aria-label="Project"><a data-label="try" href="../">Try {{count}} effects</a><a href="https://github.com/tavlei/tavlei-fx">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div class="identity">
+        <h1 id="title" data-label="heading">3D game effects<br>for coding agents</h1>
+        <div class="tools" hidden>
+          <select data-name="_picker" aria-label="Page language" id="language">
+            <option value="en">English</option>
+            <option value="ru" lang="ru">Русский</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="zh" lang="zh">中文</option>
+          </select>
+          <button id="copy" type="button">Copy description</button>
+        </div>
+        <div id="text">
+          <p lang="en">Tavlei FX is a free, open-source library of {{count}} 3D game effects for three.js and Unity 6 URP. Describe an event like “ice ring on landing”, preview the effect and copy the code or a task for a coding agent. Unity support is in preview.</p>
+          <p lang="ru" hidden>Tavlei FX — бесплатная библиотека 3D-эффектов с открытым исходным кодом для three.js и Unity 6 URP. В каталоге {{count}} {{ru-unit}}. Введите «ледяное кольцо при приземлении», посмотрите результат и скопируйте код или задание для ИИ-агента. Поддержка Unity доступна в предварительной версии.</p>
+          <p lang="ja" hidden>Tavlei FX は、three.js と Unity 6 URP 向けの 3D ゲームエフェクトを {{count}} 種類収録した無料のオープンソースライブラリです。「着地時に氷の輪」のように入力すると、動きを確認してコードやコーディングエージェントへの指示をコピーできます。Unity 対応はプレビュー段階です。</p>
+          <p lang="zh" hidden>Tavlei FX 是一个免费开源的 3D 游戏特效库，为 three.js 和 Unity 6 URP 提供 {{count}} 种特效。输入“落地时出现冰环”这样的描述，就能预览特效，复制代码，或将任务说明交给编程智能体。Unity 支持目前处于预览阶段。</p>
+        </div>
+        <p id="status" role="status"></p>
+        <div class="files">
+          <a class="download" href="Tavlei-FX-Gameplay.mp4" download><span data-label="download">Download video</span> <span>↓</span></a>
+          <a data-label="more" href="https://github.com/tavlei/tavlei-fx/releases/download/{{release}}/Tavlei-FX-Media.zip">More footage &amp; images ↓</a>
+        </div>
+        <p class="specs"><span data-label="specs">15 seconds · 1080 × 1080 · Silent MP4 · </span><a data-label="captions" download href="Gameplay.vtt">Captions</a></p>
+      </div>
+      <figure class="player" id="watch">
+        <video id="reel" data-name="_reel" poster="poster.jpg" width="1080" height="1080" muted playsinline controls preload="none" aria-label="Three gameplay events with their three.js calls">
+          <source src="Tavlei-FX-Gameplay.mp4" type="video/mp4">
+          <track label="English" kind="captions" srclang="en" src="Gameplay.vtt">
+          <track label="Русский" kind="captions" srclang="ru" src="Gameplay.ru.vtt">
+          <track label="日本語" kind="captions" srclang="ja" src="Gameplay.ja.vtt">
+          <track label="中文" kind="captions" srclang="zh" src="Gameplay.zh.vtt">
+          <a href="Tavlei-FX-Gameplay.mp4">Open gameplay video</a>
+        </video>
+        <figcaption hidden id="video-error"><span data-label="issue">Playback unavailable.</span> <a data-label="save" href="Tavlei-FX-Gameplay.mp4" download>Download the MP4</a>.</figcaption>
+      </figure>
+    </section>
+    <section class="shots" aria-labelledby="scenes">
+      <div class="line"><h2 id="scenes" data-label="clips">Inside the clip</h2><p data-label="format">Captured in three.js WebGL · Stills at 1620 × 1068</p></div>
+      <div class="frames">
+        <article>
+          <a class="still" href="landing.jpg" download="Tavlei-FX-Landing.jpg"><img data-alt="_ringImage" src="landing.jpg" alt="A pale ice ring expands from a mage’s feet at a landing." width="1620" height="1068" loading="lazy"><span>JPG ↓</span></a>
+          <h3 data-label="ring">Ice ring on landing</h3>
+          <p data-label="ringInfo">Read the ground contact when the character lands. A second jump produces a new ring at a different point.</p>
+          <div class="actions">
+            <button hidden type="button" data-name="_ringTime" data-at="0" aria-label="Play landing at 0 seconds">▶ 0:00</button>
+            <a data-label="ringLink" href="../?fx=nova%2Fring%3Aice&amp;style=toon&amp;event=landing">Use the ring ↗</a>
+          </div>
+        </article>
+        <article>
+          <a class="still" href="wings.jpg" download="Tavlei-FX-Wings.jpg"><img data-alt="_wingImage" src="wings.jpg" alt="Two wings of flame follow a mage flying above the arena." width="1620" height="1068" loading="lazy"><span>JPG ↓</span></a>
+          <h3 data-label="wings">Fire wings in flight</h3>
+          <p data-label="wingsInfo">Attach the wings to the mage’s back. Keep a single loop running through the flight and stop it on touchdown.</p>
+          <div class="actions">
+            <button hidden type="button" data-name="_wingTime" data-at="5" aria-label="Play wings at 5 seconds">▶ 0:05</button>
+            <a data-label="wingsLink" href="../?fx=aura%2Fwings%3Afire&amp;style=realistic&amp;event=flight">Use the wings ↗</a>
+          </div>
+        </article>
+        <article>
+          <a class="still" href="missile.jpg" download="Tavlei-FX-Missile.jpg"><img data-alt="_missileImage" src="missile.jpg" alt="An orange missile curves toward a stone giant as it jumps sideways." width="1620" height="1068" loading="lazy"><span>JPG ↓</span></a>
+          <h3 data-label="missile">Homing missile</h3>
+          <p data-label="missileInfo">Pass the moving target to the projectile. Trigger a second effect at the position reported by the hit event.</p>
+          <div class="actions">
+            <button hidden type="button" data-name="_missileTime" data-at="10" aria-label="Play missile at 10 seconds">▶ 0:10</button>
+            <a data-label="missileLink" href="../?fx=projectile%2Fmissile%3Afire&amp;style=toon&amp;event=launch">Use the missile ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <h2 data-label="credits">Credits</h2>
+      <div>
+        <p><span data-label="credit">Credit Tavlei FX and link to</span> <a href="https://github.com/tavlei/tavlei-fx">github.com/tavlei/tavlei-fx</a>. <span data-label="license">Library license</span> · <a href="https://github.com/tavlei/tavlei-fx/blob/main/LICENSE">MIT</a>. <span data-label="origin">We used AI tools for code and some texture sheets.</span> <a data-label="textures" href="https://github.com/tavlei/tavlei-fx/tree/main/textures">Texture provenance</a>.</p>
+        <nav data-name="_extra" aria-label="More media"><a data-label="logo" href="mark.svg" download="Tavlei-FX.svg">Download mark ↓</a><a data-label="recipe" href="https://github.com/tavlei/tavlei-fx/tree/main/examples/press">Recreate the shots ↗</a><a data-label="game" href="../fiber/press/">Rune Break press kit ↗</a></nav>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -11,6 +11,7 @@ npm run test:flight
 node scripts/build-embed.mjs
 node scripts/arena-pages.mjs
 node scripts/check-home.mjs
+node scripts/check-press.mjs
 node scripts/check-embed.mjs
 ```
 
@@ -35,6 +36,8 @@ For an HTML5 portal, keep `index.html` at the ZIP root and allow scripts. A 1000
 The build accepts a catalog path and a new ZIP path after `--`. The check accepts the ZIP path followed by the catalog path. It verifies the packaged files and plays the extracted project offline and inside a sandboxed iframe.
 
 ## Media
+
+The [press page](../press) links to the three gameplay events shown in its clip. It ships under `/press/` with the home build.
 
 The silent clips and stills come from the same arena as the playable scenes. To update the media, build the offline arena first. The recorder uses Playwright Chromium and FFmpeg with libx264 and libwebp.
 

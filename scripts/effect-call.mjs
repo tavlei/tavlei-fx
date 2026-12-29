@@ -42,6 +42,10 @@ export function unityExample(row, element, trigger) {
       source: 'var handle = Fx.Loop(' + id + ', ' + (event?.at ?? 'transform') + ', ' + args + ');',
       cleanup: 'handle.Stop();',
     };
+  if (event?.live) {
+    const anchors = 'from: ' + event.from + ', to: ' + event.to;
+    return { source: 'Fx.Play(' + id + ', ' + anchors + ', ' + args + ');' };
+  }
   const position = row.single
     ? (event?.at ?? 'transform.position')
     : event?.from
