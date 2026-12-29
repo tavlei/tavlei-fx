@@ -21,6 +21,7 @@
 - [Place a print at each step](https://tavlei.github.io/tavlei-fx/guides/footfalls/)
 - [Aim a falling tree and time two contacts](https://tavlei.github.io/tavlei-fx/guides/tree-fall/)
 - [Interrupt an animated model at the current pose](https://tavlei.github.io/tavlei-fx/guides/model-break/)
+- [Attach a three.js effect to a point on a local GLB](https://tavlei.github.io/tavlei-fx/place/)
 - [Reverse four linked GLB animations in three.js](https://tavlei.github.io/tavlei-fx/guides/owl-gate/)
 
 ## Roles

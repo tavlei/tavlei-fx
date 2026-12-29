@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Place a 3D effect on a GLB model · Tavlei FX</title>
+  <meta name="description" content="Pick a point on a GLB model, test a particle effect and export the three.js code. Try a homing missile on a moving windmill. Local models stay in your browser.">
+  <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/place/">
+  <meta property="og:title" content="Place an effect on your 3D model">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tavlei.github.io/tavlei-fx/place/">
+  <meta property="og:description" content="Aim for a moving blade. Open a local GLB. Copy the placement or hand it to a coding agent.">
+  <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/place/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An effect aimed at a windmill blade in three.js.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="place.css">
+  <script type="module" src="place.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../"><img src="mark.svg" width="29" height="28" alt="">Tavlei FX</a>
+    <nav aria-label="Library">
+      <a id="return" href="../">Find an effect</a>
+      <a href="https://github.com/tavlei/tavlei-fx">GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Place an effect on a model</h1>
+        <p>Pick a point on the surface. Try it on the moving mill or open your own GLB.</p>
+      </div>
+      <div class="local">
+        <input id="file" type="file" accept=".glb,model/gltf-binary" hidden disabled>
+        <button id="open" disabled>Open local GLB</button>
+        <small>Stays in your browser</small>
+      </div>
+    </div>
+    <div id="startup" role="status">Preparing the three.js scene…</div>
+    <noscript><p>Enable JavaScript and WebGL 2 for the live scene. See the <a href="https://github.com/tavlei/tavlei-fx/tree/main/examples/place">source</a> for details.</p></noscript>
+    <div id="studio" hidden>
+      <div id="frame">
+        <div id="view">
+          <canvas tabindex="0" aria-label="Model viewer. Click a surface to place the selected point. Drag to rotate and scroll to zoom. Space toggles playback. Home resets the camera."></canvas>
+          <div aria-hidden="true" class="marker" id="pin-a" hidden><b>A</b></div>
+          <div aria-hidden="true" class="marker" id="pin-b" hidden><b>B</b></div>
+          <div class="overlay">
+            <span id="kind">Windmill</span>
+            <button id="example" hidden>Use mill</button>
+            <button id="fit" title="Reset camera (Home)">Fit</button>
+            <button id="light" aria-pressed="false">Light</button>
+          </div>
+          <div id="drop" hidden>Drop one GLB</div>
+        </div>
+        <div class="transport">
+          <button type="button" id="play">Play</button>
+          <button type="button" id="again">Replay</button>
+          <label><input type="checkbox" id="turn">Rotate model</label>
+          <span>Drag to orbit · Scroll to zoom</span>
+        </div>
+      </div>
+      <aside aria-label="Effect placement">
+        <div class="pickers">
+          <label>Effect<select id="fx"></select></label>
+          <label>Element<select id="palette"></select></label>
+        </div>
+        <code id="slug"></code>
+        <div class="anchors" role="group" aria-label="Edit attachment">
+          <button id="source" aria-pressed="true"><b>A</b><span>Launch</span></button>
+          <button id="target" aria-pressed="false"><b>B</b>Target</button>
+        </div>
+        <div class="position" role="group" aria-label="Local offset">
+          <label>X<input type="number" step="any" id="x"></label>
+          <label>Y<input type="number" step="any" id="y"></label>
+          <label>Z<input type="number" step="any" id="z"></label>
+        </div>
+        <p class="path">Local to <code id="node"></code></p>
+        <div id="presets" role="group" aria-label="Quick placement">
+          <button data-at="base">Base</button>
+          <button data-at="center">Centre</button>
+          <button data-at="top">Top</button>
+          <button data-at="blade">Blade</button>
+          <button id="swap" title="Swap A and B">Swap</button>
+        </div>
+        <p id="tip"></p>
+        <div class="buttons">
+          <button class="main" id="zip">Download three.js ZIP</button>
+          <button id="task">Copy task for agent</button>
+        </div>
+        <p id="zipInfo"></p>
+        <p id="note" role="status"></p>
+        <textarea hidden id="manual" readonly aria-label="Copy the selected text"></textarea>
+      </aside>
+    </div>
+    <div id="usage">
+      <div>
+        <h2>Use the placement</h2>
+        <p>Open the ZIP for the effect module, attachment and setup. Load the same GLB in your three.js game. Pass <code>gltf.scene</code> as <code>model</code>. The coordinates are relative to the part you picked.</p>
+        <p>Keep the model's child order. Each point follows a rigid transform. A skin or morph can move vertices away from the point.</p>
+        <details>
+          <summary>Which models work?</summary>
+          <p>Use a self-contained GLB up to 32 MiB. Embed PNG or JPEG images up to 4096 pixels per side. Export uncompressed meshes. Local models start in their rest pose. The windmill uses the Idle clip from the <a href="../guides/model-break/">Landmarks preview</a>.</p>
+        </details>
+        <details>
+          <summary>What leaves this browser?</summary>
+          <p>The page fetches its public effects and the sample mill before enabling local files. Once loaded it blocks further network requests for model resources. Your file stays in this tab. Copies and downloads include the effect, child indices and coordinates. Your local model and its names are omitted. Downloads from the windmill scene include the public example model.</p>
+        </details>
+        <details id="task-panel" hidden>
+          <summary>Read the task</summary>
+          <pre id="instructions"></pre>
+        </details>
+      </div>
+      <div id="snippet" hidden>
+        <div class="caption"><h2>Attachment code</h2><button id="copy">Copy JS</button></div>
+        <pre tabindex="0"><code id="code"></code></pre>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>Tavlei FX · MIT · three.js r187</span>
+    <a href="https://github.com/tavlei/tavlei-fx/tree/main/examples/place">Source and checks</a>
+    <a href="../">Search effects</a>
+  </footer>
+</body>
+</html>
