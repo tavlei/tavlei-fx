@@ -876,13 +876,22 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [dissolve, flash, ring, smoke, sparks]
-    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble]
+    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble, waffle_roost, snow_cone, panda_steamer, popcorn_parade]
+    variant_specs:
+      waffle_roost: [toon, fire, basic]
+      snow_cone: [toon, ice, basic]
+      panda_steamer: [toon, wind, basic]
+      popcorn_parade: [toon, nature, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
       drop_pod: "pod streaks down, hits with a dust blast and opens with vented steam"
       dig_out: "ground bulges and cracks, dirt bursts up as the thing climbs out"
       # launch batch 3 (07.12.2026)
       hatch: "egg or pod cracks open with shell bits and a soft puff"
       assemble: "pieces fly in from around and snap together with a flash"
+      waffle_roost: "A rooster bakery opens its hinged iron. Steam curls off a grid of hot waffle squares as a pat of butter lands on top."
+      snow_cone: "A penguin ice shop spins a striped shaver over a little cup. A mound of pink and blue ice grows under the blade and a cherry bounces on top."
+      panda_steamer: "A bamboo kitchen unfolds under a panda roof. A woven lid lifts in a puff of steam and three pleated buns rise one after another."
+      popcorn_parade: "A striped popcorn booth raises its marquee. A copper kettle tips kernels into a paper carton while the star on the roof spins."
     synonyms:
       en: [spawn, appear, respawn, dissolve in, materialize]
       ja: [出現と消失]

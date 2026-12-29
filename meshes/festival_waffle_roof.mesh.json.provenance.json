@@ -1,0 +1,12 @@
+{
+  "asset": "festival_waffle_roof.mesh.json",
+  "kind": "Rooster sign above a red tile roof with a cyan weather vane",
+  "triangles": 1984,
+  "generator": {
+    "script": "tools/meshes/festival.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
