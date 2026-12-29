@@ -46,7 +46,7 @@ export function recordSeal(scores, round) {
   return next;
 }
 
-export function SealScore({ round, dailyBest, scores, change, select, guide, showHint, language }) {
+export function SealScore({ round, today, dailyBest, scores, change, select, guide, showHint, language }) {
   const t = labels[language];
   const picker = useRef(null);
   const over = cleared(round);
@@ -111,10 +111,11 @@ export function SealScore({ round, dailyBest, scores, change, select, guide, sho
           className="daily-pick"
           onClick={() => {
             picker.current.close();
-            if (day !== utcDay()) select(utcDay());
+            const current = utcDay();
+            if (day !== current) select(current);
           }}
         >
-          {t.today} · {utcDay()}
+          {t.today} · {today}
         </button>
         <p className="daily-rule">{t.newPuzzle}</p>
         <div className="levels">
