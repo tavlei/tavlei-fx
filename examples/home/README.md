@@ -17,7 +17,7 @@ node scripts/check-embed.mjs
 
 The check opens a local build under a URL prefix and verifies motion preferences, playback, keyboard controls, share links and recipe copying.
 
-Serve `out/arena-pages/` as the root with `out/embed/` at `/embed/` and `out/catalog/` at `/catalog/`. Copy `out/catalog/llms.txt` to the root for agent discovery. Keep the JSON index, schemas and individual responses under `catalog/`. Copy the built [projectile](../impact), [wings](../flight), [model break](../break), [footprints](../footfalls) and [tree fall](../timber) examples from `out/guides/` into `guides/`. Keep the separately published draft gallery and React demo in place. Use `PREVIEWS=/path/to/preview node scripts/check-home.mjs` to test the gallery thumbnails against a real build. The default test substitutes the local mark for those six external images. For layout screenshots set `VISUAL=1`.
+Serve `out/arena-pages/` as the root with `out/embed/` at `/embed/` and `out/catalog/` at `/catalog/`. Copy `out/catalog/llms.txt` to the root for agent discovery. Keep the JSON index, schemas and individual responses under `catalog/`. Copy the built [projectile](../impact), [wings](../flight), [model break](../break), [footprints](../footfalls), [tree fall](../timber) and [owl gate](../gate) examples from `out/guides/` into `guides/`. Keep the separately published draft gallery and React demo in place. Use `PREVIEWS=/path/to/preview node scripts/check-home.mjs` to test the gallery thumbnails against a real build. The default test substitutes the local mark for those six external images. For layout screenshots set `VISUAL=1`.
 
 The selector in the preview lists the available style and element pairs for that effect. Changing one updates the player, both code examples and the agent task. **Copy effect link** preserves the effect, style, element, engine and selected gameplay event. Search text, incoming campaign parameters and fragments stay out of the copied URL.
 
@@ -33,7 +33,7 @@ Choose a match, switch to three.js and select **Download .mjs**. Only that reque
 
 ## Portable catalog
 
-After the hosted build, run `npm run catalog:archive`, then `npm run test:catalog:archive`. Extract `out/Tavlei-FX-Catalog.zip` and open `index.html`. This edition uses the same search, effect definitions, player and code templates as the homepage. It includes a local picker grouped by role and both playable lessons on projectile timing and wing attachment. Use an external link only for online documentation, the full site or the repository.
+After the hosted build, run `npm run catalog:archive`, then `npm run test:catalog:archive`. Extract `out/Tavlei-FX-Catalog.zip` and open `index.html`. This edition uses the same search, effect definitions, player and code templates as the homepage. It includes a local picker grouped by role and three playable lessons on projectile timing, wing attachment and ground contact. Use an external link only for online documentation, the full site or the repository.
 
 For an HTML5 portal, keep `index.html` at the ZIP root and allow scripts. A 1000 × 760 frame with fullscreen support works well. All local loads are relative to the entry point. The catalog uses neither form submissions nor a remote CDN. In a frame that blocks clipboard access, copy from the highlighted text instead. The share button always gives a public effect link.
 

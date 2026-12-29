@@ -7,9 +7,11 @@ declare global {
   interface Window {
     __hits: number;
     __ready: boolean;
+    __done: number;
   }
 }
 window.__hits = 0;
+window.__done = 0;
 window.__ready = false;
 
 async function main(): Promise<void> {
@@ -35,6 +37,10 @@ async function main(): Promise<void> {
     : fx.play('projectile/orb:fire', { from: [-3, 1, 0], to: [3, 1, 0] });
   play.onHit(() => {
     window.__hits++;
+  });
+
+  play.onDone(() => {
+    window.__done++;
   });
 
   await texturesReady();

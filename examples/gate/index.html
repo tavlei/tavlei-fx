@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reverse linked GLB animations in three.js · Tavlei FX</title>
+  <meta name="description" content="Open the owl gate, reverse four three.js animations in mid-motion and test each event. Use the helper and four animated GLBs in your own puzzle.">
+  <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/guides/owl-gate/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Reverse four animations in three.js">
+  <meta property="og:description" content="Four GLBs, one three.js clock. Pull the lever and reverse the sequence while the gate is opening.">
+  <meta property="og:url" content="https://tavlei.github.io/tavlei-fx/guides/owl-gate/">
+  <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/guides/owl-gate/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A finch lever opens a lily, rotates a sun mirror and opens a purple owl gate above a lake.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="gate.css">
+  <script defer src="gate.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../../"><img width="30" height="28" src="mark.svg" alt="">Tavlei FX</a>
+    <nav aria-label="Library">
+      <a href="../../preview/?set=Switches">Models</a>
+      <a href="https://github.com/tavlei/tavlei-fx">GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>Reverse four animations</h1>
+    <p class="lead">Open the gate. While the mirror turns, close it again. All four animations follow one clock in three.js.</p>
+    <figure aria-label="The owl gate">
+      <div class="view">
+        <img id="cover" src="cover.jpg" alt="A striped lever, a pink lily and a sun mirror lead to an owl gate." width="1200" height="630">
+        <canvas hidden aria-label="A three-dimensional puzzle with four linked mechanisms. Use the buttons below to control the sequence."></canvas>
+      </div>
+      <figcaption id="fallback">The interactive scene needs JavaScript and WebGL 2. You can still download the example and read the code below.</figcaption>
+      <div id="panel" hidden>
+        <div class="row">
+          <button id="go" class="primary">Open gate</button>
+          <button id="hold" disabled>Pause</button>
+          <label class="speed"><input type="checkbox" id="slow">Half speed</label>
+          <span id="state" role="status">Closed</span>
+          <output id="value" for="time" aria-live="off">0.000 s</output>
+        </div>
+        <div id="scrub">
+          <input id="time" type="range" min="0" value="0" step="1" aria-label="Sequence time">
+        </div>
+        <div id="marks" role="group" aria-label="Jump to a cue"></div>
+      </div>
+    </figure>
+    <div class="tools">
+      <a class="download" href="Tavlei-FX-Owl-Gate.zip" download>Download example</a>
+      <span>Four GLBs, code and offline player</span>
+      <button type="button" id="share" hidden>Copy frame link</button>
+    </div>
+    <div class="feedback">
+      <span id="notice" role="status"></span>
+      <textarea readonly hidden id="manual" aria-label="Select and copy"></textarea>
+    </div>
+    <div class="details">
+      <article>
+        <h2>One clock for four clips</h2>
+        <p>Each GLB stores a <code>trigger</code> time on its <code>Activate</code> clip. The lever sends its signal at <strong>0.764 s</strong>. Start the lily there, even though the flag is still rising. The lily sends its signal another <strong>0.622 s</strong> later.</p>
+        <p>Subtract each start time from the clock to get the local time of that clip. Clamp it between zero and its <code>ready</code> marker. To close the gate, run the clock backwards. Each model retraces its own path.</p>
+        <h3>When can the player pass?</h3>
+        <p>Jump to <strong>Gate</strong> at 3.505 s. The lock has lifted, but the doors still block the player. At <strong>Ready</strong> the animation finishes and <code>gate.open</code> turns true. It turns false as soon as closing starts. Keep your game's collision checks and wait for the doorway to clear before closing.</p>
+        <h3>What if a frame runs late?</h3>
+        <p>Compare the previous and current times with each trigger. A frame from 0.7 to 1.5 seconds returns both the lever and the lily, in order. Seeking changes the pose without firing a sound or awarding a second key.</p>
+      </article>
+      <section aria-labelledby="use">
+        <h2 id="use">Use it in your game</h2>
+        <p>Put the <a href="link-switches.mjs" download>helper</a> and the <code>models</code> folder from the ZIP beside your scene. This example uses three.js r187. Call <code>gate.dispose()</code> when you remove the puzzle.</p>
+        <div class="copy">
+          <button data-copy="code">Copy code</button>
+          <button data-copy="prompt">Copy task for agent</button>
+        </div>
+        <pre tabindex="0" aria-label="three.js setup"><code id="code">{{setup}}</code></pre>
+        <details>
+          <summary>Read the agent task</summary>
+          <p id="prompt">Wire the four Tavlei FX Switches into a three.js scene. Use the local link-switches.mjs helper with the GLTFLoader results in this order. Load finch-lever, lily-plate, sun-mirror and owl-door from models/. Set gate.go(true) when the player pulls the lever and gate.go(false) when they release it. Call gate.update(dt) with the existing simulation delta in seconds and handle each returned cue once. Use gate.open for the puzzle state. Keep player clearance and collision checks in the physics system. Test a reversal while the door is moving and one long frame that crosses two cues. Call gate.dispose() on scene teardown and release the model resources.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>Switches is a preview set. Meshes and textures are CC0. Code and animation are MIT.</span>
+    <a href="https://github.com/tavlei/tavlei-fx/tree/main/examples/gate">Source files</a>
+    <a href="../model-break/">Break a moving model</a>
+  </footer>
+</body>
+</html>

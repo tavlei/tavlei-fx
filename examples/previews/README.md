@@ -18,6 +18,8 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 ## Switches
 
+[Use all four in one puzzle](https://tavlei.github.io/tavlei-fx/guides/owl-gate/). The [three.js helper](../gate) samples each `Activate` clip from one clock. [Stop at the gate cue](https://tavlei.github.io/tavlei-fx/guides/owl-gate/?at=3.505) and compare it with the fully open pose.
+
 [Open the owl door](https://tavlei.github.io/tavlei-fx/preview/?set=Switches&fx=spawn%2Fowl_door%2Ftoon) or [download all four mechanisms](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Switches.zip). The `Models/` folder has one GLB per puzzle piece. Place its origin on the floor. Play `Activate` once, hold the final pose and play `Reset` to reverse it. Both clips last 2.9 seconds. The full FXIR playback in `Open.html` adds sparks and clears at three seconds.
 
 | Mechanism | Touch | Trigger | Ready |
