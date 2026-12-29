@@ -11,6 +11,7 @@ license: MIT
 Inspect the game root, renderer, frame loop, world units and gameplay event. Reuse the existing scene and lifecycle. Keep the game's collision, damage, movement and timing rules intact. Check for an existing Tavlei FX installation before adding one.
 
 - For a Unity 6 URP game follow [Unity](references/unity.md). Verify the active pipeline and `com.tavlei.fx`. Preview renders run on the web. Verify visual quality independently in the game.
+- If the project already has a downloaded effect module, [load that one file](references/threejs.md#use-one-downloaded-module). Await its local factory before playing.
 - For three.js or React Three Fiber follow [three.js](references/threejs.md). Use the current renderer. Check the package's Three version range, texture delivery and registry.
 - Keep tools and runtime on the same revision. For a game without the library, each guide links to the packaged preview. A source checkout is optional for a single effect.
 

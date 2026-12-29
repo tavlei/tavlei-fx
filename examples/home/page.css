@@ -91,7 +91,10 @@ figcaption strong { font-size: 19px; letter-spacing: -.02em; font-weight: 580 }
 .use > pre { padding: 14px 0 8px; color: #172f6d }
 #engine-note, #copy-state, small, summary { color: var(--slate); font-size: 14px }
 .actions { gap: 8px 21px; flex-wrap: wrap; margin-top: 19px; font-weight: 540; font-size: 15px }
-.actions a, .primary { min-height: 46px }
+.actions a, .primary, #get-module { min-height: 46px }
+#get-module, #copy-module-task { color: var(--link); text-decoration: underline; text-underline-offset: .23em }
+#copy-module-task { display: block; min-height: 44px }
+#copy-state textarea { display: block; margin: 4px 0 }
 .primary { background: var(--link) }
 [role=status]:not(:empty) { margin: 8px 0; display: block }
 textarea { background: white; width: 100%; padding: 6px; border: 1px solid var(--rule) }

@@ -94,7 +94,7 @@ try {
         const links = Array.from(
           document.querySelectorAll('.hero .actions > *, #find button, .engine-bar button'),
         );
-        return links.length === 6 && links.every((a) => a.getBoundingClientRect().height >= 44);
+        return links.length === 7 && links.every((a) => a.getBoundingClientRect().height >= 44);
       }),
     );
     if (process.env.VISUAL) await page.screenshot({ path: 'out/home-' + width + '.png', fullPage: true });
@@ -143,10 +143,23 @@ try {
       !new URL(await landing.locator('#viewport iframe').evaluate((f) => f.src)).searchParams.has('event'),
     );
   }
+  const [download] = await Promise.all([landing.waitForEvent('download'), landing.click('#get-module')]);
+  assert.equal(download.suggestedFilename(), 'tavlei-nova-ring-toon-ice.mjs');
+  const source = readFileSync(await download.path(), 'utf8');
+  assert.match(source.slice(0, 1400), /at: landingPoint/);
+  assert.doesNotMatch(source, /private_words|__TAVLEI_EFFECT__/);
+  await landing.click('#copy-module-task');
+  const localTask = await landing.evaluate(() => window.copied);
+  assert.ok(localTask.includes(download.suggestedFilename()));
+  assert.match(localTask, /await createFx/);
+  assert.match(localTask, /landingPoint/);
+  assert.match(localTask, /fx\.dispose\(\)/);
   const iframe = await landing.locator('#viewport iframe').elementHandle();
   await landing.selectOption('#trigger', 'hit');
+  assert.equal(await landing.locator('#copy-module-task').count(), 0);
   assert.ok(await iframe.evaluate((el) => el.isConnected));
   await landing.click('[data-engine=unity]');
+  assert.ok(await landing.locator('#get-module').isHidden());
   assert.match(await landing.textContent('#call'), /Fx.Play\("nova\/ring", hitPoint,/);
   await landing.click('#take-task');
   const taskForHit = await landing.evaluate(() => window.copied);

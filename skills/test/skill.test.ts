@@ -12,7 +12,7 @@ const skillDir = join(root, 'skills', 'tavlei-fx');
 const cliBin = join(root, 'tools', 'cli', 'bin', 'tavlei-fx.mjs');
 
 /** Not effect ids, though they look like `word/word` (import paths). */
-const NOT_IDS = new Set(['three/webgpu']);
+const NOT_IDS = new Set(['three/webgpu', 'three/tsl']);
 
 function mdFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
@@ -106,6 +106,11 @@ describe('skill tavlei-fx', () => {
   });
 
   it('the checks catch bad input (negative control)', () => {
+    // Renderer imports are actual Three package entries that resemble effect IDs.
+    for (const path of NOT_IDS) {
+      expect(statSync(fileURLToPath(import.meta.resolve(path))).isFile()).toBe(true);
+      expect(quotedIds('`' + path + '`')).toEqual([]);
+    }
     const bad = 'Run `npx tavlei-fx search "x"`, then Fx.Play("projectil/orb:fyre", element: "fyre").';
     expect(quotedCommands(bad).filter((c) => !cliCommands().has(c))).toEqual(['search']);
     const r = quotedIds(bad);

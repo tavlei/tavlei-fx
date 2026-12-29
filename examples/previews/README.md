@@ -4,6 +4,10 @@
 
 **Studio** shows the effect in isolation. Switch to **Harbor** to see it against a sky, a town and a stone pier. **Mage** adds a character at the centre. **Duel** puts the caster and target at opposite ends of the shot. Try [an aurora above the mage](https://tavlei.github.io/tavlei-fx/preview/?fx=weather%2Faurora%2Frealistic&stage=mage). The environment stays in the gallery and the copied iframe. Single-effect downloads contain only the chosen effect and its assets.
 
+## Bring one study into a game
+
+Select a palette in the hosted gallery and choose **Download .mjs**. The file includes the effect definition, required meshes and textures, credits and a small runtime. [Use it with three.js](../../skills/tavlei-fx/references/threejs.md#use-one-downloaded-module). The **Copy module task** button names the exact file and describes how to connect it to an existing scene. Study IDs can change during review.
+
 ## Share a set
 
 Open a set such as [Wonders](https://tavlei.github.io/tavlei-fx/preview/?set=Wonders), [Guardians](https://tavlei.github.io/tavlei-fx/preview/?set=Guardians) or [Crossfire](https://tavlei.github.io/tavlei-fx/preview/?set=Crossfire). Use the arrows to stay within the set. **Copy link** includes the active set, study, element and scene. The text you type in the search box stays local. You can search for translated names where available, including `пагода` and `медный дракончик`. Select **All sets** to search the whole gallery.

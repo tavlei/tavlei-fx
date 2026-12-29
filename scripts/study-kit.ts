@@ -1,3 +1,4 @@
+import { readFileSync, writeFileSync } from 'node:fs';
 import { buildSync } from 'esbuild';
 import { join, resolve } from 'node:path';
 
@@ -19,6 +20,30 @@ export function writeProjectKit(root: string, copy: (source: string, dest: strin
     legalComments: 'inline',
     alias: { '@tavlei-fx/spec': resolve('runtimes/web/src/spec-shim.ts') },
   } as const;
+  // This build supplies one ES module per selection. The game owns Three.
+  // Preserve the redistribution notices inside the file even after it is moved.
+  const licenses = [
+    'LICENSE',
+    ...['three', 'three.quarks', 'quarks.core', 'zod'].map((name) => 'node_modules/' + name + '/LICENSE'),
+  ];
+  const notices = licenses.map((path) =>
+    [path, readFileSync(path, 'utf8')]
+      .join('\n')
+      .split(/\r\n?|\n|\u2028|\u2029/)
+      .map((line) => '// ' + line)
+      .join('\n'),
+  );
+  const module = buildSync({
+    ...common,
+    entryPoints: [kit + 'module.js'],
+    format: 'esm',
+    external: ['three'],
+    write: false,
+    banner: { js: '// Tavlei FX single effect module v1' },
+    footer: { js: notices.join('\n') },
+  }).outputFiles[0]!.text;
+  if (module.split('__TAVLEI_EFFECT__').length !== 2) throw Error('Expected one effect payload');
+  writeFileSync(join(root, 'kit/effect.mjs.txt'), module);
   buildSync({
     ...common,
     entryPoints: [kit + 'runtime.js'],

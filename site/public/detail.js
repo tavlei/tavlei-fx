@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { playFx } from '../../runtimes/web/src/effect';
 import { texturesReady } from '../../runtimes/web/src/textures';
 import { preloadMeshes } from '../../runtimes/web/src/modules/mesh';
+import { moduleButton } from '../../examples/previews/module.mjs';
 import { prepareDownload, saveDownload } from '../../examples/previews/download';
 import { byId as el, address } from './navigation';
 import { bindHarbor } from '../../examples/previews/harbor.js';
@@ -14,6 +15,7 @@ import { gameEvent, gameEvents } from '../../scripts/game-events.mjs';
 import { exampleText, agentTask } from '../../scripts/effect-call.mjs';
 
 const { rows, t } = JSON.parse(el('study').textContent);
+const offerModule = moduleButton({ after: el('zip'), status: el('help'), lang: document.body.dataset.lang });
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const canvas = el('scene'),
   scene = new THREE.Scene();
@@ -138,6 +140,7 @@ trigger.onchange = () => {
 engine.value = initial.get('engine') === 'unity' ? 'unity' : 'three';
 function showCode() {
   const unity = engine.value === 'unity';
+  offerModule(unity ? null : { slug: row.slug, element, event: trigger.value });
   trigger.toggleAttribute('data-active', Boolean(trigger.value));
   el('snippet').textContent = exampleText(row, element, engine.value, trigger.value);
   el('task').textContent = agentTask(row, element, engine.value, trigger.value);

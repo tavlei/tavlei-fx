@@ -27,6 +27,10 @@ Search for **ice nova on landing**. The event selector beside the engine should 
 
 The home page recognizes explicit event phrases in English, Russian, Chinese and Japanese. Try **ледяное кольцо при приземлении**, **落地时出现冰环** or **着地時に氷の輪**. Choose an event manually if a phrase is ambiguous. The task uses a fixed set of triggers and variable names, so words typed into the search box never become code or instructions.
 
+## Download one three.js effect
+
+Choose a match, switch to three.js and select **Download .mjs**. Only that request fetches the module template and the files needed to package the effect. Open the downloaded file for a working import and the selected event call, or use **Copy module task** to hand the setup to your coding agent. [Requirements and example](../../README.md#try-one-effect)
+
 ## Portable catalog
 
 After the hosted build, run `npm run catalog:archive`, then `npm run test:catalog:archive`. Extract `out/Tavlei-FX-Catalog.zip` and open `index.html`. This edition uses the same search, effect definitions, player and code templates as the homepage. It includes a local picker grouped by role and both playable lessons on projectile timing and wing attachment. Use an external link only for online documentation, the full site or the repository.
