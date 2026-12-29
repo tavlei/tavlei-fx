@@ -4,6 +4,8 @@
 
 [Time a projectile impact](https://tavlei.github.io/tavlei-fx/guides/projectile-impact/) or [attach wings to a moving player](https://tavlei.github.io/tavlei-fx/guides/moving-wings/). Each lesson includes a WebGL example, JavaScript and C# code and a task for a coding agent.
 
+[Keep a landing ring visible](https://tavlei.github.io/tavlei-fx/guides/ground-contact/) in three.js. Compare depth settings on the same frame. [Source and usage](ground).
+
 ## Take one into a game
 
 - **3D** — Open the [catalog](https://tavlei.github.io/tavlei-fx/catalog/) and choose **Download ZIP**. Each effect comes with an offline player and a Vite project you can edit. This checkout contains 461 effect IDs across 639 FXIR files.

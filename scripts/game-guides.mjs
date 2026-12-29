@@ -1,4 +1,4 @@
-// Both guides use the same HTML and FXIR on Pages and inside the portable catalog.
+// Interactive guides use the same HTML and FXIR on Pages and inside the portable catalog.
 // Local copies use ordinary scripts, since file URLs cannot import modules reliably.
 import { build } from 'esbuild';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -6,6 +6,7 @@ import { dirname, resolve } from 'node:path';
 import { assetsFor } from './fx-assets.mjs';
 import { shots, arrival, snippet as impact } from '../examples/impact/story.mjs';
 import { looks, snippet as wings } from '../examples/flight/flight.mjs';
+import { depthCode, palettes } from '../examples/ground/ground.mjs';
 
 const source = (path) => readFileSync(path, 'utf8');
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -32,6 +33,20 @@ function guide(name) {
       script: 'guide.js',
       code: impact(shots[0], 'three'),
       key: '{{three}}',
+    };
+  }
+  if (name === 'ground') {
+    for (const color of palettes) {
+      const fx = include('nova/ring:' + color, 'toon');
+      if (fx.emitters.some((part) => part.render.mode !== 'horizontal'))
+        throw Error('The depth comparison needs a horizontal ring');
+    }
+    return {
+      defs,
+      slug: 'ground-contact',
+      script: 'guide.js',
+      code: depthCode,
+      key: '{{depth}}',
     };
   }
   if (name !== 'flight') throw Error('Unknown guide');
@@ -61,7 +76,7 @@ function offline(html, script, resources) {
     .replace('href="../../"', 'href="../../index.html"')
     .replace('href="../../catalog/"', 'href="../../index.html#main"')
     .replaceAll('href="../../?', 'href="../../index.html?')
-    .replace(/href="\.\.\/(moving-wings|projectile-impact)\/"/g, 'href="../$1/index.html"')
+    .replace(/href="\.\.\/(moving-wings|projectile-impact|ground-contact)\/"/g, 'href="../$1/index.html"')
     .replace(/<a ([^>]*?)href="https:\/\//g, '<a $1target="_blank" rel="noopener noreferrer" href="https://')
     .replace('<script type="module" src="' + script + '"></script>', () => tags.join('\n  '));
 }
