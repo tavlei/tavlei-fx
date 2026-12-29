@@ -1,0 +1,131 @@
+v: 1
+batch: b132-toon-caravan
+branch: fx/b132-toon-caravan
+created: 2026-12-29T02:33:35.422Z
+jobs:
+  - cells:
+      - spawn/ridge_tent:fire:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_01.png: coverage 24.13% on light vs 24.19% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/ridge_tent
+      style: toon
+    renderedHash: 7bbaf8d7b8f44fe9ff66c4b4b18004f5d6d226dba0f43e2d279b0166de53af24
+    rounds: 0
+    state: critic
+  - cells:
+      - spawn/moon_stage:arcane:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 33.12% on light vs 34.11% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/moon_stage
+      style: toon
+    renderedHash: e907837df1c2a1d76310f70a62b62bf785c41246cbb8320672ba950fd1b88081
+    rounds: 0
+    state: critic
+  - cells:
+      - spawn/cuckoo_tower:holy:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 26.67% on light vs 26.91% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/cuckoo_tower
+      style: toon
+    renderedHash: dbb99f93d0d1f3a5239e2d8be6ada98146bd4cb866f3bbb067f2f830b748eeb9
+    rounds: 0
+    state: critic
+  - cells:
+      - spawn/orchard_cart:nature:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 28.24% on light vs 27.22% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/orchard_cart
+      style: toon
+    renderedHash: f2c37376dd30c963c29e92b3592241b0f11d53c8702916fe7daf2d08924c0b2b
+    rounds: 0
+    state: critic
+localFilter: off
+style: toon

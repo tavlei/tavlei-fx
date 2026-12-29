@@ -1,0 +1,12 @@
+{
+  "asset": "caravan_tent_ridge.mesh.json",
+  "kind": "Varnished ridge pole and brass caps with a hanging eye",
+  "triangles": 140,
+  "generator": {
+    "script": "tools/meshes/caravan.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
