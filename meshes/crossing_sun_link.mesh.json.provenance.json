@@ -1,0 +1,12 @@
+{
+  "asset": "crossing_sun_link.mesh.json",
+  "kind": "Brass locking tongue and a pair of alignment rails",
+  "triangles": 80,
+  "generator": {
+    "script": "tools/meshes/crossings.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

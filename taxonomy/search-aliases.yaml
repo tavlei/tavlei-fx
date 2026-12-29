@@ -7,6 +7,62 @@
 # Add an entry when a fixture phrase in spec/test/search.test.ts misses; keep it short.
 aliases:
   - terms:
+      en: ["lower drawbridge","canal drawbridge","maple drawbridge"]
+      ru: ["опустить разводной мост","мост через канал","разводной мост"]
+      zh: ["放下吊桥","运河吊桥"]
+      ja: ["跳ね橋を下ろす","運河の跳ね橋"]
+    context:
+      en: [["lower","canal","maple"],["drawbridge"]]
+      ru: [["мост*"],["разводн*","канал*"]]
+      zh: [["吊桥"],["放下","运河"]]
+      ja: [["跳ね橋"],["下ろす","運河"]]
+    role: spawn
+    variant: spawn/maple_drawbridge
+    element: fire
+    unverified: true
+  - terms:
+      en: ["railway turntable","rotate swing bridge","turntable bridge"]
+      ru: ["железнодорожный поворотный круг","повернуть мост","поворотный мост"]
+      zh: ["旋转铁路桥","铁路转盘"]
+      ja: ["鉄道の転車台","旋回橋を回す"]
+    context:
+      en: [["railway","rotate","bridge"],["turntable","swing"]]
+      ru: [["поворотн*","повернут*"],["мост*","круг*"]]
+      zh: [["铁路"],["旋转","转盘"]]
+      ja: [["転車台","旋回橋"],["鉄道","回す"]]
+    role: spawn
+    variant: spawn/sun_turntable
+    element: holy
+    unverified: true
+  - terms:
+      en: ["cable car","alpine gondola","mountain cableway"]
+      ru: ["кабинка канатной дороги","канатная дорога","горный фуникулёр"]
+      zh: ["高山缆车","空中索道"]
+      ja: ["山のロープウェイ","ゴンドラリフト"]
+    context:
+      en: [["alpine","mountain","cable"],["gondola","cableway","car"]]
+      ru: [["канатн*","горн*"],["дорог*","фуникул*"]]
+      zh: [["缆车","索道"],["高山","空中"]]
+      ja: [["ロープウェイ","リフト"],["山","ゴンドラ"]]
+    role: spawn
+    variant: spawn/pine_tram
+    element: wind
+    unverified: true
+  - terms:
+      en: ["mine elevator","raise freight lift","quarry lift"]
+      ru: ["шахтный лифт","подъёмник в шахте","грузовой лифт"]
+      zh: ["矿井升降机","货运电梯"]
+      ja: ["鉱山エレベーター","貨物リフト"]
+    context:
+      en: [["mine","freight","quarry"],["lift","elevator"]]
+      ru: [["лифт*","подъёмник*"],["шахт*","грузов*"]]
+      zh: [["矿井","货运"],["升降机","电梯"]]
+      ja: [["鉱山","貨物"],["エレベーター","リフト"]]
+    role: spawn
+    variant: spawn/quarry_lift
+    element: earth
+    unverified: true
+  - terms:
       en: [fireball, fire ball]
       ru: [огненный шар, огненный шарик, фаербол, файербол]
       zh: [火球, 火球术]

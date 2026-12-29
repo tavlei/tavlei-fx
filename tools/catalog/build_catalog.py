@@ -589,7 +589,7 @@ def make_brief(tax: dict, role: str, variant: str, element: str, style: str, int
         s = tax["statuses"][variant]
         l1 = f"Status {variant} ({s['kind']}), {element}: {s['overlay']}; start or end flare: {s['proc']}."
     else:
-        look = r.get("variant_briefs", {}).get(variant) or r["description"].rstrip(".")
+        look = (r.get("variant_briefs", {}).get(variant) or r["description"]).rstrip(".")
         l1 = f"{r['name']}, variant {variant}, {element}: {_cap(look)}. Element look: {e['flavor']}."
     reads = READS[role]
     lead = "In play, " if re.match(r"an? ", reads) else "In play it "  # noun phrase vs verb phrase
@@ -635,6 +635,13 @@ def generated_specs(tax: dict) -> list[tuple[str, str, str, str, str]]:
                         specs.append((role, sid, s["element"], style, ROLE_INTENSITY["status"]))
             continue
         for v in variants_of(tax, role):
+            # Some variants are composed for a single style, element and intensity.
+            # Keep these opt-ins next to their art briefs in role.yaml.
+            spec = tax["roles"][role].get("variant_specs", {}).get(v)
+            if spec is not None:
+                style, element, intensity = spec
+                specs.append((role, v, element, style, intensity))
+                continue
             if (role, v) in SPELL_STUDIES:
                 specs.append((role, v, SPELL_STUDIES[role, v], "toon", "damage"))
                 continue
@@ -670,6 +677,10 @@ def build(tax: dict) -> list[dict]:
         rv, st = (p["role"], p["variant"]), p["role"] == "status"
         new = 2 if rv in BATCH3 or (st and p["variant"] in BATCH3_STATUSES) else int(
             rv in TWO_STYLE or (st and p["variant"] in BATCH2_STATUSES))
+        # A scene-specific study must not displace a standard effect
+        # for a bare role query when their demand scores are tied.
+        if p["variant"] in tax["roles"][p["role"]].get("variant_specs", {}):
+            new = 3
         return (1, -c["demand"], new, order.index(p["role"]), p["element"], p["style"], p["variant"], p["intensity"])
 
     cells = sorted(by_key.values(), key=sort_key)

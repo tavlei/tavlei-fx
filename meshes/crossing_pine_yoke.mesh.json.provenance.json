@@ -1,0 +1,12 @@
+{
+  "asset": "crossing_pine_yoke.mesh.json",
+  "kind": "Hanging clevis between the pulley and the swinging cabin",
+  "triangles": 152,
+  "generator": {
+    "script": "tools/meshes/crossings.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

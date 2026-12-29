@@ -1,0 +1,12 @@
+{
+  "asset": "crossing_mine_car.mesh.json",
+  "kind": "Freight platform with arrow markings, crossed braces and safety rails",
+  "triangles": 1360,
+  "generator": {
+    "script": "tools/meshes/crossings.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
