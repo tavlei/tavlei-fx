@@ -1,0 +1,12 @@
+{
+  "asset": "upgrade_clock_market.mesh.json",
+  "kind": "Brick market hall with two side aisles and a tiled hip roof",
+  "triangles": 2804,
+  "generator": {
+    "script": "tools/meshes/upgrades.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
