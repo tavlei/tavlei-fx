@@ -1,0 +1,12 @@
+{
+  "asset": "switches_lily_pad.mesh.json",
+  "kind": "Descending floor plate with eight radial gold marks",
+  "triangles": 536,
+  "generator": {
+    "script": "tools/meshes/switches.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
