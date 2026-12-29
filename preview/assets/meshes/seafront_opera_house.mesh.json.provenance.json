@@ -1,0 +1,12 @@
+{
+  "asset": "seafront_opera_house.mesh.json",
+  "kind": "Open velvet recess, a curved apron and a flight of white marble steps",
+  "triangles": 2848,
+  "generator": {
+    "script": "tools/meshes/seafront.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
