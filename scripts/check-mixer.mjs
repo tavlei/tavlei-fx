@@ -308,7 +308,7 @@ try {
   console.log('Offline four-layer ZIP passed', Object.keys(bytes).length, 'files');
   if (validReview && !live) {
     const index = JSON.parse(readFileSync(join(dist, 'preview/index.json'), 'utf8'));
-    for (const item of index.filter(row => ['Wildflight', 'Footfalls', 'Woodcut', 'Reveals', 'Caravan', 'Switches', 'Seafront', 'Sentries'].includes(row.collection))) {
+    for (const item of index.filter(row => ['Wildflight', 'Footfalls', 'Woodcut', 'Reveals', 'Caravan', 'Switches', 'Seafront', 'Sentries', 'Patrol'].includes(row.collection))) {
       await p.goto(root + 'preview/?fx=' + encodeURIComponent(item.slug));
       await p.locator('#play').waitFor();
       await p.locator('#mixer').click();
@@ -323,6 +323,7 @@ try {
       const paths = [...assetsFor(fx)];
       const counts = {
         Wildflight: 5, Footfalls: 2, Woodcut: item.variant === 'apple_fall' ? 4 : 3,
+        Patrol: { clack_crab: 3, puffer_blimp: 5, spring_ram: 4, copper_snail: 4 }[item.variant],
         Sentries: { koi_spout: 3, acorn_sling: 4, prism_spire: 3, storm_belfry: 4 }[item.variant],
         Seafront: {
           raise_shell_opera: 5, shell_opera_fall: 6, raise_crab_cannery: 8, crab_cannery_burst: 9,

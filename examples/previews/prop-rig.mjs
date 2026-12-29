@@ -10,6 +10,7 @@ export function propRig(item, fx, family, markers) {
   check(item && item.slug === fx.id + '/' + fx.style, 'the matching prop');
   const parts = fx.emitters.filter((e) => e.id.startsWith('part_'));
   check(parts.length === item.parts.length, 'a complete set of parts');
+  const animatedScale = family === 'sentries' || family === 'patrol';
   const prefix = family + '_' + item.key;
   const texture = 'textures/procedural/' + prefix + '.png';
   const knots = new Set([0, 1]);
@@ -22,8 +23,7 @@ export function propRig(item, fx, family, markers) {
       'a matching material and mesh for ' + name,
     );
     check(
-      e.phase === parts[0].phase &&
-        (family === 'sentries' || e.sizeOverLifetime.every(([, size]) => size === 1)),
+      e.phase === parts[0].phase && (animatedScale || e.sizeOverLifetime.every(([, size]) => size === 1)),
       'rigid parts',
     );
     for (const curve of [...e.rotation3dOverPhase, ...e.offsetOverPhase])
@@ -43,13 +43,12 @@ export function propRig(item, fx, family, markers) {
     models,
     textures: [texture],
     files: [...new Set(models.map((p) => p.mesh)), texture],
-    knots:
-      family === 'sentries'
-        ? scaledKnots(parts, models[0].seconds)
-        : sampleTurns(
-            [...knots].sort((a, b) => a - b),
-            parts,
-          ),
+    knots: animatedScale
+      ? scaledKnots(parts, models[0].seconds)
+      : sampleTurns(
+          [...knots].sort((a, b) => a - b),
+          parts,
+        ),
     events,
   };
 }

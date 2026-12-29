@@ -3,6 +3,7 @@
 import { Quaternion, Vector3 } from 'three';
 import { animatedPart, animatedModel, stablePose } from './animated.mjs';
 import { seafront, coastClips } from './seafront.mjs';
+import { patrolFor } from './patrol.mjs';
 import { sentryFor } from './sentries.mjs';
 import { switchFor } from './switches.mjs';
 import { caravanFor } from './caravan.mjs';
@@ -27,7 +28,7 @@ export const landmarks = [...originals, ...seafront];
 export function pairFor(row) {
   return landmarks.find((p) => p.build === row.slug || p.break === row.slug);
 }
-export const hasModel = (row) => Boolean(hasDiorama(row) || pairFor(row) || wildlifeFor(row) || treeFor(row) || revealFor(row) || caravanFor(row) || switchFor(row) || sentryFor(row));
+export const hasModel = (row) => Boolean(hasDiorama(row) || pairFor(row) || wildlifeFor(row) || treeFor(row) || revealFor(row) || caravanFor(row) || switchFor(row) || sentryFor(row) || patrolFor(row));
 const check = (ok, message) => {
   if (!ok) throw Error('Landmark ' + message);
 };

@@ -4,6 +4,7 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
+import { patrolFor } from './patrol.mjs';
 import { sentryFor } from './sentries.mjs';
 import { switchFor } from './switches.mjs';
 import { caravanFor } from './caravan.mjs';
@@ -145,10 +146,14 @@ function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
   framedPair = active && pairFor(active);
-  const mechanism = active && (switchFor(active) || sentryFor(active));
+  const mechanism = active && (switchFor(active) || sentryFor(active) || patrolFor(active));
   if (mechanism && !el('setting').value) {
     const { to } = placementFor(fx, rig);
     const [height, x, y, z] = {
+      crab: [0.969, 0.133, 1.35, 4.931],
+      puff: [1.351, 0.173, 1.428, 5.08],
+      ram: [0.974, -0.216, 1.664, 4.861],
+      snail: [1.189, -0.164, 1.422, 4.921],
       koi: [1.18, -0.24, 1.843, 4.859],
       oak: [1.301, -0.194, 1.894, 4.77],
       prism: [1.247, 0.124, 1.414, 4.819],
@@ -269,7 +274,9 @@ function select(row, element, paired = false) {
   active = row;
   pairButtons(row);
   el('model').hidden = !hasModel(row);
-  el('model').title = sentryFor(row)
+  el('model').title = patrolFor(row)
+    ? 'Loop Patrol and play Hit on contact. The moving bullseye node marks the target.'
+    : sentryFor(row)
     ? 'Build a tower, then play Fire for each shot. The muzzle node follows the moving part.'
     : switchFor(row)
     ? 'Play Activate once or use Reset to return to the idle pose. Each clip has three timed events.'
@@ -544,6 +551,10 @@ el('model').onclick = async () => {
     const payload = await prepareDiorama(active, signal);
     if (signal.aborted) return;
     saveDownload(payload);
+    if (patrolFor(active)) {
+      status.textContent = 'Aim at bullseye. Play Hit once, then loop Patrol. Download ZIP includes impact particles.';
+      return;
+    }
     if (sentryFor(active)) {
       status.textContent = 'Play Fire and launch from muzzle at the release event. Download ZIP includes the particles.';
       return;
@@ -750,7 +761,7 @@ async function start() {
       controls.minDistance = 2;
       controls.maxDistance = 15;
       pose = bindHarbor(scene, controls, el, () => {
-        if (active?.collection === 'Footfalls' || (active && (pairFor(active) || treeFor(active) || revealFor(active) || caravanFor(active) || switchFor(active) || sentryFor(active)))) resetCamera();
+        if (active?.collection === 'Footfalls' || (active && (pairFor(active) || treeFor(active) || revealFor(active) || caravanFor(active) || switchFor(active) || sentryFor(active) || patrolFor(active)))) resetCamera();
         draw = true;
         if (active) editLink();
         if (active && !local) history.replaceState(null, '', shareUrl());
