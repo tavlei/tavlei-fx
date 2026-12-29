@@ -81,8 +81,10 @@ async function play(url: string, mode: 'dev' | 'preview' | 'missing' = 'preview'
   try {
     await page.goto(url);
     await page.waitForFunction(() => window.__ready, undefined, { timeout: 60_000 });
-    await page.waitForTimeout(2000);
-    expect(await page.evaluate(() => window.__hits)).toBe(1);
+    // The demo caps simulation steps at 100 ms. A slow renderer can still
+    // be mid-flight after two wall-clock seconds. Count hits at completion.
+    await page.waitForFunction(() => window.__done > 0, undefined, { timeout: 30_000 });
+    expect(await page.evaluate(() => [window.__hits, window.__done])).toEqual([1, 1]);
     if (mode === 'missing') {
       expect(images.find(r => r.url().endsWith('/frost_flake.png'))?.status()).toBe(404);
       expect(errors.some(e => e.includes('frost_flake.png') && e.includes('failed to load'))).toBe(true);
@@ -113,6 +115,7 @@ declare global {
   interface Window {
     __hits: number;
     __ready: boolean;
+    __done: number;
   }
 }
 
