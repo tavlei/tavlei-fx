@@ -49,6 +49,7 @@ function recipe() {
       : 'Use your existing scene. Call fx.update(dt) once per frame, in seconds.';
   const args = new URLSearchParams({ style: row.style, element });
   if (engine === 'unity') args.set('engine', 'unity');
+  if (event) args.set('event', event);
   by('detail').href = publicRoot + 'catalog/en/effects/' + row.id + '/?' + args;
   for (const b of engineButtons) {
     b.disabled = false;

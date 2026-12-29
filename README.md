@@ -46,6 +46,8 @@ curl -fsSL https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/orb/
 
 Choose a style in `variants`, then an element in its `examples`. The same entry contains `three.source`, `unity.source` and a link to preview the effect. Loops and statuses include cleanup calls. [Response format and examples](site/README.md#read-one-effect-as-json)
 
+For the point in the game when the effect should play, request [`events.json`](https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/missile/events.json) next to the effect record. [See a homing launch example](site/README.md#get-code-for-a-game-event).
+
 ## CLI and MCP
 
 With Node.js 22.23 or later and npm, try a single call without a checkout.

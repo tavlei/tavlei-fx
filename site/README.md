@@ -24,6 +24,26 @@ console.log(fire.preview, fire.unity.source)
 
 Both responses use version 1 and carry a `$schema` link. See the [index schema](https://tavlei.github.io/tavlei-fx/catalog/index.schema.json) and [effect schema](https://tavlei.github.io/tavlei-fx/catalog/effect.schema.json). `sourceRevision` identifies the effect definitions and assets on GitHub. If the index and detail revisions differ during a deployment, refresh the index before combining them.
 
+## Get code for a game event
+
+Pick a style, element and event on a card. A copied link keeps those selections and the engine. Changing the page language keeps the same call. If a second style uses different anchors, the card clears an incompatible event.
+
+For HTTP access, load `events.json` from the same folder as `index.json`. The [gameplay schema](https://tavlei.github.io/tavlei-fx/catalog/gameplay.schema.json) describes the response. Each entry in `examples` names one style and element. An empty `events` array means only the standard preview is available. Compare `sourceRevision` with the effect record before using the data.
+
+```js
+const url = 'https://tavlei.github.io/tavlei-fx/catalog/en/effects/projectile/missile/events.json'
+const response = await fetch(url)
+if (!response.ok) throw Error('Gameplay examples unavailable')
+const { version, examples } = await response.json()
+if (version !== 1) throw Error('Unsupported gameplay version')
+const variant = examples.find(v => v.style === 'toon' && v.element === 'fire')
+const launch = variant?.events.find(e => e.event === 'launch')
+if (!launch) throw Error('Choose a supported event')
+console.log(launch.task, launch.three, launch.unity, launch.link)
+```
+
+The launch example passes the wand and moving target themselves. The game decides when an attack connects. For loops, move the teardown call to the exit path. Read all returned code as text and adapt it to the installed version.
+
 ## Build locally
 
 Use Node 22.14 or newer and run these commands from the repository root with the effect definitions, textures and meshes committed. The build pins the source links to a Git revision.

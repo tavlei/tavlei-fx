@@ -93,6 +93,22 @@ export function agentTask(row, element, engine, trigger) {
   return lines.join('\n');
 }
 
+// Both the CLI and the static gameplay endpoint return these exact calls.
+// Pass a resolved gameEvent so free text never reaches a shared URL.
+export function gameplayFor(row, element, event) {
+  const link = new URL('https://tavlei.github.io/tavlei-fx/');
+  link.searchParams.set('fx', row.id + ':' + element);
+  link.searchParams.set('style', row.style);
+  link.searchParams.set('event', event.key);
+  return {
+    event: event.key,
+    task: event.task,
+    three: exampleText(row, element, 'three', event.key),
+    unity: exampleText(row, element, 'unity', event.key),
+    link: link.href,
+  };
+}
+
 // Keep any teardown instruction commented so pasting the snippet into a
 // trigger never stops the effect in the frame that started it.
 export function exampleText(row, element, engine, trigger) {

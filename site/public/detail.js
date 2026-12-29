@@ -8,7 +8,9 @@ import { prepareDownload, saveDownload } from '../../examples/previews/download'
 import { byId as el, address } from './navigation';
 import { bindHarbor } from '../../examples/previews/harbor.js';
 import { embedTag } from '../../examples/embed/links.mjs';
-import { pretty } from './labels.mjs';
+import { pretty, eventTitle } from './labels.mjs';
+import { eventNote } from './event-note.mjs';
+import { gameEvent, gameEvents } from '../../scripts/game-events.mjs';
 import { exampleText, agentTask } from '../../scripts/effect-call.mjs';
 
 const { rows, t } = JSON.parse(el('study').textContent);
@@ -106,12 +108,41 @@ function staticView(message) {
   el('status').hidden = false;
 }
 const engine = el('engine');
+const trigger = el('trigger');
+function offerEvents(requested) {
+  const choices = gameEvents(row);
+  trigger.replaceChildren(
+    new Option(t.noEvent, ''),
+    ...choices.map((ev) => new Option(eventTitle(document.body.dataset.lang, ev), ev.key)),
+  );
+  trigger.value = gameEvent(row, requested)?.key ?? '';
+  el('event-field').hidden = !choices.length;
+}
+
+// Share only selections from this catalog. A referrer, search term or
+// fragment from the incoming URL must not follow a copied link.
+function selectedUrl(path = location.pathname) {
+  const url = new URL(path, location.origin);
+  if (row !== rows[0]) url.searchParams.set('style', row.style);
+  if (element !== row.element) url.searchParams.set('element', element);
+  if (engine.value === 'unity') url.searchParams.set('engine', 'unity');
+  if (trigger.value) url.searchParams.set('event', trigger.value);
+  if (el('setting').value) url.searchParams.set('stage', el('setting').value);
+  return url.href;
+}
+el('language').onchange = (event) => location.assign(selectedUrl(event.target.value));
+trigger.onchange = () => {
+  showCode();
+  address({ event: trigger.value });
+};
 engine.value = initial.get('engine') === 'unity' ? 'unity' : 'three';
 function showCode() {
   const unity = engine.value === 'unity';
-  el('snippet').textContent = exampleText(row, element, engine.value);
-  el('task').textContent = agentTask(row, element, engine.value);
-  el('setup').textContent = unity ? t.unitySetup : t.setup;
+  trigger.toggleAttribute('data-active', Boolean(trigger.value));
+  el('snippet').textContent = exampleText(row, element, engine.value, trigger.value);
+  el('task').textContent = agentTask(row, element, engine.value, trigger.value);
+  const event = gameEvent(row, trigger.value);
+  el('setup').textContent = event ? eventNote(document.body.dataset.lang, event) : unity ? t.unitySetup : t.setup;
   el('setup-guide').href = 'https://github.com/tavlei/tavlei-fx#' + (unity ? 'unity' : 'threejs');
   el('manual').hidden = true;
 }
@@ -119,7 +150,7 @@ engine.onchange = () => {
   showCode();
   address({ engine: engine.value === 'unity' ? 'unity' : '' });
 };
-async function select(next, selected) {
+async function select(next, selected, requested = trigger.value) {
   controller?.abort();
   controller = new AbortController();
   const signal = controller.signal;
@@ -136,6 +167,7 @@ async function select(next, selected) {
   el('element').disabled = row.elements.length < 2;
   el('source').href = row.source;
   el('fxir').href = row.definition;
+  offerEvents(requested);
   showCode();
   el('duration').textContent = row.duration + ' s';
   el('phases').textContent = row.phases.join(' → ');
@@ -155,7 +187,12 @@ async function select(next, selected) {
   el('help').textContent = t.starter;
   el('hit').hidden = row.lifecycle !== 'compound';
   el('clock').max = String(row.duration);
-  address({ style: row === rows[0] ? '' : row.style, element: element === row.element ? '' : element });
+  address({
+    style: row === rows[0] ? '' : row.style,
+    element: element === row.element ? '' : element,
+    event: trigger.value,
+    engine: engine.value === 'unity' ? 'unity' : '',
+  });
   staticView(renderer ? t.playing : t.offline);
   if (!renderer) return;
   try {
@@ -250,7 +287,7 @@ el('zip').onclick = async () => {
 for (const [id, get] of [
   ['copy', () => el('snippet').textContent],
   ['copy-task', () => el('task').textContent],
-  ['share', () => location.href],
+  ['share', () => selectedUrl()],
   [
     'embed',
     () =>
@@ -309,4 +346,4 @@ try {
 } catch {
   renderer = undefined;
 }
-select(rows.find((r) => r.style === initial.get('style')) || rows[0], initial.get('element'));
+select(rows.find((r) => r.style === initial.get('style')) || rows[0], initial.get('element'), initial.get('event'));

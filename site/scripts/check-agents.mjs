@@ -2,9 +2,10 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { indexSchema, effectSchema } from '../src/agent-data.mjs';
+import { gameEvents } from '../../scripts/game-events.mjs';
+import { indexSchema, effectSchema, gameplaySchema } from '../src/agent-data.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
-import { callFor, endCall, unityExample } from '../../scripts/effect-call.mjs';
+import { callFor, endCall, unityExample, gameplayFor } from '../../scripts/effect-call.mjs';
 
 const base = 'https://tavlei.github.io/tavlei-fx/catalog/';
 export function checkAgents(root, text, ids) {
@@ -12,6 +13,8 @@ export function checkAgents(root, text, ids) {
   const index = indexSchema.parse(data('index.json'));
   assert.equal(index.$schema, data('index.schema.json').$id);
   const schema = data('effect.schema.json').$id;
+  const hooksSchema = data('gameplay.schema.json').$id;
+  let calls = 0;
   assert.equal(index.effects.length, ids.size);
   assert.deepEqual(new Set(index.effects.map((e) => e.id)), ids);
   for (const { id, url, variants } of index.effects) {
@@ -24,6 +27,20 @@ export function checkAgents(root, text, ids) {
     const { rows } = JSON.parse(
       html.match(/<script id="study" type="application\/json">([^<]+)<\/script>/)[1],
     );
+    const hooks = gameplaySchema.parse(data(path + 'events.json'));
+    assert.equal(hooks.$schema, hooksSchema);
+    assert.equal(hooks.sourceRevision, index.sourceRevision);
+    assert.equal(hooks.id, id);
+    assert.equal(hooks.effect, url);
+    assert.ok(html.includes('href="' + page + 'events.json"'));
+    assert.ok(text(path + 'index.md').includes(page + 'events.json'));
+    const expected = rows.flatMap((row) => row.elements.map((element) => ({
+      style: row.style,
+      element,
+      events: gameEvents(row).map((event) => gameplayFor(row, element, event)),
+    })));
+    assert.deepEqual(hooks.examples, expected);
+    for (const example of expected) calls += example.events.length;
     assert.equal(detail.$schema, schema);
     assert.equal(detail.sourceRevision, index.sourceRevision);
     assert.equal(detail.id, id);
@@ -68,5 +85,6 @@ export function checkAgents(root, text, ids) {
       }
     }
   }
+  console.log('Verified', calls, 'gameplay responses');
   console.log('Verified JSON links, assets and both engine examples for', ids.size, 'effects');
 }

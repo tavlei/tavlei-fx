@@ -64,6 +64,8 @@ export const publicText = {
     previews: 'Three.js WebGL preview',
     view: 'Camera reset',
     engine: 'Engine',
+    eventLabel: 'Gameplay event',
+    noEvent: 'Preview only',
     agentCopy: 'Copy for agent',
     agentRead: 'Read agent instructions',
     unitySetup: 'Unity 6 URP preview. Import Tavlei.Fx in a MonoBehaviour. Use a Transform for target. The browser renders three.js.',
@@ -131,6 +133,8 @@ export const publicText = {
     previews: 'Просмотр в WebGL на three.js',
     view: 'Сброс камеры',
     engine: 'Движок',
+    eventLabel: 'Событие в игре',
+    noEvent: 'Без события',
     agentCopy: 'Копировать для агента',
     agentRead: 'Задание для агента',
     unitySetup: 'Unity 6 URP в режиме превью. Подключите Tavlei.Fx в MonoBehaviour. Для target нужен Transform. В браузере используется three.js.',
@@ -198,6 +202,8 @@ export const publicText = {
     previews: 'three.js WebGL 预览',
     view: '重置视角',
     engine: '引擎',
+    eventLabel: '游戏事件',
+    noEvent: '仅预览',
     agentCopy: '复制给编程助手',
     agentRead: '查看给编程助手的指令',
     unitySetup: 'Unity 6 URP 预览版。在 MonoBehaviour 中引入 Tavlei.Fx。target 的类型是 Transform。浏览器使用 three.js 渲染。',
@@ -265,10 +271,35 @@ export const publicText = {
     previews: 'three.js WebGL プレビュー',
     view: '視点をリセット',
     engine: 'エンジン',
+    eventLabel: 'ゲーム内イベント',
+    noEvent: 'プレビューのみ',
     agentCopy: 'エージェント用にコピー',
     agentRead: 'エージェントへの指示を見る',
     unitySetup: 'Unity 6 URP プレビュー版。MonoBehaviour に Tavlei.Fx をインポートし、target には Transform を指定します。ブラウザーでの描画には three.js を使用します。',
   },
 };
+// Code and event keys stay the same when the language changes.
+const titles = {
+  ru: {
+    landing: 'При приземлении', jump: 'При прыжке', step: 'При каждом шаге', hit: 'При попадании',
+    spawn: 'При появлении', death: 'При гибели', pickup: 'При подборе предмета', cast: 'При применении заклинания',
+    launch: 'При запуске', dash: 'При рывке', swing: 'При взмахе', flight: 'В полёте',
+    equip: 'Пока предмет надет', moving: 'В движении', place: 'При размещении',
+    status: 'При наложении статуса', channel: 'Пока идёт заклинание',
+  },
+  zh: {
+    landing: '落地时', jump: '起跳时', step: '每一步', hit: '命中时',
+    spawn: '生成时', death: '死亡时', pickup: '拾取时', cast: '施法时',
+    launch: '发射时', dash: '冲刺时', swing: '挥动武器时', flight: '飞行时',
+    equip: '装备期间', moving: '移动时', place: '放置时', status: '施加状态时', channel: '施法期间',
+  },
+  ja: {
+    landing: '着地時', jump: 'ジャンプ時', step: '一歩ごと', hit: '命中時',
+    spawn: '出現時', death: '倒された時', pickup: '取得時', cast: '発動時',
+    launch: '発射時', dash: 'ダッシュ時', swing: '武器を振る時', flight: '飛行中',
+    equip: '装備中', moving: '移動中', place: '設置時', status: '状態異常付与時', channel: '詠唱中',
+  },
+};
+export const eventTitle = (lang, event) => titles[lang]?.[event.key] ?? event.title;
 export const pretty = (s) => s.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
 export { callFor } from '../../scripts/effect-call.mjs';

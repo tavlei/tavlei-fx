@@ -8,6 +8,8 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { unzipSync, strFromU8 } from 'three/addons/libs/fflate.module.js';
 import assert from 'node:assert/strict';
+import { eventNote } from '../public/event-note.mjs';
+import { eventTitle } from '../public/labels.mjs';
 import { gameEvents } from '../../scripts/game-events.mjs';
 import { callFor, endCall } from '../../scripts/effect-call.mjs';
 
@@ -46,7 +48,7 @@ for (const page of htmls) {
     assert.equal(fx.style, row.style);
     assert.deepEqual(row.elements, Object.keys(fx.elements));
     assert.deepEqual(row.attach, fx.taxonomy.attach);
-    const gameRow = { ...row, homing: fx.motion.kind === 'homing' };
+    assert.equal(Boolean(row.homing), fx.motion.kind === 'homing');
     assert.ok(existsSync(join(root, 'thumbs/' + row.slug + '.png')));
     assert.match(
       row.source,
@@ -63,13 +65,17 @@ for (const page of htmls) {
       }
       ts.push('{', callFor(row, element), ...(endCall(row) ? [endCall(row)] : []), '}');
       calls++;
-      for (const event of gameEvents(gameRow)) {
+      for (const event of gameEvents(row)) {
+        for (const lang of ['en', 'ja', 'zh', 'ru']) {
+          assert.ok(eventNote(lang, event)?.length > 8, lang + ' ' + event.key);
+          if (lang !== 'en') assert.notEqual(eventTitle(lang, event), event.title);
+        }
         const paramType = event.live ? 'Parameters<Fx["status"]>[0]' : '[number, number, number]';
         const args = [event.at, event.from, event.to].filter(Boolean).map((name) => name + ': ' + paramType);
         if (event.key === 'status') args.push('durationSeconds: number');
         ts.push(
           'function checkEvent' + eventCalls++ + '(' + args.join(', ') + ') {',
-          callFor(gameRow, element, event.key),
+          callFor(row, element, event.key),
           ...(endCall(row) ? [endCall(row)] : []),
           '}',
         );
@@ -150,7 +156,7 @@ try {
   assert.equal(await p.locator('.card').count(), ids.size);
   const order = () => p.locator('.card').evaluateAll((links) => links.map((a) => a.pathname));
   const initialOrder = await order();
-  for (const [query, id, palette] of [
+  for (const [query, id, palette, event] of [
     ['Smoke from a cottage chimney', 'environment_loop/chimney_smoke', 'neutral'],
     ['Взорви деревянную бочку', 'explosion/barrel', 'fire'],
     ['樽が爆発する', 'explosion/barrel', 'fire'],
@@ -158,6 +164,13 @@ try {
     ['зелёные плюсики при лечении', 'heal/bloom', 'nature'],
     ['冰盾', 'shield/bubble', 'ice'],
     ['aura/wings:fire', 'aura/wings', 'fire'],
+    ['ice ring on landing PRIVATE_PHRASE', 'nova/ring', 'ice', 'landing'],
+    ['огненные крылья в полёте', 'aura/wings', 'fire', 'flight'],
+    ['落地时出现冰环', 'nova/ring', 'ice', 'landing'],
+    ['着地時に氷の輪', 'nova/ring', 'ice', 'landing'],
+    ['fireball when the wizard casts', 'projectile/orb', 'fire', 'launch'],
+    ['ice nova never on landing', 'nova/ring', 'ice'],
+    ['ice nova on landing and on hit', 'nova/ring', 'ice'],
   ]) {
     await p.fill('#search', query);
     const first = p.locator('.card:visible').first();
@@ -165,6 +178,8 @@ try {
     assert.ok(link.pathname.endsWith('/' + id + '/'), query + ' → ' + link.pathname);
     assert.equal(link.searchParams.get('element'), palette);
     assert.ok(link.searchParams.get('style'));
+    assert.equal(link.searchParams.get('event'), event ?? null);
+    assert.ok(!link.href.includes('PRIVATE_PHRASE'));
     assert.equal(new URL(p.url()).searchParams.get('search'), query);
   }
   await p.fill('#search', 'explosion/barrel:ice');
@@ -220,6 +235,11 @@ try {
   assert.ok((await p.getAttribute('#setup-guide', 'href')).endsWith('#unity'));
   await p.click('#share');
   assert.equal(await p.inputValue('#manual'), p.url());
+  await p.selectOption('#trigger', 'launch');
+  assert.equal(await p.textContent('#time'), '0.13 s');
+  assert.match(await p.textContent('#snippet'), /origin, aimPoint/);
+  assert.match(await p.textContent('#task'), /chosen destination/);
+  assert.equal(await p.isVisible('#manual'), false);
   const [download] = await Promise.all([p.waitForEvent('download'), p.click('#zip')]);
   const pkg = unzipSync(readFileSync(await download.path()));
   const folder = download.suggestedFilename().replace(/\.zip$/, '') + '/';
@@ -241,10 +261,43 @@ try {
   await fit();
   for (const lang of ['ru', 'zh', 'ja', 'en']) {
     await p.selectOption('#language', prefix + lang + '/effects/projectile/orb/');
-    await p.waitForURL(base + lang + '/effects/projectile/orb/');
+    await p.waitForURL((url) => url.pathname === prefix + lang + '/effects/projectile/orb/');
+    assert.equal(await p.inputValue('#element'), 'ice');
+    assert.equal(await p.inputValue('#engine'), 'unity');
+    assert.equal(await p.inputValue('#trigger'), 'launch');
+    assert.match(await p.textContent('#snippet'), /origin, aimPoint/);
     await p.locator('#play').waitFor();
     await fit();
   }
+  await go('ru/effects/projectile/missile/?element=fire&event=launch&junk=PRIVATE_PHRASE#discard');
+  await p.locator('#play').waitFor();
+  assert.equal(await p.inputValue('#trigger'), 'launch');
+  assert.equal(await p.textContent('#trigger option:checked'), 'При запуске');
+  assert.match(await p.textContent('#setup'), /сам объект target/);
+  for (const width of [320, 390, 1100]) {
+    await p.setViewportSize({ width, height: 830 });
+    const bottom = await p.locator('#stage').evaluate((e) => e.getBoundingClientRect().bottom);
+    assert.ok((await p.locator('#hint').evaluate((e) => e.getBoundingClientRect().top)) >= bottom);
+  }
+  assert.match(await p.textContent('#snippet'), /from: wand, to: target/);
+  await p.selectOption('#engine', 'unity');
+  assert.match(await p.textContent('#snippet'), /from: wand, to: target/);
+  await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await p.click('#share');
+  const shared = new URL(await p.inputValue('#manual'));
+  assert.equal(shared.searchParams.get('event'), 'launch');
+  assert.equal(shared.searchParams.get('engine'), 'unity');
+  assert.ok(!shared.href.includes('PRIVATE_PHRASE') && !shared.hash);
+  await p.selectOption('#trigger', '');
+  assert.ok(!new URL(p.url()).searchParams.has('event'));
+  await go('en/effects/slash/ground/?style=toon&event=swing');
+  assert.equal(await p.inputValue('#trigger'), 'swing');
+  await p.selectOption('#style', 'realistic');
+  assert.equal(await p.inputValue('#trigger'), '');
+  assert.ok(!new URL(p.url()).searchParams.has('event'));
+  await go('en/effects/projectile/orb/?event=constructor');
+  assert.equal(await p.inputValue('#trigger'), '');
+  assert.doesNotMatch(await p.textContent('#task'), /constructor/);
   await go('en/elements/ice/');
   assert.equal(await p.inputValue('#element'), 'ice');
   await p.locator('.card:visible').first().click();

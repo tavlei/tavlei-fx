@@ -10,7 +10,8 @@ import { loadCore } from '../../tools/cli/src/core.ts';
 import { framing } from './framing.mjs';
 import { writeProjectKit } from '../../scripts/study-kit.ts';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
-import { placementFor, viewFor, cameraFor, isSingleAnchor } from '../../tools/render/src/view.ts';
+import { viewFor, cameraFor } from '../../tools/render/src/view.ts';
+import { gameplayRow } from '../../scripts/gameplay-row.ts';
 import { loadSiteData } from '../src/data.ts';
 import { writeSite } from '../src/build.ts';
 import { buildAgentFiles } from '../src/agent-data.mjs';
@@ -51,31 +52,24 @@ for (const path of paths) {
   const files = assetsFor(fx);
   for (const file of files) assets.add(file);
   const url = project + '/blob/' + revision + '/' + path.split('\\').join('/');
-  const pos = placementFor(fx, rig);
   const [role, variant] = fx.id.split('/');
   const brief = data.roles[role]?.variant_briefs?.[variant] ?? '';
   registry.set(slug, {
-    id: fx.id,
+    ...gameplayRow(fx, rig),
     slug,
     role,
     variant,
-    style: fx.style,
     brief,
-    elements: Object.keys(fx.elements),
     element: fx.defaultElement,
     source: url.slice(0, -4) + 'ts',
     definition: url,
     duration: fx.duration,
-    lifecycle: fx.taxonomy.lifecycle,
-    attach: fx.taxonomy.attach,
     count: fx.emitters.length,
     phases: fx.phases.map((p) => p.name),
     files,
     crop: crops[fx.defaultElement],
     frame: frames[fx.defaultElement],
     crops, frames,
-    single: isSingleAnchor(fx),
-    ...pos,
     fov: rig.fovDegrees,
     camera: cameraFor(rig, viewFor(fx)),
   });
