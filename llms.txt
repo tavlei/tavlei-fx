@@ -23,6 +23,7 @@
 - [Interrupt an animated model at the current pose](https://tavlei.github.io/tavlei-fx/guides/model-break/)
 - [Attach a three.js effect to a point on a local GLB](https://tavlei.github.io/tavlei-fx/place/)
 - [Reverse four linked GLB animations in three.js](https://tavlei.github.io/tavlei-fx/guides/owl-gate/)
+- [Play five waves, replay hits and copy calls for three.js or Unity](https://tavlei.github.io/tavlei-fx/harbor/)
 - [Aim a tower at a moving bullseye in three.js](https://tavlei.github.io/tavlei-fx/guides/lead-shot/)
 - [Animated GLB previews, clip times, named events and sockets](https://tavlei.github.io/tavlei-fx/models/models.json)
 
