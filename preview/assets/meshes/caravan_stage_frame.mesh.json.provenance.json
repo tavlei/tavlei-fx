@@ -1,0 +1,12 @@
+{
+  "asset": "caravan_stage_frame.mesh.json",
+  "kind": "Starry stage with lapis backdrop, gilded pillars, a scalloped valance and three footlights",
+  "triangles": 1996,
+  "generator": {
+    "script": "tools/meshes/caravan.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
