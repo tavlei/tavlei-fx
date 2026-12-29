@@ -1,6 +1,6 @@
 // Pack only the explicit inputs requested on the command line. A passing render
 // makes a study eligible for this viewer, never for a release on its own.
-import { publishPoster } from '../site/scripts/poster-png.mjs';
+import { packTexture, publishPoster } from '../site/scripts/poster-png.mjs';
 import { framing } from '../site/scripts/framing.mjs';
 import { writeProjectKit } from './study-kit';
 import { assetsFor } from './fx-assets.mjs';
@@ -208,15 +208,26 @@ for (let i = 0; i < args.length; i += 3) {
         if (assets.get(file) !== fxHash(original)) throw Error('Asset collision: ' + file);
         continue;
       }
+      let published = original;
       if (extend) {
         const priorAsset = join(extend, 'assets', file);
         for (const suffix of ['', '.provenance.json']) {
-          if (existsSync(priorAsset + suffix) && fxHash(priorAsset + suffix) !== fxHash(original + suffix))
-            throw Error('Conflicting gallery asset: ' + file + suffix);
+          if (!existsSync(priorAsset + suffix) || fxHash(priorAsset + suffix) === fxHash(original + suffix))
+            continue;
+          // A site may already serve the losslessly packed version. Do
+          // not accept a different image or any change to its provenance.
+          if (!suffix && file.endsWith('.png')) {
+            const packed = packTexture(readFileSync(original), read(original + '.provenance.json'));
+            if (packed.equals(readFileSync(priorAsset))) {
+              published = priorAsset;
+              continue;
+            }
+          }
+          throw Error('Conflicting gallery asset: ' + file + suffix);
         }
       }
       assets.set(file, fxHash(original));
-      copy(original, 'assets/' + file);
+      copy(published, 'assets/' + file);
       if (!existsSync(original + '.provenance.json')) throw Error('Missing provenance ' + file);
       copy(original + '.provenance.json', 'assets/' + file + '.provenance.json');
     }
