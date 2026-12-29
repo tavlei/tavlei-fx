@@ -1,0 +1,12 @@
+{
+  "asset": "patrol_snail_boot.mesh.json",
+  "kind": "Long leaf-shaped foot with a copper rim and two rows of brass studs",
+  "triangles": 1008,
+  "generator": {
+    "script": "tools/meshes/patrol.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

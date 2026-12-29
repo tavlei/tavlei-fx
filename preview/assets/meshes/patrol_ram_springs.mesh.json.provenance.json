@@ -1,0 +1,12 @@
+{
+  "asset": "patrol_ram_springs.mesh.json",
+  "kind": "A paired bronze spring turn around the rods below the helmet",
+  "triangles": 152,
+  "generator": {
+    "script": "tools/meshes/patrol.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
