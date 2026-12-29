@@ -1,6 +1,7 @@
 // Pack only the explicit inputs requested on the command line. A passing render
 // makes a study eligible for this viewer, never for a release on its own.
 import { packTexture, publishPoster } from '../site/scripts/poster-png.mjs';
+import { packMesh } from './mesh-json.mjs';
 import { framing } from '../site/scripts/framing.mjs';
 import { writeProjectKit } from './study-kit';
 import { assetsFor } from './fx-assets.mjs';
@@ -222,10 +223,10 @@ for (let i = 0; i < args.length; i += 3) {
         for (const suffix of ['', '.provenance.json']) {
           if (!existsSync(priorAsset + suffix) || fxHash(priorAsset + suffix) === fxHash(original + suffix))
             continue;
-          // A site may already serve the losslessly packed version. Do
-          // not accept a different image or any change to its provenance.
-          if (!suffix && file.endsWith('.png')) {
-            const packed = packTexture(readFileSync(original), read(original + '.provenance.json'));
+          // Compare the exact packed form. The source receipt must still match separately.
+          if (!suffix) {
+            const pack = file.endsWith('.png') ? packTexture : packMesh;
+            const packed = pack(readFileSync(original), read(original + '.provenance.json'));
             if (packed.equals(readFileSync(priorAsset))) {
               published = priorAsset;
               continue;

@@ -1,5 +1,6 @@
 // Only compress copies for the website. The parity rig, source textures and
 // release archives retain the original bytes. Both paths verify decoded RGBA.
+import { pinned } from '../../scripts/site-overlay.mjs';
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -36,7 +37,7 @@ export function packPoster(original) {
 // Preserve RGB even behind fully transparent texels. Any provenance
 // containing a digest pins the encoded file as well as the pixels.
 export function packTexture(original, provenance) {
-  if (/sha(?:1|2|3|5|-)|md5|hash|checksum|[0-9a-f]{32,}/i.test(provenance)) return original;
+  if (pinned(provenance)) return original;
   if (!plainFrame(original)) return original;
   if (original.readUInt32BE(16) * original.readUInt32BE(20) > 4096 * 4096) return original;
   const image = PNG.sync.read(original);

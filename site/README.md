@@ -90,3 +90,15 @@ node scripts/pack-site-textures.mjs path/to/pages out/web-textures
 Inspect `out/web-textures/report.json` for the size and SHA-256 of each file before and after packing. Check that the current site files still have the recorded source hashes. Overlay only `out/web-textures/files/` on the site build. Keep the report with the local checks.
 
 The packer compares every decoded RGBA byte, including RGB under transparent pixels. It keeps the original whenever the new file is larger or the same size. It skips PNGs with metadata, textures with digests in their provenance, material maps used by preview models and files pinned by the steps example. Source effect files and existing releases stay unchanged. When extending the gallery, the builder accepts either the source bytes or the matching packed image and checks the provenance separately.
+
+### Pack effect definitions and meshes
+
+To check a complete Pages build, keep the original site directory and build the smaller files in a new folder.
+
+```sh
+node scripts/pack-site-data.mjs path/to/pages out/web-data
+```
+
+The report lists the SHA-256 of each original and replacement. Check the original hashes against the current site before overlaying `out/web-data/files/` on your build. Run `node site/scripts/check-pages.mjs path/to/pages/catalog` on the assembled copy. Keep the original catalog for packaging offline downloads, which check the authored bytes.
+
+The packer strips whitespace outside strings in the web catalog. For preview geometry, it reuses a vertex only when position, normal and UV match exactly. It reads the packed result back and verifies every triangle corner in order. Seams and hard edges stay intact. It skips meshes used in downloadable GLBs, assets pinned by a digest and meshes with unknown attributes.
