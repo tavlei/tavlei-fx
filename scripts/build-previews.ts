@@ -15,14 +15,23 @@ import type { Fxir } from '../spec/src/fxir';
 
 const yaml = createRequire(resolve('tools/factory/package.json'))('yaml');
 const args = process.argv.slice(2);
+// Keep a standalone test build and its incremental patch isolated when
+// reviewing multiple collections from one checkout.
+const destination = args[0] === '--out' ? args.splice(0, 2)[1] ?? '' : undefined;
+if (destination !== undefined && (!/^out\/[a-zA-Z0-9_-]+$/.test(destination) || existsSync(destination)))
+  throw Error('--out needs a new directory directly under out/');
 const extend = args[0] === '--extend' ? args.splice(0, 2)[1] : undefined;
 // An incremental build emits a patch alongside the complete small gallery.
 // Do not rewrite the old gallery, its thumbnails or its authored source links.
-const root = extend ? 'out/preview-patch' : 'out/preview';
+const root = destination ?? (extend ? 'out/preview-patch' : 'out/preview');
 const rig = JSON.parse(readFileSync('spec/render-rig.json', 'utf8'));
 // In these shots the widest silhouette is water after the prop has left.
 // Select an existing checked frame while the moving object is still visible.
 const actionFrames = new Map([
+  ['spawn/coin_coffer/toon', 'frame_04.png'],
+  ['spawn/mimic_snap/toon', 'frame_02.png'],
+  ['spawn/lotus_geode/toon', 'frame_06.png'],
+  ['spawn/sun_shrine/toon', 'frame_08.png'],
   ['movement/snow_print/toon', 'frame_01.png'],
   ['movement/mud_print/toon', 'frame_01.png'],
   ['movement/fox_print/toon', 'frame_01.png'],
@@ -168,8 +177,8 @@ for (let i = 0; i < args.length; i += 3) {
     const landmark = fx.emitters.some((e) => e.id.startsWith('part_') && e.render.blend === 'opaque');
     const frame =
       (landmark && key.id.startsWith('explosion/') ? 'frame_01.png' : undefined) ??
-      (landmark && key.id.startsWith('spawn/') ? 'frame_10.png' : undefined) ??
       actionFrames.get(slug) ??
+      (landmark && key.id.startsWith('spawn/') ? 'frame_10.png' : undefined) ??
       travelFrame(fx) ??
       report.results.find((r) => r.name === 'silhouette')?.detail.match(/frame_\d\d\.png/)?.[0] ??
       'frame_04.png';

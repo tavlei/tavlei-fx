@@ -1,4 +1,5 @@
 import { pairFor, landmarkRig, makeLandmark } from './landmarks.mjs';
+import { revealFor, revealRig, makeReveal } from './reveals.mjs';
 import { treeFor, treeRig, makeTree } from './woodcut.mjs';
 import { wildlifeFor, wildlifeRig, makeWildlife } from './wildlife.mjs';
 import { dioramaRig, makeDiorama } from './diorama.mjs';
@@ -116,18 +117,21 @@ export async function prepareDiorama(row, signal) {
   }
   const data = await file('data/' + row.slug + '.json', signal);
   const fx = JSON.parse(strFromU8(data));
-  const animal = wildlifeFor(row);
-  const tree = treeFor(row);
-  const rig = tree ? treeRig(tree, fx) : animal ? wildlifeRig(animal, fx) : dioramaRig(row, fx);
+  const [item, prepare, generate] = [
+    [revealFor(row), revealRig, makeReveal],
+    [treeFor(row), treeRig, makeTree],
+    [wildlifeFor(row), wildlifeRig, makeWildlife],
+  ].find(([item]) => item) ?? [];
+  const rig = item ? prepare(item, fx) : dioramaRig(row, fx);
   const { files } = rig;
   const assets = new Map(
     await Promise.all(files.map(async (path) => [path, await file('assets/' + path, signal)])),
   );
   signal.throwIfAborted();
   return {
-    filename: 'tavlei-' + (tree?.name ?? animal?.name ?? row.variant.replaceAll('_', '-')) + '.glb',
+    filename: 'tavlei-' + (item?.name ?? row.variant.replaceAll('_', '-')) + '.glb',
     mime: 'model/gltf-binary',
-    bytes: tree ? makeTree(tree, rig, assets) : animal ? makeWildlife(animal, rig, assets) : makeDiorama(row, fx, assets),
+    bytes: item ? generate(item, rig, assets) : makeDiorama(row, fx, assets),
   };
 }
 

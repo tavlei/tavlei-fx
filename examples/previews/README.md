@@ -12,6 +12,19 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
 
+## Reveals
+
+[Open a treasure chest](https://tavlei.github.io/tavlei-fx/preview/?set=Reveals&fx=spawn%2Fcoin_coffer%2Ftoon) or [download the four props](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Reveals.zip). Each comes with an animated GLB in `Models/`. Play `Open` once at ground level and hold the final pose. Open `Open.html` for the particles and a scrubber.
+
+| Prop | Unlock | Release | Accent |
+| --- | --- | --- | --- |
+| Coin coffer | Lid swings back | Coins launch | Gold afterglow |
+| Mimic | Eye opens | Jaws open | Teeth snap shut |
+| Jade lotus | First petals unfurl | Pollen rises | Stone reaches its upper position |
+| Sun shrine | Doors part | Disc rises | Feathers fan out |
+
+Read `animations[0].extras.events` in the glTF JSON for the three event times in seconds. On each update, process every marker crossed since the previous frame. Keep rewards in game state so replaying the animation cannot grant an item twice. The models are studies awaiting art selection and Unity comparison.
+
 ## Woodcut
 
 [Fell an apple tree](https://tavlei.github.io/tavlei-fx/preview/?set=Woodcut&fx=death%2Fapple_fall%2Ftoon) or [download the four trees](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Woodcut.zip). These studies are still under review.
@@ -85,7 +98,7 @@ python3 -m http.server --directory out --bind 127.0.0.1 8197
 
 Open [the local preview](http://127.0.0.1:8197/preview/). The checks visit every card and download a sample of ZIPs in headless Chromium. Each extracted player must work from a local file without making a network request. Serve the files under `out/preview/` together. Each entry points to the specific source revision from its worktree. Push every input revision to the project before deploying a public preview.
 
-To add a single batch to an existing gallery, pass `--extend path/to/preview` before the collection triples. The command leaves the existing gallery in place. It writes only the new studies, a combined index and the current player to `out/preview-patch/`. Overlay that directory on a copy of the original gallery and test the combined result. Duplicate slugs and conflicting assets stop the build. Use a clean output directory for a new patch.
+To add a single batch to an existing gallery, pass `--extend path/to/preview` before the collection triples. The command leaves the existing gallery in place. It writes only the new studies, a combined index and the current player to `out/preview-patch/`. Overlay that directory on a copy of the original gallery and test the combined result. Duplicate slugs and conflicting assets stop the build. Use a clean output directory for a new patch. To keep a previous build, pass `--out out/new-studies` before `--extend` or before the first collection name. Choose a new directory directly under `out/`.
 
 The archive command creates a new file and refuses to overwrite an existing ZIP. To specify an output path, run `npm run previews:archive -- out/preview out/my-studies.zip`. The archive bundles only the effects named in the current index and their dependencies. The offline test extracts that ZIP into a temporary directory, opens it in a fresh browser with the network disabled, and exports and opens a project from inside the collection. The `--all` flag exercises all available palettes.
 

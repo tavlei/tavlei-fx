@@ -2,6 +2,7 @@
 // download. Mesh particles have a single spawn and a stationary pivot anchor.
 import { Quaternion, Vector3 } from 'three';
 import { animatedPart, animatedModel } from './animated.mjs';
+import { revealFor } from './reveals.mjs';
 import { treeFor } from './woodcut.mjs';
 import { wildlifeFor } from './wildlife.mjs';
 import { hasDiorama } from './diorama.mjs';
@@ -20,7 +21,7 @@ export const landmarks = [
 export function pairFor(row) {
   return landmarks.find((p) => p.build === row.slug || p.break === row.slug);
 }
-export const hasModel = (row) => Boolean(hasDiorama(row) || pairFor(row) || wildlifeFor(row) || treeFor(row));
+export const hasModel = (row) => Boolean(hasDiorama(row) || pairFor(row) || wildlifeFor(row) || treeFor(row) || revealFor(row));
 const check = (ok, message) => {
   if (!ok) throw Error('Landmark ' + message);
 };

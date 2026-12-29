@@ -4,6 +4,7 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
+import { revealFor } from './reveals.mjs';
 import { treeFor } from './woodcut.mjs';
 import { wildlifeFor } from './wildlife.mjs';
 import { hasModel, pairFor } from './landmarks.mjs';
@@ -99,7 +100,11 @@ function fit() {
 function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
-  if (active && treeFor(active) && !el('setting').value) {
+  if (active && revealFor(active) && !el('setting').value) {
+    const { to } = placementFor(fx, rig);
+    controls.target.set(to[0], to[1] + 1.08, to[2]);
+    camera.position.set(-0.44, 1.81, 4.7).add(controls.target);
+  } else if (active && treeFor(active) && !el('setting').value) {
     const { from } = placementFor(fx, rig);
     controls.target.set(from[0] + 0.35, from[1] + 0.78, from[2]);
     camera.position.set(-0.58, 1.29, 3.56).add(controls.target);
@@ -193,7 +198,9 @@ function select(row, element) {
   fx = null;
   active = row;
   el('model').hidden = !hasModel(row);
-  el('model').title = treeFor(row)
+  el('model').title = revealFor(row)
+    ? 'Play Open once. Read unlock, release and accent from the animation events.'
+    : treeFor(row)
     ? 'Play Fell once. The tree starts upright and lands along its local +X axis.'
     : wildlifeFor(row)
     ? 'Takeoff plays the group. Fly loops one animal. Download ZIP includes the particles.'
@@ -429,6 +436,10 @@ el('model').onclick = async () => {
     const payload = await prepareDiorama(active, signal);
     if (signal.aborted) return;
     saveDownload(payload);
+    if (revealFor(active)) {
+      status.textContent = 'Play Open once and hold the last frame. The clip includes three event times. Use Download ZIP for particles.';
+      return;
+    }
     if (treeFor(active)) {
       status.textContent = 'Play Fell once. Cut, brush and landing times are stored in the clip. Use Download ZIP for particles.';
       return;
@@ -619,7 +630,7 @@ async function start() {
       controls.minDistance = 2;
       controls.maxDistance = 15;
       pose = bindHarbor(scene, controls, el, () => {
-        if (active?.collection === 'Footfalls' || (active && treeFor(active))) resetCamera();
+        if (active?.collection === 'Footfalls' || (active && (treeFor(active) || revealFor(active)))) resetCamera();
         draw = true;
         if (active) editLink();
         if (active && !local) history.replaceState(null, '', shareUrl());

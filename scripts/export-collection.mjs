@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 import { buildSync } from 'esbuild';
+import { reveals, revealRig, makeReveal } from '../examples/previews/reveals.mjs';
 import { trees, treeRig, makeTree } from '../examples/previews/woodcut.mjs';
 import { wildlife, wildlifeRig, makeWildlife } from '../examples/previews/wildlife.mjs';
 import { landmarks, landmarkRig, makeLandmark } from '../examples/previews/landmarks.mjs';
@@ -103,6 +104,12 @@ for (const pair of landmarks) {
   include('Models/' + pair.name + '.glb', makeLandmark(pair, rig, assets));
   buildings++;
 }
+const props = reveals.filter((item) => used.has(item.slug));
+for (const item of props) {
+  const rig = revealRig(item, json('data/' + item.slug + '.json'));
+  const assets = new Map(rig.files.map((path) => [path, read('assets/' + path)]));
+  include('Models/' + item.name + '.glb', makeReveal(item, rig, assets));
+}
 const timber = trees.filter((t) => used.has(t.slug));
 for (const species of timber) {
   const rig = treeRig(species, json('data/' + species.slug + '.json'));
@@ -167,6 +174,16 @@ include(
           'Play Build once and keep its final pose. Loop Idle, then play Break once.',
           'Each GLB includes its textures. Particle layers are in the effect player.',
           'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
+          '',
+        ]
+      : []),
+    ...(props.length
+      ? [
+          'Models/ includes ' + props.length + ' props with an Open animation.',
+          'Place the base on the ground. Play once and hold the last frame.',
+          'Read unlock, release and accent in seconds from animations[0].extras.events.',
+          'Open.html adds the particles. The GLBs hold all rigid parts and textures.',
+          'Meshes and textures are CC0-1.0. Animation tracks are MIT.',
           '',
         ]
       : []),

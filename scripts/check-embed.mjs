@@ -198,6 +198,10 @@ try {
       'death/spruce_fall/toon',
       'death/birch_fall/toon',
       'death/cherry_fall/toon',
+      'spawn/coin_coffer/toon',
+      'spawn/lotus_geode/toon',
+      'spawn/sun_shrine/toon',
+      'spawn/mimic_snap/toon',
     ]) {
       const row = entries.find((r) => r.slug === slug);
       if (!row) continue;
