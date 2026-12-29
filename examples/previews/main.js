@@ -4,6 +4,7 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
+import { sentryFor } from './sentries.mjs';
 import { switchFor } from './switches.mjs';
 import { caravanFor } from './caravan.mjs';
 import { revealFor } from './reveals.mjs';
@@ -144,10 +145,14 @@ function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
   framedPair = active && pairFor(active);
-  const mechanism = active && switchFor(active);
+  const mechanism = active && (switchFor(active) || sentryFor(active));
   if (mechanism && !el('setting').value) {
     const { to } = placementFor(fx, rig);
     const [height, x, y, z] = {
+      koi: [1.18, -0.24, 1.843, 4.859],
+      oak: [1.301, -0.194, 1.894, 4.77],
+      prism: [1.247, 0.124, 1.414, 4.819],
+      bell: [1.373, 0.077, 1.501, 4.943],
       lever: [1.16, 0.18, 1.741, 5.138],
       lily: [1.12, -0.11, 2.257, 5.22],
       mirror: [1.294, 0.141, 1.684, 5.701],
@@ -264,7 +269,9 @@ function select(row, element, paired = false) {
   active = row;
   pairButtons(row);
   el('model').hidden = !hasModel(row);
-  el('model').title = switchFor(row)
+  el('model').title = sentryFor(row)
+    ? 'Build a tower, then play Fire for each shot. The muzzle node follows the moving part.'
+    : switchFor(row)
     ? 'Play Activate once or use Reset to return to the idle pose. Each clip has three timed events.'
     : caravanFor(row)
     ? 'Deploy opens the building. Pack folds it up. Both clips include three timed events.'
@@ -537,6 +544,10 @@ el('model').onclick = async () => {
     const payload = await prepareDiorama(active, signal);
     if (signal.aborted) return;
     saveDownload(payload);
+    if (sentryFor(active)) {
+      status.textContent = 'Play Fire and launch from muzzle at the release event. Download ZIP includes the particles.';
+      return;
+    }
     if (switchFor(active)) {
       status.textContent = 'Activate marks touch, trigger and ready. Reset reverses the mechanism. Use Download ZIP for particles.';
       return;
@@ -739,7 +750,7 @@ async function start() {
       controls.minDistance = 2;
       controls.maxDistance = 15;
       pose = bindHarbor(scene, controls, el, () => {
-        if (active?.collection === 'Footfalls' || (active && (pairFor(active) || treeFor(active) || revealFor(active) || caravanFor(active) || switchFor(active)))) resetCamera();
+        if (active?.collection === 'Footfalls' || (active && (pairFor(active) || treeFor(active) || revealFor(active) || caravanFor(active) || switchFor(active) || sentryFor(active)))) resetCamera();
         draw = true;
         if (active) editLink();
         if (active && !local) history.replaceState(null, '', shareUrl());

@@ -16,6 +16,21 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
 
+## Sentries
+
+[Fire the koi cannon](https://tavlei.github.io/tavlei-fx/preview/?set=Sentries&fx=summon%2Fkoi_spout%2Ftoon) or [download the four towers](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Sentries.zip). The four GLBs in `Models/` start armed. Play `Build` once if you want to assemble a tower. Play `Fire` once per shot. Its last pose matches the first, so another shot can start immediately.
+
+| Tower | `Fire` release in seconds | Where to launch |
+| --- | ---: | --- |
+| Koi spout | 0.641 | Center of the brass mouth |
+| Acorn sling | 0.723 | Seed as it leaves the cup |
+| Prism spire | 0.914 | Tip of the rising crystal |
+| Storm belfry | 0.836 | Point where the clapper touches the bell |
+
+Times are relative to each clip. In three.js, read `fire.userData.events.release` on the `Fire` clip. Other glTF readers can use `animations[].extras.events`. If a frame crosses the release time, sample the pose at release, read `muzzle.getWorldPosition(point)` and `muzzle.getWorldDirection(direction)`, launch once, then advance through the rest of the frame. The child node points along local +Z. Rotating the tower also rotates the launch direction.
+
+The oak GLB includes a flying seed. To replace it, hide the `acorn` mesh until the reload. To keep the water, sparks and other particles in three.js, use **Download .mjs** in the gallery. Its one-shot timeline includes the 0.81 second build.
+
 ## Switches
 
 [Use all four in one puzzle](https://tavlei.github.io/tavlei-fx/guides/owl-gate/). The [three.js helper](../gate) samples each `Activate` clip from one clock. [Stop at the gate cue](https://tavlei.github.io/tavlei-fx/guides/owl-gate/?at=3.505) and compare it with the fully open pose.

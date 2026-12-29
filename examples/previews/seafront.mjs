@@ -1,7 +1,7 @@
 // Pair the authored release poses, measure clip times from the actual FXIR
 // and bake a four-second glTF-only idle for each building.
 import { Quaternion, Vector3 } from 'three';
-import { sampleTurns } from './prop-rig.mjs';
+import { scaledKnots } from './prop-rig.mjs';
 import { stablePose } from './animated.mjs';
 
 export const seafront = [
@@ -48,25 +48,7 @@ function track(fx, models, marker, finish) {
   const emitter = fx.emitters.find((e) => e.id === marker);
   const t = emitter?.bursts?.[0]?.time;
   if (emitter?.phase !== parts[0].phase || !(t > 0 && t < seconds)) throw Error('Missing ' + marker + ' cue');
-  const times = new Set([0, 1]);
-  for (const p of parts) {
-    for (const curve of [...p.rotation3dOverPhase, ...p.offsetOverPhase])
-      for (const [u] of curve) times.add(u);
-    // Size keys use the longer particle lifetime. A normalized phase
-    // position is needed before they can share a glTF sampler clock.
-    for (const [life] of p.sizeOverLifetime) {
-      const u = (life * p.lifetime) / seconds;
-      if (u > 0 && u < 1) times.add(u);
-    }
-  }
-  // Coalesce only sub-microsecond duplicates created by FXIR rounding.
-  // Very close glTF times can otherwise alias after conversion to Float32.
-  const unique = [0];
-  for (const u of [...times].sort((a, b) => a - b)) {
-    if (u - unique.at(-1) > 4e-7 && 1 - u > 4e-7) unique.push(u);
-  }
-  unique.push(1);
-  const knots = sampleTurns(unique, parts, 2);
+  const knots = scaledKnots(parts, seconds);
   return {
     parts: models,
     seconds,

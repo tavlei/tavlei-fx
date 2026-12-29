@@ -55,7 +55,7 @@ export function animatedPart(fx, e, family, name) {
     'needs an animated local part',
   );
   check(
-    ['yard', 'flight', 'wood', 'reveal', 'caravan', 'switches', 'seafront'].includes(family) &&
+    ['yard', 'flight', 'wood', 'reveal', 'caravan', 'switches', 'seafront', 'sentries'].includes(family) &&
       /^meshes\/[a-z0-9_]+\.mesh\.json$/.test(mesh) &&
       mesh.startsWith('meshes/' + family + '_') &&
       /^textures\/procedural\/[a-z0-9_]+\.png$/.test(texture) &&
@@ -77,7 +77,7 @@ export function animatedPart(fx, e, family, name) {
   };
 }
 
-export function animatedModel({ name, effects, models, textures, rest, clips }, assets) {
+export function animatedModel({ name, effects, models, textures, rest, clips, socket }, assets) {
   const doc = {
     asset: {
       version: '2.0',
@@ -114,7 +114,10 @@ export function animatedModel({ name, effects, models, textures, rest, clips }, 
       const bytes = assets.get(p.mesh);
       const { positions, normals, uvs, indices } = JSON.parse(new TextDecoder().decode(bytes));
       const n = positions.length / 3;
-      check(n > 0 && n <= 65535 && normals.length === positions.length && uvs.length === n * 2, 'vertex count');
+      check(
+        n > 0 && n <= 65535 && normals.length === positions.length && uvs.length === n * 2,
+        'vertex count',
+      );
       check(
         indices.length % 3 === 0 && indices.every((i) => Number.isInteger(i) && i >= 0 && i < n),
         'triangle',
@@ -144,10 +147,19 @@ export function animatedModel({ name, effects, models, textures, rest, clips }, 
     });
   }
 
+  if (socket) {
+    const { parent, name, translation, rotation } = socket;
+    const owner = doc.nodes.find((node) => node.name === parent);
+    check(owner && !doc.nodes.some((node) => node.name === name), 'a unique socket under a moving part');
+    owner.children = [doc.nodes.push({ name, translation, rotation }) - 1];
+  }
   function clip({ name, parts = models, seconds, read, intervals, knots, events }) {
     // Keep quaternion signs continuous through the final key.
     const times = knots ?? Array.from({ length: intervals + 1 }, (_, i) => i / intervals);
-    check(times[0] === 0 && times.at(-1) === 1 && times.every((t, i) => !i || t > times[i - 1]), 'clip times');
+    check(
+      times[0] === 0 && times.at(-1) === 1 && times.every((t, i) => !i || t > times[i - 1]),
+      'clip times',
+    );
     const clock = accessor(
       times.map((t) => t * seconds),
       1,
