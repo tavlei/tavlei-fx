@@ -78,3 +78,15 @@ Open [the local catalog](http://127.0.0.1:4173/tavlei-fx/catalog/). The test sui
 Publish the contents of `out/catalog/` under `catalog/` on the repository’s Pages branch. This build contains the effect definitions in the current checkout. The separate [preview gallery](https://tavlei.github.io/tavlei-fx/preview/) covers works in review. Stills show the three.js WebGL renderer and do not establish parity in other engines.
 
 The Markdown pages, `llms.txt`, `llms-full.txt` and sitemap share the same page inventory. Unverified translations retain the indexing restrictions in the site configuration. The original `npm run site:build` command runs the standalone site generator with its own deployment defaults.
+
+### Pack web textures
+
+After assembling the complete Pages tree, run this from the repository root. Pick a fresh output folder.
+
+```sh
+node scripts/pack-site-textures.mjs path/to/pages out/web-textures
+```
+
+Inspect `out/web-textures/report.json` for the size and SHA-256 of each file before and after packing. Check that the current site files still have the recorded source hashes. Overlay only `out/web-textures/files/` on the site build. Keep the report with the local checks.
+
+The packer compares every decoded RGBA byte, including RGB under transparent pixels. It keeps the original whenever the new file is larger or the same size. It skips PNGs with metadata, textures with digests in their provenance, material maps used by preview models and files pinned by the steps example. Source effect files and existing releases stay unchanged. When extending the gallery, the builder accepts either the source bytes or the matching packed image and checks the provenance separately.

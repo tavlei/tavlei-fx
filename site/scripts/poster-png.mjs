@@ -1,6 +1,5 @@
-// The WebGL rig renders RGBA on a solid background. Drop the opaque
-// channel only in copies destined for the grid. The parity frames, FXIR
-// textures, sprite sheets and release archives remain the source of truth.
+// Only compress copies for the website. The parity rig, source textures and
+// release archives retain the original bytes. Both paths verify decoded RGBA.
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -32,6 +31,29 @@ export function packPoster(original) {
     throw Error('Poster differs from its rendered frame');
   }
   return rgb;
+}
+
+// Preserve RGB even behind fully transparent texels. Any provenance
+// containing a digest pins the encoded file as well as the pixels.
+export function packTexture(original, provenance) {
+  if (/sha(?:1|2|3|5|-)|md5|hash|checksum|[0-9a-f]{32,}/i.test(provenance)) return original;
+  if (!plainFrame(original)) return original;
+  if (original.readUInt32BE(16) * original.readUInt32BE(20) > 4096 * 4096) return original;
+  const image = PNG.sync.read(original);
+  const { data } = image;
+  let gray = true;
+  let opaque = true;
+  for (let i = 0; i < data.length && (gray || opaque); i += 4) {
+    if (data[i] !== data[i + 1] || data[i] !== data[i + 2]) gray = false;
+    if (data[i + 3] !== 255) opaque = false;
+  }
+  const colorType = (gray ? 0 : 2) + (opaque ? 0 : 4);
+  const packed = PNG.sync.write(image, { colorType, deflateLevel: 9, deflateStrategy: 0 });
+  if (packed.length >= original.length) return original;
+  const check = PNG.sync.read(packed);
+  if (check.width !== image.width || check.height !== image.height || !check.data.equals(data))
+    throw Error('Texture compression changed a pixel');
+  return packed;
 }
 
 export function publishPoster(source, output) {
