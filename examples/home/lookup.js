@@ -1,5 +1,6 @@
 // All lookup and code generation happens in the browser. Query text is
 // never used to construct paths, prompts, or URLs sent to another service.
+import { placementLink } from '../place/link.mjs';
 import { moduleButton } from '../previews/module.mjs';
 import { searchEffects, exactReference, suggest } from '../../spec/src/search/phrases.ts';
 import { readIndexData } from '../../spec/src/search/browser.ts';
@@ -21,6 +22,7 @@ const portable = document.documentElement.hasAttribute('data-portable');
 const offerModule = portable ? null : moduleButton({
   after: by('take-task'), status: by('copy-state'), base: 'catalog/',
 });
+const offerPlacement = portable ? null : placementLink(by('detail'), 'place/');
 const publicRoot = portable ? 'https://tavlei.github.io/tavlei-fx/' : new URL('./', location.href).href;
 // A bundled lesson can link directly to an effect. Resolve only authored
 // ID, element and style pairs. Share URLs are always rebuilt from that row.
@@ -43,6 +45,7 @@ function recipe() {
   const { row, element, event } = active;
   clearNotice();
   offerModule?.(engine === 'three' ? { slug: row.id + '/' + row.style, element, event } : null);
+  offerPlacement?.(engine === 'three' ? row : null, element, event);
   trigger.toggleAttribute('data-active', Boolean(event));
   by('take-task').disabled = false;
   by('task-text').hidden = false;

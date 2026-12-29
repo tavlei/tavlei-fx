@@ -411,6 +411,7 @@ export function buildPublic(data, registry) {
     '- [Place a print at each step](' + arena + '/guides/footfalls/)',
     '- [Aim a falling tree and time two contacts](' + arena + '/guides/tree-fall/)',
     '- [Interrupt an animated model at the current pose](' + arena + '/guides/model-break/)',
+    '- [Attach a three.js effect to a point on a local GLB](' + arena + '/place/)',
     '- [Reverse four linked GLB animations in three.js](' + arena + '/guides/owl-gate/)',
     '',
     '## Roles',

@@ -155,10 +155,14 @@ try {
   assert.match(localTask, /landingPoint/);
   assert.match(localTask, /fx\.dispose\(\)/);
   const iframe = await landing.locator('#viewport iframe').elementHandle();
+  const place = landing.locator('#place-model');
+  assert.equal(await place.getAttribute('href'), 'place/?fx=nova%2Fring%2Ftoon&element=ice&event=landing');
   await landing.selectOption('#trigger', 'hit');
+  assert.equal(await place.getAttribute('href'), 'place/?fx=nova%2Fring%2Ftoon&element=ice&event=hit');
   assert.equal(await landing.locator('#copy-module-task').count(), 0);
   assert.ok(await iframe.evaluate((el) => el.isConnected));
   await landing.click('[data-engine=unity]');
+  assert.ok(await place.isHidden());
   assert.ok(await landing.locator('#get-module').isHidden());
   assert.match(await landing.textContent('#call'), /Fx.Play\("nova\/ring", hitPoint,/);
   await landing.click('#take-task');
