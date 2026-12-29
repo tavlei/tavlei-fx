@@ -24,6 +24,34 @@ The `show` command prints one example per available style. The first match in `f
 
 For game events, use a phrase such as `ice ring on landing` or supply `--event` explicitly. With `--json`, read `example.gameplay` for the trigger, the two engine calls and a verification task. A plain `show` lists compatible events for each style. [See the launch example](https://tavlei.github.io/tavlei-fx/?fx=projectile%2Fmissile%3Afire&style=toon&event=launch&engine=unity).
 
+## Export one effect for three.js
+
+Choose an exact ID with `find`, then export the selected style and element. In a project with `three@0.187.0`, generate the file in the directory that will import it.
+
+```sh
+npx tavlei-fx module nova/ring:ice --style toon --event landing --out src
+```
+
+```js
+import { createFx, ref, style } from './tavlei-nova-ring-toon-ice.mjs'
+
+const fx = await createFx({ scene, camera, renderer })
+function onLanding(landingPoint) {
+  fx.play(ref, { at: landingPoint, style })
+}
+```
+
+Call `fx.update(dt)` once per frame with elapsed seconds. Call `fx.dispose()` at scene teardown. Use the existing renderer and game loop. The first lines of each file show the call for that effect. For multiple effects, prefer the shared web runtime.
+
+- The output directory must already exist. It defaults to the current directory. The command refuses to replace an existing file.
+- Add `--json` to return the filename, ID, style, event when selected, asset names, size and an integration task. The generated file is identical in either mode.
+- `nova/ring` works offline. For artwork such as the frost flake in `nova/shard`, point `--assets` at the matching web package’s assets directory. Alternatively, `--fetch` retrieves only the selected files from the same GitHub release tag. The tool checks sizes and SHA-256 digests before writing.
+- Only `module` writes a file. Search, lookups and the MCP server stay local and read-only.
+
+```sh
+npx tavlei-fx module nova/shard:ice --style toon --event landing --assets node_modules/tavlei-fx/assets --out src --json
+```
+
 ## Local MCP over stdio
 
 Run `node` with two arguments, the absolute path to `node_modules/tavlei-fx-tools/tools/cli/bin/tavlei-fx.mjs` and `mcp`. The server exposes five read-only tools. Find and inspect a single effect with `find_effect`, `show_effect` and `list_effects`. For layered spells use `list_combos` and `show_combo`. The latter returns a JavaScript or TypeScript module and the textures used in its layers. Shared links are parsed locally.

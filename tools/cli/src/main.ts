@@ -5,6 +5,7 @@ import { serveStdio } from './mcp';
 const USAGE = `usage:
   tavlei-fx find "<phrase or role/variant[:element]>" [--style toon] [--event landing] [--limit N] [--json | --code three|unity]
   tavlei-fx show <id> [--event launch] [--json] (projectile/orb or projectile/orb:fire)
+  tavlei-fx module <role/variant[:element]> [--style toon] [--event landing] [--out DIR] [--assets DIR | --fetch] [--json]
   tavlei-fx list [--role R]
   tavlei-fx mcp              (stdio MCP server)`;
 
@@ -31,6 +32,9 @@ export async function main(argv: string[]): Promise<number> {
         code: { type: 'string' },
         limit: { type: 'string' },
         role: { type: 'string' },
+        out: { type: 'string' },
+        fetch: { type: 'boolean' },
+        assets: { type: 'string' },
         json: { type: 'boolean' },
       },
     }));
@@ -40,8 +44,46 @@ export async function main(argv: string[]): Promise<number> {
     err(error.message);
     return 2;
   }
+  if (cmd === 'module') {
+    const [ref] = positionals;
+    if (
+      positionals.length !== 1 ||
+      !ref ||
+      !/^[a-z0-9_]+\/[a-z0-9_]+(?::[a-z0-9_]+)?$/.test(ref) ||
+      values.role !== undefined ||
+      values.limit !== undefined ||
+      values.code !== undefined
+    ) {
+      err('Use module with one exact effect ID. Run tavlei-fx find to look up a phrase.');
+      return 2;
+    }
+    const core = loadCore();
+    const match = showEffect(core, ref, values.event);
+    if (!match.ok) return fail(match.error, match.didYouMean);
+    const choices = match.examples.filter((e) => values.style === undefined || e.style === values.style);
+    const example = choices[0];
+    if (!example || choices.length !== 1) {
+      return fail('Select --style from: ' + match.examples.map((e) => e.style).join(', '), []);
+    }
+    try {
+      const { saveModule } = await import('./module.mjs');
+      const result = await saveModule(core.root, example, values);
+      out(
+        values.json
+          ? JSON.stringify(result, null, 2)
+          : 'Created ' + result.filename + ' (' + result.bytes + ' bytes).\n' + result.task,
+      );
+      return 0;
+    } catch (error) {
+      return fail(error instanceof Error ? error.message : 'Could not export module.', []);
+    }
+  }
+  if (values.out !== undefined || values.fetch !== undefined || values.assets !== undefined) {
+    err('Use --out, --fetch and --assets with module.');
+    return 2;
+  }
   if (values.event !== undefined && cmd !== 'find' && cmd !== 'show') {
-    err('Use --event with find or show.');
+    err('Use --event with find, show or module.');
     return 2;
   }
   if (values.code !== undefined && (cmd !== 'find' || !['three', 'unity'].includes(values.code) || values.json)) {
