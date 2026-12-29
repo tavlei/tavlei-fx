@@ -24,6 +24,8 @@ Fx.Play("nova/ring", landingPoint, element: "ice", style: "toon");
 
 [Download the offline catalog](https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.7/Tavlei-FX-Catalog.zip) (68 MiB). Extract the ZIP and open `index.html`. Search, preview effects, try the three gameplay lessons and copy code without a server or internet access. The game runtimes are separate downloads below.
 
+[Place an effect on a 3D model](https://tavlei.github.io/tavlei-fx/place/). Aim at a moving windmill blade and download the three.js project. For your own model, pick a point on a local GLB and export the attachment code. The model stays in your browser.
+
 ## Ask a coding agent
 
 In your game directory, install the [Tavlei FX skill](https://skills.sh/tavlei/tavlei-fx/tavlei-fx) in a compatible coding agent. [Read the instructions](skills/tavlei-fx/SKILL.md) before using it.

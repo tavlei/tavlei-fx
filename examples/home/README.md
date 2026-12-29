@@ -27,6 +27,10 @@ Search for **ice nova on landing**. The event selector beside the engine should 
 
 The home page recognizes explicit event phrases in English, Russian, Chinese and Japanese. Try **ледяное кольцо при приземлении**, **落地时出现冰环** or **着地時に氷の輪**. Choose an event manually if a phrase is ambiguous. The task uses a fixed set of triggers and variable names, so words typed into the search box never become code or instructions.
 
+## Place an effect on a model
+
+Choose three.js and **Place on model** to carry the current selection and event to the [placement example](../place). This option appears for world effects on the website. Screen overlays stay in the regular viewer.
+
 ## Download one three.js effect
 
 Choose a match, switch to three.js and select **Download .mjs**. Only that request fetches the module template and the files needed to package the effect. Open the downloaded file for a working import and the selected event call, or use **Copy module task** to hand the setup to your coding agent. [Requirements and example](../../README.md#try-one-effect)

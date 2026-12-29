@@ -6,6 +6,8 @@
 
 [Keep a landing ring visible](https://tavlei.github.io/tavlei-fx/guides/ground-contact/) in three.js. Compare depth settings on the same frame. [Source and usage](ground).
 
+[Try a local model](https://tavlei.github.io/tavlei-fx/place/). Pick a moving target, export the three.js attachment or start with the included windmill. [GLB limits and setup](place)
+
 ## Take one into a game
 
 - **3D** — Open the [catalog](https://tavlei.github.io/tavlei-fx/catalog/) and choose **Download ZIP**. Each effect comes with an offline player and a Vite project you can edit. This checkout contains 461 effect IDs across 639 FXIR files.

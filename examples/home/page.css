@@ -75,6 +75,9 @@ figcaption strong { font-size: 19px; letter-spacing: -.02em; font-weight: 580 }
 #viewport iframe, #viewport img { position: absolute; inset: 0; border: 0; width: 100%; height: 100%; object-fit: contain }
 .readout { border-top: 1px solid #ffffff30; padding: 13px 0; min-height: 66px; font-size: 14px }
 .readout a, .caption a { color: #c2d5ff }
+.detail-links { display: flex; align-items: center; justify-content: flex-end; gap: 8px 16px; flex-wrap: wrap; margin-left: auto }
+.readout #place-model { padding: 9px 11px; border: 1px solid #6077a9; border-radius: 6px; font-weight: 600 }
+.readout #place-model:hover { border-color: #c2d5ff }
 .readout a:hover, .caption a:hover { color: white }
 .use { grid-area: use; margin-top: 14px }
 .engine-bar, .rule { justify-content: space-between; gap: 10px }
@@ -166,6 +169,8 @@ footer nav { row-gap: 0 }
   #find button { font-size: 14px; padding: 0 12px }
   figcaption { padding-top: 14px; font-size: 14px }
   figcaption strong { font-size: 16px }
+  .viewer:has(#place-model:not([hidden])) { height: clamp(388px,93vw,545px) }
+  .detail-links:has(#place-model:not([hidden])) { width: 100%; justify-content: space-between }
   .readout { gap: 0 6px; min-height: 56px; padding-block: 6px }
   #variant { font-size: 13px; padding: 0 5px }
   figcaption { gap: 3px 9px }
