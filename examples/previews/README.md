@@ -16,6 +16,21 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
 
+## Festival
+
+[Serve a tray of buns](https://tavlei.github.io/tavlei-fx/preview/?set=Festival&fx=spawn%2Fpanda_steamer%2Ftoon) or [download four animated food stalls](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Festival.zip). Each GLB starts with a built stall and an empty counter. Play `Build` if the building should appear, `Cook` for one order, then `Serve` when a customer takes it. Hold the end of `Cook` while you wait. The last pose of `Serve` is the starting pose of `Cook`.
+
+Use the local clip times in `clip.userData.events` in three.js or `animations[].extras.events` in the file. Play each clip once. When the clock crosses `collect`, sample the `pickup` child's world position at that instant. Award the order once even if a frame also crosses `reset`. Keep the inventory update in the game.
+
+| Stall | `cook` cue in Cook | Part carrying pickup |
+| --- | ---: | --- |
+| Waffle roost | 0.399 s | Waffle |
+| Snow cone | 0.669 s | Sliding cup |
+| Panda steamer | 0.323 s | Jade tray |
+| Popcorn parade | 0.608 s | Paper carton |
+
+For all four stalls, `Cook` is ready at 1.629 s. `Serve` marks collection at 0.587 s and reset at 1.103 s. The gallery and `Open.html` in the ZIP add steam, shavings and sparks to the animated models.
+
 ## Patrol
 
 [Line up a shot](https://tavlei.github.io/tavlei-fx/guides/lead-shot/) between any Sentries tower and any Patrol target. The [three.js example](../range) samples the moving muzzle and the painted center at different times. [Download the editable scene](https://tavlei.github.io/tavlei-fx/guides/lead-shot/Tavlei-FX-Lead-Shot.zip) to try all 16 pairs offline.

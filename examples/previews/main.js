@@ -4,6 +4,7 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
+import { festivalFor } from './festival.mjs';
 import { patrolFor } from './patrol.mjs';
 import { sentryFor } from './sentries.mjs';
 import { switchFor } from './switches.mjs';
@@ -142,14 +143,19 @@ function fit() {
   camera.updateProjectionMatrix();
   draw = true;
 }
+const mechanismFor = (row) => switchFor(row) || sentryFor(row) || patrolFor(row) || festivalFor(row);
 function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
   framedPair = active && pairFor(active);
-  const mechanism = active && (switchFor(active) || sentryFor(active) || patrolFor(active));
+  const mechanism = active && mechanismFor(active);
   if (mechanism && !el('setting').value) {
     const { to } = placementFor(fx, rig);
     const [height, x, y, z] = {
+      waffle: [1.084, 0.255, 2.629, 5.899],
+      ice: [1.063, -0.2, 2.294, 5.97],
+      bao: [1.086, 0.244, 2.364, 5.773],
+      corn: [1.093, -0.261, 2.148, 5.921],
       crab: [0.969, 0.133, 1.35, 4.931],
       puff: [1.351, 0.173, 1.428, 5.08],
       ram: [0.974, -0.216, 1.664, 4.861],
@@ -274,7 +280,9 @@ function select(row, element, paired = false) {
   active = row;
   pairButtons(row);
   el('model').hidden = !hasModel(row);
-  el('model').title = patrolFor(row)
+  el('model').title = festivalFor(row)
+    ? 'Build the stall, Cook an order and play Serve when the customer collects it.'
+    : patrolFor(row)
     ? 'Loop Patrol and play Hit on contact. The moving bullseye node marks the target.'
     : sentryFor(row)
     ? 'Build a tower, then play Fire for each shot. The muzzle node follows the moving part.'
@@ -551,6 +559,10 @@ el('model').onclick = async () => {
     const payload = await prepareDiorama(active, signal);
     if (signal.aborted) return;
     saveDownload(payload);
+    if (festivalFor(active)) {
+      status.textContent = 'Hold the end of Cook. During Serve, read pickup at collect. The ZIP includes the particles.';
+      return;
+    }
     if (patrolFor(active)) {
       status.textContent = 'Aim at bullseye. Play Hit once, then loop Patrol. Download ZIP includes impact particles.';
       return;
@@ -761,7 +773,7 @@ async function start() {
       controls.minDistance = 2;
       controls.maxDistance = 15;
       pose = bindHarbor(scene, controls, el, () => {
-        if (active?.collection === 'Footfalls' || (active && (pairFor(active) || treeFor(active) || revealFor(active) || caravanFor(active) || switchFor(active) || sentryFor(active) || patrolFor(active)))) resetCamera();
+        if (active?.collection === 'Footfalls' || (active && (pairFor(active) || treeFor(active) || revealFor(active) || caravanFor(active) || mechanismFor(active)))) resetCamera();
         draw = true;
         if (active) editLink();
         if (active && !local) history.replaceState(null, '', shareUrl());

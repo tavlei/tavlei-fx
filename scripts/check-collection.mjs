@@ -2,6 +2,7 @@
 // extract a textured effect as a nested project, preserving its chosen palette.
 import { hasDiorama } from '../examples/previews/diorama.mjs';
 import { hasModel, landmarkRig, pairFor } from '../examples/previews/landmarks.mjs';
+import { festivalFor, festivalRig } from '../examples/previews/festival.mjs';
 import { patrolFor, patrolRig } from '../examples/previews/patrol.mjs';
 import { sentryFor, sentryRig } from '../examples/previews/sentries.mjs';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -279,8 +280,8 @@ try {
       }
     }
   }
-  for (const row of rows.filter((r) => sentryFor(r) || patrolFor(r))) {
-    const item = sentryFor(row) ?? patrolFor(row);
+  for (const row of rows.filter((r) => sentryFor(r) || patrolFor(r) || festivalFor(r))) {
+    const item = sentryFor(row) ?? patrolFor(row) ?? festivalFor(row);
     await focus(row);
     const [download] = await Promise.all([p.waitForEvent('download'), p.click('#model')]);
     const file = readFileSync(await download.path());
@@ -478,25 +479,44 @@ function checkSeafront(file, doc, pair, root) {
 // transform too so a local offset cannot accidentally pass as a world point.
 async function checkSocket(file, item, fx) {
   const tower = item.socket.name === 'muzzle';
-  const rig = tower ? sentryRig(item, fx) : patrolRig(item, fx),
-    span = rig.models[0].seconds;
-  const { armed, release, accent, recovered } = rig.events;
-  const cue = tower ? 'release' : 'contact';
-  const end = (t) => +(span - t).toFixed(7);
-  const clips = tower
+  const stall = item.socket.name === 'pickup';
+  const rig = stall ? festivalRig(item, fx) : tower ? sentryRig(item, fx) : patrolRig(item, fx);
+  const span = rig.models[0].seconds;
+  const { built, cook, ready, collect, reset, armed, release, accent, recovered } = rig.events;
+  const cue = stall ? 'collect' : tower ? 'release' : 'contact';
+  const rest = stall ? built : tower ? armed : recovered;
+  const diff = (t, s) => +(t - s).toFixed(7);
+  const end = (t) => diff(span, t);
+  const clips = stall
     ? [
-        { name: 'Build', start: 0, duration: armed, events: { armed } },
+        { name: 'Build', start: 0, duration: built, events: { built } },
         {
-          name: 'Fire',
-          start: armed,
-          duration: end(armed),
-          events: { release: +(release - armed).toFixed(7), ready: end(armed) },
+          name: 'Cook',
+          start: built,
+          duration: diff(ready, built),
+          events: { cook: diff(cook, built), ready: diff(ready, built) },
+        },
+        {
+          name: 'Serve',
+          start: ready,
+          duration: end(ready),
+          events: { collect: diff(collect, ready), reset: diff(reset, ready) },
         },
       ]
-    : [
-        { name: 'Patrol', start: recovered, duration: end(recovered), events: { loop: end(recovered) } },
-        { name: 'Hit', start: 0, duration: recovered, events: { contact: 0, accent, recovered } },
-      ];
+    : tower
+      ? [
+          { name: 'Build', start: 0, duration: armed, events: { armed } },
+          {
+            name: 'Fire',
+            start: armed,
+            duration: end(armed),
+            events: { release: diff(release, armed), ready: end(armed) },
+          },
+        ]
+      : [
+          { name: 'Patrol', start: recovered, duration: end(recovered), events: { loop: end(recovered) } },
+          { name: 'Hit', start: 0, duration: recovered, events: { contact: 0, accent, recovered } },
+        ];
   // Texture bytes have already been loaded by the offline browser. Only
   // the animation and node hierarchy are needed for this CPU probe.
   const loader = new GLTFLoader().register(() => ({
@@ -528,7 +548,7 @@ async function checkSocket(file, item, fx) {
       assert.ok(angle < (0.05 * Math.PI) / 180, item.name + ' ' + part.name + ' at ' + seconds + 's');
     }
   };
-  inspect(tower ? armed : recovered);
+  inspect(rest);
   for (const [i, clip] of animations.entries()) {
     const { start, duration, events } = clips[i];
     assert.ok(Math.abs(clip.duration - duration) < 1e-6);

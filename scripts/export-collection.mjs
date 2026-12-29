@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 import { buildSync } from 'esbuild';
+import { festival, festivalRig, makeFestival } from '../examples/previews/festival.mjs';
 import { patrol, patrolRig, makePatrol } from '../examples/previews/patrol.mjs';
 import { sentries, sentryRig, makeSentry } from '../examples/previews/sentries.mjs';
 import { switches, switchRig, makeSwitch } from '../examples/previews/switches.mjs';
@@ -117,6 +118,7 @@ function exportModels(collection, readRig, makeModel) {
   }
   return selected;
 }
+const foodStands = exportModels(festival, festivalRig, makeFestival);
 const targets = exportModels(patrol, patrolRig, makePatrol);
 const towers = exportModels(sentries, sentryRig, makeSentry);
 const mechanisms = exportModels(switches, switchRig, makeSwitch);
@@ -185,6 +187,17 @@ include(
             : []),
           'Each GLB includes its textures. Particle layers are in the effect player.',
           'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
+          '',
+        ]
+      : []),
+    ...(foodStands.length
+      ? [
+          'Models/ includes ' + foodStands.length + ' festival food stands.',
+          'Build each stand once. Play Cook, then hold the last frame.',
+          'Play Serve when a customer takes the order. Use the moving pickup node at collect.',
+          'The GLB stores cue times in seconds in animation.extras.events.',
+          'After Serve you can play Cook again. Open.html includes the particles.',
+          'Mesh and texture data are CC0-1.0. Animation tracks are MIT.',
           '',
         ]
       : []),
