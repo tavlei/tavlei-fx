@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 import { buildSync } from 'esbuild';
+import { caravan, caravanRig, makeCaravan } from '../examples/previews/caravan.mjs';
 import { reveals, revealRig, makeReveal } from '../examples/previews/reveals.mjs';
 import { trees, treeRig, makeTree } from '../examples/previews/woodcut.mjs';
 import { wildlife, wildlifeRig, makeWildlife } from '../examples/previews/wildlife.mjs';
@@ -104,6 +105,12 @@ for (const pair of landmarks) {
   include('Models/' + pair.name + '.glb', makeLandmark(pair, rig, assets));
   buildings++;
 }
+const stalls = caravan.filter((item) => used.has(item.slug));
+for (const item of stalls) {
+  const rig = caravanRig(item, json('data/' + item.slug + '.json'));
+  const assets = new Map(rig.files.map((path) => [path, read('assets/' + path)]));
+  include('Models/' + item.name + '.glb', makeCaravan(item, rig, assets));
+}
 const props = reveals.filter((item) => used.has(item.slug));
 for (const item of props) {
   const rig = revealRig(item, json('data/' + item.slug + '.json'));
@@ -174,6 +181,17 @@ include(
           'Play Build once and keep its final pose. Loop Idle, then play Break once.',
           'Each GLB includes its textures. Particle layers are in the effect player.',
           'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
+          '',
+        ]
+      : []),
+    ...(stalls.length
+      ? [
+          'Models/ includes ' + stalls.length + ' folding buildings with Deploy and Pack clips.',
+          'Place the base on the ground. Play either clip once and hold its final pose.',
+          'Read times in seconds from each animation in the glTF JSON at extras.events.',
+          'Deploy marks release, brace and ready. Pack marks close, fold and packed.',
+          'Open.html adds sparks and ground rings. The GLB files embed the textures.',
+          'Meshes and textures are CC0-1.0. Animation tracks are MIT.',
           '',
         ]
       : []),

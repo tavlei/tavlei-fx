@@ -2,6 +2,7 @@
 // extract a textured effect as a nested project, preserving its chosen palette.
 import { hasDiorama } from '../examples/previews/diorama.mjs';
 import { hasModel, pairFor } from '../examples/previews/landmarks.mjs';
+import { caravanFor, caravanRig } from '../examples/previews/caravan.mjs';
 import { revealFor, revealRig } from '../examples/previews/reveals.mjs';
 import { Quaternion, QuaternionKeyframeTrack } from 'three';
 import { treeFor } from '../examples/previews/woodcut.mjs';
@@ -111,6 +112,7 @@ try {
       assert.ok(await p.locator('#model').isHidden());
     }
   }
+  assert.ok(await p.locator('#get-all').isHidden());
   const models = new Map();
   for (const row of rows.filter(pairFor)) {
     const pair = pairFor(row);
@@ -130,9 +132,10 @@ try {
     if (models.has(pair.name)) assert.ok(file.equals(models.get(pair.name)));
     else models.set(pair.name, file);
   }
-  for (const row of rows.filter((r) => treeFor(r) || revealFor(r))) {
+  for (const row of rows.filter((r) => treeFor(r) || revealFor(r) || caravanFor(r))) {
     const tree = treeFor(row);
-    const item = tree ?? revealFor(row);
+    const building = caravanFor(row);
+    const item = tree ?? building ?? revealFor(row);
     await focus(row);
     const [download] = await Promise.all([p.waitForEvent('download'), p.click('#model')]);
     const file = readFileSync(await download.path());
@@ -152,16 +155,24 @@ try {
     assert.equal(doc.meshes.length, new Set(parts.map((e) => e.render.mesh.file)).size);
     assert.deepEqual(
       doc.animations.map((c) => c.name),
-      [tree ? 'Fell' : 'Open'],
+      building ? ['Deploy', 'Pack'] : [tree ? 'Fell' : 'Open'],
     );
-    const [clip] = doc.animations;
-    assert.equal(clip.channels.length, parts.length * 3);
+    const [clip, reverse] = doc.animations;
+    for (const action of doc.animations) assert.equal(action.channels.length, parts.length * 3);
     const event = (id) => fx.emitters.find((e) => e.id === id).bursts[0].time;
-    assert.deepEqual(clip.extras.events, tree
+    assert.deepEqual(clip.extras.events, building
+      ? { release: event('release'), brace: event('brace'), ready: event('ready') }
+      : tree
       ? { cut: event('chips_0'), brush: event('contact_0'), land: event('contact_1') }
       : { unlock: event('unlock'), release: event('release'), accent: event('accent') });
 
     const seconds = fx.phases[0].end;
+    if (building) {
+      const backwards = (id) => Number((seconds - event(id)).toFixed(7));
+      assert.deepEqual(reverse.extras.events, {
+        close: backwards('ready'), fold: backwards('brace'), packed: backwards('release'),
+      });
+    }
     const start = 28 + file.readUInt32LE(12);
     const floats = (index) => {
       const a = doc.accessors[index],
@@ -177,7 +188,7 @@ try {
     // A fast tumbling coin can agree exactly at every key and still tip
     // too early in a game playing the clip at a higher refresh rate.
     if (!tree) {
-      const { models } = revealRig(item, fx);
+      const { models } = building ? caravanRig(item, fx) : revealRig(item, fx);
       for (const { sampler, target } of clip.channels) {
         if (target.path !== 'rotation') continue;
         const { input, output } = clip.samplers[sampler];
@@ -190,6 +201,37 @@ try {
           q.fromArray(interpolate.evaluate(t)).normalize();
           const error = q.angleTo(model.pose(t / seconds).rotation.normalize()) * 180 / Math.PI;
           assert.ok(error < 0.05, item.name + '/' + model.name + ' at ' + t + 's: ' + error + ' degrees');
+        }
+      }
+    }
+    if (building) {
+      // Check both directions at every key. The hanging stars use three
+      // different sizes. Mesh reuse must not erase their individual scales.
+      for (const { sampler, target } of clip.channels) {
+        const back = reverse.channels.find((c) =>
+          c.target.path === target.path && c.target.node === target.node);
+        const forward = clip.samplers[sampler];
+        const pack = reverse.samplers[back.sampler];
+        const a = floats(forward.input), b = floats(pack.input);
+        const v = floats(forward.output), w = floats(pack.output);
+        const d = target.path === 'rotation' ? 4 : 3;
+        assert.equal(a.length, b.length);
+        assert.equal(v.length, w.length);
+        for (let i = 0; i < a.length; i++) {
+          const j = a.length - 1 - i;
+          assert.ok(Math.abs(a[i] + b[j] - seconds) < 1e-6);
+          if (i) assert.ok(b[i] > b[i-1]);
+          if (d === 4) {
+            const first = new Quaternion().fromArray(v, d*i).normalize();
+            const second = new Quaternion().fromArray(w, d*j).normalize();
+            assert.ok(first.angleTo(second) < 0.00001);
+          } else {
+            for (let k = 0; k < d; k++) {
+              assert.ok(Math.abs(v[d*i+k] - w[d*j+k]) < 1e-6);
+              if (target.path === 'scale')
+                assert.equal(v[d*i+k], Math.fround(parts[target.node].size));
+            }
+          }
         }
       }
     }

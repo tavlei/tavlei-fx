@@ -128,6 +128,21 @@ try {
   await page.locator('#play').waitFor();
   assert.equal(await page.inputValue('#collection'), group);
   assert.equal(await page.locator('#cards button:visible').count(), inGroup.length);
+  if (inGroup.length <= 12) {
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll('#cards button:not([hidden]) img')].every((img) => img.naturalWidth > 0),
+    );
+  }
+  const archive = page.locator('#collection-zip');
+  const all = page.locator('#get-all details');
+  assert.equal(await all.evaluate((el) => el.open), false);
+  await all.locator('summary').click();
+  const selected = await all.locator('a[data-set]').evaluateAll(
+    (links, key) => links.find((a) => a.dataset.set === key)?.href, group,
+  );
+  assert.equal(await archive.isVisible(), !!selected);
+  if (selected) assert.equal(await archive.getAttribute('href'), selected);
+  await all.locator('summary').click();
   await page.locator('#next').click();
   await page.locator('#play').waitFor();
   const shared = new URL(page.url());

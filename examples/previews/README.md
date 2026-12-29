@@ -16,6 +16,21 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
 
+## Caravan
+
+[Deploy a fruit cart](https://tavlei.github.io/tavlei-fx/preview/?set=Caravan&fx=spawn%2Forchard_cart%2Ftoon) or [download all four buildings](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Caravan.zip). The GLBs in `Models/` have two 2.9 s clips each. Place the origin on the ground. Play `Deploy` once and hold the final frame until the player folds the building with `Pack`.
+
+| Building | Release | Brace | Ready |
+| --- | --- | --- | --- |
+| Tent | Roof slides in | Feet reach their stops | Pennant stands upright |
+| Fruit cart | Awning lifts | Corner posts extend | Counter opens and sign rises |
+| Clock tower | Upper tier rises | Clock house seats | Cuckoo comes out |
+| Puppet theatre | Stage rises | Arch locks | Curtains part |
+
+Read the times in seconds from `animations[i].extras.events` in the glTF JSON. Enable interaction on `ready`. The reverse clip marks `close`, `fold` and `packed`. If the player interrupts deployment at time `t`, start `Pack` at `2.9 - t` and skip markers that already passed. Use the current game state to decide whether the shop can open. Scrubbing the animation must never sell an item.
+
+The gallery plays the forward effect with sparks and light rings. The GLBs contain the rigid parts, materials and animation. Art selection and a Unity comparison are still pending.
+
 ## Reveals
 
 [Open a treasure chest](https://tavlei.github.io/tavlei-fx/preview/?set=Reveals&fx=spawn%2Fcoin_coffer%2Ftoon) or [download the four props](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Reveals.zip). Each comes with an animated GLB in `Models/`. Play `Open` once at ground level and hold the final pose. Open `Open.html` for the particles and a scrubber.
