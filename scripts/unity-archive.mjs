@@ -15,7 +15,7 @@ if (version === '--check' || version === '--metadata') {
 }
 const npm = process.env.npm_execpath;
 if (!npm || !/^\d+\.\d+\.\d+-preview\.\d+$/.test(version ?? ''))
-  throw Error('Use npm run unity:archive -- 0.1.0-preview.5');
+  throw Error('Use npm run unity:archive -- 0.1.0-preview.6');
 execFileSync(process.execPath, [npm, 'run', 'fx:check'], { stdio: 'inherit' });
 checkMetadata();
 const out = resolve('out');

@@ -13,12 +13,16 @@ npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v{{ver
 ```sh
 npm install -D https://github.com/tavlei/tavlei-fx/releases/download/v{{version}}/tavlei-fx-tools-{{version}}.tgz
 npx tavlei-fx find "fire wings" --code unity
+npx tavlei-fx find "ice ring on landing" --code three
+npx tavlei-fx find projectile/missile:fire --event launch --code unity
 npx tavlei-fx find "ice nova" --limit 3 --json
 npx tavlei-fx show projectile/orb:fire --json
 npx tavlei-fx list --role beam
 ```
 
 The `show` command prints one example per available style. The first match in `find --json` includes `example.source` for three.js, `example.unity.source` for Unity 6 URP and optional cleanup for each. Use `example.poster` for a palette-specific PNG or `example.preview` for WebGL playback. Check the asset list before copying an effect. Unity visual parity is under review. See [Unity setup](https://github.com/tavlei/tavlei-fx#unity) for C#. The `authored` paths resolve from the root of this package. For game integration, use the [three.js runtime and Vite plugin](https://github.com/tavlei/tavlei-fx#threejs). The tools package contains no media.
+
+For game events, use a phrase such as `ice ring on landing` or supply `--event` explicitly. With `--json`, read `example.gameplay` for the trigger, the two engine calls and a verification task. A plain `show` lists compatible events for each style. [See the launch example](https://tavlei.github.io/tavlei-fx/?fx=projectile%2Fmissile%3Afire&style=toon&event=launch&engine=unity).
 
 ## Local MCP over stdio
 
