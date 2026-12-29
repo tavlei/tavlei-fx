@@ -1,6 +1,6 @@
 // One target-anchored prop is a set of rigid parts. Validate files and
 // joints against a collection's list before reading any external asset.
-import { animatedPart } from './animated.mjs';
+import { animatedModel, animatedPart, stablePose } from './animated.mjs';
 
 const check = (ok, message) => {
   if (!ok) throw Error('Prop needs ' + message);
@@ -45,6 +45,38 @@ export function propRig(item, fx, family, markers) {
     ),
     events,
   };
+}
+
+// Use the same poses in both directions. A marker at t seconds on the
+// opening action is at duration - t on the return journey.
+export function reversibleModel(item, rig, assets, forward, reverse, markers) {
+  const { models, textures, knots, events } = rig;
+  const seconds = models[0].seconds;
+  const backwards = {};
+  for (const [name, event] of Object.entries(markers)) {
+    check(Object.hasOwn(events, event), 'a forward event for ' + name);
+    backwards[name] = Number((seconds - events[event]).toFixed(7));
+  }
+  return animatedModel(
+    {
+      name: item.name,
+      effects: [item.slug],
+      models,
+      textures,
+      rest: (p) => stablePose(p.pose(0)),
+      clips: [
+        { name: forward, seconds, knots, events, read: (p, t) => stablePose(p.pose(t)) },
+        {
+          name: reverse,
+          seconds,
+          knots: knots.map((t) => 1 - t).reverse(),
+          events: backwards,
+          read: (p, t) => stablePose(p.pose(1 - t)),
+        },
+      ],
+    },
+    assets,
+  );
 }
 
 // FXIR interpolates XYZ angles. glTF interpolates a single quaternion.

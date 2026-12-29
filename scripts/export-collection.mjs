@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 import { buildSync } from 'esbuild';
+import { switches, switchRig, makeSwitch } from '../examples/previews/switches.mjs';
 import { caravan, caravanRig, makeCaravan } from '../examples/previews/caravan.mjs';
 import { reveals, revealRig, makeReveal } from '../examples/previews/reveals.mjs';
 import { trees, treeRig, makeTree } from '../examples/previews/woodcut.mjs';
@@ -105,30 +106,20 @@ for (const pair of landmarks) {
   include('Models/' + pair.name + '.glb', makeLandmark(pair, rig, assets));
   buildings++;
 }
-const stalls = caravan.filter((item) => used.has(item.slug));
-for (const item of stalls) {
-  const rig = caravanRig(item, json('data/' + item.slug + '.json'));
-  const assets = new Map(rig.files.map((path) => [path, read('assets/' + path)]));
-  include('Models/' + item.name + '.glb', makeCaravan(item, rig, assets));
+function exportModels(collection, readRig, makeModel) {
+  const selected = collection.filter((item) => used.has(item.slug));
+  for (const item of selected) {
+    const rig = readRig(item, json('data/' + item.slug + '.json'));
+    const assets = new Map(rig.files.map((path) => [path, read('assets/' + path)]));
+    include('Models/' + item.name + '.glb', makeModel(item, rig, assets));
+  }
+  return selected;
 }
-const props = reveals.filter((item) => used.has(item.slug));
-for (const item of props) {
-  const rig = revealRig(item, json('data/' + item.slug + '.json'));
-  const assets = new Map(rig.files.map((path) => [path, read('assets/' + path)]));
-  include('Models/' + item.name + '.glb', makeReveal(item, rig, assets));
-}
-const timber = trees.filter((t) => used.has(t.slug));
-for (const species of timber) {
-  const rig = treeRig(species, json('data/' + species.slug + '.json'));
-  const assets = new Map(rig.files.map((path) => [path, read('assets/' + path)]));
-  include('Models/' + species.name + '.glb', makeTree(species, rig, assets));
-}
-const animals = wildlife.filter((a) => used.has(a.slug));
-for (const animal of animals) {
-  const rig = wildlifeRig(animal, json('data/' + animal.slug + '.json'));
-  const assets = new Map(rig.files.map((path) => [path, read('assets/' + path)]));
-  include('Models/' + animal.name + '.glb', makeWildlife(animal, rig, assets));
-}
+const mechanisms = exportModels(switches, switchRig, makeSwitch);
+const stalls = exportModels(caravan, caravanRig, makeCaravan);
+const props = exportModels(reveals, revealRig, makeReveal);
+const timber = exportModels(trees, treeRig, makeTree);
+const animals = exportModels(wildlife, wildlifeRig, makeWildlife);
 // Chrome and WebKit cannot fetch arbitrary file:// URLs. Images can stay
 // ordinary local files. This small index maps every other file to its
 // numbered script. The viewer shares repeated loads between selections.
@@ -181,6 +172,19 @@ include(
           'Play Build once and keep its final pose. Loop Idle, then play Break once.',
           'Each GLB includes its textures. Particle layers are in the effect player.',
           'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
+          '',
+        ]
+      : []),
+    ...(mechanisms.length
+      ? [
+          'Models/ includes ' + mechanisms.length + ' puzzle mechanisms with Activate and Reset clips.',
+          'Start in the idle pose. Play Activate once and hold the last frame. Use Reset to return.',
+          'Read extras.events on each animation. All times are in seconds.',
+          'Activate marks touch, trigger and ready. Wait for ready before opening the door collider.',
+          'Reset marks retract, release and idle. Block the doorway before starting Reset.',
+          'To reverse in motion, start the opposite clip at its duration minus the elapsed time.',
+          'Each GLB embeds its textures. Open.html also plays the particles.',
+          'Mesh and texture data are CC0-1.0. Animation tracks are MIT.',
           '',
         ]
       : []),

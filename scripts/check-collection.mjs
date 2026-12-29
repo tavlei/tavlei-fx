@@ -2,6 +2,7 @@
 // extract a textured effect as a nested project, preserving its chosen palette.
 import { hasDiorama } from '../examples/previews/diorama.mjs';
 import { hasModel, pairFor } from '../examples/previews/landmarks.mjs';
+import { switchFor, switchRig } from '../examples/previews/switches.mjs';
 import { caravanFor, caravanRig } from '../examples/previews/caravan.mjs';
 import { revealFor, revealRig } from '../examples/previews/reveals.mjs';
 import { Quaternion, QuaternionKeyframeTrack } from 'three';
@@ -132,10 +133,11 @@ try {
     if (models.has(pair.name)) assert.ok(file.equals(models.get(pair.name)));
     else models.set(pair.name, file);
   }
-  for (const row of rows.filter((r) => treeFor(r) || revealFor(r) || caravanFor(r))) {
+  for (const row of rows.filter((r) => treeFor(r) || revealFor(r) || caravanFor(r) || switchFor(r))) {
     const tree = treeFor(row);
     const building = caravanFor(row);
-    const item = tree ?? building ?? revealFor(row);
+    const mechanism = switchFor(row);
+    const item = tree ?? building ?? mechanism ?? revealFor(row);
     await focus(row);
     const [download] = await Promise.all([p.waitForEvent('download'), p.click('#model')]);
     const file = readFileSync(await download.path());
@@ -155,21 +157,25 @@ try {
     assert.equal(doc.meshes.length, new Set(parts.map((e) => e.render.mesh.file)).size);
     assert.deepEqual(
       doc.animations.map((c) => c.name),
-      building ? ['Deploy', 'Pack'] : [tree ? 'Fell' : 'Open'],
+      mechanism ? ['Activate', 'Reset'] : building ? ['Deploy', 'Pack'] : [tree ? 'Fell' : 'Open'],
     );
     const [clip, reverse] = doc.animations;
     for (const action of doc.animations) assert.equal(action.channels.length, parts.length * 3);
     const event = (id) => fx.emitters.find((e) => e.id === id).bursts[0].time;
-    assert.deepEqual(clip.extras.events, building
+    assert.deepEqual(clip.extras.events, mechanism
+      ? { touch: event('touch'), trigger: event('trigger'), ready: event('ready') }
+      : building
       ? { release: event('release'), brace: event('brace'), ready: event('ready') }
       : tree
       ? { cut: event('chips_0'), brush: event('contact_0'), land: event('contact_1') }
       : { unlock: event('unlock'), release: event('release'), accent: event('accent') });
 
     const seconds = fx.phases[0].end;
-    if (building) {
+    if (building || mechanism) {
       const backwards = (id) => Number((seconds - event(id)).toFixed(7));
-      assert.deepEqual(reverse.extras.events, {
+      assert.deepEqual(reverse.extras.events, mechanism ? {
+        retract: backwards('ready'), release: backwards('trigger'), idle: backwards('touch'),
+      } : {
         close: backwards('ready'), fold: backwards('brace'), packed: backwards('release'),
       });
     }
@@ -188,7 +194,8 @@ try {
     // A fast tumbling coin can agree exactly at every key and still tip
     // too early in a game playing the clip at a higher refresh rate.
     if (!tree) {
-      const { models } = building ? caravanRig(item, fx) : revealRig(item, fx);
+      const readRig = mechanism ? switchRig : building ? caravanRig : revealRig;
+      const { models } = readRig(item, fx);
       for (const { sampler, target } of clip.channels) {
         if (target.path !== 'rotation') continue;
         const { input, output } = clip.samplers[sampler];
@@ -204,7 +211,7 @@ try {
         }
       }
     }
-    if (building) {
+    if (building || mechanism) {
       // Check both directions at every key. The hanging stars use three
       // different sizes. Mesh reuse must not erase their individual scales.
       for (const { sampler, target } of clip.channels) {
