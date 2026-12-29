@@ -207,6 +207,8 @@ npm install
 npm run dev
 ```
 
+[Lead a moving target](https://tavlei.github.io/tavlei-fx/guides/lead-shot/). Compare the same shot with and without lead. Copy the three.js code or [download the working scene](https://tavlei.github.io/tavlei-fx/guides/lead-shot/Tavlei-FX-Lead-Shot.zip) with eight animated GLBs.
+
 [Open the owl gate](https://tavlei.github.io/tavlei-fx/guides/owl-gate/). Reverse four animated GLBs from the Switches preview mid-motion. [Download the example](https://tavlei.github.io/tavlei-fx/guides/owl-gate/Tavlei-FX-Owl-Gate.zip) with the three.js helper and an offline player.
 
 [Keep a ground ring visible](https://tavlei.github.io/tavlei-fx/guides/ground-contact/). Tilt the camera and compare three.js depth settings. Check that a raised step still hides the ring, then copy the material settings or the landing call.
