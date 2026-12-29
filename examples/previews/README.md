@@ -16,6 +16,19 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 [Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
 
+## Switches
+
+[Open the owl door](https://tavlei.github.io/tavlei-fx/preview/?set=Switches&fx=spawn%2Fowl_door%2Ftoon) or [download all four mechanisms](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Switches.zip). The `Models/` folder has one GLB per puzzle piece. Place its origin on the floor. Play `Activate` once, hold the final pose and play `Reset` to reverse it. Both clips last 2.9 seconds. The full FXIR playback in `Open.html` adds sparks and clears at three seconds.
+
+| Mechanism | Touch | Trigger | Ready |
+| --- | --- | --- | --- |
+| Finch lever | Handle takes up tension | Latch trips | Signal flag rises |
+| Lily plate | Plate descends | Plate bottoms out | Seed floats above the petals |
+| Sun mirror | Disk begins to turn | Mirror faces forward | Rim reaches its stop |
+| Owl door | Seal rises | Hinges release | Passage is clear |
+
+Read the seconds from `clip.userData.events` after loading the GLB with three.js GLTFLoader. Test the interval `previous < event && event <= current` so a long frame cannot skip an event. When the player reverses mid-move, start the other clip at `duration - elapsed`. Reset has `retract`, `release` and `idle` markers. Keep the game in charge of collisions. Wait for `ready` before allowing passage and check the doorway is empty before closing it.
+
 ## Caravan
 
 [Deploy a fruit cart](https://tavlei.github.io/tavlei-fx/preview/?set=Caravan&fx=spawn%2Forchard_cart%2Ftoon) or [download all four buildings](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Caravan.zip). The GLBs in `Models/` have two 2.9 s clips each. Place the origin on the ground. Play `Deploy` once and hold the final frame until the player folds the building with `Pack`.

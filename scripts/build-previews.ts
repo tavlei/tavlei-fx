@@ -31,6 +31,10 @@ const rig = JSON.parse(readFileSync('spec/render-rig.json', 'utf8'));
 // In these shots the widest silhouette is water after the prop has left.
 // Select an existing checked frame while the moving object is still visible.
 const actionFrames = new Map([
+  ['spawn/finch_lever/toon', 'frame_08.png'],
+  ['spawn/lily_plate/toon', 'frame_07.png'],
+  ['spawn/sun_mirror/toon', 'frame_08.png'],
+  ['spawn/owl_door/toon', 'frame_02.png'],
   ['spawn/ridge_tent/toon', 'frame_06.png'],
   ['spawn/orchard_cart/toon', 'frame_07.png'],
   ['spawn/cuckoo_tower/toon', 'frame_07.png'],
