@@ -413,6 +413,7 @@ export function buildPublic(data, registry) {
     '- [Interrupt an animated model at the current pose](' + arena + '/guides/model-break/)',
     '- [Attach a three.js effect to a point on a local GLB](' + arena + '/place/)',
     '- [Reverse four linked GLB animations in three.js](' + arena + '/guides/owl-gate/)',
+    '- [Play five waves, replay hits and copy calls for three.js or Unity](' + arena + '/harbor/)',
     '- [Aim a tower at a moving bullseye in three.js](' + arena + '/guides/lead-shot/)',
     '- [Animated GLB previews, clip times, named events and sockets](' + arena + '/models/models.json)',
     '',
