@@ -41,7 +41,7 @@ export function animatedPart(fx, e, family, name) {
       (family === 'wood' ? e.anchor === 'source' && e.aim : e.anchor === 'target' && !e.aim) &&
       e.speed === 0 &&
       e.rate === 0 &&
-      e.size === 1 &&
+      (e.size === 1 || (family === 'caravan' && Number.isFinite(e.size) && e.size > 0)) &&
       e.lifetime > phase.end &&
       e.bursts.length === 1 &&
       e.bursts[0].time === 0 &&
@@ -55,7 +55,7 @@ export function animatedPart(fx, e, family, name) {
     'needs an animated local part',
   );
   check(
-    ['yard', 'flight', 'wood', 'reveal'].includes(family) &&
+    ['yard', 'flight', 'wood', 'reveal', 'caravan'].includes(family) &&
       /^meshes\/[a-z0-9_]+\.mesh\.json$/.test(mesh) &&
       mesh.startsWith('meshes/' + family + '_') &&
       /^textures\/procedural\/[a-z0-9_]+\.png$/.test(texture) &&
@@ -71,7 +71,7 @@ export function animatedPart(fx, e, family, name) {
       const translation = e.offsetOverPhase.map((keys) => sample(keys, t));
       const angles = e.rotation3dOverPhase.map((keys) => sample(keys, t) * degrees);
       const rotation = new Quaternion().setFromEuler(new Euler(...angles, 'XYZ'));
-      const size = sample(e.sizeOverLifetime, (t * phase.end) / e.lifetime);
+      const size = e.size * sample(e.sizeOverLifetime, (t * phase.end) / e.lifetime);
       return { translation, rotation, scale: [size, size, size] };
     },
   };

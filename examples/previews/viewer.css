@@ -111,10 +111,34 @@ nav {
   font-weight: 600;
 }
 #get-all {
-  margin-bottom: 0.42rem;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 2px 0 10px;
+  font-size: 14px;
 }
 #get-all a {
   color: var(--accent);
+  white-space: nowrap;
+}
+#get-all details {
+  flex: 1 1 170px;
+}
+#get-all summary {
+  cursor: pointer;
+  color: var(--muted);
+  padding-block: 6px;
+}
+#get-all summary:hover {
+  color: var(--accent);
+}
+.archives {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+}
+.archives a {
+  padding: 9px 0;
 }
 .star b {
   font-weight: inherit;
@@ -289,7 +313,7 @@ h1 {
 }
 .actions {
   flex-wrap: wrap;
-  gap: 12px 16px;
+  gap: 4px 16px;
   font-size: 14px;
   margin: 18px 0 12px;
 }
@@ -425,6 +449,9 @@ h2 {
   display: block;
   overflow: hidden;
 }
+#cards img:not([src]) {
+  visibility: hidden;
+}
 #cards img {
   display: block;
   width: 100%;
@@ -456,6 +483,12 @@ h2 {
     padding-inline: 15px;
   }
 }
+@media (min-width: 900px) and (max-width: 1240px) {
+  canvas {
+    top: 55px;
+    height: calc(100% - 79px);
+  }
+}
 @media (max-width: 899px) {
   header {
     height: 54px;
@@ -485,6 +518,10 @@ h2 {
     flex: none;
     height: clamp(312px, 47svh, 510px);
     min-height: 0;
+  }
+  canvas {
+    top: 47px;
+    height: calc(100% - 72px);
   }
   .top {
     top: 10px;
@@ -588,6 +625,11 @@ h2 {
   }
   .controls select {
     padding: 0 4px;
+  }
+}
+@media (max-width: 563px), (min-width: 900px) and (max-width: 1560px) {
+  #cards.quartet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (prefers-reduced-motion: reduce) {

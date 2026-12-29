@@ -4,6 +4,7 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
+import { caravanFor } from './caravan.mjs';
 import { revealFor } from './reveals.mjs';
 import { treeFor } from './woodcut.mjs';
 import { wildlifeFor } from './wildlife.mjs';
@@ -102,7 +103,13 @@ function fit() {
 function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
-  if (active && revealFor(active) && !el('setting').value) {
+  if (active && caravanFor(active) && !el('setting').value) {
+    const { to } = placementFor(fx, rig);
+    const { key } = caravanFor(active);
+    const height = { tent: 0.916, cart: 1.233, tower: 1.363, stage: 1.103 }[key];
+    controls.target.set(to[0], to[1] + height, to[2]);
+    camera.position.set(key === 'cart' ? -0.33 : 0.27, key === 'stage' ? 1.07 : 1.624, key === 'stage' ? 4.576 : 5.43).add(controls.target);
+  } else if (active && revealFor(active) && !el('setting').value) {
     const { to } = placementFor(fx, rig);
     controls.target.set(to[0], to[1] + 1.08, to[2]);
     camera.position.set(-0.44, 1.81, 4.7).add(controls.target);
@@ -200,7 +207,9 @@ function select(row, element) {
   fx = null;
   active = row;
   el('model').hidden = !hasModel(row);
-  el('model').title = revealFor(row)
+  el('model').title = caravanFor(row)
+    ? 'Deploy opens the building. Pack folds it up. Both clips include three timed events.'
+    : revealFor(row)
     ? 'Play Open once. Read unlock, release and accent from the animation events.'
     : treeFor(row)
     ? 'Play Fell once. The tree starts upright and lands along its local +X axis.'
@@ -212,6 +221,20 @@ function select(row, element) {
   el('export-status').textContent = '';
   showPalette(row, element);
   offerModule?.({ slug: row.slug, element: chosen, study: true });
+  if (!local) {
+    const archive = [...el('get-all').querySelectorAll('a[data-set]')].find(
+      (a) => a.dataset.set === row.collection,
+    );
+    const direct = el('collection-zip');
+    direct.hidden = !archive;
+    if (archive) {
+      direct.href = archive.href;
+      direct.textContent = archive.textContent.replace(' ↓', ' ZIP ↓');
+    } else {
+      direct.removeAttribute('href');
+      direct.textContent = '';
+    }
+  }
   el('name').textContent = title(row);
   document.title = title(row) + ' · Tavlei FX';
   el('summary').textContent = row.description;
@@ -298,8 +321,17 @@ function filter() {
         ].join(' '),
       ).includes(q),
   );
+  el('cards').classList.toggle('quartet', visible.length === 4);
   const allowed = new Set(visible.map((row) => row.slug));
   for (const [slug, card] of names) card.hidden = !allowed.has(slug);
+  // Small filtered groups fit in one request batch, even below the fold.
+  if (visible.length <= 12) {
+    for (const row of visible) {
+      const img = names.get(row.slug).querySelector('img');
+      img.loading = 'eager';
+      if (!img.hasAttribute('src')) img.src = 'thumbs/' + row.slug + '.png';
+    }
+  }
   el('count').textContent =
     (visible.length === list.length ? list.length : visible.length + ' of ' + list.length) + ' effects';
   el('empty').hidden = visible.length !== 0;
@@ -439,6 +471,10 @@ el('model').onclick = async () => {
     const payload = await prepareDiorama(active, signal);
     if (signal.aborted) return;
     saveDownload(payload);
+    if (caravanFor(active)) {
+      status.textContent = 'Play Deploy once and hold the last frame. Play Pack to fold it up. The ZIP includes the particles.';
+      return;
+    }
     if (revealFor(active)) {
       status.textContent = 'Play Open once and hold the last frame. The clip includes three event times. Use Download ZIP for particles.';
       return;
@@ -633,7 +669,7 @@ async function start() {
       controls.minDistance = 2;
       controls.maxDistance = 15;
       pose = bindHarbor(scene, controls, el, () => {
-        if (active?.collection === 'Footfalls' || (active && (treeFor(active) || revealFor(active)))) resetCamera();
+        if (active?.collection === 'Footfalls' || (active && (treeFor(active) || revealFor(active) || caravanFor(active)))) resetCamera();
         draw = true;
         if (active) editLink();
         if (active && !local) history.replaceState(null, '', shareUrl());
