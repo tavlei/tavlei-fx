@@ -850,7 +850,12 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [decal, ring, core, smoke, sparks, light]
-    variants: [rise, drop, totem, elemental_form, swarm, turret, familiar, clone, weapon]
+    variants: [rise, drop, totem, elemental_form, swarm, turret, familiar, clone, weapon, koi_spout, acorn_sling, prism_spire, storm_belfry]
+    variant_specs:
+      koi_spout: [toon, water, damage]
+      acorn_sling: [toon, nature, damage]
+      prism_spire: [toon, ice, damage]
+      storm_belfry: [toon, lightning, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
       elemental_form: "matter swirls together into a body shape, then solidifies with a burst"
       swarm: "a cloud of insects gathers from all sides and takes a shape"
@@ -859,6 +864,10 @@ values:
       familiar: "a small creature pops out of a swirl of motes beside the caster"
       clone: "copies of the caster split off with a shimmer and an outline flash"
       weapon: "floating weapons appear around the caster with a glint each"
+      koi_spout: "A painted koi on a tiled roof flicks its fins and spits a fan of water. A short kick sends the barrel back into its brass collar."
+      acorn_sling: "A little oak keep draws its wooden arm back and launches a spinning acorn from a brass cup. The sling rebounds as two leaves unfold."
+      prism_spire: "A blue prism rises above a snowbound spire. Its three brass lenses converge on a crystal point before the freezing pulse."
+      storm_belfry: "A copper bell swings between two carved columns and throws a fork of lightning as the clapper strikes the lip."
     synonyms:
       en: [summon, conjure, call]
       zh: [召唤]

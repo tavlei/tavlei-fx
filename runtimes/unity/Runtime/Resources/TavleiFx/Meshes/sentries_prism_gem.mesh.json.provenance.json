@@ -1,0 +1,12 @@
+{
+  "asset": "sentries_prism_gem.mesh.json",
+  "kind": "Double-ended faceted ice crystal with a gold mounting around its equator",
+  "triangles": 252,
+  "generator": {
+    "script": "tools/meshes/sentries.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

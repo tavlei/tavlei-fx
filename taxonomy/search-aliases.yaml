@@ -7,6 +7,62 @@
 # Add an entry when a fixture phrase in spec/test/search.test.ts misses; keep it short.
 aliases:
   - terms:
+      en: ["koi water tower","summon a koi cannon","water spout turret"]
+      ru: ["башня с карпом","водомёт в виде карпа","водяная пушка кои"]
+      zh: ["锦鲤水炮","召唤鲤鱼水塔"]
+      ja: ["鯉の放水塔","錦鯉の水鉄砲"]
+    context:
+      en: [["koi","spout"],["tower","cannon","turret"]]
+      ru: [["карп*","кои"],["башн*","водом*","пушк*"]]
+      zh: [["鲤鱼","锦鲤"],["水炮","水塔"]]
+      ja: [["鯉"],["放水塔","水鉄砲"]]
+    role: summon
+    variant: summon/koi_spout
+    element: water
+    unverified: true
+  - terms:
+      en: ["acorn catapult","oak sling tower","acorn launcher"]
+      ru: ["катапульта с желудями","дубовая башня с пращой","ореховый метатель"]
+      zh: ["橡果投石机","橡树投弹塔"]
+      ja: ["どんぐりの投石機","樫の投擲塔"]
+    context:
+      en: [["acorn","oak"],["catapult","sling","launcher"]]
+      ru: [["желуд*","дубов*","орехов*"],["катапульт*","пращ*","метат*"]]
+      zh: [["橡果","橡树"],["投石机","投弹塔"]]
+      ja: [["どんぐり","樫"],["投石機","投擲塔"]]
+    role: summon
+    variant: summon/acorn_sling
+    element: nature
+    unverified: true
+  - terms:
+      en: ["frost prism tower","focusing ice spire","crystal lens turret"]
+      ru: ["ледяная призматическая башня","морозный шпиль с линзой","кристальная турель"]
+      zh: ["冰晶棱镜塔","聚光冰塔"]
+      ja: ["氷のプリズム塔","氷晶の集光塔"]
+    context:
+      en: [["prism","focusing","lens"],["tower","spire","turret"]]
+      ru: [["призмат*","линз*","кристальн*"],["башн*","шпил*","турел*"]]
+      zh: [["冰晶","聚光"],["棱镜塔","冰塔"]]
+      ja: [["氷","氷晶"],["プリズム塔","集光塔"]]
+    role: summon
+    variant: summon/prism_spire
+    element: ice
+    unverified: true
+  - terms:
+      en: ["lightning bell tower","storm belfry","thunder bell turret"]
+      ru: ["грозовая колокольня","колокол молний","громовая башня с колоколом"]
+      zh: ["雷电钟楼","闪电鸣钟塔"]
+      ja: ["雷の鐘楼","稲妻の鐘塔"]
+    context:
+      en: [["lightning","storm","thunder"],["bell","belfry"]]
+      ru: [["грозов*","молни*","громов*"],["колокол*"]]
+      zh: [["雷电","闪电"],["钟楼","鸣钟塔"]]
+      ja: [["雷","稲妻"],["鐘楼","鐘塔"]]
+    role: summon
+    variant: summon/storm_belfry
+    element: lightning
+    unverified: true
+  - terms:
       en: [fireball, fire ball]
       ru: [огненный шар, огненный шарик, фаербол, файербол]
       zh: [火球, 火球术]
