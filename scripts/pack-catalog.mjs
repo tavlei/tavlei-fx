@@ -106,7 +106,7 @@ const hero = between('<section class="hero wrap"', '<section class="wrap example
   .replace('</form>', '</div>')
   .replace('type="submit"', 'type="button"')
   .replace('href="catalog/"', 'href="' + site + 'catalog/"')
-  .replace(/href="guides\/(moving-wings|projectile-impact)\/"/g, 'href="guides/$1/index.html"')
+  .replace(/href="guides\/(moving-wings|projectile-impact|ground-contact)\/"/g, 'href="guides/$1/index.html"')
   .replaceAll('href="https://', 'target="_blank" rel="noopener noreferrer" href="https://');
 if (!hero.includes('id="library"') || hero.includes('{{count}}') || hero.includes('<form')) throw Error('Check the portable picker');
 const github = between('<a class="github"', '</header>').replace(
@@ -156,7 +156,7 @@ add(
 );
 add('embed/files.js', 'globalThis.TavleiFiles=' + JSON.stringify(files) + ';\n');
 add('embed/frame.js', bundle('examples/portable/frame.js'));
-for (const name of ['impact', 'flight']) await buildGuide(name, { add, resource });
+for (const name of ['impact', 'flight', 'ground']) await buildGuide(name, { add, resource });
 add('licenses/assets.json', JSON.stringify(sources, null, 2));
 const licenses = [
   'LICENSE.txt',
@@ -180,7 +180,7 @@ add(
 Extract the entire archive first. Open index.html in your browser.
 Pick an effect by role or type a description. Change the style and element in the preview, then choose an engine. Try "ice nova on landing" to use the ground contact in your game. Choose No event to restore the sample code. Copy code or a task for a coding agent.
 
-Try both interactive lessons in the setup section. Compare impact timing on a moving target, or attach wings to a flying character.
+Try the interactive lessons in the setup section. Time a moving impact, attach wings in flight or keep a ring visible on level ground.
 
 The catalog, stills, animation and lessons work offline. Use WebGL 2 for motion. The external links, installation and shared links need the internet. The ZIP contains a preview tool. Install the game runtime separately.
 

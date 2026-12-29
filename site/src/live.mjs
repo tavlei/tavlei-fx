@@ -406,6 +406,7 @@ export function buildPublic(data, registry) {
     '',
     '- [Compare motion offline with MCP](' + project + '/tree/main/tools/cli#desktop-bundle)',
     '- [Time an impact on a moving target](' + arena + '/guides/projectile-impact/)',
+    '- [Prevent z-fighting on flat ground in three.js](' + arena + '/guides/ground-contact/)',
     '- [Attach wings to an actor](' + arena + '/guides/moving-wings/)',
     '- [Place a print at each step](' + arena + '/guides/footfalls/)',
     '- [Aim a falling tree and time two contacts](' + arena + '/guides/tree-fall/)',

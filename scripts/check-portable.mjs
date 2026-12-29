@@ -159,8 +159,17 @@ try {
   await frame.locator('#play').click();
   await frame.locator('canvas').waitFor();
   assert.ok((await frame.locator('canvas').screenshot()).length > 1800);
-  // Follow links from the catalog into both lessons and back to an exact
-  // selection. Directories do not resolve to index.html over file URLs.
+  // The three guides all resolve offline over file URLs.
+  await offline.click('a[href="guides/ground-contact/index.html"]');
+  await offline.locator('#angle').waitFor();
+  await offline.selectOption('#compare', 'through');
+  await offline.click('[data-color=arcane]');
+  assert.match(await offline.textContent('#call'), /nova\/ring:arcane/);
+  assert.equal(await offline.getAttribute('#module', 'href'),
+    '../../index.html?fx=nova%2Fring%3Aarcane&style=toon&event=landing');
+  await offline.click('#module');
+  await offline.waitForFunction(() => document.querySelector('#selected-id')?.textContent === 'nova/ring:arcane');
+  assert.equal(await offline.inputValue('#trigger'), 'landing');
   await offline.click('a[href="guides/moving-wings/index.html"]');
   await offline.locator('#height:enabled').waitFor();
   await offline.click('[data-look=flame]');

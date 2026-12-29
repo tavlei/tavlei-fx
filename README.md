@@ -189,6 +189,8 @@ npm install
 npm run dev
 ```
 
+[Keep a ground ring visible](https://tavlei.github.io/tavlei-fx/guides/ground-contact/). Tilt the camera and compare three.js depth settings. Check that a raised step still hides the ring, then copy the material settings or the landing call.
+
 [Attach wings to a moving player](https://tavlei.github.io/tavlei-fx/guides/moving-wings/). Move both mages, land and take off again. Copy the loop and cleanup code for three.js or Unity.
 
 [Compare a timer and a hit event](https://tavlei.github.io/tavlei-fx/guides/projectile-impact/) on a moving target. Pause the shot, switch between three flight paths and copy the event code or share a frame.

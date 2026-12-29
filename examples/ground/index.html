@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop a three.js ground ring from flickering · Tavlei FX</title>
+  <meta name="description" content="Compare a ground effect with and without polygon offset. Move the camera, check occlusion behind a step and take the three.js code.">
+  <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/guides/ground-contact/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Keep a landing ring on the floor">
+  <meta property="og:description" content="An interactive three.js example of z-fighting, polygon offset and occlusion.">
+  <meta property="og:url" content="https://tavlei.github.io/tavlei-fx/guides/ground-contact/">
+  <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/guides/ground-contact/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An ice ring on a circular floor, with and without depth bias in three.js.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="../../"><img src="mark.svg" width="33" height="28" alt="">Tavlei FX</a>
+    <nav aria-label="Library">
+      <a href="../../catalog/">Effects</a>
+      <a href="https://github.com/tavlei/tavlei-fx">GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>Keep a landing ring on the floor</h1>
+    <p class="standfirst">Tilt the camera to see where the floor hides the ring. Both views use the same effect at the same height.</p>
+    <figure aria-label="Depth comparison">
+      <div id="views">
+        <canvas hidden aria-label="Two views of a mage and an expanding ring on the same floor. The second view uses polygon offset."></canvas>
+        <img id="cover" src="cover.jpg" alt="A broken ice ring beside the same ring with depth bias applied." width="1200" height="630">
+        <div id="captions" hidden>
+          <span id="before">No offset</span>
+          <span>With offset</span>
+        </div>
+      </div>
+      <figcaption id="fallback">The live comparison needs JavaScript and WebGL 2. The examples below work without the viewer.</figcaption>
+      <div id="controls" hidden>
+        <div class="row">
+          <label for="compare">Compare</label>
+          <select id="compare" aria-label="First view">
+            <option value="coplanar">No offset</option>
+            <option value="through">Depth test off</option>
+          </select>
+          <label class="step"><input type="checkbox" id="step" checked>Stone step</label>
+          <div class="palette" role="group" aria-label="Ring element">
+            <button type="button" data-color="ice">Ice</button>
+            <button type="button" data-color="fire">Fire</button>
+            <button type="button" data-color="arcane">Arcane</button>
+          </div>
+        </div>
+        <div class="timeline">
+          <label for="angle">Camera <output id="angle-value" for="angle"></output></label>
+          <input type="range" id="angle" min="9" max="70" step="1" value="26">
+          <label for="frame">Time <output id="time" for="frame"></output></label>
+          <input type="range" id="frame" min="0" max="84" step="1" value="36">
+          <button type="button" id="play">Replay</button>
+        </div>
+      </div>
+    </figure>
+    <div class="below">
+      <p id="explain">Both views use the same frame. A small offset helps the ring pass the depth test against the floor. The stone step still hides it.</p>
+      <div class="tools" hidden>
+        <button type="button" id="reset">Reset</button>
+        <button type="button" id="share">Copy link</button>
+      </div>
+    </div>
+    <div id="share-status" role="status"></div>
+    <section aria-labelledby="how">
+      <div>
+        <h2 id="how">Why the floor wins</h2>
+        <p>In this scene, the floor draws first and stores a depth value at each pixel. The ring draws later. Even at the same height, its triangles can produce slightly different depths. The gaps that appear and disappear are called <strong>z-fighting</strong>.</p>
+        <p>Changing <code>renderOrder</code> sets the draw order. A fragment that fails the depth test still disappears. Switch to <strong>Depth test off</strong> and watch the ring draw over the step.</p>
+      </div>
+      <div>
+        <h2>For a three.js material</h2>
+        <p>Use these starting values on a transparent ground marker. The slope factor helps at shallow angles. Units add a small constant bias.</p>
+        <pre id="material"><code>{{depth}}</code></pre>
+        <button type="button" data-copy="material" hidden>Copy material settings</button>
+        <div role="status" id="material-status"></div>
+        <p>Check several distances in your game. Too much bias can show the marker through nearby geometry. A flat sprite still needs a level surface.</p>
+      </div>
+    </section>
+    <section aria-labelledby="landing">
+      <div>
+        <h2 id="landing">Play the effect on landing</h2>
+        <p>Tavlei FX applies this depth offset to transparent horizontal particles in three.js. When a jump ends, pass the world position of the ground contact to your effect manager.</p>
+        <p>Use the transition from airborne to grounded. Calling the effect on every grounded frame would spawn a new ring on each update.</p>
+      </div>
+      <div>
+        <pre id="call"><code>fx.play('nova/ring:ice', { at: landingPoint, style: 'toon' })</code></pre>
+        <div class="tools">
+          <button type="button" data-copy="call" hidden>Copy call</button>
+          <button type="button" data-copy="task" hidden>Copy agent task</button>
+          <a id="module" href="../../?fx=nova%2Fring%3Aice&amp;style=toon&amp;event=landing">Get the effect ↗</a>
+        </div>
+        <div role="status" id="call-status"></div>
+        <details hidden><summary>Read the task</summary><p id="task"></p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="../moving-wings/">Attach fire wings</a>
+    <a href="../projectile-impact/">Time a projectile hit</a>
+    <a href="https://github.com/tavlei/tavlei-fx/tree/main/examples/ground">Source ↗</a>
+  </footer>
+  <script type="module" src="guide.js"></script>
+</body>
+</html>
