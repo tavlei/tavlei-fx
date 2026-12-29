@@ -43,6 +43,14 @@ npm run dev
 
 Run `npm test` to check the round logic. Use `npm run build` and `npm run preview` for a production build. The scene requires WebGL 2. There are no accounts, external assets or game services.
 
+## Host the game in an iframe
+
+In the generated starter, run `npm run html5` to create `Rune-Break-HTML5.zip`. Upload that ZIP as the playable build on an HTML5 game host such as itch.io. It contains `index.html` at the root, a second entry at `daily/index.html`, the engine, spells, artwork and license notices. The host serves all game files from the same folder. No CDN is required.
+
+Start with a 960 × 540 frame and allow fullscreen on mobile. The first cast starts the clock. Players can still play if the host blocks browser storage or clipboard access. In that case, scores do not persist and players can select the text to copy it. The source, catalog and shared puzzle links open in a new tab when the host permits it.
+
+To make another build, choose a new filename with `npm run html5 -- game-v2.zip`. The command leaves an existing archive untouched.
+
 ## Screenshots and gameplay footage
 
 [Press kit](https://tavlei.github.io/tavlei-fx/fiber/press/) · [Japanese notes](https://tavlei.github.io/tavlei-fx/fiber/press/#ja)

@@ -36,6 +36,7 @@ for (const name of [
   'puzzles.mjs',
   'Seals.jsx',
   'spells.test.mjs',
+  'html5.mjs',
   'main.jsx',
   'Stage.jsx',
   'game.css',
@@ -63,6 +64,7 @@ write(
       scripts: {
         dev: 'vite',
         build: 'vite build',
+        html5: 'node html5.mjs',
         preview: 'vite preview',
         test: 'node --test spells.test.mjs',
       },
