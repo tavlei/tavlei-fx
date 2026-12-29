@@ -1,13 +1,4 @@
-import { pairFor, landmarkRig, makeLandmark } from './landmarks.mjs';
-import { festivalFor, festivalRig, makeFestival } from './festival.mjs';
-import { patrolFor, patrolRig, makePatrol } from './patrol.mjs';
-import { sentryFor, sentryRig, makeSentry } from './sentries.mjs';
-import { switchFor, switchRig, makeSwitch } from './switches.mjs';
-import { caravanFor, caravanRig, makeCaravan } from './caravan.mjs';
-import { revealFor, revealRig, makeReveal } from './reveals.mjs';
-import { treeFor, treeRig, makeTree } from './woodcut.mjs';
-import { wildlifeFor, wildlifeRig, makeWildlife } from './wildlife.mjs';
-import { dioramaRig, makeDiorama } from './diorama.mjs';
+import { buildModel } from './model.mjs';
 import { resource, prepareResource, local } from './files.js';
 import { assetMime, assetsFor } from '../../scripts/fx-assets.mjs';
 import { zipSync, strToU8, strFromU8 } from 'three/addons/libs/fflate.module.js';
@@ -100,50 +91,7 @@ function readme(row, fx) {
     '',
   ].join('\n');
 }
-export async function prepareDiorama(row, signal) {
-  if (!allowed.test(row.slug)) throw Error('Unexpected study name');
-  const pair = pairFor(row);
-  if (pair) {
-    const definitions = await Promise.all(
-      [pair.build, pair.break].map(async (slug) =>
-        JSON.parse(strFromU8(await file('data/' + slug + '.json', signal))),
-      ),
-    );
-    const rig = landmarkRig(pair, ...definitions);
-    const assets = new Map(
-      await Promise.all(rig.files.map(async (path) => [path, await file('assets/' + path, signal)])),
-    );
-    signal.throwIfAborted();
-    return {
-      filename: 'tavlei-' + pair.name + '.glb',
-      mime: 'model/gltf-binary',
-      bytes: makeLandmark(pair, rig, assets),
-    };
-  }
-  const data = await file('data/' + row.slug + '.json', signal);
-  const fx = JSON.parse(strFromU8(data));
-  const [item, prepare, generate] = [
-    [festivalFor(row), festivalRig, makeFestival],
-    [patrolFor(row), patrolRig, makePatrol],
-    [sentryFor(row), sentryRig, makeSentry],
-    [switchFor(row), switchRig, makeSwitch],
-    [caravanFor(row), caravanRig, makeCaravan],
-    [revealFor(row), revealRig, makeReveal],
-    [treeFor(row), treeRig, makeTree],
-    [wildlifeFor(row), wildlifeRig, makeWildlife],
-  ].find(([item]) => item) ?? [];
-  const rig = item ? prepare(item, fx) : dioramaRig(row, fx);
-  const { files } = rig;
-  const assets = new Map(
-    await Promise.all(files.map(async (path) => [path, await file('assets/' + path, signal)])),
-  );
-  signal.throwIfAborted();
-  return {
-    filename: 'tavlei-' + (item?.name ?? row.variant.replaceAll('_', '-')) + '.glb',
-    mime: 'model/gltf-binary',
-    bytes: item ? generate(item, rig, assets) : makeDiorama(row, fx, assets),
-  };
-}
+export const prepareDiorama = (row,signal) => buildModel(row,file,signal);
 
 export async function prepareDownload(row, signal) {
   const { slug } = row;

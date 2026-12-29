@@ -1,7 +1,7 @@
 // Export the two-piece clockwork rig from a review effect. Both the web
 // button and the download pack use the same reader and binary writer.
 import { Euler, Quaternion } from 'three';
-import { glbBuffers } from './glb.mjs';
+import { glbBuffers, glbMesh } from './glb.mjs';
 export const townSets = ['Wonders', 'Crossings', 'Guilds', 'Outpost'];
 const collections = [...townSets, 'Highlands'];
 export function hasDiorama(row) {
@@ -44,14 +44,20 @@ function frame(fx, id) {
   };
 }
 export function dioramaRig(row, fx) {
-  check(hasDiorama(row) && fx.id + '/' + fx.style === row.slug && /^[a-z_0-9]+$/.test(row.variant), 'collection');
+  check(
+    hasDiorama(row) && fx.id + '/' + fx.style === row.slug && /^[a-z_0-9]+$/.test(row.variant),
+    'collection',
+  );
   const base = frame(fx, 'structure');
   const count = fx.emitters.filter((e) => /^joint_\d+$/.test(e.id)).length;
   check(count >= 2 && count <= 96 && Math.abs(fx.duration - 0.05 * count) < 1e-5, 'frame timing');
   const poses = Array.from({ length: count }, (_, i) => frame(fx, 'joint_' + i));
   const joint = poses[0];
   for (const [i, s] of poses.entries()) {
-    check(Math.abs(s.t - 0.05 * i) < 1e-5 && s.path === joint.path && s.texture === joint.texture, 'pose ' + i);
+    check(
+      Math.abs(s.t - 0.05 * i) < 1e-5 && s.path === joint.path && s.texture === joint.texture,
+      'pose ' + i,
+    );
     s.p = s.p.map((v, j) => v - base.p[j]);
   }
   base.p = [0, 0, 0];
@@ -90,7 +96,7 @@ export function makeDiorama(row, fx, assets) {
   const { buffer, accessor, finish } = glbBuffers(doc);
   doc.images = bitmaps.map((tex) => ({ bufferView: buffer(tex), mimeType: 'image/png' }));
   for (const [i, node] of [base, poses[0]].entries()) {
-    const mesh = decode(bytes[i]);
+    const mesh = glbMesh(decode(bytes[i]));
     const { indices, uvs, positions, normals } = mesh;
     const count = positions.length / 3;
     check(count <= 65535 && normals.length === positions.length && uvs.length === 2 * count, 'mesh size');

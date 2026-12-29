@@ -1,7 +1,7 @@
 // Bake rigid, single-burst FXIR mesh particles into embedded glTF tracks.
 // The caller supplies the rest pose and chooses which clips to include.
 import { Euler, Quaternion } from 'three';
-import { glbBuffers } from './glb.mjs';
+import { glbBuffers, glbMesh } from './glb.mjs';
 
 const degrees = Math.PI / 180;
 const check = (ok, message) => {
@@ -123,7 +123,7 @@ export function animatedModel({ name, effects, models, textures, rest, clips, so
     const key = p.mesh + '|' + p.texture;
     if (!indicesByMesh.has(key)) {
       const bytes = assets.get(p.mesh);
-      const { positions, normals, uvs, indices } = JSON.parse(new TextDecoder().decode(bytes));
+      const { positions, normals, uvs, indices } = glbMesh(JSON.parse(new TextDecoder().decode(bytes)));
       const n = positions.length / 3;
       check(
         n > 0 && n <= 65535 && normals.length === positions.length && uvs.length === n * 2,
