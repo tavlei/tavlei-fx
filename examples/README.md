@@ -23,6 +23,10 @@
 
 [Browse GLB models](https://tavlei.github.io/tavlei-fx/preview/?set=Models) · [Collect a relic](https://tavlei.github.io/tavlei-fx/preview/?set=Treasury) · [Try a shield](https://tavlei.github.io/tavlei-fx/preview/?set=Bastions) · [Summon a companion](https://tavlei.github.io/tavlei-fx/preview/?set=Familiars) · [Ride a tram](https://tavlei.github.io/tavlei-fx/preview/?set=Crossings&fx=environment_loop%2Fhill_tram%2Frealistic) · [Cast a spell](https://tavlei.github.io/tavlei-fx/preview/?set=Invocations) · [Browse in Russian](https://tavlei.github.io/tavlei-fx/preview/?lang=ru)
 
+[![A tower fires across a river at a clockwork crab](../docs/media/lead-shot.jpg)](https://tavlei.github.io/tavlei-fx/guides/lead-shot/)
+
+Compare [a miss](https://tavlei.github.io/tavlei-fx/guides/lead-shot/?aim=now&at=1.361) with [a hit](https://tavlei.github.io/tavlei-fx/guides/lead-shot/?aim=ahead&at=1.361). See how the [three.js helper](range) aims at a moving point or [get the offline player and Vite project](https://tavlei.github.io/tavlei-fx/guides/lead-shot/Tavlei-FX-Lead-Shot.zip).
+
 [Open the owl gate](https://tavlei.github.io/tavlei-fx/guides/owl-gate/) with four animated GLBs. Reverse the switches mid-motion, copy the [three.js helper](gate) or [get the offline example](https://tavlei.github.io/tavlei-fx/guides/owl-gate/Tavlei-FX-Owl-Gate.zip).
 
 [Aim a falling tree](https://tavlei.github.io/tavlei-fx/guides/tree-fall/), [copy the three.js helper](timber) or [download Woodcut](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Woodcut.zip). Four animated GLBs include separate timings for the cut, the first branch touching down and the crown landing.

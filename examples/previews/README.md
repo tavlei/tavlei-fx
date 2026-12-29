@@ -18,6 +18,8 @@ Use **RU** or **EN** to switch names without interrupting playback or changing t
 
 ## Patrol
 
+[Line up a shot](https://tavlei.github.io/tavlei-fx/guides/lead-shot/) between any Sentries tower and any Patrol target. The [three.js example](../range) samples the moving muzzle and the painted center at different times. [Download the editable scene](https://tavlei.github.io/tavlei-fx/guides/lead-shot/Tavlei-FX-Lead-Shot.zip) to try all 16 pairs offline.
+
 [Hit the clockwork crab](https://tavlei.github.io/tavlei-fx/preview/?set=Patrol&fx=impact%2Fclack_crab%2Ftoon) or [get four targets](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Patrol.zip). Each GLB includes a child named `bullseye`. After updating the animation, read its world position to aim at the painted center. Translate the scene root to move the target through the level.
 
 Loop `Patrol` for the gait. On collision, play `Hit` once. Read `clip.userData.events` in three.js or `animations[].extras.events` in the GLB. `contact` is at zero. `accent` marks the second beat, such as the crab closing its claws. At `recovered` the target is back at the start of `Patrol`. For a hit midway through a stride, blend into `Hit` over a few frames. Let the game decide hits and damage.
