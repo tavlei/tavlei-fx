@@ -85,6 +85,23 @@ describe('MCP server', () => {
       await client.close();
     }
   });
+  it('answers a gameplay request and attaches frames only to a compatible result', async () => {
+    const client = await connect(() => ({ steps: [6, 15, 30], jpeg: 'AAAA' }));
+    try {
+      const name = 'find_effect';
+      const request = { phrase: 'aura/wings:fire', style: 'realistic', frames: true };
+      const reply = await client.callTool({ name, arguments: { ...request, event: 'flight' } });
+      expect(reply.structuredContent).toEqual(json(reply));
+      expect(json(reply).example.gameplay.event).toBe('flight');
+      expect(reply.content).toHaveLength(3);
+      const bad = await client.callTool({ name, arguments: { ...request, event: 'landing' } });
+      expect(bad.isError).toBe(true);
+      expect(json(bad).eventError).toContain('Available events: flight');
+      expect(bad.content).toHaveLength(1);
+    } finally {
+      await client.close();
+    }
+  });
   it('keeps an exact poster link when a local image is missing', async () => {
     const client = await connect(() => undefined);
     try {

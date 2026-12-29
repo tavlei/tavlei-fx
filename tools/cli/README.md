@@ -37,6 +37,23 @@ fx.play('projectile/orb:ice', { from: [-1,1,0], to: [1,1,0], style: 'toon' })
 
 The positions use the demo camera. Replace them with your game’s start and impact points. See [three.js setup](../../README.md#threejs) for creating and updating `fx`. The tools include FXIR files for inspection. The separate game runtime supplies textures, meshes and rendering.
 
+## Connect a game event
+
+In a checkout, try a landing or launch after `npm ci`.
+
+```sh
+npx tavlei-fx find "ice ring on landing" --code three
+npx tavlei-fx find projectile/missile:fire --event launch --code unity
+npx tavlei-fx show aura/wings:fire --event flight --json
+```
+
+The first example uses the contact under the player’s feet. The second passes two live Transforms so the missile can follow a moving target. [Inspect the launch](https://tavlei.github.io/tavlei-fx/?fx=projectile%2Fmissile%3Afire&style=toon&event=launch&engine=unity).
+
+If the MCP tool advertises `event`, try `find_effect` with `{"phrase":"ice ring on landing"}`. For an exact ID, `show_effect` accepts `{"id":"aura/wings:fire","event":"flight"}`. The response keeps both default examples and adds `gameplay` to each selected example. Read `gameplay.task` for timing and checks, `gameplay.three` or `gameplay.unity` for code, and `gameplay.link` for the same setup in the browser. Move any commented cleanup call into the release or despawn path.
+
+- `find` infers one compatible event from a clear phrase. A negated or ambiguous trigger keeps the preview call. An explicit `event` takes priority. If the top match cannot use it, check `eventError` and try a supported key.
+- `show` without an event lists `examples[].events` for each style, including unranked palettes. With an event, only compatible styles return examples and frames. The full variant list stays available for comparison.
+
 ## Connect over stdio
 
 For clients that accept an `mcpServers` map, add this entry alongside any existing servers.

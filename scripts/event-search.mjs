@@ -1,5 +1,5 @@
-import { normalize } from '../../spec/src/search/text.ts';
-import { gameEvent } from '../../scripts/game-events.mjs';
+import { normalize } from '../spec/src/search/text.ts';
+import { gameEvent } from './game-events.mjs';
 
 // Explicit time or condition phrases only. A role such as "impact" or a
 // second, conflicting event is not enough to choose a trigger for the game.

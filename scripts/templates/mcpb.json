@@ -4,7 +4,7 @@
   "display_name": "Tavlei FX",
   "version": "{{version}}",
   "description": "Find a 3D game effect, inspect its motion offline and get the Unity 6 URP or three.js call.",
-  "long_description": "Search the local Tavlei FX catalog in English, Russian, Chinese or Japanese. Ask for WebGL frames with timestamps to compare styles before integrating an effect. Read both engine calls and cleanup instructions. Links open interactive previews in your browser. Unity visual parity is under review.",
+  "long_description": "Search the local Tavlei FX catalog in English, Russian, Chinese or Japanese. Ask for WebGL frames with timestamps to compare styles before integrating an effect. Describe a landing, hit or launch to get both engine calls, timing and cleanup instructions. Links open interactive previews in your browser. Unity visual parity is under review.",
   "author": {
     "name": "Tavlei",
     "url": "https://github.com/tavlei"
