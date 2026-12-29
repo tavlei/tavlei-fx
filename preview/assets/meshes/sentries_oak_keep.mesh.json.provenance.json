@@ -1,0 +1,12 @@
+{
+  "asset": "sentries_oak_keep.mesh.json",
+  "kind": "Hollow oak rampart with a round front door, root toes and a double bearing for the throwing arm",
+  "triangles": 3668,
+  "generator": {
+    "script": "tools/meshes/sentries.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

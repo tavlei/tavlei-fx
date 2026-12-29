@@ -1,0 +1,12 @@
+{
+  "asset": "sentries_oak_arm.mesh.json",
+  "kind": "Split hickory lever with a brass sling and a dark counterweight",
+  "triangles": 480,
+  "generator": {
+    "script": "tools/meshes/sentries.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
