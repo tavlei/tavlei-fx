@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#112b38">
+ <title>Harbor defense · Tavlei FX</title>
+ <meta name="description" content="Defend a lighthouse with three animated towers. Play five waves, inspect the 3D effects, and take the three.js source or a Unity call. Free under MIT.">
+ <link rel="canonical" href="https://tavlei.github.io/tavlei-fx/harbor/">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="Tavlei FX">
+ <meta property="og:title" content="Harbor defense · A playable Tavlei FX example">
+ <meta property="og:description" content="Five waves of clockwork toys. Defend the beacon, then take the effects and the source.">
+ <meta property="og:url" content="https://tavlei.github.io/tavlei-fx/harbor/">
+ <meta property="og:image" content="https://tavlei.github.io/tavlei-fx/harbor/cover.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+ <link rel="icon" href="mark.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="harbor.css">
+</head>
+<body>
+<header class="wrap">
+ <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 40 37"><path fill="#244dc9" d="M20 1L26 14L20 36L14 14ZM2 10L11 14L16 32L3 19ZM38 10L37 19L24 32L29 14Z"/></svg>Tavlei FX</a>
+ <h1 data-i="title">Harbor defense</h1>
+ <nav>
+  <a class="repo" href="https://github.com/tavlei/tavlei-fx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 15 9 22 10 17 15 18.4 22 12 18.4 5.6 22 7 15 2 10 9 9Z"/></svg><span data-i="star">Star on GitHub</span></a>
+  <a class="zip" href="Tavlei-FX-Harbor.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>ZIP</a>
+  <select id="lang" data-label="language" aria-label="Language">
+   <option value="en">EN</option><option value="ru">RU</option><option value="ja">日本語</option><option value="zh">中文</option>
+  </select>
+ </nav>
+</header>
+<main class="wrap">
+ <section id="game" aria-labelledby="wave">
+  <div id="hud">
+   <b id="wave"></b><div id="progress" aria-hidden="true"></div>
+   <span id="health" class="resource"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12C-1 4 8 0 12 6 16 0 25 4 21 12L12 22Z"/></svg><span id="hp">7</span></span>
+   <span id="wallet" class="resource"><i class="coin"></i><span id="gold">9</span></span>
+   <div id="tools">
+    <button id="speed" data-label="speed">1×</button>
+    <button id="pause" data-label="pause"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+    <button id="help" data-label="help">?</button>
+    <button id="expand" data-label="full"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6"/></svg></button>
+   </div>
+  </div>
+  <div id="board">
+   <canvas aria-hidden="true"></canvas>
+   <div id="sites" role="group" data-label="map"></div>
+   <div id="markers" aria-hidden="true"></div>
+   <div id="load" role="status"><span data-i="loading">Loading the harbor…</span><button id="retry" data-i="retry" hidden></button></div>
+   <noscript>Enable JavaScript and WebGL 2 to play.</noscript>
+  </div>
+  <div class="console">
+   <div id="build" role="group" data-label="choose"></div>
+   <div id="inspect" hidden>
+    <b id="name"></b>
+    <button id="upgrade"></button><button id="sell"></button>
+    <button id="back" data-label="close">×</button>
+   </div>
+   <button id="action" disabled><span id="caption"></span></button>
+  </div>
+  <p id="hint" aria-live="polite" data-i="intro">Choose a tower, then a + to build. Protect the beacon for five waves.</p>
+  <dialog id="sheet" aria-labelledby="subject">
+   <h2 id="subject"></h2><div id="description"></div>
+   <div class="actions">
+    <button id="continue"></button>
+    <button id="reset" data-i="reset"></button>
+   </div>
+  </dialog>
+ </section>
+ <section id="use">
+  <div>
+    <h2 data-i="developer">Use this effect in your game</h2>
+    <p data-i="notes">Each hit has a world position. Pass it to Tavlei FX when the game confirms contact.</p>
+    <p class="links">
+      <a href="Tavlei-FX-Harbor.zip" download data-i="download">Download game &amp; source</a>
+      <a href="https://github.com/tavlei/tavlei-fx/tree/main/examples/harbor" data-i="source">Source</a>
+    </p>
+    <p class="links"><a href="../models/" id="model" data-i="models">Models &amp; clips</a><a href="../guides/lead-shot/" id="guide" data-i="guide">How to aim</a></p>
+  </div>
+  <div class="code">
+    <div class="switch"><button id="three" aria-pressed="true">three.js</button><button id="unity" aria-pressed="false">Unity C#</button>
+      <label><input id="follow" type="checkbox" checked><span data-i="follow">Follow play</span></label>
+    </div>
+    <select id="cue" aria-label="FX"></select>
+    <pre><code id="sample"></code></pre>
+    <div class="actions"><button id="preview" data-i="preview" disabled>Replay here</button><button id="copy" data-i="copy">Copy call</button><button id="task" data-i="task">Copy agent task</button><a id="open" data-i="detail">Open effect</a></div>
+  </div>
+ </section>
+</main>
+<footer class="wrap">
+ <a href="../">Tavlei FX</a>
+ <a href="https://github.com/tavlei/tavlei-fx/blob/main/LICENSE">MIT</a>
+ <span>three.js · three.quarks</span>
+ <a href="https://github.com/tavlei/tavlei-fx" data-i="star">Star on GitHub</a>
+</footer>
+<script defer src="harbor.js"></script>
+</body>
+</html>

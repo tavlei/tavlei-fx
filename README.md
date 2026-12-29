@@ -207,6 +207,8 @@ npm install
 npm run dev
 ```
 
+[Defend a lighthouse in five waves](https://tavlei.github.io/tavlei-fx/harbor/). Replay a hit at its world position, compare effects and copy a three.js or Unity call for your agent. [Download the game and source](https://tavlei.github.io/tavlei-fx/harbor/Tavlei-FX-Harbor.zip) or get the [HTML5 build](https://tavlei.github.io/tavlei-fx/harbor/Tavlei-FX-Harbor-HTML5.zip).
+
 [Browse 163 animated GLBs](https://tavlei.github.io/tavlei-fx/models/). Find an animation, jump to an event and copy a task for your agent. The [JSON index](https://tavlei.github.io/tavlei-fx/models/models.json) lists clip durations, sockets and direct gzip links. [Download the offline pack](https://tavlei.github.io/tavlei-fx/models/Tavlei-FX-Models.zip), open `Open.html` or run `node find.mjs Fire muzzle`. These preview models are under review. Meshes and textures are CC0, animations are MIT.
 
 [Lead a moving target](https://tavlei.github.io/tavlei-fx/guides/lead-shot/). Compare the same shot with and without lead. Copy the three.js code or [download the working scene](https://tavlei.github.io/tavlei-fx/guides/lead-shot/Tavlei-FX-Lead-Shot.zip) with eight animated GLBs.
