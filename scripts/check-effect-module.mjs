@@ -17,6 +17,7 @@ const imports = {
   'three/tsl': './three.tsl.js',
 };
 const cases = [
+  [catalog, 'en/effects/shield/dome/?style=toon&element=arcane', 'shield/dome:arcane'],
   [catalog, 'en/effects/nova/shard/?style=toon&element=ice', 'nova/shard:ice'],
   [catalog, 'ru/effects/projectile/missile/?style=toon&element=fire&event=launch', 'projectile/missile:fire'],
 ];
@@ -77,6 +78,22 @@ try {
         visible = 0;
       const fx = await createFx({ scene, camera, renderer });
       for (let round = 0; round < 2; round++) {
+        if (ref.startsWith('shield/')) {
+          const loop = fx.loop(ref, [0, 0, 0]);
+          for (let i = 0; i < 120; i++) {
+            if (i === 60 || i === 84) loop.proc();
+            fx.update(1 / 60);
+          }
+          renderer.render(scene, camera);
+          if (scene.children.filter((o) => o.name.startsWith('fx:')).length !== 1)
+            throw Error('Expected a single shield');
+          if (renderer.info.render.calls) visible++;
+          loop.stop();
+          loop.proc();
+          for (let i = 0; i < 180; i++) fx.update(1 / 60);
+          if (loop.done) finished++;
+          continue;
+        }
         const args = ref.startsWith('projectile/') ? { from: [-1, 1, 0], to: [1, 1, 0] } : { at: [0, 0, 0] };
         fx.play(ref, args)
           .onHit(() => hits++)
@@ -113,7 +130,7 @@ try {
     assert.equal(result.used, 0);
     assert.equal(result.loaderCalls, 1);
     if (expected.startsWith('projectile/')) assert.equal(result.hits, 2);
-    else assert.ok(result.credits > 0);
+    else if (!expected.startsWith('shield/')) assert.ok(result.credits > 0);
     assert.deepEqual(errors, []);
     console.log(engine.name(), result.ref, 'two plays, loader isolation and cleanup passed');
     await context.close();

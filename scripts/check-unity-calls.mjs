@@ -58,6 +58,9 @@ for (const row of buildSearchData().variants) {
   }
 }
 console.log('Checking', methods.length - baseCalls, 'event-specific calls');
+methods.push(
+  'void ShieldHit(Transform target) { var shield = Fx.Loop("shield/dome", target, element: "arcane"); shield.Proc(); shield.Stop(); }',
+);
 for (const [i] of spells.entries()) {
   methods.push(
     'void Cast' + i + '(Transform wand, Transform target) { ' + spellExample(i, 'unity').source + ' }',

@@ -302,6 +302,64 @@ describe('fx.status', () => {
 });
 
 describe('fx.loop', () => {
+  it('restarts just the proc phase and leaves the next owner of a pooled instance alone', () => {
+    const { fx, scene } = setup({ 'shield/dome/toon': { ...loopFx(), id: 'shield/dome' } });
+    const loop = fx.loop('shield/dome', POS);
+    run(fx, 0.5);
+    const inst = lives(fx)[0]!.inst;
+    const phases: string[] = [];
+    inst.on('phase', (e) => {
+      if (e.kind === 'phase') phases.push(e.phase);
+    });
+    for (let hit = 0; hit < 2; hit++) {
+      loop.proc();
+      fx.update(DT);
+    }
+    expect(phases).toEqual(['proc', 'proc']);
+    expect(fxObjects(scene)).toHaveLength(1);
+    expect(lives(fx)[0]!.inst).toBe(inst);
+    loop.stop();
+    loop.proc();
+    run(fx, 1);
+    expect(phases).toEqual(['proc', 'proc', 'outro']);
+    expect(loop.done).toBe(true);
+
+    const replacement = fx.loop('shield/dome', POS);
+    run(fx, 0.5);
+    expect(lives(fx)[0]!.inst).toBe(inst);
+    const hits: string[] = [];
+    inst.on('phase', (e) => {
+      if (e.kind === 'phase' && e.phase === 'proc') hits.push(e.phase);
+    });
+    loop.proc();
+    fx.update(DT);
+    expect(hits).toHaveLength(0);
+    replacement.proc();
+    fx.update(DT);
+    expect(hits).toEqual(['proc']);
+    fx.dispose();
+    expect(() => replacement.proc()).not.toThrow();
+  });
+
+  it('ignores proc on a plain loop', () => {
+    const effect = loopFx();
+    effect.id = 'aura/wings';
+    effect.taxonomy.lifecycle = 'loop';
+    effect.phases = effect.phases.filter((p) => p.name !== 'proc');
+    const { fx } = setup({ 'aura/wings/toon': effect });
+    const loop = fx.loop('aura/wings', POS);
+    run(fx, 0.5);
+    const phases: string[] = [];
+    lives(fx)[0]!.inst.on('phase', (e) => {
+      if (e.kind === 'phase') phases.push(e.phase);
+    });
+    loop.proc();
+    fx.update(DT);
+    expect(phases).toEqual([]);
+    expect(loop.done).toBe(false);
+    fx.dispose();
+  });
+
   it('lasts until stop(); stop twice is a no-op', () => {
     const { fx, scene } = setup();
     const l = fx.loop('status/burn' as never, [0, 0, 0]);

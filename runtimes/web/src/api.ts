@@ -26,6 +26,8 @@ export interface FxPlay {
   readonly done: boolean;
 }
 export interface FxLoop {
+  /** Replay a compound burst, such as a shield hit. Ignored for plain loops and after stop(). */
+  proc(): void;
   stop(): void;
   readonly done: boolean;
 }
@@ -124,9 +126,15 @@ class FxImpl implements Fx {
   }
   loop(ref: EffectRef, at: Target, o: { element?: Element; style?: Style } = {}): FxLoop {
     const live = this.start(ref, at, at, o);
+    let stopping = false;
     return {
+      proc: () => {
+        if (!stopping && !live.finished) live.inst.proc();
+      },
       stop: () => {
-        if (!live.finished) live.inst.stop();
+        if (stopping || live.finished) return;
+        stopping = true;
+        live.inst.stop();
       },
       get done() {
         return live.finished;
