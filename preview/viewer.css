@@ -120,7 +120,12 @@ nav {
 }
 #get-all a {
   color: var(--accent);
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#get-all .archives a {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 #get-all details {
   flex: 1 1 170px;
@@ -138,7 +143,8 @@ nav {
   grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
 }
 .archives a {
-  padding: 9px 0;
+  padding: 9px 2px;
+  min-width: 0;
 }
 .star b {
   font-weight: inherit;
@@ -366,18 +372,107 @@ h1 {
 .actions .primary:hover {
   filter: brightness(1.1);
 }
-#copy-module-task {
-  display: block;
-  min-height: 44px;
-  padding: 6px 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  text-decoration: underline;
+#integration {
+  border-block: 1px solid var(--rule);
+  margin-top: 14px;
+  padding-block: 11px;
+  font-size: 14px;
 }
-#export-status textarea {
+.integrate,
+.code-options {
+  scroll-margin: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.integrate strong {
+  letter-spacing: -0.02em;
+  margin-right: 2px;
+}
+.integrate select {
+  margin-right: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.integrate button,
+.integrate select {
+  font-size: inherit;
+  padding: 0.55em 0.78em;
+}
+#copy-module-task {
+  color: var(--accent);
+  border-color: #665640;
+  background: transparent;
+}
+#copy-module-task:hover {
+  border-color: var(--accent);
+}
+#module-code {
+  padding: 14px 0 2px;
+}
+#module-code p {
+  color: var(--muted);
+  max-width: 74ch;
+  margin-bottom: 8px;
+}
+#module-setup,
+#module-source,
+#module-task,
+#module-fallback {
+  font-size: 13px;
+  line-height: 1.53;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #1b1c25;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 6px 0 8px;
   width: 100%;
+  max-width: 100%;
+}
+#module-task {
+  font-family: inherit;
+  font-size: 14px;
+}
+#module-status:not(:empty) {
+  margin-top: 9px;
+  color: var(--accent);
+}
+#module-fallback {
   display: block;
+  border: 1px solid var(--rule);
+}
+.integrate button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+#integration:not([hidden]) + .actions {
+  margin-block: 5px;
+  gap: 0 15px;
+}
+@media (max-width: 650px), (min-width: 900px) and (max-width: 1030px) {
+  .integrate {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .integrate select {
+    width: 100%;
+  }
+  #get-module {
+    grid-area: 2 / 1 / 3 / 2;
+  }
+  #copy-module-task {
+    grid-area: 2 / 2 / 3 / 4;
+  }
+  #inspect-module {
+    grid-area: 1 / 3 / 2 / 4;
+  }
+  .integrate button {
+    padding-inline: 0.52em;
+  }
 }
 #export-status:not(:empty) {
   margin-bottom: 8px;
@@ -423,11 +518,13 @@ h2 {
 #language {
   padding: 2px 9px;
   min-height: 33px;
-  letter-spacing: .04em;
+  letter-spacing: 0.04em;
   font-size: 13px;
   color: var(--accent);
 }
-.index { flex-wrap: wrap; }
+.index {
+  flex-wrap: wrap;
+}
 #count {
   margin-left: auto;
   font-size: 14px;
@@ -486,6 +583,7 @@ h2 {
 }
 #cards span {
   display: block;
+  hyphens: auto;
   min-height: 2.93em;
   padding: 2px 6px 8px;
   overflow-wrap: anywhere;
@@ -641,7 +739,15 @@ h2 {
     font-size: 31px;
   }
 }
+@media (max-width: 433px) {
+  :lang(ru) #cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 365px) {
+  #cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .controls output {
     display: none;
   }
