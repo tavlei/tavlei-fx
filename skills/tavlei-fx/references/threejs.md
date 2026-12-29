@@ -119,3 +119,17 @@ torch.stop()
 ```
 
 Keep stepping through the outro after `stop()`. Use `style` and `element` options for a specific look. A missing style throws. Only set a default style on `createFx` if all effects used in this scene have it.
+
+## Replay a shield hit
+
+Use a source build with `FxLoop.proc()`. The preview.7 release predates this method.
+
+```js
+const shield = fx.loop('shield/dome:arcane', shieldCenter)
+// In the game's confirmed block event
+shield.proc()
+// When the shield expires
+shield.stop()
+```
+
+Keep one handle on the actor. The opening burst plays once on creation. Call `proc()` for each subsequent hit, even during an earlier burst. This restarts the burst without resetting the shield. A pickup such as `pickup/coin` uses the same call when collected. Keep the pickup effect alive long enough to see the burst before stopping it. Calls on plain loops and calls after `stop()` are ignored.

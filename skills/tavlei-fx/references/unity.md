@@ -89,6 +89,20 @@ The short id form works too: `Fx.Play("nova/ring:ice", transform.position)`.
 
 Use `FxLoop.Stop()` for loops and `FxStatus.Remove()` for a status. Both allow the outro to play. For a projectile, a destroyed target can still produce an impact at its last position. Check that the target still exists before applying a status in the callback. Keep gameplay collision checks separate.
 
+## Replay a shield hit
+
+Use a source build with `FxLoop.Proc()`. The preview.7 release predates this method.
+
+```csharp
+var shield = Fx.Loop("shield/dome", shieldCenter, element: "arcane");
+// In the game's confirmed block event
+shield.Proc();
+// When the shield expires
+shield.Stop();
+```
+
+Keep the handle on the actor. The opening burst plays when the loop starts. Use `Proc()` for subsequent hits. A compound pickup can use the same method on collection. Let the burst finish before stopping the pickup effect. Calling `Proc()` on a plain loop or after `Stop()` has no effect.
+
 ## Verify the package
 
 From a source checkout after `npm ci`, run `npm run unity:archive -- 0.1.0-preview.7`. The packer validates asset GUIDs, checks every referenced file and its provenance, then extracts and compares the archive before returning. To regenerate missing metadata for new Resources files, run `npm run unity:meta`. Existing GUIDs are preserved.

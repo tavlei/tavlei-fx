@@ -240,10 +240,45 @@ namespace Tavlei.Fx.Testbed.Tests
         }
 
         [Test]
+        public void Proc_replays_the_flash_without_duplicating_the_loop_or_touching_a_reused_handle()
+        {
+            UseFixtures();
+            var owner = Unit("holder", Vector3.zero);
+            var shield = Fx.Loop("status/burn", owner.transform);
+            Run(30);
+            var flash = owner.transform.GetChild(0).Find("proc_flash").GetComponent<ParticleSystem>();
+            Assert.AreEqual(0, flash.particleCount);
+            shield.Proc();
+            Run(2);
+            Assert.AreEqual(1, flash.particleCount);
+            Assert.AreEqual(1, FxDriver.ActiveCount);
+
+            Run(30);
+            shield.Stop();
+            shield.Proc();
+            Run(2);
+            Assert.AreEqual(0, flash.particleCount);
+            Run(30);
+            Assert.IsTrue(shield.Done);
+
+            var next = Fx.Loop("status/burn", owner.transform);
+            Run(30);
+            Assert.AreSame(flash, owner.transform.GetChild(0).Find("proc_flash").GetComponent<ParticleSystem>());
+            shield.Proc();
+            Run(2);
+            Assert.AreEqual(0, flash.particleCount);
+            next.Proc();
+            Run(2);
+            Assert.AreEqual(1, flash.particleCount);
+            next.Stop();
+        }
+
+        [Test]
         public void Spec_call_loop_lasts_until_Stop_then_plays_its_outro()
         {
             UseFixtures();
             var l = Fx.Loop("environment_loop/torch", new Vector3(3, 0, 0));
+            l.Proc(); // A plain loop has no proc phase.
             Run(600); // 10 s
             Assert.IsFalse(l.Done);
             l.Stop();
