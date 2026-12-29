@@ -15,7 +15,8 @@ import { revealFor } from './reveals.mjs';
 import { treeFor } from './woodcut.mjs';
 import { wildlifeFor } from './wildlife.mjs';
 import { hasModel, pairFor } from './landmarks.mjs';
-import { moduleButton } from './module.mjs';
+import { bindIntegration } from './integration.mjs';
+import { bindLanguage, term } from './language.mjs';
 import { prepareDiorama, prepareDownload, saveDownload } from './download.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -26,6 +27,10 @@ import { placementFor, cameraFor, viewFor } from '../../tools/render/src/view';
 import rig from '../../spec/render-rig.json';
 
 const el = (name) => document.getElementById(name);
+const translate = bindLanguage(local);
+const text = (en, ru) => (russian ? ru : en);
+const word = (key) => (russian ? term(key, true) : label(key));
+const seconds = (n) => (russian ? String(n).replace('.', ',') + ' с' : n + ' s');
 const mobile = matchMedia('(max-width:899px)');
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
 const scene = new THREE.Scene();
@@ -34,7 +39,11 @@ const canvas = el('scene');
 const names = new Map();
 let pose, controls, renderer, active, fx, instance, selection, request, chosen;
 const palette = el('palette');
-const offerModule = local ? null : moduleButton({ after: el('download'), status: el('export-status') });
+const integration = bindIntegration(el, updateLink);
+function updateLink() {
+  el('link').hidden = true;
+  if (!local) history.replaceState(null, '', shareUrl());
+}
 function shareUrl() {
   const url = new URL(local ? 'https://tavlei.github.io/tavlei-fx/preview/' : location.href);
   url.hash = '';
@@ -48,6 +57,8 @@ function shareUrl() {
   else url.searchParams.delete('stage');
   if (chosen !== active.element) url.searchParams.set('element', chosen);
   else url.searchParams.delete('element');
+  if (integration.event) url.searchParams.set('event', integration.event);
+  else url.searchParams.delete('event');
   return url.href;
 }
 function editLink() {
@@ -59,15 +70,15 @@ function editLink() {
 function showPalette(row, selected, recording = false) {
   const choices = row.elements ?? [row.element];
   chosen = choices.includes(selected) ? selected : row.element;
-  palette.replaceChildren(...choices.map((key) => new Option(label(key), key)));
+  palette.replaceChildren(...choices.map((key) => new Option(word(key), key)));
   palette.value = chosen;
   palette.hidden = recording || choices.length < 2;
   el('details').textContent = [
-    row.collection,
-    label(row.role),
-    palette.hidden ? label(chosen) : '',
-    label(row.style),
-    row.duration + ' s',
+    term(row.collection, russian),
+    word(row.role),
+    palette.hidden ? word(chosen) : '',
+    word(row.style),
+    seconds(row.duration),
   ]
     .filter((v, i, a) => v && a.indexOf(v) === i)
     .join(' · ');
@@ -129,7 +140,7 @@ function pairButtons(row) {
 }
 const title = (row) => {
   const alias = russian && russianName(row);
-  return alias ? alias[0].toUpperCase() + alias.slice(1) : buildingNames[row.variant] ?? label(row.variant);
+  return alias ? alias[0].toUpperCase() + alias.slice(1) : (buildingNames[row.variant] ?? label(row.variant));
 };
 const slider = el('timeline');
 
@@ -145,7 +156,13 @@ function fit() {
   camera.updateProjectionMatrix();
   draw = true;
 }
-const mechanismFor = (row) => switchFor(row) || sentryFor(row) || patrolFor(row) || festivalFor(row) || upgradeFor(row) || crossingFor(row);
+const mechanismFor = (row) =>
+  switchFor(row) ||
+  sentryFor(row) ||
+  patrolFor(row) ||
+  festivalFor(row) ||
+  upgradeFor(row) ||
+  crossingFor(row);
 function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
@@ -154,12 +171,12 @@ function resetCamera() {
   if (active && crossingFor(active) && !el('setting').value) {
     const { to } = placementFor(fx, rig);
     const [height, x, y, z] = {
-      maple: [.587, .18, 2.655, 6.135],
-      sun: [.611, .146, 3.096, 7.21],
-      pine: [1.071, .268, 1.624, 6.256],
-      mine: [1.161, .18, 1.721, 5.715],
+      maple: [0.587, 0.18, 2.655, 6.135],
+      sun: [0.611, 0.146, 3.096, 7.21],
+      pine: [1.071, 0.268, 1.624, 6.256],
+      mine: [1.161, 0.18, 1.721, 5.715],
     }[crossingFor(active).key];
-    controls.target.set(to[0], to[1]+height, to[2]);
+    controls.target.set(to[0], to[1] + height, to[2]);
     camera.position.set(x, y, z).add(controls.target);
   } else if (active && upgradeFor(active) && !el('setting').value) {
     const { to } = placementFor(fx, rig);
@@ -202,7 +219,9 @@ function resetCamera() {
     const { key } = caravanFor(active);
     const height = { tent: 0.916, cart: 1.233, tower: 1.363, stage: 1.103 }[key];
     controls.target.set(to[0], to[1] + height, to[2]);
-    camera.position.set(key === 'cart' ? -0.33 : 0.27, key === 'stage' ? 1.07 : 1.624, key === 'stage' ? 4.576 : 5.43).add(controls.target);
+    camera.position
+      .set(key === 'cart' ? -0.33 : 0.27, key === 'stage' ? 1.07 : 1.624, key === 'stage' ? 4.576 : 5.43)
+      .add(controls.target);
   } else if (active && revealFor(active) && !el('setting').value) {
     const { to } = placementFor(fx, rig);
     controls.target.set(to[0], to[1] + 1.08, to[2]);
@@ -225,7 +244,7 @@ function resetCamera() {
 function setPlaying(value) {
   playing = value;
   last = 0;
-  el('play').textContent = playing ? 'Pause' : 'Play';
+  el('play').textContent = playing ? text('Pause', 'Пауза') : text('Play', 'Пуск');
 }
 function place() {
   const { from, to } = placementFor(fx, rig);
@@ -239,7 +258,7 @@ function place() {
 }
 function showTime(t) {
   slider.value = String(t);
-  el('time').textContent = t.toFixed(2) + ' s';
+  el('time').textContent = seconds(t.toFixed(2));
 }
 function advance(target) {
   const step = 1 / 60;
@@ -279,6 +298,8 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 function fallback(row) {
+  if (!row) return;
+  integration.fallback(row.element);
   showPalette(row, row.element, true);
   ready = false;
   setPlaying(false);
@@ -287,8 +308,159 @@ function fallback(row) {
   el('recording').src = reduced.matches ? 'thumbs/' + row.slug + '.png' : 'motion/' + row.slug + '.gif';
   el('recording').hidden = false;
 }
-function select(row, element, paired = false) {
+function modelHelp(row) {
+  const crossing = crossingFor(row);
+  if (crossing)
+    return crossing.ride
+      ? text(
+          'Ride and Return. Attach to landing at depart. Detach at arrive.',
+          'В Ride и Return прикрепите пассажира к landing на событии depart. Отсоедините на arrive.',
+        )
+      : text(
+          'Deploy and Retract. Read landing in world space. Open the route at ready after deployment.',
+          'В Deploy и Retract считывайте мировую позицию landing. Откройте путь по событию ready в Deploy.',
+        );
+  if (upgradeFor(row))
+    return text(
+      'Change tier at ready. Use power_socket at power. Hold the last Upgrade frame.',
+      'Меняйте уровень на ready. В момент power считайте power_socket. Удерживайте последний кадр Upgrade.',
+    );
+  if (festivalFor(row))
+    return text(
+      'Hold the end of Cook. During Serve, read pickup at collect. The ZIP includes the particles.',
+      'Удерживайте последний кадр Cook. В Serve считайте pickup в момент collect. Частицы есть в ZIP.',
+    );
+  if (patrolFor(row))
+    return text(
+      'Aim at bullseye. Play Hit once, then loop Patrol. The ZIP includes impact particles.',
+      'Цельтесь в bullseye. После попадания проиграйте Hit один раз и зациклите Patrol. Частицы есть в ZIP.',
+    );
+  if (sentryFor(row))
+    return text(
+      'Play Fire and launch from muzzle at the release event. The ZIP includes the particles.',
+      'Проиграйте Fire и выпустите снаряд из muzzle по событию release. Частицы есть в ZIP.',
+    );
+  if (switchFor(row))
+    return text(
+      'Activate marks touch, trigger and ready. Reset reverses the mechanism. The ZIP includes the particles.',
+      'В Activate есть метки touch, trigger и ready. Для возврата служит Reset. Частицы есть в ZIP.',
+    );
+  if (caravanFor(row))
+    return text(
+      'Play Deploy once and hold the last frame. Play Pack to fold it up. The ZIP includes the particles.',
+      'Удерживайте последний кадр Deploy. Чтобы свернуть лавку, запустите Pack. Частицы есть в ZIP.',
+    );
+  if (revealFor(row))
+    return text(
+      'Play Open once and hold the last frame. The clip includes three event times. The ZIP includes the particles.',
+      'Удерживайте последний кадр Open. В клипе записано время трёх событий. Частицы есть в ZIP.',
+    );
+  if (treeFor(row))
+    return text(
+      'Play Fell once. Cut, brush and landing times are stored in the clip. The ZIP includes the particles.',
+      'Запустите Fell один раз. Моменты рубки, касания ветвей и падения записаны в клипе. Частицы есть в ZIP.',
+    );
+  if (wildlifeFor(row))
+    return text(
+      'Play Takeoff once for the group or loop Fly for one animal. The ZIP includes the particles.',
+      'Запустите Takeoff для всей стаи или зациклите Fly для одной особи. Частицы есть в ZIP.',
+    );
+  return pairFor(row)
+    ? text(
+        'GLB includes Build, Idle and Break. The ZIP includes the particles.',
+        'В GLB есть Build, Idle и Break. Частицы есть в ZIP.',
+      )
+    : text(
+        'The GLB includes both meshes, textures and one looping animation. The ZIP includes the particles.',
+        'В GLB есть обе модели, текстуры и циклическая анимация. Частицы есть в ZIP.',
+      );
+}
+
+function updateCount() {
+  const all = list.length;
+  const count = visible.length;
+  el('count').textContent = russian
+    ? count === all
+      ? 'Всего ' + all
+      : count + ' из ' + all
+    : (count === all ? all : count + ' of ' + all) + ' effects';
+}
+function backgroundLabel() {
+  el('day').textContent =
+    el('day').getAttribute('aria-pressed') === 'true'
+      ? text('Dark background', 'Тёмный фон')
+      : text('Light background', 'Светлый фон');
+}
+function shareLabel(id) {
+  return id === 'share' ? text('Copy link', 'Ссылка') : text('Embed', 'Вставить');
+}
+function collectionLabel() {
+  for (const option of el('collection').options) {
+    if (!option.value) continue;
+    option.textContent =
+      option.value === modelSet
+        ? text('Studies with GLB', 'Модели GLB') + ' (' + list.filter(hasModel).length + ')'
+        : term(option.value, russian);
+  }
+}
+function archiveFor(row) {
+  if (local) return;
+  const archive = [...el('get-all').querySelectorAll('a[data-set]')].find(
+    (a) => a.dataset.set === row.collection,
+  );
+  const direct = el('collection-zip');
+  direct.hidden = !archive;
+  if (archive) {
+    direct.href = archive.href;
+    direct.textContent = archive.textContent.replace(' ↓', ' ZIP ↓');
+  } else {
+    direct.removeAttribute('href');
+    direct.textContent = '';
+  }
+}
+let russianNotes;
+let loadingNotes;
+function summary(row) {
+  const node = el('summary');
+  const localized = russian && russianNotes?.[row.slug];
+  node.textContent = localized || row.description;
+  node.lang = localized ? 'ru' : 'en';
+}
+function requestNotes() {
+  if (russianNotes || loadingNotes) return;
+  const path = 'descriptions.ru.json';
+  loadingNotes = Promise.resolve(prepareResource(path))
+    .then(() => fetch(resource(path)))
+    .then((response) => {
+      if (!response.ok) throw Error('Missing captions');
+      return response.json();
+    })
+    .then((notes) => {
+      russianNotes = notes;
+      if (active && russian) summary(active);
+      if (/[а-яё]/i.test(el('search').value)) filter();
+    })
+    .catch(() => {
+      // A stale or incomplete mirror still has the original descriptions.
+      loadingNotes = undefined;
+    });
+}
+function describe(row) {
+  el('name').textContent = title(row);
+  document.title = title(row) + ' · Tavlei FX';
+  summary(row);
+  el('model').title = hasModel(row) ? modelHelp(row) : '';
+  el('share').textContent = shareLabel('share');
+  el('embed').textContent = shareLabel('embed');
+  el('proc').textContent = row.role === 'pickup' ? text('Collect', 'Взять') : text('Hit', 'Удар');
+  pairButtons(row);
+  archiveFor(row);
+}
+
+function select(row, element, paired = false, requestedEvent) {
   if (!row) return;
+  const preferred = active === row ? integration.event : requestedEvent;
+  integration.clear();
   request?.abort();
   request = new AbortController();
   const signal = request.signal;
@@ -300,51 +472,12 @@ function select(row, element, paired = false) {
   instance = null;
   fx = null;
   active = row;
-  pairButtons(row);
+  describe(row);
   el('model').hidden = !hasModel(row);
-  el('model').title = crossingFor(row)
-    ? 'Two reversible clips with a landing node and timed events.'
-    : upgradeFor(row)
-    ? 'Build the base, then play Upgrade once and keep its final pose.'
-    : festivalFor(row)
-    ? 'Build the stall, Cook an order and play Serve when the customer collects it.'
-    : patrolFor(row)
-    ? 'Loop Patrol and play Hit on contact. The moving bullseye node marks the target.'
-    : sentryFor(row)
-    ? 'Build a tower, then play Fire for each shot. The muzzle node follows the moving part.'
-    : switchFor(row)
-    ? 'Play Activate once or use Reset to return to the idle pose. Each clip has three timed events.'
-    : caravanFor(row)
-    ? 'Deploy opens the building. Pack folds it up. Both clips include three timed events.'
-    : revealFor(row)
-    ? 'Play Open once. Read unlock, release and accent from the animation events.'
-    : treeFor(row)
-    ? 'Play Fell once. The tree starts upright and lands along its local +X axis.'
-    : wildlifeFor(row)
-    ? 'Takeoff plays the group. Fly loops one animal. Download ZIP includes the particles.'
-    : 'Animated meshes and textures. For particle layers, use Download ZIP.';
   el('model').disabled = false;
   for (const id of ['download', 'share', 'embed']) el(id).disabled = false;
   el('export-status').textContent = '';
   showPalette(row, element);
-  offerModule?.({ slug: row.slug, element: chosen, study: true });
-  if (!local) {
-    const archive = [...el('get-all').querySelectorAll('a[data-set]')].find(
-      (a) => a.dataset.set === row.collection,
-    );
-    const direct = el('collection-zip');
-    direct.hidden = !archive;
-    if (archive) {
-      direct.href = archive.href;
-      direct.textContent = archive.textContent.replace(' ↓', ' ZIP ↓');
-    } else {
-      direct.removeAttribute('href');
-      direct.textContent = '';
-    }
-  }
-  el('name').textContent = title(row);
-  document.title = title(row) + ' · Tavlei FX';
-  el('summary').textContent = row.description;
   const guide = el('footfalls');
   guide.hidden = row.collection !== 'Footfalls';
   if (!guide.hidden) {
@@ -357,22 +490,17 @@ function select(row, element, paired = false) {
   el('gif').download = 'tavlei-' + row.slug.replaceAll('/', '-') + '.gif';
   el('review').href = 'https://github.com/tavlei/tavlei-fx/pull/' + row.pr;
   el('link').hidden = true;
-  el('share').textContent = 'Copy link';
-  el('embed').textContent = 'Copy embed';
   el('loading').hidden = false;
   el('recording').hidden = el('help').hidden = true;
   el('playback').hidden = el('view-controls').hidden = true;
   el('proc').hidden = row.lifecycle !== 'compound';
-  el('loading').textContent = 'Loading effect…';
+  el('loading').textContent = text('Loading effect…', 'Загрузка эффекта…');
   for (const [slug, card] of names) card.setAttribute('aria-current', String(slug === row.slug));
-  if (!renderer) {
-    fallback(row);
-    return;
-  }
-  canvas.hidden = false;
-  loadRow(row, ticket, signal, paired);
+  if (!renderer) fallback(row);
+  else canvas.hidden = false;
+  loadRow(row, ticket, signal, paired, preferred);
 }
-async function loadRow(row, ticket, signal, paired) {
+async function loadRow(row, ticket, signal, paired, preferred) {
   try {
     const definition = 'data/' + row.slug + '.json';
     if (local) await prepareResource(definition);
@@ -381,15 +509,18 @@ async function loadRow(row, ticket, signal, paired) {
     if (!response.ok) throw Error('Cannot load ' + row.slug);
     const data = await response.json();
     if (selection !== ticket) return;
+    integration.use(data, row.slug, chosen, preferred, russian);
+    if (integration.event) updateLink();
+    if (!renderer) return;
     if (local) await Promise.all(assetsFor(data).map((path) => prepareResource('assets/' + path)));
-    if (selection !== ticket) return;
+    if (selection !== ticket || !renderer) return;
     await preloadMeshes(data);
-    if (selection !== ticket) return;
+    if (selection !== ticket || !renderer) return;
     fx = data;
     place();
     if (!paired || !framedPair || framedPair !== pairFor(row)) resetCamera();
     await texturesReady();
-    if (selection !== ticket) return;
+    if (selection !== ticket || !renderer) return;
     ready = true;
     slider.max = String(fx.duration);
     el('loading').hidden = true;
@@ -419,6 +550,7 @@ const normalize = (s) =>
     .trim();
 function filter() {
   const q = normalize(el('search').value);
+  if (/[а-яё]/.test(q)) requestNotes();
   const set = el('collection').value;
   visible = list.filter(
     (row) =>
@@ -429,6 +561,11 @@ function filter() {
           ...(row.elements ?? [row.element]),
           row.collection,
           row.description,
+          russianNotes?.[row.slug] ?? '',
+          term(row.collection, true),
+          term(row.role, true),
+          term(row.style, true),
+          ...(row.elements ?? [row.element]).map((e) => term(e, true)),
           buildingNames[row.variant] ?? '',
           ...(row.aliases ?? []),
         ].join(' '),
@@ -445,8 +582,7 @@ function filter() {
       if (!img.hasAttribute('src')) img.src = 'thumbs/' + row.slug + '.png';
     }
   }
-  el('count').textContent =
-    (visible.length === list.length ? list.length : visible.length + ' of ' + list.length) + ' effects';
+  updateCount();
   el('empty').hidden = visible.length !== 0;
   el('previous').disabled = el('next').disabled = visible.length < 1;
   if (!mobile.matches) document.querySelector('aside').scrollTop = 0;
@@ -467,11 +603,14 @@ function nameCard(card, row) {
   card.querySelector('span').textContent = title(row);
   const alternate = russian ? label(row.variant) : russianName(row);
   card.title = alternate || '';
-  card.setAttribute('aria-label', title(row) + ' · ' + label(row.role) + ' · ' + row.collection);
+  card.setAttribute(
+    'aria-label',
+    title(row) + ' · ' + word(row.role) + ' · ' + term(row.collection, russian),
+  );
 }
 
 function nameSwitch() {
-  const hint = russian ? 'Show English effect names' : 'Show Russian effect names';
+  const hint = russian ? 'Switch to English' : 'Переключить на русский';
   el('language').textContent = russian ? 'EN' : 'RU';
   el('language').title = hint;
   el('language').setAttribute('aria-label', hint);
@@ -479,16 +618,22 @@ function nameSwitch() {
 
 el('language').onclick = () => {
   russian = !russian;
+  translate(russian);
+  if (russian) requestNotes();
+  integration.language(russian);
   nameSwitch();
+  backgroundLabel();
+  collectionLabel();
+  updateCount();
   for (const row of list) nameCard(names.get(row.slug), row);
   if (active) {
-    pairButtons(active);
-    el('name').textContent = title(active);
-    document.title = title(active) + ' · Tavlei FX';
-    if (!local) history.replaceState(null, '', shareUrl());
+    describe(active);
+    showPalette(active, chosen, !el('recording').hidden);
+    el('play').textContent = playing ? text('Pause', 'Пауза') : text('Play', 'Пуск');
+    el('time').textContent = seconds(cursor.toFixed(2));
     el('link').hidden = true;
-    el('share').textContent = 'Copy link';
-    el('embed').textContent = 'Copy embed';
+    if (!el('loading').hidden) el('loading').textContent = text('Loading effect…', 'Загрузка эффекта…');
+    if (!el('download').disabled && !el('model').disabled) el('export-status').textContent = '';
   }
 };
 
@@ -570,6 +715,7 @@ function buildCards() {
     el('collection').add(option);
     if (requested === set.toLowerCase()) el('collection').value = set;
   }
+  collectionLabel();
   filter();
   loadNearbyCards();
 }
@@ -580,59 +726,18 @@ el('model').onclick = async () => {
   const signal = request.signal;
   const status = el('export-status');
   button.disabled = true;
-  status.textContent = 'Building the animated model…';
+  status.textContent = text('Building the animated model…', 'Готовим модель с анимацией…');
   try {
     const payload = await prepareDiorama(active, signal);
     if (signal.aborted) return;
     saveDownload(payload);
-    if (crossingFor(active)) {
-      status.textContent = crossingFor(active).ride
-        ? 'Ride and Return. Attach to landing at depart. Detach at arrive.'
-        : 'Deploy and Retract. Read landing in world space. Open the route at ready after deployment.';
-      return;
-    }
-    if (upgradeFor(active)) {
-      status.textContent = 'Change tier at ready. Use power_socket at power. Hold the last Upgrade frame.';
-      return;
-    }
-    if (festivalFor(active)) {
-      status.textContent = 'Hold the end of Cook. During Serve, read pickup at collect. The ZIP includes the particles.';
-      return;
-    }
-    if (patrolFor(active)) {
-      status.textContent = 'Aim at bullseye. Play Hit once, then loop Patrol. Download ZIP includes impact particles.';
-      return;
-    }
-    if (sentryFor(active)) {
-      status.textContent = 'Play Fire and launch from muzzle at the release event. Download ZIP includes the particles.';
-      return;
-    }
-    if (switchFor(active)) {
-      status.textContent = 'Activate marks touch, trigger and ready. Reset reverses the mechanism. Use Download ZIP for particles.';
-      return;
-    }
-    if (caravanFor(active)) {
-      status.textContent = 'Play Deploy once and hold the last frame. Play Pack to fold it up. The ZIP includes the particles.';
-      return;
-    }
-    if (revealFor(active)) {
-      status.textContent = 'Play Open once and hold the last frame. The clip includes three event times. Use Download ZIP for particles.';
-      return;
-    }
-    if (treeFor(active)) {
-      status.textContent = 'Play Fell once. Cut, brush and landing times are stored in the clip. Use Download ZIP for particles.';
-      return;
-    }
-    if (wildlifeFor(active)) {
-      status.textContent = 'Play Takeoff once for the group or loop Fly for one animal. Download ZIP includes the particles.';
-      return;
-    }
-    status.textContent = pairFor(active)
-      ? 'GLB includes Build, Idle and Break. Use Download ZIP for particles.'
-      : 'The GLB includes both meshes, textures and one looping animation. Use Download ZIP for particles.';
+    status.textContent = modelHelp(active);
   } catch {
     if (!signal.aborted)
-      status.textContent = 'Could not build the GLB. Check the gallery files and try again.';
+      status.textContent = text(
+        'Could not build the GLB. Check the gallery files and try again.',
+        'Не удалось собрать GLB. Проверьте файлы галереи и повторите попытку.',
+      );
   } finally {
     if (!signal.aborted) button.disabled = false;
   }
@@ -645,17 +750,29 @@ el('download').onclick = async () => {
   const status = el('export-status');
   const button = el('download');
   button.disabled = true;
-  status.textContent = 'Preparing the local player and three.js project…';
+  status.textContent = text(
+    'Preparing the local player and three.js project…',
+    'Собираем просмотрщик и проект three.js…',
+  );
   try {
     const archive = await prepareDownload(row, signal);
     if (signal.aborted) return;
     saveDownload(archive);
-    status.textContent = 'Extract the ZIP and open Play.html. Editable Vite source is included.';
+    status.textContent = text(
+      'Extract the ZIP and open Play.html. Editable Vite source is included.',
+      'Распакуйте ZIP и откройте Play.html. Внутри есть исходники проекта Vite.',
+    );
   } catch (error) {
     if (!signal.aborted)
       status.textContent = local
-        ? 'Could not export. Try extracting the entire collection again.'
-        : 'Download failed. Check your connection and try again.';
+        ? text(
+            'Could not export. Try extracting the entire collection again.',
+            'Не удалось сохранить. Распакуйте весь архив ещё раз.',
+          )
+        : text(
+            'Download failed. Check your connection and try again.',
+            'Не удалось скачать. Проверьте подключение и повторите попытку.',
+          );
   } finally {
     if (!signal.aborted) button.disabled = false;
   }
@@ -690,7 +807,7 @@ el('camera').onclick = resetCamera;
 el('day').onclick = () => {
   const enabled = canvas.parentElement.classList.toggle('day');
   el('day').setAttribute('aria-pressed', String(enabled));
-  el('day').textContent = enabled ? 'Dark background' : 'Light background';
+  backgroundLabel();
 };
 el('proc').onclick = () => {
   if (ready) {
@@ -716,8 +833,7 @@ for (const [id, value] of [
       }),
   ],
 ]) {
-  const button = el(id),
-    label = button.textContent;
+  const button = el(id);
   let restore;
   button.onclick = async () => {
     const text = value();
@@ -725,10 +841,10 @@ for (const [id, value] of [
     try {
       await navigator.clipboard.writeText(text);
       if (text !== value()) return;
-      button.textContent = 'Copied';
+      button.textContent = text('Copied', 'Готово');
       clearTimeout(restore);
       restore = setTimeout(() => {
-        button.textContent = label;
+        button.textContent = shareLabel(id);
       }, 1750);
     } catch {
       if (text !== value()) return;
@@ -739,7 +855,13 @@ for (const [id, value] of [
   };
 }
 window.addEventListener('keydown', (e) => {
-  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,select,button,a'))
+  if (
+    e.defaultPrevented ||
+    e.metaKey ||
+    e.ctrlKey ||
+    e.altKey ||
+    e.target.closest('input,textarea,select,button,a,summary,pre')
+  )
     return;
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
     e.preventDefault();
@@ -755,6 +877,10 @@ reduced.addEventListener('change', () => {
 });
 
 async function start() {
+  translate(russian);
+  backgroundLabel();
+  el('loading').textContent = text('Loading effects…', 'Загрузка эффектов…');
+  if (russian) requestNotes();
   if (local) el('get-all').hidden = true;
   mapAssets(THREE.DefaultLoadingManager);
   list = await (await fetch(resource('index.json'))).json();
@@ -809,7 +935,16 @@ async function start() {
       controls.minDistance = 2;
       controls.maxDistance = 15;
       pose = bindHarbor(scene, controls, el, () => {
-        if (active?.collection === 'Footfalls' || (active && (pairFor(active) || treeFor(active) || revealFor(active) || caravanFor(active) || mechanismFor(active)))) resetCamera();
+        if (
+          active?.collection === 'Footfalls' ||
+          (active &&
+            (pairFor(active) ||
+              treeFor(active) ||
+              revealFor(active) ||
+              caravanFor(active) ||
+              mechanismFor(active)))
+        )
+          resetCamera();
         draw = true;
         if (active) editLink();
         if (active && !local) history.replaceState(null, '', shareUrl());
@@ -837,7 +972,8 @@ async function start() {
     visible.find((r) => r.slug === key) ??
     (el('collection').value ? visible[0] : list.find((r) => r.slug === 'portal/snow_globe/toon')) ??
     visible[0];
-  select(row, key === row.slug ? new URL(location.href).searchParams.get('element') : undefined);
+  const params = key === row.slug ? new URL(location.href).searchParams : null;
+  select(row, params?.get('element'), false, params?.get('event'));
   if (!mobile.matches && key) {
     const card = names.get(row.slug);
     if (card.offsetTop > el('gallery').clientHeight) el('gallery').scrollTop = card.offsetTop - 148;
@@ -845,6 +981,9 @@ async function start() {
   requestAnimationFrame(tick);
 }
 start().catch((error) => {
-  el('loading').textContent = 'Could not load the collection. Reload to try again.';
+  el('loading').textContent = text(
+    'Could not load the collection. Reload to try again.',
+    'Не удалось загрузить коллекцию. Обновите страницу.',
+  );
   console.error(error);
 });

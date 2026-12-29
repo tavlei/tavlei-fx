@@ -30,37 +30,37 @@
       >
       <span class="location">Effect previews</span>
       <nav>
-        <a href="#gallery" class="browse">Browse</a
-        ><a class="arena" href="https://tavlei.github.io/tavlei-fx/">Arena</a>
-        <a class="arena" href="https://tavlei.github.io/tavlei-fx/catalog/">Library</a>
-        <a class="arena" href="https://tavlei.github.io/tavlei-fx/models/">Models</a>
-        <a class="star" href="https://github.com/tavlei/tavlei-fx"><span aria-hidden="true">☆</span><b>Star on</b> GitHub</a>
+        <a href="#gallery" class="browse" data-ru="Галерея">Browse</a
+        ><a class="arena" href="https://tavlei.github.io/tavlei-fx/" data-ru="Арена">Arena</a>
+        <a class="arena" href="https://tavlei.github.io/tavlei-fx/catalog/" data-ru="Каталог">Library</a>
+        <a class="arena" href="https://tavlei.github.io/tavlei-fx/models/" data-ru="Модели">Models</a>
+        <a class="star" href="https://github.com/tavlei/tavlei-fx"><span aria-hidden="true">☆</span><b data-ru="Звезда на">Star on</b> GitHub</a>
       </nav>
     </header>
     <main>
-      <section class="stage" aria-label="Interactive preview">
+      <section class="stage" aria-label="Interactive preview" data-ru-aria-label="Просмотр эффекта">
         <div class="viewport">
-          <canvas id="scene" aria-label="3D particle effect. Drag to orbit."></canvas>
-          <img alt="Animated WebGL reference" id="recording" hidden />
+          <canvas id="scene" aria-label="3D particle effect. Drag to orbit." data-ru-aria-label="Трёхмерный эффект. Потяните, чтобы повернуть."></canvas>
+          <img alt="Animated WebGL reference" data-ru-alt="Запись эффекта в WebGL" id="recording" hidden />
           <div class="top" id="view-controls" hidden>
-            <select id="setting" aria-label="Preview scene" title="Preview scene">
-              <option value="">Studio</option>
-              <option value="harbor">Harbor</option>
-              <option value="mage">Mage</option>
-              <option value="duel">Duel</option>
+            <select id="setting" aria-label="Preview scene" data-ru-aria-label="Окружение" title="Preview scene" data-ru-title="Окружение">
+              <option value="" data-ru="Студия">Studio</option>
+              <option value="harbor" data-ru="Порт">Harbor</option>
+              <option value="mage" data-ru="Маг">Mage</option>
+              <option value="duel" data-ru="Дуэль">Duel</option>
             </select>
-            <button id="camera" type="button">Reset view</button>
+            <button id="camera" type="button" data-ru="Сброс вида">Reset view</button>
             <button id="day" type="button" aria-pressed="false">Light background</button>
           </div>
           <div class="overlay" id="loading" role="status">Loading effects…</div>
-          <p id="help" class="hint" hidden>Drag to orbit</p>
+          <p id="help" class="hint" hidden data-ru="Потяните, чтобы повернуть">Drag to orbit</p>
         </div>
         <div id="playback" class="controls" hidden>
           <button id="play" type="button">Pause</button>
-          <button id="restart" type="button" aria-label="Replay" title="Replay">↻</button>
-          <input id="timeline" type="range" min="0" value="0" max="1" step=".001" aria-label="Effect timeline" />
+          <button id="restart" type="button" aria-label="Replay" data-ru-aria-label="С начала" title="Replay" data-ru-title="С начала">↻</button>
+          <input id="timeline" type="range" min="0" value="0" max="1" step=".001" aria-label="Effect timeline" data-ru-aria-label="Время эффекта" />
           <output for="timeline" id="time">0.00 s</output>
-          <select id="speed" aria-label="Speed">
+          <select id="speed" aria-label="Speed" data-ru-aria-label="Скорость">
             <option value=".25">¼×</option>
             <option value=".5">½×</option>
             <option value="1" selected>1×</option>
@@ -71,34 +71,57 @@
           <div class="headline">
             <h1 id="name">Effect previews</h1>
             <div class="step">
-              <button id="previous" aria-label="Previous effect">←</button
-              ><button id="next" aria-label="Next effect">→</button>
+              <button id="previous" aria-label="Previous effect" data-ru-aria-label="Предыдущий эффект">←</button
+              ><button id="next" aria-label="Next effect" data-ru-aria-label="Следующий эффект">→</button>
             </div>
           </div>
           <div class="meta">
             <p id="details"></p>
-            <select id="palette" hidden aria-label="Element"></select>
-            <div id="building-clips" role="group" aria-label="Building animation" hidden>
+            <select id="palette" hidden aria-label="Element" data-ru-aria-label="Стихия"></select>
+            <div id="building-clips" role="group" aria-label="Building animation" data-ru-aria-label="Анимация здания" hidden>
               <button type="button" id="clip-build" aria-pressed="false">Build</button>
               <button type="button" id="clip-break" aria-pressed="false">Break</button>
             </div>
           </div>
           <p id="summary"></p>
+          <section id="integration" aria-label="Use this study in three.js" hidden>
+            <div class="integrate">
+              <strong>three.js</strong>
+              <select id="trigger" aria-label="Game event"></select>
+              <button id="get-module" class="primary" type="button">Download .mjs</button>
+              <button id="copy-module-task" type="button">Copy task for agent</button>
+              <button id="inspect-module" aria-expanded="false" aria-controls="module-code" type="button">Code</button>
+            </div>
+            <div id="module-code" hidden>
+              <p id="module-instructions"></p>
+              <pre id="module-setup" tabindex="0"></pre>
+              <p id="module-frame"></p>
+              <pre id="module-source" tabindex="0"></pre>
+              <p id="module-replay" hidden></p>
+              <div class="code-options">
+                <button type="button" id="copy-call">Copy call</button>
+                <button type="button" id="inspect-task" aria-expanded="false" aria-controls="module-task">Read task</button>
+              </div>
+              <pre id="module-task" hidden tabindex="0" lang="en"></pre>
+            </div>
+            <small id="module-status" aria-live="polite"></small>
+            <textarea id="module-fallback" readonly hidden rows="5" aria-label="Select and copy"></textarea>
+          </section>
           <div class="actions">
-            <button type="button" class="primary" id="download" disabled>Download ZIP</button>
-            <button id="model" type="button" title="Animated meshes and textures. For particle layers, use Download ZIP." hidden>Download GLB</button>
-            <a id="footfalls" hidden>Draw a trail ↗</a>
-            <a id="mixer">Edit in mixer ↗</a>
-            <a id="gif" download title="Default palette and studio camera">Reference GIF ↓</a>
-            <a id="source" target="_blank" rel="noopener">View source</a>
-            <a id="review" target="_blank" rel="noopener">Leave feedback</a>
+            <button type="button" id="download" aria-label="Download ZIP" data-ru-aria-label="Скачать ZIP" disabled data-ru="Сцена ZIP ↓">Scene ZIP ↓</button>
+            <button id="model" type="button" title="Animated meshes and textures. For particle layers, use Download ZIP." aria-label="Download GLB" data-ru-aria-label="Скачать GLB" hidden>GLB ↓</button>
+            <a id="footfalls" hidden data-ru="Нарисовать след ↗">Draw a trail ↗</a>
+            <a id="mixer" aria-label="Edit in mixer" data-ru-aria-label="Открыть в микшере" data-ru="Микшер ↗">Mixer ↗</a>
+            <a id="gif" download title="Default palette and studio camera" data-ru-title="Основная палитра и камера студии" aria-label="Download GIF" data-ru-aria-label="Скачать GIF">GIF ↓</a>
+            <a id="source" target="_blank" rel="noopener" aria-label="View source" data-ru-aria-label="Посмотреть исходник" data-ru="Исходник">Source</a>
+            <a id="review" target="_blank" rel="noopener" aria-label="Leave feedback" data-ru-aria-label="Написать отзыв" data-ru="Обсудить">Feedback</a>
             <button id="share" disabled type="button">Copy link</button>
-            <button id="embed" disabled type="button" title="Copy an HTML iframe for this effect">Copy embed</button>
+            <button id="embed" disabled type="button" title="Copy an HTML iframe for this effect" data-ru-title="Скопировать HTML для вставки эффекта">Copy embed</button>
           </div>
           <div id="get-all">
             <a id="collection-zip" hidden></a>
             <details>
-              <summary>All collection ZIPs</summary>
+              <summary data-ru="Архивы наборов">All collection ZIPs</summary>
               <div class="archives">
                 <a data-set="Transit" href="https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Transit.zip">Transit (4) ↓</a>
                 <a data-set="Upgrades" href="https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Upgrades.zip">Upgrades (4) ↓</a>
@@ -115,37 +138,34 @@
                 <a data-set="Landmarks" href="https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Landmarks.zip">Landmarks (8) ↓</a>
                 <a data-set="Seekers" href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/Tavlei-FX-Seekers.zip">Seekers (6) ↓</a>
                 <a data-set="Waterworks" href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.2/Tavlei-FX-Waterworks.zip">Waterworks (10) ↓</a>
-                <a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-100-Extras.zip">100 more ↓</a>
-                <a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-1000-Studies.zip">1,000 previews ↓</a>
+                <a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-100-Extras.zip" data-ru="Ещё 100 работ ↓">100 more ↓</a>
+                <a href="https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.1/Tavlei-FX-1000-Studies.zip" data-ru="1 000 работ ↓">1,000 previews ↓</a>
               </div>
             </details>
           </div>
           <small id="export-status" aria-live="polite"></small>
-          <input id="link" readonly hidden aria-label="Link or HTML to copy" />
-          <small
-            >In review. Each ZIP includes an offline player and editable three.js source. Effects may change before
-            release.</small
-          >
+          <input id="link" readonly hidden aria-label="Link or HTML to copy" data-ru-aria-label="Ссылка или код для вставки" />
+          <small data-ru="На ревью. В ZIP есть автономный просмотрщик и исходники для three.js.">In review. The ZIP includes an offline player and editable three.js source.</small>
         </div>
       </section>
-      <aside id="gallery" aria-label="Browse studies">
+      <aside id="gallery" aria-label="Browse studies" data-ru-aria-label="Список работ">
         <div class="tools">
           <div class="index">
-            <h2>Collection</h2>
+            <h2 data-ru="Коллекция">Collection</h2>
             <button type="button" id="language" aria-label="Show Russian effect names" hidden>RU</button>
             <output id="count" aria-live="polite"></output>
           </div>
           <div class="filters">
-            <input type="search" id="search" aria-label="Find an effect" placeholder="Name, element, keyword…" title="Search effect names and their translated aliases" />
-            <select id="collection" aria-label="Collection">
-              <option value="">All sets</option>
+            <input type="search" id="search" aria-label="Find an effect" data-ru-aria-label="Найти эффект" placeholder="Name, element…" data-ru-placeholder="Название, стихия…" title="Search effect names and their translated aliases" data-ru-title="Поиск по названиям, описаниям и переводам" />
+            <select id="collection" aria-label="Collection" data-ru-aria-label="Набор">
+              <option value="" data-ru="Все наборы">All sets</option>
             </select>
           </div>
         </div>
         <div id="cards"></div>
         <div id="empty" hidden>
-          <p>No matches in this selection.</p>
-          <button id="clear">Clear filters</button>
+          <p data-ru="В этом наборе ничего не нашлось.">No matches in this selection.</p>
+          <button id="clear" data-ru="Сбросить фильтры">Clear filters</button>
         </div>
       </aside>
     </main>

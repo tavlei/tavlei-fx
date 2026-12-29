@@ -6,15 +6,27 @@
 
 ## Bring one study into a game
 
-Select a palette in the hosted gallery and choose **Download .mjs**. The file includes the effect definition, required meshes and textures, credits and a small runtime. [Use it with three.js](../../skills/tavlei-fx/references/threejs.md#use-one-downloaded-module). The **Copy module task** button names the exact file and describes how to connect it to an existing scene. Study IDs can change during review.
+[Try a homing launch](https://tavlei.github.io/tavlei-fx/preview/?set=Seekers&fx=projectile%2Ftide_ray%2Ftoon&event=launch). Select a palette, then choose the game event beside **three.js**. The link keeps that choice. **Code** shows the import, the call and the task before you download anything.
+
+Use **Download .mjs** to get one file with the effect, meshes, textures, credits and runtime. Save it with your game code and send it with **Copy task for agent**. The task names the exact file. The game supplies [three.js](../../skills/tavlei-fx/references/threejs.md#use-one-downloaded-module). These studies can still change during review. Their IDs may be absent from the installed runtime.
+
+For the ray, use two live objects so the shot can follow a moving target.
+
+```js
+fx.play('projectile/tide_ray:water', { from: wand, to: target, style: 'toon' })
+```
+
+Test a sidestep and a target that leaves the scene. Keep damage in the game. For a [compound shield](https://tavlei.github.io/tavlei-fx/preview/?fx=shield%2Fhandheld%2Frealistic&event=equip), keep the original loop and call `handle.proc()` on a block. Stop the loop on unequip.
+
+New offline collections include the same event controls and single-file exporter. Existing archives retain the version they shipped with. On a device without WebGL, the gallery shows the default palette and exports that selection.
 
 ## Share a set
 
 Open a set such as [Wonders](https://tavlei.github.io/tavlei-fx/preview/?set=Wonders), [Guardians](https://tavlei.github.io/tavlei-fx/preview/?set=Guardians) or [Crossfire](https://tavlei.github.io/tavlei-fx/preview/?set=Crossfire). Use the arrows to stay within the set. **Copy link** includes the active set, study, element and scene. The text you type in the search box stays local. You can search for translated names where available, including `пагода` and `медный дракончик`. Select **All sets** to search the whole gallery.
 
-Use **RU** or **EN** to switch names without interrupting playback or changing the filter. The link preserves your choice.
+Use **RU** or **EN** to switch languages without interrupting playback or changing the filter. The gallery loads Russian descriptions on demand and keeps original text for any untranslated study. The integration task stays in English.
 
-[Показать русские названия](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Можно искать по русскому или английскому названию и делиться ссылкой на подборку, например на [здания](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Wonders). Параметр `lang=ru` меняет названия эффектов. Интерфейс и описания остаются на английском.
+[Открыть русскую версию](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Поиск понимает русские и английские названия, стихии и описания. Например, выберите [след на снегу](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Footfalls&fx=movement%2Fsnow_print%2Ftoon&event=step) и откройте «Код». Вызов привязан к шагу персонажа.
 
 ## Transit
 
@@ -161,7 +173,7 @@ Open [Wildflight](https://tavlei.github.io/tavlei-fx/preview/?set=Wildflight&fx=
 * Play **Takeoff** once when a player crosses a trigger. The group appears, spreads out and vanishes. Stop or hide the model after playback.
 * Loop **Fly** on its own for a single animal facing +Z. Move the model root along a path in your game. The clip uses one complete wingbeat from the lead animal, with its body travel removed.
 
-The offline ZIP includes the four files under `Models/`. Open `Open.html` to see the effect with feathers, spray or pollen. **Download ZIP** in the viewer exports a single editable three.js example. These are review builds. The four IDs are not in the released runtime catalog.
+The offline ZIP includes the four files under `Models/`. Open `Open.html` to see the effect with feathers, spray or pollen. **Scene ZIP** in the viewer exports a single editable three.js example. These are review builds. The four IDs are not in the released runtime catalog.
 
 ### Paired buildings
 
@@ -198,7 +210,7 @@ New archives keep the initial page small. The gallery reads a study and its asse
 
 ## Take one study into a game
 
-Choose an effect and an available element, then click **Download ZIP**. The browser packages that study locally. Extract the ZIP, then open `Play.html` in a WebGL 2 browser. The snapshot works without a server, an internet connection or npm. It includes a palette selector for studies with multiple authored elements.
+Choose an effect and an available element, then click **Scene ZIP**. The browser packages that study locally. Extract the ZIP, then open `Play.html` in a WebGL 2 browser. The snapshot works without a server, an internet connection or npm. It includes a palette selector for studies with multiple authored elements.
 
 To change the effect, use Node.js 22.23 in the extracted folder. Run `npm install` and `npm run dev`. Edit `effect.json` or `scene.js` and run `npm run build` to produce `dist/`. The snapshot in `Play.html` keeps the original downloaded version. The player loads referenced meshes before the first frame. The ZIP includes each mesh and texture with its provenance file. See the included README for the three.js calls and texture paths.
 
@@ -211,6 +223,8 @@ npm ci
 npm run previews -- Celestial 485 ../spellbook/factory/batches/b068-toon-sky.yaml Woodland 485 ../spellbook/factory/batches/b069-toon-garden.yaml
 node scripts/check-previews.mjs
 node scripts/check-preview-download.mjs
+node --import tsx scripts/check-preview-integration.mjs out/preview
+node --import tsx scripts/check-preview-integration.mjs out/preview --webkit
 npm run previews:archive
 node scripts/check-collection.mjs out/Tavlei-FX-Studies.zip out/preview --all
 python3 -m http.server --directory out --bind 127.0.0.1 8197

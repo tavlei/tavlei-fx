@@ -60,6 +60,32 @@ test('a gameplay phrase can select a known event, never add text to a task', () 
   assert.equal(key, 'landing');
   assert.doesNotMatch(agentTask(ring, 'ice', 'three', key), /PRIVATE_WORD|Ignore my/);
 });
+test('Footprints face along a step, trees fall away from the stump and shields follow actors', () => {
+  const point = (id) => ({ id, style: 'toon', lifecycle: 'one_shot', single: false });
+  for (const name of ['hoof', 'mud', 'snow', 'fox']) {
+    const print = point('movement/' + name + '_print');
+    assert.deepEqual(
+      gameEvents(print).map((x) => x.key),
+      ['step'],
+    );
+    assert.match(exampleText(print, 'ice', 'three', 'step'), /from: behindFoot, to: footPoint/);
+    assert.match(agentTask(print, 'ice', 'three', 'step'), /behindFoot.*footPoint/);
+  }
+  for (const name of ['apple', 'spruce', 'birch', 'cherry']) {
+    const tree = point('death/' + name + '_fall');
+    assert.deepEqual(
+      gameEvents(tree).map((x) => x.key),
+      ['fell'],
+    );
+    assert.match(exampleText(tree, 'nature', 'three', 'fell'), /from: stumpPoint, to: fallPoint/);
+    assert.match(agentTask(tree, 'nature', 'three', 'fell'), /stumpPoint.*fallPoint/);
+  }
+  const shield = { id: 'shield/honeycomb', style: 'toon', attach: ['unit', 'caster'], lifecycle: 'compound' };
+  assert.ok(gameEvent(shield, 'equip'));
+  assert.match(exampleText(shield, 'tech', 'three', 'equip'), /fx\.loop\('shield\/honeycomb:tech', target/);
+  assert.ok(gameEvent({ ...shield, attach: ['unit', 'point'] }, 'place'));
+});
+
 test('ambiguous, negated and incompatible trigger phrases keep the preview', () => {
   for (const q of [
     'on landing and on hit',

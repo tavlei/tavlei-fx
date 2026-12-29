@@ -298,7 +298,8 @@ buildPlayer();
 console.log('Built ' + entries.length + ' studies with ' + assets.size + ' assets in ' + root);
 
 function buildPlayer() {
-  for (const name of ['index.html', 'viewer.css']) copy('examples/previews/' + name, name);
+  for (const name of ['index.html', 'viewer.css', 'descriptions.ru.json'])
+    copy('examples/previews/' + name, name);
   writeProjectKit(root, copy);
   buildSync({
     entryPoints: ['examples/previews/main.js'],

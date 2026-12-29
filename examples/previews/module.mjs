@@ -26,17 +26,44 @@ export function moduleFilename(slug, element) {
   return 'tavlei-' + (slug + '-' + element).replaceAll('/', '-').replaceAll('_', '-') + '.mjs';
 }
 
+// The visible example, the handoff and the module header all describe the
+// same file. Only validated identifiers and known event keys reach code.
+export function moduleGuide(effect, { slug, element, event, study }) {
+  const filename = moduleFilename(slug, element);
+  if (effect.id + '/' + effect.style !== slug || !Object.hasOwn(effect.elements, element))
+    throw Error('Selection changed');
+  const row = gameplayRow(effect, rig);
+  const setup = [
+    "import { createFx } from './" + filename + "'",
+    'const fx = await createFx({ scene, camera, renderer })',
+  ].join('\n');
+  const snippet = exampleText(row, element, 'three', event);
+  const burst = row.lifecycle === 'compound' && /^(shield|pickup)\//.test(row.id);
+  const replay = !burst
+    ? ''
+    : row.id.startsWith('shield/')
+      ? 'On a confirmed block, call handle.proc() on this shield. Do not spawn another shield.'
+      : 'On collection, call handle.proc() once. Let the burst finish before stopping the pickup.';
+  const task = [
+    agentTask(row, element, 'three', event, filename),
+    replay,
+    study && 'This is a study in review. Use the local module even if the same ID exists in the catalog.',
+  ]
+    .filter(Boolean)
+    .join('\n');
+  return { row, filename, setup, snippet, replay, task };
+}
+
 // Only a selected catalog row supplies paths. A search term, event name or
 // provenance string must never be interpreted as code in the downloaded file.
 export async function packModule({ slug, element, event, study }, read, signal) {
-  const filename = moduleFilename(slug, element);
+  moduleFilename(slug, element); // Validate the path before invoking the reader.
   const decode = new TextDecoder('utf-8', { fatal: true });
   const json = async (path) => JSON.parse(decode.decode(await read(path)));
   const [effect, source] = await Promise.all([json('data/' + slug + '.json'), read('kit/effect.mjs.txt')]);
   const template = decode.decode(source);
   if (!template.startsWith(banner) || template.split(marker).length !== 2) throw Error('Unexpected runtime');
-  if (effect.id + '/' + effect.style !== slug || !Object.hasOwn(effect.elements, element))
-    throw Error('Selection changed');
+  const { filename, setup, snippet, replay, task } = moduleGuide(effect, { slug, element, event, study });
   const images = Object.create(null);
   const meshes = Object.create(null);
   const provenance = Object.create(null);
@@ -51,18 +78,17 @@ export async function packModule({ slug, element, event, study }, read, signal) 
     else meshes[path] = JSON.parse(decode.decode(data));
     provenance[path] = record;
   });
-  const row = gameplayRow(effect, rig);
   const header = comment(
     [
-      'Tavlei FX · ' + row.id + ':' + element + ' · ' + row.style + (study ? ' · study in review' : ''),
+      'Tavlei FX · ' + effect.id + ':' + element + ' · ' + effect.style + (study ? ' · study in review' : ''),
       'https://github.com/tavlei/tavlei-fx · MIT · Includes artwork credits in provenance.',
       '',
       'Use your existing three@0.187.0 game. Initialize once.',
-      "import { createFx } from './" + filename + "'",
-      'const fx = await createFx({ scene, camera, renderer })',
+      setup,
       '',
       'When the game triggers the effect',
-      exampleText(row, element, 'three', event),
+      snippet,
+      ...(replay ? [replay] : []),
       '',
       'Each frame before rendering, call fx.update(dt) with elapsed seconds.',
       'On scene teardown, call fx.dispose().',
@@ -75,7 +101,6 @@ export async function packModule({ slug, element, event, study }, read, signal) 
     .replaceAll('\u2028', '\\u2028')
     .replaceAll('\u2029', '\\u2029');
   const code = header + '\n' + template.replace(marker, () => 'JSON.parse(' + data + ')');
-  const task = agentTask(row, element, 'three', event, filename);
   return { filename, task, bytes: new TextEncoder().encode(code), mime: 'text/javascript;charset=utf-8' };
 }
 

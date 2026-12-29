@@ -76,9 +76,10 @@ for (const licenseName of [
   'zod-license.txt',
 ])
   license(licenseName);
-for (const kitFile of ['page.html.txt', 'main.js', 'scene.js', 'player.js', 'runtime.js'])
+for (const kitFile of ['page.html.txt', 'main.js', 'scene.js', 'player.js', 'runtime.js', 'effect.mjs.txt'])
   resource('kit/' + kitFile);
 resource('index.json', 'application/json');
+resource('descriptions.ru.json', 'application/json');
 let paletteCount = 0;
 for (const row of rows) {
   const s = row.slug;
@@ -172,7 +173,9 @@ include(
     'Keep assets/parts intact. The player reads only the files needed for each selection.',
     'Drag the model to orbit it. Use the timeline to inspect a frame.',
     'Choose an element where available. Click Hit for effects that react to events.',
-    'Download ZIP saves one project locally. Extract it and double-click Play.html,',
+    'Download .mjs saves one file for a three.js game. Select the trigger before export.',
+    'Copy task for agent describes how to use that file. Use Code to inspect the call.',
+    'Scene ZIP saves one project locally. Extract it and double-click Play.html,',
     'or read the included project README to edit the three.js example.',
     '',
     ...(trail

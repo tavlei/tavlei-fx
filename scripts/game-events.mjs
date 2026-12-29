@@ -19,6 +19,22 @@ const step = {
   at: 'footPoint',
   task: 'Use the animation contact for each planted foot. Capture the ground contact as footPoint each time. Walk, run and stop. A planted foot should trigger once.',
 };
+// These studies use two world points for orientation. The print stays at
+// the destination, while a felled tree rotates around the starting point.
+const print = {
+  key: 'step',
+  title: 'On footstep',
+  from: 'behindFoot',
+  to: 'footPoint',
+  task: 'At each foot contact, capture footPoint on the ground. Set behindFoot one unit behind footPoint along the horizontal walking direction. Freeze both positions. Turn a corner and check that the toes follow each step.',
+};
+const fell = {
+  key: 'fell',
+  title: 'On felling',
+  from: 'stumpPoint',
+  to: 'fallPoint',
+  task: 'On the last cut, capture stumpPoint at the base of the tree and fallPoint one unit away in the horizontal fall direction. Keep both positions fixed. Test two directions and check that the stump stays put.',
+};
 const hit = {
   key: 'hit',
   title: 'On hit',
@@ -123,8 +139,8 @@ export const statusEffect = (row) => row.lifecycle === 'compound' && row.id.star
 export const followsActor = (row) =>
   row.lifecycle !== 'one_shot' &&
   !statusEffect(row) &&
-  row.attach?.length === 1 &&
-  ['unit', 'caster'].includes(row.attach[0]);
+  row.attach?.length > 0 &&
+  row.attach.every((kind) => kind === 'unit' || kind === 'caster');
 
 export function gameEvents(row) {
   const role = row.id.split('/')[0];
@@ -133,6 +149,8 @@ export function gameEvents(row) {
   if (row.lifecycle === 'one_shot') {
     if (row.single) return bursts;
     if (row.homing) return [tracking];
+    if (role === 'movement' && row.id.endsWith('_print')) return [print];
+    if (role === 'death' && row.id.endsWith('_fall')) return [fell];
     if (['slash', 'weapon_trail'].includes(role)) return [swing];
     if (['impact', 'shield'].includes(role)) return [contact];
     if (['dash', 'teleport', 'smoke_cloud', 'splash'].includes(role)) return [dash];
