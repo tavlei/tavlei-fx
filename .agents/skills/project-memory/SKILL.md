@@ -1,5 +1,7 @@
 ---
 name: project-memory
+metadata:
+  internal: "true"
 description: Use in the tavlei-fx repo to save or look up shared team memory — "запомни", "запиши в память (проекта)", "запиши решение", "зафиксируй", "запиши синк/созвон", "запиши плейтест/фидбек", "сохрани ссылку/референс", "что мы решили про X", "что в памяти про X", "remember this for the team", "log this decision". Captures are shared with the whole team at once (memory-inbox branch); CI compiles them into main daily.
 ---
 

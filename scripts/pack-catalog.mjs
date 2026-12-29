@@ -9,6 +9,7 @@ import { buildSearchData } from './home-search.ts';
 import { assetsFor, assetMime } from './fx-assets.mjs';
 import { stillName } from './still-name.mjs';
 import { buildGuide } from './game-guides.mjs';
+import { skillFiles } from './pack-skill.mjs';
 
 const catalog = process.argv[2] ?? 'out/catalog';
 const output = process.argv[3] ?? 'out/Tavlei-FX-Catalog.zip';
@@ -84,6 +85,7 @@ function bundle(src) {
     alias: { '@tavlei-fx/spec': process.cwd() + '/runtimes/web/src/spec-shim.ts' },
   }).outputFiles[0].contents;
 }
+for (const [key, body] of Object.entries(skillFiles())) add('skill/' + key, body);
 const source = read('examples/home/index.html');
 function between(from, to) {
   const i = source.indexOf(from),
@@ -97,6 +99,7 @@ const picker =
   ' effects</option></select>';
 const hero = between('<section class="hero wrap"', '<section class="wrap examples"')
   .replace(/<span id="archive-link">[^\n]+<\/span>/, '')
+  .replace('href="https://github.com/tavlei/tavlei-fx/tree/main/skills/tavlei-fx">Read the skill', 'href="skill/tavlei-fx/SKILL.md">Open SKILL.md')
   .replace('<a href="catalog/">Browse {{count}} effects</a>', picker)
   .replace('src="catalog/thumbs/vortex/black_hole/realistic.png"', 'src="home/start.png"')
   .replace('id="detail" href="catalog/', 'id="detail" href="' + site + 'catalog/')
@@ -181,6 +184,8 @@ Extract the entire archive first. Open index.html in your browser.
 Pick an effect by role or type a description. Change the style and element in the preview, then choose an engine. Try "ice nova on landing" to use the ground contact in your game. Choose No event to restore the sample code. Copy code or a task for a coding agent.
 
 Try the interactive lessons in the setup section. Time a moving impact, attach wings in flight or keep a ring visible on level ground.
+
+The optional coding agent skill is in skill/tavlei-fx. Review SKILL.md and its four reference files before installation. Only the instructions are included. Import the folder in a compatible agent if you want it to use the skill.
 
 The catalog, stills, animation and lessons work offline. Use WebGL 2 for motion. The external links, installation and shared links need the internet. The ZIP contains a preview tool. Install the game runtime separately.
 

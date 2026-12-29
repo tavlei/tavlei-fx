@@ -64,11 +64,25 @@ describe('skill tavlei-fx', () => {
     expect(m, 'SKILL.md must start with a --- frontmatter block').not.toBeNull();
     const fm = yamlLoad(m![1]!) as Record<string, unknown>;
     expect(fm.name).toBe('tavlei-fx');
+    expect(['1', 'true']).not.toContain(String((fm.metadata as { internal?: unknown } | undefined)?.internal));
     expect(typeof fm.description).toBe('string');
     const d = fm.description as string;
     expect(d.length).toBeGreaterThan(0);
     expect(d.length).toBeLessThanOrEqual(1024);
     expect(d.startsWith('Use when')).toBe(true);
+  });
+
+  it('keeps the internal team skill out of public installs', () => {
+    const paths = ['.agents', '.claude'].map((dir) =>
+      readFileSync(join(root, dir, 'skills', 'project-memory', 'SKILL.md'), 'utf8')
+    );
+    expect(paths[0]).toEqual(paths[1]);
+    const meta = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(paths[0]!);
+    const internal = yamlLoad(meta![1]!) as { name: string; metadata: { internal: unknown } };
+    expect(String(internal.metadata.internal)).toBe('true');
+    const config = JSON.parse(readFileSync(join(root, 'skills.sh.json'), 'utf8'));
+    expect(config.hidden).toContain(internal.name);
+    expect(config.hidden).not.toContain('tavlei-fx');
   });
 
   it('every relative link points to an existing file', () => {

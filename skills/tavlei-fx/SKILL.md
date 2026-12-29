@@ -38,7 +38,7 @@ For visual selection, check whether the MCP tool advertises `frames`. If it does
 With Node.js 22.23 or later and npm, run one lookup without a checkout.
 
 ```sh
-npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.6/tavlei-fx-tools-0.1.0-preview.6.tgz tavlei-fx find "ice nova" --json
+npx --yes --package=https://github.com/tavlei/tavlei-fx/releases/download/v0.1.0-preview.7/tavlei-fx-tools-0.1.0-preview.7.tgz tavlei-fx find "ice nova" --json
 ```
 
 In a local Tavlei FX checkout with `catalog.json` and `effects/`, run `npm ci` at its root once. Use these commands there.
