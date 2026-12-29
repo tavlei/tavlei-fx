@@ -353,6 +353,15 @@ export function hookBatches(r: BaseBatchedRenderer): void {
     if (b.isWebGPUBatch) patchNodeBatchMaterial(b.material as THREE.Material, b.settings.renderMode);
     const hook = (src as HookSource).tfxHook;
     if (!hook) continue;
+    // Ground markers commonly share a plane with opaque terrain. Bias
+    // only the depth comparison, keeping the authored particle positions
+    // and the depth test against actors and raised surfaces intact.
+    if (src.transparent && b.settings.renderMode === RenderMode.HorizontalBillBoard) {
+      const material = b.material as THREE.Material;
+      material.polygonOffset = true;
+      material.polygonOffsetFactor = -0.25;
+      material.polygonOffsetUnits = -2;
+    }
     // The WebGPU and classic quarks batches derive different depth defaults.
     // The source material always selects the lane and owns the depth policy.
     if (!src.transparent) {
