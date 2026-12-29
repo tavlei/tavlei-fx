@@ -1,10 +1,39 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useSyncExternalStore } from 'react';
 import { dailyResult, utcDay } from './daily.mjs';
 import { labels } from './languages.mjs';
 
-export function DayButton({ day, select, busy, language }) {
+// Calendar changes affect the picker and the shortcut. An active round
+// keeps its own date and history until the player chooses another board.
+function subscribeToDay(notify) {
+  let timer;
+  function schedule() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    const midnight = new Date();
+    midnight.setUTCHours(24, 0, 0, 0);
+    timer = setTimeout(refresh, Math.max(1, midnight.getTime() - Date.now()));
+  }
+  function refresh() {
+    notify();
+    schedule();
+  }
+  schedule();
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('pageshow', refresh);
+  return () => {
+    clearTimeout(timer);
+    document.removeEventListener('visibilitychange', refresh);
+    window.removeEventListener('pageshow', refresh);
+  };
+}
+
+export function useToday() {
+  return useSyncExternalStore(subscribeToDay, utcDay);
+}
+
+export function DayButton({ day, today, select, busy, language }) {
   const t = labels[language];
-  if (day === utcDay()) return null;
+  if (day === today) return null;
   return (
     <button
       className="day-open"

@@ -1,6 +1,6 @@
 # Rune Break
 
-**[Daily puzzle](https://tavlei.github.io/tavlei-fx/fiber/daily/)** · Everyone plays the same three rows. The board changes at 00:00 UTC. A round in progress keeps its date. Finish it to copy a result with a link to that date, without the solution. The game stores up to 31 best scores locally and also works without storage. Players choose when to copy and where to share. There is no account or scoreboard service.
+**[Daily puzzle](https://tavlei.github.io/tavlei-fx/fiber/daily/)** · Everyone plays the same three rows. At 00:00 UTC a calendar button appears for the new puzzle, even if the tab has been idle. A round in progress keeps its date and moves until you choose to switch. Finish it to copy a result with a link to that date, without the solution. The game stores up to 31 best scores locally and also works without storage. Players choose when to copy and where to share. There is no account or scoreboard service.
 
 **Sprint** · Cast Ember, Frost or Volt to match the ward. Use the buttons, press 1, 2 or 3, or use Z, X and C with one hand. Both sets of keys also work in the puzzles. The first shot starts the clock. Each matching hit breaks one of nine runes. A miss costs time and leaves the same target in place. Your best time stays in this browser.
 

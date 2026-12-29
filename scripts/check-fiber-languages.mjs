@@ -62,12 +62,7 @@ async function bounds(page, mode, lang) {
   }
 }
 
-try {
-  const p = await browser.newPage({
-    reducedMotion: 'reduce',
-    locale: 'ja-JP',
-    viewport: { width: 390, height: 844 },
-  });
+async function serve(p) {
   p.on('pageerror', (error) => errors.push(error.message));
   p.setDefaultTimeout(12000);
   await p.route('**/*', (route) => {
@@ -76,6 +71,57 @@ try {
     if (!url.startsWith(base) || !/^[\w./-]+$/.test(file) || file.includes('..')) return route.abort();
     return route.fulfill({ path: join(root, file.endsWith('/') ? file + 'index.html' : file) });
   });
+}
+
+async function checkIdleTab() {
+  const page = await browser.newPage({
+    reducedMotion: 'reduce',
+    locale: 'en-US',
+    viewport: { width: 360, height: 780 },
+  });
+  try {
+    await serve(page);
+    await page.clock.install({ time: new Date('2026-12-28T23:56:00Z') });
+    await page.goto(base + 'daily/');
+    await page.locator('.mode').waitFor();
+    const time = page.locator('time');
+    const today = page.locator('.day-open');
+    const move = page.locator('.stats b').first();
+    const first = shortestPlan(startDaily('2026-12-28').rows)[0];
+    await page.locator('.spells button').nth(first).click();
+    await page.waitForFunction(() => document.querySelector('.stats b').textContent === '1');
+    await page.locator('.spells button[aria-disabled=false]').first().waitFor();
+    assert.equal(await time.getAttribute('datetime'), '2026-12-28');
+    assert.equal(await today.count(), 0);
+    await page.clock.fastForward(241000);
+    await today.waitFor({ timeout: 3200 });
+    assert.equal(await move.textContent(), '1');
+    assert.equal(await time.getAttribute('datetime'), '2026-12-28');
+    assert.match(await page.locator('.daily-pick').textContent(), /2026-12-29/);
+    await today.click();
+    assert.equal(await time.getAttribute('datetime'), '2026-12-29');
+    assert.equal(await today.count(), 0);
+    assert.equal(await move.textContent(), '0');
+    // A backgrounded tab may miss the timeout. Restoring the page must
+    // refresh the calendar even if the player makes no further moves.
+    await page.clock.setSystemTime(new Date('2026-12-30T08:00:00Z'));
+    await page.evaluate(() => window.dispatchEvent(new Event('pageshow')));
+    await today.waitFor({ timeout: 3200 });
+    assert.equal(await time.getAttribute('datetime'), '2026-12-29');
+    assert.match(await page.locator('.daily-pick').textContent(), /2026-12-30/);
+  } finally {
+    await page.close();
+  }
+}
+
+try {
+  await checkIdleTab();
+  const p = await browser.newPage({
+    reducedMotion: 'reduce',
+    locale: 'ja-JP',
+    viewport: { width: 390, height: 844 },
+  });
+  await serve(p);
   await p.addInitScript(() => {
     if (new URL(location.href).searchParams.has('blocked')) return;
     Object.defineProperty(navigator, 'clipboard', {

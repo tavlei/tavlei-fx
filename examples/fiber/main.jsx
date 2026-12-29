@@ -9,7 +9,7 @@ import { seals, startSeal, matchingRows, aimSeal, landSeal, cleared, volley } fr
 import { readScores, recordSeal, SealScore, SealStatus, SpellLine } from './Seals.jsx';
 import { languages, pickLanguage, labels, message } from './languages.mjs';
 import { calendarDay, personalBest, startDaily } from './daily.mjs';
-import { DayButton, ShareResult } from './Daily.jsx';
+import { DayButton, ShareResult, useToday } from './Daily.jsx';
 import './game.css';
 
 const project = 'https://github.com/tavlei/tavlei-fx';
@@ -293,6 +293,7 @@ function App() {
       // A sandboxed frame may deny URL changes. Continue with the current board.
     }
   }
+  const today = useToday();
   const [round, setRound] = useState(initialRound);
   const [dailyBest, setDailyBest] = useState(() => (round.day ? personalBest(round) : null));
   const [scores, setScores] = useState(readScores);
@@ -405,7 +406,7 @@ function App() {
           </a>
           <Language language={language} choose={chooseLanguage} />
           {ready && !failed && (
-            <DayButton day={round.day} select={select} busy={round.casting !== null} language={language} />
+            <DayButton day={round.day} today={today} select={select} busy={round.casting !== null} language={language} />
           )}
         </div>
         <nav>
@@ -460,6 +461,7 @@ function App() {
       )}
       {puzzle && !failed ? (
         <SealScore
+          today={today}
           dailyBest={dailyBest}
           round={round}
           scores={scores}
