@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lead a moving target in three.js · Tavlei FX</title>
+<meta name="description" content="Fire a shot at a moving bullseye. Scrub the three.js animation, compare two ballistic arcs and download the eight GLB models and source.">
+<link rel="canonical" href="https://tavlei.github.io/tavlei-fx/guides/lead-shot/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lead a moving target in three.js">
+<meta property="og:description" content="Try four towers and four clockwork targets. Download the working example and all eight GLBs.">
+<meta property="og:url" content="https://tavlei.github.io/tavlei-fx/guides/lead-shot/">
+<meta property="og:image" content="https://tavlei.github.io/tavlei-fx/guides/lead-shot/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A koi tower fires a glowing ball of water at a clockwork crab on a bridge.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="range.css">
+<script defer src="lead.js"></script>
+</head>
+<body>
+<header class="wrap">
+ <a class="brand" href="../../"><img src="mark.svg" width="30" height="28" alt="">Tavlei FX</a>
+ <nav aria-label="Navigation">
+  <a href="../../preview/?set=Patrol" id="browse" data-ru="Модели">Models</a>
+  <a class="github" href="https://github.com/tavlei/tavlei-fx"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M12 2.8 14.8 9 21.5 9.5 16.5 14 17.9 20.6 12 17.2 6.1 20.6 7.5 14 2.5 9.5 9.2 9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg><span data-ru="Звезда на GitHub">Star on GitHub</span></a>
+  <button id="lang" hidden lang="ru" aria-label="Русский">RU</button>
+ </nav>
+</header>
+<main class="wrap">
+ <div class="intro">
+  <h1 data-ru="Выстрел с упреждением">Lead a moving target</h1>
+  <p data-ru="Посмотрите, как далеко успеет уйти мишень, пока летит снаряд. Переключайте прицел на одном и том же кадре.">See how far the target moves while the shot flies. Switch aim at the same frame to compare.</p>
+ </div>
+ <section aria-label="Shooting range" data-label-ru="Стрельбище" id="demo">
+  <div class="player">
+   <div class="view">
+    <img id="cover" src="cover.jpg" alt="A clockwork crab crosses a bridge in range of a koi tower." width="1200" height="630">
+    <canvas hidden role="img" aria-label="A tower on an island shoots at a target crossing a bridge." data-label-ru="Башня на острове стреляет по движущейся мишени на мосту."></canvas>
+   </div>
+   <p id="notice" role="status" data-ru="Интерактивному примеру нужны JavaScript и WebGL 2. Ниже доступны код и архив.">This example uses JavaScript and WebGL 2. The code and the ZIP are available below.</p>
+   <div class="controls" hidden>
+    <div class="timeline">
+     <button id="go" class="primary">Fire</button>
+     <button id="restart" aria-label="Start over" title="Start over" data-label-ru="С начала">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2v5h5M2.6 7A6.6 6.6 0 1 1 3 12"/></svg>
+     </button>
+     <div id="track">
+      <input type="range" min="0" max="2600000" step="1" value="0" id="time" aria-label="Shot time" data-label-ru="Время выстрела">
+      <i id="startMark"></i><i id="endMark"></i>
+     </div>
+     <output for="time" id="timer" aria-live="off"></output>
+    </div>
+    <div class="actions">
+     <button id="release"><span data-ru="Вылет">Release</span> <span id="rtime"></span></button>
+     <button id="contact"><span data-ru="Прилёт">Arrival</span> <span id="ctime"></span></button>
+     <label><input type="checkbox" id="slow"> ¼×</label>
+     <label><input type="checkbox" id="guide" checked> <span data-ru="Траектория">Path</span></label>
+    </div>
+   </div>
+  </div>
+  <div id="settings" hidden>
+   <div class="selects">
+    <label><span data-ru="Башня">Tower</span><select id="tower"></select></label>
+    <label><span data-ru="Мишень">Target</span><select id="target"></select></label>
+   </div>
+   <label class="travel" for="flight"><span data-ru="Время полёта">Flight time</span><output id="duration" for="flight"></output></label>
+   <input type="range" id="flight" min="40" max="100" value="72" step="1">
+   <fieldset>
+    <legend data-ru="Куда целиться">Aim</legend>
+    <div class="choice">
+     <label><input type="radio" name="aim" id="now"><span data-ru="По центру">At release</span></label>
+     <label><input type="radio" name="aim" id="ahead" checked><span data-ru="На ход">Ahead</span></label>
+    </div>
+   </fieldset>
+   <div class="result">
+    <span data-ru="Отклонение от центра">Distance from center</span>
+    <div><strong id="distance"></strong><span id="outcome" role="status"></span></div>
+    <p id="explain"></p>
+   </div>
+  </div>
+ </section>
+ <div class="bar">
+  <a class="download" href="Tavlei-FX-Lead-Shot.zip" download data-ru="Скачать пример в ZIP">Download example ZIP</a>
+  <button id="copyTask" hidden data-ru="Скопировать задачу агенту">Copy task for agent</button>
+  <button id="share" hidden data-ru="Ссылка на кадр">Copy frame link</button>
+  <span data-ru="three.js · 8 моделей GLB · MIT">three.js · 8 GLBs · MIT</span>
+ </div>
+ <div id="message" role="status"></div>
+ <textarea hidden id="manual" readonly aria-label="Select and copy" data-label-ru="Выделить и скопировать"></textarea>
+ <article>
+  <h2 data-ru="Два момента одного выстрела">Two moments in one shot</h2>
+  <div class="lesson">
+   <div>
+    <h3 data-ru="Вылет">Release</h3>
+    <p data-ru="Время вылета записано в анимации Fire. В этот момент считайте мировые координаты узла muzzle. Даже если один кадр пересёк метку, точка старта останется прежней.">Read the release time from the Fire animation. Sample the world position of the muzzle at that instant. A long frame can cross the cue without changing the launch point.</p>
+   </div>
+   <div>
+    <h3 data-ru="Проверка попадания">Arrival</h3>
+    <p data-ru="Прибавьте время полёта и прочитайте положение узла bullseye с учётом походки. В примере мишень в этот момент останавливается. Если до центра не больше 19 см, включается анимация Hit.">Add the flight time. Sample the bullseye at that instant, including the bob of the walk cycle. The target stops here for comparison. A shot within 19 cm of center triggers Hit.</p>
+   </div>
+  </div>
+  <p class="formula"><code>v = (target − muzzle) / t + (0, g × t / 2, 0)</code></p>
+  <p data-ru="Здесь t — заданное время полёта, g = 14 м/с². При изменении времени пересчитывается начальная скорость. В игре столкновения с препятствиями и урон определяет игровая логика.">Here t is the chosen flight time and g is 14 m/s². Changing the time changes the launch velocity. Let your game handle obstacles, collision and damage.</p>
+  <div class="source">
+   <h2 data-ru="Подключение к three.js">Use it in three.js</h2>
+   <button id="copyCode" hidden data-ru="Скопировать код">Copy code</button>
+  </div>
+  <p data-ru="Код обновляется вместе с настройками. Возьмите plan-shot.mjs, range.mjs и папку models из архива. Создайте выстрел через makeShot(scene). Передавайте в step время кадра в секундах.">The code follows your settings. Use plan-shot.mjs, range.mjs and the models folder from the ZIP. Call makeShot(scene) once, then pass elapsed seconds to step on each tick.</p>
+  <pre tabindex="0"><code id="source">import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { arrange, placeTarget } from './range.mjs';
+import { planShot } from './plan-shot.mjs';
+
+export async function makeShot(scene) {
+  const loader = new GLTFLoader();
+  const [tower, target] = await Promise.all([
+    loader.loadAsync('models/koi-spout.glb'),
+    loader.loadAsync('models/clack-crab.glb'),
+  ]);
+  scene.add(tower.scene, target.scene);
+  arrange(tower, target, 0, 0);
+  const shot = planShot(tower, target, { placeTarget, flight: 0.72, lead: true });
+  return { shot, tower, target };
+}
+
+// Pass the result of makeShot and delta time in seconds.
+export function step({ shot }, dt, onCue) {
+  for (const event of shot.advance(dt)) onCue(event);
+  if (shot.airborne) return shot.arc.at(shot.time - shot.release);
+  return null;
+}</code></pre>
+  <p data-ru="step возвращает мировую позицию летящего снаряда. У катапульты уже есть жёлудь. В stage.js показано, как переместить его по новой траектории. При завершении вызовите shot.dispose() и освободите ресурсы моделей.">Use the point returned by step to draw a projectile in world space. The sling already has an acorn. See stage.js for how to redirect it. Call shot.dispose() and free the models when you finish.</p>
+  <p class="links"><a href="plan-shot.mjs" download data-ru="Расчёт выстрела">Shot helper</a><a href="range.mjs" download data-ru="Расстановка моделей">Model setup</a><a href="https://github.com/tavlei/tavlei-fx/tree/main/examples/range" data-ru="Исходный код">Source on GitHub</a></p>
+ </article>
+</main>
+<footer class="wrap">
+ <a href="../../" data-ru="Все эффекты">Tavlei FX</a>
+ <a href="../projectile-impact/" data-ru="Момент попадания →">Time a projectile impact →</a>
+</footer>
+</body>
+</html>
