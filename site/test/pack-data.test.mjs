@@ -1,10 +1,11 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { packDefinition, packSiteData } from '../../scripts/pack-site-data.mjs';
+import { glbMesh } from '../../examples/previews/glb.mjs';
 import { checkFaces, packMesh } from '../../scripts/mesh-json.mjs';
 
 const encode = (obj) => Buffer.from(JSON.stringify(obj, null, 2) + '\n');
@@ -64,7 +65,35 @@ test('pins, unknown vertex data and signed zero stay intact. Broken indices fail
   assert.throws(() => packMesh(encode({ ...mesh, uvs: [0, 1] }), '{}'), /Invalid mesh/);
 });
 
-test('the web overlay skips every model reference including shared meshes', () => {
+test('the gallery can restore a sequential GLB without reindexing the source file', () => {
+  const raw = encode(mesh),
+    packed = packMesh(raw, '{}', { model: true });
+  const web = JSON.parse(packed);
+  assert.equal(web.glbOrder, 'corners');
+  assert.deepEqual(web.indices, [0, 1, 2, 0, 2, 3]);
+  assert.deepEqual(glbMesh(web), mesh);
+  assert.deepEqual(glbMesh(mesh), mesh);
+  assert.deepEqual(encode(mesh), raw);
+  assert.strictEqual(packMesh(packed, '{}', { model: true }), packed);
+  const indexed = encode({ ...mesh, indices: [1, 2, 3, 0, 1, 4] });
+  assert.strictEqual(packMesh(indexed, '{}', { model: true }), indexed);
+  const particle = JSON.parse(packMesh(raw, '{}'));
+  assert.strictEqual(glbMesh(particle), particle);
+  assert.strictEqual(packMesh(raw, '{"checksum":"fixed"}', { model: true }), raw);
+  for (const edits of [
+    { indices: [0, 1, 2, 1, 3, 4] },
+    { indices: [1, 2, 3, 3, 2, -1] },
+    { indices: [0, 1, 2, 3] },
+    { indices: Array(65538).fill(0) },
+    { positions: [1] },
+    { uvs: [1] },
+    { normals: Array(12).fill(NaN) },
+  ]) {
+    assert.throws(() => glbMesh({ ...web, ...edits }), /packed GLB/);
+  }
+});
+
+test('the web overlay recognizes models even when a particle uses the mesh first', () => {
   const dir = mkdtempSync(join(tmpdir(), 'tavlei-data-'));
   try {
     const site = join(dir, 'site'),
@@ -99,9 +128,12 @@ test('the web overlay skips every model reference including shared meshes', () =
     assert.equal(scanned, 3);
     assert.deepEqual(
       changed.map((x) => x.file),
-      [data, 'preview/assets/' + asset('small')],
+      [data, 'preview/assets/' + asset('shared'), 'preview/assets/' + asset('small')],
     );
-    assert.ok(!existsSync(join(dest, 'files', 'preview/assets/' + asset('shared'))));
+    const packed = (name) => JSON.parse(readFileSync(join(dest, 'files', 'preview/assets/' + asset(name))));
+    assert.equal(packed('small').glbOrder, undefined);
+    assert.equal(packed('shared').glbOrder, 'corners');
+    assert.deepEqual(glbMesh(packed('shared')), mesh);
     assert.equal(
       saved,
       changed.reduce((s, r) => s + r.before - r.after, 0),

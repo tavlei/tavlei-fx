@@ -44,12 +44,11 @@ export function packSiteData(source, destination) {
       if (keep) models.add(path);
     }
   }
-  // A mesh may be shared with a model. Keep those bytes even when the
-  // first use is a particle so standalone GLB downloads match the ZIP.
+  // Finish scanning before packing. A particle mesh can also appear in
+  // a later GLB and needs the same export layout in both places.
   return writeOverlay(source, destination, [...definitions, ...[...meshes].sort()], (file, original) => {
     if (file.startsWith('catalog/')) return packDefinition(original);
-    if (models.has(file)) return original;
-    return packMesh(original, read(file + '.provenance.json'));
+    return packMesh(original, read(file + '.provenance.json'), { model: models.has(file) });
   });
 }
 

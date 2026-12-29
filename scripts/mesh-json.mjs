@@ -1,5 +1,7 @@
 // Deduplicate only complete vertices in the web copy. Equal positions
 // on different UV islands or on opposite sides of a crease stay separate.
+import { isDeepStrictEqual } from 'node:util';
+import { glbMesh } from '../examples/previews/glb.mjs';
 import { pinned } from './site-overlay.mjs';
 const attributes = { positions: 3, normals: 3, uvs: 2 };
 const fields = Object.entries(attributes);
@@ -39,11 +41,14 @@ export function checkFaces(a, b) {
   }
 }
 
-export function packMesh(original, provenance) {
+export function packMesh(original, provenance, { model = false } = {}) {
   if (pinned(provenance)) return original;
   const m = JSON.parse(original);
   if (Object.keys(m).some((key) => key !== 'indices' && !Object.hasOwn(attributes, key))) return original;
   const n = check(m);
+  // Arbitrary source indexing is significant to an existing model. Only
+  // the trivial 0,1,... ordering can be recovered with no remap table.
+  if (model && (n > 65535 || m.indices.length !== n || !m.indices.every((v, i) => v === i))) return original;
   const unique = new Map(),
     remap = [];
   const result = { positions: [], normals: [], indices: [], uvs: [] };
@@ -59,8 +64,11 @@ export function packMesh(original, provenance) {
   }
   if (unique.size === n || unique.size < 3) return original;
   result.indices = m.indices.map((i) => remap[i]);
+  if (model) result.glbOrder = 'corners';
   const bytes = Buffer.from(JSON.stringify(result) + '\n');
   if (bytes.length >= original.length) return original;
-  checkFaces(m, JSON.parse(bytes));
+  const published = JSON.parse(bytes);
+  checkFaces(m, published);
+  if (model && !isDeepStrictEqual(m, glbMesh(published))) throw Error('GLB buffer layout changed');
   return bytes;
 }

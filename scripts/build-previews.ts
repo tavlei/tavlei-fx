@@ -233,9 +233,13 @@ for (let i = 0; i < args.length; i += 3) {
             continue;
           // Compare the exact packed form. The source receipt must still match separately.
           if (!suffix) {
-            const pack = file.endsWith('.png') ? packTexture : packMesh;
-            const packed = pack(readFileSync(original), read(original + '.provenance.json'));
-            if (packed.equals(readFileSync(priorAsset))) {
+            const source = readFileSync(original);
+            const receipt = read(original + '.provenance.json');
+            const prior = readFileSync(priorAsset);
+            const packed = file.endsWith('.png')
+              ? packTexture(source, receipt)
+              : packMesh(source, receipt, { model: JSON.parse(prior.toString()).glbOrder === 'corners' });
+            if (packed.equals(prior)) {
               published = priorAsset;
               continue;
             }

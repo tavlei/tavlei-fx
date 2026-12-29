@@ -20,6 +20,44 @@ function finish(doc, chunks, length) {
   chunks.forEach((chunk, i) => bytes.set(chunk, end + 8 + doc.bufferViews[i].byteOffset));
   return bytes;
 }
+
+// The preview renderer can reuse corners. A published GLB may already
+// have one vertex per corner in triangle order. Only tagged web copies
+// need expanding to reproduce those downloads byte for byte.
+export function glbMesh(mesh) {
+  if (mesh.glbOrder !== 'corners') return mesh;
+  const { positions, normals, uvs, indices } = mesh;
+  const n = positions?.length / 3;
+  if (
+    !Number.isInteger(n) ||
+    n < 3 ||
+    n > 65535 ||
+    !Array.isArray(indices) ||
+    indices.length <= n ||
+    indices.length > 65535 ||
+    indices.length % 3 ||
+    !indices.every((i) => Number.isInteger(i) && i >= 0 && i < n) ||
+    ![positions, normals, uvs].every((a) => Array.isArray(a) && a.every(Number.isFinite)) ||
+    normals.length !== n * 3 ||
+    uvs.length !== n * 2
+  )
+    throw Error('Invalid packed GLB mesh');
+  function corners(values, size) {
+    const result = new Array(indices.length * size);
+    for (let i = 0; i < indices.length; i++) {
+      const start = indices[i] * size;
+      for (let j = 0; j < size; j++) result[i * size + j] = values[start + j];
+    }
+    return result;
+  }
+  return {
+    positions: corners(positions, 3),
+    normals: corners(normals, 3),
+    uvs: corners(uvs, 2),
+    indices: indices.map((_, i) => i),
+  };
+}
+
 // Callers own scene nodes, materials and animations. Keep binary layout common to both readers.
 export function glbBuffers(doc) {
   const check = (v, label) => {
