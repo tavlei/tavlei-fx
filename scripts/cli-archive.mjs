@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os';
 const [version, ...extra] = process.argv.slice(2);
 const npm = process.env.npm_execpath;
 if (!npm || extra.length || !/^\d+\.\d+\.\d+-preview\.\d+$/.test(version ?? ''))
-  throw Error('Usage: npm run cli:archive -- 0.1.0-preview.6');
+  throw Error('Usage: npm run cli:archive -- 0.1.0-preview.7');
 const dir = resolve('out');
 const read = (f) => readFileSync(f, 'utf8');
 const json = (f) => JSON.parse(read(f));

@@ -9,7 +9,7 @@ import { viteTextures } from './vite-textures';
 const [version, ...extra] = process.argv.slice(2);
 const npm = process.env.npm_execpath;
 if (!npm || extra.length || !version || !/^\d+\.\d+\.\d+-preview\.\d+$/.test(version)) {
-  throw Error('Usage: npm run web:archive -- 0.1.0-preview.6');
+  throw Error('Usage: npm run web:archive -- 0.1.0-preview.7');
 }
 const web = resolve('runtimes/web');
 const output = resolve('out');

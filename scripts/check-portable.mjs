@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { unzipSync, strFromU8 } from 'three/addons/libs/fflate.module.js';
 import { assetsFor, assetMime } from './fx-assets.mjs';
+import { skillFiles } from './pack-skill.mjs';
 
 const file = process.argv[2] ?? 'out/Tavlei-FX-Catalog.zip';
 const dir = mkdtempSync(join(tmpdir(), 'Tavlei FX catalog '));
@@ -43,6 +44,11 @@ try {
     writeFileSync(join(dir, key), value);
   }
   assert.ok(Object.keys(content).length <= 1000 && total <= 500e6);
+  const skill = skillFiles();
+  assert.equal(Object.keys(content).filter(k => k.startsWith('skill/')).length, 6);
+  for (const [key, bytes] of Object.entries(skill)) assert.ok(bytes.equals(content['skill/' + key]), key);
+  assert.match(text('index.html'), /href="skill\/tavlei-fx\/SKILL\.md"/);
+  assert.doesNotMatch(text('index.html'), /Tavlei-FX-(?:Skill|Catalog)\.zip/);
   const base = new URL('https://example.invalid/release/');
   for (const key of Object.keys(content).filter((name) => name.endsWith('.html'))) {
     for (const [, raw] of text(key).matchAll(/(?:src|href)="([^"]+)"/g)) {
