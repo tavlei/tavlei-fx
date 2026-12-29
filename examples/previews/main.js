@@ -4,6 +4,7 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
+import { upgradeFor } from './upgrades.mjs';
 import { festivalFor } from './festival.mjs';
 import { patrolFor } from './patrol.mjs';
 import { sentryFor } from './sentries.mjs';
@@ -143,13 +144,23 @@ function fit() {
   camera.updateProjectionMatrix();
   draw = true;
 }
-const mechanismFor = (row) => switchFor(row) || sentryFor(row) || patrolFor(row) || festivalFor(row);
+const mechanismFor = (row) => switchFor(row) || sentryFor(row) || patrolFor(row) || festivalFor(row) || upgradeFor(row);
 function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
   framedPair = active && pairFor(active);
   const mechanism = active && mechanismFor(active);
-  if (mechanism && !el('setting').value) {
+  if (active && upgradeFor(active) && !el('setting').value) {
+    const { to } = placementFor(fx, rig);
+    const [height, x, y, z] = {
+      beacon: [1.203, 0.144, 1.7, 5.574],
+      clock: [1.171, 0.16, 1.559, 5.513],
+      lily: [1.195, -0.113, 2.148, 5.214],
+      kite: [1.23, 0.11, 1.852, 5.767],
+    }[upgradeFor(active).key];
+    controls.target.set(to[0], to[1] + height, to[2]);
+    camera.position.set(x, y, z).add(controls.target);
+  } else if (mechanism && !el('setting').value) {
     const { to } = placementFor(fx, rig);
     const [height, x, y, z] = {
       waffle: [1.084, 0.255, 2.629, 5.899],
@@ -280,7 +291,9 @@ function select(row, element, paired = false) {
   active = row;
   pairButtons(row);
   el('model').hidden = !hasModel(row);
-  el('model').title = festivalFor(row)
+  el('model').title = upgradeFor(row)
+    ? 'Build the base, then play Upgrade once and keep its final pose.'
+    : festivalFor(row)
     ? 'Build the stall, Cook an order and play Serve when the customer collects it.'
     : patrolFor(row)
     ? 'Loop Patrol and play Hit on contact. The moving bullseye node marks the target.'
@@ -559,6 +572,10 @@ el('model').onclick = async () => {
     const payload = await prepareDiorama(active, signal);
     if (signal.aborted) return;
     saveDownload(payload);
+    if (upgradeFor(active)) {
+      status.textContent = 'Change tier at ready. Use power_socket at power. Hold the last Upgrade frame.';
+      return;
+    }
     if (festivalFor(active)) {
       status.textContent = 'Hold the end of Cook. During Serve, read pickup at collect. The ZIP includes the particles.';
       return;

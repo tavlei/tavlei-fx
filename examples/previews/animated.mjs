@@ -66,6 +66,7 @@ export function animatedPart(fx, e, family, name) {
       'sentries',
       'patrol',
       'festival',
+      'upgrade',
     ].includes(family) &&
       /^meshes\/[a-z0-9_]+\.mesh\.json$/.test(mesh) &&
       mesh.startsWith('meshes/' + family + '_') &&

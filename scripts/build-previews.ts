@@ -32,6 +32,10 @@ const rig = JSON.parse(readFileSync('spec/render-rig.json', 'utf8'));
 // In these shots the widest silhouette is water after the prop has left.
 // Select an existing checked frame while the moving object is still visible.
 const actionFrames = new Map([
+  ['level_up/harbor_beacon/toon', 'frame_09.png'],
+  ['level_up/lily_spring/toon', 'frame_08.png'],
+  ['level_up/clock_hall/toon', 'frame_08.png'],
+  ['level_up/sky_harbor/toon', 'frame_07.png'],
   ['spawn/waffle_roost/toon', 'frame_07.png'],
   ['spawn/snow_cone/toon', 'frame_07.png'],
   ['spawn/panda_steamer/toon', 'frame_07.png'],
@@ -248,8 +252,15 @@ for (let i = 0; i < args.length; i += 3) {
         }
       }
       assets.set(file, fxHash(original));
-      copy(published, 'assets/' + file);
       if (!existsSync(original + '.provenance.json')) throw Error('Missing provenance ' + file);
+      // A new mesh may later be shared with a GLB study. Pack it only if
+      // the original corner order can be restored byte for byte. Leave
+      // assets already served by the extended gallery untouched.
+      if (file.endsWith('.mesh.json') && (!extend || !existsSync(join(extend, 'assets', file)))) {
+        const target = join(root, 'assets', file);
+        mkdirSync(dirname(target), { recursive: true });
+        writeFileSync(target, packMesh(readFileSync(original), read(original + '.provenance.json'), { model: true }));
+      } else copy(published, 'assets/' + file);
       copy(original + '.provenance.json', 'assets/' + file + '.provenance.json');
     }
     const [role, variant] = key.id.split('/');

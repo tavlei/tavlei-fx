@@ -308,7 +308,7 @@ try {
   console.log('Offline four-layer ZIP passed', Object.keys(bytes).length, 'files');
   if (validReview && !live) {
     const index = JSON.parse(readFileSync(join(dist, 'preview/index.json'), 'utf8'));
-    for (const item of index.filter(row => ['Wildflight', 'Footfalls', 'Woodcut', 'Reveals', 'Caravan', 'Switches', 'Seafront', 'Sentries', 'Patrol', 'Festival'].includes(row.collection))) {
+    for (const item of index.filter(row => ['Wildflight', 'Footfalls', 'Woodcut', 'Reveals', 'Caravan', 'Switches', 'Seafront', 'Sentries', 'Patrol', 'Festival', 'Upgrades'].includes(row.collection))) {
       await p.goto(root + 'preview/?fx=' + encodeURIComponent(item.slug));
       await p.locator('#play').waitFor();
       await p.locator('#mixer').click();
@@ -323,6 +323,7 @@ try {
       const paths = [...assetsFor(fx)];
       const counts = {
         Wildflight: 5, Footfalls: 2, Woodcut: item.variant === 'apple_fall' ? 4 : 3,
+        Upgrades: { harbor_beacon: 4, lily_spring: 6, clock_hall: 5, sky_harbor: 5 }[item.variant],
         Festival: { waffle_roost: 5, snow_cone: 6, panda_steamer: 5, popcorn_parade: 7 }[item.variant],
         Patrol: { clack_crab: 3, puffer_blimp: 5, spring_ram: 4, copper_snail: 4 }[item.variant],
         Sentries: { koi_spout: 3, acorn_sling: 4, prism_spire: 3, storm_belfry: 4 }[item.variant],
