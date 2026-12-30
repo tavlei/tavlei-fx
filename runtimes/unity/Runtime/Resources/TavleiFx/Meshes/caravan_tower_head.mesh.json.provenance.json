@@ -1,0 +1,12 @@
+{
+  "asset": "caravan_tower_head.mesh.json",
+  "kind": "Cedar clock house with green roof tiles, twelve hour marks and a bird hatch",
+  "triangles": 1306,
+  "generator": {
+    "script": "tools/meshes/caravan.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

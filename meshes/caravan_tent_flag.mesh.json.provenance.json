@@ -1,0 +1,12 @@
+{
+  "asset": "caravan_tent_flag.mesh.json",
+  "kind": "Turquoise trail pennant with a gold tip and a white diamond",
+  "triangles": 80,
+  "generator": {
+    "script": "tools/meshes/caravan.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

@@ -7,6 +7,62 @@
 # Add an entry when a fixture phrase in spec/test/search.test.ts misses; keep it short.
 aliases:
   - terms:
+      en: ["pitch a tent","unfold a camping tent","set up camp"]
+      ru: ["поставить палатку","разбить палатку","развернуть палатку"]
+      zh: ["搭帐篷","撑开露营帐篷"]
+      ja: ["テントを張る","キャンプのテント"]
+    context:
+      en: [["tent*"],["pitch*","unfold*","camp*","rais*"]]
+      ru: [["палатк*"],["став*","постав*","разб*","развер*"]]
+      zh: [["帐篷"],["搭","撑开","露营"]]
+      ja: [["テント"],["張る","組み立て","キャンプ"]]
+    role: spawn
+    variant: spawn/ridge_tent
+    element: fire
+    unverified: true
+  - terms:
+      en: ["open a fruit cart","fruit stand","market cart","deploy a market stall"]
+      ru: ["тележка с фруктами","фруктовая лавка","рыночный прилавок"]
+      zh: ["水果摊车","水果摊开张"]
+      ja: ["果物の屋台","フルーツワゴン"]
+    context:
+      en: [["fruit*","market*","orchard*"],["cart*","stall*","stand*"]]
+      ru: [["фрукт*","рыночн*"],["тележ*","лавк*","прилав*"]]
+      zh: [["水果"],["摊","车"]]
+      ja: [["果物","フルーツ"],["屋台","ワゴン"]]
+    role: spawn
+    variant: spawn/orchard_cart
+    element: nature
+    unverified: true
+  - terms:
+      en: ["raise a clock tower","cuckoo clock tower","cuckoo clock"]
+      ru: ["башня с часами","часы с кукушкой","часовая башня"]
+      zh: ["升起钟楼","布谷鸟钟"]
+      ja: ["時計塔を建てる","鳩時計"]
+    context:
+      en: [["clock*","cuckoo*"],["tower*","clock*","bird*"]]
+      ru: [["часов*","часами","часы"],["башн*","кукуш*"]]
+      zh: [["钟楼","鸟钟"],["升起","布谷"]]
+      ja: [["時計塔","時計"],["建てる","鳩"]]
+    role: spawn
+    variant: spawn/cuckoo_tower
+    element: holy
+    unverified: true
+  - terms:
+      en: ["open theatre curtains","puppet theatre","moon stage","theater curtains"]
+      ru: ["кукольный театр","открыть занавес","лунная сцена"]
+      zh: ["拉开舞台幕布","木偶剧场"]
+      ja: ["舞台の幕が開く","人形劇場"]
+    context:
+      en: [["puppet*","theatre*","theater*","moon*"],["theatre*","theater*","curtain*","stage*"]]
+      ru: [["кукольн*","откры*","лунн*"],["театр*","занавес*","сцен*"]]
+      zh: [["舞台","木偶"],["幕布","剧场"]]
+      ja: [["舞台","人形"],["幕","劇場"]]
+    role: spawn
+    variant: spawn/moon_stage
+    element: arcane
+    unverified: true
+  - terms:
       en: [fireball, fire ball]
       ru: [огненный шар, огненный шарик, фаербол, файербол]
       zh: [火球, 火球术]

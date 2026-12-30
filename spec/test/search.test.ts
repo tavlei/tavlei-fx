@@ -7,6 +7,21 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const buildingCases: [string, string[]][] = [
+  ['spawn/ridge_tent', ['pitch a tent', 'поставить палатку', '搭帐篷', 'テントを張る']],
+  ['spawn/orchard_cart', ['open a fruit cart', 'тележка с фруктами', '水果摊车', '果物の屋台']],
+  ['spawn/cuckoo_tower', ['raise a clock tower', 'башня с часами', '升起钟楼', '時計塔を建てる']],
+  ['spawn/moon_stage', ['open theatre curtains', 'кукольный театр', '拉开舞台幕布', '舞台の幕が開く']],
+];
+
+describe('folding buildings', () => {
+  for (const [id, phrases] of buildingCases) {
+    it.each(phrases)('%s selects ' + id, (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]?.id).toBe(id);
+    });
+  }
+});
+
 const trailCases: [string, string, string[]][] = [
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',

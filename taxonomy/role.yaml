@@ -876,13 +876,22 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [dissolve, flash, ring, smoke, sparks]
-    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble]
+    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble, ridge_tent, orchard_cart, cuckoo_tower, moon_stage]
+    variant_specs:
+      ridge_tent: [toon, fire, basic]
+      orchard_cart: [toon, nature, basic]
+      cuckoo_tower: [toon, holy, basic]
+      moon_stage: [toon, arcane, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
       drop_pod: "pod streaks down, hits with a dust blast and opens with vented steam"
       dig_out: "ground bulges and cracks, dirt bursts up as the thing climbs out"
       # launch batch 3 (07.12.2026)
       hatch: "egg or pod cracks open with shell bits and a soft puff"
       assemble: "pieces fly in from around and snap together with a flash"
+      ridge_tent: "Two canvas panels slide together to raise a saffron ridge tent. A pennant rises and a brass storm lamp swings above the bedrolls"
+      orchard_cart: "A fruit cart raises its striped awning. A hinged counter opens toward the customer and the citrus sign tips upright"
+      cuckoo_tower: "Two nested tiers lift a clock tower above a stone plinth. The hands strike twelve and a yellow bird slides out of its little round window"
+      moon_stage: "A miniature theatre raises a gilded arch. Velvet curtains part and a crescent moon sways beneath three hanging stars"
     synonyms:
       en: [spawn, appear, respawn, dissolve in, materialize]
       ja: [出現と消失]
