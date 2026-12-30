@@ -7,6 +7,21 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const patrolCases: [string, string[]][] = [
+  ['impact/clack_crab', ['tin crab target', 'windup crab hit', 'clockwork crab claws', 'попадание по крабу', 'жестяной краб', 'мишень с клешнями', '铁皮螃蟹', '螃蟹靶子', 'ブリキのカニ', 'カニの的']],
+  ['impact/puffer_blimp', ['pufferfish hit', 'puffer balloon', 'spiky fish blimp', 'удар по иглобрюху', 'рыба дирижабль', 'шар с шипами', '河豚飞艇', '膨胀河豚', 'フグの飛行船', 'ふくらむフグ']],
+  ['impact/spring_ram', ['ram cart hit', 'battering ram recoil', 'spring ram target', 'баран на колёсах', 'пружинный таран', 'удар по барану', '发条公羊', '公羊撞车', 'ぜんまいの羊', '羊の突撃車']],
+  ['impact/copper_snail', ['copper snail target', 'snail retreats', 'snail shell hit', 'медная улитка', 'улитка прячется', 'удар по раковине', '铜蜗牛', '蜗牛缩壳', '銅のカタツムリ', '殻に隠れるカタツムリ']],
+];
+
+describe('clockwork hit reactions', () => {
+  for (const [id, phrases] of patrolCases) {
+    it.each(phrases)('%s selects ' + id, (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]?.id).toBe(id);
+    });
+  }
+});
+
 const trailCases: [string, string, string[]][] = [
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',

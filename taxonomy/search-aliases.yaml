@@ -7,6 +7,62 @@
 # Add an entry when a fixture phrase in spec/test/search.test.ts misses; keep it short.
 aliases:
   - terms:
+      en: ["tin crab target","windup crab hit","clockwork crab claws"]
+      ru: ["попадание по крабу","жестяной краб","мишень с клешнями"]
+      zh: ["铁皮螃蟹","螃蟹靶子"]
+      ja: ["ブリキのカニ","カニの的"]
+    context:
+      en: [["crab"],["tin","windup","claws"]]
+      ru: [["краб*","клешн*"],["мишен*","попадан*","жестяно*"]]
+      zh: [["铁皮","靶子"],["螃蟹"]]
+      ja: [["ブリキ","的"],["カニ"]]
+    role: impact
+    variant: impact/clack_crab
+    element: water
+    unverified: true
+  - terms:
+      en: ["pufferfish hit","puffer balloon","spiky fish blimp"]
+      ru: ["удар по иглобрюху","рыба дирижабль","шар с шипами"]
+      zh: ["河豚飞艇","膨胀河豚"]
+      ja: ["フグの飛行船","ふくらむフグ"]
+    context:
+      en: [["pufferfish","puffer","fish"],["balloon","blimp","hit"]]
+      ru: [["иглобрюх*","рыб*","шипам*"],["удар*","дирижабл*","шар*"]]
+      zh: [["飞艇","膨胀"],["河豚"]]
+      ja: [["飛行船","ふくらむ"],["フグ"]]
+    role: impact
+    variant: impact/puffer_blimp
+    element: wind
+    unverified: true
+  - terms:
+      en: ["ram cart hit","battering ram recoil","spring ram target"]
+      ru: ["баран на колёсах","пружинный таран","удар по барану"]
+      zh: ["发条公羊","公羊撞车"]
+      ja: ["ぜんまいの羊","羊の突撃車"]
+    context:
+      en: [["ram"],["cart","spring","battering"]]
+      ru: [["таран*","баран*"],["пружин*","колёс*","удар*"]]
+      zh: [["发条","撞车"],["公羊"]]
+      ja: [["ぜんまい","突撃車"],["羊"]]
+    role: impact
+    variant: impact/spring_ram
+    element: physical
+    unverified: true
+  - terms:
+      en: ["copper snail target","snail retreats","snail shell hit"]
+      ru: ["медная улитка","улитка прячется","удар по раковине"]
+      zh: ["铜蜗牛","蜗牛缩壳"]
+      ja: ["銅のカタツムリ","殻に隠れるカタツムリ"]
+    context:
+      en: [["snail"],["copper","retreats","shell"]]
+      ru: [["улитк*","раковин*"],["медн*","прячет*","удар*"]]
+      zh: [["铜","缩壳"],["蜗牛"]]
+      ja: [["銅","殻"],["カタツムリ"]]
+    role: impact
+    variant: impact/copper_snail
+    element: nature
+    unverified: true
+  - terms:
       en: [fireball, fire ball]
       ru: [огненный шар, огненный шарик, фаербол, файербол]
       zh: [火球, 火球术]

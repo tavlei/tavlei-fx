@@ -26,7 +26,12 @@ values:
     lifecycle: one_shot
     phases: [impact, dissipation]
     anatomy: [flash, core, ring, sparks, light, linger]
-    variants: [spark, flash, blunt, critical, magic, parry, block, pierce, ricochet, finisher, headshot, punch, bite, backstab, counter, resist, armored, multi_hit]
+    variants: [spark, flash, blunt, critical, magic, parry, block, pierce, ricochet, finisher, headshot, punch, bite, backstab, counter, resist, armored, multi_hit, clack_crab, puffer_blimp, spring_ram, copper_snail]
+    variant_specs:
+      clack_crab: [toon, water, damage]
+      puffer_blimp: [toon, wind, damage]
+      spring_ram: [toon, physical, damage]
+      copper_snail: [toon, nature, damage]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
       pierce: "narrow burst pushed forward along the hit direction, thin streak sparks and a small exit puff behind the target"
       ricochet: "glancing hit: a fan of sparks skids off at an angle with one bright streak leaving the surface"
@@ -40,6 +45,10 @@ values:
       resist: "dull small puff with a faint ring that fizzles fast, reads as a weak hit"
       armored: "hard clank: a bright metal glint, a short spark fan and a small dent flash"
       multi_hit: "rapid string of small bursts scattered over the target, each a quick pop"
+      clack_crab: "A tin crab snaps its painted pincers over the target on its chest. Droplets scatter as it unfolds and resumes its sideways shuffle."
+      puffer_blimp: "A propeller-driven pufferfish inflates on impact. Its fins flare, the spikes fan out and a little gondola swings underneath."
+      spring_ram: "A wheeled ram recoils on two brass springs. Its striped helmet shoots forward again as the wheels kick grit out from under the cart."
+      copper_snail: "A copper snail dives under its spiral shell and drops a spray of green seeds. Its feelers pop up one after the other."
     synonyms:
       en: [hit, hit effect, impact, strike, hit spark, hit flash, burst]
       ru: [удар, попадание, эффект попадания, искры]
