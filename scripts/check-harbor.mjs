@@ -48,7 +48,7 @@ const mime = {
   jpg: 'image/jpeg',
 };
 async function play(browser, url, long) {
-  const page = await browser.newPage({ viewport: { width: 734, height: 547 } });
+  const page = await browser.newPage({ hasTouch: true, viewport: { width: 734, height: 547 } });
   const errors = [];
   page.setDefaultTimeout(12000);
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -165,8 +165,40 @@ async function play(browser, url, long) {
     await pressed('#speed');
     await tick();
     assert.equal(await text('speed'), '2×');
+    // Compare the two central pads before spending the first nine coins.
     await pressed('#build button', 2);
-    await pressed('#sites button', 4);
+    const pad = (i) => page.locator('#sites button').nth(i);
+    const centre = async (i) => {
+      const box = await pad(i).boundingBox();
+      return [box.x + box.width / 2, box.y + box.height / 2];
+    };
+    const tap = async (i) => {
+      await page.touchscreen.tap(...(await centre(i)));
+      await tick();
+    };
+    await change('#lang', 'ja');
+    await tap(1);
+    assert.equal(await text('gold'), '9');
+    assert.equal(await text('sight'), '射程内の道 27%');
+    await tap(2);
+    assert.equal(await text('gold'), '9');
+    assert.equal(await text('sight'), '射程内の道 52%');
+    assert.equal(await pad(2).innerText(), '✓');
+    assert.equal(await pad(1).innerText(), '+');
+    await page.keyboard.press('Escape');
+    await tick();
+    assert.equal(await pad(2).innerText(), '+');
+    await change('#lang', 'en');
+    await pad(1).focus();
+    await tick();
+    assert.match(await pad(1).getAttribute('aria-label'), /Route covered 27%/);
+    await page.mouse.move(...(await centre(2)));
+    await tick();
+    assert.equal(await text('sight'), 'Route covered 52%');
+    assert.equal(await text('gold'), '9');
+    await tap(4);
+    assert.equal(await text('gold'), '9');
+    await tap(4);
     assert.equal(await text('gold'), '0');
     await tick(5);
     await pressed('#sites button', 4);
@@ -204,6 +236,17 @@ async function play(browser, url, long) {
       } else {
         await pressed('#action');
         assert.ok(await page.locator('#action').isDisabled());
+        if (wave === 1) {
+          assert.ok(await page.locator('#frost').isVisible());
+          assert.equal(await text('chilled'), 'Speed −61%');
+          assert.equal(await text('duration'), '2.5 s');
+          await pressed('#pause');
+          await tick(5);
+          assert.equal(await text('duration'), '2.5 s');
+          await pressed('#continue');
+          await tick(2);
+          assert.match(await text('duration'), /^2\.[0-4] s$/);
+        }
       }
       for (let i = 0; i < 38; i++) {
         if ((await ready()) || (await page.locator('#sheet').isVisible())) break;
