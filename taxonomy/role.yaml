@@ -981,7 +981,12 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, linger]
     anatomy: [ring, mesh_shape, sparks, glow, light]
-    variants: [ring, pillar, skill_unlock, rank_up, stat_up, evolve, achievement]
+    variants: [ring, pillar, skill_unlock, rank_up, stat_up, evolve, achievement, harbor_beacon, lily_spring, clock_hall, sky_harbor]
+    variant_specs:
+      harbor_beacon: [toon, fire, basic]
+      lily_spring: [toon, water, basic]
+      clock_hall: [toon, arcane, basic]
+      sky_harbor: [toon, wind, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
       skill_unlock: "a ring of glyphs closes around the player and flashes as a new skill opens"
       # launch batch 3 (07.12.2026)
@@ -989,6 +994,10 @@ values:
       stat_up: "small arrows rising from the body with a quick glint"
       evolve: "glowing cocoon of light wraps the body, then bursts open"
       achievement: "trophy shine: a star flash, rays and a slow fall of sparkles"
+      harbor_beacon: "A striped lighthouse rises from a stone pier. Its brass lantern fires a ring over the water, then sweeps the harbour."
+      lily_spring: "A shallow basin grows a crown of lotus petals around a spring. Four arcs of water converge as the top bud opens."
+      clock_hall: "A market hall raises its turquoise clock tower. Two gilded bells swing as the hands meet at noon and a dial of sparks expands."
+      sky_harbor: "A timber airship dock unfurls two canvas wings. A brass propeller spins up and the station lifts on a column of wind."
     synonyms:
       en: [level up, rank up, upgrade]
       ru: [повышение уровня]

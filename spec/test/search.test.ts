@@ -7,6 +7,21 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const upgradesCases: [string, string[]][] = [
+  ['level_up/harbor_beacon', ['upgrade lighthouse', 'harbor beacon upgrade', 'light the lighthouse', 'улучшить маяк', 'улучшение маяка', 'зажечь портовый маяк', '灯塔升级', '点亮灯塔', '灯台の強化', '灯台を点灯']],
+  ['level_up/lily_spring', ['upgrade the fountain', 'lotus fountain upgrade', 'upgrade lily pool', 'улучшить фонтан', 'улучшение фонтана', 'расцвет пруда с лотосом', '莲花喷泉升级', '升级莲花池', '噴水の強化', '蓮の泉を強化']],
+  ['level_up/clock_hall', ['clock tower upgrade', 'upgrade town hall', 'upgrade the clocktower', 'улучшить ратушу', 'улучшение часовой башни', 'улучшить башню с часами', '钟楼升级', '升级市政厅', '時計塔を強化', '役場の強化']],
+  ['level_up/sky_harbor', ['upgrade airship dock', 'upgrade sky port', 'flying harbor upgrade', 'улучшить воздушный порт', 'улучшение причала дирижаблей', 'улучшить летающую гавань', '飞艇码头升级', '升级空港', '飛行船の港を強化', '空港を強化']],
+];
+
+describe('building upgrades', () => {
+  for (const [id, phrases] of upgradesCases) {
+    it.each(phrases)('%s selects ' + id, (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]?.id).toBe(id);
+    });
+  }
+});
+
 const trailCases: [string, string, string[]][] = [
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',

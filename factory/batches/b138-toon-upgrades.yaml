@@ -1,0 +1,131 @@
+v: 1
+batch: b138-toon-upgrades
+branch: fx/b138-toon-upgrades
+created: 2026-12-29T09:19:44.255Z
+jobs:
+  - cells:
+      - level_up/harbor_beacon:fire:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 25.41% on light vs 35.39% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: level_up/harbor_beacon
+      style: toon
+    renderedHash: 3b662aa8ed8c233cfc23c88599a1e237ee8b561756aebe8b06649f3694a33b2f
+    rounds: 0
+    state: critic
+  - cells:
+      - level_up/clock_hall:arcane:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 30.65% on light vs 34.44% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: level_up/clock_hall
+      style: toon
+    renderedHash: 79e75f8ac29277dcfb1e546a0b8eda3e60cdcd510a61b6b19ad7a5d25ce9e016
+    rounds: 0
+    state: critic
+  - cells:
+      - level_up/lily_spring:water:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 30.55% on light vs 33.01% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: level_up/lily_spring
+      style: toon
+    renderedHash: ada4f530b5ddd105c057f293632a48af792b117417816faccfe273cde0e543bc
+    rounds: 0
+    state: critic
+  - cells:
+      - level_up/sky_harbor:wind:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 28.48% on light vs 32.94% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: level_up/sky_harbor
+      style: toon
+    renderedHash: 5c1b09c1ec27b12be57e5c948aa2a9ef677fd95d1a9c6823195bb959a505972c
+    rounds: 0
+    state: critic
+localFilter: off
+style: toon

@@ -1,0 +1,12 @@
+{
+  "asset": "upgrade_beacon_shaft.mesh.json",
+  "kind": "Striped telescopic tower with three inset windows",
+  "triangles": 680,
+  "generator": {
+    "script": "tools/meshes/upgrades.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
