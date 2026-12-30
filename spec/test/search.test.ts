@@ -7,6 +7,21 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const sentryCases: [string, string[]][] = [
+  ['summon/koi_spout', ['koi water tower', 'summon a koi cannon', 'water spout turret', 'башня с карпом', 'водомёт в виде карпа', 'водяная пушка кои', '锦鲤水炮', '召唤鲤鱼水塔', '鯉の放水塔', '錦鯉の水鉄砲']],
+  ['summon/acorn_sling', ['acorn catapult', 'oak sling tower', 'acorn launcher', 'катапульта с желудями', 'дубовая башня с пращой', 'ореховый метатель', '橡果投石机', '橡树投弹塔', 'どんぐりの投石機', '樫の投擲塔']],
+  ['summon/prism_spire', ['frost prism tower', 'focusing ice spire', 'crystal lens turret', 'ледяная призматическая башня', 'морозный шпиль с линзой', 'кристальная турель', '冰晶棱镜塔', '聚光冰塔', '氷のプリズム塔', '氷晶の集光塔']],
+  ['summon/storm_belfry', ['lightning bell tower', 'storm belfry', 'thunder bell turret', 'грозовая колокольня', 'колокол молний', 'громовая башня с колоколом', '雷电钟楼', '闪电鸣钟塔', '雷の鐘楼', '稲妻の鐘塔']],
+];
+
+describe('summoned sentry towers', () => {
+  for (const [id, phrases] of sentryCases) {
+    it.each(phrases)('%s selects ' + id, (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]?.id).toBe(id);
+    });
+  }
+});
+
 const trailCases: [string, string, string[]][] = [
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',
