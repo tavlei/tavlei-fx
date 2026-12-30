@@ -1,0 +1,12 @@
+{
+  "about": "T8 rubric scores (docs/style/critic-rubric.md), round 1, judged by the author agent (Opus) from the sheets in sheets/, not a fresh critic. orig rows are the PR #150 reference verdicts. Pass thresholds are guesses; none of these passes.",
+  "keys": ["readability", "value_colour", "timing_weight", "layering_richness", "style_fidelity", "technical"],
+  "orb_orig":    { "scores": [5, 6, 6, 5, 3, 4], "mean": 4.8, "light_bg_ok": false, "notes": "PR #150: white core and trail vanish on light (1-12); soft blobs." },
+  "orb_a-body":  { "scores": [6, 6, 6, 5, 4, 4], "mean": 5.2, "light_bg_ok": false, "notes": "Orange body under the core reads on light (3-7); sparks and impact still vanish (8-10); soft glow and smoke remain (1, 10-12)." },
+  "orb_b-ink":   { "scores": [8, 7, 6, 6, 7, 5], "mean": 6.5, "light_bg_ok": true, "notes": "Inked core and smoke read on both backgrounds (2-7, 10-12); sparks visible on light (9). Impact still at the frame edge (8-10)." },
+  "orb_c-alpha": { "scores": [7, 6, 6, 5, 6, 5], "mean": 5.8, "light_bg_ok": true, "notes": "Flat plates read on both (3-7); on dark the orb has no glow and the dark smoke sinks into the background (11-12)." },
+  "coin_orig":    { "scores": [3, 4, 6, 4, 6, 6], "mean": 4.8, "light_bg_ok": false, "notes": "PR #150: nearly invisible on light after frame 2." },
+  "coin_a-body":  { "scores": [5, 5, 6, 4, 6, 6], "mean": 5.3, "light_bg_ok": false, "notes": "Grey backplate marks the coin on light (5-12); burst stars still vanish on light (3-4)." },
+  "coin_b-ink":   { "scores": [6, 5, 6, 4, 7, 6], "mean": 5.7, "light_bg_ok": true, "notes": "Ink stars read as outlines on light (1-4, 7-11) and stay white on dark; idle loop is small (5-12)." },
+  "coin_c-alpha": { "scores": [5, 5, 6, 4, 6, 6], "mean": 5.3, "light_bg_ok": true, "notes": "Darker ramps show on light (2-4); on dark the stars turn dim grey (3-4) and the idle loop is grey on grey (5-12)." }
+}

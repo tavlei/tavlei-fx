@@ -1,0 +1,42 @@
+{
+  "orb_orig": {
+    "peakParticles": 61,
+    "drawCalls": 2,
+    "overdraw": 0.0139
+  },
+  "orb_a-body": {
+    "peakParticles": 85,
+    "drawCalls": 2,
+    "overdraw": 0.0969
+  },
+  "orb_b-ink": {
+    "peakParticles": 57,
+    "drawCalls": 2,
+    "overdraw": 0.0113
+  },
+  "orb_c-alpha": {
+    "peakParticles": 59,
+    "drawCalls": 2,
+    "overdraw": 0.0115
+  },
+  "coin_orig": {
+    "peakParticles": 18,
+    "drawCalls": 2,
+    "overdraw": 0.055
+  },
+  "coin_a-body": {
+    "peakParticles": 19,
+    "drawCalls": 2,
+    "overdraw": 0.0685
+  },
+  "coin_b-ink": {
+    "peakParticles": 18,
+    "drawCalls": 3,
+    "overdraw": 0.055
+  },
+  "coin_c-alpha": {
+    "peakParticles": 18,
+    "drawCalls": 2,
+    "overdraw": 0.055
+  }
+}
