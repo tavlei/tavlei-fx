@@ -79,9 +79,15 @@ export const NODES: Record<NodeName, NodeDef> = {
     [['from', 'float'], ['to', 'float'], ['edge', 'float'], ['edgeColor', 'vec4']],
     (s, q) => {
       const thr = lerp(q('from'), q('to'), input('age'));
+      // The cut erodes the sprite's own coverage (the base texture's alpha: state alpha over the vertex alpha), scaled
+      // by the noise: thin parts of a soft sprite go first and the cut grows in from its rim. On the bare noise the cut
+      // punched hard holes into the dense middle of soft smoke (specks on dark, holes on light). Opaque texels
+      // (coverage 1) cut exactly as before, so hard toon sprites keep their look.
+      const coverage = saturate(div(s.alpha, max(swizzle(input('color'), 'a'), c(1e-4))));
+      const erosion = mul(s.mask, coverage);
       // edge 0 would make smoothstep divide by zero; 1e-5 keeps the edge a hard cut.
-      const band = sub(c(1), smoothstep(thr, add(thr, max(q('edge'), c(1e-5))), s.mask));
-      return { ...s, alpha: mul(s.alpha, step(thr, s.mask)), rgb: lerp(s.rgb, swizzle(q('edgeColor'), 'rgb'), band) };
+      const band = sub(c(1), smoothstep(thr, add(thr, max(q('edge'), c(1e-5))), erosion));
+      return { ...s, alpha: mul(s.alpha, step(thr, erosion)), rgb: lerp(s.rgb, swizzle(q('edgeColor'), 'rgb'), band) };
     },
   ),
   fresnel: def('fresnel', [['power', 'float'], ['bias', 'float']], (s, q) => {
