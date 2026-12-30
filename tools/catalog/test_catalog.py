@@ -116,8 +116,41 @@ def batch3_ids():
 def test_batch2_negative_control_toon_only_fails(cells, tax):
     toon_only = [c for c in cells if c["style"] != "realistic"]
     assert two_style_gaps(toon_only, batch2_ids(tax)) == batch2_ids(tax)
-    old = [c for c in cells if f"{c['id']}" not in set(batch2_ids(tax)) | set(batch3_ids())]
-    assert len(launch_jobs(old)) < 450
+    # This control models the catalog before launch batches 2 and 3.
+    # Later opt-in studies cannot contribute to that historical count.
+    later = set(batch2_ids(tax)) | set(batch3_ids()) | set(opt_in_jobs(tax))
+    old = [c for c in cells if c["id"] not in later]
+    assert 0 < len(launch_jobs(old)) < 450
+
+
+def opt_in_jobs(tax):
+    return {
+        f"{role}/{variant}": (style, element, intensity)
+        for role, data in tax["roles"].items()
+        for variant, (style, element, intensity) in data.get("variant_specs", {}).items()
+    }
+
+
+def test_opt_in_studies_are_separate_and_have_exactly_their_authored_cell(cells, tax):
+    studies = opt_in_jobs(tax)
+    assert studies
+    assert set(studies).isdisjoint(set(batch2_ids(tax)) | set(batch3_ids()))
+    assert set(studies).isdisjoint(key.split(":")[0] for key in tax["core"])
+    assert {c["key"] for c in cells if c["id"] in studies} == {
+        f"{name}:{element}:{style}:{intensity}"
+        for name, (style, element, intensity) in studies.items()
+    }
+
+
+def test_tied_scene_variants_follow_generic_effects(cells, tax):
+    studies = opt_in_jobs(tax)
+    seen = set()
+    for cell in cells:
+        if cell["id"] in studies:
+            seen.add(cell["demand"])
+            assert ".. Element look" not in cell["brief"]
+        else:
+            assert cell["demand"] not in seen, cell["key"]
 
 
 def test_batch2_ids_are_new_and_briefed(cells, tax):
@@ -141,9 +174,9 @@ def test_batch2_flipbook_flags(cells):
     assert "needs" not in by[("world_ui/range_ring", "realistic")]
 
 
-def test_batch2_ranks_after_established_ids_at_equal_demand(cells):
+def test_batch2_ranks_after_established_ids_at_equal_demand(cells, tax):
     rest = cells[60:]
-    new_ids = {f"{r}/{v}" for r, v in bc.TWO_STYLE} | {f"status/{s}" for s in bc.BATCH2_STATUSES} | set(batch3_ids())
+    new_ids = {f"{r}/{v}" for r, v in bc.TWO_STYLE} | {f"status/{s}" for s in bc.BATCH2_STATUSES} | set(batch3_ids()) | set(opt_in_jobs(tax))
     for a, b in zip(rest, rest[1:]):
         if a["demand"] == b["demand"]:
             assert not (a["id"] in new_ids and b["id"] not in new_ids), (a["key"], b["key"])

@@ -7,6 +7,118 @@
 # Add an entry when a fixture phrase in spec/test/search.test.ts misses; keep it short.
 aliases:
   - terms:
+      en: ["build a shell opera house","build the seashell theater","raise a coastal theatre"]
+      ru: ["построить театр-ракушку","постройка оперного театра","возвести морской театр"]
+      zh: ["建造贝壳歌剧院","搭建海边剧院"]
+      ja: ["貝殻の劇場を建てる","海辺のオペラ座を建設"]
+    context:
+      en: [["opera*","theat*"],["build*","rais*","assembl*","construct*"]]
+      ru: [["театр*","оперн*"],["постро*","возвес*","собра*"]]
+      zh: [["歌剧院","剧院"],["建造","搭建","建"]]
+      ja: [["劇場","オペラ座"],["建て","建設"]]
+    role: spawn
+    variant: spawn/raise_shell_opera
+    element: holy
+    unverified: true
+  - terms:
+      en: ["destroy the shell opera house","break the shell theatre","collapse the seashell theater"]
+      ru: ["разрушить театр-ракушку","обрушение оперного театра","взорвать морской театр"]
+      zh: ["摧毁贝壳歌剧院","海边剧院倒塌"]
+      ja: ["貝殻の劇場を壊す","海辺のオペラ座が崩れる"]
+    context:
+      en: [["opera*","theat*"],["break*","destr*","collaps*","shatter*","explosion","blow*"]]
+      ru: [["театр*","оперн*"],["разруш*","обруш*","взрыв*","взорв*","слома*","разби*"]]
+      zh: [["歌剧院","剧院"],["摧毁","炸毁","倒塌","爆炸"]]
+      ja: [["劇場","オペラ座"],["壊","崩れ","爆発"]]
+    role: explosion
+    variant: explosion/shell_opera_fall
+    element: holy
+    unverified: true
+  - terms:
+      en: ["build a crab cannery","build the crab factory","assemble a seafood cannery"]
+      ru: ["построить крабовый завод","возвести консервную фабрику","постройка консервного завода"]
+      zh: ["建造螃蟹罐头厂","建海鲜工厂"]
+      ja: ["カニの缶詰工場を建てる","水産工場を建設"]
+    context:
+      en: [["crab*","cannery*"],["build*","rais*","assembl*","construct*"]]
+      ru: [["крабов*","консервн*"],["постро*","возвес*","собра*"]]
+      zh: [["罐头厂","海鲜工厂"],["建造","搭建","建"]]
+      ja: [["缶詰工場","水産工場"],["建て","建設"]]
+    role: spawn
+    variant: spawn/raise_crab_cannery
+    element: fire
+    unverified: true
+  - terms:
+      en: ["destroy the crab cannery","blow up the crab factory","cannery explosion"]
+      ru: ["взорвать крабовый завод","разрушить консервную фабрику","взрыв консервного завода"]
+      zh: ["炸毁螃蟹罐头厂","海鲜工厂爆炸"]
+      ja: ["カニの缶詰工場を壊す","水産工場が爆発"]
+    context:
+      en: [["crab*","cannery*"],["break*","destr*","collaps*","shatter*","explosion","blow*"]]
+      ru: [["крабов*","консервн*"],["разруш*","обруш*","взрыв*","взорв*","слома*","разби*"]]
+      zh: [["罐头厂","海鲜工厂"],["摧毁","炸毁","倒塌","爆炸"]]
+      ja: [["缶詰工場","水産工場"],["壊","崩れ","爆発"]]
+    role: explosion
+    variant: explosion/crab_cannery_burst
+    element: fire
+    unverified: true
+  - terms:
+      en: ["build a whale boathouse","raise the whale dock","build a whale boat shed"]
+      ru: ["построить эллинг-кит","возвести лодочный дом","постройка китового дока"]
+      zh: ["建造鲸鱼船坞","建造鲸鱼船屋"]
+      ja: ["クジラの船小屋を建てる","クジラのドックを建設"]
+    context:
+      en: [["whale*","boathouse*"],["build*","rais*","assembl*","construct*"]]
+      ru: [["эллинг*","лодочн*","китов*"],["постро*","возвес*","собра*"]]
+      zh: [["鲸鱼船坞","鲸鱼船屋"],["建造","搭建","建"]]
+      ja: [["船小屋","クジラのドック"],["建て","建設"]]
+    role: spawn
+    variant: spawn/raise_whale_dock
+    element: water
+    unverified: true
+  - terms:
+      en: ["destroy the whale boathouse","break the whale dock","whale dock collapse"]
+      ru: ["разрушить эллинг-кит","сломать лодочный дом","обрушение китового дока"]
+      zh: ["摧毁鲸鱼船坞","鲸鱼船屋倒塌"]
+      ja: ["クジラの船小屋を壊す","クジラのドックが崩れる"]
+    context:
+      en: [["whale*","boathouse*"],["break*","destr*","collaps*","shatter*","explosion","blow*"]]
+      ru: [["эллинг*","лодочн*","китов*"],["разруш*","обруш*","взрыв*","взорв*","слома*","разби*"]]
+      zh: [["鲸鱼船坞","鲸鱼船屋"],["摧毁","炸毁","倒塌","爆炸"]]
+      ja: [["船小屋","クジラのドック"],["壊","崩れ","爆発"]]
+    role: explosion
+    variant: explosion/whale_dock_breach
+    element: water
+    unverified: true
+  - terms:
+      en: ["build a tide clock","raise a harbor clock","assemble the tide tower"]
+      ru: ["построить приливные часы","возвести портовую башню с часами","постройка приливной башни"]
+      zh: ["建造潮汐钟楼","建港口时钟"]
+      ja: ["潮汐時計を建てる","港の時計台を建設"]
+    context:
+      en: [["tide*","harbor*"],["build*","rais*","assembl*","construct*"]]
+      ru: [["приливн*","портов*"],["постро*","возвес*","собра*"]]
+      zh: [["潮汐钟楼","港口时钟"],["建造","搭建","建"]]
+      ja: [["潮汐時計","港の時計台"],["建て","建設"]]
+    role: spawn
+    variant: spawn/raise_tide_clock
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["destroy the tide clock","shatter the harbor clock","tide tower collapse"]
+      ru: ["разрушить приливные часы","разбить портовую башню с часами","обрушение приливной башни"]
+      zh: ["摧毁潮汐钟楼","港口时钟倒塌"]
+      ja: ["潮汐時計を壊す","港の時計台が崩れる"]
+    context:
+      en: [["tide*","harbor*"],["break*","destr*","collaps*","shatter*","explosion","blow*"]]
+      ru: [["приливн*","портов*"],["разруш*","обруш*","взрыв*","взорв*","слома*","разби*"]]
+      zh: [["潮汐钟楼","港口时钟"],["摧毁","炸毁","倒塌","爆炸"]]
+      ja: [["潮汐時計","港の時計台"],["壊","崩れ","爆発"]]
+    role: explosion
+    variant: explosion/tide_clock_shatter
+    element: arcane
+    unverified: true
+  - terms:
       en: [fireball, fire ball]
       ru: [огненный шар, огненный шарик, фаербол, файербол]
       zh: [火球, 火球术]
