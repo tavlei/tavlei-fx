@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_ink_jester.mesh.json",
+  "kind": "A painted jester floats over a three-pointed collar while juggling a tiny sun.",
+  "triangles": 1362,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

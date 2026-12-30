@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_red_squirrel_joint.mesh.json",
+  "kind": "Pivoted detail for the red squirrel",
+  "triangles": 174,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

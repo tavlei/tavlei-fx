@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_nut_courier.mesh.json",
+  "kind": "A messenger sprout rides a spinning walnut wheel with a green hood and canvas sack.",
+  "triangles": 1214,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

@@ -1,0 +1,19 @@
+{
+  "asset": "visit_broken_vial.png",
+  "kind": "An alchemist’s vial splits along a jagged fault and exhales a puff of vapour.",
+  "flipbook": {
+    "cols": 4,
+    "rows": 4,
+    "frames": 16,
+    "cell": 128,
+    "timing": "lifetime",
+    "alpha": "straight"
+  },
+  "generator": {
+    "script": "tools/textures/procedural/passages.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

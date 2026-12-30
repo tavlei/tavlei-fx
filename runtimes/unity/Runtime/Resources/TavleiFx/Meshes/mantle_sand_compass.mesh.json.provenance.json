@@ -1,0 +1,12 @@
+{
+  "asset": "mantle_sand_compass.mesh.json",
+  "kind": "A compass rose with split points and a set of floating wedges glides across the shoulders.",
+  "triangles": 1008,
+  "generator": {
+    "script": "tools/meshes/regalia.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

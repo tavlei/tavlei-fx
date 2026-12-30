@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_bud_dragon.mesh.json",
+  "kind": "A sleepy dragon opens a flower with its breath, bobbing under a wreath of leaves.",
+  "triangles": 1582,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

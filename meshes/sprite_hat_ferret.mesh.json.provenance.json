@@ -1,0 +1,12 @@
+{
+  "asset": "sprite_hat_ferret.mesh.json",
+  "kind": "A stage ferret tips a purple top hat with a gold ribbon.",
+  "triangles": 1550,
+  "generator": {
+    "script": "tools/meshes/familiars.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

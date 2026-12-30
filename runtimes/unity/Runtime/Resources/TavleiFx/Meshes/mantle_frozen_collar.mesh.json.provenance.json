@@ -1,0 +1,12 @@
+{
+  "asset": "mantle_frozen_collar.mesh.json",
+  "kind": "Stratified ice teeth glint below a silver torque with two high shoulders.",
+  "triangles": 1498,
+  "generator": {
+    "script": "tools/meshes/regalia.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

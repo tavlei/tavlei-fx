@@ -1,0 +1,12 @@
+{
+  "asset": "post_listening_array.mesh.json",
+  "kind": "A bank of directional microphones scans across a valley on a single tilting boom.",
+  "triangles": 500,
+  "generator": {
+    "script": "tools/meshes/outpost.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

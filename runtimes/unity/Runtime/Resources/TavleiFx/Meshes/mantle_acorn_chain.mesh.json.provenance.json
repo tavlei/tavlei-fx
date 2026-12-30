@@ -1,0 +1,12 @@
+{
+  "asset": "mantle_acorn_chain.mesh.json",
+  "kind": "An oak wreath sends turquoise leaves and copper acorns around the caster.",
+  "triangles": 2340,
+  "generator": {
+    "script": "tools/meshes/regalia.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

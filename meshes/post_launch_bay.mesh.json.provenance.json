@@ -1,0 +1,12 @@
+{
+  "asset": "post_launch_bay.mesh.json",
+  "kind": "A compact rocket throttles up between two red service arms with a pulsing nozzle.",
+  "triangles": 824,
+  "generator": {
+    "script": "tools/meshes/outpost.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

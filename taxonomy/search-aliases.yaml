@@ -2728,3 +2728,1473 @@ aliases:
     variant: nova/toxic_spokes
     element: acid
     unverified: true
+  - terms:
+      en: ["seraph fan"]
+      ru: ["веер серафима"]
+    variant: aura/seraph_fan
+    element: holy
+    unverified: true
+  - terms:
+      en: ["gear halo"]
+      ru: ["шестерёнчатый нимб"]
+    variant: aura/gear_halo
+    element: tech
+    unverified: true
+  - terms:
+      en: ["charmed moons"]
+      ru: ["заколдованные луны"]
+    variant: aura/charmed_moons
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["beetle shell"]
+      ru: ["панцирь скарабея"]
+    variant: aura/beetle_shell
+    element: nature
+    unverified: true
+  - terms:
+      en: ["opal spearwall"]
+      ru: ["опаловые копья"]
+    variant: aura/opal_spearwall
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["octane wings"]
+      ru: ["турбинные крылья"]
+    variant: aura/octane_wings
+    element: tech
+    unverified: true
+  - terms:
+      en: ["thorn mandala"]
+      ru: ["венок из терний"]
+    variant: aura/thorn_mandala
+    element: poison
+    unverified: true
+  - terms:
+      en: ["clock hands"]
+      ru: ["стрелки времени"]
+    variant: aura/clock_hands
+    element: sound
+    unverified: true
+  - terms:
+      en: ["coral antlers"]
+      ru: ["коралловые рога"]
+    variant: aura/coral_antlers
+    element: water
+    unverified: true
+  - terms:
+      en: ["luminous veil"]
+      ru: ["световая вуаль"]
+    variant: aura/luminous_veil
+    element: holy
+    unverified: true
+  - terms:
+      en: ["scarlet blades"]
+      ru: ["алые клинки"]
+    variant: aura/scarlet_blades
+    element: blood
+    unverified: true
+  - terms:
+      en: ["frozen collar"]
+      ru: ["морозное ожерелье"]
+    variant: aura/frozen_collar
+    element: ice
+    unverified: true
+  - terms:
+      en: ["papercraft flock"]
+      ru: ["стая бумажных птиц"]
+    variant: aura/papercraft_flock
+    element: wind
+    unverified: true
+  - terms:
+      en: ["brazen bells"]
+      ru: ["медные бубенцы"]
+    variant: aura/brazen_bells
+    element: sound
+    unverified: true
+  - terms:
+      en: ["silver web"]
+      ru: ["серебряная паутина"]
+    variant: aura/silver_web
+    element: dark
+    unverified: true
+  - terms:
+      en: ["sand compass"]
+      ru: ["компас песков"]
+    variant: aura/sand_compass
+    element: earth
+    unverified: true
+  - terms:
+      en: ["sky fins"]
+      ru: ["небесные плавники"]
+    variant: aura/sky_fins
+    element: water
+    unverified: true
+  - terms:
+      en: ["saffron flower"]
+      ru: ["цветок шафрана"]
+    variant: aura/saffron_flower
+    element: nature
+    unverified: true
+  - terms:
+      en: ["hanging lamps"]
+      ru: ["гирлянда фонарей"]
+    variant: aura/hanging_lamps
+    element: fire
+    unverified: true
+  - terms:
+      en: ["atom cage"]
+      ru: ["атомная клетка"]
+    variant: aura/atom_cage
+    element: tech
+    unverified: true
+  - terms:
+      en: ["solar jaws"]
+      ru: ["солнечные челюсти"]
+    variant: aura/solar_jaws
+    element: lava
+    unverified: true
+  - terms:
+      en: ["acorn chain"]
+      ru: ["ожерелье из желудей"]
+    variant: aura/acorn_chain
+    element: nature
+    unverified: true
+  - terms:
+      en: ["snow spindle"]
+      ru: ["снежное веретено"]
+    variant: aura/snow_spindle
+    element: ice
+    unverified: true
+  - terms:
+      en: ["hive suns"]
+      ru: ["медовые соты"]
+    variant: aura/hive_suns
+    element: holy
+    unverified: true
+  - terms:
+      en: ["little ghost"]
+      ru: ["призрак в простыне"]
+    variant: death/little_ghost
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["bone token"]
+      ru: ["черепок"]
+    variant: death/bone_token
+    element: physical
+    unverified: true
+  - terms:
+      en: ["burnt candle"]
+      ru: ["догоревшая свеча"]
+    variant: death/burnt_candle
+    element: fire
+    unverified: true
+  - terms:
+      en: ["broken heart"]
+      ru: ["разбитое сердце"]
+    variant: death/broken_heart
+    element: blood
+    unverified: true
+  - terms:
+      en: ["fallen crown"]
+      ru: ["падение короны"]
+    variant: death/fallen_crown
+    element: holy
+    unverified: true
+  - terms:
+      en: ["broken vial"]
+      ru: ["разбитая колба"]
+    variant: death/broken_vial
+    element: poison
+    unverified: true
+  - terms:
+      en: ["lost signal"]
+      ru: ["потеря сигнала"]
+    variant: death/lost_signal
+    element: tech
+    unverified: true
+  - terms:
+      en: ["farewell lantern"]
+      ru: ["прощальный фонарь"]
+    variant: death/farewell_lantern
+    element: wind
+    unverified: true
+  - terms:
+      en: ["withered bloom"]
+      ru: ["увядший цветок"]
+    variant: death/withered_bloom
+    element: nature
+    unverified: true
+  - terms:
+      en: ["vanishing fang"]
+      ru: ["клыки тьмы"]
+    variant: death/vanishing_fang
+    element: dark
+    unverified: true
+  - terms:
+      en: ["last chime"]
+      ru: ["последний звон"]
+    variant: death/last_chime
+    element: sound
+    unverified: true
+  - terms:
+      en: ["fractured mask"]
+      ru: ["расколотая маска"]
+    variant: death/fractured_mask
+    element: void
+    unverified: true
+  - terms:
+      en: ["sun hatch"]
+      ru: ["рождение солнца"]
+    variant: spawn/sun_hatch
+    element: holy
+    unverified: true
+  - terms:
+      en: ["spark fox"]
+      ru: ["искристый лис"]
+    variant: spawn/spark_fox
+    element: fire
+    unverified: true
+  - terms:
+      en: ["tide key"]
+      ru: ["ключ прилива"]
+    variant: spawn/tide_key
+    element: water
+    unverified: true
+  - terms:
+      en: ["mushroom circle in"]
+      ru: ["грибная колыбель"]
+    variant: spawn/mushroom_circle_in
+    element: nature
+    unverified: true
+  - terms:
+      en: ["clockwork chick"]
+      ru: ["заводной птенец"]
+    variant: spawn/clockwork_chick
+    element: tech
+    unverified: true
+  - terms:
+      en: ["clear sky"]
+      ru: ["ясное небо"]
+    variant: spawn/clear_sky
+    element: wind
+    unverified: true
+  - terms:
+      en: ["seed capsule"]
+      ru: ["капсула с семенем"]
+    variant: spawn/seed_capsule
+    element: nature
+    unverified: true
+  - terms:
+      en: ["winter owl"]
+      ru: ["зимняя сова"]
+    variant: spawn/winter_owl
+    element: ice
+    unverified: true
+  - terms:
+      en: ["rock helmet"]
+      ru: ["каменный шлем"]
+    variant: spawn/rock_helmet
+    element: earth
+    unverified: true
+  - terms:
+      en: ["new moon"]
+      ru: ["рождение луны"]
+    variant: spawn/new_moon
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["rook arrival"]
+      ru: ["прибытие ладьи"]
+    variant: spawn/rook_arrival
+    element: physical
+    unverified: true
+  - terms:
+      en: ["deep diver"]
+      ru: ["глубинный водолаз"]
+    variant: spawn/deep_diver
+    element: water
+    unverified: true
+  - terms:
+      en: ["orbital radar"]
+      ru: ["орбитальный радар"]
+    variant: environment_loop/orbital_radar
+    element: tech
+    unverified: true
+  - terms:
+      en: ["launch bay"]
+      ru: ["стартовый комплекс"]
+    variant: environment_loop/launch_bay
+    element: fire
+    unverified: true
+  - terms:
+      en: ["power pylon"]
+      ru: ["опора энергосети"]
+    variant: environment_loop/power_pylon
+    element: earth
+    unverified: true
+  - terms:
+      en: ["ice drill"]
+      ru: ["ледяной бур"]
+    variant: environment_loop/ice_drill
+    element: tech
+    unverified: true
+  - terms:
+      en: ["solar tracker"]
+      ru: ["поворотная солнечная батарея"]
+    variant: environment_loop/solar_tracker
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["pressure gate"]
+      ru: ["шлюзовая камера"]
+    variant: environment_loop/pressure_gate
+    element: tech
+    unverified: true
+  - terms:
+      en: ["fusion lab"]
+      ru: ["лаборатория синтеза"]
+    variant: environment_loop/fusion_lab
+    element: nature
+    unverified: true
+  - terms:
+      en: ["scout pad"]
+      ru: ["площадка разведчика"]
+    variant: environment_loop/scout_pad
+    element: fire
+    unverified: true
+  - terms:
+      en: ["freight bot"]
+      ru: ["грузовой робот"]
+    variant: environment_loop/freight_bot
+    element: earth
+    unverified: true
+  - terms:
+      en: ["thermal vent"]
+      ru: ["термальная турбина"]
+    variant: environment_loop/thermal_vent
+    element: fire
+    unverified: true
+  - terms:
+      en: ["docking clamp"]
+      ru: ["стыковочный узел"]
+    variant: environment_loop/docking_clamp
+    element: tech
+    unverified: true
+  - terms:
+      en: ["cargo sling"]
+      ru: ["грузовая подвеска"]
+    variant: environment_loop/cargo_sling
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["relay dish"]
+      ru: ["станция дальней связи"]
+    variant: environment_loop/relay_dish
+    element: nature
+    unverified: true
+  - terms:
+      en: ["ore separator"]
+      ru: ["сепаратор руды"]
+    variant: environment_loop/ore_separator
+    element: earth
+    unverified: true
+  - terms:
+      en: ["rescue beacon"]
+      ru: ["аварийный маяк"]
+    variant: environment_loop/rescue_beacon
+    element: fire
+    unverified: true
+  - terms:
+      en: ["listening array"]
+      ru: ["акустическая решётка"]
+    variant: environment_loop/listening_array
+    element: tech
+    unverified: true
+  - terms:
+      en: ["radio silo"]
+      ru: ["башня радиосвязи"]
+    variant: environment_loop/radio_silo
+    element: earth
+    unverified: true
+  - terms:
+      en: ["plasma hammer"]
+      ru: ["плазменный молот"]
+    variant: environment_loop/plasma_hammer
+    element: tech
+    unverified: true
+  - terms:
+      en: ["colony centrifuge"]
+      ru: ["центрифуга колонии"]
+    variant: environment_loop/colony_centrifuge
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["airlock stairs"]
+      ru: ["трап шлюза"]
+    variant: environment_loop/airlock_stairs
+    element: tech
+    unverified: true
+  - terms:
+      en: ["transfer pipe"]
+      ru: ["пневмопочта"]
+    variant: environment_loop/transfer_pipe
+    element: nature
+    unverified: true
+  - terms:
+      en: ["bio foundry"]
+      ru: ["биофабрика"]
+    variant: environment_loop/bio_foundry
+    element: nature
+    unverified: true
+  - terms:
+      en: ["scanner arch"]
+      ru: ["рамка сканера"]
+    variant: environment_loop/scanner_arch
+    element: earth
+    unverified: true
+  - terms:
+      en: ["hydrogen stack"]
+      ru: ["водородная станция"]
+    variant: environment_loop/hydrogen_stack
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["dragon furnace"]
+      ru: ["драконье пламя"]
+    variant: cone/dragon_furnace
+    element: fire
+    unverified: true
+  - terms:
+      en: ["arctic needle"]
+      ru: ["полярные иглы"]
+    variant: cone/arctic_needle
+    element: ice
+    unverified: true
+  - terms:
+      en: ["brass blizzard"]
+      ru: ["латунная метель"]
+    variant: cone/brass_blizzard
+    element: tech
+    unverified: true
+  - terms:
+      en: ["bubble bellows"]
+      ru: ["мыльные мехи"]
+    variant: cone/bubble_bellows
+    element: water
+    unverified: true
+  - terms:
+      en: ["acid hose"]
+      ru: ["кислотная струя"]
+    variant: cone/acid_hose
+    element: acid
+    unverified: true
+  - terms:
+      en: ["hellhound breath"]
+      ru: ["дыхание цербера"]
+    variant: cone/hellhound_breath
+    element: lava
+    unverified: true
+  - terms:
+      en: ["spring gale"]
+      ru: ["весенний порыв"]
+    variant: cone/spring_gale
+    element: nature
+    unverified: true
+  - terms:
+      en: ["maple breath"]
+      ru: ["дыхание клёна"]
+    variant: cone/maple_breath
+    element: fire
+    unverified: true
+  - terms:
+      en: ["star dust"]
+      ru: ["звёздная пыль"]
+    variant: cone/star_dust
+    element: holy
+    unverified: true
+  - terms:
+      en: ["spore pump"]
+      ru: ["споровый насос"]
+    variant: cone/spore_pump
+    element: poison
+    unverified: true
+  - terms:
+      en: ["brine spout"]
+      ru: ["фонтан рассола"]
+    variant: cone/brine_spout
+    element: water
+    unverified: true
+  - terms:
+      en: ["sonar train"]
+      ru: ["серия импульсов сонара"]
+    variant: cone/sonar_train
+    element: sound
+    unverified: true
+  - terms:
+      en: ["raven stream"]
+      ru: ["поток воронов"]
+    variant: cone/raven_stream
+    element: dark
+    unverified: true
+  - terms:
+      en: ["pollen jet"]
+      ru: ["цветочная струя"]
+    variant: cone/pollen_jet
+    element: nature
+    unverified: true
+  - terms:
+      en: ["needle barrage"]
+      ru: ["игольчатый залп"]
+    variant: cone/needle_barrage
+    element: tech
+    unverified: true
+  - terms:
+      en: ["storm coil"]
+      ru: ["грозовая катушка"]
+    variant: cone/storm_coil
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["mirror shards"]
+      ru: ["осколки зеркала"]
+    variant: cone/mirror_shards
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["moon dust"]
+      ru: ["лунная пыль"]
+    variant: cone/moon_dust
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["spin cutter"]
+      ru: ["вращающийся резак"]
+    variant: cone/spin_cutter
+    element: physical
+    unverified: true
+  - terms:
+      en: ["paint spray"]
+      ru: ["краскопульт"]
+    variant: cone/paint_spray
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["silk stream"]
+      ru: ["шёлковая лента"]
+    variant: cone/silk_stream
+    element: wind
+    unverified: true
+  - terms:
+      en: ["ember moths"]
+      ru: ["огненные мотыльки"]
+    variant: cone/ember_moths
+    element: fire
+    unverified: true
+  - terms:
+      en: ["dust blaster"]
+      ru: ["пескоструй"]
+    variant: cone/dust_blaster
+    element: earth
+    unverified: true
+  - terms:
+      en: ["garnet whip"]
+      ru: ["гранатовый хлыст"]
+    variant: cone/garnet_whip
+    element: blood
+    unverified: true
+  - terms:
+      en: ["knight order"]
+      ru: ["орден рыцаря"]
+    variant: level_up/knight_order
+    element: fire
+    unverified: true
+  - terms:
+      en: ["archer guild"]
+      ru: ["гильдия лучников"]
+    variant: level_up/archer_guild
+    element: nature
+    unverified: true
+  - terms:
+      en: ["tide captain"]
+      ru: ["капитан прилива"]
+    variant: level_up/tide_captain
+    element: tech
+    unverified: true
+  - terms:
+      en: ["guild healer"]
+      ru: ["лекарь гильдии"]
+    variant: level_up/guild_healer
+    element: nature
+    unverified: true
+  - terms:
+      en: ["heart mender"]
+      ru: ["хранитель сердец"]
+    variant: level_up/heart_mender
+    element: fire
+    unverified: true
+  - terms:
+      en: ["master smith"]
+      ru: ["мастер кузнец"]
+    variant: level_up/master_smith
+    element: earth
+    unverified: true
+  - terms:
+      en: ["sky scout"]
+      ru: ["небесный разведчик"]
+    variant: level_up/sky_scout
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["first summit"]
+      ru: ["первая вершина"]
+    variant: level_up/first_summit
+    element: tech
+    unverified: true
+  - terms:
+      en: ["moon keeper"]
+      ru: ["страж луны"]
+    variant: level_up/moon_keeper
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["storm rider"]
+      ru: ["всадник бури"]
+    variant: level_up/storm_rider
+    element: tech
+    unverified: true
+  - terms:
+      en: ["tournament cup"]
+      ru: ["кубок турнира"]
+    variant: level_up/tournament_cup
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["bee keeper"]
+      ru: ["пасечник"]
+    variant: level_up/bee_keeper
+    element: earth
+    unverified: true
+  - terms:
+      en: ["reward marathon"]
+      ru: ["марафонец"]
+    variant: level_up/reward_marathon
+    element: fire
+    unverified: true
+  - terms:
+      en: ["book master"]
+      ru: ["книжный мастер"]
+    variant: level_up/book_master
+    element: earth
+    unverified: true
+  - terms:
+      en: ["master baker"]
+      ru: ["мастер пекарь"]
+    variant: level_up/master_baker
+    element: fire
+    unverified: true
+  - terms:
+      en: ["city builder"]
+      ru: ["строитель города"]
+    variant: level_up/city_builder
+    element: tech
+    unverified: true
+  - terms:
+      en: ["cloud alchemist"]
+      ru: ["облачный алхимик"]
+    variant: level_up/cloud_alchemist
+    element: nature
+    unverified: true
+  - terms:
+      en: ["puzzle solver"]
+      ru: ["мастер головоломок"]
+    variant: level_up/puzzle_solver
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["beast tamer"]
+      ru: ["укротитель"]
+    variant: level_up/beast_tamer
+    element: earth
+    unverified: true
+  - terms:
+      en: ["first mate"]
+      ru: ["старший помощник"]
+    variant: level_up/first_mate
+    element: tech
+    unverified: true
+  - terms:
+      en: ["first signal"]
+      ru: ["первый сигнал"]
+    variant: level_up/first_signal
+    element: tech
+    unverified: true
+  - terms:
+      en: ["pearl diver"]
+      ru: ["ловец жемчуга"]
+    variant: level_up/pearl_diver
+    element: fire
+    unverified: true
+  - terms:
+      en: ["night warden"]
+      ru: ["ночной страж"]
+    variant: level_up/night_warden
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["canyon outlaw"]
+      ru: ["разбойник каньона"]
+    variant: level_up/canyon_outlaw
+    element: fire
+    unverified: true
+  - terms:
+      en: ["swordmaster"]
+      ru: ["мастер меча"]
+    variant: level_up/swordmaster
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["dune tracker"]
+      ru: ["следопыт пустыни"]
+    variant: level_up/dune_tracker
+    element: earth
+    unverified: true
+  - terms:
+      en: ["green thumb"]
+      ru: ["садовник"]
+    variant: level_up/green_thumb
+    element: nature
+    unverified: true
+  - terms:
+      en: ["seal breaker"]
+      ru: ["взломщик печатей"]
+    variant: level_up/seal_breaker
+    element: earth
+    unverified: true
+  - terms:
+      en: ["master navigator"]
+      ru: ["главный штурман"]
+    variant: level_up/master_navigator
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["sprint echo"]
+      ru: ["эхо спринта"]
+    variant: dash/sprint_echo
+    element: wind
+    unverified: true
+  - terms:
+      en: ["flare vault"]
+      ru: ["огненный прыжок"]
+    variant: dash/flare_vault
+    element: fire
+    unverified: true
+  - terms:
+      en: ["glacier slide"]
+      ru: ["ледяной подкат"]
+    variant: dash/glacier_slide
+    element: ice
+    unverified: true
+  - terms:
+      en: ["corkscrew"]
+      ru: ["винтовой рывок"]
+    variant: dash/corkscrew
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["rolling comet"]
+      ru: ["перекат кометы"]
+    variant: dash/rolling_comet
+    element: lava
+    unverified: true
+  - terms:
+      en: ["cartwheel"]
+      ru: ["колесо"]
+    variant: dash/cartwheel
+    element: holy
+    unverified: true
+  - terms:
+      en: ["spring kick"]
+      ru: ["удар с наскока"]
+    variant: dash/spring_kick
+    element: nature
+    unverified: true
+  - terms:
+      en: ["comet dive"]
+      ru: ["пикирование кометы"]
+    variant: dash/comet_dive
+    element: fire
+    unverified: true
+  - terms:
+      en: ["ghost walk"]
+      ru: ["призрачный шаг"]
+    variant: dash/ghost_walk
+    element: dark
+    unverified: true
+  - terms:
+      en: ["azure skate"]
+      ru: ["лазурное скольжение"]
+    variant: dash/azure_skate
+    element: water
+    unverified: true
+  - terms:
+      en: ["star flip"]
+      ru: ["звёздное сальто"]
+    variant: dash/star_flip
+    element: holy
+    unverified: true
+  - terms:
+      en: ["vaulting ram"]
+      ru: ["таран с прыжка"]
+    variant: dash/vaulting_ram
+    element: earth
+    unverified: true
+  - terms:
+      en: ["phase cut"]
+      ru: ["фазовый разрез"]
+    variant: dash/phase_cut
+    element: tech
+    unverified: true
+  - terms:
+      en: ["tide surf"]
+      ru: ["выход на волну"]
+    variant: dash/tide_surf
+    element: water
+    unverified: true
+  - terms:
+      en: ["kite step"]
+      ru: ["шаг коршуна"]
+    variant: dash/kite_step
+    element: wind
+    unverified: true
+  - terms:
+      en: ["flash faint"]
+      ru: ["ложный выпад"]
+    variant: dash/flash_faint
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["aerial split"]
+      ru: ["шпагат в прыжке"]
+    variant: dash/aerial_split
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["stair skip"]
+      ru: ["скачок по ступеням"]
+    variant: dash/stair_skip
+    element: tech
+    unverified: true
+  - terms:
+      en: ["scarlet tumble"]
+      ru: ["алый кувырок"]
+    variant: dash/scarlet_tumble
+    element: blood
+    unverified: true
+  - terms:
+      en: ["echo hurdle"]
+      ru: ["прыжок через барьер"]
+    variant: dash/echo_hurdle
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["inverted pike"]
+      ru: ["прыжок согнувшись"]
+    variant: dash/inverted_pike
+    element: ice
+    unverified: true
+  - terms:
+      en: ["rolling thunder"]
+      ru: ["раскат грома"]
+    variant: dash/rolling_thunder
+    element: sound
+    unverified: true
+  - terms:
+      en: ["slipstream"]
+      ru: ["воздушный коридор"]
+    variant: dash/slipstream
+    element: wind
+    unverified: true
+  - terms:
+      en: ["last stand"]
+      ru: ["последний рубеж"]
+    variant: dash/last_stand
+    element: holy
+    unverified: true
+  - terms:
+      en: ["hill tram"]
+      ru: ["холмовой трамвай"]
+    variant: environment_loop/hill_tram
+    element: fire
+    unverified: true
+  - terms:
+      en: ["forest express"]
+      ru: ["лесной экспресс"]
+    variant: environment_loop/forest_express
+    element: nature
+    unverified: true
+  - terms:
+      en: ["harbor bus"]
+      ru: ["портовый автобус"]
+    variant: environment_loop/harbor_bus
+    element: tech
+    unverified: true
+  - terms:
+      en: ["snow rescue"]
+      ru: ["снежный спасатель"]
+    variant: environment_loop/snow_rescue
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["orchard cart"]
+      ru: ["телега в саду"]
+    variant: environment_loop/orchard_cart
+    element: nature
+    unverified: true
+  - terms:
+      en: ["race pit"]
+      ru: ["пит-стоп"]
+    variant: environment_loop/race_pit
+    element: fire
+    unverified: true
+  - terms:
+      en: ["canal metro"]
+      ru: ["монорельс у канала"]
+    variant: environment_loop/canal_metro
+    element: tech
+    unverified: true
+  - terms:
+      en: ["dune buggy"]
+      ru: ["песчаный багги"]
+    variant: environment_loop/dune_buggy
+    element: earth
+    unverified: true
+  - terms:
+      en: ["pearl junk"]
+      ru: ["джонка ловцов жемчуга"]
+    variant: environment_loop/pearl_junk
+    element: fire
+    unverified: true
+  - terms:
+      en: ["reef sub"]
+      ru: ["подлодка у рифа"]
+    variant: environment_loop/reef_sub
+    element: earth
+    unverified: true
+  - terms:
+      en: ["river paddle"]
+      ru: ["колёсный пароход"]
+    variant: environment_loop/river_paddle
+    element: fire
+    unverified: true
+  - terms:
+      en: ["harbor tug"]
+      ru: ["портовый буксир"]
+    variant: environment_loop/harbor_tug
+    element: tech
+    unverified: true
+  - terms:
+      en: ["port lock"]
+      ru: ["шлюз канала"]
+    variant: environment_loop/port_lock
+    element: nature
+    unverified: true
+  - terms:
+      en: ["islet skiff"]
+      ru: ["лодка у острова"]
+    variant: environment_loop/islet_skiff
+    element: nature
+    unverified: true
+  - terms:
+      en: ["canal gondola"]
+      ru: ["гондола у палаццо"]
+    variant: environment_loop/canal_gondola
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["kayak race"]
+      ru: ["гребной слалом"]
+    variant: environment_loop/kayak_race
+    element: earth
+    unverified: true
+  - terms:
+      en: ["medevac pad"]
+      ru: ["вертолёт санитарной службы"]
+    variant: environment_loop/medevac_pad
+    element: fire
+    unverified: true
+  - terms:
+      en: ["twin lift"]
+      ru: ["винты конвертоплана"]
+    variant: environment_loop/twin_lift
+    element: tech
+    unverified: true
+  - terms:
+      en: ["storm kite"]
+      ru: ["высотный змей"]
+    variant: environment_loop/storm_kite
+    element: nature
+    unverified: true
+  - terms:
+      en: ["ridge glider"]
+      ru: ["планер над хребтом"]
+    variant: environment_loop/ridge_glider
+    element: earth
+    unverified: true
+  - terms:
+      en: ["signal blimp"]
+      ru: ["дирижабль связи"]
+    variant: environment_loop/signal_blimp
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["cargo drop"]
+      ru: ["сброс груза"]
+    variant: environment_loop/cargo_drop
+    element: fire
+    unverified: true
+  - terms:
+      en: ["runway beacon"]
+      ru: ["огни аэродрома"]
+    variant: environment_loop/runway_beacon
+    element: tech
+    unverified: true
+  - terms:
+      en: ["orbital shuttle"]
+      ru: ["орбитальный челнок"]
+    variant: environment_loop/orbital_shuttle
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["hammer echo"]
+      ru: ["эхо молота"]
+    variant: impact/hammer_echo
+    element: physical
+    unverified: true
+  - terms:
+      en: ["glass needle"]
+      ru: ["стеклянная игла"]
+    variant: impact/glass_needle
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["ice crush"]
+      ru: ["ледяной хруст"]
+    variant: impact/ice_crush
+    element: ice
+    unverified: true
+  - terms:
+      en: ["spark jack"]
+      ru: ["грозовая вилка"]
+    variant: impact/spark_jack
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["tusk snap"]
+      ru: ["щёлкнувшие бивни"]
+    variant: impact/tusk_snap
+    element: earth
+    unverified: true
+  - terms:
+      en: ["amber sting"]
+      ru: ["янтарное жало"]
+    variant: impact/amber_sting
+    element: poison
+    unverified: true
+  - terms:
+      en: ["cinder claw"]
+      ru: ["угольные когти"]
+    variant: impact/cinder_claw
+    element: fire
+    unverified: true
+  - terms:
+      en: ["lily burst"]
+      ru: ["вспышка лилии"]
+    variant: impact/lily_burst
+    element: nature
+    unverified: true
+  - terms:
+      en: ["meteor dent"]
+      ru: ["метеоритная вмятина"]
+    variant: impact/meteor_dent
+    element: lava
+    unverified: true
+  - terms:
+      en: ["well invert"]
+      ru: ["обратная воронка"]
+    variant: impact/well_invert
+    element: void
+    unverified: true
+  - terms:
+      en: ["solar scar"]
+      ru: ["солнечный шрам"]
+    variant: impact/solar_scar
+    element: holy
+    unverified: true
+  - terms:
+      en: ["steam pop"]
+      ru: ["хлопок пара"]
+    variant: impact/steam_pop
+    element: water
+    unverified: true
+  - terms:
+      en: ["gyro bash"]
+      ru: ["гироскопический удар"]
+    variant: impact/gyro_bash
+    element: tech
+    unverified: true
+  - terms:
+      en: ["brass gong"]
+      ru: ["медный гонг"]
+    variant: impact/brass_gong
+    element: sound
+    unverified: true
+  - terms:
+      en: ["vine lash"]
+      ru: ["удар лозы"]
+    variant: impact/vine_lash
+    element: nature
+    unverified: true
+  - terms:
+      en: ["ink spill"]
+      ru: ["чернильный всплеск"]
+    variant: impact/ink_spill
+    element: dark
+    unverified: true
+  - terms:
+      en: ["twin blade"]
+      ru: ["двойная кромка"]
+    variant: impact/twin_blade
+    element: wind
+    unverified: true
+  - terms:
+      en: ["ruby spall"]
+      ru: ["рубиновый скол"]
+    variant: impact/ruby_spall
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["pressure valve"]
+      ru: ["сброс давления"]
+    variant: impact/pressure_valve
+    element: tech
+    unverified: true
+  - terms:
+      en: ["hail point"]
+      ru: ["градовая точка"]
+    variant: impact/hail_point
+    element: ice
+    unverified: true
+  - terms:
+      en: ["acid spit"]
+      ru: ["брызги кислоты"]
+    variant: impact/acid_spit
+    element: acid
+    unverified: true
+  - terms:
+      en: ["hour crack"]
+      ru: ["трещина времени"]
+    variant: impact/hour_crack
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["gold tooth"]
+      ru: ["золотой зубец"]
+    variant: impact/gold_tooth
+    element: physical
+    unverified: true
+  - terms:
+      en: ["comet tail"]
+      ru: ["кометный шлейф"]
+    variant: impact/comet_tail
+    element: fire
+    unverified: true
+  - terms:
+      en: ["celestial knot"]
+      ru: ["небесный узел"]
+    variant: cast/celestial_knot
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["votive flame"]
+      ru: ["обетное пламя"]
+    variant: cast/votive_flame
+    element: fire
+    unverified: true
+  - terms:
+      en: ["prayer beads"]
+      ru: ["чётки"]
+    variant: cast/prayer_beads
+    element: holy
+    unverified: true
+  - terms:
+      en: ["armillary"]
+      ru: ["небесная сфера"]
+    variant: cast/armillary
+    element: tech
+    unverified: true
+  - terms:
+      en: ["drift shell"]
+      ru: ["раковина прибоя"]
+    variant: cast/drift_shell
+    element: water
+    unverified: true
+  - terms:
+      en: ["crystal harp"]
+      ru: ["хрустальная арфа"]
+    variant: cast/crystal_harp
+    element: ice
+    unverified: true
+  - terms:
+      en: ["wolf howl"]
+      ru: ["волчий вой"]
+    variant: cast/wolf_howl
+    element: sound
+    unverified: true
+  - terms:
+      en: ["ember wreath"]
+      ru: ["венок из искр"]
+    variant: cast/ember_wreath
+    element: lava
+    unverified: true
+  - terms:
+      en: ["dusk butterfly"]
+      ru: ["сумеречная бабочка"]
+    variant: cast/dusk_butterfly
+    element: dark
+    unverified: true
+  - terms:
+      en: ["ivy braid"]
+      ru: ["коса плюща"]
+    variant: cast/ivy_braid
+    element: nature
+    unverified: true
+  - terms:
+      en: ["rose window"]
+      ru: ["витражная роза"]
+    variant: cast/rose_window
+    element: holy
+    unverified: true
+  - terms:
+      en: ["spire gate"]
+      ru: ["звёздный портал"]
+    variant: cast/spire_gate
+    element: void
+    unverified: true
+  - terms:
+      en: ["swept comet"]
+      ru: ["небесная праща"]
+    variant: cast/swept_comet
+    element: fire
+    unverified: true
+  - terms:
+      en: ["spiral vane"]
+      ru: ["винтовая лопасть"]
+    variant: cast/spiral_vane
+    element: wind
+    unverified: true
+  - terms:
+      en: ["kings clasp"]
+      ru: ["королевская застёжка"]
+    variant: cast/kings_clasp
+    element: crystal
+    unverified: true
+  - terms:
+      en: ["ion cage"]
+      ru: ["ионная клетка"]
+    variant: cast/ion_cage
+    element: lightning
+    unverified: true
+  - terms:
+      en: ["lotus lantern"]
+      ru: ["светильник лотоса"]
+    variant: cast/lotus_lantern
+    element: nature
+    unverified: true
+  - terms:
+      en: ["lunar cup"]
+      ru: ["лунная чаша"]
+    variant: cast/lunar_cup
+    element: water
+    unverified: true
+  - terms:
+      en: ["twin heart"]
+      ru: ["двойное сердце"]
+    variant: cast/twin_heart
+    element: blood
+    unverified: true
+  - terms:
+      en: ["reef fan"]
+      ru: ["веер коралла"]
+    variant: cast/reef_fan
+    element: poison
+    unverified: true
+  - terms:
+      en: ["atlas rings"]
+      ru: ["кольца атласа"]
+    variant: cast/atlas_rings
+    element: earth
+    unverified: true
+  - terms:
+      en: ["wind chime"]
+      ru: ["перезвон ветра"]
+    variant: cast/wind_chime
+    element: sound
+    unverified: true
+  - terms:
+      en: ["solar script"]
+      ru: ["солнечная вязь"]
+    variant: cast/solar_script
+    element: holy
+    unverified: true
+  - terms:
+      en: ["tesseract"]
+      ru: ["проекция куба"]
+    variant: cast/tesseract
+    element: tech
+    unverified: true
+  - terms:
+      en: ["lantern mouse"]
+      ru: ["мышонок с фонариком"]
+    variant: summon/lantern_mouse
+    element: earth
+    unverified: true
+  - terms:
+      en: ["snow pup"]
+      ru: ["снежный щенок"]
+    variant: summon/snow_pup
+    element: ice
+    unverified: true
+  - terms:
+      en: ["red squirrel"]
+      ru: ["огненная белка"]
+    variant: summon/red_squirrel
+    element: fire
+    unverified: true
+  - terms:
+      en: ["hat ferret"]
+      ru: ["хорёк в цилиндре"]
+    variant: summon/hat_ferret
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["harvest duck"]
+      ru: ["утёнок с колоском"]
+    variant: summon/harvest_duck
+    element: earth
+    unverified: true
+  - terms:
+      en: ["lotus carp"]
+      ru: ["карп лотоса"]
+    variant: summon/lotus_carp
+    element: water
+    unverified: true
+  - terms:
+      en: ["reef crab"]
+      ru: ["краб с жемчужиной"]
+    variant: summon/reef_crab
+    element: fire
+    unverified: true
+  - terms:
+      en: ["tidal ray"]
+      ru: ["морской скат"]
+    variant: summon/tidal_ray
+    element: ice
+    unverified: true
+  - terms:
+      en: ["bell penguin"]
+      ru: ["пингвин со звонком"]
+    variant: summon/bell_penguin
+    element: ice
+    unverified: true
+  - terms:
+      en: ["bubble seal"]
+      ru: ["тюлень с мячиком"]
+    variant: summon/bubble_seal
+    element: earth
+    unverified: true
+  - terms:
+      en: ["nut courier"]
+      ru: ["ореховый курьер"]
+    variant: summon/nut_courier
+    element: nature
+    unverified: true
+  - terms:
+      en: ["brass mole"]
+      ru: ["медный крот"]
+    variant: summon/brass_mole
+    element: earth
+    unverified: true
+  - terms:
+      en: ["porcelain cat"]
+      ru: ["фарфоровый кот"]
+    variant: summon/porcelain_cat
+    element: ice
+    unverified: true
+  - terms:
+      en: ["sky tadpole"]
+      ru: ["головастик-вертолёт"]
+    variant: summon/sky_tadpole
+    element: water
+    unverified: true
+  - terms:
+      en: ["ink jester"]
+      ru: ["чернильный шут"]
+    variant: summon/ink_jester
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["river beaver"]
+      ru: ["речной бобр"]
+    variant: summon/river_beaver
+    element: earth
+    unverified: true
+  - terms:
+      en: ["dune fennec"]
+      ru: ["пустынный фенек"]
+    variant: summon/dune_fennec
+    element: fire
+    unverified: true
+  - terms:
+      en: ["copper lamb"]
+      ru: ["медный ягнёнок"]
+    variant: summon/copper_lamb
+    element: earth
+    unverified: true
+  - terms:
+      en: ["fan peacock"]
+      ru: ["павлин с веером"]
+    variant: summon/fan_peacock
+    element: water
+    unverified: true
+  - terms:
+      en: ["crystal stork"]
+      ru: ["хрустальный аист"]
+    variant: summon/crystal_stork
+    element: ice
+    unverified: true
+  - terms:
+      en: ["bud dragon"]
+      ru: ["росток-дракон"]
+    variant: summon/bud_dragon
+    element: nature
+    unverified: true
+  - terms:
+      en: ["clock hermit"]
+      ru: ["отшельник с часами"]
+    variant: summon/clock_hermit
+    element: earth
+    unverified: true
+  - terms:
+      en: ["candle wisp"]
+      ru: ["свечной дух"]
+    variant: summon/candle_wisp
+    element: arcane
+    unverified: true
+  - terms:
+      en: ["ink octopus"]
+      ru: ["чернильный осьминог"]
+    variant: summon/ink_octopus
+    element: void
+    unverified: true

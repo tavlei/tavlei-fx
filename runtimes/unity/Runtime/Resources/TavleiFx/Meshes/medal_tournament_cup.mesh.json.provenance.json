@@ -1,0 +1,12 @@
+{
+  "asset": "medal_tournament_cup.mesh.json",
+  "kind": "A gold cup carries a pair of shining handles and one pearl.",
+  "triangles": 744,
+  "generator": {
+    "script": "tools/meshes/honors.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}

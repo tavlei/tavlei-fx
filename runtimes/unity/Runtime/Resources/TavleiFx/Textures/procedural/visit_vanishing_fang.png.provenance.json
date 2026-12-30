@@ -1,0 +1,19 @@
+{
+  "asset": "visit_vanishing_fang.png",
+  "kind": "A grinning mouth with two long fangs evaporates into violet dust.",
+  "flipbook": {
+    "cols": 4,
+    "rows": 4,
+    "frames": 16,
+    "cell": 128,
+    "timing": "lifetime",
+    "alpha": "straight"
+  },
+  "generator": {
+    "script": "tools/textures/procedural/passages.mjs",
+    "tool": "Original procedural shading in Node.js with pngjs. No source images."
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-27"
+}
