@@ -57,10 +57,23 @@ describe('jobsFromCatalog', () => {
     expect(jobsFromCatalog([core, { ...gen, element: 'fire', key: 'slash/arc:fire:toon:damage' }])[0]!.cells).toHaveLength(2);
   });
 
-  it('1760 cells group into 905 jobs including six toon spell studies', () => {
+  it('groups the four reveal studies separately from the existing cells', () => {
     const cells = loadCatalogCells(join(import.meta.dirname, '../../../catalog.yaml'));
-    expect(cells).toHaveLength(1760);
-    expect(jobsFromCatalog(cells)).toHaveLength(905);
+    expect(cells).toHaveLength(1764);
+    const jobs = jobsFromCatalog(cells);
+    expect(jobs).toHaveLength(909);
+    const studies = new Map([
+      ['spawn/coin_coffer', 'holy'],
+      ['spawn/mimic_snap', 'dark'],
+      ['spawn/lotus_geode', 'nature'],
+      ['spawn/sun_shrine', 'fire'],
+    ]);
+    const selected = jobs.filter(job => studies.has(job.key.id));
+    expect(selected).toHaveLength(studies.size);
+    for (const job of selected) {
+      expect(job.key.style).toBe('toon');
+      expect(job.cells.map(c => c.element)).toEqual([studies.get(job.key.id)]);
+    }
   });
 });
 

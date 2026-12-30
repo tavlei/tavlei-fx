@@ -7,6 +7,21 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const revealCases: [string, string[]][] = [
+  ['spawn/coin_coffer', ['open the coin chest','открыть сундук с монетами','打开金币宝箱','金貨の宝箱を開ける']],
+  ['spawn/mimic_snap', ['mimic chest','сундук мимик','宝箱怪','ミミックの宝箱']],
+  ['spawn/lotus_geode', ['lotus gem','лотос с кристаллом','莲花宝石','宝石の蓮']],
+  ['spawn/sun_shrine', ['open the sun shrine','солнечный храм','太阳神庙','太陽の神殿']],
+];
+
+describe('opening a cache', () => {
+  for (const [id, phrases] of revealCases) {
+    it.each(phrases)('%s selects ' + id, (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]?.id).toBe(id);
+    });
+  }
+});
+
 const trailCases: [string, string, string[]][] = [
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',

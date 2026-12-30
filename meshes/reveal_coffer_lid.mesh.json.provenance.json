@@ -1,0 +1,12 @@
+{
+  "asset": "reveal_coffer_lid.mesh.json",
+  "kind": "Arched plank lid with raised gold ribs and a turquoise lock plate",
+  "triangles": 1552,
+  "generator": {
+    "script": "tools/meshes/reveals.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
