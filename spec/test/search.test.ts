@@ -7,6 +7,21 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const crossingsCases: [string, string[]][] = [
+  ['spawn/maple_drawbridge', ['lower drawbridge', 'canal drawbridge', 'maple drawbridge', 'опустить разводной мост', 'мост через канал', 'разводной мост', '放下吊桥', '运河吊桥', '跳ね橋を下ろす', '運河の跳ね橋']],
+  ['spawn/sun_turntable', ['railway turntable', 'rotate swing bridge', 'turntable bridge', 'железнодорожный поворотный круг', 'повернуть мост', 'поворотный мост', '旋转铁路桥', '铁路转盘', '鉄道の転車台', '旋回橋を回す']],
+  ['spawn/pine_tram', ['cable car', 'alpine gondola', 'mountain cableway', 'кабинка канатной дороги', 'канатная дорога', 'горный фуникулёр', '高山缆车', '空中索道', '山のロープウェイ', 'ゴンドラリフト']],
+  ['spawn/quarry_lift', ['mine elevator', 'raise freight lift', 'quarry lift', 'шахтный лифт', 'подъёмник в шахте', 'грузовой лифт', '矿井升降机', '货运电梯', '鉱山エレベーター', '貨物リフト']],
+];
+
+describe('moving crossings', () => {
+  for (const [id, phrases] of crossingsCases) {
+    it.each(phrases)('%s selects ' + id, (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]?.id).toBe(id);
+    });
+  }
+});
+
 const trailCases: [string, string, string[]][] = [
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',

@@ -1,0 +1,12 @@
+{
+  "asset": "crossing_sun_arm.mesh.json",
+  "kind": "Red and ivory railway semaphore blade with a cut tip",
+  "triangles": 128,
+  "generator": {
+    "script": "tools/meshes/crossings.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

@@ -1,0 +1,131 @@
+v: 1
+batch: b139-toon-crossings
+branch: fx/b139-toon-crossings
+created: 2026-12-29T10:39:49.309Z
+jobs:
+  - cells:
+      - spawn/maple_drawbridge:fire:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_11.png: coverage 27.19% on light vs 24.09% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/maple_drawbridge
+      style: toon
+    renderedHash: 509bef342c3205eceea40d7a390d4bf35335c24f6843398270bf5eb98bca96dc
+    rounds: 0
+    state: critic
+  - cells:
+      - spawn/quarry_lift:earth:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_06.png: coverage 36.41% on light vs 35.35% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/quarry_lift
+      style: toon
+    renderedHash: f0738a2d56b832e4c9962da5e95c592037a6d254f3bd594b631588d70334519a
+    rounds: 0
+    state: critic
+  - cells:
+      - spawn/sun_turntable:holy:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_10.png: coverage 31.59% on light vs 29.60% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/sun_turntable
+      style: toon
+    renderedHash: 8b7e40d58cce57f05f54e7e620696b1734e1a2c7b82192ef1c1beb72988b3295
+    rounds: 0
+    state: critic
+  - cells:
+      - spawn/pine_tram:wind:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the pc budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_05.png: coverage 14.90% on light vs 16.52% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: spawn/pine_tram
+      style: toon
+    renderedHash: 07428a1cb3b6d07411f4a90d0e285fd224a3df7de7ebd2dd1f5b71e81fc1396a
+    rounds: 0
+    state: critic
+localFilter: off
+style: toon

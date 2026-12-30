@@ -876,13 +876,22 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [dissolve, flash, ring, smoke, sparks]
-    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble]
+    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble, maple_drawbridge, sun_turntable, pine_tram, quarry_lift]
+    variant_specs:
+      maple_drawbridge: [toon, fire, basic]
+      sun_turntable: [toon, holy, basic]
+      pine_tram: [toon, wind, basic]
+      quarry_lift: [toon, earth, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
       drop_pod: "pod streaks down, hits with a dust blast and opens with vented steam"
       dig_out: "ground bulges and cracks, dirt bursts up as the thing climbs out"
       # launch batch 3 (07.12.2026)
       hatch: "egg or pod cracks open with shell bits and a soft puff"
       assemble: "pieces fly in from around and snap together with a flash"
+      maple_drawbridge: "Two lacquered leaves lower from the gatehouses. The seam locks and copper sparks mark a clear path across the canal."
+      sun_turntable: "A railway bridge turns on a brass sun dial. Its rails align with the track and a gold mark lights the crossing."
+      pine_tram: "An orange cable car crosses a ravine on a sagging cable. Its cabin swings under the trolley and settles at the upper station."
+      quarry_lift: "A rack and pinion raise a freight lift between crystal outcrops. The counterweight sinks as the platform docks."
     synonyms:
       en: [spawn, appear, respawn, dissolve in, materialize]
       ja: [出現と消失]

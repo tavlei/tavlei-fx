@@ -1,0 +1,12 @@
+{
+  "asset": "crossing_mine_frame.mesh.json",
+  "kind": "Crystal outcrops, ironwork, two landings and a brass rack",
+  "triangles": 5552,
+  "generator": {
+    "script": "tools/meshes/crossings.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
