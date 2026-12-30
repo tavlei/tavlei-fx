@@ -4,6 +4,7 @@ import { bindHarbor } from './harbor.js';
 import { embedTag } from '../embed/links.mjs';
 import { assetsFor } from '../../scripts/fx-assets.mjs';
 import { resource, local, mapAssets, prepareResource } from './files.js';
+import { deviceFor } from './devices.mjs';
 import { crossingFor } from './crossings.mjs';
 import { upgradeFor } from './upgrades.mjs';
 import { festivalFor } from './festival.mjs';
@@ -162,13 +163,24 @@ const mechanismFor = (row) =>
   patrolFor(row) ||
   festivalFor(row) ||
   upgradeFor(row) ||
-  crossingFor(row);
+  crossingFor(row) ||
+  deviceFor(row);
 function resetCamera() {
   if (!controls || !fx) return;
   const { position, lookAt } = cameraFor(rig, viewFor(fx));
   framedPair = active && pairFor(active);
   const mechanism = active && mechanismFor(active);
-  if (active && crossingFor(active) && !el('setting').value) {
+  if (active && deviceFor(active) && !el('setting').value) {
+    const { from } = placementFor(fx, rig);
+    const [height, x, y, z] = {
+      forge: [1.325, 0.108, 1.71, 6.314],
+      iris: [1.028, 0.15, 2.88, 5.935],
+      rams: [0.856, -0.08, 1.95, 6.16],
+      owl: [1.32, 0.115, 1.836, 5.578],
+    }[deviceFor(active).key];
+    controls.target.set(from[0], from[1] + height, from[2]);
+    camera.position.set(x, y, z).add(controls.target);
+  } else if (active && crossingFor(active) && !el('setting').value) {
     const { to } = placementFor(fx, rig);
     const [height, x, y, z] = {
       maple: [0.587, 0.18, 2.655, 6.135],
@@ -309,6 +321,11 @@ function fallback(row) {
   el('recording').hidden = false;
 }
 function modelHelp(row) {
+  if (deviceFor(row))
+    return text(
+      'Play Trigger or hold Arm and choose Strike or Cancel. Read contact at hit. Cancel returns to rest without a hit.',
+      'Запустите Trigger или удерживайте последний кадр Arm, затем выберите Strike или Cancel. При ударе hit считайте позицию contact. Отмена проходит без удара.',
+    );
   const crossing = crossingFor(row);
   if (crossing)
     return crossing.ride

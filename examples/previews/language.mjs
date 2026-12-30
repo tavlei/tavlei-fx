@@ -136,6 +136,7 @@ const labels = {
   Festival: 'Ярмарка',
   Upgrades: 'Улучшения',
   Transit: 'Транспорт',
+  Traps: 'Ловушки',
 };
 export const term = (key, ru) => (ru && Object.hasOwn(labels, key) ? labels[key] : key);
 
