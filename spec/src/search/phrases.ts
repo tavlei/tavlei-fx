@@ -170,7 +170,7 @@ const MODIFIER_FACTOR = 0.4;
 
 // Resolve the verb before dropping articles and stemming the plural noun.
 // Preserve "leaves in the wind", "a trail of leaves" and standalone "leaves".
-const departure = /\bleaves(?=\s+(?:(?:behind\s+)?(?:a|an)|the|its|their|footprints?|smoke|scorch\s+marks?|sparks?)\b)/giu;
+const departure = /\bleaves(?=\s+(?:(?:behind\s+)?(?:a|an)|the|its|their|(?:(?:muddy|wet|snowy|animal|fox|horse)\s+)?(?:(?:foot|paw|hoof|boot)[ -]?prints?|tracks?)|smoke|scorch\s+marks?|sparks?)\b)/giu;
 
 /**
  * Latin/Cyrillic: greedy longest match over stemmed tokens.

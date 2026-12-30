@@ -889,3 +889,55 @@ aliases:
     variant: beam/laser
     element: fire
     unverified: true
+  - terms:
+      en: [footprints in snow, snow footprint, snowy footsteps, boot print in snow, crunching snow]
+      ru: [следы на снегу, след ботинка на снегу, шаг по снегу]
+      zh: [雪地脚印, 踩雪]
+      ja: [雪の足跡, 雪を踏む]
+    context:
+      en: [[footstep*, footprint*, boot*, feet, step*], [snow*, powder]]
+      ru: [[шаг*, след*, ботин*], [снег*, снеж*]]
+      ja: [[雪], [足跡, 踏む, ブーツ]]
+      zh: [[雪], [脚印, 踩, 足迹]]
+    role: movement
+    variant: movement/snow_print
+    element: ice
+    unverified: true
+  - terms:
+      en: [muddy footprints, muddy boot print, mud tracks, muddy footsteps]
+      ru: [следы в грязи, грязные следы, след ботинка в грязи]
+      zh: [泥脚印, 泥地脚印]
+      ja: [泥の足跡, ぬかるみの足跡]
+    context:
+      en: [[footstep*, footprint*, boot*, feet, step*], [mud*, wet clay]]
+      ru: [[след*, ботин*, шаг*], [гряз*, глин*]]
+      ja: [[泥, ぬかるみ], [足跡, ブーツ]]
+      zh: [[泥], [脚印, 足迹]]
+    role: movement
+    variant: movement/mud_print
+    element: earth
+    unverified: true
+  - terms:
+      en: [paw prints, fox tracks, animal tracks, animal footprints, fox paw, canine paw print]
+      ru: [лисьи следы, след лапы, следы зверя, отпечаток лапы]
+      zh: [狐狸脚印, 爪印]
+      ja: [キツネの足跡, 肉球の跡]
+    context:
+      en: [[track*, print*, footprints], [fox, foxes, paw*, dog*, wolf, animal*]]
+      ru: [[след*, отпечат*], [лап*, лис*, звер*]]
+    role: movement
+    variant: movement/fox_print
+    element: nature
+    unverified: true
+  - terms:
+      en: [hoof prints, horse tracks, horseshoe print, horse hoofprint, galloping hooves]
+      ru: [следы копыт, след подковы, отпечаток копыта]
+      zh: [马蹄印, 马的足迹]
+      ja: [蹄の跡, 馬の足跡]
+    context:
+      en: [[track*, print*, footprints, gallop*], [horse*, hoof, hooves]]
+      ru: [[след*, отпечат*], [копыт*, лошад*, подков*]]
+    role: movement
+    variant: movement/hoof_print
+    element: earth
+    unverified: true

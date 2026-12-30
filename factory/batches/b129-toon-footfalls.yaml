@@ -1,0 +1,131 @@
+v: 1
+batch: b129-toon-footfalls
+branch: fx/b129-toon-footfalls
+created: 2026-12-28T21:09:19.054Z
+jobs:
+  - cells:
+      - movement/snow_print:ice:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the mobile budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_02.png: coverage 0.89% on light vs 1.45% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: movement/snow_print
+      style: toon
+    renderedHash: ad88bf9fbd54648aa86814064a933eb11cf68144c8e1539f2d173274a1f7366d
+    rounds: 0
+    state: critic
+  - cells:
+      - movement/hoof_print:earth:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the mobile budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_02.png: coverage 1.72% on light vs 1.93% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: movement/hoof_print
+      style: toon
+    renderedHash: e476da8816887ec7506e4db4a102fb5cecafc8219c43e09689e486d5ff6c2569
+    rounds: 0
+    state: critic
+  - cells:
+      - movement/mud_print:earth:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the mobile budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_01.png: coverage 1.01% on light vs 1.18% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: movement/mud_print
+      style: toon
+    renderedHash: fd112ddd41c06c6d8a07a86249f8248ac9b82f81a24d791355c494b1084914a1
+    rounds: 0
+    state: critic
+  - cells:
+      - movement/fox_print:nature:toon:basic
+    checks:
+      - detail: valid FXIR
+        name: schema
+        status: pass
+      - detail: within the mobile budget (guess)
+        name: budget
+        status: pass
+      - detail: all phases entered; exactly one hit
+        name: phases
+        status: pass
+      - detail: 12 frames byte-identical
+        name: determinism
+        status: pass
+      - detail: one_shot has no loop seam
+        name: seam
+        status: n/a
+      - detail: 12 frames clear of the 2 px edge margin (guess)
+        name: bounds
+        status: pass
+      - detail: "peak frame_02.png: coverage 0.97% on light vs 1.11% on dark (need >=
+          0.5 x, guess)"
+        name: silhouette
+        status: pass
+    key:
+      id: movement/fox_print
+      style: toon
+    renderedHash: 729540c76057c286441640a28e9a96d17fd95a46c88c68aca9cc0f67930106f3
+    rounds: 0
+    state: critic
+localFilter: off
+style: toon

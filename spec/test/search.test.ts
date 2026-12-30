@@ -8,6 +8,27 @@ const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
 const trailCases: [string, string, string[]][] = [
+  ['movement/snow_print', 'ice', [
+    'player leaves footprints in snow',
+    'leaves boot prints in the snow',
+    'следы ботинок на снегу',
+    '雪地脚印',
+  ]],
+  ['movement/mud_print', 'earth', [
+    'the player leaves muddy footprints',
+    'шаг в грязь',
+    '泥地脚印',
+  ]],
+  ['movement/fox_print', 'nature', [
+    'the cub leaves paw prints',
+    'animal tracks in the forest',
+    'キツネの足跡',
+  ]],
+  ['movement/hoof_print', 'earth', [
+    'the horse leaves hoof prints on the road',
+    'след подковы',
+    '蹄の跡',
+  ]],
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',
     'A burning path opens under the player',
