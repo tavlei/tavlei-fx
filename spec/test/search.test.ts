@@ -7,6 +7,21 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const festivalCases: [string, string[]][] = [
+  ['spawn/waffle_roost', ['waffle stand', 'open the waffle iron', 'rooster waffle bakery', 'киоск с вафлями', 'открыть вафельницу', 'вафельная лавка', '华夫饼摊', '打开松饼机', 'ワッフル屋台', 'ワッフルメーカーを開く']],
+  ['spawn/snow_cone', ['penguin ice shop', 'shaved ice stall', 'snow cone kiosk', 'киоск с ледяной стружкой', 'лавка пингвина', 'снежный десерт', '企鹅冰铺', '刨冰小店', 'ペンギンの氷屋', 'かき氷の屋台']],
+  ['spawn/panda_steamer', ['panda bun shop', 'bamboo steamer', 'steamed bun stall', 'пароварка панды', 'бамбуковая пароварка', 'лавка с баоцзы', '熊猫包子铺', '竹蒸笼', 'パンダの肉まん屋', '竹のせいろ']],
+  ['spawn/popcorn_parade', ['popcorn stand', 'popcorn kettle', 'striped popcorn booth', 'киоск с попкорном', 'котёл для попкорна', 'лавка попкорна', '爆米花摊', '爆米花机', 'ポップコーン屋台', 'ポップコーンマシン']],
+];
+
+describe('festival food stalls', () => {
+  for (const [id, phrases] of festivalCases) {
+    it.each(phrases)('%s selects ' + id, (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]?.id).toBe(id);
+    });
+  }
+});
+
 const trailCases: [string, string, string[]][] = [
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',

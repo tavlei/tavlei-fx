@@ -7,6 +7,62 @@
 # Add an entry when a fixture phrase in spec/test/search.test.ts misses; keep it short.
 aliases:
   - terms:
+      en: ["waffle stand","open the waffle iron","rooster waffle bakery"]
+      ru: ["киоск с вафлями","открыть вафельницу","вафельная лавка"]
+      zh: ["华夫饼摊","打开松饼机"]
+      ja: ["ワッフル屋台","ワッフルメーカーを開く"]
+    context:
+      en: [["waffle*"],["stand","iron","rooster","bakery"]]
+      ru: [["вафл*","вафельн*"],["киоск*","лавк*","откры*"]]
+      zh: [["华夫饼","松饼机"],["摊","打开"]]
+      ja: [["ワッフル"],["屋台","開く"]]
+    role: spawn
+    variant: spawn/waffle_roost
+    element: fire
+    unverified: true
+  - terms:
+      en: ["penguin ice shop","shaved ice stall","snow cone kiosk"]
+      ru: ["киоск с ледяной стружкой","лавка пингвина","снежный десерт"]
+      zh: ["企鹅冰铺","刨冰小店"]
+      ja: ["ペンギンの氷屋","かき氷の屋台"]
+    context:
+      en: [["penguin","shaved","snow"],["shop","stall","cone"]]
+      ru: [["ледян*","пингвин*","снежн*"],["киоск*","лавк*","десерт*"]]
+      zh: [["企鹅","刨冰"],["冰铺","小店"]]
+      ja: [["ペンギン","かき氷"],["氷屋","屋台"]]
+    role: spawn
+    variant: spawn/snow_cone
+    element: ice
+    unverified: true
+  - terms:
+      en: ["panda bun shop","bamboo steamer","steamed bun stall"]
+      ru: ["пароварка панды","бамбуковая пароварка","лавка с баоцзы"]
+      zh: ["熊猫包子铺","竹蒸笼"]
+      ja: ["パンダの肉まん屋","竹のせいろ"]
+    context:
+      en: [["panda","bamboo","steamed"],["steamer","shop","stall"]]
+      ru: [["паровар*","лавк*"],["панд*","бамбук*","баоцзы"]]
+      zh: [["熊猫","竹"],["包子铺","蒸笼"]]
+      ja: [["パンダ","竹"],["肉まん","せいろ"]]
+    role: spawn
+    variant: spawn/panda_steamer
+    element: wind
+    unverified: true
+  - terms:
+      en: ["popcorn stand","popcorn kettle","striped popcorn booth"]
+      ru: ["киоск с попкорном","котёл для попкорна","лавка попкорна"]
+      zh: ["爆米花摊","爆米花机"]
+      ja: ["ポップコーン屋台","ポップコーンマシン"]
+    context:
+      en: [["popcorn"],["stand","kettle","booth"]]
+      ru: [["попкорн*"],["киоск*","кот*","лавк*"]]
+      zh: [["爆米花"],["摊","机"]]
+      ja: [["ポップコーン"],["屋台","マシン"]]
+    role: spawn
+    variant: spawn/popcorn_parade
+    element: nature
+    unverified: true
+  - terms:
       en: [fireball, fire ball]
       ru: [огненный шар, огненный шарик, фаербол, файербол]
       zh: [火球, 火球术]

@@ -1,0 +1,12 @@
+{
+  "asset": "festival_corn_roof.mesh.json",
+  "kind": "Striped canopy with a crown of theatre lamps",
+  "triangles": 1864,
+  "generator": {
+    "script": "tools/meshes/festival.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

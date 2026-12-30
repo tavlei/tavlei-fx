@@ -1,0 +1,12 @@
+{
+  "asset": "festival_ice_scoop.mesh.json",
+  "kind": "Overlapping bands of shaved ice with blueberry and rose syrup",
+  "triangles": 1210,
+  "generator": {
+    "script": "tools/meshes/festival.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

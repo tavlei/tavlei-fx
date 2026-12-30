@@ -1,0 +1,12 @@
+{
+  "asset": "festival_corn_kernel.mesh.json",
+  "kind": "A popped kernel with three lobes around a golden center",
+  "triangles": 250,
+  "generator": {
+    "script": "tools/meshes/festival.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

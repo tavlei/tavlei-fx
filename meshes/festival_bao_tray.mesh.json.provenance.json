@@ -1,0 +1,12 @@
+{
+  "asset": "festival_bao_tray.mesh.json",
+  "kind": "Jade platter with a raised rim for the three buns",
+  "triangles": 342,
+  "generator": {
+    "script": "tools/meshes/festival.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

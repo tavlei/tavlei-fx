@@ -1,0 +1,12 @@
+{
+  "asset": "festival_bao_lid.mesh.json",
+  "kind": "A split cane handle and interlaced slats on a bamboo lid",
+  "triangles": 532,
+  "generator": {
+    "script": "tools/meshes/festival.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

@@ -1,0 +1,12 @@
+{
+  "asset": "festival_corn_counter.mesh.json",
+  "kind": "Candy striped popcorn cart on two lacquered wheels",
+  "triangles": 3316,
+  "generator": {
+    "script": "tools/meshes/festival.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}

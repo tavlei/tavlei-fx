@@ -1,0 +1,12 @@
+{
+  "asset": "festival_waffle_iron.mesh.json",
+  "kind": "Top plate rotating around its rear axle with a grid on the underside",
+  "triangles": 548,
+  "generator": {
+    "script": "tools/meshes/festival.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
