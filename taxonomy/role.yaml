@@ -481,10 +481,19 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, linger, dissipation]
     anatomy: [flash, ring, debris, dust, decal, environment_interaction]
-    variants: [slam, crack, spikes, quake, stomp, crater]
+    variants: [slam, crack, spikes, quake, stomp, crater, forge_press, iris_spikes, twin_bumpers, thunder_idol]
+    variant_specs:
+      forge_press: [toon, fire, basic]
+      iris_spikes: [toon, nature, basic]
+      twin_bumpers: [toon, earth, basic]
+      thunder_idol: [toon, lightning, basic]
     variant_briefs:  # launch batch 3 (07.12.2026): toon + realistic; element-neutral look of the variant
       stomp: "small foot stomp: a tight dust ring and a few pebbles"
       crater: "fall from high: a deep crater, a tall dust crown and flying rocks"
+      forge_press: "A pair of vents flare as a furnace press drops. The brass die strikes its anvil and throws two fans of sparks."
+      iris_spikes: "Six jade petals open on an inlaid stone plate. A crown of gilded thorns rises through the centre and sinks back below the leaves."
+      twin_bumpers: "Two horned rams on rails recoil, then slam their iron foreheads together. Dust puffs out under both carriages."
+      thunder_idol: "A winged thunder owl rises over a lacquered drum. Its talons touch down in a burst of violet arcs before the wings fold."
     synonyms:
       en: [ground slam, ground crack, quake, ground spike, eruption]
       ru: [удар по земле, шипы из земли]

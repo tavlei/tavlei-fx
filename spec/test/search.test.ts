@@ -7,6 +7,21 @@ const tax = loadTaxonomy(here('../../taxonomy'));
 const catalog = loadCatalog(here('../../catalog.yaml'));
 const index = buildSearchIndex(tax, catalog);
 
+const trapCases: [string, string[]][] = [
+  ['ground_slam/forge_press', ['forge press', 'forge hammer trap', 'piston crusher', 'кузнечный пресс', 'ловушка с молотом', 'падающий пресс', '锻造冲压机', '落锤陷阱', '鍛冶プレス', '落としハンマーの罠']],
+  ['ground_slam/iris_spikes', ['iris spike trap', 'jade spike plate', 'floor thorns', 'ловушка с шипами', 'шипы из плиты', 'выдвижные шипы', '地刺机关', '尖刺陷阱', '床のトゲ罠', '飛び出す棘']],
+  ['ground_slam/twin_bumpers', ['twin ram trap', 'clashing rams', 'ram crusher', 'ловушка с баранами', 'двойной таран', 'сталкивающиеся бараны', '双羊冲撞', '双向撞锤', '二頭の羊の罠', '両側の破城槌']],
+  ['ground_slam/thunder_idol', ['thunder owl stomp', 'owl drum trap', 'thunder idol', 'громовая сова', 'удар совы по барабану', 'громовой идол', '雷枭震地', '雷鼓神像', '雷フクロウの踏みつけ', '雷の太鼓像']],
+];
+
+describe('timed traps', () => {
+  for (const [id, phrases] of trapCases) {
+    it.each(phrases)('%s selects ' + id, (phrase) => {
+      expect(searchEffects(index, phrase, { limit: 1 })[0]?.id).toBe(id);
+    });
+  }
+});
+
 const trailCases: [string, string, string[]][] = [
   ['line_wave/burning_trail', 'fire', [
     'When running, the hero leaves a trail of fire',

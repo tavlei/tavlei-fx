@@ -1,0 +1,12 @@
+{
+  "asset": "device_rams_cart.mesh.json",
+  "kind": "Bronze wheeled ram with an ivory scroll horn on each cheek, red tassels and a steel striking cap",
+  "triangles": 2464,
+  "generator": {
+    "script": "tools/meshes/devices.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-29"
+}
