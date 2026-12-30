@@ -1,0 +1,12 @@
+{
+  "asset": "wood_cherry_crown.mesh.json",
+  "kind": "An asymmetrical fan of flowering branches with open clusters of five petals",
+  "triangles": 3480,
+  "generator": {
+    "script": "tools/meshes/woodcut.mjs",
+    "tool": "Original procedural solid geometry in Node.js, no imported models"
+  },
+  "output_licence": "CC0-1.0",
+  "ai_generated": false,
+  "date": "2026-12-28"
+}

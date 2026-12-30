@@ -889,3 +889,59 @@ aliases:
     variant: beam/laser
     element: fire
     unverified: true
+  - terms:
+      en: [chop down an apple tree, falling apple tree, felling a tree, woodcutting, tree falling]
+      ru: [срубить яблоню, падающая яблоня, рубка дерева, дерево падает]
+      zh: [砍苹果树, 苹果树倒下, 砍树]
+      ja: [リンゴの木を切る, 倒れる林檎の木, 伐採]
+    context:
+      en: [[apple*, orchard*], [fell*, chop*, cut*, fall*, timber]]
+      ru: [[яблон*], [руб*, сруб*, пада*, повал*]]
+      zh: [[苹果], [砍, 倒下, 伐]]
+      ja: [[リンゴ, 林檎], [伐採, 切る, 倒れ]]
+    role: death
+    variant: death/apple_fall
+    element: nature
+    unverified: true
+  - terms:
+      en: [cut down a spruce, snowy pine falling, felling a spruce, winter tree falls]
+      ru: [срубить ель, срубить ёлку, падает заснеженная ель]
+      zh: [砍云杉, 雪松倒下]
+      ja: [トウヒの伐採, 雪の木が倒れる]
+    context:
+      en: [[spruce*, pine*, fir, snowy], [fell*, chop*, cut*, fall*, timber]]
+      ru: [[елк*, ёлк*, ели, ель, сосн*], [руб*, сруб*, пада*, повал*]]
+      zh: [[杉, 雪松], [砍, 倒下, 伐]]
+      ja: [[トウヒ, 松, 雪の木], [伐採, 切る, 倒れ]]
+    role: death
+    variant: death/spruce_fall
+    element: ice
+    unverified: true
+  - terms:
+      en: [birch falling, cut down a birch, felling a birch]
+      ru: [рубка берёзы, срубить березу, падает берёза]
+      zh: [砍白桦, 白桦树倒下]
+      ja: [白樺を切る, シラカバが倒れる]
+    context:
+      en: [[birch*], [fell*, chop*, cut*, fall*, timber]]
+      ru: [[берез*, берёз*], [руб*, сруб*, пада*, повал*]]
+      zh: [[桦], [砍, 倒下, 伐]]
+      ja: [[白樺, シラカバ], [伐採, 切る, 倒れ]]
+    role: death
+    variant: death/birch_fall
+    element: nature
+    unverified: true
+  - terms:
+      en: [cut down a cherry tree, falling sakura tree, felling a flowering cherry]
+      ru: [срубить сакуру, падает цветущая вишня, рубка вишни]
+      zh: [砍樱花树, 樱花树倒下]
+      ja: [桜の木を切る, 桜の木が倒れる]
+    context:
+      en: [[sakura, cherry], [fell*, chop*, cut*, fall*, timber]]
+      ru: [[сакур*, вишн*], [руб*, сруб*, пада*, повал*]]
+      zh: [[樱], [砍, 倒下, 伐]]
+      ja: [[桜], [伐採, 切る, 倒れ]]
+    role: death
+    variant: death/cherry_fall
+    element: nature
+    unverified: true
