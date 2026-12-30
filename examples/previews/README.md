@@ -28,6 +28,21 @@ Use **RU** or **EN** to switch languages without interrupting playback or changi
 
 [Открыть русскую версию](https://tavlei.github.io/tavlei-fx/preview/?lang=ru). Поиск понимает русские и английские названия, стихии и описания. Например, выберите [след на снегу](https://tavlei.github.io/tavlei-fx/preview/?lang=ru&set=Footfalls&fx=movement%2Fsnow_print%2Ftoon&event=step) и откройте «Код». Вызов привязан к шагу персонажа.
 
+## Traps
+
+[Fire the forge press](https://tavlei.github.io/tavlei-fx/preview/?set=Traps&fx=ground_slam%2Fforge_press%2Ftoon&event=trap) or [take all four traps](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Traps.zip). The alert ring closes before the hit. Each mechanism resets after one impact.
+
+Use the three.js module for the full effect. Pass the fixed floor position in `trapPoint` even if the player has already stepped away. In the game, test who is still in range at impact. A visual hit alone does not confirm damage.
+
+Each GLB includes a node named `contact`. These are two ways to run the same mechanism.
+
+| Action | Clips | Timing |
+| --- | --- | --- |
+| Run one cycle | `Trigger` | One `hit` after 1.4 seconds. |
+| Wait for a decision | `Arm`, then `Strike` or `Cancel` | Hold the last frame of `Arm`. Only `Strike` emits `hit`, 0.4 seconds into the clip. |
+
+Read times from `clip.userData.events`. Fire a cue when the previous time was below its value and the current time has reached or passed it. Read the world position of `contact` after updating the mixer. The node follows the press face, the tallest thorn, the left ram or the owl's feet. The GLB carries the mechanism and clips. Open `Open.html` in the ZIP to see the particles too.
+
 ## Transit
 
 [Lower the drawbridge](https://tavlei.github.io/tavlei-fx/preview/?set=Transit&fx=spawn%2Fmaple_drawbridge%2Ftoon) or [download the four models](https://tavlei.github.io/tavlei-fx/preview/Tavlei-FX-Transit.zip). Each GLB has two clips and a `landing` node. Sample `landing` in world space after updating the animation mixer.
