@@ -889,3 +889,59 @@ aliases:
     variant: beam/laser
     element: fire
     unverified: true
+  - terms:
+      en: ["flock of birds", "birds take flight", "swallows", "birds scatter"]
+      ru: ["стая птиц", "взлетают птицы", "ласточки"]
+      zh: ["群鸟起飞", "燕子"]
+      ja: ["鳥の群れ", "ツバメ"]
+    context:
+      en: [[birds, swallows], [flock, scatter*, flee*, take off, take flight, fly away]]
+      ru: [[птиц*, ласточ*], [стая, стаю, вспорх*, взлет*, разлет*, спуг*]]
+      zh: [[鸟群, 燕子, 群鸟], [飞起, 起飞, 惊飞, 飞散]]
+      ja: [[鳥, ツバメ], [群れ, 飛び立, 羽ばた]]
+    role: spawn
+    variant: spawn/swallow_flush
+    element: wind
+    unverified: true
+  - terms:
+      en: ["cranes taking off", "pair of cranes", "water birds"]
+      ru: ["взлёт журавлей", "журавли"]
+      zh: ["丹顶鹤", "白鹤起飞"]
+      ja: ["丹頂鶴", "鶴が飛び立つ"]
+    context:
+      en: [[crane, cranes], [wading, water, flying, fly, take off, flap*, lift off]]
+      ru: [[журавл*], [взлет*, полет*, вода, озер*, вспорх*]]
+      zh: [[丹顶鹤, 白鹤], [飞起, 起飞, 水面]]
+      ja: [[鶴, ツル], [水面, 飛び立, 羽ばた]]
+    role: spawn
+    variant: spawn/crane_pair
+    element: wind
+    unverified: true
+  - terms:
+      en: ["swarm of bats", "bats", "bat swarm"]
+      ru: ["стая летучих мышей", "летучие мыши"]
+      zh: ["蝙蝠群", "蝙蝠"]
+      ja: ["コウモリの群れ", "コウモリ"]
+    context:
+      en: [[bat, bats], [swarm*, flock, roost, cave*, cavern*, flying, fly out]]
+      ru: [[летучи*, летуча*], [мыш*, стая, пещер*]]
+      zh: [[蝙蝠], [群, 洞穴, 飞出]]
+      ja: [[コウモリ], [洞窟, 群れ, 飛び出]]
+    role: spawn
+    variant: spawn/roost_bats
+    element: dark
+    unverified: true
+  - terms:
+      en: ["butterflies", "fluttering butterflies", "monarch butterfly"]
+      ru: ["бабочки", "стая бабочек"]
+      zh: ["蝴蝶", "蝶群"]
+      ja: ["蝶の群れ", "チョウ"]
+    context:
+      en: [[butterfly, butterflies], [flutter*, meadow, field, flowers, swarm*, take off]]
+      ru: [[бабоч*], [взлет*, полян*, порх*, разлет*, цвет*]]
+      zh: [[蝴蝶], [花丛, 飞起, 蝶群]]
+      ja: [[チョウ, 蝶], [花畑, 飛び立, 群れ]]
+    role: spawn
+    variant: spawn/meadow_wake
+    element: nature
+    unverified: true

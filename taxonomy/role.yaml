@@ -876,8 +876,17 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [dissolve, flash, ring, smoke, sparks]
-    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble]
+    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble, swallow_flush, crane_pair, roost_bats, meadow_wake]
+    variant_specs:
+      swallow_flush: [toon, wind, basic]
+      crane_pair: [toon, wind, basic]
+      roost_bats: [toon, dark, basic]
+      meadow_wake: [toon, nature, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
+      swallow_flush: "Three swallows spring out of the grass in succession. Blue wings with white bars open above their forked tails as they bank away."
+      crane_pair: "Two red-crowned cranes push off from the shallows. Long black legs trail behind white wings as the water rings spread."
+      roost_bats: "Four bats drop from their roost, dip low and peel apart. Copper eyes flash between scalloped violet wings."
+      meadow_wake: "Four monarch butterflies lift from a patch of pollen. Black veins divide the amber wings as the butterflies drift in different directions."
       drop_pod: "pod streaks down, hits with a dust blast and opens with vented steam"
       dig_out: "ground bulges and cracks, dirt bursts up as the thing climbs out"
       # launch batch 3 (07.12.2026)
