@@ -1,4 +1,15 @@
-import { game, pads, towers, stats, waves, toys, recharge } from './harbor.mjs';
+import {
+  game,
+  pads,
+  towers,
+  stats,
+  waves,
+  toys,
+  recharge,
+  frost,
+  frostStatus,
+  sightLine,
+} from './harbor.mjs';
 import { pier, deck } from './islands.mjs';
 import { stage } from './stage.js';
 import { locale, translate } from './labels.mjs';
@@ -135,6 +146,7 @@ let waiting = false,
   kind = 0,
   selected = -1,
   hover = -1,
+  armed = -1,
   speed = 1,
   focus = '',
   last = 0,
@@ -149,13 +161,28 @@ const bars = new Map(),
 const steps = waves.map(() => make('i', by('progress')));
 const sites = pads.map((_, i) => {
   const button = make('button', by('sites'), 'site');
-  button.onclick = () => choose(i);
-  button.onpointerenter = (e) => {
-    if (e.pointerType === 'mouse') {
+  // Some mobile browsers send a MouseEvent for a touch-generated click.
+  let direct = false;
+  button.onpointerdown = (e) => {
+    direct = e.pointerType === 'touch' || e.pointerType === 'pen';
+  };
+  button.onpointercancel = () => {
+    direct = false;
+  };
+  button.onclick = (e) => {
+    const touch = e.pointerType === 'touch' || e.pointerType === 'pen' || (direct && e.detail > 0);
+    direct = false;
+    choose(i, touch);
+  };
+  // After a touch and keyboard focus, WebKit may report a mouse move
+  // on the same pad without a new pointerenter.
+  const preview = (e) => {
+    if (e.pointerType === 'mouse' && hover !== i) {
       hover = i;
       dirty = true;
     }
   };
+  button.onpointerenter = button.onpointermove = preview;
   button.onpointerleave = () => {
     if (hover === i) {
       hover = -1;
@@ -166,11 +193,14 @@ const sites = pads.map((_, i) => {
     hover = i;
     dirty = true;
   };
-  button.onblur = () => {
-    hover = -1;
-    dirty = true;
-  };
+  button.onblur = button.onpointerleave;
   return button;
+});
+board.addEventListener('pointerdown', (e) => {
+  if (armed >= 0 && !e.target.closest('#sites button')) {
+    armed = hover = -1;
+    refresh();
+  }
 });
 function cost(el, amount, short) {
   const tag = make('span', el, 'cost' + (short ? ' short' : ''));
@@ -193,25 +223,33 @@ function hint(key, duration = 2.7) {
 }
 function pick(k) {
   if (!session || focus) return;
-  selected = hover = -1;
+  selected = armed = hover = -1;
   kind = k;
   hint(session.state.gold < towers[kind].cost ? 'insufficient' : 'select');
   refresh();
 }
-function choose(i) {
+function choose(i, touch) {
   if (!session || focus) return;
   const s = session.state;
+  if (touch && !s.slots[i] && armed !== i) {
+    hover = selected = -1;
+    armed = i;
+    until = -1;
+    refresh();
+    return;
+  }
+  armed = -1;
   if (s.slots[i]) {
     selected = selected === i ? -1 : i;
     until = -1;
   } else if (session.command('build', i, kind)) {
-    selected = hover = -1;
+    selected = armed = hover = -1;
     hint(s.mode === 'wave' ? 'action' : 'waiting');
   } else hint('insufficient');
   refresh();
 }
 by('back').onclick = () => {
-  selected = hover = -1;
+  selected = armed = hover = -1;
   refresh();
 };
 by('upgrade').onclick = () => {
@@ -222,20 +260,45 @@ by('upgrade').onclick = () => {
 };
 by('sell').onclick = () => {
   if (session?.command('sell', selected)) {
-    selected = hover = -1;
+    selected = armed = hover = -1;
     refresh();
   }
 };
 action.onclick = () => {
   if (!session || focus) return;
   if (session.command(session.state.mode === 'ready' ? 'start' : 'pulse')) {
-    selected = hover = -1;
+    selected = armed = hover = -1;
     until = -1;
     refresh();
   }
 };
 
+function viewIndex() {
+  return hover >= 0 ? hover : armed >= 0 ? armed : selected;
+}
+function rangeText(index, slot) {
+  const { percent } = sightLine(index, slot?.kind ?? kind, slot?.level ?? 1);
+  return t('reach') + ' ' + percent + '%';
+}
+function indications(state) {
+  const index = viewIndex();
+  const sight = by('sight');
+  sight.hidden = index < 0;
+  if (index >= 0) write(sight, rangeText(index, state.slots[index]));
+  const { count, tenths } = frostStatus(state);
+  const tag = by('frost');
+  tag.hidden = count === 0;
+  if (count) {
+    write(by('chilled'), t('slowed') + ' −' + Math.round((1 - frost.speed) * 100) + '%');
+    const remaining = (tenths / 10).toFixed(1);
+    write(by('duration'), (lang === 'ru' ? remaining.replace('.', ',') : remaining) + ' ' + t('sec'));
+    tag.style.setProperty('--remaining', String(tenths / (frost.pulse * 10)));
+  }
+}
+
+const coarse = matchMedia('(pointer: coarse)');
 function hud(s, force = false) {
+  indications(s);
   const { mode, wave, life, active, slots, gold, time, charge, incoming } = s;
   const ready = mode === 'ready';
   const canSell = ready && selected >= 0 && time >= (slots[selected]?.built ?? Infinity) + 0.81;
@@ -243,6 +306,7 @@ function hud(s, force = false) {
   const key = [
     lang,
     selected,
+    armed,
     kind,
     wave,
     mode,
@@ -279,21 +343,28 @@ function hud(s, force = false) {
   }
   for (const [i, b] of sites.entries()) {
     const slot = slots[i];
-    b.setAttribute('aria-pressed', String(i === selected));
+    b.setAttribute('aria-pressed', String(i === selected || i === armed));
     b.className = slot ? 'placed' : 'site' + (gold >= towers[kind].cost ? ' afford' : '');
-    const state = slot ? 'tower' + slot.level : 'pad';
+    const pending = i === armed;
+    b.classList.toggle('armed', pending);
+    const state = slot ? 'tower' + slot.level : pending ? 'confirm' : 'pad';
     if (b.dataset.show !== state) {
       b.dataset.show = state;
       b.replaceChildren();
       const badge = make('span', b);
       if (slot) for (let j = 0; j < slot.level; j++) make('i', badge);
-      else badge.append('+');
+      else badge.append(pending ? '✓' : '+');
     }
     label(
       b,
       slot
-        ? [i + 1, t(names[slot.kind]), t('level') + ' ' + slot.level].join(' · ')
-        : [t('pad') + ' ' + (i + 1), t(names[kind]), towers[kind].cost].join(' · '),
+        ? [i + 1, t(names[slot.kind]), t('level') + ' ' + slot.level, rangeText(i, slot)].join(' · ')
+        : [
+            t(pending ? 'confirm' : 'pad') + ' ' + (i + 1),
+            t(names[kind]),
+            towers[kind].cost,
+            rangeText(i),
+          ].join(' · '),
     );
   }
   const slot = slots[selected];
@@ -353,7 +424,15 @@ function hud(s, force = false) {
             : wave < 2
               ? 'action'
               : 'slowAll';
-  write(by('hint'), t(message));
+  const guide =
+    armed >= 0
+      ? gold < towers[kind].cost
+        ? 'insufficient'
+        : 'confirmPad'
+      : coarse.matches && (message === 'intro' || message === 'select')
+        ? 'scout'
+        : message;
+  write(by('hint'), t(guide));
 }
 function at(el, xyz) {
   const [x, y] = world.place(...xyz);
@@ -423,6 +502,7 @@ function refresh(force = false) {
 }
 function dialog(key) {
   if (!session) return;
+  armed = hover = -1;
   focus = key;
   const s = session.state;
   const ended = s.mode === 'won' || s.mode === 'lost';
@@ -455,7 +535,7 @@ function fresh() {
   waiting = false;
   world.reset();
   session = game(changed);
-  selected = hover = -1;
+  selected = armed = hover = -1;
   bars.clear();
   money.length = 0;
   by('markers').replaceChildren();
@@ -510,8 +590,8 @@ document.addEventListener('keydown', (e) => {
   )
     return;
   if (e.key === 'Escape' && !focus) {
-    if (selected >= 0) {
-      selected = hover = -1;
+    if (selected >= 0 || armed >= 0) {
+      selected = armed = hover = -1;
       refresh();
     } else if (panel.classList.contains('big')) toggle();
     else pause();
@@ -559,7 +639,7 @@ function loop(now) {
       const dt = last ? Math.min(0.133, Math.max(0, (now - last) / 1000)) : 0;
       last = now;
       session.advance(dt * speed);
-      world.draw(s, selected >= 0 ? selected : hover, kind);
+      world.draw(s, viewIndex(), kind);
       health(s);
       hud(s);
       dirty = false;

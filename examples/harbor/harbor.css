@@ -272,6 +272,45 @@ body:has(.big) {
   position: absolute;
   inset: 0;
 }
+#board .tag {
+  position: absolute;
+  bottom: clamp(5px, 1vw, 11px);
+  pointer-events: none;
+  padding: 0.42em 0.73em;
+  border-radius: 0.66em;
+  background: #082b3def;
+  color: #ffea89;
+  font-size: clamp(11px, 1.45vw, 15px);
+  font-weight: 680;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 3px #09263844;
+}
+#sight {
+  left: clamp(5px, 1vw, 11px);
+}
+#frost {
+  right: clamp(5px, 1vw, 11px);
+  overflow: hidden;
+}
+#chilled {
+  color: #96f0ff;
+}
+#duration {
+  margin-left: 0.45em;
+  color: white;
+}
+#frost:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #7deeff;
+  transform-origin: left;
+  transform: scaleX(var(--remaining));
+}
 #board noscript {
   position: absolute;
   inset: 0;
@@ -326,7 +365,7 @@ body:has(.big) {
   line-height: 0.82;
   font-weight: 640;
 }
-.site:is(:hover, :focus-visible) span,
+.site:is(:hover, :focus-visible, .armed) span,
 .site.afford:hover span {
   background: var(--lemon);
   color: var(--ink);

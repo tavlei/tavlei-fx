@@ -107,6 +107,45 @@ export function stats(kind, level) {
   };
 }
 
+// Sample uniformly by distance along the same bends that the walkers use.
+// The percentage measures the fraction of the path under fire.
+// One entry per pad, tower and tier. Camera motion never invalidates them.
+export const rangeDots = 80;
+const sightLines = new Map();
+export function sightLine(index, kind, level = 1) {
+  const key = [index, kind, level].join('/');
+  if (sightLines.has(key)) return sightLines.get(key);
+  const [x, z] = pads[index],
+    radius = stats(kind, level).radius;
+  const marks = [],
+    count = rangeDots * 25;
+  let covered = 0;
+  for (let i = 0; i < count; i++) {
+    const p = onRoad(((i + 0.5) * roadLength) / count);
+    if (dist({ x, z }, p) > radius) continue;
+    covered++;
+    if (i % 25 === 12) marks.push(p);
+  }
+  const line = { radius, marks, percent: Math.round((100 * covered) / count) };
+  sightLines.set(key, line);
+  return line;
+}
+
+export const frost = { speed: 0.39, pulse: 2.5, prism: 2.16 };
+
+// Count only targets still on the pier. A later arrival can be at full
+// speed while the pulse is active on the rest of the group.
+export function frostStatus(s) {
+  let count = 0,
+    until = s.time;
+  for (const u of s.active)
+    if (u.slowed > s.time) {
+      count++;
+      until = Math.max(until, u.slowed);
+    }
+  return { count, tenths: count ? Math.max(1, Math.ceil((until - s.time) * 10 - 1e-8)) : 0 };
+}
+
 const clearance = { c: 0.065, s: 0.082, r: 0.113, p: 0, R: 0.465 };
 const spacing = (front, back) => 1.055 + clearance[front] + clearance[back];
 
@@ -196,7 +235,7 @@ export function game(notify = () => {}) {
       state.charge = recharge;
       signal('pulse');
       for (const unit of [...state.active]) {
-        unit.slowed = Math.max(unit.slowed, time + 2.5);
+        unit.slowed = Math.max(unit.slowed, time + frost.pulse);
         harm(unit, 3, null);
       }
       return true;
@@ -251,7 +290,7 @@ export function game(notify = () => {}) {
       return;
     }
     signal('land', { shot });
-    if (kind === 1) unit.slowed = Math.max(unit.slowed, time + 2.16);
+    if (kind === 1) unit.slowed = Math.max(unit.slowed, time + frost.prism);
     harm(unit, damage, shot);
     if (kind === 0) {
       for (const other of [...state.active]) {
@@ -333,7 +372,7 @@ export function game(notify = () => {}) {
     let ahead = null;
     for (const unit of [...state.active]) {
       unit.age += step;
-      const wanted = unit.speed * step * (time < unit.slowed ? 0.39 : 1);
+      const wanted = unit.speed * step * (time < unit.slowed ? frost.speed : 1);
       const room = ahead
         ? ahead.along - unit.along - spacing(ahead.type, unit.boss ? 'R' : unit.type)
         : Infinity;
