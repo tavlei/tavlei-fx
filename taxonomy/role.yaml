@@ -876,13 +876,22 @@ values:
     lifecycle: one_shot
     phases: [anticipation, impact, dissipation]
     anatomy: [dissolve, flash, ring, smoke, sparks]
-    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble]
+    variants: [dissolve_in, poof, respawn, beam_in, drop_pod, dig_out, hatch, assemble, finch_lever, lily_plate, sun_mirror, owl_door]
+    variant_specs:
+      finch_lever: [toon, fire, basic]
+      lily_plate: [toon, nature, basic]
+      sun_mirror: [toon, holy, basic]
+      owl_door: [toon, arcane, basic]
     variant_briefs:  # launch batch 2 (07.12.2026): toon + realistic; element-neutral look of the variant
       drop_pod: "pod streaks down, hits with a dust blast and opens with vented steam"
       dig_out: "ground bulges and cracks, dirt bursts up as the thing climbs out"
       # launch batch 3 (07.12.2026)
       hatch: "egg or pod cracks open with shell bits and a soft puff"
       assemble: "pieces fly in from around and snap together with a flash"
+      finch_lever: "A vermilion finch lever snaps through its brass arc and lifts a chequered flag. Two wing plates open as the latch catches."
+      lily_plate: "A jade pressure plate sinks into its socket. Hinged lily petals part to lift a golden seed above the pad."
+      sun_mirror: "A temple mirror turns on a stone pedestal. An outer sun wheel indexes to the next tooth and sends a glint across the glass."
+      owl_door: "An owl seal slides up the lintel of a moonlit doorway. Two carved leaves swing apart on brass pins to clear the arch."
     synonyms:
       en: [spawn, appear, respawn, dissolve in, materialize]
       ja: [出現と消失]
