@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { pads, stats, toys } from './harbor.mjs';
+import { pads, rangeDots, sightLine, toys } from './harbor.mjs';
 import { harbor, pier, deck } from './islands.mjs';
 import { actors, loadModels, portraits } from './motion.mjs';
 import { signals } from './signals.mjs';
@@ -64,8 +64,35 @@ export async function stage(canvas, report) {
     scene.add(mesh);
     return mesh;
   }
-  const edge = sheet(new T.RingGeometry(0.989, 1, 128), 0xd5fff8, 0.89);
-  const area = sheet(new T.CircleGeometry(1, 128), 0xb5ffed, 0.105);
+  // A single trail of outlined dots stays legible on dark planks and
+  // pale highlights. The highlighted steps are measured on the actual route.
+  function dots(radius, color, order) {
+    const geometry = new T.CircleGeometry(radius, 12).rotateX(-Math.PI / 2);
+    const material = new T.MeshBasicMaterial({ color, transparent: true, opacity: 1, depthWrite: false });
+    const mesh = new T.InstancedMesh(geometry, material, rangeDots);
+    mesh.renderOrder = order;
+    mesh.frustumCulled = false;
+    mesh.count = 0;
+    scene.add(mesh);
+    return mesh;
+  }
+  const markers = [dots(0.153, 0x092f42, 2), dots(0.097, 0xffeb76, 3)];
+  const matrix = new T.Matrix4();
+  let lastLine = null;
+  function markLine(line) {
+    if (line === lastLine) return;
+    lastLine = line;
+    for (const mesh of markers) {
+      mesh.count = line?.marks.length ?? 0;
+      for (let i = 0; i < mesh.count; i++) {
+        const { x, z } = line.marks[i];
+        mesh.setMatrixAt(i, matrix.makeTranslation(x, deck + 0.055, z));
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+  }
+  const edge = sheet(new T.RingGeometry(0.982, 1, 128), 0xfff2a4, 0.96);
+  const area = sheet(new T.CircleGeometry(1, 128), 0xe8ffcf, 0.138);
   const focus = sheet(new T.RingGeometry(0.897, 0.981, 52), 0xffef82, 0.97);
   const ice = sheet(new T.RingGeometry(0.86, 1, 32), 0x7deeff, 0.94);
   const frozen = [];
@@ -75,12 +102,14 @@ export async function stage(canvas, report) {
     cast.animate(state);
     art.draw(state.time);
     const slot = state.slots[selected];
+    const range = selected < 0 ? null : sightLine(selected, slot?.kind ?? kind, slot?.level ?? 1);
+    markLine(range);
     for (const mesh of [area, edge, focus]) {
       mesh.visible = selected >= 0;
       if (!mesh.visible) continue;
       const [x, z] = pads[selected];
       mesh.position.set(x, pier + 0.034, z);
-      mesh.scale.setScalar(mesh === focus ? 1 : stats(slot?.kind ?? kind, slot?.level ?? 1).radius);
+      mesh.scale.setScalar(mesh === focus ? 1 : range.radius);
     }
     let index = 0;
     for (const unit of state.active) {
@@ -111,6 +140,11 @@ export async function stage(canvas, report) {
     reset: art.reset,
     replay: art.replay,
     dispose: () => {
+      for (const mesh of markers) {
+        mesh.dispose();
+        mesh.geometry.dispose();
+        mesh.material.dispose();
+      }
       art.dispose();
       renderer.dispose();
     },

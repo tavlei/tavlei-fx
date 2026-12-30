@@ -47,6 +47,12 @@ for (const { slug, elements, element: preferred, role } of rows) {
       assert.equal(events[0]?.key, 'fell');
       add('fell');
     }
+    if (events[0]?.key === 'trap') {
+      const impact = effect.phases.find((phase) => phase.name === 'impact');
+      assert.equal(impact.start, 1.4);
+      assert.equal(events[0].at, 'trapPoint');
+      add('trap');
+    }
     if (pose.replay) add(role);
     if (events.some((e) => e.key === 'status')) add('status');
     if (elements.length > 1 && events.length > 0) add('palette');

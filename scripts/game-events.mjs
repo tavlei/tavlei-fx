@@ -123,6 +123,13 @@ const applied = {
 
 const bursts = [landing, hit, step, jump, cast, spawn, death, collect];
 const follows = [flight, moving, equip];
+const timedTraps = new Set(['forge_press', 'iris_spikes', 'twin_bumpers', 'thunder_idol']);
+const trap = {
+  key: 'trap',
+  title: 'On trap trigger',
+  at: 'trapPoint',
+  task: 'Start one cycle at the fixed floor position trapPoint. Check who is still in range 1.4 seconds after triggering. Use the game to decide damage once. Test a player who steps away during the warning.',
+};
 const contact = {
   key: 'hit',
   title: 'On hit',
@@ -147,6 +154,7 @@ export function gameEvents(row) {
   if (role === 'screen') return [];
   if (statusEffect(row)) return [applied];
   if (row.lifecycle === 'one_shot') {
+    if (row.single && role === 'ground_slam' && timedTraps.has(row.id.split('/')[1])) return [trap];
     if (row.single) return bursts;
     if (row.homing) return [tracking];
     if (role === 'movement' && row.id.endsWith('_print')) return [print];

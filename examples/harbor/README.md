@@ -8,7 +8,8 @@ A playable three.js example for [Tavlei FX](https://github.com/tavlei/tavlei-fx)
 
 Extract the ZIP and open `Play.html`. The game works offline. There is no login, score upload, audio or tracking. The catalog and source links go online. During play, untick **Follow play** to keep an event's coordinates. Choose another effect and click **Replay here** to compare both at the same position. Replaying changes no combat state.
 
-- You start with one koi and nine coins. Pick a tower and tap a plus to build. Koi splash, prisms slow and belfries chain hits to two more enemies.
+- You start with one koi and nine coins. Pick a tower. Hover or focus a plus to see its range. The yellow dots show the parts of the route it can target. Click to build. On a touchscreen, tap different pads to compare them and tap the checkmark to buy. Koi splash, prisms slow and belfries chain hits to two more enemies.
+- The percentage shows how much of the route is in range. It excludes secondary splash and chain hits. An ice ring means a speed reduction of 61%. The timer shows when the last slow effect on the pier will expire.
 - Start each wave when ready. Tap a tower to inspect its range or upgrade it. A new tower needs 0.81 seconds to arm. Between waves you can sell for 75% of the total cost, rounded down.
 - After the first wave the beacon upgrades. Pulse deals three damage to every enemy on the road and slows them for 2.5 seconds. It takes 13 seconds to recharge and resets between waves.
 - The last ram costs four health if it reaches the beacon.

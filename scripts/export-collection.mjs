@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { zipSync, strToU8 } from 'three/addons/libs/fflate.module.js';
 import { buildSync } from 'esbuild';
+import { devices, deviceRig, makeDevice } from '../examples/previews/devices.mjs';
 import { crossings, crossingRig, makeCrossing } from '../examples/previews/crossings.mjs';
 import { upgrades, upgradeRig, makeUpgrade } from '../examples/previews/upgrades.mjs';
 import { festival, festivalRig, makeFestival } from '../examples/previews/festival.mjs';
@@ -121,6 +122,7 @@ function exportModels(collection, readRig, makeModel) {
   }
   return selected;
 }
+const traps = exportModels(devices, deviceRig, makeDevice);
 const crossingsInPack = exportModels(crossings, crossingRig, makeCrossing);
 const tiers = exportModels(upgrades, upgradeRig, makeUpgrade);
 const foodStands = exportModels(festival, festivalRig, makeFestival);
@@ -194,6 +196,16 @@ include(
             : []),
           'Each GLB includes its textures. Particle layers are in the effect player.',
           'The mesh and texture data are CC0-1.0. The animation tracks are MIT.',
+          '',
+        ]
+      : []),
+    ...(traps.length
+      ? [
+          'Models/ contains ' + traps.length + ' traps. Play Trigger once for a full cycle.',
+          'To wait for the player, hold the last frame of Arm. Then play Strike or Cancel.',
+          'Read the contact node at hit in Trigger or Strike. Arm and Cancel deal no hits.',
+          'Each clip has its own event times in seconds. Open.html includes the particles.',
+          'Meshes and textures are CC0. Animation tracks are MIT.',
           '',
         ]
       : []),

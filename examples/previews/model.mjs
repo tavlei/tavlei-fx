@@ -1,6 +1,7 @@
 // Use one model builder for the gallery, offline archives and local tools.
 // The caller supplies a reader rooted at the preview directory.
 import { pairFor, landmarkRig, makeLandmark } from './landmarks.mjs';
+import { deviceFor, deviceRig, makeDevice } from './devices.mjs';
 import { crossingFor, crossingRig, makeCrossing } from './crossings.mjs';
 import { upgradeFor, upgradeRig, makeUpgrade } from './upgrades.mjs';
 import { festivalFor, festivalRig, makeFestival } from './festival.mjs';
@@ -31,6 +32,7 @@ export async function buildModel(row, read, signal) {
     const fx = await definition(row.slug);
     const [item, prepare, generate] =
       [
+        [deviceFor(row), deviceRig, makeDevice],
         [crossingFor(row), crossingRig, makeCrossing],
         [upgradeFor(row), upgradeRig, makeUpgrade],
         [festivalFor(row), festivalRig, makeFestival],

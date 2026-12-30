@@ -32,17 +32,22 @@ export function stablePose({ translation, rotation, scale }) {
 
 export function animatedPart(fx, e, family, name) {
   const phase = fx.phases.find((p) => p.name === e.phase);
+  const seconds = phase?.end - phase?.start;
+  const anchored =
+    family === 'wood'
+      ? e.anchor === 'source' && e.aim
+      : e.anchor === (family === 'device' ? 'source' : 'target') && !e.aim;
   const mesh = e.render.mesh?.file,
     texture = e.render.texture?.file;
   check(
-    phase?.start === 0 &&
-      phase.end > 0 &&
+    (phase?.start === 0 || (family === 'device' && phase?.start > 0)) &&
+      seconds > 0 &&
       e.space === 'local' &&
-      (family === 'wood' ? e.anchor === 'source' && e.aim : e.anchor === 'target' && !e.aim) &&
+      anchored &&
       e.speed === 0 &&
       e.rate === 0 &&
       (e.size === 1 || (family === 'caravan' && Number.isFinite(e.size) && e.size > 0)) &&
-      e.lifetime > phase.end &&
+      e.lifetime > seconds &&
       e.bursts.length === 1 &&
       e.bursts[0].time === 0 &&
       e.bursts[0].count === 1 &&
@@ -68,6 +73,7 @@ export function animatedPart(fx, e, family, name) {
       'festival',
       'upgrade',
       'crossing',
+      'device',
     ].includes(family) &&
       /^meshes\/[a-z0-9_]+\.mesh\.json$/.test(mesh) &&
       mesh.startsWith('meshes/' + family + '_') &&
@@ -79,12 +85,12 @@ export function animatedPart(fx, e, family, name) {
     name,
     mesh,
     texture,
-    seconds: phase.end,
+    seconds,
     pose(t) {
       const translation = e.offsetOverPhase.map((keys) => sample(keys, t));
       const angles = e.rotation3dOverPhase.map((keys) => sample(keys, t) * degrees);
       const rotation = new Quaternion().setFromEuler(new Euler(...angles, 'XYZ'));
-      const size = e.size * sample(e.sizeOverLifetime, (t * phase.end) / e.lifetime);
+      const size = e.size * sample(e.sizeOverLifetime, (t * seconds) / e.lifetime);
       return { translation, rotation, scale: [size, size, size] };
     },
   };
